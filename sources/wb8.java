@@ -1,39 +1,43 @@
 // default package
 
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.RTCStatsCollectorCallback;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class wb8 implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativeRunnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PeerConnection b;
-    public final /* synthetic */ RTCStatsCollectorCallback c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class wb8 extends yb8 {
+    public int H;
+    public final /* synthetic */ uc8 I;
 
-    public /* synthetic */ wb8(PeerConnection peerConnection, RTCStatsCollectorCallback rTCStatsCollectorCallback, byte b) {
-        this.a = b;
-        this.b = peerConnection;
-        this.c = rTCStatsCollectorCallback;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wb8(uc8 uc8Var, Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        this.I = uc8Var;
+        this.H = 0;
     }
 
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
-    public final void run(long j) {
-        byte b = this.a;
-        RTCStatsCollectorCallback rTCStatsCollectorCallback = this.c;
-        PeerConnection peerConnection = this.b;
-        switch (b) {
-            case 0:
-                peerConnection.lambda$getStats$36(rTCStatsCollectorCallback, j);
-                break;
-            default:
-                peerConnection.lambda$getStats$34(rTCStatsCollectorCallback, j);
-                break;
+    @Override // yb8
+    public final void a() {
+        uc8 uc8Var = this.I;
+        if (uc8Var.getParentActivity() != null) {
+            bm.n3(uc8Var.getParentActivity(), uc8Var.isLightStatusBar());
         }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        this.b.lambda$getStats$33(this.c);
+        int actionBarButtonColor = getActionBarButtonColor();
+        if (this.H != actionBarButtonColor) {
+            ImageView imageView = uc8Var.K;
+            if (imageView != null) {
+                this.H = actionBarButtonColor;
+                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+            ImageView imageView2 = uc8Var.L;
+            if (imageView2 != null) {
+                this.H = actionBarButtonColor;
+                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
+            }
+        }
+        uc8Var.L0();
+        uc8Var.E0();
     }
 }

@@ -1,49 +1,34 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import org.webrtc.AudioTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ed8 implements dc9 {
-    public final /* synthetic */ zd8 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ed8 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ String c;
 
-    public ed8(zd8 zd8Var) {
-        this.a = zd8Var;
+    public /* synthetic */ ed8(long j, String str, byte b) {
+        this.a = b;
+        this.b = j;
+        this.c = str;
     }
 
-    @Override // dc9
-    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
-        p98 p98Var = new p98(this, sc9Var, view, (byte) 1);
-        if (z) {
-            p98Var.run();
-        } else {
-            this.a.X(p98Var);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        AudioTrack lambda$createAudioTrack$6;
+        VideoTrack lambda$createVideoTrack$3;
+        switch (this.a) {
+            case 0:
+                lambda$createAudioTrack$6 = PeerConnectionFactory.lambda$createAudioTrack$6(this.b, this.c, j);
+                return lambda$createAudioTrack$6;
+            default:
+                lambda$createVideoTrack$3 = PeerConnectionFactory.lambda$createVideoTrack$3(this.b, this.c, j);
+                return lambda$createVideoTrack$3;
         }
-    }
-
-    @Override // dc9
-    public final boolean n() {
-        return true;
-    }
-
-    @Override // dc9
-    public final boolean o() {
-        ((lkb) this.a.q1).b(false);
-        return false;
-    }
-
-    @Override // dc9
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // dc9
-    public final void t() {
-    }
-
-    @Override // dc9
-    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

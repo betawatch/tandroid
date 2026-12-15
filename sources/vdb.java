@@ -1,46 +1,28 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import java.io.Serializable;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.TwoStepVerificationActivity;
+import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class vdb implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class vdb implements omc, pmc {
+    public final /* synthetic */ StickersActivity a;
 
-    public /* synthetic */ vdb(meb mebVar, boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, boolean z2) {
-        this.d = mebVar;
-        this.b = z;
-        this.e = tL_stories_getAllStories;
-        this.c = z2;
-    }
-
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                am.f3(new s37((meb) obj2, this.b, (TL_stories.TL_stories_getAllStories) obj, tLObject, this.c));
-                break;
-            default:
-                am.f3(new jg7((TwoStepVerificationActivity) obj2, tL_error, tLObject, this.b, this.c, (Runnable) obj, (byte) 3));
-                break;
+    @Override // pmc
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        StickersActivity stickersActivity = this.a;
+        boolean z = false;
+        if (stickersActivity.x.isEmpty() && (zhcVar.H instanceof TLRPC.TL_messages_stickerSet)) {
+            stickersActivity.s0((kdb) view);
+            z = true;
         }
+        return Boolean.valueOf(z);
     }
 
-    public /* synthetic */ vdb(TwoStepVerificationActivity twoStepVerificationActivity, boolean z, boolean z2, Runnable runnable) {
-        this.d = twoStepVerificationActivity;
-        this.b = z;
-        this.c = z2;
-        this.e = runnable;
+    @Override // omc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.m0((zhc) obj, (View) obj2);
     }
 }

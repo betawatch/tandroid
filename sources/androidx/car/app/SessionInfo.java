@@ -4,11 +4,11 @@ import androidx.car.app.navigation.model.NavigationTemplate;
 import j$.util.Objects;
 import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public class SessionInfo {
-    private static final nu5 CLUSTER_SUPPORTED_TEMPLATES_API_6;
-    private static final nu5 CLUSTER_SUPPORTED_TEMPLATES_LESS_THAN_API_6;
+    private static final iv5 CLUSTER_SUPPORTED_TEMPLATES_API_6;
+    private static final iv5 CLUSTER_SUPPORTED_TEMPLATES_LESS_THAN_API_6;
     public static final SessionInfo DEFAULT_SESSION_INFO;
     public static final int DISPLAY_TYPE_CLUSTER = 1;
     public static final int DISPLAY_TYPE_MAIN = 0;
@@ -17,9 +17,9 @@ public class SessionInfo {
     private final String mSessionId;
 
     static {
-        int i = nu5.c;
-        CLUSTER_SUPPORTED_TEMPLATES_API_6 = new uua(NavigationTemplate.class);
-        CLUSTER_SUPPORTED_TEMPLATES_LESS_THAN_API_6 = kh9.s;
+        int i = iv5.c;
+        CLUSTER_SUPPORTED_TEMPLATES_API_6 = new cwa(NavigationTemplate.class);
+        CLUSTER_SUPPORTED_TEMPLATES_LESS_THAN_API_6 = mi9.s;
         DEFAULT_SESSION_INFO = new SessionInfo(0, "main");
     }
 
@@ -47,7 +47,7 @@ public class SessionInfo {
         return this.mSessionId;
     }
 
-    public Set<Class<? extends tsb>> getSupportedTemplates(int i) {
+    public Set<Class<? extends hub>> getSupportedTemplates(int i) {
         if (this.mDisplayType == 1) {
             return i >= 6 ? CLUSTER_SUPPORTED_TEMPLATES_API_6 : CLUSTER_SUPPORTED_TEMPLATES_LESS_THAN_API_6;
         }

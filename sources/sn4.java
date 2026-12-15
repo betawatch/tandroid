@@ -1,56 +1,7 @@
 // default package
 
-import android.os.Build;
-import android.util.SparseBooleanArray;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class sn4 {
-    public final SparseBooleanArray a;
-
-    public sn4(SparseBooleanArray sparseBooleanArray) {
-        this.a = sparseBooleanArray;
-    }
-
-    public final int a(int i) {
-        SparseBooleanArray sparseBooleanArray = this.a;
-        g5f.j(i, sparseBooleanArray.size());
-        return sparseBooleanArray.keyAt(i);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof sn4) {
-            sn4 sn4Var = (sn4) obj;
-            SparseBooleanArray sparseBooleanArray = sn4Var.a;
-            int i = Build.VERSION.SDK_INT;
-            SparseBooleanArray sparseBooleanArray2 = this.a;
-            if (i >= 24) {
-                return sparseBooleanArray2.equals(sparseBooleanArray);
-            }
-            if (sparseBooleanArray2.size() == sparseBooleanArray.size()) {
-                for (int i2 = 0; i2 < sparseBooleanArray2.size(); i2++) {
-                    if (a(i2) == sn4Var.a(i2)) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        SparseBooleanArray sparseBooleanArray = this.a;
-        if (i >= 24) {
-            return sparseBooleanArray.hashCode();
-        }
-        int size = sparseBooleanArray.size();
-        for (int i2 = 0; i2 < sparseBooleanArray.size(); i2++) {
-            size = (size * 31) + a(i2);
-        }
-        return size;
-    }
+public interface sn4 {
+    void h(float f);
 }

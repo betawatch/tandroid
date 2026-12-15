@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class sae implements fy7 {
+public final class sae implements cz7 {
     public static final sae a = new sae();
+    public static final pe4 b = new pe4("durationMs", o40.o(c4c.n(qmd.class, new nld(1))));
+    public static final pe4 c = new pe4("imageSource", o40.o(c4c.n(qmd.class, new nld(2))));
+    public static final pe4 d = new pe4("imageFormat", o40.o(c4c.n(qmd.class, new nld(3))));
+    public static final pe4 e = new pe4("imageByteSize", o40.o(c4c.n(qmd.class, new nld(4))));
+    public static final pe4 f = new pe4("imageWidth", o40.o(c4c.n(qmd.class, new nld(5))));
+    public static final pe4 g = new pe4("imageHeight", o40.o(c4c.n(qmd.class, new nld(6))));
+    public static final pe4 h = new pe4("rotationDegrees", o40.o(c4c.n(qmd.class, new nld(7))));
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        d0f d0fVar = (d0f) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, d0fVar.a);
+        dz7Var.a(c, d0fVar.b);
+        dz7Var.a(d, d0fVar.c);
+        dz7Var.a(e, d0fVar.d);
+        dz7Var.a(f, d0fVar.e);
+        dz7Var.a(g, d0fVar.f);
+        dz7Var.a(h, d0fVar.g);
     }
 }

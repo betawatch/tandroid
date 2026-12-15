@@ -1,15 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public enum uw9 {
-    b(480),
-    c(360);
+import android.media.MediaCodec;
+import java.nio.ByteBuffer;
 
-    public final short a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class uw9 {
+    public final boolean a;
+    public final ByteBuffer b;
+    public final MediaCodec.BufferInfo c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    uw9(int i) {
-        this.a = i;
+    public uw9(boolean z, ByteBuffer byteBuffer, MediaCodec.BufferInfo bufferInfo) {
+        this.a = z;
+        this.b = byteBuffer;
+        this.c = bufferInfo;
     }
 }

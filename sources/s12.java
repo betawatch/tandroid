@@ -4,36 +4,36 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class s12 extends nk8 {
-    public final /* synthetic */ vt6 a;
+public final class s12 extends ol8 {
+    public final /* synthetic */ qu6 a;
     public final /* synthetic */ b32 b;
 
-    public s12(b32 b32Var, vt6 vt6Var) {
+    public s12(b32 b32Var, qu6 qu6Var) {
         this.b = b32Var;
-        this.a = vt6Var;
+        this.a = qu6Var;
     }
 
-    @Override // nk8, uk8
-    public final void L(int i, wmc wmcVar, final boolean z, final int i2, int i3, final boolean z2) {
+    @Override // ol8, ul8
+    public final void L(int i, qoc qocVar, final boolean z, final int i2, int i3, final boolean z2) {
         b32 b32Var = this.b;
         b32Var.u4 = true;
         if (b32Var.d3 == null) {
             return;
         }
-        final vt6 vt6Var = this.a;
-        vt6Var.s = wmcVar;
-        ck.X(b32Var.N2, 0L, b32Var.f0() + 1, new xkc() { // from class: r12
-            @Override // xkc
+        final qu6 qu6Var = this.a;
+        qu6Var.s = qocVar;
+        dk.X(b32Var.N2, 0L, b32Var.f0() + 1, new qmc() { // from class: r12
+            @Override // qmc
             public final void a(Object obj) {
-                ArrayList arrayList = ChatAttachAlertPhotoLayout.M1;
+                ArrayList arrayList = ChatAttachAlertPhotoLayout.Z1;
                 arrayList.clear();
-                HashMap hashMap = ChatAttachAlertPhotoLayout.L1;
+                HashMap hashMap = ChatAttachAlertPhotoLayout.Y1;
                 hashMap.clear();
                 arrayList.add(0);
-                hashMap.put(0, vt6Var);
-                s12.this.b.d3.D0(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
+                hashMap.put(0, qu6Var);
+                s12.this.b.d3.C1(7, true, z, i2, 0, 0L, false, z2, ((Long) obj).longValue());
             }
         });
     }

@@ -1,31 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class tjc implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yjc b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class tjc extends g03 {
+    public static final tjc c = new tjc();
 
-    public /* synthetic */ tjc(yjc yjcVar, byte b) {
-        this.a = b;
-        this.b = yjcVar;
+    @Override // g03
+    public final void c(d03 d03Var, Runnable runnable) {
+        mf3.d.c.b(runnable, true);
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        yjc yjcVar = this.b;
-        switch (b) {
-            case 0:
-                ((Boolean) obj).getClass();
-                yjcVar.dismiss();
-                break;
-            default:
-                yjcVar.e2 = (String) obj;
-                osa osaVar = yjcVar.l2;
-                am.r(osaVar);
-                am.g3(osaVar, 350L);
-                break;
-        }
+    @Override // g03
+    public final g03 e(int i) {
+        i3f.a(i);
+        return i >= ttb.d ? this : super.e(i);
+    }
+
+    @Override // g03
+    public final String toString() {
+        return "Dispatchers.IO";
     }
 }

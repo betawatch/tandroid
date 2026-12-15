@@ -1,33 +1,45 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dl6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ el6 b;
+public final /* synthetic */ class dl6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ io6 b;
     public final /* synthetic */ String c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ dl6(el6 el6Var, String str, String str2, byte b) {
-        this.a = b;
-        this.b = el6Var;
+    public /* synthetic */ dl6(io6 io6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = io6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
         this.c = str;
-        this.d = str2;
+        this.f = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
         switch (this.a) {
             case 0:
-                am.f3(new al6(this.b, tL_error, this.c, this.d, tLObject));
+                this.b.u1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                am.f3(new al6(this.b, tL_error, tLObject, this.c, this.d));
+                this.b.v1(this.c, this.d, this.e, this.f, (n1a) obj);
                 break;
         }
+    }
+
+    public /* synthetic */ dl6(io6 io6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = io6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

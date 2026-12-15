@@ -1,45 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.Layout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class na1 extends ei5 {
-    public final /* synthetic */ int w0;
-    public final /* synthetic */ e x0;
+public final class na1 extends TextView {
+    public final Paint a;
+    public final /* synthetic */ rxb b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na1(Bundle bundle, int i, e eVar) {
-        super(bundle);
-        this.w0 = i;
-        this.x0 = eVar;
+    public na1(Context context, rxb rxbVar) {
+        super(context);
+        this.b = rxbVar;
+        this.a = new Paint(1);
     }
 
-    @Override // ei5
-    public final void s0(HashSet hashSet) {
-        int size = hashSet.size();
-        int i = this.w0;
-        if (size == 1) {
-            TLRPC.User X1 = li7.s1(i).X1((Long) hashSet.iterator().next());
-            TLRPC.UserFull Y1 = li7.s1(i).Y1(X1.id);
-            if (Y1 == null) {
-                TLRPC.TL_users_getFullUser tL_users_getFullUser = new TLRPC.TL_users_getFullUser();
-                tL_users_getFullUser.id = li7.s1(i).o1(X1.id);
-                ConnectionsManager.getInstance(i).sendRequest(tL_users_getFullUser, new wg7((Object) this, i, (Object) X1, (byte) 2));
-                return;
-            }
-            gtc.m(X1, false, Y1.video_calls_available, getParentActivity(), Y1, k5.a(i));
-        } else {
-            TL_phone.createConferenceCall createconferencecall = new TL_phone.createConferenceCall();
-            createconferencecall.random_id = Utilities.b.nextInt();
-            ConnectionsManager.getInstance(i).sendRequest(createconferencecall, new wg7(i, (Object) hashSet, (Object) this.x0, (byte) 3));
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int p1 = vxb.p1(0.8f, vxb.u0(vxb.t6, this.b));
+        Paint paint = this.a;
+        paint.setColor(p1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(1.0f);
+        float height = getHeight() / 2.0f;
+        Layout layout = getLayout();
+        int i = 0;
+        for (int i2 = 0; i2 < layout.getLineCount(); i2++) {
+            i = Math.max(i, (int) layout.getLineWidth(i2));
         }
-        finishFragment();
+        float f = i / 2.0f;
+        canvas.drawLine(0.0f, height, ((getWidth() / 2.0f) - f) - bm.M(8.0f), height, paint);
+        canvas.drawLine((getWidth() / 2.0f) + f + bm.M(8.0f), height, getWidth(), height, paint);
+        super.dispatchDraw(canvas);
     }
 }

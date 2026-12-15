@@ -1,57 +1,118 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
+import java.io.Serializable;
+import java.lang.annotation.Annotation;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gb1 implements pd6 {
-    public final WeakReference a;
-    public final fb1 b = new fb1(this);
+public abstract class gb1 implements n36, Serializable {
+    public static final Object NO_RECEIVER = fb1.a;
+    private final boolean isTopLevel;
+    private final String name;
+    private final Class owner;
+    protected final Object receiver;
+    private transient n36 reflected;
+    private final String signature;
 
-    public gb1(eb1 eb1Var) {
-        this.a = new WeakReference(eb1Var);
+    public gb1(Object obj, Class cls, String str, String str2, boolean z) {
+        this.receiver = obj;
+        this.owner = cls;
+        this.name = str;
+        this.signature = str2;
+        this.isTopLevel = z;
     }
 
-    @Override // pd6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
+    @Override // n36
+    public Object call(Object... objArr) {
+        return getReflected().call(objArr);
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        eb1 eb1Var = (eb1) this.a.get();
-        boolean cancel = this.b.cancel(z);
-        if (cancel && eb1Var != null) {
-            eb1Var.a = null;
-            eb1Var.b = null;
-            eb1Var.c.k(null);
+    @Override // n36
+    public Object callBy(Map map) {
+        return getReflected().callBy(map);
+    }
+
+    public n36 compute() {
+        n36 n36Var = this.reflected;
+        if (n36Var != null) {
+            return n36Var;
         }
-        return cancel;
+        n36 computeReflected = computeReflected();
+        this.reflected = computeReflected;
+        return computeReflected;
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
+    public n36 computeReflected() {
+        oh9.a.getClass();
+        return this;
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof u3;
+    @Override // m36
+    public List<Annotation> getAnnotations() {
+        return getReflected().getAnnotations();
     }
 
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
+    public Object getBoundReceiver() {
+        return this.receiver;
     }
 
-    public final String toString() {
-        return this.b.toString();
+    public String getName() {
+        return this.name;
     }
 
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+    public o36 getOwner() {
+        Class cls = this.owner;
+        if (cls == null) {
+            return null;
+        }
+        if (!this.isTopLevel) {
+            return oh9.a(cls);
+        }
+        oh9.a.getClass();
+        return new x28(cls);
+    }
+
+    @Override // n36
+    public List<Object> getParameters() {
+        return getReflected().getParameters();
+    }
+
+    public abstract n36 getReflected();
+
+    @Override // n36
+    public s36 getReturnType() {
+        getReflected().getReturnType();
+        return null;
+    }
+
+    public String getSignature() {
+        return this.signature;
+    }
+
+    @Override // n36
+    public List<Object> getTypeParameters() {
+        return getReflected().getTypeParameters();
+    }
+
+    @Override // n36
+    public t36 getVisibility() {
+        return getReflected().getVisibility();
+    }
+
+    @Override // n36
+    public boolean isAbstract() {
+        return getReflected().isAbstract();
+    }
+
+    @Override // n36
+    public boolean isFinal() {
+        return getReflected().isFinal();
+    }
+
+    @Override // n36
+    public boolean isOpen() {
+        return getReflected().isOpen();
     }
 }

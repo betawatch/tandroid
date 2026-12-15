@@ -1,21 +1,27 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class qs8 {
+    public final String a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class qs8 extends BitmapDrawable {
-    public int[] a;
-    public Drawable b;
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(int i, PorterDuff.Mode mode) {
+    public qs8(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof qs8)) {
+            return false;
+        }
+        return by5.a(this.a, ((qs8) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a;
     }
 }

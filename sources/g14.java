@@ -1,22 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class g14 extends f14 {
-    public final /* synthetic */ h14 P;
+public final /* synthetic */ class g14 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h14 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g14(h14 h14Var, Context context, int i) {
-        super(h14Var.s, context, i);
-        this.P = h14Var;
+    public /* synthetic */ g14(h14 h14Var, byte b) {
+        this.a = b;
+        this.b = h14Var;
     }
 
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        this.P.d(motionEvent);
-        return super.onTouchEvent(motionEvent);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h14 h14Var = this.b;
+        switch (b) {
+            case 0:
+                h14Var.f.dismiss();
+                break;
+            default:
+                j14 j14Var = h14Var.f;
+                j14Var.dismiss();
+                e eVar = j14Var.i1;
+                if (eVar != null && eVar.getParentActivity() != null) {
+                    c4c.x(null, 2131754428, m41.b0(eVar), null);
+                    break;
+                }
+                break;
+        }
     }
 }

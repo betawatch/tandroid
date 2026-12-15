@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class p7f {
-    public static final y6a a(Object obj) {
-        if (obj != cg3.a) {
-            return (y6a) obj;
-        }
-        xpb.d("Does not contain segment");
-        return null;
+public final class p7f implements cz7 {
+    public static final p7f a = new p7f();
+
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
     }
 
-    public static final boolean b(Object obj) {
-        return obj == cg3.a;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

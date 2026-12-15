@@ -1,66 +1,33 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.ui.Components.CheckBoxBase;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class pa1 extends FrameLayout {
-    public final int a;
-    public final rd0 b;
-    public final ImageView c;
-    public final b39 d;
-    public final mi2 e;
-    public Drawable f;
-    public Drawable h;
+public final class pa1 extends qna {
+    public final /* synthetic */ vy0 Q2;
 
-    public pa1(Context context, int i) {
-        super(context);
-        this.a = i;
-        b39 b39Var = new b39(context, null);
-        this.d = b39Var;
-        b39Var.N0 = true;
-        b39Var.F0 = true;
-        b39Var.setPadding(jh6.a0 ? am.M(32.0f) : 0, 0, jh6.a0 ? 0 : am.M(32.0f), 0);
-        int M = am.M(jh6.a0 ? 2.0f : -2.0f);
-        int i2 = -am.M(7.0f);
-        b39Var.b0 = M;
-        b39Var.c0 = i2;
-        addView(b39Var, b1f.c(-1.0f, -1));
-        rd0 rd0Var = new rd0(context, false);
-        this.b = rd0Var;
-        rd0Var.setAvatarsTextSize(am.M(18.0f));
-        rd0Var.setStepFactor(0.4f);
-        rd0Var.setSize(am.M(29.0f));
-        rd0Var.setCentered(true);
-        rd0Var.setVisibility(8);
-        addView(rd0Var, b1f.d(72, -1.0f, jh6.a0 ? 5 : 3, -2.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        hxb.s(imageView, jwb.Xl, null, PorterDuff.Mode.SRC_IN);
-        int i3 = jwb.i6;
-        pg0 f0 = jwb.f0(jwb.x0(null, i3, false), 1, -1);
-        dxb M2 = hxb.M(i3);
-        imageView.setBackground(f0);
-        hxb.j(imageView, f0, null, M2, null);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setContentDescription(jh6.M0(2131752609, null));
-        addView(imageView, b1f.d(48, 48.0f, (jh6.a0 ? 3 : 5) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
-        mi2 mi2Var = new mi2(21, null, context);
-        this.e = mi2Var;
-        CheckBoxBase checkBoxBase = mi2Var.getCheckBoxBase();
-        int x0 = jwb.x0(null, jwb.Wl, false);
-        if (checkBoxBase.x != x0) {
-            checkBoxBase.x = x0;
-            checkBoxBase.b();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pa1(Context context, String str, String str2, rxb rxbVar, vy0 vy0Var) {
+        super(context, null, str, false, str2, false, rxbVar);
+        this.Q2 = vy0Var;
+    }
+
+    @Override // qna
+    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        if (z) {
+            if (ro6Var == null || ro6Var.m() != 1) {
+                a0 = fi6.a0(null, null, 2131748908, fi6.G(ro6Var == null ? 1 : ro6Var.m(), "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) ro6Var.n(0)).id;
+                a0 = (j == 0 || j == wkc.h(this.a).e()) ? fi6.M0(2131748906, null) : fi6.a0(null, null, 2131748905, ij7.s1(this.a).A1(j, true));
+            }
+            e41 Q = new m41(this.Q2.E, this.H0).Q(R.raw.forward, 36, bm.V2(a0));
+            Q.s = false;
+            Q.j();
         }
-        mi2Var.b(-1, jwb.d6, jwb.k7);
-        mi2Var.setDrawUnchecked(false);
-        mi2Var.setDrawBackgroundAsArc(3);
-        addView(mi2Var, b1f.d(24, 24.0f, (jh6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

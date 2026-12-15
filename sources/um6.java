@@ -1,27 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class um6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fm3 b;
+import android.view.View;
 
-    public /* synthetic */ um6(fm3 fm3Var, byte b) {
-        this.a = b;
-        this.b = fm3Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class um6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final /* synthetic */ vm6 d;
+    public long a = System.currentTimeMillis();
+    public final tm6 c = new tm6(this, (byte) 0);
+
+    public um6(vm6 vm6Var) {
+        this.d = vm6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fm3 fm3Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new um6(fm3Var, (byte) 1));
-                break;
-            default:
-                fm3Var.a("CANCELLED");
-                break;
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

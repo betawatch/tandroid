@@ -1,16 +1,18 @@
 // default package
 
-import java.util.Random;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class db4 extends s3 {
-    public final cb4 b = new cb4((byte) 0);
+public final class db4 {
+    public final int a;
+    public final List b;
+    public final List c;
 
-    @Override // s3
-    public final Random a() {
-        Object obj = this.b.get();
-        obj.getClass();
-        return (Random) obj;
+    public db4(int i, m56[] m56VarArr, ktf[] ktfVarArr) {
+        this.a = i;
+        this.b = Arrays.asList(m56VarArr);
+        this.c = Arrays.asList(ktfVarArr);
     }
 }

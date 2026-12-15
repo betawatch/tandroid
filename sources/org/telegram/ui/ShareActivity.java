@@ -13,17 +13,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public gma a;
+    public qna a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
         org.telegram.messenger.a.v();
-        am.v(this, getResources().getConfiguration());
-        am.u3(getWindow());
+        bm.v(this, getResources().getConfiguration());
+        bm.u3(getWindow());
         requestWindowFeature(1);
         setTheme(R.style.Theme_TMessages_Transparent);
         super.onCreate(bundle);
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        ca7 ca7Var = new ca7(djc.t0, TLdeserialize, false, true);
-        ca7Var.k.with_my_score = true;
+        xa7 xa7Var = new xa7(wkc.t0, TLdeserialize, false, true);
+        xa7Var.k.with_my_score = true;
         try {
-            gma B0 = gma.B0(this, ca7Var, null, false, string2);
+            qna B0 = qna.B0(this, xa7Var, null, false, string2);
             this.a = B0;
             B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new uh8(this, (byte) 8));
+            this.a.setOnDismissListener(new vi8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            gma gmaVar = this.a;
-            if (gmaVar == null || !gmaVar.isShowing()) {
+            qna qnaVar = this.a;
+            if (qnaVar == null || !qnaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 }

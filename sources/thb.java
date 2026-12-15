@@ -1,42 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class thb extends bib {
-    public final /* synthetic */ zhb N;
+public final /* synthetic */ class thb implements uhb, a6d {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ File b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public thb(zhb zhbVar, Context context, ewb ewbVar, qhb qhbVar) {
-        super(context, ewbVar, qhbVar);
-        this.N = zhbVar;
+    public /* synthetic */ thb(File file, byte b) {
+        this.a = b;
+        this.b = file;
     }
 
-    @Override // bib
-    public final void setContainerHeight(float f) {
-        super.setContainerHeight(f);
-        zhb zhbVar = this.N;
-        ab5 ab5Var = zhbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = zhbVar.e;
-        ab5Var.setTranslationY((Math.min(am.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    @Override // a6d
+    public final InputStream a() {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
+            case 3:
+                if (file.exists()) {
+                    break;
+                }
+                break;
+            case 4:
+                if (file.exists()) {
+                    break;
+                }
+                break;
         }
+        return new FileInputStream(file);
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        zhb zhbVar = this.N;
-        ab5 ab5Var = zhbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = zhbVar.e;
-        ab5Var.setTranslationY((Math.min(am.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
+    @Override // uhb
+    public final Bitmap g(BitmapFactory.Options options) {
+        byte b = this.a;
+        File file = this.b;
+        switch (b) {
         }
+        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

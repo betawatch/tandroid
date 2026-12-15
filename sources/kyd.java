@@ -1,7 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class kyd {
-    public static final hb4[] a = {new hb4("name_ulr_private", 1), new hb4("name_sleep_segment_request", 1), new hb4("get_last_activity_feature_id", 1), new hb4("support_context_feature_id", 1), new hb4("get_current_location", 2), new hb4("get_last_location_with_request", 1), new hb4("set_mock_mode_with_callback", 1), new hb4("set_mock_location_with_callback", 1), new hb4("inject_location_with_callback", 1), new hb4("location_updates_with_callback", 1), new hb4("use_safe_parcelable_in_intents", 1)};
+public final class kyd implements szd {
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public kyd(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return szd.class;
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof szd)) {
+            return false;
+        }
+        szd szdVar = (szd) obj;
+        return this.a == szdVar.zza() && mzd.a.equals(szdVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (mzd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + mzd.a + ')';
+    }
+
+    @Override // szd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // szd
+    public final mzd zzb() {
+        return mzd.a;
+    }
 }

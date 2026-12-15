@@ -1,14 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class p27 extends n27 {
-    @Override // m27
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return em1.f(context, str, bundle);
-    }
+public interface p27 {
+    void a(MediaRouter.RouteInfo routeInfo, int i);
+
+    void b(MediaRouter.RouteInfo routeInfo, int i);
 }

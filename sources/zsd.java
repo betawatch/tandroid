@@ -1,20 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class zsd {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import java.io.Serializable;
 
-    public zsd(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class zsd implements Serializable {
+    public Object a() {
+        throw new IllegalStateException("Optional.get() cannot be called on an absent value");
     }
 
-    public final IllegalArgumentException a() {
-        Object obj = this.a;
-        return new IllegalArgumentException(xz6.o(String.valueOf(obj), "=", String.valueOf(this.c), gwb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
+    public boolean b() {
+        return false;
     }
 }

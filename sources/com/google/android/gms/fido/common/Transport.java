@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public enum Transport implements ReflectedParcelable {
     /* JADX INFO: Fake field, exist only in values array */
@@ -22,7 +22,7 @@ public enum Transport implements ReflectedParcelable {
     /* JADX INFO: Fake field, exist only in values array */
     EF67("hybrid");
 
-    public static final Parcelable.Creator<Transport> CREATOR = new qed((byte) 25);
+    public static final Parcelable.Creator<Transport> CREATOR = new igd((byte) 25);
     public final String a;
 
     Transport(String str) {
@@ -31,7 +31,7 @@ public enum Transport implements ReflectedParcelable {
 
     public static Transport a(String str) {
         if (str.equals("hybrid")) {
-            nue.a.b();
+            gwe.a.e();
             throw null;
         }
         for (Transport transport : values()) {
@@ -39,7 +39,7 @@ public enum Transport implements ReflectedParcelable {
                 return transport;
             }
         }
-        throw new idc(ah4.y("Transport ", str, " not supported"));
+        throw new bfc(go4.x("Transport ", str, " not supported"));
     }
 
     @Override // android.os.Parcelable

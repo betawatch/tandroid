@@ -1,37 +1,37 @@
 // default package
 
-import java.util.Iterator;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gjd extends xuf {
-    public final transient sjd h;
-    public final transient ijd n;
+public final class gjd implements xo {
+    public static final gjd c;
+    public final boolean a;
+    public final String b;
 
-    public gjd(sjd sjdVar, ijd ijdVar) {
-        super((byte) 3);
-        this.h = sjdVar;
-        this.n = ijdVar;
+    static {
+        bza bzaVar = new bza((byte) 13, false);
+        bzaVar.b = Boolean.FALSE;
+        c = new gjd(bzaVar);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    public gjd(bza bzaVar) {
+        this.a = ((Boolean) bzaVar.b).booleanValue();
+        this.b = (String) bzaVar.c;
     }
 
-    @Override // pmd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof gjd)) {
+            return false;
+        }
+        gjd gjdVar = (gjd) obj;
+        return x5f.a(null, null) && this.a == gjdVar.a && x5f.a(this.b, gjdVar.b);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
     }
 }

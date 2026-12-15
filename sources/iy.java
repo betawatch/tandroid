@@ -1,74 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.net.Uri;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class iy implements yg3 {
-    public final char a;
+public final class iy extends ah0 {
+    public final AssetManager a;
+    public Uri b;
+    public InputStream c;
+    public long d;
+    public boolean e;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public iy(byte b) {
-        this('*');
-        switch (b) {
-            case 1:
-                this('_');
-                break;
-            default:
-                break;
-        }
+    public iy(Context context) {
+        super(false);
+        this.a = context.getAssets();
     }
 
-    @Override // yg3
-    public final void a(zsb zsbVar, zsb zsbVar2, int i) {
-        String.valueOf(this.a);
-        z44 z44Var = i == 1 ? new z44((byte) 0) : new z44((byte) 3);
-        uo6 uo6Var = (uo6) zsbVar.f;
-        while (uo6Var != null && uo6Var != zsbVar2) {
-            uo6 uo6Var2 = (uo6) uo6Var.f;
-            z44Var.b(uo6Var);
-            uo6Var = uo6Var2;
-        }
-        z44Var.g();
-        uo6 uo6Var3 = (uo6) zsbVar.f;
-        z44Var.f = uo6Var3;
-        if (uo6Var3 != null) {
-            uo6Var3.e = z44Var;
-        }
-        z44Var.e = zsbVar;
-        zsbVar.f = z44Var;
-        uo6 uo6Var4 = (uo6) zsbVar.b;
-        z44Var.b = uo6Var4;
-        if (((uo6) z44Var.f) == null) {
-            uo6Var4.d = z44Var;
-        }
-    }
-
-    @Override // yg3
-    public final char b() {
-        return this.a;
-    }
-
-    @Override // yg3
-    public final int c() {
-        return 1;
-    }
-
-    @Override // yg3
-    public final int d(xg3 xg3Var, xg3 xg3Var2) {
-        if (xg3Var.d || xg3Var2.c) {
-            int i = xg3Var2.h;
-            if (i % 3 != 0 && (xg3Var.h + i) % 3 == 0) {
-                return 0;
+    @Override // ca3
+    public final void close() {
+        this.b = null;
+        try {
+            try {
+                InputStream inputStream = this.c;
+                if (inputStream != null) {
+                    inputStream.close();
+                }
+            } catch (IOException e) {
+                throw new hy(e, 2000);
+            }
+        } finally {
+            this.c = null;
+            if (this.e) {
+                this.e = false;
+                transferEnded();
             }
         }
-        return (xg3Var.g < 2 || xg3Var2.g < 2) ? 1 : 2;
     }
 
-    @Override // yg3
-    public final char e() {
-        return this.a;
+    @Override // ca3
+    public final Uri getUri() {
+        return this.b;
     }
 
-    public iy(char c) {
-        this.a = c;
+    @Override // ca3
+    public final long open(ia3 ia3Var) {
+        try {
+            Uri uri = ia3Var.a;
+            long j = ia3Var.e;
+            this.b = uri;
+            String path = uri.getPath();
+            path.getClass();
+            if (path.startsWith("/android_asset/")) {
+                path = path.substring(15);
+            } else if (path.startsWith("/")) {
+                path = path.substring(1);
+            }
+            transferInitializing(ia3Var);
+            InputStream open = this.a.open(path, 1);
+            this.c = open;
+            if (open.skip(j) < j) {
+                throw new hy(null, 2008);
+            }
+            long j2 = ia3Var.f;
+            if (j2 != -1) {
+                this.d = j2;
+            } else {
+                long available = this.c.available();
+                this.d = available;
+                if (available == 2147483647L) {
+                    this.d = -1L;
+                }
+            }
+            this.e = true;
+            transferStarted(ia3Var);
+            return this.d;
+        } catch (hy e) {
+            throw e;
+        } catch (IOException e2) {
+            throw new hy(e2, e2 instanceof FileNotFoundException ? 2005 : 2000);
+        }
+    }
+
+    @Override // u93
+    public final int read(byte[] bArr, int i, int i2) {
+        if (i2 == 0) {
+            return 0;
+        }
+        long j = this.d;
+        if (j != 0) {
+            if (j != -1) {
+                try {
+                    i2 = (int) Math.min(j, i2);
+                } catch (IOException e) {
+                    throw new hy(e, 2000);
+                }
+            }
+            InputStream inputStream = this.c;
+            String str = gmc.a;
+            int read = inputStream.read(bArr, i, i2);
+            if (read != -1) {
+                long j2 = this.d;
+                if (j2 != -1) {
+                    this.d = j2 - read;
+                }
+                bytesTransferred(read);
+                return read;
+            }
+        }
+        return -1;
     }
 }

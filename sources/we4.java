@@ -1,40 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class we4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gf4 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ ef4 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ we4(gf4 gf4Var, String str, byte b) {
+    public /* synthetic */ we4(ef4 ef4Var, int i, byte b) {
         this.a = b;
-        this.b = gf4Var;
-        this.c = str;
+        this.b = ef4Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = 7;
-        switch (this.a) {
+        byte b = this.a;
+        int i = this.c;
+        ef4 ef4Var = this.b;
+        switch (b) {
             case 0:
-                gf4 gf4Var = this.b;
-                qe4 qe4Var = (qe4) gf4Var.w.remove(this.c);
-                if (qe4Var != null && ((ArrayList) qe4Var.e1.d).remove(qe4Var)) {
-                    Utilities.d.b(new ge4(qe4Var, b));
-                    break;
+                sf4 sf4Var = ef4Var.g0;
+                if (sf4Var != null) {
+                    sf4Var.b(ef4Var, i);
                 }
+                ef4Var.g();
+                break;
+            case 1:
+                ef4Var.F0.add(Integer.valueOf(i));
+                break;
+            case 2:
+                ef4Var.F0.remove(Integer.valueOf(i));
                 break;
             default:
-                gf4 gf4Var2 = this.b;
-                qe4 qe4Var2 = (qe4) gf4Var2.w.remove(this.c);
-                if (qe4Var2 != null && ((ArrayList) qe4Var2.e1.d).remove(qe4Var2)) {
-                    Utilities.d.b(new ge4(qe4Var2, b));
-                    break;
-                }
+                ef4Var.F0.remove(Integer.valueOf(i));
                 break;
         }
     }

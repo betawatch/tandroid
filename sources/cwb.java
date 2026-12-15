@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.graphics.Path;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public enum cwb {
-    h(jwb.pg, jwb.qg, jwb.rg, jwb.Eg, jwb.Fg, jwb.Gg),
-    n(jwb.sg, jwb.tg, jwb.ug, jwb.Hg, jwb.Ig, jwb.Jg),
-    r(jwb.vg, jwb.wg, jwb.xg, jwb.Kg, jwb.Lg, jwb.Mg),
-    s(jwb.yg, jwb.zg, jwb.Ag, jwb.Ng, jwb.Og, jwb.Pg),
-    w(jwb.Bg, jwb.Cg, jwb.Dg, jwb.Qg, jwb.Rg, jwb.Sg);
+public class cwb extends Path {
+    public float a;
 
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
+    private cwb() {
+        this.a = 0.0f;
+    }
 
-    cwb(int i, int i2, int i3, int i4, int i5, int i6) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
+    @Override // android.graphics.Path
+    public final void addRect(float f, float f2, float f3, float f4, Path.Direction direction) {
+        super.addRect(f, f2, f3, f4, direction);
+        if (f4 > this.a) {
+            this.a = f4;
+        }
+    }
+
+    @Override // android.graphics.Path
+    public final void reset() {
+        super.reset();
+        this.a = 0.0f;
+    }
+
+    public /* synthetic */ cwb(int i) {
+        this();
     }
 }

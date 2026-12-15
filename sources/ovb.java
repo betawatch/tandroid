@@ -1,688 +1,107 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.opengl.GLES20;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ovb {
-    public final int[] A;
-    public final int[] B;
-    public Bitmap C;
-    public final boolean D;
-    public final /* synthetic */ pvb E;
-    public final ArrayList a;
-    public long b;
-    public float c;
-    public boolean d;
-    public final Runnable e;
-    public Runnable f;
-    public float g;
-    public float h;
-    public final float i;
-    public final float j;
-    public final float k;
-    public final float l;
-    public final float m;
-    public boolean n;
-    public final boolean o;
-    public final float[] p;
-    public final float[] q;
-    public final Matrix r;
-    public int s;
-    public final int t;
-    public final int u;
-    public int v;
-    public int w;
-    public float x;
-    public final float y;
-    public int z;
+public final class ovb extends d74 {
+    public final Paint n;
+    private Path r;
 
-    /* JADX WARN: Code restructure failed: missing block: B:52:0x01c3, code lost:
-    
-        if (r6.getTransitionParams().x0 != false) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:73:0x0219, code lost:
-    
-        if ((r7 & 1) != 0) goto L83;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x01d0, code lost:
-    
-        if (r7.c != 0) goto L69;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x022d, code lost:
-    
-        if (r2.d.size() != 1) goto L91;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x0211  */
-    /* JADX WARN: Type inference failed for: r0v0, types: [java.lang.Object, ovb] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ovb(pvb pvbVar, ArrayList arrayList, Runnable runnable) {
-        ye9 ye9Var;
-        vu1 vu1Var;
-        int i;
-        float f;
-        float f2;
-        ArrayList arrayList2;
-        int i2;
-        ArrayList arrayList3;
-        ArrayList arrayList4;
-        int i3;
-        int i4;
-        float f3;
-        float f4;
-        ArrayList arrayList5;
-        int i5;
-        ?? obj = new Object();
-        obj.E = pvbVar;
-        ArrayList arrayList6 = new ArrayList();
-        obj.a = arrayList6;
-        obj.b = -1L;
-        obj.c = 0.0f;
-        obj.d = true;
-        obj.g = 0.0f;
-        obj.h = 0.0f;
-        obj.i = 0.0f;
-        obj.j = 0.0f;
-        obj.k = am.p;
-        obj.l = 1.5f;
-        obj.m = 1.15f;
-        obj.n = true;
-        obj.o = false;
-        byte b = 9;
-        obj.p = new float[9];
-        obj.q = new float[9];
-        obj.r = new Matrix();
-        obj.y = (float) (Math.random() * 2.0d);
-        obj.A = new int[1];
-        obj.B = new int[2];
-        arrayList6.addAll(arrayList);
-        int i6 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        int i7 = Integer.MIN_VALUE;
-        int i8 = Integer.MIN_VALUE;
-        int i9 = Integer.MAX_VALUE;
-        for (int i10 = 0; i10 < arrayList.size(); i10++) {
-            View view = (View) arrayList.get(i10);
-            i9 = Math.min(i9, (int) view.getX());
-            i7 = Math.max(i7, view.getWidth() + ((int) view.getX()));
-            i6 = Math.min(i6, (int) view.getY());
-            i8 = Math.max(i8, view.getHeight() + ((int) view.getY()));
+    public ovb(pvb pvbVar, Context context) {
+        super(pvbVar, context);
+        Paint paint = new Paint(1);
+        this.n = paint;
+        this.r = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+    }
+
+    @Override // d74
+    public final int a(float f, float f2) {
+        float M = bm.M(1.0f);
+        float M2 = bm.M(19.5f);
+        float f3 = M + M2;
+        float f4 = f3 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f4;
+        float y = ds1.y(getMeasuredHeight(), f4, 2.0f, f3);
+        if (f > f3 - M2 && f2 > y - M2 && f < f3 + M2 && f2 < y + M2) {
+            return 1;
         }
-        float f5 = i6;
-        obj.j = f5;
-        float f6 = i9;
-        obj.i = f6;
-        obj.t = i7 - i9;
-        obj.u = i8 - i6;
-        obj.f = runnable;
-        obj.e = new mf(arrayList, b);
-        for (int i11 = 0; i11 < arrayList.size(); i11++) {
-            if (arrayList.get(i11) instanceof td2) {
-                ((td2) arrayList.get(i11)).Yc = true;
-            }
-        }
-        obj.C = Bitmap.createBitmap(obj.t, obj.u, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(obj.C);
-        if (arrayList.size() <= 0 || !(((View) arrayList.get(0)).getParent() instanceof ye9)) {
+        float f5 = f3 + measuredWidth;
+        return (f <= f5 - M2 || f2 <= y - M2 || f >= f5 + M2 || f2 >= y + M2) ? 0 : 2;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        super.onDraw(canvas);
+        int saveCount = canvas.getSaveCount();
+        float showAlpha = getShowAlpha();
+        if (showAlpha <= 0.0f) {
             return;
         }
-        ye9 ye9Var2 = (ye9) ((View) arrayList.get(0)).getParent();
-        if (ye9Var2.getParent() instanceof vu1) {
-            vu1 vu1Var2 = (vu1) ye9Var2.getParent();
-            hw1 chatActivity = vu1Var2.getChatActivity();
-            ArrayList arrayList7 = new ArrayList(10);
-            ArrayList arrayList8 = new ArrayList();
-            ArrayList arrayList9 = new ArrayList();
-            ArrayList arrayList10 = new ArrayList();
-            ArrayList arrayList11 = new ArrayList();
-            int save = canvas.save();
-            int i12 = 0;
-            ovb ovbVar = obj;
-            while (i12 < 3) {
-                arrayList7.clear();
-                if (i12 != 2 || ye9Var2.W1) {
-                    ye9Var = ye9Var2;
-                    int i13 = 0;
-                    while (true) {
-                        vu1Var = vu1Var2;
-                        if (i13 >= arrayList.size()) {
-                            break;
-                        }
-                        View view2 = (View) arrayList.get(i13);
-                        if (view2 instanceof td2) {
-                            td2 td2Var = (td2) view2;
-                            if (view2.getY() <= ye9Var.getHeight() && view2.getY() + view2.getHeight() >= 0.0f) {
-                                i4 = i13;
-                                if (td2Var.getVisibility() == 4 || td2Var.getVisibility() == 8) {
-                                    i3 = i12;
-                                    f3 = f5;
-                                    f4 = f6;
-                                    arrayList5 = arrayList9;
-                                    i13 = i4 + 1;
-                                    arrayList9 = arrayList5;
-                                    vu1Var2 = vu1Var;
-                                    f5 = f3;
-                                    f6 = f4;
-                                    i12 = i3;
-                                } else {
-                                    x97 currentMessagesGroup = td2Var.getCurrentMessagesGroup();
-                                    u97 d = currentMessagesGroup != null ? currentMessagesGroup.d(td2Var.getMessageObject()) : null;
-                                    f3 = f5;
-                                    if (i12 == 0) {
-                                        if (d != null) {
-                                            if (!d.h) {
-                                                if (d.a == 0) {
-                                                }
-                                                if (d == null || td2Var.getTransitionParams().D0 || td2Var.getTransitionParams().x0) {
-                                                    if (d != null || (d.l & td2Var.B()) != 0) {
-                                                        arrayList10.add(td2Var);
-                                                    }
-                                                    if (d != null) {
-                                                        int i14 = d.l;
-                                                        if ((i14 & 8) != 0) {
-                                                        }
-                                                    }
-                                                    arrayList11.add(td2Var);
-                                                }
-                                            }
-                                        }
-                                        if (d == null || d.h) {
-                                            arrayList8.add(td2Var);
-                                        }
-                                        if ((d == null || (d.a == 0 && d.c == 0)) && td2Var.m2()) {
-                                            arrayList9.add(td2Var);
-                                        }
-                                        if (d == null) {
-                                        }
-                                        if (d != null) {
-                                        }
-                                        arrayList10.add(td2Var);
-                                        if (d != null) {
-                                        }
-                                        arrayList11.add(td2Var);
-                                    }
-                                    if (currentMessagesGroup != null) {
-                                        w97 w97Var = currentMessagesGroup.m;
-                                        if (i12 == 0) {
-                                            f4 = f6;
-                                            i5 = 1;
-                                        } else {
-                                            f4 = f6;
-                                            i5 = 1;
-                                        }
-                                        if ((i12 != i5 || w97Var.i) && ((i12 != 0 || !td2Var.getMessageObject().Z) && (i12 != 1 || td2Var.getMessageObject().Z))) {
-                                            boolean z = td2Var.Oa;
-                                            if (i12 != 2 ? !z : z) {
-                                                if (!arrayList7.contains(currentMessagesGroup)) {
-                                                    w97Var.a = 0;
-                                                    w97Var.b = 0;
-                                                    w97Var.c = 0;
-                                                    w97Var.d = 0;
-                                                    w97Var.l = false;
-                                                    w97Var.k = false;
-                                                    w97Var.m = td2Var;
-                                                    arrayList7.add(currentMessagesGroup);
-                                                }
-                                                w97Var.k = td2Var.N2();
-                                                w97Var.l = td2Var.M2();
-                                                int backgroundDrawableLeft = td2Var.getBackgroundDrawableLeft() + td2Var.getLeft();
-                                                int backgroundDrawableRight = td2Var.getBackgroundDrawableRight() + td2Var.getLeft();
-                                                int backgroundDrawableTop = td2Var.getBackgroundDrawableTop() + td2Var.getPaddingTop() + td2Var.getTop();
-                                                int backgroundDrawableBottom = td2Var.getBackgroundDrawableBottom() + td2Var.getPaddingTop() + td2Var.getTop();
-                                                int M = (td2Var.getCurrentPosition().l & 4) == 0 ? backgroundDrawableTop - am.M(10.0f) : backgroundDrawableTop;
-                                                i3 = i12;
-                                                arrayList5 = arrayList9;
-                                                int M2 = (td2Var.getCurrentPosition().l & 8) == 0 ? am.M(10.0f) + backgroundDrawableBottom : backgroundDrawableBottom;
-                                                if (td2Var.Oa) {
-                                                    w97Var.m = td2Var;
-                                                }
-                                                int i15 = w97Var.b;
-                                                if (i15 == 0 || M < i15) {
-                                                    w97Var.b = M;
-                                                }
-                                                int i16 = w97Var.d;
-                                                if (i16 == 0 || M2 > i16) {
-                                                    w97Var.d = M2;
-                                                }
-                                                int i17 = w97Var.a;
-                                                if (i17 == 0 || backgroundDrawableLeft < i17) {
-                                                    w97Var.a = backgroundDrawableLeft;
-                                                }
-                                                int i18 = w97Var.c;
-                                                if (i18 == 0 || backgroundDrawableRight > i18) {
-                                                    w97Var.c = backgroundDrawableRight;
-                                                }
-                                                i13 = i4 + 1;
-                                                arrayList9 = arrayList5;
-                                                vu1Var2 = vu1Var;
-                                                f5 = f3;
-                                                f6 = f4;
-                                                i12 = i3;
-                                            }
-                                        }
-                                        i3 = i12;
-                                        arrayList5 = arrayList9;
-                                        i13 = i4 + 1;
-                                        arrayList9 = arrayList5;
-                                        vu1Var2 = vu1Var;
-                                        f5 = f3;
-                                        f6 = f4;
-                                        i12 = i3;
-                                    } else {
-                                        i3 = i12;
-                                        f4 = f6;
-                                        arrayList5 = arrayList9;
-                                        i13 = i4 + 1;
-                                        arrayList9 = arrayList5;
-                                        vu1Var2 = vu1Var;
-                                        f5 = f3;
-                                        f6 = f4;
-                                        i12 = i3;
-                                    }
-                                }
-                            }
-                        }
-                        i3 = i12;
-                        i4 = i13;
-                        f3 = f5;
-                        f4 = f6;
-                        arrayList5 = arrayList9;
-                        i13 = i4 + 1;
-                        arrayList9 = arrayList5;
-                        vu1Var2 = vu1Var;
-                        f5 = f3;
-                        f6 = f4;
-                        i12 = i3;
-                    }
-                    i = i12;
-                    f = f5;
-                    f2 = f6;
-                    ArrayList arrayList12 = arrayList9;
-                    int i19 = 0;
-                    ovb ovbVar2 = ovbVar;
-                    while (i19 < arrayList7.size()) {
-                        x97 x97Var = (x97) arrayList7.get(i19);
-                        w97 w97Var2 = x97Var.m;
-                        float W1 = w97Var2.m.W1(true);
-                        float f7 = w97Var2.a + W1 + w97Var2.e;
-                        float f8 = w97Var2.b + w97Var2.f;
-                        float f9 = w97Var2.c + W1 + w97Var2.g;
-                        int i20 = i19;
-                        float f10 = w97Var2.d + w97Var2.h;
-                        if (!w97Var2.j) {
-                            f8 += w97Var2.m.getTranslationY();
-                            f10 += w97Var2.m.getTranslationY();
-                        }
-                        f8 = f8 < (chatActivity.R9 - ((float) chatActivity.T9)) - ((float) am.M(20.0f)) ? (chatActivity.R9 - chatActivity.T9) - am.M(20.0f) : f8;
-                        f10 = f10 > ((float) (am.M(20.0f) + ye9Var.getMeasuredHeight())) ? am.M(20.0f) + ye9Var.getMeasuredHeight() : f10;
-                        float f11 = ovbVar2.j;
-                        float f12 = f8 - f11;
-                        float f13 = f10 - f11;
-                        float f14 = ovbVar2.i;
-                        float f15 = f7 - f14;
-                        float f16 = f9 - f14;
-                        boolean z2 = (w97Var2.m.getScaleX() == 1.0f && w97Var2.m.getScaleY() == 1.0f) ? false : true;
-                        if (z2) {
-                            canvas.save();
-                            arrayList3 = arrayList7;
-                            arrayList4 = arrayList10;
-                            i2 = save;
-                            canvas.scale(w97Var2.m.getScaleX(), w97Var2.m.getScaleY(), kq1.y(f16, f15, 2.0f, f15), kq1.y(f13, f12, 2.0f, f12));
-                        } else {
-                            i2 = save;
-                            arrayList3 = arrayList7;
-                            arrayList4 = arrayList10;
-                        }
-                        ArrayList arrayList13 = arrayList12;
-                        ArrayList arrayList14 = arrayList4;
-                        float f17 = 2.0f;
-                        w97Var2.m.L0(canvas, (int) f15, (int) f12, (int) f16, (int) f13, w97Var2.k, w97Var2.l, false, vu1Var.getKeyboardHeight());
-                        w97Var2.m = null;
-                        w97Var2.o = x97Var.c;
-                        if (z2) {
-                            canvas.restore();
-                            int i21 = 0;
-                            while (i21 < arrayList.size()) {
-                                View view3 = (View) arrayList.get(i21);
-                                float f18 = f17;
-                                if (view3 instanceof td2) {
-                                    td2 td2Var2 = (td2) view3;
-                                    if (td2Var2.getCurrentMessagesGroup() == x97Var) {
-                                        int left = td2Var2.getLeft();
-                                        int top = td2Var2.getTop();
-                                        view3.setPivotX(((f16 - f15) / f18) + (f15 - left));
-                                        view3.setPivotY(((f13 - f12) / f18) + (f12 - top));
-                                    }
-                                }
-                                i21++;
-                                f17 = f18;
-                            }
-                        }
-                        i19 = i20 + 1;
-                        arrayList12 = arrayList13;
-                        arrayList10 = arrayList14;
-                        arrayList7 = arrayList3;
-                        save = i2;
-                        ovbVar2 = this;
-                    }
-                    arrayList2 = arrayList12;
-                } else {
-                    ye9Var = ye9Var2;
-                    i = i12;
-                    vu1Var = vu1Var2;
-                    f = f5;
-                    f2 = f6;
-                    arrayList2 = arrayList9;
-                }
-                i12 = i + 1;
-                ye9Var2 = ye9Var;
-                arrayList9 = arrayList2;
-                arrayList10 = arrayList10;
-                vu1Var2 = vu1Var;
-                f5 = f;
-                f6 = f2;
-                arrayList7 = arrayList7;
-                save = save;
-                ovbVar = this;
-            }
-            ye9 ye9Var3 = ye9Var2;
-            int i22 = save;
-            float f19 = f5;
-            float f20 = f6;
-            ArrayList arrayList15 = arrayList9;
-            ArrayList arrayList16 = arrayList10;
-            for (int i23 = 0; i23 < arrayList.size(); i23++) {
-                View view4 = (View) arrayList.get(i23);
-                canvas.save();
-                canvas.translate(view4.getX() - f20, view4.getY() - f19);
-                view4.draw(canvas);
-                if (view4 instanceof td2) {
-                    ((td2) view4).j1(canvas);
-                } else if (view4 instanceof mm1) {
-                    ((mm1) view4).G(canvas);
-                }
-                canvas.restore();
-            }
-            ye9Var3.getY();
-            float f21 = chatActivity.R9;
-            am.M(4.0f);
-            int size = arrayList8.size();
-            if (size > 0) {
-                for (int i24 = 0; i24 < size; i24++) {
-                    td2 td2Var3 = (td2) arrayList8.get(i24);
-                    b(canvas, td2Var3, 0, td2Var3.getX() - f20, td2Var3.getY() - f19);
-                }
-                arrayList8.clear();
-            }
-            int size2 = arrayList15.size();
-            if (size2 > 0) {
-                for (int i25 = 0; i25 < size2; i25++) {
-                    td2 td2Var4 = (td2) arrayList15.get(i25);
-                    b(canvas, td2Var4, 1, td2Var4.getX() - f20, td2Var4.getY() - f19);
-                }
-                arrayList15.clear();
-            }
-            int size3 = arrayList16.size();
-            if (size3 > 0) {
-                for (int i26 = 0; i26 < size3; i26++) {
-                    td2 td2Var5 = (td2) arrayList16.get(i26);
-                    if (td2Var5.getCurrentPosition() != null || td2Var5.getTransitionParams().x0) {
-                        b(canvas, td2Var5, 2, td2Var5.getX() - f20, td2Var5.getY() - f19);
-                    }
-                }
-                arrayList16.clear();
-            }
-            int size4 = arrayList11.size();
-            if (size4 > 0) {
-                for (int i27 = 0; i27 < size4; i27++) {
-                    td2 td2Var6 = (td2) arrayList11.get(i27);
-                    if (td2Var6.getCurrentPosition() != null || td2Var6.getTransitionParams().x0) {
-                        b(canvas, td2Var6, 3, td2Var6.getX() - f20, td2Var6.getY() - f19);
-                    }
-                }
-                arrayList11.clear();
-            }
-            try {
-                canvas.restoreToCount(i22);
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-            for (int i28 = 0; i28 < arrayList.size(); i28++) {
-                if (arrayList.get(i28) instanceof td2) {
-                    ((td2) arrayList.get(i28)).Yc = false;
-                }
-            }
-        }
-    }
-
-    public static void b(Canvas canvas, td2 td2Var, int i, float f, float f2) {
-        canvas.save();
-        float alpha = td2Var.a() ? td2Var.getAlpha() : 1.0f;
-        canvas.translate(f, f2);
-        td2Var.setInvalidatesParent(true);
-        if (i == 0) {
-            td2Var.B1(alpha, canvas, true);
-        } else if (i == 1) {
-            td2Var.i1(canvas, alpha);
-        } else if (i == 2) {
-            td2Var.R0(alpha, canvas, td2Var.getCurrentPosition() != null && (td2Var.getCurrentPosition().l & 1) == 0);
-        } else if (td2Var.getCurrentPosition() == null || (td2Var.getCurrentPosition().l & 1) != 0) {
-            td2Var.r1(canvas, alpha, null);
-            td2Var.W0(canvas, alpha);
-        }
-        td2Var.setInvalidatesParent(false);
-        canvas.restore();
-    }
-
-    public final void a() {
-        try {
-            GLES20.glDeleteBuffers(2, this.B, 0);
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-        pvb pvbVar = this.E;
-        int i = pvbVar.x;
-        if (i != 0) {
-            try {
-                GLES20.glDeleteProgram(i);
-            } catch (Exception e2) {
-                lf4.g(e2, true);
-            }
-            pvbVar.x = 0;
-        }
-        try {
-            GLES20.glDeleteTextures(1, this.A, 0);
-        } catch (Exception e3) {
-            lf4.g(e3, true);
-        }
-        Runnable runnable = this.f;
-        if (runnable != null) {
-            rvb.b(runnable);
-            this.f = null;
-        }
-    }
-
-    public final void c() {
-        Matrix matrix = this.r;
-        float[] fArr = this.q;
-        matrix.getValues(fArr);
-        float f = fArr[0];
-        float[] fArr2 = this.p;
-        fArr2[0] = f;
-        fArr2[1] = fArr[3];
-        fArr2[2] = fArr[6];
-        fArr2[3] = fArr[1];
-        fArr2[4] = fArr[4];
-        fArr2[5] = fArr[7];
-        fArr2[6] = fArr[2];
-        fArr2[7] = fArr[5];
-        fArr2[8] = fArr[8];
-        this.n = false;
-    }
-
-    public ovb(pvb pvbVar, Matrix matrix, Bitmap bitmap, Runnable runnable, Runnable runnable2) {
-        this.E = pvbVar;
-        this.a = new ArrayList();
-        this.b = -1L;
-        this.c = 0.0f;
-        this.d = true;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = 0.0f;
-        this.k = am.p;
-        this.l = 1.5f;
-        this.m = 1.15f;
-        this.n = true;
-        this.o = false;
-        this.p = new float[9];
-        this.q = new float[9];
-        Matrix matrix2 = new Matrix();
-        this.r = matrix2;
-        this.y = (float) (Math.random() * 2.0d);
-        this.A = new int[1];
-        this.B = new int[2];
-        this.D = true;
-        float[] fArr = {0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f};
-        matrix.mapPoints(fArr);
-        this.i = fArr[0];
-        this.j = fArr[1];
-        this.t = (int) e2f.a(fArr[2], fArr[3], fArr[6], fArr[7]);
-        this.u = (int) e2f.a(fArr[4], fArr[5], fArr[6], fArr[7]);
-        this.o = true;
-        matrix2.set(matrix);
-        c();
-        this.e = runnable;
-        this.f = runnable2;
-        this.l = 4.0f;
-        this.c = -0.1f;
-        this.C = bitmap;
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(15:0|1|(1:3)(1:36)|4|(1:6)|7|(2:9|(8:11|12|(3:14|(1:18)|19)|(1:21)(1:(1:31))|22|23|24|25))|(2:33|(1:35))|12|(0)|(0)(0)|22|23|24|25) */
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0152, code lost:
-    
-        r11 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:29:0x0153, code lost:
-    
-        lf4.g(r11, true);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x010e  */
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0131  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0146  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ovb(pvb pvbVar, View view, float f, Runnable runnable) {
-        float f2;
-        this.E = pvbVar;
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        this.b = -1L;
-        this.c = 0.0f;
-        this.d = true;
-        this.g = 0.0f;
-        this.h = 0.0f;
-        this.i = 0.0f;
-        this.j = 0.0f;
-        this.k = am.p;
-        this.l = 1.5f;
-        this.m = 1.15f;
-        this.n = true;
-        this.o = false;
-        this.p = new float[9];
-        this.q = new float[9];
-        this.r = new Matrix();
-        this.y = (float) (Math.random() * 2.0d);
-        this.A = new int[1];
-        this.B = new int[2];
-        arrayList.add(view);
-        int width = view.getWidth();
-        this.t = width;
-        int height = view.getHeight();
-        this.u = height;
-        this.j = view.getY();
-        this.i = 0.0f;
-        if (view instanceof rg0) {
-            rg0 rg0Var = (rg0) view;
-            int max = Math.max(1, rg0Var.getBoundsRight() - rg0Var.getBoundsLeft());
-            this.t = max;
-            float boundsLeft = rg0Var.getBoundsLeft() + 0.0f;
-            this.i = boundsLeft;
-            f2 = boundsLeft;
-            width = max;
+        if (showAlpha < 1.0f) {
+            int i = (int) (showAlpha * 255.0f);
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), i, 31);
         } else {
-            f2 = 0.0f;
+            canvas2 = canvas;
         }
-        this.f = runnable;
-        this.e = new hub(this, (byte) 4);
-        this.l = 1.5f * f;
-        this.m = 1.15f / (((f - 1.0f) / 3.0f) + 1.0f);
-        this.C = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(this.C);
-        int save = canvas.save();
-        canvas.translate(-f2, 0.0f);
-        boolean z = view instanceof td2;
-        if (z) {
-            ((td2) view).Yc = true;
-        }
-        boolean z2 = view instanceof mm1;
-        if (z2) {
-            mm1 mm1Var = (mm1) view;
-            if (mm1Var.Q()) {
-                canvas.save();
-                canvas.translate(mm1Var.j0 / 2.0f, view.getPaddingTop());
-                mm1Var.E(canvas, true);
-                mm1Var.H(canvas, true);
-                canvas.restore();
-                view.draw(canvas);
-                if (z) {
-                    td2 td2Var = (td2) view;
-                    ImageReceiver avatarImage = td2Var.getAvatarImage();
-                    if (avatarImage != null && avatarImage.R0) {
-                        canvas.save();
-                        canvas.translate(0.0f, -view.getY());
-                        avatarImage.h(canvas, null);
-                        canvas.restore();
-                    }
-                    td2Var.Yc = false;
-                }
-                if (!z) {
-                    canvas.save();
-                    canvas.translate(0.0f, view.getPaddingTop());
-                    ((td2) view).j1(canvas);
-                    canvas.restore();
-                } else if (z2) {
-                    ((mm1) view).G(canvas);
-                }
-                canvas.restoreToCount(save);
-                this.i = view.getX() + this.i;
-            }
-        }
-        if (z) {
-            td2 td2Var2 = (td2) view;
-            if (td2Var2.M0()) {
-                canvas.save();
-                canvas.translate(0.0f, view.getPaddingTop());
-                td2Var2.N0(canvas, true, false);
-                canvas.restore();
-            }
-        }
-        view.draw(canvas);
-        if (z) {
-        }
-        if (!z) {
-        }
-        canvas.restoreToCount(save);
-        this.i = view.getX() + this.i;
+        float M = bm.M(2.0f);
+        float O = bm.O(5.66f);
+        float M2 = M + O + bm.M(15.0f);
+        float f = M2 * 2.0f;
+        float measuredWidth = getMeasuredWidth() - f;
+        float measuredHeight = getMeasuredHeight() - f;
+        RectF rectF = bm.P;
+        float f2 = M2 + measuredWidth;
+        float f3 = M2 + measuredHeight;
+        rectF.set(M2, M2, f2, f3);
+        float M3 = bm.M(12.0f);
+        float min = Math.min(M3, measuredWidth / 2.0f);
+        float f4 = measuredHeight / 2.0f;
+        float min2 = Math.min(M3, f4);
+        this.r.rewind();
+        float f5 = min * 2.0f;
+        float f6 = M2 + f5;
+        float f7 = 2.0f * min2;
+        float f8 = M2 + f7;
+        rectF.set(M2, M2, f6, f8);
+        this.r.arcTo(rectF, 180.0f, 90.0f);
+        float f9 = f2 - f5;
+        rectF.set(f9, M2, f2, f8);
+        this.r.arcTo(rectF, 270.0f, 90.0f);
+        Path path = this.r;
+        Paint paint = this.a;
+        canvas2.drawPath(path, paint);
+        this.r.rewind();
+        float f10 = f3 - f7;
+        rectF.set(M2, f10, f6, f3);
+        this.r.arcTo(rectF, 180.0f, -90.0f);
+        rectF.set(f9, f10, f2, f3);
+        this.r.arcTo(rectF, 90.0f, -90.0f);
+        canvas2.drawPath(this.r, paint);
+        float f11 = M2 + f4;
+        Paint paint2 = this.c;
+        canvas2.drawCircle(M2, f11, O, paint2);
+        Paint paint3 = this.b;
+        canvas2.drawCircle(M2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.drawCircle(f2, f11, O, paint2);
+        canvas2.drawCircle(f2, f11, (O - bm.M(1.0f)) + 1.0f, paint3);
+        canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ov7.d4, 31);
+        float f12 = M2 + min2;
+        float f13 = f3 - min2;
+        canvas.drawLine(M2, f12, M2, f13, paint);
+        canvas.drawLine(f2, f12, f2, f13, paint);
+        Paint paint4 = this.n;
+        canvas.drawCircle(f2, f11, (bm.M(1.0f) + O) - 1.0f, paint4);
+        canvas.drawCircle(M2, f11, (O + bm.M(1.0f)) - 1.0f, paint4);
+        canvas.restoreToCount(saveCount);
     }
 }

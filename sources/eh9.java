@@ -1,38 +1,15 @@
 // default package
 
-import j$.util.Objects;
-import java.util.AbstractMap;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class eh9 extends bu5 {
-    public final /* synthetic */ fh9 c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface eh9 {
+    void S(View view, boolean z);
 
-    public eh9(fh9 fh9Var) {
-        this.c = fh9Var;
-    }
+    boolean c0(int i);
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        fh9 fh9Var = this.c;
-        g5f.j(i, fh9Var.h);
-        Object[] objArr = fh9Var.e;
-        int i2 = i << 1;
-        boolean z = fh9Var.f;
-        Object obj = objArr[i2 + (z ? 1 : 0)];
-        Objects.requireNonNull(obj);
-        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
-        Objects.requireNonNull(obj2);
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
-    }
+    void m(boolean z);
 
-    @Override // vt5
-    public final boolean m() {
-        return true;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.h;
-    }
+    boolean t(int i);
 }

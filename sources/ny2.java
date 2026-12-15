@@ -1,67 +1,16 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.net.Uri;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ny2 implements View.OnClickListener {
-    public final /* synthetic */ ArrayList a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ry2 c;
+public interface ny2 {
+    ry2 build();
 
-    public ny2(ry2 ry2Var, ArrayList arrayList, boolean z) {
-        this.c = ry2Var;
-        this.a = arrayList;
-        this.b = z;
-    }
+    void c(Uri uri);
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        vy2 vy2Var = this.c.a;
-        if (vy2Var.w != null) {
-            int intValue = ((Integer) view.getTag()).intValue();
-            ArrayList arrayList = this.a;
-            if (((Integer) arrayList.get(intValue)).intValue() == 0 || ((Integer) arrayList.get(intValue)).intValue() == 6) {
-                ty2 ty2Var = vy2Var.l;
-                if (ty2Var != null) {
-                    TLRPC.Document document = vy2Var.W;
-                    String str = vy2Var.Y;
-                    boolean z = true;
-                    Object obj = vy2Var.b0;
-                    if (((Integer) arrayList.get(intValue)).intValue() != 0) {
-                        z = false;
-                    }
-                    ty2Var.k(document, str, obj, z, 0, 0);
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 1) {
-                ty2 ty2Var2 = vy2Var.l;
-                if (ty2Var2 != null) {
-                    ty2Var2.Q(vy2Var.a0, vy2Var.i);
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 2) {
-                rx6.d0(vy2Var.r).d(2, vy2Var.b0, vy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 3) {
-                TLRPC.Document document2 = vy2Var.W;
-                Object obj2 = vy2Var.b0;
-                String str2 = vy2Var.Y;
-                ty2 ty2Var3 = vy2Var.l;
-                if (ty2Var3 == null) {
-                    return;
-                } else {
-                    ck.J(vy2Var.w, ty2Var3.a(), new lu((Object) ty2Var3, (Object) document2, obj2, str2, (byte) 8));
-                }
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 4) {
-                rx6.d0(vy2Var.r).d(0, vy2Var.b0, vy2Var.W, (int) (System.currentTimeMillis() / 1000), true);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 5) {
-                vy2Var.l.J(vy2Var.X);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 7) {
-                vy2Var.l.m(vy2Var.W);
-            } else if (((Integer) arrayList.get(intValue)).intValue() == 8) {
-                vy2Var.l.D(vy2Var.W);
-            }
-            vy2Var.d();
-        }
-    }
+    void d(int i);
+
+    void setExtras(Bundle bundle);
 }

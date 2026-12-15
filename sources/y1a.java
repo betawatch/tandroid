@@ -1,114 +1,125 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.StaticLayout;
+import android.os.Bundle;
 import android.view.View;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class y1a extends Drawable {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ Paint c;
-    public final Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class y1a implements pf9, rf9, hm3 {
+    public final /* synthetic */ SaveToGallerySettingsActivity a;
 
-    public y1a(View view, View view2, int i, Paint paint) {
-        this.a = (byte) 1;
-        this.e = view;
-        this.f = view2;
-        this.b = i;
-        this.c = paint;
-        this.d = new RectF();
+    public /* synthetic */ y1a(SaveToGallerySettingsActivity saveToGallerySettingsActivity) {
+        this.a = saveToGallerySettingsActivity;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Paint paint = this.c;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
-        switch (b) {
-            case 0:
-                xb6 xb6Var = (xb6) obj3;
-                if (this.b > 0) {
-                    RectF rectF = am.P;
-                    rectF.set(getBounds());
-                    float f = rectF.left;
-                    CornerPathEffect cornerPathEffect = xb6.w;
-                    rectF.left = f - (am.M(5.0f) / 2.0f);
-                    canvas.save();
-                    canvas.saveLayerAlpha(rectF, this.b, 31);
-                    int[] iArr = (int[]) obj2;
-                    canvas.translate(iArr[0], iArr[1]);
-                    canvas.drawPath(xb6Var, paint);
-                    canvas.clipPath(xb6Var);
-                    ((StaticLayout) obj).draw(canvas);
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                Rect bounds = getBounds();
-                RectF rectF2 = (RectF) obj3;
-                rectF2.set(bounds.left, bounds.top, bounds.right, bounds.bottom);
-                jwb.s((View) obj2, (View) obj, null);
-                float f2 = this.b;
-                if (paint == null) {
-                    paint = jwb.U0("paintChatActionBackground");
-                }
-                canvas.drawRoundRect(rectF2, f2, f2, paint);
-                if (jwb.d1()) {
-                    canvas.drawRoundRect(rectF2, f2, f2, jwb.U0("paintChatActionBackgroundDarken"));
-                    break;
-                }
-                break;
+    @Override // hm3
+    public final boolean G() {
+        return false;
+    }
+
+    @Override // pf9
+    public final void g(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (i == saveToGallerySettingsActivity.e) {
+            saveToGallerySettingsActivity.d0().a = !r9.a;
+            saveToGallerySettingsActivity.e0();
+            saveToGallerySettingsActivity.f0();
+            return;
         }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b = i;
-                break;
+        if (i == saveToGallerySettingsActivity.f) {
+            saveToGallerySettingsActivity.d0().b = !r9.b;
+            saveToGallerySettingsActivity.e0();
+            saveToGallerySettingsActivity.f0();
+            return;
         }
+        if (((a2a) arrayList.get(i)).a != 1) {
+            if (((a2a) arrayList.get(i)).a == 2) {
+                Bundle bundle = new Bundle();
+                bundle.putLong("dialog_id", ((a2a) arrayList.get(i)).c.d);
+                bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+                saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle));
+                return;
+            }
+            if (((a2a) arrayList.get(i)).a == 4) {
+                de deVar = dk.L(saveToGallerySettingsActivity.getParentActivity(), fi6.M0(2131747555, null), fi6.M0(2131747556, null), fi6.M0(2131751557, null), new fv9(saveToGallerySettingsActivity, (byte) 9), null).a;
+                deVar.show();
+                deVar.i();
+                return;
+            }
+            return;
+        }
+        Bundle bundle2 = new Bundle();
+        bundle2.putBoolean("onlySelect", true);
+        bundle2.putBoolean("checkCanWrite", false);
+        int i2 = saveToGallerySettingsActivity.a;
+        if (i2 == 2) {
+            bundle2.putInt("dialogsType", 6);
+        } else if (i2 == 4) {
+            bundle2.putInt("dialogsType", 5);
+        } else {
+            bundle2.putInt("dialogsType", 4);
+        }
+        bundle2.putBoolean("allowGlobalSearch", false);
+        nm3 nm3Var = new nm3(bundle2);
+        nm3Var.E2 = new y1a(saveToGallerySettingsActivity);
+        saveToGallerySettingsActivity.presentFragment(nm3Var);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
+    @Override // hm3
+    public final boolean r(nm3 nm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, s9c s9cVar) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", ((vl7) arrayList.get(0)).a);
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        bundle.putInt(TeXSymbolParser.TYPE_ATTR, saveToGallerySettingsActivity.a);
+        saveToGallerySettingsActivity.presentFragment(new SaveToGallerySettingsActivity(bundle), true);
+        return true;
     }
 
-    public y1a(xb6 xb6Var, int[] iArr, Paint paint, StaticLayout staticLayout) {
-        this.a = (byte) 0;
-        this.d = xb6Var;
-        this.e = iArr;
-        this.c = paint;
-        this.f = staticLayout;
-        this.b = ru7.d4;
+    @Override // hm3
+    public final boolean u(nm3 nm3Var) {
+        return false;
     }
 
-    private final void a(int i) {
+    @Override // pf9
+    public final boolean z(View view) {
+        return false;
     }
 
-    private final void b(ColorFilter colorFilter) {
+    @Override // rf9
+    public final void e() {
     }
 
-    private final void c(ColorFilter colorFilter) {
+    @Override // rf9
+    public final void h(float f) {
+    }
+
+    @Override // pf9
+    public final void l(View view, float f, float f2) {
+    }
+
+    @Override // rf9
+    public final boolean g(float f, float f2, int i, View view) {
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.a;
+        ArrayList arrayList = saveToGallerySettingsActivity.s;
+        if (((a2a) arrayList.get(i)).a != 2) {
+            return false;
+        }
+        c2a c2aVar = ((a2a) arrayList.get(i)).c;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(saveToGallerySettingsActivity.getParentActivity(), null);
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_customize, fi6.M0(2131751239, null), false, null);
+        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_delete, fi6.M0(2131751501, null), false, null);
+        int i2 = vxb.j7;
+        c2.d(vxb.v0(null, i2, false), vxb.v0(null, i2, false));
+        o8 N = dk.N(saveToGallerySettingsActivity, actionBarPopupWindow$ActionBarPopupWindowLayout, view, f, f2);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setParentWindow(N);
+        c.setOnClickListener(new ue((Object) saveToGallerySettingsActivity, (Object) N, i, (byte) 14));
+        c2.setOnClickListener(new rx4(saveToGallerySettingsActivity, N, c2aVar, (byte) 20));
+        return true;
     }
 }

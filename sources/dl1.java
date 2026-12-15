@@ -1,37 +1,6 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dl1 extends jr5 {
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final String[] e;
-    public final jr5[] f;
-
-    public dl1(String str, boolean z, boolean z2, String[] strArr, jr5[] jr5VarArr) {
-        super("CTOC");
-        this.b = str;
-        this.c = z;
-        this.d = z2;
-        this.e = strArr;
-        this.f = jr5VarArr;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || dl1.class != obj.getClass()) {
-            return false;
-        }
-        dl1 dl1Var = (dl1) obj;
-        return this.c == dl1Var.c && this.d == dl1Var.d && this.b.equals(dl1Var.b) && Arrays.equals(this.e, dl1Var.e) && Arrays.equals(this.f, dl1Var.f);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((((527 + (this.c ? 1 : 0)) * 31) + (this.d ? 1 : 0)) * 31);
-    }
+public interface dl1 extends fm7 {
 }

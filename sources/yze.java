@@ -1,36 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yze extends rfe {
-    private static final yze zzb;
-    private int zzd;
-    private int zze;
-
-    static {
-        yze yzeVar = new yze();
-        zzb = yzeVar;
-        rfe.k(yze.class, yzeVar);
-    }
-
-    @Override // rfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class yze {
+    public static Object a(Parcel parcel, Parcelable.Creator creator) {
+        if (parcel.readInt() != 0) {
+            return creator.createFromParcel(parcel);
         }
-        if (i2 == 2) {
-            return new ioe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", n4e.g});
-        }
-        if (i2 == 3) {
-            return new yze();
-        }
-        if (i2 == 4) {
-            return new t2e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return null;
     }
 }

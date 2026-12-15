@@ -1,29 +1,37 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
-import java.util.ArrayList;
-import java.util.function.Consumer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class nf7 implements Consumer {
-    public final /* synthetic */ li7 a;
-    public final /* synthetic */ long b;
+public final /* synthetic */ class nf7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ij7 b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ nf7(li7 li7Var, long j) {
-        this.a = li7Var;
-        this.b = j;
+    public /* synthetic */ nf7(ij7 ij7Var, TLRPC.TL_error tL_error, long j, byte b) {
+        this.a = b;
+        this.b = ij7Var;
+        this.c = tL_error;
+        this.d = j;
     }
 
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        li7 li7Var = this.a;
-        li7Var.getClass();
-        am.f3(new ed7(li7Var, (ArrayList) obj, this.b, (byte) 2));
-    }
-
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.d;
+        TLRPC.TL_error tL_error = this.c;
+        ij7 ij7Var = this.b;
+        switch (b) {
+            case 0:
+                ij7Var.D(j, tL_error.text);
+                ov7.f(ij7Var.currentAccount).k(ov7.J5, Long.valueOf(j));
+                break;
+            default:
+                ij7Var.D(j, tL_error.text);
+                ij7Var.n1.remove(Long.valueOf(j));
+                break;
+        }
     }
 }

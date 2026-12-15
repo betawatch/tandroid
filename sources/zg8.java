@@ -1,49 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.animation.AnimatorSet;
+import android.view.View;
 import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class zg8 extends FrameLayout {
-    private Path a;
-    public final float[] b;
-    public final RectF c;
-    public final Paint d;
+    public TextView a;
+    public TextView b;
+    public bh8 c;
+    public AnimatorSet d;
+    public dd7 e;
 
-    public zg8(Context context) {
-        super(context);
-        this.a = new Path();
-        this.b = new float[8];
-        this.c = new RectF();
-        this.d = new Paint(1);
+    public final void a(String str, int i, float f) {
+        TextView textView = this.a;
+        TextView textView2 = this.b;
+        AnimatorSet animatorSet = this.d;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.d = null;
+        }
+        bm.r(this.e);
+        textView2.setTag(null);
+        textView.setText(str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase());
+        if (f > 0.0f) {
+            textView2.setText("+" + ((int) f));
+        } else {
+            textView2.setText(String.valueOf((int) f));
+        }
+        textView2.setAlpha(0.0f);
+        textView.setAlpha(1.0f);
+        bh8 bh8Var = this.c;
+        bh8Var.h = i;
+        bh8Var.n = (byte) 100;
+        bh8Var.a((int) f, false);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(40.0f), TLObject.FLAG_30));
+    }
+
+    public void setSeekBarDelegate(ah8 ah8Var) {
+        this.c.setDelegate(new me8((Object) this, (Object) ah8Var, (byte) 2));
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.c;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        float[] fArr = this.b;
-        fArr[3] = 0.0f;
-        fArr[2] = 0.0f;
-        fArr[1] = 0.0f;
-        fArr[0] = 0.0f;
-        float M = am.M(4.0f);
-        fArr[7] = M;
-        fArr[6] = M;
-        fArr[5] = M;
-        fArr[4] = M;
-        this.a.reset();
-        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
-        this.a.close();
-        Paint paint = this.d;
-        paint.setColor(2130706432);
-        canvas.drawPath(this.a, paint);
+    public void setTag(Object obj) {
+        super.setTag(obj);
+        this.c.setTag(obj);
     }
 }

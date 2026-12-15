@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class epe implements fy7 {
-    public static final epe a = new epe();
-
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class epe {
+    public static nme a(int i) {
+        if (i == 0) {
+            return nme.b;
         }
-        throw null;
+        if (i == 1) {
+            return nme.c;
+        }
+        if (i == 2) {
+            return nme.d;
+        }
+        if (i == 3) {
+            return nme.e;
+        }
+        if (i != 4) {
+            return null;
+        }
+        return nme.f;
     }
 }

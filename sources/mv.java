@@ -1,107 +1,33 @@
 // default package
 
-import android.view.TextureView;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.ui.j;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mv implements d7d {
-    public final /* synthetic */ j a;
+public final class mv extends View {
+    public final RectF a;
 
-    public mv(j jVar) {
-        this.a = jVar;
+    public mv(Activity activity) {
+        super(activity);
+        this.a = new RectF();
+        setImportantForAccessibility(2);
     }
 
-    @Override // d7d
-    public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
-        j jVar = this.a;
-        o oVar = jVar.y;
-        if (z) {
-            oVar.S.addView(oVar.R, b1f.c(-1.0f, -1));
-            oVar.S.setVisibility(0);
-            oVar.S.a(f, i);
-            oVar.G0 = jVar.b;
-            oVar.Q.addView(view, b1f.c(-1.0f, -1));
-            oVar.Q.setVisibility(0);
-        } else {
-            oVar.S.removeView(oVar.R);
-            oVar.G0 = null;
-            oVar.S.setVisibility(8);
-            oVar.Q.setVisibility(4);
-        }
-        return oVar.R;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth() / 3;
+        float M = bm.M(10.0f);
+        RectF rectF = this.a;
+        rectF.set(measuredWidth, bm.M(8.0f), measuredWidth << 1, M);
+        canvas.drawRoundRect(rectF, bm.M(1.0f), bm.M(1.0f), o.t1);
     }
 
-    @Override // d7d
-    public final void d(float f) {
-        this.a.y.S.a(f, 0);
-    }
-
-    @Override // d7d
-    public final void e() {
-        this.a.a.setVisibility(0);
-        this.a.b.setVisibility(4);
-        this.a.b.g(null, null, null, null, false);
-        HashMap hashMap = new HashMap();
-        hashMap.put("Referer", a.b.getPackageName());
-        j jVar = this.a;
-        jVar.a.loadUrl(jVar.w.url, hashMap);
-    }
-
-    @Override // d7d
-    public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
-        return null;
-    }
-
-    @Override // d7d
-    public final void g(g7d g7dVar, boolean z) {
-        o oVar = this.a.y;
-        if (!z) {
-            if (oVar.F0 == g7dVar) {
-                oVar.F0 = null;
-            }
-            try {
-                oVar.M.getWindow().clearFlags(128);
-                return;
-            } catch (Exception e) {
-                lf4.g(e, true);
-                return;
-            }
-        }
-        g7d g7dVar2 = oVar.F0;
-        if (g7dVar2 != null && g7dVar2 != g7dVar) {
-            g7dVar2.a.f0();
-            g7dVar2.n();
-            g7dVar2.g0.d(true, true);
-        }
-        oVar.F0 = g7dVar;
-        try {
-            oVar.M.getWindow().addFlags(128);
-        } catch (Exception e2) {
-            lf4.g(e2, true);
-        }
-    }
-
-    @Override // d7d
-    public final ViewGroup h() {
-        return null;
-    }
-
-    @Override // d7d
-    public final boolean i() {
-        return false;
-    }
-
-    @Override // d7d
-    public final void c() {
-    }
-
-    @Override // d7d
-    public final void a(boolean z, z6d z6dVar, float f, boolean z2) {
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(18.0f));
     }
 }

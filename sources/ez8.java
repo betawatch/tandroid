@@ -1,96 +1,24 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ez8 implements ewb {
-    public final /* synthetic */ ProfileActivity a;
+public final class ez8 extends h29 {
+    public final /* synthetic */ ProfileActivity t1;
 
-    public ez8(ProfileActivity profileActivity) {
-        this.a = profileActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ez8(ProfileActivity profileActivity, Context context, long j, a aVar, uy8 uy8Var, dz8 dz8Var, d29 d29Var, y19 y19Var) {
+        super(context, j, aVar, uy8Var, dz8Var, d29Var, y19Var);
+        this.t1 = profileActivity;
     }
 
-    @Override // ewb
-    public final boolean b() {
-        ewb ewbVar = this.a.A0;
-        return ewbVar != null ? ewbVar.b() : jwb.I.o();
-    }
-
-    @Override // ewb
-    public final void c(float f, float f2, int i, int i2) {
-        ewb ewbVar = this.a.A0;
-        if (ewbVar != null) {
-            ewbVar.c(f, f2, i, i2);
-        } else {
-            jwb.q(f, f2, i, i2);
-        }
-    }
-
-    @Override // ewb
-    public final ColorFilter d() {
-        ewb ewbVar = this.a.A0;
-        return ewbVar != null ? ewbVar.d() : jwb.v3;
-    }
-
-    @Override // ewb
-    public final Paint e(String str) {
-        ProfileActivity profileActivity = this.a;
-        Paint paint = profileActivity.N5;
-        if (profileActivity.K5 <= 0.0f || !"paintDivider".equals(str)) {
-            ewb ewbVar = profileActivity.A0;
-            return ewbVar != null ? ewbVar.e(str) : jwb.U0(str);
-        }
-        paint.setColor(profileActivity.j2(jwb.d7));
-        return paint;
-    }
-
-    @Override // ewb
-    public final boolean f() {
-        return uma.C0;
-    }
-
-    @Override // ewb
-    public final int g(int i) {
-        return j(i);
-    }
-
-    @Override // ewb
-    public final Drawable getDrawable(String str) {
-        ewb ewbVar = this.a.A0;
-        if (ewbVar != null) {
-            return ewbVar.getDrawable(str);
-        }
-        return null;
-    }
-
-    @Override // ewb
-    public final boolean h() {
-        ewb ewbVar = this.a.A0;
-        return ewbVar != null && ewbVar.h();
-    }
-
-    @Override // ewb
-    public final ewb i() {
-        return this.a.A0;
-    }
-
-    @Override // ewb
-    public final int j(int i) {
-        RectF rectF = ProfileActivity.s7;
-        return this.a.j2(i);
-    }
-
-    @Override // ewb
-    public final int l(int i) {
-        return j(i);
-    }
-
-    @Override // ewb
-    public final void k(int i, int i2) {
+    @Override // h29
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.t1;
+        profileActivity.t5 = f;
+        profileActivity.O1();
     }
 }

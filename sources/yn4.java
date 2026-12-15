@@ -1,192 +1,97 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorSpace;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final class yn4 {
-    public final Context a;
-    public final un4 b;
-    public final un4 c;
-    public final WindowManager e;
-    public final View f;
-    public final WindowManager.LayoutParams g;
-    public ValueAnimator i;
-    public int j;
-    public int k;
-    public int l;
-    public float m;
-    public int n;
-    public RadialGradient r;
-    public final Paint s;
-    public final ArrayList d = new ArrayList();
-    public float h = 0.0f;
-    public float o = 0.75f;
-    public float p = 1.0f;
-    public final Matrix q = new Matrix();
+    public final uj0 a;
+    public final yj0 b;
+    public vj0 c;
+    public final int d;
 
-    public yn4(Context context, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
-        Paint paint = new Paint(1);
-        this.s = paint;
-        this.a = context;
-        this.e = windowManager;
-        this.f = view;
-        this.g = layoutParams;
-        this.b = new un4(this, context, (byte) 0);
-        this.c = new un4(this, context, (byte) 1);
-        paint.setAlpha(0);
+    public yn4(wj0 wj0Var, yj0 yj0Var, long j, long j2, long j3, long j4, long j5, int i) {
+        this.b = yj0Var;
+        this.d = i;
+        this.a = new uj0(wj0Var, j, j2, j3, j4, j5);
     }
 
-    public static int f(float f) {
-        return f < 0.5f ? vo2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1) : vo2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
+    public static int b(int i, byte[] bArr) {
+        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
     }
 
-    public final void a(xn4 xn4Var) {
-        xn4Var.setInvert(this.h);
-        this.d.add(xn4Var);
+    public static int c(yd3 yd3Var, long j, e31 e31Var) {
+        if (j == yd3Var.d) {
+            return 0;
+        }
+        e31Var.a = j;
+        return 1;
     }
 
-    public final void b(Canvas canvas, boolean z) {
-        if (this.r != null) {
-            g();
-            this.r.setLocalMatrix(this.q);
-            Paint paint = this.s;
-            if (z) {
-                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
-                return;
-            }
-            RectF rectF = am.P;
-            un4 un4Var = this.c;
-            rectF.set(0.0f, 0.0f, un4Var.getMeasuredWidth(), un4Var.getMeasuredHeight());
-            canvas.drawRoundRect(rectF, am.M(12.0f) - 2, am.M(12.0f) - 2, paint);
-        }
-    }
-
-    public final void c(ajb ajbVar) {
-        h(this.p);
-        e(1.0f, 320L, ajbVar);
-    }
-
-    public final void d() {
-        h(-1.0f);
-        e(0.0f, 240L, null);
-    }
-
-    public final void e(float f, long j, Runnable runnable) {
-        ValueAnimator valueAnimator = this.i;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.i = null;
-        }
-        if (j <= 0) {
-            this.h = f;
-            i();
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.i = ofFloat;
-        ofFloat.addUpdateListener(new wc4((Object) this, (byte) 7));
-        this.i.addListener(new vn4(this, f, runnable, (byte) 0));
-        this.i.setDuration(j);
-        this.i.setInterpolator(r63.i);
-        this.i.start();
-    }
-
-    public final void g() {
-        RadialGradient radialGradient;
-        int i = this.l;
-        int i2 = this.n;
-        un4 un4Var = this.b;
-        if (i == i2 && this.j == un4Var.getMeasuredWidth() && this.k == un4Var.getMeasuredHeight() && Math.abs(this.m - this.h) <= 0.005f) {
-            return;
-        }
-        this.l = this.n;
-        this.j = un4Var.getMeasuredWidth();
-        int measuredHeight = un4Var.getMeasuredHeight();
-        this.k = measuredHeight;
-        this.m = this.h;
-        if (this.j <= 0 || measuredHeight <= 0) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 29) {
-            float f = this.j * 0.5f;
-            float f2 = this.k * 0.4f;
-            float min = (2.0f - this.h) * (Math.min(r1, r11) / 2.0f) * 1.35f;
-            ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
-            long[] jArr = {Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()};
-            float[] fArr = {am.U1(0.9f, 0.22f, this.h), 1.0f};
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            radialGradient = em1.b(f, f2, min, jArr, fArr);
-            this.r = radialGradient;
-        } else {
-            RadialGradient radialGradient2 = new RadialGradient(this.j * 0.5f, this.k * 0.4f, (2.0f - this.h) * (Math.min(r1, r11) / 2.0f) * 1.35f, new int[]{vo2.o(this.n, 0), this.n}, new float[]{am.U1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
-            this.r = radialGradient2;
-            radialGradient = radialGradient2;
-        }
-        this.s.setShader(radialGradient);
-        un4Var.invalidate();
-        this.c.invalidate();
-    }
-
-    public final void h(float f) {
-        Window window;
-        WindowManager.LayoutParams layoutParams;
-        View view = this.f;
-        if (view != null && (layoutParams = this.g) != null) {
-            layoutParams.screenBrightness = f;
-            WindowManager windowManager = this.e;
-            if (windowManager != null) {
-                windowManager.updateViewLayout(view, layoutParams);
-                return;
-            }
-            return;
-        }
-        Activity X = am.X(this.a);
-        if (X == null) {
-            X = LaunchActivity.I1;
-        }
-        if (X == null || X.isFinishing() || (window = X.getWindow()) == null) {
-            return;
-        }
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.screenBrightness = f;
-        window.setAttributes(attributes);
-    }
-
-    public final void i() {
-        int i = 0;
+    public final int a(yd3 yd3Var, e31 e31Var) {
+        boolean z;
         while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                this.s.setAlpha((int) (this.p * 255.0f * this.h));
-                this.b.invalidate();
-                this.c.invalidate();
-                return;
+            vj0 vj0Var = this.c;
+            vj0Var.getClass();
+            long j = vj0Var.f;
+            long j2 = vj0Var.g;
+            long j3 = vj0Var.h;
+            long j4 = j2 - j;
+            long j5 = this.d;
+            yj0 yj0Var = this.b;
+            if (j4 <= j5) {
+                this.c = null;
+                yj0Var.d();
+                return c(yd3Var, j, e31Var);
             }
-            ((xn4) arrayList.get(i)).setInvert(this.h);
-            ((xn4) arrayList.get(i)).invalidate();
-            i++;
+            long j6 = j3 - yd3Var.d;
+            if (j6 < 0 || j6 > 262144) {
+                z = false;
+            } else {
+                yd3Var.l((int) j6, false);
+                z = true;
+            }
+            if (!z) {
+                return c(yd3Var, j3, e31Var);
+            }
+            yd3Var.f = 0;
+            xj0 b = yj0Var.b(yd3Var, vj0Var.b);
+            int i = b.a;
+            long j7 = b.b;
+            long j8 = b.c;
+            if (i == -3) {
+                this.c = null;
+                yj0Var.d();
+                return c(yd3Var, j3, e31Var);
+            }
+            if (i == -2) {
+                vj0Var.d = j7;
+                vj0Var.f = j8;
+                vj0Var.h = vj0.a(vj0Var.b, j7, vj0Var.e, j8, vj0Var.g, vj0Var.c);
+            } else {
+                if (i != -1) {
+                    if (i != 0) {
+                        irb.b("Invalid case");
+                        return 0;
+                    }
+                    long j9 = j8 - yd3Var.d;
+                    if (j9 >= 0 && j9 <= 262144) {
+                        yd3Var.l((int) j9, false);
+                    }
+                    this.c = null;
+                    yj0Var.d();
+                    return c(yd3Var, j8, e31Var);
+                }
+                vj0Var.e = j7;
+                vj0Var.g = j8;
+                vj0Var.h = vj0.a(vj0Var.b, vj0Var.d, j7, vj0Var.f, j8, vj0Var.c);
+            }
+        }
+    }
+
+    public final void d(long j) {
+        vj0 vj0Var = this.c;
+        if (vj0Var == null || vj0Var.a != j) {
+            uj0 uj0Var = this.a;
+            this.c = new vj0(j, uj0Var.a.d(j), uj0Var.c, uj0Var.d, uj0Var.e, uj0Var.f);
         }
     }
 }

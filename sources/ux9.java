@@ -1,36 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class ux9 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
+    public final vx9 a;
+    public final int b;
+    public final float c;
 
-    public final void a(int i, int i2) {
-        this.c = i;
-        this.d = i2;
-        this.h = true;
-        if (this.g) {
-            if (i2 != Integer.MIN_VALUE) {
-                this.a = i2;
-            }
-            if (i != Integer.MIN_VALUE) {
-                this.b = i;
-                return;
-            }
-            return;
-        }
-        if (i != Integer.MIN_VALUE) {
-            this.a = i;
-        }
-        if (i2 != Integer.MIN_VALUE) {
-            this.b = i2;
-        }
+    public ux9(vx9 vx9Var, vx9 vx9Var2, int i, float f) {
+        this.a = vx9Var;
+        this.b = i;
+        this.c = f;
     }
 }

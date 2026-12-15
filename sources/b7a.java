@@ -1,64 +1,49 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class b7a extends z6a {
-    public final op9 j;
-    public final op9 k;
-    public final long l;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class b7a extends FrameLayout {
+    private final Path a;
+    public final /* synthetic */ d7a b;
 
-    public b7a(la9 la9Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, op9 op9Var, op9 op9Var2, long j7, long j8) {
-        super(la9Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = op9Var;
-        this.k = op9Var2;
-        this.l = j4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b7a(d7a d7aVar, Activity activity) {
+        super(activity);
+        this.b = d7aVar;
+        this.a = new Path();
     }
 
-    @Override // e7a
-    public final e7a a() {
-        return new b7a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
-    }
-
-    @Override // e7a
-    public final la9 b(rj9 rj9Var) {
-        op9 op9Var = this.j;
-        if (op9Var == null) {
-            return this.a;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        d7a d7aVar = this.b;
+        RectF rectF = d7aVar.S;
+        if (view == d7aVar.O || view == d7aVar.y) {
+            canvas.save();
+            canvas.clipRect(0.0f, bm.U1(d7aVar.U, 0.0f, d7aVar.s), getWidth(), bm.U1(d7aVar.V, getHeight(), d7aVar.s));
+            boolean drawChild = super.drawChild(canvas, view, j);
+            canvas.restore();
+            return drawChild;
         }
-        sr4 sr4Var = rj9Var.a;
-        return new la9(0L, -1L, op9Var.f(sr4Var.k, 0L, 0L, sr4Var.a));
-    }
-
-    @Override // z6a
-    public final long e(long j) {
-        if (this.f != null) {
-            return r0.size();
+        if (view != d7aVar.Q) {
+            return super.drawChild(canvas, view, j);
         }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = dj0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
-    }
-
-    @Override // z6a
-    public final la9 i(pj9 pj9Var, long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((c7a) arrayList.get((int) j2)).a : j2 * this.e;
-        sr4 sr4Var = pj9Var.a;
-        return new la9(0L, -1L, this.k.f(sr4Var.k, j, j3, sr4Var.a));
+        canvas.save();
+        this.a.rewind();
+        this.a.addCircle(rectF.centerX() + d7aVar.O.getX(), rectF.centerY() + d7aVar.O.getY(), rectF.width() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.a);
+        canvas.clipRect(0.0f, bm.U1(d7aVar.U, 0.0f, d7aVar.s), getWidth(), bm.U1(d7aVar.V, getHeight(), d7aVar.s));
+        canvas.translate(-d7aVar.Q.getX(), -d7aVar.Q.getY());
+        canvas.translate(d7aVar.O.getX() + rectF.left, d7aVar.O.getY() + rectF.top);
+        canvas.scale(rectF.width() / d7aVar.Q.getMeasuredWidth(), rectF.height() / d7aVar.Q.getMeasuredHeight(), d7aVar.Q.getX(), d7aVar.Q.getY());
+        boolean drawChild2 = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild2;
     }
 }

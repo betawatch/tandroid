@@ -1,38 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum q4c extends a5c {
+public enum q4c extends t6c {
     public q4c() {
-        super("BeforeDoctypeSystemIdentifier", 61);
+        super("ScriptDataEscapeStartDash", 20);
     }
 
-    @Override // a5c
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        char d = rl1Var.d();
-        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
-            return;
-        }
-        if (d == '\"') {
-            k2cVar.c = a5c.A0;
-            return;
-        }
-        if (d == '\'') {
-            k2cVar.c = a5c.B0;
-            return;
-        }
-        v2c v2cVar = a5c.a;
-        if (d == '>') {
-            k2cVar.m(this);
-            k2cVar.j();
-            k2cVar.c = v2cVar;
-        } else if (d != 65535) {
-            k2cVar.m(this);
-            k2cVar.c = a5c.D0;
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        if (!ul1Var.m('-')) {
+            d4cVar.c = t6c.f;
         } else {
-            k2cVar.l(this);
-            k2cVar.j();
-            k2cVar.c = v2cVar;
+            d4cVar.f('-');
+            d4cVar.a(t6c.N);
         }
     }
 }

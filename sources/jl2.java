@@ -1,248 +1,188 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class jl2 implements ez6, dz6 {
-    public final ez6 a;
-    public dz6 b;
-    public il2[] c = new il2[0];
-    public long d;
-    public boolean e;
-    public boolean f;
-    public long h;
-    public long n;
-    public long r;
-    public ll2 s;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-    public jl2(ez6 ez6Var, boolean z, long j, long j2, int i) {
-        this.a = ez6Var;
-        this.d = z ? j : -9223372036854775807L;
-        this.h = -9223372036854775807L;
-        this.n = j;
-        this.r = j2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class jl2 extends vy0 {
+    public final Drawable h1;
+    public final ArrayList i1;
+    public final gl2 j1;
+    public final il2 k1;
+    public final boolean l1;
+    public int m1;
+    public final int[] n1;
+    public final byte o1;
+    public int p1;
+    public boolean q1;
+    public tg1 r1;
+    public int s1;
+    public int t1;
+    public int u1;
+
+    public jl2(Activity activity, TLRPC.Chat chat) {
+        super(1, (rxb) null, (Context) activity, false);
+        ArrayList arrayList = new ArrayList();
+        this.i1 = arrayList;
+        int i = 2;
+        this.n1 = new int[2];
+        this.l1 = true;
+        this.u0 = false;
+        TLRPC.ChatFull N0 = ij7.s1(this.a).N0(chat.id);
+        int i2 = N0 != null ? N0.ttl_period : 0;
+        if (i2 == 0) {
+            this.o1 = (byte) 0;
+            this.p1 = 0;
+            i = 0;
+        } else if (i2 == 86400) {
+            this.o1 = (byte) 1;
+            this.p1 = 1;
+            i = 1;
+        } else if (i2 == 604800) {
+            this.o1 = (byte) 2;
+            this.p1 = 2;
+        } else {
+            i = 3;
+            this.o1 = (byte) 3;
+            this.p1 = 3;
+        }
+        Drawable mutate = activity.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        this.h1 = mutate;
+        int i3 = vxb.b5;
+        mutate.setColorFilter(new PorterDuffColorFilter(vxb.u0(i3, this.H0), PorterDuff.Mode.MULTIPLY));
+        fl2 fl2Var = new fl2(this, activity);
+        fl2Var.setFillViewport(true);
+        fl2Var.setWillNotDraw(false);
+        fl2Var.setClipToPadding(false);
+        int i4 = this.s0;
+        fl2Var.setPadding(i4, 0, i4, 0);
+        this.b = fl2Var;
+        gl2 gl2Var = new gl2(this, activity);
+        this.j1 = gl2Var;
+        gl2Var.setOrientation(1);
+        fl2Var.addView(gl2Var, x2f.x(-1, -2, 80));
+        this.N = gl2Var;
+        wkc.h(this.a).e();
+        ij7.s1(this.a);
+        db9 db9Var = new db9(activity);
+        db9Var.setAutoRepeat(false);
+        db9Var.f(R.raw.utyan_private, ov7.E1, ov7.E1, null);
+        db9Var.setPadding(0, bm.M(20.0f), 0, 0);
+        db9Var.d();
+        gl2Var.addView(db9Var, x2f.t(ov7.p2, ov7.p2, 49, 17, 0, 17, 0));
+        TextView textView = new TextView(activity);
+        zs8.w(textView, 1, 24.0f);
+        zs8.y(textView, vxb.d5, null, null, 2131753855);
+        gl2Var.addView(textView, x2f.t(-2, -2, 49, 17, 18, 17, 0));
+        TextView textView2 = new TextView(activity);
+        textView2.setTextSize(1, 14.0f);
+        xyb.X(textView2, vxb.l5, null);
+        textView2.setGravity(1);
+        if (!bf2.T(chat) || chat.megagroup) {
+            textView2.setText(fi6.M0(2131753856, null));
+        } else {
+            textView2.setText(fi6.M0(2131753857, null));
+        }
+        gl2Var.addView(textView2, x2f.t(-2, -2, 49, 30, 22, 30, 20));
+        mwa mwaVar = new mwa(activity, null);
+        mwaVar.setCallback(new hl2(this, fl2Var));
+        mwaVar.b(i, null, fi6.M0(2131753835, null), fi6.M0(2131753865, null), fi6.M0(2131753864, null), fi6.M0(2131753866, null));
+        gl2Var.addView(mwaVar, x2f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
+        FrameLayout frameLayout = new FrameLayout(activity);
+        lp2 lp2Var = new lp2(new ColorDrawable(vxb.u0(vxb.U6, this.H0)), vxb.W0(activity, R.drawable.greydivider_bottom, vxb.V6));
+        lp2Var.x = true;
+        frameLayout.setBackgroundDrawable(lp2Var);
+        arrayList.add(lp2Var);
+        gl2Var.addView(frameLayout, x2f.o(-1, -2));
+        fvb fvbVar = new fvb(activity, null);
+        fvbVar.setText(fi6.M0(2131753838, null));
+        frameLayout.addView(fvbVar);
+        il2 il2Var = new il2(activity);
+        this.k1 = il2Var;
+        xyb.h(i3, null, il2Var);
+        il2Var.setText(fi6.M0(2131753831, null));
+        il2Var.a.setOnClickListener(new x81(this, (byte) 16));
+        frameLayout.addView(il2Var);
+        z0(false);
     }
 
-    @Override // dz6
-    public final void a(ez6 ez6Var) {
-        if (this.s != null) {
-            return;
-        }
-        dz6 dz6Var = this.b;
-        dz6Var.getClass();
-        dz6Var.a(this);
+    @Override // vy0
+    public final boolean A() {
+        return false;
     }
 
-    public final boolean b() {
-        return (this.d == -9223372036854775807L || this.e) ? false : true;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:32:0x007c, code lost:
-    
-        if (r4 == false) goto L34;
-     */
-    @Override // ez6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long c(m94[] m94VarArr, boolean[] zArr, o0a[] o0aVarArr, boolean[] zArr2, long j) {
-        boolean z;
-        m94 m94Var;
-        this.c = new il2[o0aVarArr.length];
-        o0a[] o0aVarArr2 = new o0a[o0aVarArr.length];
-        int i = 0;
-        while (true) {
-            o0a o0aVar = null;
-            if (i >= o0aVarArr.length) {
-                break;
-            }
-            il2[] il2VarArr = this.c;
-            il2 il2Var = (il2) o0aVarArr[i];
-            il2VarArr[i] = il2Var;
-            if (il2Var != null) {
-                o0aVar = il2Var.a;
-            }
-            o0aVarArr2[i] = o0aVar;
-            i++;
-        }
-        long c = this.a.c(m94VarArr, zArr, o0aVarArr2, zArr2, j);
-        long j2 = this.r;
-        long max = Math.max(c, j);
-        if (j2 != Long.MIN_VALUE) {
-            max = Math.min(max, j2);
-        }
-        int i2 = 0;
-        boolean z2 = false;
-        while (true) {
-            boolean z3 = true;
-            if (i2 >= o0aVarArr.length) {
-                break;
-            }
-            o0a o0aVar2 = o0aVarArr2[i2];
-            il2[] il2VarArr2 = this.c;
-            if (o0aVar2 == null) {
-                il2VarArr2[i2] = null;
-            } else {
-                il2 il2Var2 = il2VarArr2[i2];
-                if (il2Var2 == null || il2Var2.a != o0aVar2) {
-                    if (b()) {
-                        if (c < j) {
-                            z = true;
-                        } else if (c == 0 || (m94Var = m94VarArr[i2]) == null) {
-                            z = false;
-                        } else {
-                            sr4 n = m94Var.n();
-                            z = !tl7.a(n.t, n.l);
-                        }
+    @Override // vy0
+    public final void l0() {
+        ArrayList arrayList = this.i1;
+        try {
+            super.l0();
+            int u0 = vxb.u0(vxb.U6, this.H0);
+            int u02 = vxb.u0(vxb.V6, this.H0);
+            if (u0 != this.t1 || u02 != this.u1) {
+                this.t1 = u0;
+                this.u1 = u02;
+                for (int i = 0; i < arrayList.size(); i++) {
+                    lp2 lp2Var = (lp2) arrayList.get(i);
+                    vxb.z1(lp2Var, u0, false);
+                    if (lp2Var.b != null) {
+                        vxb.z1(lp2Var, u02, true);
                     }
-                    z3 = false;
-                    il2[] il2VarArr3 = this.c;
-                    o0a o0aVar3 = o0aVarArr2[i2];
-                    o0aVar3.getClass();
-                    il2VarArr3[i2] = new il2(this, o0aVar3, z3);
-                    z2 |= z3;
+                    lp2Var.invalidateSelf();
                 }
             }
-            o0aVarArr[i2] = this.c[i2];
-            i2++;
+            int u03 = vxb.u0(vxb.b5, this.H0);
+            Drawable drawable = this.h1;
+            if (drawable == null || u03 == this.s1) {
+                return;
+            }
+            this.s1 = u03;
+            drawable.setColorFilter(new PorterDuffColorFilter(u03, PorterDuff.Mode.MULTIPLY));
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        this.d = z2 ? max : -9223372036854775807L;
-        if (this.f) {
-            this.e = true;
-        }
-        return max;
     }
 
-    @Override // ez6
-    public final void d() {
-        this.f = true;
-        this.a.d();
+    public final void y0() {
+        View childAt = this.j1.getChildAt(0);
+        int[] iArr = this.n1;
+        childAt.getLocationInWindow(iArr);
+        int max = Math.max(iArr[1] - bm.M(this.l1 ? 6.0f : 19.0f), 0);
+        if (this.m1 != max) {
+            this.m1 = max;
+            this.b.invalidate();
+        }
     }
 
-    @Override // aga
-    public final long e() {
-        long e = this.a.e();
-        if (e != Long.MIN_VALUE) {
-            long j = this.r;
-            if (j == Long.MIN_VALUE || e < j) {
-                return e;
+    public final void z0(boolean z) {
+        byte b = this.o1;
+        int i = this.p1;
+        il2 il2Var = this.k1;
+        if (b != i || this.l1) {
+            il2Var.setVisibility(0);
+            if (z) {
+                il2Var.animate().alpha(1.0f).setDuration(180L).start();
+                return;
+            } else {
+                il2Var.setAlpha(1.0f);
+                return;
             }
         }
-        return Long.MIN_VALUE;
-    }
-
-    @Override // zfa
-    public final void f(aga agaVar) {
-        dz6 dz6Var = this.b;
-        dz6Var.getClass();
-        dz6Var.f(this);
-    }
-
-    @Override // aga
-    public final boolean g() {
-        return this.a.g();
-    }
-
-    @Override // ez6
-    public final long i(long j, r6a r6aVar) {
-        long j2 = this.n;
-        if (j == j2) {
-            return j2;
+        if (z) {
+            il2Var.animate().alpha(0.0f).setDuration(180L).start();
+        } else {
+            il2Var.setVisibility(4);
+            il2Var.setAlpha(0.0f);
         }
-        long j3 = nkc.j(r6aVar.a, 0L, j - j2);
-        long j4 = r6aVar.b;
-        long j5 = this.r;
-        long j6 = nkc.j(j4, 0L, j5 == Long.MIN_VALUE ? Long.MAX_VALUE : j5 - j);
-        if (j3 != r6aVar.a || j6 != r6aVar.b) {
-            r6aVar = new r6a(j3, j6);
-        }
-        return this.a.i(j, r6aVar);
-    }
-
-    @Override // ez6
-    public final void k() {
-        ll2 ll2Var = this.s;
-        if (ll2Var != null) {
-            throw ll2Var;
-        }
-        this.a.k();
-    }
-
-    @Override // ez6
-    public final long l(long j) {
-        this.d = -9223372036854775807L;
-        for (il2 il2Var : this.c) {
-            if (il2Var != null) {
-                il2Var.c = false;
-            }
-        }
-        long l = this.a.l(j);
-        long j2 = this.n;
-        long j3 = this.r;
-        long max = Math.max(l, j2);
-        return j3 != Long.MIN_VALUE ? Math.min(max, j3) : max;
-    }
-
-    @Override // ez6
-    public final void m(long j) {
-        this.a.m(j);
-    }
-
-    @Override // ez6
-    public final long o() {
-        if (b()) {
-            this.e = true;
-            long j = this.d;
-            this.d = -9223372036854775807L;
-            this.h = j;
-            long o = o();
-            return o != -9223372036854775807L ? o : j;
-        }
-        long o2 = this.a.o();
-        if (o2 != -9223372036854775807L) {
-            long j2 = this.n;
-            long j3 = this.r;
-            long max = Math.max(o2, j2);
-            if (j3 != Long.MIN_VALUE) {
-                max = Math.min(max, j3);
-            }
-            if (max != this.h) {
-                this.h = max;
-                return max;
-            }
-        }
-        return -9223372036854775807L;
-    }
-
-    @Override // ez6
-    public final void p(dz6 dz6Var, long j) {
-        this.b = dz6Var;
-        this.a.p(this, j);
-    }
-
-    @Override // ez6
-    public final aac q() {
-        return this.a.q();
-    }
-
-    @Override // aga
-    public final boolean s(rg6 rg6Var) {
-        return this.a.s(rg6Var);
-    }
-
-    @Override // aga
-    public final long t() {
-        long t = this.a.t();
-        if (t != Long.MIN_VALUE) {
-            long j = this.r;
-            if (j == Long.MIN_VALUE || t < j) {
-                return t;
-            }
-        }
-        return Long.MIN_VALUE;
-    }
-
-    @Override // aga
-    public final void u(long j) {
-        this.a.u(j);
     }
 }

@@ -1,651 +1,90 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
 import android.text.TextUtils;
-import android.util.SparseArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public abstract class qba extends FrameLayout implements bwb, nu7 {
-    public static final /* synthetic */ int c0 = 0;
-    public wba E;
-    public pba F;
-    public pba G;
-    public heb H;
-    public int I;
-    public boolean J;
-    public final ce9 K;
-    public final ukb L;
-    public final dba M;
-    public final eba N;
-    public final ox9 O;
-    public final eba P;
-    public final iba Q;
-    public boolean R;
-    public boolean S;
-    public boolean T;
-    public boolean U;
-    public Drawable V;
-    public boolean W;
-    public final View a;
-    public long a0;
-    public final View b;
-    public int b0;
-    public final FrameLayout c;
-    public final jq d;
-    public byte e;
-    public hba f;
-    public final TextView h;
-    public int n;
-    public final zaa r;
-    public final e83 s;
-    public final int w;
-    public final mba x;
-    public final dh4 y;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qba extends qg0 {
+    public final yi2 s;
+    public TLRPC.TL_help_country w;
+    public final TextPaint x;
+    public final fv9 y;
 
-    public qba(ukb ukbVar, Context context, eba ebaVar, ox9 ox9Var) {
-        super(context);
-        this.e = (byte) 96;
-        this.P = new eba();
-        this.N = ebaVar;
-        this.O = ox9Var;
-        e83 e83Var = ukbVar.E;
-        this.s = e83Var;
-        this.L = ukbVar;
-        this.w = ukbVar.h;
-        TextView textView = new TextView(context);
-        this.h = textView;
-        hxb.X(textView, jwb.j5, e83Var);
-        textView.setTextSize(1, 20.0f);
-        textView.setTypeface(am.o());
-        textView.setPadding(am.M(21.0f), am.M(6.0f), am.M(21.0f), am.M(8.0f));
-        iba ibaVar = new iba(this, getContext());
-        this.Q = ibaVar;
-        zaa zaaVar = new zaa(this, context, e83Var);
-        this.r = zaaVar;
-        zaaVar.setClipToPadding(false);
-        this.K = new ce9(zaaVar, true);
-        dh4 dh4Var = new dh4(0, zaaVar);
-        this.y = dh4Var;
-        zaaVar.setLayoutManager(dh4Var);
-        zaaVar.setNestedScrollingEnabled(true);
-        mba mbaVar = new mba(this);
-        this.x = mbaVar;
-        zaaVar.setAdapter(mbaVar);
-        addView(zaaVar);
-        this.d = new jq(zaaVar);
-        zaaVar.setOnScrollListener(new ao7(this, (byte) 23));
-        zaaVar.setOnItemClickListener(new l0(this, ukbVar, (byte) 21));
-        zaaVar.setOnItemLongClickListener(new cba(this, ukbVar));
-        mbaVar.E();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        this.c = frameLayout;
-        View view = new View(getContext());
-        this.a = view;
-        GradientDrawable.Orientation orientation = GradientDrawable.Orientation.TOP_BOTTOM;
-        int i = jwb.h5;
-        int w0 = jwb.w0(i, e83Var);
-        this.b0 = w0;
-        view.setBackground(new GradientDrawable(orientation, new int[]{w0, 0}));
-        frameLayout.addView(view, b1f.d(-1, 8.0f, 0, 0.0f, this.e - 8, 0.0f, 0.0f));
-        View view2 = new View(getContext());
-        this.b = view2;
-        hxb.h(i, e83Var, view2);
-        frameLayout.addView(view2, b1f.d(-1, 10.0f, 0, 0.0f, this.e - 17, 0.0f, 0.0f));
-        frameLayout.addView(ibaVar);
-        frameLayout.addView(textView);
-        dba dbaVar = new dba(this, getContext(), e83Var);
-        this.M = dbaVar;
-        dbaVar.setHint(jh6.M0(2131745492, null));
-        frameLayout.addView(dbaVar, b1f.d(-1, -1.0f, 51, 0.0f, 36.0f, 0.0f, 0.0f));
-        addView(frameLayout);
+    public qba(Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        TextPaint textPaint = new TextPaint();
+        this.x = textPaint;
+        this.y = new fv9(this, (byte) 25);
+        textPaint.setTextSize(bm.M(20.0f));
+        this.f.setVisibility(8);
+        this.c.setVisibility(8);
+        yi2 yi2Var = new yi2(21, rxbVar, context);
+        this.s = yi2Var;
+        yi2Var.b(vxb.v5, vxb.d7, vxb.w5);
+        yi2Var.setDrawUnchecked(true);
+        yi2Var.setDrawBackgroundAsArc(10);
+        addView(yi2Var);
+        yi2Var.a(false, false);
+        yi2Var.setLayoutParams(x2f.d(24, 24.0f, (fi6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
     }
 
-    public static void d(int i, long j, TL_stories.StoryItem storyItem) {
-        if (storyItem != null) {
-            SparseArray sparseArray = (SparseArray) li7.s1(i).g0.x.f(storyItem.dialogId);
-            pba pbaVar = sparseArray == null ? null : (pba) sparseArray.get(storyItem.id);
-            TL_stories.StoryViews storyViews = storyItem.views;
-            int i2 = storyViews == null ? 0 : storyViews.views_count;
-            if (pbaVar != null) {
-                if (pbaVar.a == i2) {
-                    return;
-                } else {
-                    pbaVar.d();
-                }
-            }
-            pba pbaVar2 = new pba(i, j, storyItem);
-            pbaVar2.c();
-            if (sparseArray == null) {
-                vn6 vn6Var = li7.s1(i).g0.x;
-                long j2 = storyItem.dialogId;
-                sparseArray = new SparseArray();
-                vn6Var.k(j2, sparseArray);
-            }
-            sparseArray.put(storyItem.id, pbaVar2);
-        }
+    @Override // qg0
+    public final int a() {
+        return 22;
     }
 
-    public final void a() {
-        if (this.F == null || this.y.M0() <= this.x.c.size() - 10) {
-            return;
-        }
-        this.F.c();
-    }
-
-    public final boolean b(TL_stories.StoryView storyView) {
-        kgb kgbVar;
-        cib cibVar;
-        if (storyView == null) {
-            return true;
-        }
-        int i = this.w;
-        if (li7.s1(i).O1().M(storyView) || li7.s1(i).z0.indexOfKey(storyView.user_id) >= 0) {
-            return false;
-        }
-        TLRPC.User X1 = li7.s1(i).X1(Long.valueOf(storyView.user_id));
-        wba wbaVar = this.E;
-        if (wbaVar == null) {
-            return true;
-        }
-        TL_stories.StoryItem storyItem = wbaVar.a;
-        if (storyItem != null) {
-            if (storyItem.parsedPrivacy == null) {
-                storyItem.parsedPrivacy = new cib(i, storyItem.privacy);
-            }
-            return this.E.a.parsedPrivacy.b(X1);
-        }
-        leb lebVar = wbaVar.b;
-        if (lebVar == null || (kgbVar = lebVar.c) == null || (cibVar = kgbVar.E0) == null) {
-            return true;
-        }
-        return cibVar.b(X1);
-    }
-
-    public final void c(pba pbaVar) {
-        TL_stories.TL_storyReactionPublicRepost tL_storyReactionPublicRepost;
-        TL_stories.StoryItem storyItem;
-        mba mbaVar = this.x;
-        int size = mbaVar.c.size();
-        eba ebaVar = this.P;
-        if (TextUtils.isEmpty(ebaVar.c) && !ebaVar.b) {
-            h();
-        }
-        mbaVar.E();
-        this.K.b(size - 1);
-        a();
-        if (this.H != null) {
-            ArrayList arrayList = pbaVar.i;
-            if (pbaVar != this.F || this.I >= arrayList.size()) {
-                return;
-            }
-            ArrayList arrayList2 = new ArrayList();
-            for (int i = this.I; i < arrayList.size(); i++) {
-                TL_stories.StoryReaction storyReaction = (TL_stories.StoryReaction) arrayList.get(i);
-                if ((storyReaction instanceof TL_stories.TL_storyReactionPublicRepost) && (storyItem = (tL_storyReactionPublicRepost = (TL_stories.TL_storyReactionPublicRepost) storyReaction).story) != null) {
-                    storyItem.dialogId = fi3.n(tL_storyReactionPublicRepost.peer_id);
-                    arrayList2.add(storyItem);
-                }
-            }
-            this.I = arrayList.size();
-            if (arrayList2.isEmpty()) {
-                return;
-            }
-            this.H.F(arrayList2);
-        }
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int S;
-        int i3 = 0;
-        if (i == ru7.A5) {
-            if (this.E.b != null) {
-                int i4 = this.w;
-                TL_stories.PeerStories x = li7.s1(i4).g0.x(djc.h(i4).n);
-                if (x != null) {
-                    while (i3 < x.stories.size()) {
-                        TL_stories.StoryItem storyItem = x.stories.get(i3);
-                        String str = storyItem.attachPath;
-                        if (str != null && str.equals(this.E.b.e)) {
-                            wba wbaVar = this.E;
-                            wbaVar.b = null;
-                            wbaVar.a = storyItem;
-                            f(this.a0, wbaVar);
-                            return;
-                        }
-                        i3++;
-                    }
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i != ru7.d3) {
-            return;
-        }
-        while (true) {
-            zaa zaaVar = this.r;
-            if (i3 >= zaaVar.getChildCount()) {
-                return;
-            }
-            View childAt = zaaVar.getChildAt(i3);
-            if ((childAt instanceof bb9) && (S = RecyclerView.S(childAt)) >= 0) {
-                mba mbaVar = this.x;
-                if (S < mbaVar.c.size()) {
-                    ((bb9) childAt).a(true, b(((jba) mbaVar.c.get(S)).b) ? 1.0f : 0.5f);
-                }
-            }
-            i3++;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        zaa zaaVar;
-        View view = null;
-        int i = -1;
-        int i2 = 0;
-        while (true) {
-            zaaVar = this.r;
-            if (i2 >= zaaVar.getChildCount()) {
-                break;
-            }
-            View childAt = zaaVar.getChildAt(i2);
-            int T = RecyclerView.T(childAt);
-            if (T < i || i == -1) {
-                view = childAt;
-                i = T;
-            }
-            i2++;
-        }
-        int max = i == 0 ? (int) Math.max(0.0f, view.getY()) : i > 0 ? 0 : zaaVar.getPaddingTop();
-        FrameLayout frameLayout = this.c;
-        float f = max;
-        if (frameLayout.getTranslationY() != f) {
-            frameLayout.setTranslationY(f);
-            tba tbaVar = (tba) this;
-            int intValue = ((Integer) tbaVar.getTag()).intValue();
-            xba xbaVar = tbaVar.d0.e;
-            rba rbaVar = xbaVar.h;
-            if (intValue == xbaVar.F.getCurrentItem()) {
-                rbaVar.setAlpha(Utilities.i(f / xbaVar.d, 1.0f, 0.0f));
-                rbaVar.setTranslationY((-(xbaVar.d - f)) / 2.0f);
-            }
-        }
-        this.V.setBounds(-am.M(6.0f), max, am.M(6.0f) + getMeasuredWidth(), getMeasuredHeight());
-        this.V.draw(canvas);
-        if (this.W) {
-            this.W = false;
-            if (frameLayout.getTranslationY() != 0.0f && frameLayout.getTranslationY() != zaaVar.getPaddingTop()) {
-                float translationY = frameLayout.getTranslationY();
-                float paddingTop = zaaVar.getPaddingTop() / 2.0f;
-                jq jqVar = this.d;
-                if (translationY > paddingTop) {
-                    jqVar.z((int) (-(zaaVar.getPaddingTop() - frameLayout.getTranslationY())));
-                } else {
-                    jqVar.z((int) frameLayout.getTranslationY());
-                }
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.r) {
-            return super.drawChild(canvas, view, j);
-        }
-        canvas.save();
-        canvas.clipRect(0, am.M(this.e), getMeasuredWidth(), getMeasuredHeight());
-        super.drawChild(canvas, view, j);
-        canvas.restore();
+    @Override // qg0
+    public final boolean b() {
         return true;
     }
 
-    public final void e() {
-        pba pbaVar = this.F;
-        if (pbaVar != null) {
-            pbaVar.r.remove(this);
-        }
-        pba pbaVar2 = this.G;
-        this.F = pbaVar2;
-        if (pbaVar2 == null) {
-            return;
-        }
-        ArrayList arrayList = pbaVar2.r;
-        if (!arrayList.contains(this)) {
-            arrayList.add(this);
-        }
-        this.F.e(this.P, this.U, this.T);
-        this.x.E();
-        this.y.g1(0, (int) (getTopOffset() - this.r.getPaddingTop()));
-    }
-
-    public final void f(long j, wba wbaVar) {
-        this.a0 = j;
-        this.E = wbaVar;
-        h();
-        g(false);
-        if (wbaVar == null || wbaVar.a == null) {
-            return;
-        }
-        pw7 n = pw7.n(this.w);
-        int i = wbaVar.a.id;
-        if (j == n.getUserConfig().e()) {
-            pw7.l0.b(new jw7(n, i, (byte) 5));
+    @Override // qg0
+    public final void c(boolean z, boolean z2) {
+        yi2 yi2Var = this.s;
+        if (yi2Var.getVisibility() == 0) {
+            yi2Var.a(z, z2);
         }
     }
 
-    public final void g(boolean z) {
-        int i;
-        eba ebaVar = this.P;
-        boolean z2 = ebaVar.b;
-        iba ibaVar = this.Q;
-        if (z2 != ibaVar.s || !z) {
-            ValueAnimator valueAnimator = ibaVar.x;
-            if (valueAnimator != null) {
-                valueAnimator.removeAllListeners();
-                ibaVar.x.cancel();
-            }
-            ibaVar.s = z2;
-            if (z) {
-                ibaVar.e.set(ibaVar.n);
-                ibaVar.f = ibaVar.c.getAlpha();
-                ibaVar.h = ibaVar.d.getAlpha();
-                ibaVar.r = 0.0f;
-                ibaVar.invalidate();
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ibaVar.x = ofFloat;
-                ofFloat.addUpdateListener(new oaa(ibaVar, (byte) 1));
-                ibaVar.x.addListener(new w29((Object) ibaVar, (byte) 17));
-                ibaVar.x.setDuration(250L);
-                ibaVar.x.setInterpolator(r63.f);
-                ibaVar.x.start();
-            } else {
-                ibaVar.r = 1.0f;
-                ibaVar.invalidate();
-            }
-        }
-        boolean z3 = ebaVar.a;
-        si9 si9Var = ibaVar.w;
-        if (z3) {
-            pba pbaVar = this.F;
-            i = (pbaVar == null || !pbaVar.f) ? R.drawable.menu_views_reactions3 : R.drawable.menu_views_reposts3;
+    @Override // qg0
+    public final void d() {
+        boolean z = fi6.a0;
+        this.d.setLayoutParams(x2f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 52.0f, 0.0f, z ? 52.0f : 20.0f, 0.0f));
+        boolean z2 = fi6.a0;
+        this.e.setLayoutParams(x2f.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 52.0f, 0.0f, z2 ? 52.0f : 20.0f, 0.0f));
+        boolean z3 = fi6.a0;
+        this.f.setLayoutParams(x2f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
+    }
+
+    public final void f() {
+        TLRPC.TL_help_country tL_help_country = this.w;
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        CharSequence p = oy3.p(fi6.E0(tL_help_country.iso2), this.x.getFontMetricsInt(), 0, this.y);
+        if (p != null) {
+            spannableStringBuilder.append(p).append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new pba(16), p.length(), p.length() + 1, 0);
         } else {
-            i = R.drawable.menu_views_recent3;
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.setSpan(new pba(34), 0, 1, 0);
         }
-        si9Var.a(i, z);
-    }
-
-    public float getTopOffset() {
-        return this.c.getTranslationY();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:115:0x01d3  */
-    /* JADX WARN: Removed duplicated region for block: B:142:0x01fa  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00d3  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00ea  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h() {
-        long j;
-        pba pbaVar;
-        pba pbaVar2;
-        pba pbaVar3;
-        pba pbaVar4;
-        TL_stories.StoryViews storyViews;
-        pba pbaVar5;
-        ArrayList arrayList;
-        this.S = false;
-        this.U = false;
-        this.T = false;
-        TL_stories.StoryItem storyItem = this.E.a;
-        dba dbaVar = this.M;
-        TextView textView = this.h;
-        iba ibaVar = this.Q;
-        if (storyItem != null) {
-            TL_stories.StoryViews storyViews2 = storyItem.views;
-            if (storyViews2 != null) {
-                int i = storyViews2.views_count;
-                j = 0;
-                this.S = i >= 15;
-                int i2 = storyViews2.reactions_count;
-                boolean z = o21.a;
-                this.T = i2 >= 10;
-                this.U = (storyItem.dialogId < 0 || i < 20 || storyItem.contacts || storyItem.close_friends || storyItem.selected_contacts) ? false : true;
-            } else {
-                j = 0;
-            }
-            int i3 = this.w;
-            SparseArray sparseArray = (SparseArray) li7.s1(i3).g0.x.f(storyItem.dialogId);
-            pba pbaVar6 = sparseArray != null ? (pba) sparseArray.get(storyItem.id) : null;
-            this.G = pbaVar6;
-            TL_stories.StoryViews storyViews3 = storyItem.views;
-            int i4 = storyViews3 == null ? 0 : storyViews3.views_count;
-            eba ebaVar = this.P;
-            if (pbaVar6 != null) {
-                if (pbaVar6.f || pbaVar6.a == i4) {
-                    pbaVar6.e(ebaVar, this.U, this.T);
-                    pbaVar = this.F;
-                    if (pbaVar != null) {
-                        pbaVar.r.remove(this);
-                    }
-                    pbaVar2 = this.G;
-                    this.F = pbaVar2;
-                    if (pbaVar2 != null && this.J) {
-                        arrayList = pbaVar2.r;
-                        if (!arrayList.contains(this)) {
-                            arrayList.add(this);
-                        }
-                    }
-                    pbaVar3 = this.F;
-                    if (pbaVar3 != null || !pbaVar3.j || djc.h(i3).p()) {
-                        pbaVar4 = this.F;
-                        if (!pbaVar4.e || pbaVar4.m || !pbaVar4.g.isEmpty() || !this.F.i.isEmpty() || !TextUtils.isEmpty(this.F.s.c)) {
-                            storyViews = storyItem.views;
-                            if (storyViews != null || storyViews.views_count == 0) {
-                                this.S = false;
-                                this.T = false;
-                                this.U = false;
-                                textView.setText(jh6.M0(this.F.f ? 2131746045 : 2131743108, null));
-                                dbaVar.setVisibility(8);
-                                ibaVar.setVisibility(8);
-                                this.e = (byte) 46;
-                            } else {
-                                ibaVar.setVisibility(0);
-                                pba pbaVar7 = this.F;
-                                if (pbaVar7.k) {
-                                    textView.setText(jh6.M0(pbaVar7.f ? 2131746045 : 2131743108, null));
-                                    this.S = false;
-                                    this.T = false;
-                                    this.U = false;
-                                } else {
-                                    if (pbaVar7.b() < 20 && this.F.b() < storyItem.views.views_count) {
-                                        pbaVar5 = this.F;
-                                        if (!pbaVar5.e && !pbaVar5.m) {
-                                            this.S = false;
-                                            this.T = false;
-                                            this.U = false;
-                                            textView.setText(jh6.M0(pbaVar5.f ? 2131746045 : 2131743108, null));
-                                        }
-                                    }
-                                    pbaVar5 = this.F;
-                                    this.S = !pbaVar5.f && storyItem.views.views_count >= 15;
-                                    TL_stories.StoryViews storyViews4 = storyItem.views;
-                                    int i5 = storyViews4.reactions_count;
-                                    boolean z2 = o21.a;
-                                    this.T = i5 >= 5;
-                                    this.U = (storyItem.dialogId < j || storyViews4.views_count < 20 || storyItem.contacts || storyItem.close_friends || storyItem.selected_contacts) ? false : true;
-                                    textView.setText(jh6.M0(pbaVar5.f ? 2131746045 : 2131743108, null));
-                                }
-                                dbaVar.setVisibility(this.S ? 0 : 8);
-                                this.e = this.S ? (byte) 96 : (byte) 46;
-                            }
-                        }
-                    }
-                    this.S = false;
-                    this.T = false;
-                    this.U = false;
-                    textView.setText(jh6.M0(this.F.f ? 2131746045 : 2131743108, null));
-                    dbaVar.setVisibility(8);
-                    ibaVar.setVisibility(8);
-                    this.e = (byte) 46;
-                } else {
-                    pbaVar6.d();
-                }
-            }
-            pba pbaVar8 = new pba(i3, this.a0, storyItem);
-            this.G = pbaVar8;
-            pbaVar8.e(ebaVar, this.U, this.T);
-            this.G.c();
-            if (sparseArray != null) {
-                sparseArray.put(storyItem.id, this.G);
-            } else {
-                SparseArray sparseArray2 = new SparseArray();
-                sparseArray2.put(storyItem.id, this.G);
-                li7.s1(i3).g0.x.k(storyItem.dialogId, sparseArray2);
-            }
-            pbaVar = this.F;
-            if (pbaVar != null) {
-            }
-            pbaVar2 = this.G;
-            this.F = pbaVar2;
-            if (pbaVar2 != null) {
-                arrayList = pbaVar2.r;
-                if (!arrayList.contains(this)) {
-                }
-            }
-            pbaVar3 = this.F;
-            if (pbaVar3 != null) {
-            }
-            pbaVar4 = this.F;
-            if (!pbaVar4.e) {
-            }
-            storyViews = storyItem.views;
-            if (storyViews != null) {
-            }
-            this.S = false;
-            this.T = false;
-            this.U = false;
-            textView.setText(jh6.M0(this.F.f ? 2131746045 : 2131743108, null));
-            dbaVar.setVisibility(8);
-            ibaVar.setVisibility(8);
-            this.e = (byte) 46;
-        } else {
-            this.e = (byte) 46;
-            textView.setText(jh6.M0(2131743374, null));
-            dbaVar.setVisibility(8);
-            ibaVar.setVisibility(8);
+        String i0 = fi6.i0(2131750475, tL_help_country.iso2);
+        if (TextUtils.isEmpty(i0)) {
+            i0 = tL_help_country.default_name;
         }
-        ibaVar.a.setVisibility(this.T ? 0 : 8);
-        ibaVar.c.setVisibility(this.U ? 0 : 8);
-        ibaVar.d.setVisibility(this.U ? 0 : 8);
-        if (this.U) {
-            textView.setVisibility(8);
-        } else {
-            textView.setVisibility(0);
-        }
-        ((ViewGroup.MarginLayoutParams) this.a.getLayoutParams()).topMargin = am.M(this.e - 8);
-        ((ViewGroup.MarginLayoutParams) this.b.getLayoutParams()).topMargin = am.M(this.e - 17);
+        spannableStringBuilder.append((CharSequence) i0);
+        this.d.k(spannableStringBuilder);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.J = true;
-        pba pbaVar = this.F;
-        if (pbaVar != null) {
-            ArrayList arrayList = pbaVar.r;
-            if (!arrayList.contains(this)) {
-                arrayList.add(this);
-            }
-            this.F.p.clear();
-        }
-        this.x.E();
-        int i = this.w;
-        ru7.f(i).b(this, ru7.A5);
-        ru7.f(i).b(this, ru7.d3);
-        setTag(R.id.bulletin_delegate_tag, new cz(this, (byte) 19));
+    public TLRPC.TL_help_country getCountry() {
+        return this.w;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.J = false;
-        pba pbaVar = this.F;
-        if (pbaVar != null) {
-            pbaVar.r.remove(this);
-        }
-        int i = this.w;
-        ru7.f(i).n(this, ru7.A5);
-        ru7.f(i).n(this, ru7.d3);
-        setTag(R.id.bulletin_delegate_tag, null);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getY() < this.c.getTranslationY()) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getY() < this.c.getTranslationY()) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    public void setListBottomPadding(float f) {
-        zaa zaaVar = this.r;
-        if (f != zaaVar.getPaddingBottom()) {
-            zaaVar.setPadding(0, (int) f, 0, 0);
-            zaaVar.requestLayout();
-        }
-    }
-
-    public void setShadowDrawable(Drawable drawable) {
-        this.V = drawable;
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            int w0 = jwb.w0(jwb.h5, this.s);
-            View view = this.a;
-            if (view == null || w0 == this.b0) {
-                return;
-            }
-            this.b0 = w0;
-            view.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{w0, 0}));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // qg0
+    public int getFullHeight() {
+        return 44;
     }
 }

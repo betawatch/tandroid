@@ -1,49 +1,108 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
+import android.app.Activity;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.HashMap;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ll5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+public abstract class ll5 extends kjc {
+    public final int Q;
+    public final ArrayList R;
+    public boolean S;
+    public mfb T;
+    public boolean U;
+    public boolean V;
+    public int W;
+    public int X;
+    public boolean Y;
+    public int Z;
+    public String a0;
+    public String b0;
+    public int c0;
+    public tc5 d0;
+    public final boolean[] e0;
 
-    public ll5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / am.r;
-        textPaint.setTypeface(am.o());
-        textPaint.setColor(-1);
-        int o = uma.o();
-        if (o == 0) {
-            f = 0.25f;
-            this.b = 0.25f;
-        } else if (o != 1) {
-            f = 0.75f;
-            this.b = 0.75f;
-        } else {
-            f = 0.5f;
-            this.b = 0.5f;
+    public ll5(ag9 ag9Var, Activity activity, int i) {
+        super(ag9Var, activity, i, 0, false, null, null);
+        this.R = new ArrayList();
+        this.W = 0;
+        this.X = -1;
+        this.e0 = new boolean[1];
+        this.w = new ey4((Object) this, (byte) 12);
+        this.Q = i;
+    }
+
+    public static String Y(String str, boolean[] zArr) {
+        if (zArr != null) {
+            zArr[0] = false;
         }
-        textPaint.setTextSize(am.M(f * 24.0f));
-        paint.setColor(-1);
+        if (str == null || str.isEmpty()) {
+            return null;
+        }
+        String trim = str.trim();
+        if (trim.length() <= 1) {
+            return null;
+        }
+        if ((trim.charAt(0) != '#' && trim.charAt(0) != '$') || trim.indexOf(64) >= 0) {
+            return null;
+        }
+        if (zArr != null) {
+            zArr[0] = trim.charAt(0) == '$';
+        }
+        return trim.substring(1);
+    }
+
+    public final void W() {
+        mfb mfbVar = this.T;
+        if (mfbVar != null && mfbVar.I != 0) {
+            ConnectionsManager.getInstance(mfbVar.c).cancelRequest(mfbVar.I, true);
+            mfbVar.I = 0;
+        }
+        this.S = false;
+        if (this.X >= 0) {
+            ConnectionsManager.getInstance(this.Q).cancelRequest(this.X, true);
+            this.X = -1;
+        }
+        bm.r(this.d0);
+        this.W++;
+        this.V = false;
+    }
+
+    public final void X() {
+        ag9 ag9Var;
+        if (TextUtils.isEmpty(this.a0) || this.Y || this.V || (ag9Var = this.d) == null) {
+            return;
+        }
+        for (int i = 0; i < ag9Var.getChildCount(); i++) {
+            if (ag9Var.getChildAt(i) instanceof oo4) {
+                Z(this.a0);
+                return;
+            }
+        }
+    }
+
+    public final void Z(String str) {
+        this.a0 = str;
+        String Y = Y(str, this.e0);
+        if (!TextUtils.equals(this.b0, Y)) {
+            this.R.clear();
+            this.Y = false;
+            this.Z = 0;
+            W();
+        } else if (this.V) {
+            return;
+        }
+        int i = this.W + 1;
+        this.W = i;
+        if (Y == null) {
+            return;
+        }
+        this.V = true;
+        O(true);
+        tc5 tc5Var = new tc5(this, i, Y, (byte) 2);
+        this.d0 = tc5Var;
+        bm.g3(tc5Var, 300L);
     }
 }

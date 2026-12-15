@@ -1,53 +1,20 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ruf extends AbstractList implements RandomAccess, ftf {
-    public final dtf a;
-
-    public ruf(dtf dtfVar) {
-        this.a = dtfVar;
-    }
-
-    @Override // ftf
-    public final Object b(int i) {
-        return this.a.b.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        return this.a.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return new vpd(this);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new uce(this, i);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.b.size();
-    }
-
-    @Override // ftf
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
-    }
-
-    @Override // ftf
-    public final ftf zzd() {
-        return this;
+public final class ruf extends led {
+    public final zuf Z(ez7 ez7Var, luf lufVar) {
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = dwd.a;
+        obtain.writeStrongBinder(ez7Var);
+        obtain.writeInt(1);
+        lufVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 3);
+        zuf createFromParcel = T.readInt() == 0 ? null : zuf.CREATOR.createFromParcel(T);
+        T.recycle();
+        return createFromParcel;
     }
 }

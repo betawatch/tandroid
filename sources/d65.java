@@ -1,26 +1,11 @@
 // default package
 
-import android.view.MotionEvent;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d65 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f6a b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface d65 {
+    void onConnected(Bundle bundle);
 
-    public /* synthetic */ d65(f6a f6aVar, byte b) {
-        this.a = b;
-        this.b = f6aVar;
-    }
-
-    public final Boolean a(MotionEvent motionEvent) {
-        byte b = this.a;
-        f6a f6aVar = this.b;
-        switch (b) {
-            case 0:
-                return f6aVar.c(motionEvent);
-            default:
-                return f6aVar.d(motionEvent);
-        }
-    }
+    void onConnectionSuspended(int i);
 }

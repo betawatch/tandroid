@@ -1,24 +1,20 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class zc5 extends View {
-    public final /* synthetic */ xe5 a;
+public final class zc5 extends ve3 {
+    public final /* synthetic */ sf5 F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zc5(xe5 xe5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.a = xe5Var;
+    public zc5(sf5 sf5Var) {
+        this.F = sf5Var;
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        if (getAlpha() != f) {
-            super.setAlpha(f);
-            this.a.D0();
-        }
+    @Override // ve3
+    public final void P(bh9 bh9Var) {
+        sf5 sf5Var = this.F;
+        sf5Var.F1.invalidate();
+        sf5Var.P3.invalidate();
+        sf5Var.b.invalidate();
+        sf5Var.A1();
     }
 }

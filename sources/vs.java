@@ -1,34 +1,79 @@
 // default package
 
-import android.os.Looper;
+import android.net.Uri;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vs extends y8f {
-    public static volatile vs b;
-    public final ff3 a = new ff3();
+public final class vs extends c4 {
+    public static final Parcelable.Creator<vs> CREATOR = new pvd(27);
+    public final String a;
+    public final String b;
+    public final ArrayList c;
+    public final String d;
+    public final Uri e;
+    public final String f;
+    public final String h;
+    public final Boolean n;
+    public final Boolean r;
 
-    public static vs a() {
-        if (b != null) {
-            return b;
-        }
-        synchronized (vs.class) {
-            if (b == null) {
-                b = new vs();
-            }
-        }
-        return b;
+    public vs(String str, String str2, ArrayList arrayList, String str3, Uri uri, String str4, String str5, Boolean bool, Boolean bool2) {
+        this.a = str;
+        this.b = str2;
+        this.c = arrayList;
+        this.d = str3;
+        this.e = uri;
+        this.f = str4;
+        this.h = str5;
+        this.n = bool;
+        this.r = bool2;
     }
 
-    public final void b(Runnable runnable) {
-        ff3 ff3Var = this.a;
-        if (ff3Var.c == null) {
-            synchronized (ff3Var.a) {
-                if (ff3Var.c == null) {
-                    ff3Var.c = ff3.a(Looper.getMainLooper());
-                }
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        ff3Var.c.post(runnable);
+        if (!(obj instanceof vs)) {
+            return false;
+        }
+        vs vsVar = (vs) obj;
+        return ef1.d(this.a, vsVar.a) && ef1.d(this.b, vsVar.b) && ef1.d(this.c, vsVar.c) && ef1.d(this.d, vsVar.d) && ef1.d(this.e, vsVar.e) && ef1.d(this.f, vsVar.f) && ef1.d(this.h, vsVar.h);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e, this.f});
+    }
+
+    public final String toString() {
+        ArrayList arrayList = this.c;
+        int size = arrayList == null ? 0 : arrayList.size();
+        String valueOf = String.valueOf(this.e);
+        StringBuilder l = c4c.l("applicationId: ", this.a, ", name: ", this.b, ", namespaces.count: ");
+        l.append(size);
+        l.append(", senderAppIdentifier: ");
+        l.append(this.d);
+        l.append(", senderAppLaunchUrl: ");
+        a37.u(l, valueOf, ", iconUrl: ", this.f, ", type: ");
+        l.append(this.h);
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.n(parcel, 5, DesugarCollections.unmodifiableList(this.c));
+        c9f.l(parcel, 6, this.d);
+        c9f.k(parcel, 7, this.e, i);
+        c9f.l(parcel, 8, this.f);
+        c9f.l(parcel, 9, this.h);
+        c9f.a(parcel, 10, this.n);
+        c9f.a(parcel, 11, this.r);
+        c9f.s(parcel, r);
     }
 }

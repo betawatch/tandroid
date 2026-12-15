@@ -1,22 +1,38 @@
 // default package
 
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class bnf {
-    public static final String[] a = {"text1", "text2", "icon", "intent_action", "intent_data", "intent_data_id", "intent_extra_data", "suggest_large_icon", "intent_activity", "thing_proto"};
-    public static final HashMap b = new HashMap(10);
+public final class bnf extends buf {
+    private static final bnf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private kmf zzg;
 
     static {
-        int i = 0;
-        while (true) {
-            String[] strArr = a;
-            if (i >= 10) {
-                return;
-            }
-            b.put(strArr[i], Integer.valueOf(i));
-            i++;
+        bnf bnfVar = new bnf();
+        zzb = bnfVar;
+        buf.e(bnf.class, bnfVar);
+    }
+
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new bnf();
+        }
+        if (i2 == 4) {
+            return new boe(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

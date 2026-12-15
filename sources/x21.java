@@ -9,28 +9,28 @@ import android.view.WindowManager;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class x21 extends Dialog {
     public final w21 a;
     public final WindowManager.LayoutParams b;
 
-    public x21(Context context, yz yzVar) {
+    public x21(Context context, zz zzVar) {
         super(context);
-        am.T(getWindow());
+        bm.T(getWindow());
         w21 w21Var = new w21(this, context);
         this.a = w21Var;
         setContentView(w21Var, new ViewGroup.LayoutParams(-1, -1));
         mh0 mh0Var = new mh0(this, (byte) 18);
-        WeakHashMap weakHashMap = qpc.a;
-        ipc.i(w21Var, mh0Var);
+        WeakHashMap weakHashMap = jrc.a;
+        brc.i(w21Var, mh0Var);
         int i = Build.VERSION.SDK_INT;
         if (i >= 30) {
             w21Var.setSystemUiVisibility(1792);
         } else {
             w21Var.setSystemUiVisibility(1280);
         }
-        w21Var.setTag(R.id.bulletin_delegate_tag, new cz(yzVar, (byte) 3));
+        w21Var.setTag(R.id.bulletin_delegate_tag, new dz(zzVar, (byte) 3));
         try {
             Window window = getWindow();
             window.setWindowAnimations(R.style.DialogNoAnimation);
@@ -47,7 +47,7 @@ public final class x21 extends Dialog {
                 attributes.layoutInDisplayCutoutMode = 1;
             }
             window.setAttributes(attributes);
-            am.l3(this, am.B(jwb.x0(null, jwb.a7, false)) > 0.721f);
+            bm.l3(this, bm.B(vxb.v0(null, vxb.U6, false)) > 0.721f);
         } catch (Exception unused) {
         }
     }
@@ -58,7 +58,7 @@ public final class x21 extends Dialog {
 
     @Override // android.app.Dialog
     public final void show() {
-        if (am.N1(getContext())) {
+        if (bm.N1(getContext())) {
             super.show();
         }
     }

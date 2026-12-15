@@ -1,41 +1,93 @@
 // default package
 
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_aicompose;
+import org.telegram.tgnet.tl.TL_bots;
+import org.telegram.tgnet.tl.TL_chatlists;
+import org.telegram.tgnet.tl.TL_communities;
+import org.telegram.tgnet.tl.TL_feed;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class grb {
-    public static final grb e = new grb(false, new drb(TLObject.FLAG_31, -2147483647), jrb.U, 0.0f);
-    public final boolean a;
-    public final drb b;
-    public final vqb c;
-    public final float d;
+public final /* synthetic */ class grb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    public grb(boolean z, drb drbVar, vqb vqbVar, float f) {
-        this.a = z;
-        this.b = drbVar;
-        this.c = vqbVar;
-        this.d = f;
+    public /* synthetic */ grb(byte b) {
+        this.a = b;
     }
 
-    public final vqb a(boolean z) {
-        vqb vqbVar = jrb.U;
-        vqb vqbVar2 = this.c;
-        return vqbVar2 != vqbVar ? vqbVar2 : this.d == 0.0f ? z ? jrb.V : jrb.W : jrb.a0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_account.TL_contactBirthday.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_account.RequirementToContact.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_account.inputSimBindDiagnosticSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TLRPC.PrivacyRule.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TLRPC.TL_webAuthorization.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_aicompose.AiComposeTone.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TLRPC.BotCommand.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_bots.botPreviewMedia.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_chatlists.TL_exportedChatlistInvite.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_communities.CommunityPeerRequest.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_feed.FeedItem.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_feed.HiddenChannel.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_feed.InterestCategory.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_iv.PageBlock.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TLRPC.InputPhoto.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TL_keyboard.PageButton.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_iv.PageListItem.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_iv.PageListOrderedItem.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_iv.pageRelatedArticle.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_iv.pageTableRow.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_iv.pageTableCell.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_keyboard.KeyboardButton.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_keyboard.KeyboardInlineButton.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stars.TL_StarGiftAuctionAcquiredGift.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stars.TL_StarGiftActiveAuctionState.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_payments.connectedBotStarRef.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_payments.starRefProgram.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TLRPC.PhoneConnection.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TLRPC.GroupCallParticipant.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_phone.groupCallDonor.TLdeserialize(inputSerializedData, i, z);
         }
-        if (obj == null || grb.class != obj.getClass()) {
-            return false;
-        }
-        grb grbVar = (grb) obj;
-        return this.c.equals(grbVar.c) && this.b.equals(grbVar.b);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b.hashCode() * 31);
     }
 }

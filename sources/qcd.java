@@ -1,42 +1,90 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.graphics.Rect;
+import android.util.Log;
+import android.view.WindowInsets;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qcd implements mh9 {
-    public final /* synthetic */ Object a;
+public final class qcd extends ucd {
+    public static Field e = null;
+    public static boolean f = false;
+    public static Constructor g = null;
+    public static boolean h = false;
+    public WindowInsets c;
+    public sw5 d;
 
-    public /* synthetic */ qcd(Object obj) {
-        this.a = obj;
+    public qcd() {
+        this.c = k();
     }
 
-    @Override // mh9
-    public final void accept(Object obj, Object obj2) {
-        ded dedVar = (ded) this.a;
-        zdd zddVar = (zdd) obj;
-        zddVar.getClass();
-        med medVar = new med((TaskCompletionSource) obj2);
-        ked kedVar = (ked) zddVar.k();
-        hp hpVar = new hp(new bs2(-1, -1, 0, true), false);
-        hpVar.c = false;
-        ged gedVar = (ged) kedVar;
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.firebase.pnv.internal.IFpnvService");
-        int i = hdd.a;
-        obtain.writeStrongBinder(medVar);
-        obtain.writeInt(1);
-        dedVar.writeToParcel(obtain, 0);
-        obtain.writeInt(1);
-        hpVar.writeToParcel(obtain, 0);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            gedVar.a.transact(3, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
+    private static WindowInsets k() {
+        if (!f) {
+            try {
+                e = WindowInsets.class.getDeclaredField("CONSUMED");
+            } catch (ReflectiveOperationException e2) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
+            }
+            f = true;
         }
+        Field field = e;
+        if (field != null) {
+            try {
+                WindowInsets windowInsets = (WindowInsets) field.get(null);
+                if (windowInsets != null) {
+                    return new WindowInsets(windowInsets);
+                }
+            } catch (ReflectiveOperationException e3) {
+                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
+            }
+        }
+        if (!h) {
+            try {
+                g = WindowInsets.class.getConstructor(Rect.class);
+            } catch (ReflectiveOperationException e4) {
+                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
+            }
+            h = true;
+        }
+        Constructor constructor = g;
+        if (constructor != null) {
+            try {
+                return (WindowInsets) constructor.newInstance(new Rect());
+            } catch (ReflectiveOperationException e5) {
+                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
+            }
+        }
+        return null;
+    }
+
+    @Override // ucd
+    public edd b() {
+        a();
+        edd h2 = edd.h(null, this.c);
+        sw5[] sw5VarArr = this.b;
+        bdd bddVar = h2.a;
+        bddVar.q(sw5VarArr);
+        bddVar.s(this.d);
+        return h2;
+    }
+
+    @Override // ucd
+    public void f(sw5 sw5Var) {
+        this.d = sw5Var;
+    }
+
+    @Override // ucd
+    public void h(sw5 sw5Var) {
+        WindowInsets windowInsets = this.c;
+        if (windowInsets != null) {
+            this.c = windowInsets.replaceSystemWindowInsets(sw5Var.a, sw5Var.b, sw5Var.c, sw5Var.d);
+        }
+    }
+
+    public qcd(edd eddVar) {
+        super(eddVar);
+        this.c = eddVar.g();
     }
 }

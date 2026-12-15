@@ -1,10 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ara extends ca7 {
-    @Override // ca7
-    public final float H1() {
-        return this.m.h;
-    }
+public interface ara {
+    void K();
+
+    void W();
+
+    boolean Y();
+
+    ag9 d();
+
+    TLRPC.Chat f();
+
+    boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view);
+
+    boolean t();
 }

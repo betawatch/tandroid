@@ -1,26 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class s69 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ c79 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class s69 {
+    public final zx3 a;
+    public final u2c b;
+    public final nf1 c = new nf1(64, new byte[64]);
+    public boolean d;
+    public boolean e;
+    public boolean f;
 
-    public /* synthetic */ s69(c79 c79Var) {
-        this.b = c79Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c79 c79Var = this.b;
-        switch (b) {
-            case 0:
-                c79Var.e();
-                break;
-            default:
-                c79Var.e();
-                break;
-        }
+    public s69(zx3 zx3Var, u2c u2cVar) {
+        this.a = zx3Var;
+        this.b = u2cVar;
     }
 }

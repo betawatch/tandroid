@@ -1,176 +1,61 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.util.LongSparseArray;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class yhc {
-    public static final yhc f = new yhc(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class yhc {
+    public final int a;
 
-    public yhc(int i, int[] iArr, Object[] objArr, boolean z) {
+    public yhc() {
+        int i = zhc.K;
+        zhc.K = i + 1;
         this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
     }
 
-    public final void a(int i) {
-        int[] iArr = this.b;
-        if (i > iArr.length) {
-            int i2 = this.a;
-            int i3 = (i2 / 2) + i2;
-            if (i3 >= i) {
-                i = i3;
-            }
-            if (i < 8) {
-                i = 8;
-            }
-            this.b = Arrays.copyOf(iArr, i);
-            this.c = Arrays.copyOf(this.c, i);
+    public static void h(yhc yhcVar) {
+        if (zhc.M == null) {
+            zhc.M = new HashMap();
         }
-    }
-
-    public final int b() {
-        int g;
-        int i;
-        int g2;
-        int i2 = this.d;
-        if (i2 != -1) {
-            return i2;
+        if (zhc.L == null) {
+            zhc.L = new LongSparseArray();
         }
-        int i3 = 0;
-        for (int i4 = 0; i4 < this.a; i4++) {
-            int i5 = this.b[i4];
-            int i6 = i5 >>> 3;
-            int i7 = i5 & 7;
-            if (i7 != 0) {
-                if (i7 == 1) {
-                    ((Long) this.c[i4]).getClass();
-                    g2 = xm2.g(i6) + 8;
-                } else if (i7 == 2) {
-                    w61 w61Var = (w61) this.c[i4];
-                    int g3 = xm2.g(i6);
-                    int size = w61Var.size();
-                    i3 = xz6.f(size, size, g3, i3);
-                } else if (i7 == 3) {
-                    g = xm2.g(i6) << 1;
-                    i = ((yhc) this.c[i4]).b();
-                } else {
-                    if (i7 != 5) {
-                        sma.l(nx5.b());
-                        return 0;
-                    }
-                    ((Integer) this.c[i4]).getClass();
-                    g2 = xm2.g(i6) + 4;
-                }
-                i3 = g2 + i3;
-            } else {
-                long longValue = ((Long) this.c[i4]).longValue();
-                g = xm2.g(i6);
-                i = xm2.i(longValue);
-            }
-            i3 = i + g + i3;
-        }
-        this.d = i3;
-        return i3;
-    }
-
-    public final void c(int i, Object obj) {
-        if (!this.e) {
-            t8d.b();
+        Class<?> cls = yhcVar.getClass();
+        if (zhc.M.containsKey(cls)) {
             return;
         }
-        a(this.a + 1);
-        int[] iArr = this.b;
-        int i2 = this.a;
-        iArr[i2] = i;
-        this.c[i2] = obj;
-        this.a = i2 + 1;
+        zhc.M.put(cls, yhcVar);
+        zhc.L.put(yhcVar.a, yhcVar);
     }
 
-    public final void d(a55 a55Var) {
-        if (this.a != 0) {
-            a55Var.getClass();
-            xm2 xm2Var = (xm2) a55Var.a;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    xm2Var.D(i3, ((Long) obj).longValue());
-                } else if (i4 == 1) {
-                    xm2Var.s(i3, ((Long) obj).longValue());
-                } else if (i4 == 2) {
-                    xm2Var.o(i3, (w61) obj);
-                } else if (i4 == 3) {
-                    xm2Var.A(i3, 3);
-                    ((yhc) obj).d(a55Var);
-                    xm2Var.A(i3, 4);
-                } else {
-                    if (i4 != 5) {
-                        xpb.f(nx5.b());
-                        return;
-                    }
-                    xm2Var.q(i3, ((Integer) obj).intValue());
-                }
-            }
-        }
+    public boolean c(zhc zhcVar, zhc zhcVar2) {
+        return zhcVar.K(zhcVar2);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || !(obj instanceof yhc)) {
-            return false;
-        }
-        yhc yhcVar = (yhc) obj;
-        int i = this.a;
-        if (i == yhcVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = yhcVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = yhcVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
-            }
-        }
-        return false;
+    public View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        o5 o5Var = new o5(i, rxbVar, context);
+        o5Var.setLayoutParams(x2f.c(-2.0f, -1));
+        return o5Var;
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (527 + i) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+    public boolean e(zhc zhcVar, zhc zhcVar2) {
+        return zhcVar.L(zhcVar2);
+    }
+
+    public boolean f() {
+        return !(this instanceof qs9);
+    }
+
+    public boolean g() {
+        return this instanceof j32;
+    }
+
+    public void a(ag9 ag9Var, View view, zhc zhcVar) {
+    }
+
+    public void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
     }
 }

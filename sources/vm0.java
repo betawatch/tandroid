@@ -3,9 +3,9 @@
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnectionFactory;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vm0 implements wm0, td6, d37, sv2, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class vm0 implements wm0, pe6, z37, ew2, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ int c;
@@ -16,14 +16,14 @@ public final /* synthetic */ class vm0 implements wm0, td6, d37, sv2, NativeLife
         this.c = i2;
     }
 
-    @Override // sv2
+    @Override // ew2
     public final void accept(Object obj) {
         switch (this.a) {
             case 4:
-                ((fo8) obj).J(this.b, this.c);
+                ((fp8) obj).J(this.b, this.c);
                 break;
             default:
-                ((fo8) obj).s0(this.b, this.c);
+                ((fp8) obj).s0(this.b, this.c);
                 break;
         }
     }
@@ -35,25 +35,25 @@ public final /* synthetic */ class vm0 implements wm0, td6, d37, sv2, NativeLife
         return lambda$startAecDump$10;
     }
 
-    @Override // d37
-    public final void e(c27 c27Var, int i) {
-        c27Var.c(i, this.b, this.c);
+    @Override // z37
+    public final void d(w27 w27Var, int i) {
+        w27Var.c(i, this.b, this.c);
     }
 
-    @Override // td6
+    @Override // pe6
     public final void invoke(Object obj) {
         switch (this.a) {
             case 1:
-                ((sn8) obj).M(this.b, this.c);
+                ((so8) obj).M(this.b, this.c);
                 break;
             default:
-                ((sn8) obj).M(this.b, this.c);
+                ((so8) obj).M(this.b, this.c);
                 break;
         }
     }
 
     @Override // wm0
-    public final int m(ewb ewbVar, boolean z) {
+    public final int m(rxb rxbVar, boolean z) {
         return z ? this.b : this.c;
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class r0 extends u8a {
+public final class r0 extends y9a {
     public final /* synthetic */ s0 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,7 +11,7 @@ public final class r0 extends u8a {
         this.e = s0Var;
     }
 
-    @Override // u8a, android.widget.PopupWindow
+    @Override // y9a, android.widget.PopupWindow
     public final void dismiss() {
         super.dismiss();
         this.e.Z1 = null;

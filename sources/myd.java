@@ -1,25 +1,45 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class myd extends n0f {
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ tzd c;
+public abstract class myd {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
-    public myd(TaskCompletionSource taskCompletionSource, tzd tzdVar) {
-        this.b = taskCompletionSource;
-        this.c = tzdVar;
+    static {
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new d0e("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw d0e.a();
+            }
+        } catch (d0e e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    @Override // t5f
-    public final void t(lje ljeVar) {
-        z8f.a(ljeVar.a, null, this.b);
+    public static dyd a(Object obj, Object obj2) {
+        dyd dydVar = (dyd) ((qod) obj);
+        byd bydVar = (byd) dydVar.a(5);
+        bydVar.a(dydVar);
+        qod qodVar = (qod) obj2;
+        if (bydVar.a.getClass().isInstance(qodVar)) {
+            bydVar.a((dyd) qodVar);
+            return bydVar.c();
+        }
+        ei6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 
-    @Override // t5f
-    public final void zze() {
-        this.c.T();
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

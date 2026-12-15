@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gie implements fy7 {
+public final class gie implements cz7 {
     public static final gie a = new gie();
+    public static final pe4 b = new pe4("logEventKey", o40.o(c4c.p(nxd.class, new ivd(1))));
+    public static final pe4 c = new pe4("eventCount", o40.o(c4c.p(nxd.class, new ivd(2))));
+    public static final pe4 d = new pe4("inferenceDurationStats", o40.o(c4c.p(nxd.class, new ivd(3))));
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        z7e z7eVar = (z7e) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, z7eVar.a);
+        dz7Var.a(c, z7eVar.b);
+        dz7Var.a(d, z7eVar.c);
     }
 }

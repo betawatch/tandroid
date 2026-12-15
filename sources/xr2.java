@@ -1,18 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class xr2 {
-    public static final /* synthetic */ long b = ay.a.objectFieldOffset(xr2.class.getDeclaredField("_handled$volatile"));
-    private volatile /* synthetic */ int _handled$volatile;
-    public final Throwable a;
+import java.io.Serializable;
 
-    public xr2(Throwable th, boolean z) {
-        this.a = th;
-        this._handled$volatile = z ? 1 : 0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class xr2 extends n28 implements Serializable {
+    public final v23 a;
+
+    public xr2(v23 v23Var) {
+        this.a = v23Var;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        return (obj instanceof xr2) && this.a == ((xr2) obj).a;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
     public final String toString() {
-        return getClass().getSimpleName() + '[' + this.a + ']';
+        return this.a.toString();
     }
 }

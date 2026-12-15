@@ -1,164 +1,125 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.database.Cursor;
-import android.media.RingtoneManager;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dx7 {
-    public final int a;
+public final /* synthetic */ class dx7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mx7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public dx7(int i) {
-        this.a = i;
+    public /* synthetic */ dx7(mx7 mx7Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = mx7Var;
+        this.c = j;
+        this.d = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x00d6  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x00e0  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x00ce  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x010e  */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(TLRPC.NotificationSound notificationSound, SharedPreferences.Editor editor, long j, long j2, int i) {
-        String str;
-        String str2;
-        String str3;
-        TLRPC.NotificationSound notificationSound2;
-        String str4;
-        if (notificationSound == null) {
-            return;
-        }
-        if (j != 0) {
-            String p = pw7.p(j, j2, true);
-            str = j10.i("sound_", p);
-            str3 = j10.i("sound_path_", p);
-            str2 = j10.i("sound_document_id_", p);
-        } else if (i == 0) {
-            str = "GroupSound";
-            str2 = "GroupSoundDocId";
-            str3 = "GroupSoundPath";
-        } else if (i == 3) {
-            str = "StoriesSound";
-            str2 = "StoriesSoundDocId";
-            str3 = "StoriesSoundPath";
-        } else if (i == 1) {
-            str = "GlobalSound";
-            str2 = "GlobalSoundDocId";
-            str3 = "GlobalSoundPath";
-        } else if (i == 4 || i == 5) {
-            str = "ReactionSound";
-            str2 = "ReactionSoundDocId";
-            str3 = "ReactionSoundPath";
-        } else {
-            str = "ChannelSound";
-            str2 = "ChannelSoundDocId";
-            str3 = "ChannelSoundPath";
-        }
-        String str5 = str3;
-        String str6 = str;
-        String str7 = str2;
-        if (notificationSound instanceof TLRPC.TL_notificationSoundLocal) {
-            TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal = (TLRPC.TL_notificationSoundLocal) notificationSound;
-            if ("Default".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundDefault();
-            } else if ("NoSound".equalsIgnoreCase(tL_notificationSoundLocal.data)) {
-                notificationSound2 = new TLRPC.TL_notificationSoundNone();
-            } else {
-                String str8 = tL_notificationSoundLocal.title;
-                if (str8 != null) {
-                    try {
-                        RingtoneManager ringtoneManager = new RingtoneManager(a.b);
-                        ringtoneManager.setType(2);
-                        Cursor cursor = ringtoneManager.getCursor();
-                        while (cursor.moveToNext()) {
-                            String string = cursor.getString(1);
-                            str4 = cursor.getString(2) + "/" + cursor.getString(0);
-                            if (str8.equalsIgnoreCase(string)) {
-                                break;
+    public final void run() {
+        boolean z;
+        int i;
+        boolean z2;
+        byte b = this.a;
+        byte b2 = 2;
+        int i2 = this.d;
+        long j = this.c;
+        mx7 mx7Var = this.b;
+        byte b3 = 1;
+        switch (b) {
+            case 0:
+                ro6 ro6Var = mx7Var.c;
+                ArrayList arrayList = mx7Var.a;
+                ro6 ro6Var2 = mx7Var.F;
+                lx7 lx7Var = (lx7) ro6Var2.f(j);
+                if (lx7Var != null) {
+                    HashMap hashMap = lx7Var.c;
+                    hashMap.remove(Integer.valueOf(i2));
+                    if (hashMap.isEmpty()) {
+                        ro6Var2.l(j);
+                        mx7Var.E.remove(lx7Var);
+                        wl7 messagesStorage = mx7Var.getMessagesStorage();
+                        messagesStorage.a.b(new xk7(messagesStorage, j, b2));
+                        z = true;
+                        i = 0;
+                        while (i < arrayList.size()) {
+                            xa7 xa7Var = (xa7) arrayList.get(i);
+                            if (xa7Var != null && xa7Var.N && xa7Var.f1() == i2) {
+                                arrayList.remove(i);
+                                i--;
+                                SparseArray sparseArray = (SparseArray) ro6Var.f(xa7.B0(xa7Var.k));
+                                if (sparseArray != null) {
+                                    sparseArray.remove(xa7Var.f1());
+                                    if (sparseArray.size() <= 0) {
+                                        ro6Var.l(xa7.B0(xa7Var.k));
+                                    }
+                                }
+                                z = true;
                             }
+                            i++;
                         }
-                    } catch (Throwable th) {
-                        lf4.g(th, true);
+                        if (!z) {
+                            mx7Var.Z(false);
+                            break;
+                        }
+                    } else {
+                        wl7 messagesStorage2 = mx7Var.getMessagesStorage();
+                        messagesStorage2.a.b(new cl7(messagesStorage2, lx7Var, b3));
                     }
                 }
-                str4 = null;
-                if (str4 == null) {
-                    return;
+                z = false;
+                i = 0;
+                while (i < arrayList.size()) {
+                }
+                if (!z) {
+                }
+                break;
+            default:
+                ro6 ro6Var3 = mx7Var.c;
+                ArrayList arrayList2 = mx7Var.a;
+                ro6 ro6Var4 = mx7Var.F;
+                lx7 lx7Var2 = (lx7) ro6Var4.f(j);
+                if (lx7Var2 != null) {
+                    ro6Var4.l(j);
+                    mx7Var.E.remove(lx7Var2);
+                    wl7 messagesStorage3 = mx7Var.getMessagesStorage();
+                    messagesStorage3.a.b(new xk7(messagesStorage3, j, b2));
+                    z2 = true;
                 } else {
-                    tL_notificationSoundLocal.data = str4;
+                    z2 = false;
                 }
-            }
-            if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-                editor.putString(str6, "Default");
-                editor.putString(str5, "Default");
-                editor.remove(str7);
-                return;
-            }
-            if (notificationSound2 instanceof TLRPC.TL_notificationSoundNone) {
-                editor.putString(str6, "NoSound");
-                editor.putString(str5, "NoSound");
-                editor.remove(str7);
-                return;
-            } else {
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundLocal) {
-                    TLRPC.TL_notificationSoundLocal tL_notificationSoundLocal2 = (TLRPC.TL_notificationSoundLocal) notificationSound2;
-                    editor.putString(str6, tL_notificationSoundLocal2.title);
-                    editor.putString(str5, tL_notificationSoundLocal2.data);
-                    editor.remove(str7);
-                    return;
+                int i3 = 0;
+                while (i3 < arrayList2.size()) {
+                    xa7 xa7Var2 = (xa7) arrayList2.get(i3);
+                    if (xa7Var2 != null && xa7Var2.N && xa7Var2.f1() <= i2) {
+                        arrayList2.remove(i3);
+                        i3--;
+                        SparseArray sparseArray2 = (SparseArray) ro6Var3.f(xa7.B0(xa7Var2.k));
+                        if (sparseArray2 != null) {
+                            sparseArray2.remove(xa7Var2.f1());
+                            if (sparseArray2.size() <= 0) {
+                                ro6Var3.l(xa7.B0(xa7Var2.k));
+                            }
+                        }
+                        z2 = true;
+                    }
+                    i3++;
                 }
-                if (notificationSound2 instanceof TLRPC.TL_notificationSoundRingtone) {
-                    TLRPC.TL_notificationSoundRingtone tL_notificationSoundRingtone = (TLRPC.TL_notificationSoundRingtone) notificationSound2;
-                    editor.putLong(str7, tL_notificationSoundRingtone.id);
-                    rx6.d0(this.a).A0.g(true);
-                    rx6.d0(this.a).A0.c(tL_notificationSoundRingtone.id);
-                    return;
+                if (z2) {
+                    mx7Var.Z(false);
+                    mx7Var.d0();
+                    break;
                 }
-                return;
-            }
+                break;
         }
-        notificationSound2 = notificationSound;
-        if (!(notificationSound2 instanceof TLRPC.TL_notificationSoundDefault)) {
-        }
-    }
-
-    public final SharedPreferences b() {
-        return li7.s1(this.a).Z3;
-    }
-
-    public final int c(int i, long j, long j2, String str) {
-        String p = pw7.p(j, j2, true);
-        SharedPreferences b = b();
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(p);
-        return b.contains(sb.toString()) ? xz6.g(str, p, b(), i) : xz6.g(str, pw7.p(j, 0L, true), b(), i);
-    }
-
-    public final long d(long j, long j2) {
-        String p = pw7.p(j, j2, true);
-        if (b().contains("sound_document_id_" + p)) {
-            return b().getLong("sound_document_id_" + p, 0L);
-        }
-        String p2 = pw7.p(j, 0L, true);
-        return b().getLong("sound_document_id_" + p2, 0L);
-    }
-
-    public final boolean e(long j, long j2) {
-        String p = pw7.p(j, j2, false);
-        if (b().contains("custom_" + p)) {
-            return b().getBoolean("custom_" + p, false);
-        }
-        String p2 = pw7.p(j, 0L, false);
-        return b().getBoolean("custom_" + p2, false);
-    }
-
-    public final String f(long j, long j2) {
-        String p = pw7.p(j, j2, false);
-        if (b().contains("sound_path_" + p)) {
-            return b().getString("sound_path_" + p, null);
-        }
-        String p2 = pw7.p(j, 0L, false);
-        return b().getString("sound_path_" + p2, null);
     }
 }

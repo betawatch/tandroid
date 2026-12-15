@@ -1,18 +1,19 @@
 // default package
 
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Executor;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class xq7 {
-    public final WeakReference a;
-    public final Executor b;
-    public final /* synthetic */ cy2 c;
+public final class xq7 extends Exception {
+    public final int a;
 
-    public xq7(cy2 cy2Var, rc3 rc3Var, Executor executor) {
-        this.c = cy2Var;
-        this.a = new WeakReference(rc3Var);
-        this.b = executor;
+    public xq7(String str) {
+        super(str);
+        this.a = 13;
+    }
+
+    public xq7(String str, IOException iOException) {
+        super(str, iOException);
+        this.a = 29;
     }
 }

@@ -1,18 +1,117 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class z1c extends xz5 {
-    public String e;
+import android.net.Uri;
+import j$.util.Objects;
 
-    @Override // xz5
-    public final xz5 s() {
-        this.e = null;
-        return this;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class z1c {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final Object p = new Object();
+    public static final hz6 q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public Object a = p;
+    public hz6 b = q;
+    public Object c;
+    public long d;
+    public long e;
+    public long f;
+    public boolean g;
+    public boolean h;
+    public bz6 i;
+    public boolean j;
+    public long k;
+    public long l;
+    public int m;
+    public int n;
+    public long o;
+
+    static {
+        uy6 uy6Var = new uy6();
+        uy6Var.a = "androidx.media3.common.Timeline";
+        uy6Var.b = Uri.EMPTY;
+        q = uy6Var.a();
+        r = "1";
+        s = "2";
+        t = "3";
+        u = "4";
+        v = "5";
+        w = "6";
+        x = "7";
+        y = "8";
+        z = "9";
+        A = "a";
+        B = "b";
+        C = "c";
+        D = "d";
+        E = "e";
     }
 
-    @Override // xz5
-    public String toString() {
-        return this.e;
+    public final boolean a() {
+        return this.i != null;
+    }
+
+    public final void b(Object obj, hz6 hz6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, bz6 bz6Var, long j4, long j5, int i, int i2, long j6) {
+        this.a = obj;
+        if (hz6Var == null) {
+            hz6Var = q;
+        }
+        this.b = hz6Var;
+        this.c = obj2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = z2;
+        this.h = z3;
+        this.i = bz6Var;
+        this.k = j4;
+        this.l = j5;
+        this.m = i;
+        this.n = i2;
+        this.o = j6;
+        this.j = false;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !z1c.class.equals(obj.getClass())) {
+            return false;
+        }
+        z1c z1cVar = (z1c) obj;
+        return Objects.equals(this.a, z1cVar.a) && Objects.equals(this.b, z1cVar.b) && Objects.equals(this.c, z1cVar.c) && Objects.equals(this.i, z1cVar.i) && this.d == z1cVar.d && this.e == z1cVar.e && this.f == z1cVar.f && this.g == z1cVar.g && this.h == z1cVar.h && this.j == z1cVar.j && this.k == z1cVar.k && this.l == z1cVar.l && this.m == z1cVar.m && this.n == z1cVar.n && this.o == z1cVar.o;
+    }
+
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + ((this.a.hashCode() + ov7.t3) * 31)) * 31;
+        Object obj = this.c;
+        int hashCode2 = (hashCode + (obj == null ? 0 : obj.hashCode())) * 31;
+        bz6 bz6Var = this.i;
+        int hashCode3 = (hashCode2 + (bz6Var != null ? bz6Var.hashCode() : 0)) * 31;
+        long j = this.d;
+        int i = (hashCode3 + ((int) (j ^ (j >>> 32)))) * 31;
+        long j2 = this.e;
+        int i2 = (i + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.f;
+        int i3 = (((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31;
+        long j4 = this.k;
+        int i4 = (i3 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        long j5 = this.l;
+        int i5 = (((((i4 + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31;
+        long j6 = this.o;
+        return i5 + ((int) (j6 ^ (j6 >>> 32)));
     }
 }

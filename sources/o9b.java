@@ -1,40 +1,26 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stats;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class o9b {
-    public boolean a;
-    public String b;
-    public long c;
-    public xl1 d;
-    public xl1 e;
-    public String f;
-    public String g;
-    public boolean h;
-    public final byte i;
-    public final String j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public boolean o;
+public final class o9b extends gw1 {
+    public final /* synthetic */ boolean Yd;
+    public final /* synthetic */ x9b Zd;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public o9b(String str, int i) {
-        this.j = str;
-        this.i = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public o9b(x9b x9bVar, Bundle bundle, boolean z) {
+        super(bundle);
+        this.Zd = x9bVar;
+        this.Yd = z;
     }
 
-    public final void a(int i, int i2, int i3, pkc pkcVar) {
-        if (this.k) {
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        if (this.Yd) {
             return;
         }
-        this.k = true;
-        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
-        tL_loadAsyncGraph.token = this.f;
-        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new g1b(this, pkcVar, (byte) 3), null, null, 0, i3, 1, true), i2);
+        this.Zd.show();
     }
 }

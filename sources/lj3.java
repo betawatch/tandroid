@@ -1,45 +1,30 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lj3 implements xkc {
+public final /* synthetic */ class lj3 implements pl7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
+    public final /* synthetic */ nm3 b;
 
-    public /* synthetic */ lj3(Activity activity, byte b) {
+    public /* synthetic */ lj3(nm3 nm3Var, byte b) {
         this.a = b;
-        this.b = activity;
+        this.b = nm3Var;
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
+    @Override // pl7
+    public final void a(int i) {
         byte b = this.a;
-        Activity activity = this.b;
-        Boolean bool = (Boolean) obj;
+        nm3 nm3Var = this.b;
         switch (b) {
             case 0:
-                if (bool.booleanValue()) {
-                    if (!t4f.a()) {
-                        t4f.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
+                nm3Var.W1 = i != 0;
+                ij7.f1().edit().putBoolean("askAboutContacts", nm3Var.W1).apply();
+                nm3Var.C2(false);
                 break;
             default:
-                if (bool.booleanValue()) {
-                    if (!t4f.a()) {
-                        t4f.f();
-                        break;
-                    } else {
-                        activity.requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
-                        break;
-                    }
-                }
+                nm3Var.W1 = i != 0;
+                ij7.f1().edit().putBoolean("askAboutContacts", nm3Var.W1).commit();
+                nm3Var.C2(false);
                 break;
         }
     }

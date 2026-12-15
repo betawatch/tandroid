@@ -1,32 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class cb0 extends ja4 {
-    public final Integer a;
+import java.util.Arrays;
 
-    public cb0(Integer num) {
-        this.a = num;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class cb0 extends ba4 {
+    public final byte[] a;
+    public final byte[] b;
+
+    public cb0(byte[] bArr, byte[] bArr2) {
+        this.a = bArr;
+        this.b = bArr2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ja4)) {
-            return false;
+        if (obj instanceof ba4) {
+            ba4 ba4Var = (ba4) obj;
+            boolean z = ba4Var instanceof cb0;
+            if (Arrays.equals(this.a, ((cb0) ba4Var).a)) {
+                if (Arrays.equals(this.b, ((cb0) ba4Var).b)) {
+                    return true;
+                }
+            }
         }
-        Integer num = this.a;
-        cb0 cb0Var = (cb0) ((ja4) obj);
-        return num == null ? cb0Var.a == null : num.equals(cb0Var.a);
+        return false;
     }
 
     public final int hashCode() {
-        Integer num = this.a;
-        return 1000003 ^ (num == null ? 0 : num.hashCode());
+        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
     }
 
     public final String toString() {
-        return "ExternalPRequestContext{originAssociatedProductId=" + this.a + "}";
+        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
     }
 }

@@ -1,29 +1,29 @@
 // default package
 
-import android.content.DialogInterface;
-import android.widget.EditText;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qf implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class qf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ EditText b;
+    public final /* synthetic */ qmc b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ qf(EditText editText, byte b) {
+    public /* synthetic */ qf(qmc qmcVar, long j, byte b) {
         this.a = b;
-        this.b = editText;
+        this.b = qmcVar;
+        this.c = j;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        EditText editText = this.b;
+        long j = this.c;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                am.w1(editText);
+                qmcVar.a(Long.valueOf(j));
                 break;
             default:
-                am.w1(editText);
+                qmcVar.a(Long.valueOf(j));
                 break;
         }
     }

@@ -2,7 +2,7 @@ package org.telegram.ui.Wallet;
 
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class d implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class d implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((WalletEngine2) obj3).lambda$prepareRotateKey$37((ukc) obj2, (WalletEngine2.PreparedRotation) obj, str);
+                ((WalletEngine2) obj3).lambda$prepareRotateKey$37((nmc) obj2, (WalletEngine2.PreparedRotation) obj, str);
                 break;
             case 1:
                 ((WalletEngine2) obj3).lambda$rotateKey$55((WalletEngine2.RotationCallbacks) obj2, (byte[]) obj, str);

@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class jcf implements fy7 {
-    public static final jcf a = new jcf();
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class jcf {
+    public static int a(iuf iufVar) {
+        iufVar.getClass();
+        return Math.max(1, (int) Math.ceil(0.5f * bm.p)) + (((int) Math.ceil(1.9f * bm.p)) << 1);
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
+        int min = Math.min(i, bitmap.getWidth());
+        int i4 = (int) f;
+        int i5 = (int) f2;
+        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
     }
 }

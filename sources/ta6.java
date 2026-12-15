@@ -1,43 +1,28 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ta6 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ bb6 b;
+public class ta6 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final int e;
+    public boolean f;
 
-    public /* synthetic */ ta6(bb6 bb6Var, byte b) {
-        this.a = b;
-        this.b = bb6Var;
+    public ta6(int i, int i2, int i3, String str, String str2) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = i3;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        bb6 bb6Var = this.b;
-        switch (b) {
-            case 0:
-                o8 o8Var = bb6Var.s;
-                if (o8Var != null) {
-                    o8Var.d(true);
-                }
-                bb6Var.r.a();
-                break;
-            case 1:
-                bb6Var.g();
-                break;
-            case 2:
-                o8 o8Var2 = bb6Var.s;
-                if (o8Var2 != null) {
-                    o8Var2.d(true);
-                }
-                bb6Var.d();
-                break;
-            default:
-                bb6Var.r.f();
-                break;
-        }
+    public static ta6 a(int i, int i2) {
+        return new ta6(i, i2, -1, null, null);
+    }
+
+    public static ta6 b(int i, int i2, String str) {
+        return new ta6(i, -1, i2, null, str);
     }
 }

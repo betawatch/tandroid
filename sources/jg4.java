@@ -1,96 +1,168 @@
 // default package
 
+import java.io.Closeable;
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Map;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jg4 extends p46 implements dv4 {
-    public static final jg4 c;
-    public static final jg4 d;
-    public static final jg4 e;
-    public final /* synthetic */ byte b;
+public class jg4 implements dm2 {
+    public final File a;
+    public final pha b;
+    public final AtomicBoolean c;
 
-    static {
-        int i = 1;
-        c = new jg4(i, (byte) 0);
-        d = new jg4(i, (byte) 1);
-        e = new jg4(i, (byte) 2);
+    public jg4(File file, pha phaVar) {
+        phaVar.getClass();
+        this.a = file;
+        this.b = phaVar;
+        this.c = new AtomicBoolean(false);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jg4(int i, byte b) {
-        super(i);
-        this.b = b;
-    }
-
-    @Override // dv4
-    public final Object invoke(Object obj) {
-        String valueOf;
-        int i;
-        switch (this.b) {
-            case 0:
-                File file = (File) obj;
-                file.getClass();
-                String absolutePath = file.getCanonicalFile().getAbsolutePath();
-                absolutePath.getClass();
-                return new qua(absolutePath);
-            case 1:
-                Map.Entry entry = (Map.Entry) obj;
-                entry.getClass();
-                Object value = entry.getValue();
-                if (value instanceof byte[]) {
-                    StringBuilder sb = new StringBuilder();
-                    sb.append((CharSequence) "[");
-                    int i2 = 0;
-                    for (byte b : (byte[]) value) {
-                        i2++;
-                        if (i2 > 1) {
-                            sb.append((CharSequence) ", ");
-                        }
-                        sb.append((CharSequence) String.valueOf((int) b));
+    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(6:5|6|7|(1:(1:(5:11|12|13|14|15)(2:25|26))(3:27|28|29))(2:40|(6:44|45|47|48|(1:50)|51)(2:42|43))|30|31))|69|6|7|(0)(0)|30|31|(3:(1:21)|(0)|(1:36))) */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x0083, code lost:
+    
+        r8 = new java.io.FileInputStream(r7.a);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x008a, code lost:
+    
+        r0.a = r8;
+        r0.b = null;
+        r0.e = 2;
+        r7 = r1.l(r8);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0094, code lost:
+    
+        if (r7 != r5) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x0097, code lost:
+    
+        r8 = r7;
+        r7 = r8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x009e, code lost:
+    
+        r7 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x009f, code lost:
+    
+        r8 = r7;
+        r7 = r8;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x00ac, code lost:
+    
+        return r1.d();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x0078, code lost:
+    
+        r7 = r1;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0045  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0083  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x00a8  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
+    /* JADX WARN: Type inference failed for: r1v0, types: [int] */
+    /* JADX WARN: Type inference failed for: r1v1 */
+    /* JADX WARN: Type inference failed for: r1v11, types: [jg4] */
+    /* JADX WARN: Type inference failed for: r1v5 */
+    /* JADX WARN: Type inference failed for: r1v9 */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static Object a(jg4 jg4Var, rz2 rz2Var) {
+        ig4 ig4Var;
+        ?? r1;
+        Throwable th;
+        FileInputStream fileInputStream;
+        FileInputStream fileInputStream2;
+        if (rz2Var instanceof ig4) {
+            ig4Var = (ig4) rz2Var;
+            int i = ig4Var.e;
+            if ((i & TLObject.FLAG_31) != 0) {
+                ig4Var.e = i - TLObject.FLAG_31;
+                Object obj = ig4Var.c;
+                r1 = ig4Var.e;
+                m03 m03Var = m03.a;
+                if (r1 != 0) {
+                    q8f.b(obj);
+                    if (jg4Var.c.get()) {
+                        irb.b("This scope has already been closed.");
+                        return null;
                     }
-                    sb.append((CharSequence) "]");
-                    valueOf = sb.toString();
-                } else {
-                    valueOf = String.valueOf(entry.getValue());
-                }
-                return xz6.o(((qr8) entry.getKey()).a, " = ", valueOf, new StringBuilder("  "));
-            default:
-                ArrayList arrayList = ((udd) obj).a;
-                ArrayList arrayList2 = new ArrayList(un2.c(arrayList, 10));
-                int size = arrayList.size();
-                int i3 = 0;
-                while (i3 < size) {
-                    Object obj2 = arrayList.get(i3);
-                    i3++;
-                    qdd qddVar = (qdd) obj2;
-                    int i4 = qddVar.c;
-                    if (i4 == 0) {
-                        i = 0;
-                    } else if (i4 != 1) {
-                        i = 2;
-                        if (i4 != 2) {
-                            i = 3;
-                            if (i4 != 3) {
-                                i = 4;
-                                if (i4 != 4) {
-                                    t8d.g(qddVar.c, "Unknown capability status: ");
-                                    return null;
-                                }
-                            } else {
-                                continue;
-                            }
-                        } else {
-                            continue;
+                    try {
+                        fileInputStream2 = new FileInputStream(jg4Var.a);
+                    } catch (FileNotFoundException unused) {
+                        File file = jg4Var.a;
+                        pha phaVar = jg4Var.b;
+                        if (!file.exists()) {
                         }
-                    } else {
-                        i = 1;
                     }
-                    arrayList2.add(new dmc(qddVar.a, i, qddVar.b));
+                    try {
+                        pha phaVar2 = jg4Var.b;
+                        ig4Var.a = jg4Var;
+                        ig4Var.b = fileInputStream2;
+                        ig4Var.e = 1;
+                        Object l = phaVar2.l(fileInputStream2);
+                        if (l != m03Var) {
+                            fileInputStream = fileInputStream2;
+                            obj = l;
+                        }
+                        return m03Var;
+                    } catch (Throwable th2) {
+                        r1 = jg4Var;
+                        fileInputStream = fileInputStream2;
+                        th = th2;
+                        throw th;
+                    }
                 }
-                return arrayList2;
+                if (r1 != 1) {
+                    if (r1 != 2) {
+                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    Closeable closeable = (Closeable) ig4Var.a;
+                    try {
+                        q8f.b(obj);
+                        y6e.a(closeable, null);
+                        return obj;
+                    } catch (Throwable th3) {
+                        Throwable th4 = th3;
+                        try {
+                            throw th;
+                        } finally {
+                        }
+                    }
+                }
+                fileInputStream = ig4Var.b;
+                r1 = (jg4) ig4Var.a;
+                try {
+                    q8f.b(obj);
+                } catch (Throwable th5) {
+                    th = th5;
+                    try {
+                        throw th;
+                    } finally {
+                    }
+                }
+                y6e.a(fileInputStream, null);
+                return obj;
+            }
         }
+        ig4Var = new ig4(jg4Var, rz2Var);
+        Object obj2 = ig4Var.c;
+        r1 = ig4Var.e;
+        m03 m03Var2 = m03.a;
+        if (r1 != 0) {
+        }
+        y6e.a(fileInputStream, null);
+        return obj2;
+    }
+
+    @Override // dm2
+    public final void close() {
+        this.c.set(true);
     }
 }

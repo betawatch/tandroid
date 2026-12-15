@@ -1,42 +1,37 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class n0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ qkc c;
-    public final /* synthetic */ TL_wallet.sendTransfer d;
-    public final /* synthetic */ String e;
+public final class n0d extends l1d {
+    public final /* synthetic */ z0d m0;
 
-    public /* synthetic */ n0d(WalletEngine2 walletEngine2, qkc qkcVar, TL_wallet.sendTransfer sendtransfer, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = qkcVar;
-        this.d = sendtransfer;
-        this.e = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public n0d(z0d z0dVar, Context context) {
+        super(context);
+        this.m0 = z0dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.sendTransfer sendtransfer = this.d;
-        qkc qkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$prepareTonConnectTransfer$4(qkcVar, sendtransfer, str);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareTonConnectTransferPair$7(qkcVar, sendtransfer, str);
-                break;
-            default:
-                walletEngine2.lambda$prepareSendNFT$28(qkcVar, sendtransfer, str);
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, 0);
+        z0d z0dVar = this.m0;
+        if (z0dVar.r <= 0 || getMeasuredHeight() <= z0dVar.r) {
+            return;
         }
+        int paddingRight = getPaddingRight() + getPaddingLeft();
+        int paddingBottom = getPaddingBottom() + getPaddingTop();
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, z0dVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
+    }
+
+    @Override // l1d
+    public final void setStickerStyle(float[] fArr) {
+        super.setStickerStyle(fArr);
+        z0d z0dVar = this.m0;
+        z0dVar.d1(z0dVar.F0);
+        z0dVar.e1(fArr);
     }
 }

@@ -1,46 +1,43 @@
 // default package
 
-import android.content.Context;
+import android.view.View;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class z7b extends h8b {
-    public final /* synthetic */ boolean n0;
-    public final /* synthetic */ int o0;
-    public final /* synthetic */ k8b p0;
+public final /* synthetic */ class z7b implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t8b b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z7b(k8b k8bVar, Context context, ewb ewbVar, boolean z, int i) {
-        super(context, ewbVar);
-        this.p0 = k8bVar;
-        this.n0 = z;
-        this.o0 = i;
+    public /* synthetic */ z7b(t8b t8bVar, byte b) {
+        this.a = b;
+        this.b = t8bVar;
     }
 
-    @Override // h8b
-    public final void e(int i) {
-        long j = i;
-        k8b k8bVar = this.p0;
-        k8bVar.D0(j);
-        l61 l61Var = k8bVar.s1;
-        if (l61Var != null) {
-            l61Var.i(t7b.a1(false, jh6.a0(null, null, 2131744623, jh6.E(j, ',')), k8bVar.I1), true, true);
-        }
-        if (this.n0) {
-            hf6 hf6Var = k8bVar.w1;
-            hf6Var.g = j;
-            k8bVar.x1.set(hf6Var);
-            int i2 = this.o0;
-            f(ql5.b(i2, i, 3), ql5.b(i2, i, 4), true);
-        }
-    }
-
-    @Override // h8b
-    public final void setValue(int i) {
-        super.setValue(i);
-        if (this.n0) {
-            int i2 = this.o0;
-            f(ql5.b(i2, i, 3), ql5.b(i2, i, 4), true);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        e Q;
+        e Q2;
+        byte b = this.a;
+        t8b t8bVar = this.b;
+        switch (b) {
+            case 0:
+                if (t8bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
+                    kh0 kh0Var = new kh0();
+                    kh0Var.a = true;
+                    Q.showAsSheet(new g9b(), kh0Var);
+                    break;
+                }
+                break;
+            default:
+                if (t8bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
+                    kh0 kh0Var2 = new kh0();
+                    kh0Var2.a = true;
+                    Q2.showAsSheet(new g9b(), kh0Var2);
+                    break;
+                }
+                break;
         }
     }
 }

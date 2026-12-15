@@ -9,7 +9,7 @@ import java.nio.ShortBuffer;
 import java.util.ArrayList;
 import org.telegram.messenger.video.MediaCodecVideoConvertor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public class AudioRecoder {
     private static final int BYTES_PER_SHORT = 2;
@@ -89,7 +89,7 @@ public class AudioRecoder {
                 this.audioInputs.get(i).d();
             }
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 

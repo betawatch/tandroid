@@ -1,17 +1,9 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ui5 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet b;
-    public final /* synthetic */ zi5 c;
-
-    public ui5(zi5 zi5Var, boolean z, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        this.c = zi5Var;
-        this.a = z;
-        this.b = tL_messages_stickerSet;
-    }
+public interface ui5 {
+    void b(ArrayList arrayList, boolean z, boolean z2);
 }

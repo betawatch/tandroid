@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class r11 {
     public final int a;
@@ -14,18 +14,18 @@ public final class r11 {
     public final int c;
     public final boolean d;
     public final Executor e;
-    public final hj9 f;
+    public final qn9 f;
 
-    public r11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, hj9 hj9Var) {
+    public r11(int i, TLRPC.InputGroupCall inputGroupCall, int i2, boolean z, Executor executor, qn9 qn9Var) {
         this.a = i;
         this.b = inputGroupCall;
         this.c = i2;
         this.d = z;
         this.e = executor;
-        this.f = hj9Var;
+        this.f = qn9Var;
     }
 
-    public final ph a(z01 z01Var, y01 y01Var) {
+    public final qh a(z01 z01Var, y01 y01Var) {
         TLRPC.TL_upload_getFile tL_upload_getFile = new TLRPC.TL_upload_getFile();
         TLRPC.TL_inputGroupCallStream tL_inputGroupCallStream = new TLRPC.TL_inputGroupCallStream();
         tL_inputGroupCallStream.call = this.b;
@@ -40,18 +40,18 @@ public final class r11 {
         tL_upload_getFile.location = tL_inputGroupCallStream;
         tL_upload_getFile.offset = 0L;
         tL_upload_getFile.limit = i != 0 ? TLObject.FLAG_19 : 131072;
-        return new ph(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new q11(this, y01Var, (byte) 0), 2, 2, this.c), (byte) 2);
+        return new qh(this, ConnectionsManager.getInstance(this.a).sendRequest(tL_upload_getFile, new q11(this, y01Var, (byte) 0), 2, 2, this.c), (byte) 2);
     }
 
     public final void b(m01 m01Var) {
         boolean z = this.d;
         int i = this.a;
         if (!z) {
-            this.e.execute(new gu(m01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
+            this.e.execute(new hu(m01Var, ConnectionsManager.getInstance(i).getCurrentTimeMillis(), (byte) 4));
         } else {
             TL_phone.getGroupCallStreamChannels getgroupcallstreamchannels = new TL_phone.getGroupCallStreamChannels();
             getgroupcallstreamchannels.call = this.b;
-            ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new m9d(this, m01Var), 2, 2, this.c);
+            ConnectionsManager.getInstance(i).sendRequest(getgroupcallstreamchannels, new o(this, m01Var, (byte) 29), 2, 2, this.c);
         }
     }
 }

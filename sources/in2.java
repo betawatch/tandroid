@@ -1,85 +1,43 @@
 // default package
 
-import android.view.TextureView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import java.io.IOException;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class in2 extends VideoPlayerHolderBase {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ in2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class in2 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public in2(int i, int i2) {
+        super(r0.toString());
+        StringBuilder sb = new StringBuilder(ov7.s1);
+        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
+        sb.append(i);
+        sb.append(" limit ");
+        sb.append(i2);
+        sb.append(").");
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        switch (this.a) {
-            case 0:
-                return !((jn2) this.b).p.o0;
-            default:
-                return super.needRepeat();
-        }
+    public /* synthetic */ in2(IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                jn2 jn2Var = (jn2) obj;
-                jn2Var.f = true;
-                jn2Var.p.invalidate();
-                break;
-            default:
-                hoc hocVar = (hoc) obj;
-                TextureView textureView = hocVar.K;
-                if (textureView != null && !hocVar.G) {
-                    textureView.setAlpha(0.0f);
-                    textureView.animate().alpha(1.0f).setListener(new ocb(this, (byte) 22)).setDuration(200L);
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public in2(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
+        Locale locale = Locale.US;
+        StringBuilder o = zs8.o(j, "Pos: ", ", limit: ");
+        o.append(j2);
+        o.append(", len: ");
+        o.append(i);
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        switch (this.a) {
-            case 1:
-                hoc hocVar = (hoc) this.b;
-                in2 in2Var = hocVar.I;
-                if (in2Var != null) {
-                    if (i != 4) {
-                        if (i == 1) {
-                            in2Var.play();
-                            break;
-                        }
-                    } else {
-                        in2Var.seekTo(0L);
-                        hocVar.I.play();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.onStateChanged(z, i);
-                break;
-        }
-    }
-
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        switch (this.a) {
-            case 0:
-                am.f3(new hn2(this, i, i2, i3, (byte) 0));
-                break;
-            default:
-                super.onVideoSizeChanged(i, i2, i3, f);
-                break;
-        }
+    public in2(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
     }
 }

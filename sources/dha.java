@@ -1,60 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class dha {
-    public static final cha Companion = new cha();
-    public final Boolean a;
-    public final Double b;
-    public final Integer c;
-    public final Integer d;
-    public final Long e;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-    public /* synthetic */ dha(int i, Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        if (31 != (i & 31)) {
-            b5f.a(i, 31, bha.a.d());
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class dha implements Iterator, qz2 {
+    public byte a;
+    public Object b;
+    public qz2 c;
+
+    public final RuntimeException a() {
+        byte b = this.a;
+        if (b == 4) {
+            return new NoSuchElementException();
+        }
+        if (b == 5) {
+            return new IllegalStateException("Iterator has failed.");
+        }
+        return new IllegalStateException("Unexpected state of the iterator: " + ((int) this.a));
+    }
+
+    public final void c(Object obj, wm9 wm9Var) {
+        this.b = obj;
+        this.a = (byte) 3;
+        this.c = wm9Var;
+    }
+
+    @Override // qz2
+    public final d03 getContext() {
+        return s54.a;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        byte b;
+        while (true) {
+            b = this.a;
+            if (b != 0) {
+                break;
+            }
+            this.a = (byte) 5;
+            qz2 qz2Var = this.c;
+            qz2Var.getClass();
+            this.c = null;
+            qz2Var.resumeWith(fjc.a);
+        }
+        if (b == 1) {
             throw null;
         }
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
+        if (b == 2 || b == 3) {
             return true;
         }
-        if (!(obj instanceof dha)) {
+        if (b == 4) {
             return false;
         }
-        dha dhaVar = (dha) obj;
-        return fx5.a(this.a, dhaVar.a) && fx5.a(this.b, dhaVar.b) && fx5.a(this.c, dhaVar.c) && fx5.a(this.d, dhaVar.d) && fx5.a(this.e, dhaVar.e);
+        throw a();
     }
 
-    public final int hashCode() {
-        Boolean bool = this.a;
-        int hashCode = (bool == null ? 0 : bool.hashCode()) * 31;
-        Double d = this.b;
-        int hashCode2 = (hashCode + (d == null ? 0 : d.hashCode())) * 31;
-        Integer num = this.c;
-        int hashCode3 = (hashCode2 + (num == null ? 0 : num.hashCode())) * 31;
-        Integer num2 = this.d;
-        int hashCode4 = (hashCode3 + (num2 == null ? 0 : num2.hashCode())) * 31;
-        Long l = this.e;
-        return hashCode4 + (l != null ? l.hashCode() : 0);
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        if (b == 0 || b == 1) {
+            if (hasNext()) {
+                return next();
+            }
+            e95.p();
+            return null;
+        }
+        if (b == 2) {
+            this.a = (byte) 1;
+            throw null;
+        }
+        if (b != 3) {
+            throw a();
+        }
+        this.a = (byte) 0;
+        Object obj = this.b;
+        this.b = null;
+        return obj;
     }
 
-    public final String toString() {
-        return "SessionConfigs(sessionsEnabled=" + this.a + ", sessionSamplingRate=" + this.b + ", sessionTimeoutSeconds=" + this.c + ", cacheDurationSeconds=" + this.d + ", cacheUpdatedTimeSeconds=" + this.e + ')';
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 
-    public dha(Boolean bool, Double d, Integer num, Integer num2, Long l) {
-        this.a = bool;
-        this.b = d;
-        this.c = num;
-        this.d = num2;
-        this.e = l;
+    @Override // qz2
+    public final void resumeWith(Object obj) {
+        q8f.b(obj);
+        this.a = (byte) 4;
     }
 }

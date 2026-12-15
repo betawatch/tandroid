@@ -1,50 +1,27 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class q3a {
-    public static ArrayList d;
-    public final String a;
-    public final String b;
-    public final String c;
+    public static final q3a a;
+    public static final q3a b;
+    public static final /* synthetic */ q3a[] c;
 
-    public q3a(String str, String str2, String str3) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
+    static {
+        q3a q3aVar = new q3a("LINE", 0);
+        a = q3aVar;
+        q3a q3aVar2 = new q3a("TAB", 1);
+        b = q3aVar2;
+        c = new q3a[]{q3aVar, q3aVar2};
     }
 
-    public static q3a a() {
-        ArrayList b = b();
-        return b.isEmpty() ? new q3a("Google", "https://www.google.com/search?q=", "https://suggestqueries.google.com/complete/search?client=chrome&amp;q=") : (q3a) b.get(Utilities.j(uma.l0, b.size() - 1, 0));
+    public static q3a valueOf(String str) {
+        return (q3a) Enum.valueOf(q3a.class, str);
     }
 
-    public static ArrayList b() {
-        if (d == null) {
-            d = new ArrayList();
-            int i = 1;
-            while (true) {
-                String c = c(jh6.N0("SearchEngine" + i + "Name"));
-                if (c == null) {
-                    break;
-                }
-                String c2 = c(jh6.N0("SearchEngine" + i + "SearchURL"));
-                String c3 = c(jh6.N0("SearchEngine" + i + "AutocompleteURL"));
-                c(jh6.N0("SearchEngine" + i + "PrivacyPolicyURL"));
-                d.add(new q3a(c, c2, c3));
-                i++;
-            }
-        }
-        return d;
-    }
-
-    public static String c(String str) {
-        if (str.startsWith("LOC_ERR") || "reserved".equals(str)) {
-            return null;
-        }
-        return str;
+    public static q3a[] values() {
+        return (q3a[]) c.clone();
     }
 }

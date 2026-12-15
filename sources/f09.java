@@ -1,97 +1,91 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class f09 extends Drawable {
-    public final ho a;
-    public final Paint b;
-    public int c;
-    public float d;
-    public float e;
-    public final tk1 f;
-    public mm1 g;
+public final class f09 implements rxb {
+    public final /* synthetic */ ProfileActivity a;
 
-    public f09(String str) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.d = 1.0f;
-        this.e = 1.0f;
-        this.f = new tk1(this);
-        ho hoVar = new ho(false, false, false);
-        this.a = hoVar;
-        hoVar.setCallback(new jo(this, (byte) 7));
-        hoVar.t(str, true, true);
-        hoVar.w(am.M(11.0f));
-        hoVar.b = 17;
-        paint.setColor(520093696);
+    public f09(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    public final void a(int i) {
-        Paint paint = this.b;
-        if (paint.getColor() != i) {
-            paint.setColor(i);
-            invalidateSelf();
+    @Override // rxb
+    public final boolean a() {
+        rxb rxbVar = this.a.A0;
+        return rxbVar != null ? rxbVar.a() : vxb.I.o();
+    }
+
+    @Override // rxb
+    public final ColorFilter b() {
+        rxb rxbVar = this.a.A0;
+        return rxbVar != null ? rxbVar.b() : vxb.p3;
+    }
+
+    @Override // rxb
+    public final Paint c(String str) {
+        ProfileActivity profileActivity = this.a;
+        Paint paint = profileActivity.N5;
+        if (profileActivity.K5 <= 0.0f || !"paintDivider".equals(str)) {
+            rxb rxbVar = profileActivity.A0;
+            return rxbVar != null ? rxbVar.c(str) : vxb.U0(str);
         }
+        paint.setColor(profileActivity.j2(vxb.X6));
+        return paint;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        float f = this.d * this.e;
-        if (f <= 0.0f) {
-            return;
+    @Override // rxb
+    public final sha d() {
+        return vxb.L0(this.a.A0);
+    }
+
+    @Override // rxb
+    public final boolean e() {
+        return doa.C0;
+    }
+
+    @Override // rxb
+    public final int f(int i) {
+        return i(i);
+    }
+
+    @Override // rxb
+    public final boolean g() {
+        rxb rxbVar = this.a.A0;
+        return rxbVar != null && rxbVar.g();
+    }
+
+    @Override // rxb
+    public final Drawable getDrawable(String str) {
+        rxb rxbVar = this.a.A0;
+        if (rxbVar != null) {
+            return rxbVar.getDrawable(str);
         }
-        RectF rectF = am.P;
-        rectF.set(getBounds());
-        canvas.save();
-        float a = this.f.a(0.1f);
-        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
-        Paint paint = this.b;
-        int alpha = paint.getAlpha();
-        paint.setAlpha((int) (alpha * f));
-        canvas.drawRoundRect(rectF, am.M(20.0f), am.M(20.0f), paint);
-        paint.setAlpha(alpha);
-        int i = this.c;
-        ho hoVar = this.a;
-        hoVar.u(i);
-        hoVar.C = (int) (f * 255.0f);
-        hoVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
-        hoVar.draw(canvas);
-        canvas.restore();
+        return null;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return (int) (this.d * 255.0f);
+    @Override // rxb
+    public final rxb h() {
+        return this.a.A0;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return am.M(17.33f);
+    @Override // rxb
+    public final int i(int i) {
+        RectF rectF = ProfileActivity.s7;
+        return this.a.j2(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return (int) (this.a.d + am.M(11.0f));
+    @Override // rxb
+    public final int k(int i) {
+        return i(i);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // rxb
+    public final void j(int i, int i2) {
     }
 }

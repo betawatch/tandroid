@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.graphics.Canvas;
+import android.graphics.RectF;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class k45 {
-    public final j45 a;
-    public final j45 b;
-    public float c;
-    public float d;
+public interface k45 {
+    int a();
 
-    static {
-        j45 j45Var = j45.c;
-    }
+    void d(float f, float f2, int i, Canvas canvas, RectF rectF);
 
-    public k45(j45 j45Var, j45 j45Var2) {
-        this.a = j45Var;
-        this.b = j45Var2;
-    }
+    int e();
+
+    int f();
+
+    boolean g();
 }

@@ -1,60 +1,66 @@
 // default package
 
 import android.content.Context;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.widget.ImageView;
+import org.telegram.ui.Components.CheckBoxBase;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class sa1 extends FrameLayout implements bwb {
-    public final b39 a;
-    public final u39 b;
-    public TLRPC.Chat c;
+public final class sa1 extends FrameLayout {
+    public final int a;
+    public final sd0 b;
+    public final ImageView c;
+    public final d49 d;
+    public final yi2 e;
+    public Drawable f;
+    public Drawable h;
 
-    public sa1(Context context) {
+    public sa1(Context context, int i) {
         super(context);
-        String M0 = jh6.M0(2131743013, null);
-        u39 u39Var = new u39(context);
-        this.b = u39Var;
-        int ceil = (int) Math.ceil(u39Var.getPaint().measureText(M0));
-        b39 b39Var = new b39(context, null);
-        this.a = b39Var;
-        b39Var.N0 = true;
-        b39Var.F0 = true;
-        b39Var.setPadding(jh6.a0 ? am.M(44.0f) + ceil : 0, 0, jh6.a0 ? 0 : am.M(44.0f) + ceil, 0);
-        int i = -am.M(4.0f);
-        b39Var.b0 = 0;
-        b39Var.c0 = i;
-        addView(b39Var, b1f.c(-1.0f, -1));
-        u39Var.setText(M0);
-        u39Var.setTextSize(1, 14.0f);
-        hxb.X(u39Var, jwb.Hi, null);
-        u39Var.setProgressColor(jwb.x0(null, jwb.Ci, false));
-        int i2 = jwb.Wl;
-        int x0 = jwb.x0(null, i2, false);
-        jwb.x0(null, jwb.Fi, false);
-        u39Var.setBackground(awb.e(x0, 16.0f));
-        Drawable background = u39Var.getBackground();
-        dxb M = hxb.M(i2);
-        u39Var.setBackground(background);
-        hxb.j(u39Var, background, M, null, null);
-        u39Var.setPadding(am.M(14.0f), 0, am.M(14.0f), 0);
-        addView(u39Var, b1f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            this.b.setProgressColor(jwb.x0(null, jwb.Ci, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+        this.a = i;
+        d49 d49Var = new d49(context, null);
+        this.d = d49Var;
+        d49Var.N0 = true;
+        d49Var.F0 = true;
+        d49Var.setPadding(fi6.a0 ? bm.M(32.0f) : 0, 0, fi6.a0 ? 0 : bm.M(32.0f), 0);
+        int M = bm.M(fi6.a0 ? 2.0f : -2.0f);
+        int i2 = -bm.M(7.0f);
+        d49Var.b0 = M;
+        d49Var.c0 = i2;
+        addView(d49Var, x2f.c(-1.0f, -1));
+        sd0 sd0Var = new sd0(context, false);
+        this.b = sd0Var;
+        sd0Var.setAvatarsTextSize(bm.M(18.0f));
+        sd0Var.setStepFactor(0.4f);
+        sd0Var.setSize(bm.M(29.0f));
+        sd0Var.setCentered(true);
+        sd0Var.setVisibility(8);
+        addView(sd0Var, x2f.d(72, -1.0f, fi6.a0 ? 5 : 3, -2.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        xyb.s(imageView, vxb.Rl, null, PorterDuff.Mode.SRC_IN);
+        int i3 = vxb.c6;
+        tv9 c0 = vxb.c0(vxb.v0(null, i3, false), 1, -1);
+        tyb M2 = xyb.M(i3);
+        imageView.setBackground(c0);
+        xyb.j(imageView, c0, null, M2, null);
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setContentDescription(fi6.M0(2131752609, null));
+        addView(imageView, x2f.d(48, 48.0f, (fi6.a0 ? 3 : 5) | 16, 8.0f, 0.0f, 8.0f, 0.0f));
+        yi2 yi2Var = new yi2(21, null, context);
+        this.e = yi2Var;
+        CheckBoxBase checkBoxBase = yi2Var.getCheckBoxBase();
+        int v0 = vxb.v0(null, vxb.Ql, false);
+        if (checkBoxBase.x != v0) {
+            checkBoxBase.x = v0;
+            checkBoxBase.b();
         }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+        yi2Var.b(-1, vxb.X5, vxb.e7);
+        yi2Var.setDrawUnchecked(false);
+        yi2Var.setDrawBackgroundAsArc(3);
+        addView(yi2Var, x2f.d(24, 24.0f, (fi6.a0 ? 5 : 3) | 48, 42.0f, 32.0f, 42.0f, 0.0f));
     }
 }

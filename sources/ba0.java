@@ -1,71 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ba0 extends c23 {
-    public final long a;
-    public final String b;
-    public final da0 c;
-    public final na0 d;
-    public final oa0 e;
-    public final sa0 f;
+public final class ba0 {
+    public long a;
+    public String b;
+    public ea0 c;
+    public oa0 d;
+    public pa0 e;
+    public ta0 f;
+    public byte g;
 
-    public ba0(long j, String str, da0 da0Var, na0 na0Var, oa0 oa0Var, sa0 sa0Var) {
-        this.a = j;
-        this.b = str;
-        this.c = da0Var;
-        this.d = na0Var;
-        this.e = oa0Var;
-        this.f = sa0Var;
-    }
-
-    public final aa0 a() {
-        aa0 aa0Var = new aa0();
-        aa0Var.a = this.a;
-        aa0Var.b = this.b;
-        aa0Var.c = this.c;
-        aa0Var.d = this.d;
-        aa0Var.e = this.e;
-        aa0Var.f = this.f;
-        aa0Var.g = (byte) 1;
-        return aa0Var;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public final ca0 a() {
+        String str;
+        ea0 ea0Var;
+        oa0 oa0Var;
+        if (this.g == 1 && (str = this.b) != null && (ea0Var = this.c) != null && (oa0Var = this.d) != null) {
+            return new ca0(this.a, str, ea0Var, oa0Var, this.e, this.f);
         }
-        if (!(obj instanceof c23)) {
-            return false;
+        StringBuilder sb = new StringBuilder();
+        if ((this.g & 1) == 0) {
+            sb.append(" timestamp");
         }
-        ba0 ba0Var = (ba0) ((c23) obj);
-        if (this.a != ba0Var.a || !this.b.equals(ba0Var.b) || !this.c.equals(ba0Var.c) || !this.d.equals(ba0Var.d)) {
-            return false;
+        if (this.b == null) {
+            sb.append(" type");
         }
-        oa0 oa0Var = ba0Var.e;
-        oa0 oa0Var2 = this.e;
-        if (oa0Var2 == null) {
-            if (oa0Var != null) {
-                return false;
-            }
-        } else if (!oa0Var2.equals(oa0Var)) {
-            return false;
+        if (this.c == null) {
+            sb.append(" app");
         }
-        sa0 sa0Var = ba0Var.f;
-        sa0 sa0Var2 = this.f;
-        return sa0Var2 == null ? sa0Var == null : sa0Var2.equals(sa0Var);
-    }
-
-    public final int hashCode() {
-        long j = this.a;
-        int hashCode = (((((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b.hashCode()) * 1000003) ^ this.c.hashCode()) * 1000003) ^ this.d.hashCode()) * 1000003;
-        oa0 oa0Var = this.e;
-        int hashCode2 = (hashCode ^ (oa0Var == null ? 0 : oa0Var.hashCode())) * 1000003;
-        sa0 sa0Var = this.f;
-        return hashCode2 ^ (sa0Var != null ? sa0Var.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "Event{timestamp=" + this.a + ", type=" + this.b + ", app=" + this.c + ", device=" + this.d + ", log=" + this.e + ", rollouts=" + this.f + "}";
+        if (this.d == null) {
+            sb.append(" device");
+        }
+        irb.b(zu2.m("Missing required properties:", sb));
+        return null;
     }
 }

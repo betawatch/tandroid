@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class r8e implements fy7 {
-    public static final r8e a = new r8e();
+import android.content.Context;
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class r8e extends x43 {
+    public final wm7 b;
+
+    public r8e(wm7 wm7Var) {
+        super((byte) 4);
+        this.b = wm7Var;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // x43
+    public final Object a(Object obj) {
+        ss5 ss5Var = (ss5) obj;
+        Context b = this.b.b();
+        c65.b.getClass();
+        return new qre(ss5Var, v65.a(b) >= 204700000 ? new uyc(b, ss5Var) : new z41(b, ss5Var), rkf.c());
     }
 }

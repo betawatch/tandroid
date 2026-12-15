@@ -1,26 +1,22 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
+import android.app.Activity;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class gl2 {
-    public static final /* synthetic */ int e = 0;
-    public final e0c a;
-    public final List b;
-    public final f55 c;
-    public final String d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class gl2 extends LinearLayout {
+    public final /* synthetic */ jl2 a;
 
-    static {
-        DesugarCollections.unmodifiableList(new ArrayList());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl2(jl2 jl2Var, Activity activity) {
+        super(activity);
+        this.a = jl2Var;
     }
 
-    public gl2(e0c e0cVar, List list, f55 f55Var, String str) {
-        this.a = e0cVar;
-        this.b = list;
-        this.c = f55Var;
-        this.d = str;
+    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        this.a.y0();
     }
 }

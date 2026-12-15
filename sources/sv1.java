@@ -1,60 +1,100 @@
 // default package
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.Collections;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class sv1 extends k6f {
-    public ca7 a;
-    public int b = 0;
-    public boolean c = true;
-    public int d = 0;
-    public int e;
-    public boolean f;
-    public int g;
-    public final /* synthetic */ hw1 h;
+public final class sv1 extends View {
+    public final ArrayList a;
+    public final ArrayList b;
+    public final /* synthetic */ gw1 c;
 
-    public sv1(hw1 hw1Var) {
-        this.h = hw1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public sv1(gw1 gw1Var, Context context) {
+        super(context);
+        this.c = gw1Var;
+        this.a = new ArrayList();
+        this.b = new ArrayList();
     }
 
-    @Override // k6f
     public final void a() {
-        ca7 ca7Var = this.a;
-        hw1 hw1Var = this.h;
-        qu1 qu1Var = hw1Var.D0;
-        if (ca7Var != null) {
-            qu1Var.O();
-            int indexOf = hw1Var.M6.indexOf(this.a) + hw1Var.D0.K;
-            if (indexOf >= 0) {
-                hw1Var.C0.h1(indexOf, (int) ((this.e + this.g) - hw1Var.R9), this.f);
+        ArrayList arrayList = this.a;
+        arrayList.clear();
+        gw1 gw1Var = this.c;
+        arrayList.add(gw1Var.Z1);
+        arrayList.add(gw1Var.A0);
+        arrayList.add(gw1Var.Z);
+        arrayList.add(gw1Var.Z3);
+        arrayList.add(gw1Var.X1);
+        arrayList.add(gw1Var.m3);
+        arrayList.add(gw1Var.a0);
+        arrayList.add(gw1Var.y1);
+        arrayList.add(gw1Var.U);
+        arrayList.add(gw1Var.g2);
+        arrayList.removeAll(Collections.singleton(null));
+    }
+
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        return false;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        gw1 gw1Var = this.c;
+        gw1Var.zd = true;
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((View) obj).setVisibility(0);
+        }
+        arrayList.clear();
+        gw1Var.zd = false;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        a();
+        gw1 gw1Var = this.c;
+        gw1Var.zd = true;
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view.getVisibility() == 0) {
+                view.setVisibility(8);
+                this.b.add(view);
             }
-        } else {
-            qu1Var.O();
-            hw1Var.C0.h1(this.b, this.d, this.c);
         }
-        this.a = null;
-        hw1Var.B3 = true;
-        hw1Var.Jd(false);
-        am.f3(new jp1(this, (byte) 11));
+        gw1Var.zd = false;
     }
 
-    @Override // k6f
-    public final void c() {
-        hw1 hw1Var = this.h;
-        hw1Var.la = hw1Var.getNotificationCenter().p(hw1.Wd, hw1Var.la, true);
-        et1 et1Var = hw1Var.Za;
-        if (et1Var.n) {
-            et1Var.e();
-        }
-    }
-
-    @Override // k6f
-    public final void d(View view) {
-        if (view instanceof td2) {
-            td2 td2Var = (td2) view;
-            td2Var.setDelegate(null);
-            td2Var.setResourcesProvider(null);
+    @Override // android.view.View
+    public void setTranslationX(float f) {
+        super.setTranslationX(f);
+        a();
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            View view = (View) obj;
+            if (view != null) {
+                view.setTranslationX(f);
+            }
         }
     }
 }

@@ -11,10 +11,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ht0 implements View.OnClickListener {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ int c;
     public final /* synthetic */ KeyEvent.Callback d;
@@ -88,14 +88,14 @@ public final /* synthetic */ class ht0 implements View.OnClickListener {
                     st0 st0Var = new st0(ut0Var, bundle, pVar);
                     final int i3 = this.c;
                     final long j = this.b;
-                    st0Var.E2 = new ul3() { // from class: it0
-                        @Override // ul3
-                        public final boolean F() {
+                    st0Var.E2 = new hm3() { // from class: it0
+                        @Override // hm3
+                        public final boolean G() {
                             return false;
                         }
 
-                        @Override // ul3
-                        public final boolean t(am3 am3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, z7c z7cVar) {
+                        @Override // hm3
+                        public final boolean r(nm3 nm3Var, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i4, int i5, s9c s9cVar) {
                             TLRPC.TL_forumTopic f;
                             TLRPC.Message message;
                             ArrayList arrayList3 = new ArrayList();
@@ -104,30 +104,30 @@ public final /* synthetic */ class ht0 implements View.OnClickListener {
                             while (true) {
                                 r5 = null;
                                 r5 = null;
-                                ca7 ca7Var = null;
+                                xa7 xa7Var = null;
                                 if (i6 >= size2) {
                                     break;
                                 }
                                 Object obj4 = arrayList2.get(i6);
                                 i6++;
-                                yk7 yk7Var = (yk7) obj4;
-                                long j2 = yk7Var.a;
-                                long j3 = yk7Var.b;
-                                if (!fi3.B(j2)) {
+                                vl7 vl7Var = (vl7) obj4;
+                                long j2 = vl7Var.a;
+                                long j3 = vl7Var.b;
+                                if (!ri3.B(j2)) {
                                     int i7 = i3;
-                                    if (j3 != 0 && (f = li7.s1(i7).j4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
-                                        ca7Var = new ca7(i7, message, false, false);
-                                        ca7Var.p = true;
+                                    if (j3 != 0 && (f = ij7.s1(i7).j4.f(-j2, j3)) != null && (message = f.topicStartMessage) != null) {
+                                        xa7Var = new xa7(i7, message, false, false);
+                                        xa7Var.p = true;
                                     }
-                                    ca7 ca7Var2 = ca7Var;
+                                    xa7 xa7Var2 = xa7Var;
                                     HashMap hashMap = new HashMap();
                                     TLRPC.TL_messages_preparedInlineMessage tL_messages_preparedInlineMessage2 = tL_messages_preparedInlineMessage;
                                     hashMap.put("query_id", String.valueOf(tL_messages_preparedInlineMessage2.query_id));
                                     hashMap.put("id", String.valueOf(tL_messages_preparedInlineMessage2.result.id));
                                     hashMap.put("bot", String.valueOf(j));
-                                    ifa.R(i4, j2, 0L, 0L, k5.a(i7), null, ca7Var2, ca7Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
+                                    nga.R(i4, j2, 0L, 0L, k5.a(i7), null, xa7Var2, xa7Var2, null, hashMap, tL_messages_preparedInlineMessage2.result, null, S, z2);
                                     if (charSequence != null) {
-                                        ifa.B(i7).q0(gfa.b(charSequence.toString(), j2, ca7Var2, ca7Var2, null, true, null, null, null, true, 0, 0, null, false));
+                                        nga.B(i7).q0(lga.b(charSequence.toString(), j2, xa7Var2, xa7Var2, null, true, null, null, null, true, 0, 0, null, false));
                                     }
                                     arrayList3.add(Long.valueOf(j2));
                                 }
@@ -137,17 +137,17 @@ public final /* synthetic */ class ht0 implements View.OnClickListener {
                                 ut0Var2.T1 = true;
                                 pVar.a(arrayList3.size() <= 0 ? "USER_DECLINED" : null, arrayList3);
                             }
-                            if (z7cVar == null) {
-                                am3Var.finishFragment();
+                            if (s9cVar == null) {
+                                nm3Var.finishFragment();
                                 return true;
                             }
-                            z7cVar.finishFragment();
-                            am3Var.removeSelfFromStack();
+                            s9cVar.finishFragment();
+                            nm3Var.removeSelfFromStack();
                             return true;
                         }
 
-                        @Override // ul3
-                        public final boolean u(am3 am3Var) {
+                        @Override // hm3
+                        public final boolean u(nm3 nm3Var) {
                             return false;
                         }
                     };
@@ -158,13 +158,13 @@ public final /* synthetic */ class ht0 implements View.OnClickListener {
                 }
                 break;
             default:
-                wm6 wm6Var = (wm6) callback;
+                sn6 sn6Var = (sn6) callback;
                 String str = (String) obj3;
                 String str2 = (String) obj2;
                 String str3 = (String) obj;
-                l61 l61Var = wm6Var.b;
-                if (!l61Var.R) {
-                    l61Var.setLoading(true);
+                o61 o61Var = sn6Var.b;
+                if (!o61Var.R) {
+                    o61Var.setLoading(true);
                     TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode = new TLRPC.TL_inputStorePaymentAuthCode();
                     tL_inputStorePaymentAuthCode.currency = str;
                     tL_inputStorePaymentAuthCode.amount = this.b;
@@ -185,15 +185,15 @@ public final /* synthetic */ class ht0 implements View.OnClickListener {
                         tL_dataJSON.data = u.toString();
                         tL_payments_getPaymentForm.flags |= 1;
                     }
-                    wm6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new zb5(wm6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
+                    sn6Var.w.getConnectionsManager().sendRequest(tL_payments_getPaymentForm, new uc5(sn6Var, tL_inputInvoicePremiumAuthCode, tL_inputStorePaymentAuthCode, (byte) 10), 74);
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ ht0(wm6 wm6Var, String str, long j, String str2, String str3, int i) {
-        this.d = wm6Var;
+    public /* synthetic */ ht0(sn6 sn6Var, String str, long j, String str2, String str3, int i) {
+        this.d = sn6Var;
         this.e = str;
         this.b = j;
         this.f = str2;

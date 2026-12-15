@@ -1,30 +1,17 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class b7d extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c7d b;
-
-    public /* synthetic */ b7d(c7d c7dVar, byte b) {
-        this.a = b;
-        this.b = c7dVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class b7d extends FrameLayout implements oxb {
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.U6));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        c7d c7dVar = this.b;
-        switch (b) {
-            case 0:
-                c7dVar.E = null;
-                break;
-            default:
-                c7dVar.E = null;
-                break;
-        }
+    @Override // oxb
+    public final void updateColors() {
     }
 }

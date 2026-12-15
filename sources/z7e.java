@@ -1,12 +1,15 @@
 // default package
 
-import android.content.res.Configuration;
-import android.os.Build;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class z7e {
-    public static lh6 a(Configuration configuration) {
-        return Build.VERSION.SDK_INT >= 24 ? new lh6(new oh6(ui0.j(configuration))) : lh6.a(configuration.locale);
+public final class z7e {
+    public final p7e a;
+    public final Integer b;
+    public final jif c;
+
+    public /* synthetic */ z7e(pxd pxdVar) {
+        this.a = (p7e) pxdVar.b;
+        this.b = (Integer) pxdVar.c;
+        this.c = (jif) pxdVar.d;
     }
 }

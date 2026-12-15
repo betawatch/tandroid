@@ -1,24 +1,21 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ahc implements xkc {
-    public final /* synthetic */ byte a;
+public final class ahc extends mhc {
+    public final /* synthetic */ TwoStepVerificationActivity h0;
 
-    @Override // xkc
-    public final void a(Object obj) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                View view = (View) obj;
-                if (view instanceof q8c) {
-                    ((q8c) view).a(true);
-                    break;
-                }
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ahc(TwoStepVerificationActivity twoStepVerificationActivity, int i, TL_account.Password password) {
+        super(i, 4, password);
+        this.h0 = twoStepVerificationActivity;
+    }
+
+    @Override // mhc
+    public final void C0() {
+        this.h0.J = true;
     }
 }

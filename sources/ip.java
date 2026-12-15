@@ -1,49 +1,58 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Parcel;
+import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ip extends jr5 {
-    public final String b;
-    public final String c;
-    public final short d;
-    public final byte[] e;
+public final class ip extends c4 {
+    public static final Parcelable.Creator<ip> CREATOR = p41.b;
+    public static final ip d;
+    public final ns2 a;
+    public final boolean b;
+    public boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ip(int i, String str, String str2, byte[] bArr) {
-        super("APIC");
-        this.b = str;
-        this.c = str2;
-        this.d = i;
-        this.e = bArr;
+    static {
+        ip ipVar = new ip(null, false);
+        ipVar.c = false;
+        d = ipVar;
     }
 
-    @Override // jr5, il7
-    public final void b(sy6 sy6Var) {
-        sy6Var.a(this.d, this.e);
+    public ip(ns2 ns2Var, boolean z) {
+        this.a = ns2Var;
+        this.b = z;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ip.class != obj.getClass()) {
+        if (!(obj instanceof ip)) {
             return false;
         }
         ip ipVar = (ip) obj;
-        return this.d == ipVar.d && this.b.equals(ipVar.b) && Objects.equals(this.c, ipVar.c) && Arrays.equals(this.e, ipVar.e);
+        return x5f.a(this.a, ipVar.a) && this.c == ipVar.c && this.b == ipVar.b;
     }
 
     public final int hashCode() {
-        int i = ku2.i((527 + this.d) * 31, 31, this.b);
-        String str = this.c;
-        return Arrays.hashCode(this.e) + ((i + (str != null ? str.hashCode() : 0)) * 31);
+        return Arrays.hashCode(new Object[]{this.a, Boolean.valueOf(this.c), Boolean.valueOf(this.b)});
     }
 
-    @Override // jr5
     public final String toString() {
-        return this.a + ": mimeType=" + this.b + ", description=" + this.c;
+        String valueOf = String.valueOf(this.a);
+        return a37.o("ApiMetadata(complianceOptions=", valueOf, ")", new StringBuilder(valueOf.length() + 31));
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        if (this.c) {
+            parcel.setDataPosition(parcel.dataPosition() - 4);
+            parcel.setDataSize(parcel.dataSize() - 4);
+            return;
+        }
+        parcel.writeInt(-204102970);
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 1, this.a, i);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

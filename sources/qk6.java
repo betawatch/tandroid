@@ -1,34 +1,49 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.LocusId;
+import android.os.Build;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qk6 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk6 b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class qk6 {
+    public final String a;
+    public final LocusId b;
 
-    public /* synthetic */ qk6(zk6 zk6Var, String str, byte b) {
-        this.a = b;
-        this.b = zk6Var;
-        this.c = str;
+    public qk6(String str) {
+        if (TextUtils.isEmpty(str)) {
+            ei6.j("id cannot be empty");
+            throw null;
+        }
+        this.a = str;
+        if (Build.VERSION.SDK_INT >= 29) {
+            this.b = td.c(str);
+        } else {
+            this.b = null;
+        }
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        String str = this.c;
-        zk6 zk6Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new sk6(zk6Var, tL_error, str, tLObject));
-                break;
-            default:
-                am.f3(new sk6(zk6Var, tL_error, tLObject, str));
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || qk6.class != obj.getClass()) {
+            return false;
+        }
+        String str = ((qk6) obj).a;
+        String str2 = this.a;
+        return str2 == null ? str == null : str2.equals(str);
+    }
+
+    public final int hashCode() {
+        String str = this.a;
+        return 31 + (str == null ? 0 : str.hashCode());
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("LocusIdCompat[");
+        sb.append(this.a.length() + "_chars");
+        sb.append("]");
+        return sb.toString();
     }
 }

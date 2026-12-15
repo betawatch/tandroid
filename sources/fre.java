@@ -1,35 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.os.Build;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class fre {
-    public static Boolean a;
-    public static Boolean b;
-    public static Boolean c;
-    public static Boolean d;
+public final class fre implements cz7 {
+    public static final fre a = new fre();
+    public static final pe4 b = new pe4("maxMs", o40.o(c4c.p(nxd.class, new ivd(1))));
+    public static final pe4 c = new pe4("minMs", o40.o(c4c.p(nxd.class, new ivd(2))));
+    public static final pe4 d = new pe4("avgMs", o40.o(c4c.p(nxd.class, new ivd(3))));
+    public static final pe4 e = new pe4("firstQuartileMs", o40.o(c4c.p(nxd.class, new ivd(4))));
+    public static final pe4 f = new pe4("medianMs", o40.o(c4c.p(nxd.class, new ivd(5))));
+    public static final pe4 g = new pe4("thirdQuartileMs", o40.o(c4c.p(nxd.class, new ivd(6))));
 
-    public static boolean a(Context context) {
-        PackageManager packageManager = context.getPackageManager();
-        Boolean bool = a;
-        if (bool == null) {
-            bool = Boolean.valueOf(packageManager.hasSystemFeature("android.hardware.type.watch"));
-            a = bool;
-        }
-        if (bool.booleanValue() && Build.VERSION.SDK_INT < 24) {
-            return true;
-        }
-        Boolean bool2 = b;
-        if (bool2 == null) {
-            bool2 = Boolean.valueOf(context.getPackageManager().hasSystemFeature("cn.google"));
-            b = bool2;
-        }
-        if (bool2.booleanValue()) {
-            return !a5f.a() || Build.VERSION.SDK_INT >= 30;
-        }
-        return false;
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        jif jifVar = (jif) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, jifVar.a);
+        dz7Var.a(c, jifVar.b);
+        dz7Var.a(d, jifVar.c);
+        dz7Var.a(e, jifVar.d);
+        dz7Var.a(f, jifVar.e);
+        dz7Var.a(g, jifVar.f);
     }
 }

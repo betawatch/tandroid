@@ -1,51 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.content.Context;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zjd extends hkd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ hkd w;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zjd(hkd hkdVar, int i, int i2) {
-        super((byte) 2);
-        this.w = hkdVar;
-        this.r = i;
-        this.s = i2;
+public final class zjd implements zrd, rv3, et2, fuf {
+    @Override // et2
+    public final Object H(mo2 mo2Var) {
+        return new ti9(mo2Var.e(kle.class));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        kjf.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // rv3
+    public final int a(Context context, String str, boolean z) {
+        return tv3.d(context, str, z);
     }
 
-    @Override // zcd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    @Override // rv3
+    public final int b(Context context, String str) {
+        return tv3.a(context, str);
     }
 
-    @Override // zcd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // zcd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // hkd, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final hkd subList(int i, int i2) {
-        kjf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // zrd
+    public final byte[] c(int i, int i2, byte[] bArr) {
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return bArr2;
     }
 }

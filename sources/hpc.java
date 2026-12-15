@@ -1,40 +1,59 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.WeakHashMap;
+import android.content.Context;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class hpc implements View.OnApplyWindowInsetsListener {
-    public kbd a = null;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ ty7 c;
+public final class hpc extends kf3 {
+    public final /* synthetic */ mpc d;
 
-    public hpc(View view, ty7 ty7Var) {
-        this.b = view;
-        this.c = ty7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hpc(mpc mpcVar, Context context) {
+        super(context);
+        this.d = mpcVar;
     }
 
-    @Override // android.view.View.OnApplyWindowInsetsListener
-    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
-        kbd h = kbd.h(view, windowInsets);
-        int i = Build.VERSION.SDK_INT;
-        ty7 ty7Var = this.c;
-        if (i < 30) {
-            ipc.a(windowInsets, this.b);
-            if (h.equals(this.a)) {
-                return ty7Var.F0(view, h).g();
+    /* JADX WARN: Type inference failed for: r11v3, types: [float[], java.io.Serializable] */
+    @Override // kf3
+    public final ed3 b(Context context) {
+        k40 k40Var = new k40(context, (byte) 2);
+        dv9 dv9Var = new dv9();
+        dv9Var.f = this.d;
+        xs4 xs4Var = new xs4();
+        xs4Var.d = new float[0];
+        xs4Var.e = (byte) 3;
+        xs4Var.c = new float[513];
+        xs4Var.a = new float[1024];
+        xs4Var.b = new float[1024];
+        int[] iArr = new int[1024];
+        xs4Var.f = iArr;
+        iArr[0] = 0;
+        int i = 512;
+        int i2 = 1;
+        while (i2 < 1024) {
+            for (int i3 = 0; i3 < i2; i3++) {
+                int[] iArr2 = xs4Var.f;
+                iArr2[i3 + i2] = iArr2[i3] + i;
             }
+            i2 <<= 1;
+            i >>= 1;
         }
-        this.a = h;
-        kbd F0 = ty7Var.F0(view, h);
-        if (i >= 30) {
-            return F0.g();
+        xs4Var.g = new float[1024];
+        xs4Var.h = new float[1024];
+        for (int i4 = 0; i4 < 1024; i4++) {
+            double d = (-3.1415927f) / i4;
+            xs4Var.g[i4] = (float) Math.sin(d);
+            xs4Var.h[i4] = (float) Math.cos(d);
         }
-        WeakHashMap weakHashMap = qpc.a;
-        gpc.c(view);
-        return F0.g();
+        dv9Var.c = xs4Var;
+        dv9Var.d = new float[1024];
+        dv9Var.a = 0;
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect(TLObject.FLAG_13);
+        dv9Var.e = allocateDirect;
+        allocateDirect.position(0);
+        k40Var.d = new s37(new w30[]{new utb(dv9Var)});
+        return k40Var.b();
     }
 }

@@ -1,40 +1,108 @@
 // default package
 
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.widget.ImageView;
 import j$.util.Objects;
+import java.util.regex.Pattern;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class dp2 extends jr5 {
-    public final String b;
-    public final String c;
-    public final String d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class dp2 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public Object c;
+    public final /* synthetic */ ViewGroup d;
 
-    public dp2(String str, String str2, String str3) {
-        super("COMM");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+    public dp2(ep2 ep2Var) {
+        this.a = (byte) 0;
+        this.d = ep2Var;
+        this.b = Pattern.compile("^[0-9a-fA-F]*$");
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Removed duplicated region for block: B:32:0x00d4  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long parseLong;
+        int i;
+        byte b = this.a;
+        ViewGroup viewGroup = this.d;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ep2 ep2Var = (ep2) viewGroup;
+                fp2 fp2Var = ep2Var.f;
+                EditTextBoldCursor editTextBoldCursor = ep2Var.d;
+                if (!ep2Var.e && ((String) this.c) != null && editable != null && !TextUtils.isEmpty(editable) && !Objects.equals(((String) this.c).toString(), editable.toString())) {
+                    String obj2 = editable.toString();
+                    if (obj2.length() > 8) {
+                        editTextBoldCursor.setText(obj2.substring(2, 8).toUpperCase());
+                        editTextBoldCursor.setSelection(8);
+                        break;
+                    } else if (((Pattern) obj).matcher(editable).find()) {
+                        int length = obj2.length();
+                        if (length != 3) {
+                            if (length == 6) {
+                                i = ((int) Long.parseLong(obj2, 16)) - 16777216;
+                            } else if (length != 8) {
+                                i = fp2Var.l1;
+                            } else {
+                                parseLong = Long.parseLong(obj2, 16);
+                            }
+                            if (i == fp2Var.l1) {
+                                fp2Var.z0(i, 5);
+                                break;
+                            }
+                        } else {
+                            parseLong = Long.parseLong("FF" + obj2.charAt(0) + obj2.charAt(0) + obj2.charAt(1) + obj2.charAt(1) + obj2.charAt(2) + obj2.charAt(2), 16);
+                        }
+                        i = (int) parseLong;
+                        if (i == fp2Var.l1) {
+                        }
+                    }
+                }
+                break;
+            default:
+                ((ImageView) obj).setVisibility(editable.length() > 0 ? 0 : 8);
+                ((qw6) this.c).run();
+                ((nl3) viewGroup).scrollTo(0, 0);
+                break;
         }
-        if (obj == null || dp2.class != obj.getClass()) {
-            return false;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        switch (this.a) {
+            case 0:
+                this.c = charSequence.toString();
+                break;
         }
-        dp2 dp2Var = (dp2) obj;
-        return this.c.equals(dp2Var.c) && this.b.equals(dp2Var.b) && Objects.equals(this.d, dp2Var.d);
     }
 
-    public final int hashCode() {
-        int i = ku2.i(ku2.i(527, 31, this.b), 31, this.c);
-        String str = this.d;
-        return i + (str != null ? str.hashCode() : 0);
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
     }
 
-    @Override // jr5
-    public final String toString() {
-        return this.a + ": language=" + this.b + ", description=" + this.c + ", text=" + this.d;
+    public dp2(ImageView imageView, qw6 qw6Var, nl3 nl3Var) {
+        this.a = (byte) 1;
+        this.b = imageView;
+        this.c = qw6Var;
+        this.d = nl3Var;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

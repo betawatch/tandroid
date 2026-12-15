@@ -1,68 +1,40 @@
 // default package
 
 import android.content.Context;
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Collections;
-import java.util.Set;
-import java.util.concurrent.Executor;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pdc {
-    public static volatile b83 e;
-    public final nl2 a;
-    public final nl2 b;
-    public final ze3 c;
-    public final jb0 d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pdc extends fg9 {
+    public Context c;
+    public View d;
+    public int e;
 
-    public pdc(nl2 nl2Var, nl2 nl2Var2, ze3 ze3Var, jb0 jb0Var, k7d k7dVar) {
-        this.a = nl2Var;
-        this.b = nl2Var2;
-        this.c = ze3Var;
-        this.d = jb0Var;
-        ((Executor) k7dVar.a).execute(new j2d(k7dVar, (byte) 13));
+    public final void D(View view) {
+        if (this.d == view) {
+            return;
+        }
+        this.e++;
+        this.d = view;
+        g(1);
     }
 
-    public static pdc a() {
-        b83 b83Var = e;
-        if (b83Var != null) {
-            return (pdc) b83Var.f.get();
-        }
-        xpb.d("Not initialized!");
-        return null;
+    @Override // fg9
+    public final int b() {
+        return 2;
     }
 
-    public static void b(Context context) {
-        if (e == null) {
-            synchronized (pdc.class) {
-                if (e == null) {
-                    a55 a55Var = new a55();
-                    context.getClass();
-                    a55Var.a = context;
-                    e = a55Var.B();
-                }
-            }
+    @Override // fg9
+    public final int d(int i) {
+        if (i == 0) {
+            return 0;
         }
+        return this.e;
     }
 
-    public final mdc c(z61 z61Var) {
-        byte[] bytes;
-        Set unmodifiableSet = zr8.A(z61Var) ? DesugarCollections.unmodifiableSet(z61.d) : Collections.singleton(new x54("proto"));
-        x27 a = bc0.a();
-        z61Var.getClass();
-        a.b = "cct";
-        String str = z61Var.a;
-        String str2 = z61Var.b;
-        if (str2 == null && str == null) {
-            bytes = null;
-        } else {
-            if (str2 == null) {
-                str2 = "";
-            }
-            bytes = ah4.q("1$", str, "\\", str2).getBytes(Charset.forName("UTF-8"));
-        }
-        a.c = bytes;
-        return new mdc(unmodifiableSet, a.u(), this);
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        return i == 0 ? new kf9(new odc(this.c, (byte) 0)) : new kf9(this.d);
     }
 }

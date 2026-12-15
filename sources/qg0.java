@@ -13,53 +13,53 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class qg0 extends FrameLayout {
-    public final ewb a;
-    public final zc0 b;
-    public final lf0 c;
-    public final ng0 d;
-    public final kua e;
+    public final rxb a;
+    public final ad0 b;
+    public final mf0 c;
+    public final og0 d;
+    public final sva e;
     public final RadioButton f;
     public final Paint h;
     public boolean n;
     public final View r;
 
-    public qg0(Context context, ewb ewbVar) {
+    public qg0(Context context, rxb rxbVar) {
         super(context);
-        zc0 zc0Var = new zc0((ewb) null);
-        this.b = zc0Var;
+        ad0 ad0Var = new ad0((rxb) null);
+        this.b = ad0Var;
         this.h = new Paint(1);
-        this.a = ewbVar;
+        this.a = rxbVar;
         View view = new View(context);
         this.r = view;
-        addView(view, b1f.o(-1, -1));
-        hxb.h(jwb.h5, ewbVar, view);
-        zc0Var.r = am.M(40.0f);
-        lf0 lf0Var = new lf0(context);
-        this.c = lf0Var;
-        lf0Var.setRoundRadius(am.M(20.0f));
-        addView(lf0Var);
-        ng0 ng0Var = new ng0(context, (byte) 0);
-        this.d = ng0Var;
-        ru7.i(ng0Var);
-        ru7.i(lf0Var);
-        ng0Var.setTextSize(16);
-        int i = jwb.j5;
-        hxb.W(ng0Var, i, ewbVar);
-        ng0Var.setGravity(jh6.a0 ? 5 : 3);
-        addView(ng0Var);
-        kua kuaVar = new kua(context);
-        this.e = kuaVar;
-        kuaVar.setTextSize(14);
-        hxb.W(kuaVar, i, ewbVar);
-        kuaVar.setGravity(jh6.a0 ? 5 : 3);
-        addView(kuaVar);
+        addView(view, x2f.o(-1, -1));
+        xyb.h(vxb.b5, rxbVar, view);
+        ad0Var.r = bm.M(40.0f);
+        mf0 mf0Var = new mf0(context);
+        this.c = mf0Var;
+        mf0Var.setRoundRadius(bm.M(20.0f));
+        addView(mf0Var);
+        og0 og0Var = new og0(context, (byte) 0);
+        this.d = og0Var;
+        ov7.i(og0Var);
+        ov7.i(mf0Var);
+        og0Var.setTextSize(16);
+        int i = vxb.d5;
+        xyb.W(og0Var, i, rxbVar);
+        og0Var.setGravity(fi6.a0 ? 5 : 3);
+        addView(og0Var);
+        sva svaVar = new sva(context);
+        this.e = svaVar;
+        svaVar.setTextSize(14);
+        xyb.W(svaVar, i, rxbVar);
+        svaVar.setGravity(fi6.a0 ? 5 : 3);
+        addView(svaVar);
         RadioButton radioButton = new RadioButton(context);
         this.f = radioButton;
-        radioButton.setSize(am.M(20.0f));
-        hxb.O(radioButton, jwb.j7, jwb.E5, ewbVar);
+        radioButton.setSize(bm.M(20.0f));
+        xyb.O(radioButton, vxb.d7, vxb.y5, rxbVar);
         addView(radioButton);
         d();
         if (b()) {
@@ -88,53 +88,53 @@ public abstract class qg0 extends FrameLayout {
         float f2;
         float f3;
         float f4;
-        this.c.setLayoutParams(b1f.d(40, 40.0f, (jh6.a0 ? 5 : 3) | 16, b() ? 53.0f : 16.0f, 0.0f, b() ? 53.0f : 16.0f, 0.0f));
-        boolean z = jh6.a0;
+        this.c.setLayoutParams(x2f.d(40, 40.0f, (fi6.a0 ? 5 : 3) | 16, b() ? 53.0f : 16.0f, 0.0f, b() ? 53.0f : 16.0f, 0.0f));
+        boolean z = fi6.a0;
         int i = (z ? 5 : 3) | 16;
         if (z) {
             f = 20.0f;
         } else {
             f = b() ? 105 : 70;
         }
-        if (jh6.a0) {
+        if (fi6.a0) {
             f2 = b() ? 105 : 70;
         } else {
             f2 = 20.0f;
         }
-        this.d.setLayoutParams(b1f.d(-1, -2.0f, i, f, 0.0f, f2, 0.0f));
-        boolean z2 = jh6.a0;
+        this.d.setLayoutParams(x2f.d(-1, -2.0f, i, f, 0.0f, f2, 0.0f));
+        boolean z2 = fi6.a0;
         int i2 = (z2 ? 5 : 3) | 16;
         if (z2) {
             f3 = 20.0f;
         } else {
             f3 = b() ? 105 : 70;
         }
-        if (jh6.a0) {
+        if (fi6.a0) {
             f4 = b() ? 105 : 70;
         } else {
             f4 = 20.0f;
         }
-        this.e.setLayoutParams(b1f.d(-1, -2.0f, i2, f3, 0.0f, f4, 0.0f));
-        boolean z3 = jh6.a0;
-        this.f.setLayoutParams(b1f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
+        this.e.setLayoutParams(x2f.d(-1, -2.0f, i2, f3, 0.0f, f4, 0.0f));
+        boolean z3 = fi6.a0;
+        this.f.setLayoutParams(x2f.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.n) {
-            int w0 = jwb.w0(jwb.d7, this.a);
+            int u0 = vxb.u0(vxb.X6, this.a);
             Paint paint = this.h;
-            paint.setColor(w0);
-            int i = b() ? ru7.p1 : 70;
+            paint.setColor(u0);
+            int i = b() ? ov7.p1 : 70;
             if (this.c.getVisibility() == 8) {
                 i -= 40;
             }
             int a = a() + i;
-            if (jh6.a0) {
-                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - am.M(a), getHeight(), paint);
+            if (fi6.a0) {
+                canvas.drawRect(0.0f, getHeight() - 1, getWidth() - bm.M(a), getHeight(), paint);
             } else {
-                canvas.drawRect(am.M(a), getHeight() - 1, getWidth(), getHeight(), paint);
+                canvas.drawRect(bm.M(a), getHeight() - 1, getWidth(), getHeight(), paint);
             }
         }
     }
@@ -142,9 +142,9 @@ public abstract class qg0 extends FrameLayout {
     public final SpannableStringBuilder e(CharSequence charSequence) {
         SpannableString spannableString = new SpannableString(">");
         Drawable drawable = getContext().getResources().getDrawable(R.drawable.attach_arrow_right);
-        wo2 wo2Var = new wo2(2, drawable);
-        drawable.setBounds(0, am.M(1.0f), am.M(11.0f), am.M(12.0f));
-        spannableString.setSpan(wo2Var, 0, spannableString.length(), 33);
+        ip2 ip2Var = new ip2(2, drawable);
+        drawable.setBounds(0, bm.M(1.0f), bm.M(11.0f), bm.M(12.0f));
+        spannableString.setSpan(ip2Var, 0, spannableString.length(), 33);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         spannableStringBuilder.append(charSequence).append((CharSequence) " ").append((CharSequence) spannableString);
         return spannableStringBuilder;
@@ -156,7 +156,7 @@ public abstract class qg0 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(getFullHeight()), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(getFullHeight()), TLObject.FLAG_30));
     }
 
     public void setCellBackgroundVisible(boolean z) {
@@ -170,29 +170,29 @@ public abstract class qg0 extends FrameLayout {
 
     public void setSubtitle(CharSequence charSequence) {
         boolean isEmpty = TextUtils.isEmpty(charSequence);
-        kua kuaVar = this.e;
-        ng0 ng0Var = this.d;
+        sva svaVar = this.e;
+        og0 og0Var = this.d;
         if (isEmpty) {
-            ng0Var.setTranslationY(0.0f);
-            kuaVar.setVisibility(8);
+            og0Var.setTranslationY(0.0f);
+            svaVar.setVisibility(8);
         } else {
-            ng0Var.setTranslationY(am.M(-9.0f));
-            kuaVar.setTranslationY(am.M(12.0f));
-            kuaVar.l(charSequence, false);
-            kuaVar.setVisibility(0);
+            og0Var.setTranslationY(bm.M(-9.0f));
+            svaVar.setTranslationY(bm.M(12.0f));
+            svaVar.l(charSequence, false);
+            svaVar.setVisibility(0);
         }
         if (this.c.getVisibility() == 8) {
-            if (jh6.a0) {
-                ng0Var.setTranslationX(am.M(40.0f));
-                kuaVar.setTranslationX(am.M(40.0f));
+            if (fi6.a0) {
+                og0Var.setTranslationX(bm.M(40.0f));
+                svaVar.setTranslationX(bm.M(40.0f));
             } else {
-                ng0Var.setTranslationX(am.M(-40.0f));
-                kuaVar.setTranslationX(am.M(-40.0f));
+                og0Var.setTranslationX(bm.M(-40.0f));
+                svaVar.setTranslationX(bm.M(-40.0f));
             }
         }
     }
 
     public void setSubtitleColorKey(int i) {
-        hxb.W(this.e, i, this.a);
+        xyb.W(this.e, i, this.a);
     }
 }

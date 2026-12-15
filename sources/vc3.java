@@ -1,24 +1,120 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vc3 extends ai0 {
-    public final uc3 d;
+public final /* synthetic */ class vc3 implements pe6 {
+    public final /* synthetic */ byte a;
 
-    public vc3(uc3 uc3Var, long j, long j2) {
-        super(j, j2);
-        this.d = uc3Var;
+    @Override // pe6
+    public final void invoke(Object obj) {
+        pk pkVar = (pk) obj;
+        switch (this.a) {
+            case 0:
+                pkVar.getClass();
+                break;
+            case 1:
+                pkVar.getClass();
+                break;
+            case 2:
+                pkVar.getClass();
+                break;
+            case 3:
+                pkVar.getClass();
+                break;
+            case 4:
+                pkVar.getClass();
+                break;
+            case 5:
+                pkVar.getClass();
+                break;
+            case 6:
+                pkVar.getClass();
+                break;
+            case 7:
+                pkVar.getClass();
+                break;
+            case 8:
+                pkVar.getClass();
+                break;
+            case 9:
+                pkVar.getClass();
+                break;
+            case 10:
+                pkVar.getClass();
+                break;
+            case 11:
+                pkVar.getClass();
+                break;
+            case 12:
+                pkVar.getClass();
+                break;
+            case 13:
+                pkVar.getClass();
+                break;
+            case 14:
+                pkVar.getClass();
+                break;
+            case 15:
+                pkVar.getClass();
+                break;
+            case 16:
+                pkVar.getClass();
+                break;
+            case 17:
+                pkVar.getClass();
+                break;
+            case 18:
+                pkVar.getClass();
+                break;
+            case 19:
+                pkVar.getClass();
+                break;
+            case 20:
+                pkVar.getClass();
+                break;
+            case 21:
+                pkVar.getClass();
+                break;
+            case 22:
+                pkVar.getClass();
+                break;
+            case 23:
+                pkVar.getClass();
+                break;
+            case 24:
+                pkVar.getClass();
+                break;
+            case 25:
+                pkVar.getClass();
+                break;
+            case 26:
+                pkVar.getClass();
+                break;
+            case 27:
+                pkVar.getClass();
+                break;
+            case 28:
+                pkVar.getClass();
+                break;
+            default:
+                pkVar.getClass();
+                break;
+        }
     }
 
-    @Override // bs6
-    public final long a() {
-        b();
-        return this.d.e(this.c);
+    public /* synthetic */ vc3(ok okVar, int i, byte b) {
+        this.a = b;
     }
 
-    @Override // bs6
-    public final long c() {
-        b();
-        return this.d.d(this.c);
+    public /* synthetic */ vc3(ok okVar, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ vc3(ok okVar, Object obj, Object obj2, byte b) {
+        this.a = b;
+    }
+
+    public /* synthetic */ vc3(ok okVar, String str, long j, long j2) {
+        this.a = (byte) 6;
     }
 }

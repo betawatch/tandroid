@@ -1,107 +1,279 @@
 // default package
 
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.SparseIntArray;
+import android.content.Context;
+import android.graphics.Color;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ej1 implements ewb {
-    public final /* synthetic */ fj1 a;
+public final class ej1 extends zf9 {
+    public final /* synthetic */ int c;
+    public final /* synthetic */ rxb d;
+    public final /* synthetic */ gj1 e;
 
-    public ej1(fj1 fj1Var) {
-        this.a = fj1Var;
+    public ej1(gj1 gj1Var, int i, rxb rxbVar) {
+        this.e = gj1Var;
+        this.c = i;
+        this.d = rxbVar;
     }
 
-    @Override // ewb
-    public final boolean b() {
-        return this.a.K;
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        return true;
     }
 
-    @Override // ewb
-    public final void c(float f, float f2, int i, int i2) {
-        jwb.q(f, f2, i, i2);
+    @Override // fg9
+    public final int b() {
+        return this.e.c.size();
     }
 
-    @Override // ewb
-    public final ColorFilter d() {
-        return jwb.v3;
-    }
-
-    @Override // ewb
-    public final Paint e(String str) {
-        return str.equals("paintDivider") ? this.a.z0 : jwb.U0(str);
-    }
-
-    @Override // ewb
-    public final boolean f() {
-        return uma.C0;
-    }
-
-    @Override // ewb
-    public final int g(int i) {
-        return j(i);
-    }
-
-    @Override // ewb
-    public final Drawable getDrawable(String str) {
-        fj1 fj1Var = this.a;
-        Drawable drawable = fj1Var.y0;
-        Drawable drawable2 = fj1Var.x0;
-        if (str.equals("drawableMsgIn")) {
-            return fj1Var.t0;
+    /* JADX WARN: Can't wrap try/catch for region: R(10:(2:48|49)|(15:51|52|53|(1:57)|58|(1:62)|63|(1:67)|68|69|(1:71)|72|(1:74)|75|(1:77))|82|68|69|(0)|72|(0)|75|(0)) */
+    /* JADX WARN: Removed duplicated region for block: B:149:0x02c8  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0166 A[Catch: Exception -> 0x0170, all -> 0x0247, TRY_LEAVE, TryCatch #0 {Exception -> 0x0170, blocks: (B:69:0x015a, B:71:0x0166), top: B:68:0x015a }] */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x017c A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x018a A[Catch: all -> 0x0247, TryCatch #4 {all -> 0x0247, blocks: (B:25:0x006e, B:27:0x007b, B:29:0x009e, B:31:0x00aa, B:34:0x00ae, B:36:0x00b1, B:40:0x00bd, B:38:0x00c1, B:42:0x00c6, B:49:0x00d2, B:53:0x00e2, B:55:0x00fa, B:57:0x0104, B:58:0x0113, B:60:0x011b, B:62:0x0125, B:63:0x0135, B:65:0x013d, B:67:0x0147, B:69:0x015a, B:71:0x0166, B:72:0x0170, B:74:0x017c, B:75:0x0186, B:77:0x018a, B:45:0x0223, B:47:0x022c, B:85:0x0194, B:130:0x019e, B:133:0x023a, B:87:0x01a5, B:89:0x01ae, B:91:0x01bb, B:93:0x01bf, B:95:0x01c3, B:97:0x01c7, B:99:0x01cb, B:101:0x01cf, B:103:0x01db, B:107:0x01e4, B:108:0x01fa, B:110:0x01fe, B:111:0x0201, B:113:0x0205, B:114:0x0208, B:116:0x020c, B:117:0x020f, B:119:0x0213, B:120:0x0216, B:122:0x021a, B:123:0x021d, B:125:0x0221, B:127:0x01e9, B:128:0x01f2), top: B:24:0x006e, inners: #3 }] */
+    @Override // fg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(bh9 bh9Var, int i) {
+        boolean z;
+        FileInputStream fileInputStream;
+        boolean z2;
+        int d;
+        int intValue;
+        String queryParameter;
+        String queryParameter2;
+        String queryParameter3;
+        String[] split;
+        a1c a1cVar = (a1c) bh9Var.a;
+        gj1 gj1Var = this.e;
+        ArrayList arrayList = gj1Var.c;
+        uxb i2 = ((ug2) arrayList.get(i)).a.i(((ug2) arrayList.get(i)).c);
+        if (i2 != null && i2.b != null && !i2.U && new File(i2.b).exists()) {
+            HashMap hashMap = gj1Var.y;
+            if (i2.b != null) {
+                try {
+                    FileInputStream fileInputStream2 = new FileInputStream(new File(i2.b));
+                    int i3 = 0;
+                    boolean z3 = false;
+                    while (true) {
+                        try {
+                            int read = fileInputStream2.read(f.r3);
+                            if (read == -1) {
+                                fileInputStream = fileInputStream2;
+                                break;
+                            }
+                            int i4 = i3;
+                            int i5 = 0;
+                            int i6 = 0;
+                            while (true) {
+                                if (i5 >= read) {
+                                    fileInputStream = fileInputStream2;
+                                    break;
+                                }
+                                byte[] bArr = f.r3;
+                                if (bArr[i5] == 10) {
+                                    int i7 = i5 - i6;
+                                    int i8 = i7 + 1;
+                                    fileInputStream = fileInputStream2;
+                                    try {
+                                        String str = new String(bArr, i6, i7, "UTF-8");
+                                        if (str.startsWith("WLS=")) {
+                                            String substring = str.substring(4);
+                                            Uri parse = Uri.parse(substring);
+                                            i2.e = parse.getQueryParameter("slug");
+                                            i2.c = t5d.d(substring).getAbsolutePath();
+                                            String queryParameter4 = parse.getQueryParameter("mode");
+                                            if (queryParameter4 != null && (split = queryParameter4.toLowerCase().split(" ")) != null && split.length > 0) {
+                                                int i9 = 0;
+                                                while (true) {
+                                                    if (i9 >= split.length) {
+                                                        break;
+                                                    }
+                                                    String[] strArr = split;
+                                                    if ("blur".equals(strArr[i9])) {
+                                                        i2.h = true;
+                                                        break;
+                                                    } else {
+                                                        i9++;
+                                                        split = strArr;
+                                                    }
+                                                }
+                                            }
+                                            if (TextUtils.isEmpty(parse.getQueryParameter("pattern"))) {
+                                                z2 = z3;
+                                            } else {
+                                                try {
+                                                    queryParameter3 = parse.getQueryParameter("bg_color");
+                                                } catch (Exception unused) {
+                                                }
+                                                if (!TextUtils.isEmpty(queryParameter3)) {
+                                                    z2 = z3;
+                                                    try {
+                                                        i2.r = Integer.parseInt(queryParameter3.substring(0, 6), 16) | (-16777216);
+                                                        if (queryParameter3.length() >= 13 && bm.T1(queryParameter3.charAt(6))) {
+                                                            i2.s = Integer.parseInt(queryParameter3.substring(7, 13), 16) | (-16777216);
+                                                        }
+                                                        if (queryParameter3.length() >= 20 && bm.T1(queryParameter3.charAt(13))) {
+                                                            i2.w = Integer.parseInt(queryParameter3.substring(14, 20), 16) | (-16777216);
+                                                        }
+                                                        if (queryParameter3.length() == 27 && bm.T1(queryParameter3.charAt(20))) {
+                                                            i2.x = Integer.parseInt(queryParameter3.substring(21), 16) | (-16777216);
+                                                        }
+                                                    } catch (Exception unused2) {
+                                                    }
+                                                    queryParameter2 = parse.getQueryParameter("rotation");
+                                                    if (!TextUtils.isEmpty(queryParameter2)) {
+                                                        i2.y = Utilities.z(queryParameter2).intValue();
+                                                    }
+                                                    queryParameter = parse.getQueryParameter("intensity");
+                                                    if (!TextUtils.isEmpty(queryParameter)) {
+                                                        i2.E = Utilities.z(queryParameter).intValue();
+                                                    }
+                                                    if (i2.E == 0) {
+                                                        i2.E = 50;
+                                                    }
+                                                }
+                                                z2 = z3;
+                                                queryParameter2 = parse.getQueryParameter("rotation");
+                                                if (!TextUtils.isEmpty(queryParameter2)) {
+                                                }
+                                                queryParameter = parse.getQueryParameter("intensity");
+                                                if (!TextUtils.isEmpty(queryParameter)) {
+                                                }
+                                                if (i2.E == 0) {
+                                                }
+                                            }
+                                        } else {
+                                            z2 = z3;
+                                            if (str.startsWith("WPS")) {
+                                                i2.Q = i4 + i8;
+                                                z3 = true;
+                                                break;
+                                            }
+                                            int indexOf = str.indexOf(61);
+                                            if (indexOf != -1 && ((d = fbf.d(str.substring(0, indexOf))) == vxb.la || d == vxb.lb || d == vxb.ye || d == vxb.ze || d == vxb.Ae || d == vxb.Be)) {
+                                                String substring2 = str.substring(indexOf + 1);
+                                                if (substring2.length() <= 0 || substring2.charAt(0) != '#') {
+                                                    intValue = Utilities.z(substring2).intValue();
+                                                } else {
+                                                    try {
+                                                        intValue = Color.parseColor(substring2);
+                                                    } catch (Exception unused3) {
+                                                        intValue = Utilities.z(substring2).intValue();
+                                                    }
+                                                }
+                                                if (d == vxb.la) {
+                                                    i2.R = intValue;
+                                                } else if (d == vxb.lb) {
+                                                    i2.S = intValue;
+                                                } else if (d == vxb.ye) {
+                                                    i2.M = intValue;
+                                                } else if (d == vxb.ze) {
+                                                    i2.N = intValue;
+                                                } else if (d == vxb.Ae) {
+                                                    i2.O = intValue;
+                                                } else if (d == vxb.Be) {
+                                                    i2.P = intValue;
+                                                }
+                                            }
+                                        }
+                                        i6 += i8;
+                                        i4 += i8;
+                                    } catch (Throwable th) {
+                                        th = th;
+                                        Throwable th2 = th;
+                                        try {
+                                            fileInputStream.close();
+                                            throw th2;
+                                        } catch (Throwable th3) {
+                                            th2.addSuppressed(th3);
+                                            throw th2;
+                                        }
+                                    }
+                                } else {
+                                    fileInputStream = fileInputStream2;
+                                    z2 = z3;
+                                }
+                                i5++;
+                                fileInputStream2 = fileInputStream;
+                                z3 = z2;
+                            }
+                            if (z3 || i3 == i4) {
+                                break;
+                            }
+                            fileInputStream.getChannel().position(i4);
+                            i3 = i4;
+                            fileInputStream2 = fileInputStream;
+                        } catch (Throwable th4) {
+                            th = th4;
+                            fileInputStream = fileInputStream2;
+                        }
+                    }
+                    fileInputStream.close();
+                } catch (Throwable th5) {
+                    zf4.g(th5, true);
+                }
+                if (i2.c == null || i2.f || new File(i2.c).exists()) {
+                    z = true;
+                    i2.U = true;
+                    ug2 ug2Var = (ug2) arrayList.get(i);
+                    a1cVar.setEnabled(z);
+                    xyb.h(vxb.c5, null, a1cVar);
+                    a1cVar.g(ug2Var, 0L, false);
+                    a1cVar.h(ug2Var.d, false);
+                    a1cVar.setFallbackWallpaper(ug2Var.a.b ? null : gj1Var.w);
+                }
+                if (!hashMap.containsKey(i2)) {
+                    hashMap.put(i2, i2.e);
+                    TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
+                    TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
+                    tL_inputWallPaperSlug.slug = i2.e;
+                    getwallpaper.wallpaper = tL_inputWallPaperSlug;
+                    ConnectionsManager.getInstance(i2.F).sendRequest(getwallpaper, new km(gj1Var, i2, (byte) 11));
+                }
+            }
         }
-        if (str.equals("drawableMsgInSelected")) {
-            return fj1Var.u0;
-        }
-        if (str.equals("drawableMsgOut")) {
-            return fj1Var.v0;
-        }
-        if (str.equals("drawableMsgOutSelected")) {
-            return fj1Var.w0;
-        }
-        if (str.equals("drawableMsgOutCheckRead")) {
-            drawable2.setColorFilter(j(jwb.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable2;
-        }
-        if (str.equals("drawableMsgOutHalfCheck")) {
-            drawable.setColorFilter(j(jwb.Cb), PorterDuff.Mode.MULTIPLY);
-            return drawable;
-        }
-        ewb ewbVar = fj1Var.r0;
-        return ewbVar != null ? ewbVar.getDrawable(str) : jwb.Q0(str);
+        z = true;
+        ug2 ug2Var2 = (ug2) arrayList.get(i);
+        a1cVar.setEnabled(z);
+        xyb.h(vxb.c5, null, a1cVar);
+        a1cVar.g(ug2Var2, 0L, false);
+        a1cVar.h(ug2Var2.d, false);
+        a1cVar.setFallbackWallpaper(ug2Var2.a.b ? null : gj1Var.w);
     }
 
-    @Override // ewb
-    public final boolean h() {
-        return false;
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        Context context = viewGroup.getContext();
+        return new kf9(new dj1(this.c, 3, this.d, context));
     }
 
-    @Override // ewb
-    public final int j(int i) {
-        fj1 fj1Var = this.a;
-        SparseIntArray sparseIntArray = fj1Var.s0;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey >= 0) {
-            return sparseIntArray.valueAt(indexOfKey);
+    @Override // fg9
+    public final void y(bh9 bh9Var) {
+        gj1 gj1Var = this.e;
+        ArrayList arrayList = gj1Var.c;
+        int b = bh9Var.b();
+        View view = bh9Var.a;
+        if (b < 0 || b >= arrayList.size()) {
+            return;
         }
-        ewb ewbVar = fj1Var.r0;
-        return ewbVar != null ? ewbVar.j(i) : jwb.x0(null, i, false);
-    }
-
-    @Override // ewb
-    public final int l(int i) {
-        return j(i);
-    }
-
-    @Override // ewb
-    public final ewb i() {
-        return this;
-    }
-
-    @Override // ewb
-    public final void k(int i, int i2) {
+        ug2 ug2Var = (ug2) arrayList.get(b);
+        a1c a1cVar = (a1c) view;
+        a1cVar.h(ug2Var.d, false);
+        a1cVar.setFallbackWallpaper(ug2Var.a.b ? null : gj1Var.w);
     }
 }

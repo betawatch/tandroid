@@ -1,21 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class pud {
-    public static final /* synthetic */ int a = 0;
+public final class pud extends xrd {
+    public static final pud r = new pud(0, new Object[0]);
+    public final transient Object[] h;
+    public final transient int n;
 
-    static {
-        pud.class.getClassLoader();
+    public pud(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.n = i;
     }
 
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
+    @Override // java.util.List
+    public final Object get(int i) {
+        clf.a(i, this.n);
+        Object obj = this.h[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // xrd, hod
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.h;
+        int i = this.n;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // hod
+    public final int i() {
+        return this.n;
+    }
+
+    @Override // hod
+    public final int j() {
+        return 0;
+    }
+
+    @Override // hod
+    public final Object[] k() {
+        return this.h;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

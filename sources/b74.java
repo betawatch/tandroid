@@ -1,42 +1,56 @@
 // default package
 
-import android.app.Activity;
-import android.app.AlertDialog;
-import android.app.Dialog;
-import android.app.DialogFragment;
-import android.content.DialogInterface;
-import android.os.Bundle;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class b74 extends DialogFragment {
-    public AlertDialog a;
-    public DialogInterface.OnCancelListener b;
-    public AlertDialog c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class b74 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e74 b;
 
-    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        DialogInterface.OnCancelListener onCancelListener = this.b;
-        if (onCancelListener != null) {
-            onCancelListener.onCancel(dialogInterface);
-        }
+    public /* synthetic */ b74(e74 e74Var, byte b) {
+        this.a = b;
+        this.b = e74Var;
     }
 
-    @Override // android.app.DialogFragment
-    public final Dialog onCreateDialog(Bundle bundle) {
-        AlertDialog alertDialog = this.a;
-        if (alertDialog != null) {
-            return alertDialog;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        e74 e74Var = this.b;
+        switch (b) {
+            case 0:
+                if (animator == e74Var.c0) {
+                    e74Var.c0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (animator == e74Var.d0) {
+                    e74Var.d0 = null;
+                    break;
+                }
+                break;
+            case 2:
+                if (animator == e74Var.R) {
+                    e74Var.R = null;
+                    e74Var.Q = 0.0f;
+                    break;
+                }
+                break;
+            case 3:
+                if (animator == e74Var.S) {
+                    e74Var.S = null;
+                    break;
+                }
+                break;
+            default:
+                if (!e74Var.n0) {
+                    bm.E2(e74Var.J);
+                    e74Var.J = null;
+                    break;
+                }
+                break;
         }
-        setShowsDialog(false);
-        AlertDialog alertDialog2 = this.c;
-        if (alertDialog2 != null) {
-            return alertDialog2;
-        }
-        Activity activity = getActivity();
-        f5f.h(activity);
-        AlertDialog create = new AlertDialog.Builder(activity).create();
-        this.c = create;
-        return create;
     }
 }

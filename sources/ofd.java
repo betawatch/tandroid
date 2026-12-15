@@ -1,22 +1,20 @@
 // default package
 
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface ofd {
-    void a();
+public final class ofd implements wm4 {
+    public static final vi0 b = new vi0("fpnvsdk", "FirebasePhoneNumberVerificationImpl");
+    public final jed a;
 
-    boolean b(khd khdVar);
-
-    th0 c(th0 th0Var);
-
-    void d();
-
-    void e(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr);
-
-    void f();
-
-    boolean g();
+    public ofd(Context context, jed jedVar, b53 b53Var, hfd hfdVar, String str, String str2) {
+        context.getClass();
+        str.getClass();
+        str2.getClass();
+        this.a = jedVar;
+        fpb fpbVar = new fpb();
+        mf3 mf3Var = yr3.a;
+        noe.c(fpbVar, qp6.a);
+    }
 }

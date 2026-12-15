@@ -1,17 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ev extends xp {
-    public final /* synthetic */ iv c;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_iv;
 
-    public ev(iv ivVar) {
-        this.c = ivVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ev extends zb5 {
+    public final /* synthetic */ jv S;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ev(jv jvVar) {
+        super(true);
+        this.S = jvVar;
     }
 
-    @Override // xp
-    public final int i(int i) {
-        iv ivVar = this.c;
-        return ((u97) ivVar.w.b.get(ivVar.s.items.get((r0.size() - i) - 1))).i;
+    @Override // yb5, lb6, mg9
+    public final boolean x0() {
+        return false;
+    }
+
+    @Override // zb5
+    public final boolean z1(int i) {
+        byte b;
+        jv jvVar = this.S;
+        ArrayList<TL_iv.PageBlock> arrayList = jvVar.s.items;
+        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
+        iv ivVar = jvVar.w;
+        pa7 pa7Var = (pa7) ivVar.b.get(pageBlock);
+        if (pa7Var.a != pa7Var.b && (b = pa7Var.c) == pa7Var.d && b != 0) {
+            int size = ivVar.a.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                pa7 pa7Var2 = (pa7) ivVar.a.get(i2);
+                if (pa7Var2 != pa7Var) {
+                    byte b2 = pa7Var2.c;
+                    byte b3 = pa7Var.c;
+                    if (b2 <= b3 && pa7Var2.d >= b3) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

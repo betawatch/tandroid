@@ -3,27 +3,27 @@ package com.google.android.recaptcha.internal;
 import android.content.ContentValues;
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzgy extends hob implements rv4 {
+final class zzgy extends spb implements ew4 {
     final /* synthetic */ zzgz zza;
     final /* synthetic */ zzzm zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzgy(zzgz zzgzVar, zzzm zzzmVar, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzgy(zzgz zzgzVar, zzzm zzzmVar, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zza = zzgzVar;
         this.zzb = zzzmVar;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        return new zzgy(this.zza, this.zzb, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        return new zzgy(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzgy) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzgy) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     @Override // yg0
@@ -34,7 +34,7 @@ final class zzgy extends hob implements rv4 {
         zzgo zzgoVar4;
         zzgo zzgoVar5;
         zzgo zzgoVar6;
-        w6f.b(obj);
+        q8f.b(obj);
         zzzm zzzmVar = this.zzb;
         zzgz zzgzVar = this.zza;
         synchronized (zzgs.class) {
@@ -51,7 +51,7 @@ final class zzgy extends hob implements rv4 {
                 int zzb = zzgoVar3.zzb() - 500;
                 if (zzb > 0) {
                     zzgoVar5 = zzgzVar.zzc;
-                    List g = sn2.g(zzgoVar5.zzd(), zzb);
+                    List g = eo2.g(zzgoVar5.zzd(), zzb);
                     zzgoVar6 = zzgzVar.zzc;
                     zzgoVar6.zza(g);
                 }
@@ -61,6 +61,6 @@ final class zzgy extends hob implements rv4 {
                 }
             }
         }
-        return mhc.a;
+        return fjc.a;
     }
 }

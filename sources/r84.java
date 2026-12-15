@@ -1,28 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r84 implements td6 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a94 b;
+public final class r84 {
+    public final char a;
+    public final String b;
+    public final byte c;
+    public final int d;
 
-    public /* synthetic */ r84(a94 a94Var, byte b) {
-        this.a = b;
-        this.b = a94Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public r84(String str, int i, int i2) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = -1;
     }
 
-    @Override // td6
-    public final void invoke(Object obj) {
-        byte b = this.a;
-        a94 a94Var = this.b;
-        sn8 sn8Var = (sn8) obj;
-        switch (b) {
-            case 2:
-                sn8Var.K(a94Var.P);
-                break;
-            default:
-                sn8Var.C(a94Var.R);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public r84(int i, int i2, int i3, String str) {
+        this.b = str;
+        this.a = i;
+        this.c = i2;
+        this.d = i3;
     }
 }

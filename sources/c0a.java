@@ -1,142 +1,63 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class c0a implements Iterable {
-    public zz9 a;
-    public zz9 b;
-    public final WeakHashMap c = new WeakHashMap();
-    public int d = 0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class c0a extends FrameLayout {
+    public final iwc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final dd7 e;
+    public final /* synthetic */ d0a f;
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
-    
-        if (r1.hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
-    
-        if (((yz9) r6).hasNext() != false) goto L28;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
-    
-        return true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
-    
-        return false;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c0a(d0a d0aVar, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = d0aVar;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new dd7(this, (byte) 24);
+        setBackgroundColor(-16777216);
+        za1 za1Var = new za1(launchActivity);
+        addView(za1Var, x2f.c(-1.0f, -1));
+        iwc iwcVar = new iwc(launchActivity, false, false, false, false);
+        this.a = iwcVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        hwc hwcVar = iwcVar.d;
+        hwcVar.setScalingType(scalingType);
+        iwcVar.b0 = (byte) 0;
+        hwcVar.setRotateTextureWithScreen(true);
+        hwcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = iwcVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
-        if (!(obj instanceof c0a)) {
-            return false;
+        addView(iwcVar, x2f.c(-1.0f, -1));
+        ze2 b = d0a.b();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (b == null || sharedInstance == null || sharedInstance.getChat() == null) {
+            return;
         }
-        c0a c0aVar = (c0a) obj;
-        if (this.d != c0aVar.d) {
-            return false;
-        }
-        Iterator it = iterator();
-        Iterator it2 = c0aVar.iterator();
-        while (true) {
-            yz9 yz9Var = (yz9) it;
-            if (!yz9Var.hasNext()) {
-                break;
-            }
-            yz9 yz9Var2 = (yz9) it2;
-            if (!yz9Var2.hasNext()) {
-                break;
-            }
-            Map.Entry entry = (Map.Entry) yz9Var.next();
-            Object next = yz9Var2.next();
-            if (entry == null) {
-                if (next != null) {
-                    break;
-                }
-            } else if (!entry.equals(next)) {
-                break;
-            }
-        }
-        return false;
+        sharedInstance.getAccount();
+        za1Var.a(sharedInstance.getChat());
     }
 
-    public zz9 h(Object obj) {
-        zz9 zz9Var = this.a;
-        while (zz9Var != null && !zz9Var.a.equals(obj)) {
-            zz9Var = zz9Var.c;
+    public final void a() {
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
-        return zz9Var;
-    }
-
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (true) {
-            yz9 yz9Var = (yz9) it;
-            if (!yz9Var.hasNext()) {
-                return i;
-            }
-            i += ((Map.Entry) yz9Var.next()).hashCode();
-        }
-    }
-
-    public Object i(Object obj) {
-        zz9 h = h(obj);
-        if (h == null) {
-            return null;
-        }
-        this.d--;
-        WeakHashMap weakHashMap = this.c;
-        if (!weakHashMap.isEmpty()) {
-            Iterator it = weakHashMap.keySet().iterator();
-            while (it.hasNext()) {
-                ((b0a) it.next()).a(h);
-            }
-        }
-        zz9 zz9Var = h.d;
-        zz9 zz9Var2 = h.c;
-        if (zz9Var != null) {
-            zz9Var.c = zz9Var2;
-        } else {
-            this.a = zz9Var2;
-        }
-        zz9 zz9Var3 = h.c;
-        if (zz9Var3 != null) {
-            zz9Var3.d = zz9Var;
-        } else {
-            this.b = zz9Var;
-        }
-        h.c = null;
-        h.d = null;
-        return h.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        yz9 yz9Var = new yz9(this.a, this.b, (byte) 0);
-        this.c.put(yz9Var, Boolean.FALSE);
-        return yz9Var;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        Iterator it = iterator();
-        while (true) {
-            yz9 yz9Var = (yz9) it;
-            if (!yz9Var.hasNext()) {
-                sb.append("]");
-                return sb.toString();
-            }
-            sb.append(((Map.Entry) yz9Var.next()).toString());
-            if (yz9Var.hasNext()) {
-                sb.append(", ");
-            }
-        }
+        this.c = a;
+        iwc iwcVar = this.a;
+        iwcVar.animate().cancel();
+        zs8.t(iwcVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

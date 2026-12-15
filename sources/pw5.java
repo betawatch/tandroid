@@ -1,12 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class pw5 extends q7d {
-    public final int b;
+import android.content.ClipDescription;
+import android.net.Uri;
 
-    public pw5(int i) {
-        super(20, "The end of the stream has been reached unexpectedly.");
-        this.b = i;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface pw5 {
+    Uri e();
+
+    ClipDescription getDescription();
+
+    void h();
+
+    Uri i();
+
+    Object l();
+
+    void n();
 }

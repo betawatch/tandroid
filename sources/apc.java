@@ -1,79 +1,61 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
+import android.hardware.display.DisplayManager;
+import android.os.Handler;
+import android.view.Choreographer;
+import android.view.Choreographer$VsyncCallback;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class apc extends View implements xn4 {
-    public Paint a;
-    public Paint b;
-    public ho c;
-    public boolean d;
-    public fn e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class apc extends yoc implements Choreographer$VsyncCallback {
+    public final Handler e;
 
-    public final void a(long j, boolean z) {
-        long j2 = j % 60;
-        long j3 = (j - j2) / 60;
-        StringBuilder sb = new StringBuilder(5);
-        if (j3 < 10) {
-            sb.append('0');
+    public apc(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+        this.e = gmc.q(null);
+    }
+
+    @Override // yoc
+    public final void a() {
+        this.b.registerDisplayListener(this, gmc.q(null));
+        Choreographer choreographer = this.a;
+        choreographer.removeVsyncCallback(this);
+        choreographer.postVsyncCallback(this);
+    }
+
+    @Override // yoc
+    public final void b() {
+        this.b.unregisterDisplayListener(this);
+        this.e.removeCallbacksAndMessages(null);
+        this.a.removeVsyncCallback(this);
+        this.c = -9223372036854775807L;
+        this.d = -9223372036854775807L;
+    }
+
+    public final /* synthetic */ void c() {
+        this.a.postVsyncCallback(this);
+    }
+
+    @Override // android.hardware.display.DisplayManager.DisplayListener
+    public final void onDisplayChanged(int i) {
+        if (i == 0) {
+            this.e.removeCallbacksAndMessages(null);
+            Choreographer choreographer = this.a;
+            choreographer.removeVsyncCallback(this);
+            choreographer.postVsyncCallback(this);
         }
-        sb.append(j3);
-        sb.append(':');
-        if (j2 < 10) {
-            sb.append('0');
+    }
+
+    public final void onVsync(Choreographer.FrameData frameData) {
+        this.c = frameData.getFrameTimeNanos();
+        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
+        if (frameTimelines.length >= 2) {
+            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
+            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
+        } else {
+            this.d = -9223372036854775807L;
         }
-        sb.append(j2);
-        this.c.t(sb, z, true);
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.d = z;
-        if (!z2) {
-            this.e.e(true, z ? 1.0f : 0.0f);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Paint paint = this.b;
-        ho hoVar = this.c;
-        super.onDraw(canvas);
-        float e = this.e.e(false, this.d ? 1.0f : 0.0f);
-        float M = am.M(12.66f) * e;
-        float c = hoVar.c() + M;
-        RectF rectF = am.P;
-        rectF.set(((getWidth() - c) / 2.0f) - am.M(8.0f), am.M(18.0f), ((getWidth() + c) / 2.0f) + am.M(8.0f), am.M(40.0f));
-        canvas.drawRoundRect(rectF, am.M(18.0f), am.M(18.0f), this.a);
-        if (e > 0.0f) {
-            paint.setAlpha((int) (Utilities.i((((float) Math.sin(((System.currentTimeMillis() % 2000) / 1000.0f) * 3.141592653589793d)) / 4.0f) + 0.75f, 1.0f, 0.0f) * 255.0f));
-            invalidate();
-            canvas.drawCircle(rectF.left + am.M(10.66f), rectF.centerY(), am.M(4.0f) * e, paint);
-        }
-        hoVar.setBounds((int) (rectF.left + M), ((int) rectF.top) - am.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hoVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(45.0f), TLObject.FLAG_30));
-    }
-
-    @Override // xn4
-    public void setInvert(float f) {
-        this.a.setColor(vo2.f(f, 1056964608, TLObject.FLAG_28));
-        this.c.u(vo2.f(f, -1, -16777216));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+        this.e.removeCallbacksAndMessages(null);
+        this.e.postDelayed(new koc(this, (byte) 2), 500L);
     }
 }

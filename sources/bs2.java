@@ -1,69 +1,174 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.hardware.GeomagneticField;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.location.Location;
+import android.os.SystemClock;
+import android.view.WindowManager;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class bs2 extends c4 {
-    public static final Parcelable.Creator<bs2> CREATOR = new ytd(6);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final boolean d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class bs2 implements SensorEventListener {
+    public float E;
+    public boolean F;
+    public float G;
+    public boolean H;
+    public long I;
+    public final ti6 a;
+    public SensorManager b;
+    public Sensor c;
+    public Sensor d;
+    public Sensor e;
+    public boolean f;
+    public final float[] h = new float[9];
+    public final float[] n = new float[9];
+    public final float[] r = new float[4];
+    public final float[] s = new float[3];
+    public final float[] w = new float[3];
+    public boolean x;
+    public float y;
 
-    public bs2(int i, int i2, int i3, boolean z) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = z;
+    public bs2(ti6 ti6Var) {
+        this.a = ti6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof bs2)) {
-            return false;
+    public final void a(Location location) {
+        if (location == null) {
+            return;
         }
-        bs2 bs2Var = (bs2) obj;
-        return this.a == bs2Var.a && this.b == bs2Var.b && this.c == bs2Var.c && this.d == bs2Var.d;
+        try {
+            this.y = new GeomagneticField((float) location.getLatitude(), (float) location.getLongitude(), (float) location.getAltitude(), System.currentTimeMillis()).getDeclination();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0081  */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x0099  */
+    /* JADX WARN: Removed duplicated region for block: B:69:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:70:0x008d  */
+    @Override // android.hardware.SensorEventListener
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onSensorChanged(SensorEvent sensorEvent) {
+        int i;
+        int i2;
+        int i3;
+        WindowManager windowManager;
+        if (!this.f) {
+            return;
+        }
+        if (sensorEvent.sensor.getType() == 11) {
+            try {
+                float[] fArr = sensorEvent.values;
+                if (fArr.length > 4) {
+                    System.arraycopy(fArr, 0, this.r, 0, 4);
+                    SensorManager.getRotationMatrixFromVector(this.h, this.r);
+                } else {
+                    SensorManager.getRotationMatrixFromVector(this.h, fArr);
+                }
+            } catch (Exception unused) {
+                return;
+            }
+        } else if (sensorEvent.sensor.getType() == 1) {
+            System.arraycopy(sensorEvent.values, 0, this.s, 0, 3);
+            this.x = true;
+            return;
+        } else {
+            if (sensorEvent.sensor.getType() != 2) {
+                return;
+            }
+            System.arraycopy(sensorEvent.values, 0, this.w, 0, 3);
+            if (!this.x || !SensorManager.getRotationMatrix(this.h, null, this.s, this.w)) {
+                return;
+            }
+        }
+        try {
+            windowManager = (WindowManager) a.b.getSystemService("window");
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+        if (windowManager != null && windowManager.getDefaultDisplay() != null) {
+            i = windowManager.getDefaultDisplay().getRotation();
+            i2 = ov7.M1;
+            if (i == 1) {
+                i3 = ov7.N1;
+                if (i != 2) {
+                    if (i != 3) {
+                        i3 = 2;
+                        i2 = 1;
+                    } else {
+                        i2 = 130;
+                        i3 = 1;
+                    }
+                }
+            } else {
+                i3 = 129;
+                i2 = 2;
+            }
+            if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+                return;
+            }
+            float[] fArr2 = this.n;
+            float f = fArr2[1] - fArr2[2];
+            float f2 = fArr2[4] - fArr2[5];
+            if (f == 0.0f && f2 == 0.0f) {
+                return;
+            }
+            float degrees = (((float) Math.toDegrees(Math.atan2(f, f2))) + this.y) % 360.0f;
+            if (degrees < 0.0f) {
+                degrees += 360.0f;
+            }
+            long elapsedRealtime = SystemClock.elapsedRealtime();
+            if (this.F) {
+                float exp = 1.0f - ((float) Math.exp((-(this.I == 0 ? 0.02f : Math.min(0.25f, (elapsedRealtime - r9) / 1000.0f))) / 0.12f));
+                float f3 = this.E;
+                float f4 = (degrees - f3) % 360.0f;
+                if (f4 > 180.0f) {
+                    f4 -= 360.0f;
+                } else if (f4 <= -180.0f) {
+                    f4 += 360.0f;
+                }
+                degrees = ((f4 * exp) + f3) % 360.0f;
+                if (degrees < 0.0f) {
+                    degrees += 360.0f;
+                }
+                this.E = degrees;
+            } else {
+                this.E = degrees;
+                this.F = true;
+            }
+            this.I = elapsedRealtime;
+            if (this.H) {
+                float f5 = (degrees - this.G) % 360.0f;
+                if (f5 > 180.0f) {
+                    f5 -= 360.0f;
+                } else if (f5 <= -180.0f) {
+                    f5 += 360.0f;
+                }
+                if (Math.abs(f5) < 0.3f) {
+                    return;
+                }
+            }
+            this.G = this.E;
+            this.H = true;
+            this.a.b.R0(false);
+            return;
+        }
+        i = 0;
+        i2 = ov7.M1;
+        if (i == 1) {
+        }
+        if (SensorManager.remapCoordinateSystem(this.h, i2, i3, this.n)) {
+        }
     }
 
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        int i2 = this.b;
-        int length2 = String.valueOf(i2).length();
-        int i3 = this.c;
-        int length3 = String.valueOf(i3).length();
-        boolean z = this.d;
-        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
-        sb.append("ComplianceOptions{callerProductId=");
-        sb.append(i);
-        sb.append(", dataOwnerProductId=");
-        sb.append(i2);
-        sb.append(", processingReason=");
-        sb.append(i3);
-        sb.append(", isUserData=");
-        sb.append(z);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        i7f.s(parcel, r);
+    @Override // android.hardware.SensorEventListener
+    public final void onAccuracyChanged(Sensor sensor, int i) {
     }
 }

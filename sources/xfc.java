@@ -1,176 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Typeface;
-import android.os.ParcelFileDescriptor;
-import android.system.ErrnoException;
-import android.system.Os;
-import android.system.OsConstants;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.lang.reflect.Array;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class xfc extends bbf {
-    public static Class a = null;
-    public static Constructor b = null;
-    public static Method c = null;
-    public static Method d = null;
-    public static boolean e = false;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class xfc implements jeb {
+    public final /* synthetic */ dgc a;
 
-    public static boolean f(Object obj, String str, int i, boolean z) {
-        g();
-        try {
-            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
-        } catch (IllegalAccessException | InvocationTargetException e2) {
-            xpb.f(e2);
-            return false;
-        }
+    public xfc(dgc dgcVar) {
+        this.a = dgcVar;
     }
 
-    public static void g() {
-        Method method;
-        Class<?> cls;
-        Method method2;
-        if (e) {
-            return;
-        }
-        e = true;
-        Constructor<?> constructor = null;
-        try {
-            cls = Class.forName("android.graphics.FontFamily");
-            Constructor<?> constructor2 = cls.getConstructor(null);
-            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
-            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
-            constructor = constructor2;
-        } catch (ClassNotFoundException | NoSuchMethodException e2) {
-            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
-            method = null;
-            cls = null;
-            method2 = null;
-        }
-        b = constructor;
-        a = cls;
-        c = method2;
-        d = method;
+    @Override // jeb
+    public final boolean b() {
+        return this.a.b.a();
     }
 
-    @Override // bbf
-    public Typeface a(Context context, kr4 kr4Var, Resources resources, int i) {
-        g();
-        try {
-            Object newInstance = b.newInstance(null);
-            for (lr4 lr4Var : kr4Var.a) {
-                File c2 = ebf.c(context);
-                if (c2 == null) {
-                    return null;
-                }
-                try {
-                    if (ebf.a(c2, resources, lr4Var.f) && f(newInstance, c2.getPath(), lr4Var.b, lr4Var.c)) {
-                        c2.delete();
-                    }
-                } catch (RuntimeException unused) {
-                } catch (Throwable th) {
-                    c2.delete();
-                    throw th;
-                }
-                c2.delete();
-                return null;
-            }
-            g();
-            try {
-                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
-                Array.set(newInstance2, 0, newInstance);
-                return (Typeface) d.invoke(null, newInstance2);
-            } catch (IllegalAccessException | InvocationTargetException e2) {
-                xpb.f(e2);
-                return null;
-            }
-        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
-            xpb.f(e3);
-            return null;
-        }
+    @Override // jeb
+    public final boolean c() {
+        return this.a.b.c();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // bbf
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public Typeface b(Context context, or4[] or4VarArr, int i) {
-        File file;
-        File c2;
-        Typeface createFromFile;
-        String readlink;
-        if (or4VarArr.length >= 1) {
-            try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(bbf.e(or4VarArr, i).a, "r", null);
-                if (openFileDescriptor != null) {
-                    try {
-                        try {
-                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
-                        } finally {
-                        }
-                    } catch (ErrnoException unused) {
-                    }
-                    try {
-                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                            file = new File(readlink);
-                            if (file == null && file.canRead()) {
-                                Typeface createFromFile2 = Typeface.createFromFile(file);
-                                openFileDescriptor.close();
-                                return createFromFile2;
-                            }
-                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = ebf.c(context);
-                            if (c2 != null) {
-                                try {
-                                } catch (RuntimeException unused2) {
-                                } catch (Throwable th) {
-                                    c2.delete();
-                                    throw th;
-                                }
-                                if (ebf.b(c2, fileInputStream)) {
-                                    createFromFile = Typeface.createFromFile(c2.getPath());
-                                    c2.delete();
-                                    fileInputStream.close();
-                                    openFileDescriptor.close();
-                                    return createFromFile;
-                                }
-                                c2.delete();
-                            }
-                            createFromFile = null;
-                            fileInputStream.close();
-                            openFileDescriptor.close();
-                            return createFromFile;
-                        }
-                        c2 = ebf.c(context);
-                        if (c2 != null) {
-                        }
-                        createFromFile = null;
-                        fileInputStream.close();
-                        openFileDescriptor.close();
-                        return createFromFile;
-                    } finally {
-                    }
-                    file = null;
-                    if (file == null) {
-                    }
-                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                } else if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
-                    return null;
-                }
-            } catch (IOException unused3) {
-            }
-        }
-        return null;
+    @Override // jeb
+    public final void e(TLRPC.Document document, String str, Object obj, ta7 ta7Var, boolean z, boolean z2, int i, int i2) {
+        this.a.b.f(i, obj, document, z2);
     }
 }

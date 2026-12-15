@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class ane {
-    public static final void a(qz2 qz2Var, Throwable th) {
-        Throwable runtimeException;
-        Iterator it = uz2.a.iterator();
-        while (it.hasNext()) {
-            try {
-                ((xk) it.next()).c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    mte.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
+public final class ane implements cz7 {
+    public static final ane a = new ane();
+
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            mte.a(th, new ih3(qz2Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+        throw null;
     }
 }

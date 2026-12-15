@@ -1,14 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class w96 extends x96 {
-    public final int g;
-    public final boolean h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class w96 {
+    public m96 a;
+    public s96 b;
 
-    public w96(int i, boolean z) {
-        super(-1, -1, -1, null, null);
-        this.g = i;
-        this.h = z;
+    public final void a(v96 v96Var, l96 l96Var) {
+        m96 a = l96Var.a();
+        m96 m96Var = this.a;
+        m96Var.getClass();
+        if (a.compareTo(m96Var) < 0) {
+            m96Var = a;
+        }
+        this.a = m96Var;
+        this.b.b(v96Var, l96Var);
+        this.a = a;
     }
 }

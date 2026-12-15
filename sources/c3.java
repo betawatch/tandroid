@@ -8,9 +8,9 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class c3 extends yia {
+public final class c3 extends ika {
     public final /* synthetic */ byte b;
     public final /* synthetic */ AbstractMap c;
 
@@ -56,7 +56,7 @@ public final class c3 extends yia {
         } catch (ClassCastException | NullPointerException unused) {
             obj2 = null;
         }
-        if (z3f.a(obj2, entry.getValue())) {
+        if (w5f.a(obj2, entry.getValue())) {
             return obj2 != null || i().containsKey(key);
         }
         return false;
@@ -69,7 +69,7 @@ public final class c3 extends yia {
             case 0:
                 return (e3) abstractMap;
             default:
-                return (pq6) abstractMap;
+                return (jr6) abstractMap;
         }
     }
 
@@ -86,11 +86,11 @@ public final class c3 extends yia {
             case 0:
                 return new d3((e3) abstractMap);
             default:
-                pq6 pq6Var = (pq6) abstractMap;
-                Iterator it = pq6Var.a.entrySet().iterator();
-                oq6 oq6Var = pq6Var.b;
-                oq6Var.getClass();
-                return new c06(it, new mq6(oq6Var));
+                jr6 jr6Var = (jr6) abstractMap;
+                Iterator it = jr6Var.a.entrySet().iterator();
+                ir6 ir6Var = jr6Var.b;
+                ir6Var.getClass();
+                return new y06(it, new gr6(ir6Var));
         }
     }
 
@@ -111,9 +111,9 @@ public final class c3 extends yia {
                 }
                 Map.Entry entry = (Map.Entry) obj;
                 Objects.requireNonNull(entry);
-                so7 so7Var = (so7) ((e3) this.c).e;
+                op7 op7Var = (op7) ((e3) this.c).e;
                 Object key = entry.getKey();
-                Map map = so7Var.e;
+                Map map = op7Var.e;
                 map.getClass();
                 try {
                     obj2 = map.remove(key);
@@ -124,7 +124,7 @@ public final class c3 extends yia {
                 if (collection != null) {
                     int size = collection.size();
                     collection.clear();
-                    so7Var.f -= size;
+                    op7Var.f -= size;
                 }
                 return true;
             default:
@@ -132,7 +132,7 @@ public final class c3 extends yia {
         }
     }
 
-    @Override // yia, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // ika, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
         try {
             collection.getClass();
@@ -147,13 +147,13 @@ public final class c3 extends yia {
         }
     }
 
-    @Override // yia, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // ika, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
         try {
             collection.getClass();
             return super.retainAll(collection);
         } catch (UnsupportedOperationException unused) {
-            HashSet hashSet = new HashSet(a2f.a(collection.size()));
+            HashSet hashSet = new HashSet(u3f.a(collection.size()));
             for (Object obj : collection) {
                 if (this.contains(obj) && (obj instanceof Map.Entry)) {
                     hashSet.add(((Map.Entry) obj).getKey());

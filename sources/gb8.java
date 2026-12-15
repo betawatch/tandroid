@@ -1,52 +1,75 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class gb8 extends czb {
-    public final /* synthetic */ byte I = 1;
+public final class gb8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ p c;
 
-    public /* synthetic */ gb8(Context context, iq5 iq5Var, int i) {
-        super(context, iq5Var, i);
+    public /* synthetic */ gb8(p pVar, boolean z, byte b) {
+        this.a = b;
+        this.c = pVar;
+        this.b = z;
     }
 
-    public final /* synthetic */ void b(Canvas canvas) {
-        super.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.I) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        byte b = this.a;
+        p pVar = this.c;
+        switch (b) {
             case 0:
-                if (!canvas.isHardwareAccelerated()) {
-                    gqc.a(canvas, this, new vn7(this, (byte) 10));
-                    break;
-                } else {
-                    super.draw(canvas);
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    pVar.w = null;
                     break;
                 }
+                break;
             default:
-                super.draw(canvas);
-                break;
-        }
-    }
-
-    @Override // czb, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.I) {
-            case 1:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    pVar.w = null;
+                    break;
                 }
                 break;
         }
-        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    public /* synthetic */ gb8(Context context, iq5 iq5Var, int i, long j, ewb ewbVar) {
-        super(context, iq5Var, i, j, ewbVar);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        boolean z = this.b;
+        p pVar = this.c;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = pVar.w;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    if (!z) {
+                        pVar.r.setVisibility(4);
+                        break;
+                    } else {
+                        pVar.n.getContentView().setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+            default:
+                AnimatorSet animatorSet2 = pVar.w;
+                if (animatorSet2 != null && animatorSet2.equals(animator)) {
+                    if (!z) {
+                        pVar.s.setVisibility(4);
+                        break;
+                    } else {
+                        pVar.V.setVisibility(4);
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

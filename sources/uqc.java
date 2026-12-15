@@ -1,37 +1,34 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.VideoSink;
+import org.webrtc.VideoTrack;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public abstract class uqc {
-    public void b(View view, int i, int i2) {
-        ya7 ya7Var = (ya7) view;
-        ya7Var.i();
-        ya7Var.l(false);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class uqc implements NativeLifecycleLock.NativePointerRunnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoTrack b;
+    public final /* synthetic */ VideoSink c;
+
+    public /* synthetic */ uqc(VideoTrack videoTrack, VideoSink videoSink, byte b) {
+        this.a = b;
+        this.b = videoTrack;
+        this.c = videoSink;
     }
 
-    public boolean c(int i) {
-        return false;
-    }
-
-    public abstract View d(int i);
-
-    public abstract int e();
-
-    public CharSequence g(int i) {
-        return "";
-    }
-
-    public int h(int i) {
-        return 0;
-    }
-
-    public void a(ArrayList arrayList) {
-    }
-
-    public int f(int i) {
-        return i;
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        VideoSink videoSink = this.c;
+        VideoTrack videoTrack = this.b;
+        switch (b) {
+            case 0:
+                videoTrack.lambda$removeSink$1(videoSink, j);
+                break;
+            default:
+                videoTrack.lambda$addSink$0(videoSink, j);
+                break;
+        }
     }
 }

@@ -1,37 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mlf extends isf {
-    private static final mlf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-
-    static {
-        mlf mlfVar = new mlf();
-        zzb = mlfVar;
-        isf.e(mlf.class, mlfVar);
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class mlf {
+    public static String a(String str, Object... objArr) {
+        int length;
+        int length2;
+        int indexOf;
+        String k;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            length = objArr.length;
+            if (i2 >= length) {
+                break;
+            }
+            Object obj = objArr[i2];
+            if (obj == null) {
+                k = "null";
+            } else {
+                try {
+                    k = obj.toString();
+                } catch (Exception e) {
+                    String x = go4.x(obj.getClass().getName(), "@", Integer.toHexString(System.identityHashCode(obj)));
+                    Logger.getLogger("com.google.common.base.Strings").logp(Level.WARNING, "com.google.common.base.Strings", "lenientToString", "Exception during lenientFormat for ".concat(x), (Throwable) e);
+                    k = o40.k("<", x, " threw ", e.getClass().getName(), ">");
+                }
+            }
+            objArr[i2] = k;
+            i2++;
         }
-        if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", psf.s, "zzf"});
+        StringBuilder sb = new StringBuilder(str.length() + (length << 4));
+        int i3 = 0;
+        while (true) {
+            length2 = objArr.length;
+            if (i >= length2 || (indexOf = str.indexOf("%s", i3)) == -1) {
+                break;
+            }
+            sb.append((CharSequence) str, i3, indexOf);
+            sb.append(objArr[i]);
+            i++;
+            i3 = indexOf + 2;
         }
-        if (i2 == 3) {
-            return new mlf();
+        sb.append((CharSequence) str, i3, str.length());
+        if (i < length2) {
+            sb.append(" [");
+            sb.append(objArr[i]);
+            for (int i4 = i + 1; i4 < objArr.length; i4++) {
+                sb.append(", ");
+                sb.append(objArr[i4]);
+            }
+            sb.append(']');
         }
-        if (i2 == 4) {
-            return new ime(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

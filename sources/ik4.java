@@ -1,142 +1,122 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ik4 extends xe9 {
-    public final Context c;
-    public final /* synthetic */ kk4 d;
+public final class ik4 extends ol8 {
+    public final /* synthetic */ wk4 a;
 
-    public ik4(kk4 kk4Var, Context context) {
-        this.d = kk4Var;
-        this.c = context;
+    public ik4(wk4 wk4Var) {
+        this.a = wk4Var;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        return false;
+    @Override // ol8, ul8
+    public final CharSequence B(int i) {
+        return fi6.s(((xa7) this.a.f.get(i)).k.date, false);
     }
 
-    @Override // df9
-    public final int b() {
-        kk4 kk4Var = this.d;
-        if (kk4Var.f.isEmpty()) {
-            return 0;
-        }
-        return ((int) Math.ceil(r0.size() / kk4Var.s)) + (!kk4Var.O ? 1 : 0);
-    }
-
-    @Override // df9
-    public final int d(int i) {
-        kk4 kk4Var = this.d;
-        return i < ((int) Math.ceil((double) (((float) kk4Var.f.size()) / ((float) kk4Var.s)))) ? 0 : 1;
-    }
-
-    @Override // df9
-    public final void t(zf9 zf9Var, int i) {
-        kk4 kk4Var = this.d;
-        ck4 ck4Var = kk4Var.T;
-        ArrayList arrayList = kk4Var.f;
-        int i2 = zf9Var.f;
-        View view = zf9Var.a;
-        if (i2 != 0) {
-            if (i2 != 3) {
-                if (i2 == 1) {
-                    int ceil = (int) Math.ceil(arrayList.size() / kk4Var.s);
-                    byte b = kk4Var.s;
-                    ((ao4) view).w = b - ((ceil * b) - arrayList.size());
-                    return;
-                }
-                return;
-            }
-            xh3 xh3Var = (xh3) view;
-            xh3Var.s2 = i != b() - 1;
-            ca7 ca7Var = (ca7) arrayList.get(i);
-            boolean z = xh3Var.getMessage() != null && xh3Var.getMessage().f1() == ca7Var.f1();
-            xh3Var.O = kk4Var.q0;
-            xh3Var.d0(ca7.B0(ca7Var.k), ca7Var, ca7Var.k.date, false, false);
-            if (!kk4Var.p0.U()) {
-                xh3Var.c0(false, z);
-                return;
-            }
-            int f1 = ca7Var.f1();
-            ck4Var.a = ca7.B0(ca7Var.k);
-            ck4Var.b = f1;
-            xh3Var.c0(kk4Var.p0.e(ck4Var), z);
-            return;
-        }
-        ira iraVar = (ira) view;
-        iraVar.setItemsCount(kk4Var.s);
-        iraVar.setIsFirst(i == 0);
-        int i3 = 0;
-        while (true) {
-            byte b2 = kk4Var.s;
-            if (i3 >= b2) {
-                iraVar.requestLayout();
-                return;
-            }
-            int i4 = (b2 * i) + i3;
-            if (i4 < arrayList.size()) {
-                ca7 ca7Var2 = (ca7) arrayList.get(i4);
-                iraVar.c(i3, arrayList.indexOf(ca7Var2), ca7Var2);
-                if (kk4Var.p0.U()) {
-                    int f12 = ca7Var2.f1();
-                    ck4Var.a = ca7.B0(ca7Var2.k);
-                    ck4Var.b = f12;
-                    iraVar.b(i3, kk4Var.p0.e(ck4Var), true);
+    @Override // ol8, ul8
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver photoImage;
+        View pinnedHeader;
+        if (xa7Var != null) {
+            cv cvVar = this.a.b;
+            int childCount = cvVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = cvVar.getChildAt(i2);
+                int[] iArr = new int[2];
+                if (childAt instanceof rsa) {
+                    rsa rsaVar = (rsa) childAt;
+                    photoImage = null;
+                    int i3 = 0;
+                    while (i3 < 6) {
+                        xa7 xa7Var2 = i3 >= rsaVar.e ? null : rsaVar.b[i3];
+                        if (xa7Var2 == null) {
+                            break;
+                        }
+                        if (xa7Var2.f1() == xa7Var.f1()) {
+                            mf0 mf0Var = i3 >= rsaVar.e ? null : rsaVar.a[i3].a;
+                            ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+                            mf0Var.getLocationInWindow(iArr);
+                            photoImage = imageReceiver;
+                        }
+                        i3++;
+                    }
+                } else if (childAt instanceof foa) {
+                    foa foaVar = (foa) childAt;
+                    if (foaVar.getMessage().f1() == xa7Var.f1()) {
+                        mf0 imageView = foaVar.getImageView();
+                        ImageReceiver imageReceiver2 = imageView.getImageReceiver();
+                        imageView.getLocationInWindow(iArr);
+                        photoImage = imageReceiver2;
+                    }
+                    photoImage = null;
                 } else {
-                    iraVar.b(i3, false, true);
+                    if (childAt instanceof mz2) {
+                        mz2 mz2Var = (mz2) childAt;
+                        xa7 xa7Var3 = (xa7) mz2Var.getParentObject();
+                        if (xa7Var3 != null && xa7Var3.f1() == xa7Var.f1()) {
+                            photoImage = mz2Var.getPhotoImage();
+                            mz2Var.getLocationInWindow(iArr);
+                        }
+                    }
+                    photoImage = null;
                 }
-            } else {
-                iraVar.c(i3, i4, null);
+                if (photoImage != null) {
+                    vl8 vl8Var = new vl8();
+                    vl8Var.b = iArr[0];
+                    vl8Var.c = iArr[1];
+                    vl8Var.d = cvVar;
+                    cvVar.getLocationInWindow(iArr);
+                    vl8Var.n = -iArr[1];
+                    vl8Var.a = photoImage;
+                    vl8Var.o = false;
+                    vl8Var.h = photoImage.z();
+                    vl8Var.e = vl8Var.a.p();
+                    vl8Var.d.getLocationInWindow(iArr);
+                    vl8Var.j = 0;
+                    if (PhotoViewer.P0(xa7Var) && (pinnedHeader = cvVar.getPinnedHeader()) != null) {
+                        int M = (childAt instanceof foa ? bm.M(8.0f) : 0) - vl8Var.c;
+                        if (M > childAt.getHeight()) {
+                            cvVar.scrollBy(0, -(pinnedHeader.getHeight() + M));
+                            return vl8Var;
+                        }
+                        int height = vl8Var.c - cvVar.getHeight();
+                        if (childAt instanceof foa) {
+                            height -= bm.M(8.0f);
+                        }
+                        if (height >= 0) {
+                            cvVar.scrollBy(0, childAt.getHeight() + height);
+                        }
+                    }
+                    return vl8Var;
+                }
             }
-            i3++;
         }
+        return null;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v10, types: [ao4, xj4] */
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        FrameLayout frameLayout;
-        byte b = 2;
-        Context context = this.c;
-        if (i == 0) {
-            ira iraVar = new ira(context);
-            Paint paint = new Paint();
-            iraVar.n = paint;
-            iraVar.s = djc.t0;
-            iraVar.r = true;
-            paint.setColor(jwb.x0(null, jwb.Ai, false));
-            iraVar.b = new ca7[6];
-            iraVar.a = new fra[6];
-            iraVar.c = new int[6];
-            for (int i2 = 0; i2 < 6; i2++) {
-                iraVar.a[i2] = new fra(iraVar, context);
-                iraVar.addView(iraVar.a[i2]);
-                iraVar.a[i2].setVisibility(4);
-                iraVar.a[i2].setTag(Integer.valueOf(i2));
-                iraVar.a[i2].setOnClickListener(new opa(iraVar, b));
-                iraVar.a[i2].setOnLongClickListener(new xt(iraVar, (byte) 17));
-            }
-            iraVar.setDelegate(new w64(this, (byte) 2));
-            frameLayout = iraVar;
-        } else if (i != 2) {
-            ?? xj4Var = new xj4((byte) 1, context, this);
-            xj4Var.setIsSingleCell(true);
-            xj4Var.setViewType(2);
-            frameLayout = xj4Var;
-        } else {
-            FrameLayout ab5Var = new ab5(context, null);
-            ab5Var.setBackgroundColor(jwb.x0(null, jwb.e7, false) & (-218103809));
-            frameLayout = ab5Var;
+    @Override // ol8, ul8
+    public final boolean a0() {
+        wk4 wk4Var = this.a;
+        if (wk4Var.O) {
+            return true;
         }
-        return xz6.h(frameLayout, frameLayout, -1, -2);
+        wk4Var.h(wk4Var.F, wk4Var.G, wk4Var.I, wk4Var.H, wk4Var.E, wk4Var.K, wk4Var.x, false);
+        return true;
+    }
+
+    @Override // ol8, ul8
+    public final CharSequence d0(int i) {
+        return wk4.c((xa7) this.a.f.get(i), true, 0, null);
+    }
+
+    @Override // ol8, ul8
+    public final int x() {
+        return this.a.P;
     }
 }

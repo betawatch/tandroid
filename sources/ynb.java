@@ -1,104 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ynb extends ActionMode {
-    public final Context a;
-    public final h9 b;
+public final class ynb {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
 
-    public ynb(Context context, h9 h9Var) {
-        this.a = context;
-        this.b = h9Var;
+    public /* synthetic */ ynb(r10 r10Var) {
+        this.a = r10Var.a;
+        this.b = r10Var.b;
+        this.c = r10Var.c;
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
+    public final urf a() {
+        mo2 mo2Var = new mo2((byte) 22, false);
+        Boolean bool = Boolean.FALSE;
+        mo2Var.b = bool;
+        mo2Var.c = Boolean.valueOf(this.a);
+        mo2Var.d = Boolean.valueOf(this.b);
+        mo2Var.e = bool;
+        mo2Var.f = Boolean.valueOf(this.c);
+        return new urf(mo2Var);
     }
 
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof ynb)) {
+            return false;
+        }
+        ynb ynbVar = (ynb) obj;
+        return this.a == ynbVar.a && this.b == ynbVar.b && this.c == ynbVar.c && x5f.a(null, null);
     }
 
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new k87(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.o(i);
+    public final int hashCode() {
+        Boolean valueOf = Boolean.valueOf(this.a);
+        Boolean valueOf2 = Boolean.valueOf(this.b);
+        Boolean valueOf3 = Boolean.valueOf(this.c);
+        Boolean bool = Boolean.FALSE;
+        return Arrays.hashCode(new Object[]{bool, valueOf, valueOf2, bool, valueOf3, null});
     }
 }

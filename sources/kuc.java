@@ -1,41 +1,43 @@
 // default package
 
+import android.app.Activity;
+import android.text.TextUtils;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.LinearLayout;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoIPServiceState;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class kuc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class kuc extends LinearLayout {
+    public final /* synthetic */ ouc a;
 
-    public /* synthetic */ kuc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kuc(ouc oucVar, Activity activity) {
+        super(activity);
+        this.a = oucVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.destroyConverting();
-                break;
-            case 1:
-                voIPService.lambda$updateConnectionState$79();
-                break;
-            case 2:
-                voIPService.lambda$updateConnectionState$80();
-                break;
-            case 3:
-                voIPService.lambda$playConnectedSound$85();
-                break;
-            case 4:
-                voIPService.lambda$onConnectionStateChanged$114();
-                break;
-            default:
-                voIPService.lambda$onConnectionStateChanged$115();
-                break;
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        VoIPServiceState sharedState = VoIPService.getSharedState();
+        CharSequence text = this.a.F.getText();
+        if (sharedState == null || TextUtils.isEmpty(text)) {
+            return;
         }
+        StringBuilder sb = new StringBuilder(text);
+        sb.append(", ");
+        if (sharedState.getPrivateCall() == null || !sharedState.getPrivateCall().video) {
+            sb.append(fi6.M0(2131742854, null));
+        } else {
+            sb.append(fi6.M0(2131742851, null));
+        }
+        long callDuration = sharedState.getCallDuration();
+        if (callDuration > 0) {
+            sb.append(", ");
+            sb.append(fi6.z((int) (callDuration / 1000)));
+        }
+        accessibilityNodeInfo.setText(sb);
     }
 }

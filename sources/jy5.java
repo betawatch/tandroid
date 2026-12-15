@@ -1,17 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class jy5 extends FrameLayout {
-    public TextView a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public class jy5 extends IOException {
+    public boolean a;
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(84.0f), TLObject.FLAG_30));
+    public static jy5 a() {
+        return new jy5("Protocol message had invalid UTF-8.");
+    }
+
+    public static iy5 b() {
+        return new iy5("Protocol message tag had invalid wire type.");
+    }
+
+    public static jy5 c() {
+        return new jy5("CodedInputStream encountered a malformed varint.");
+    }
+
+    public static jy5 d() {
+        return new jy5("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+    }
+
+    public static jy5 e() {
+        return new jy5("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
     }
 }

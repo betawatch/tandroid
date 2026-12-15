@@ -1,22 +1,54 @@
 // default package
 
-import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.os.Bundle;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pwa implements Spatializer$OnSpatializerStateChangedListener {
-    public final /* synthetic */ Runnable a;
-
-    public pwa(Runnable runnable) {
-        this.a = runnable;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class pwa extends LinearLayout {
+    public boolean a() {
+        return this instanceof vl6;
     }
 
-    public final void onSpatializerAvailableChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    public boolean b() {
+        return this instanceof vl6;
     }
 
-    public final void onSpatializerEnabledChanged(Spatializer spatializer, boolean z) {
-        this.a.run();
+    public boolean c(boolean z) {
+        return true;
+    }
+
+    public String getHeaderName() {
+        return "";
+    }
+
+    public void d() {
+    }
+
+    public void f() {
+    }
+
+    public void g() {
+    }
+
+    public void h(String str) {
+    }
+
+    public void i() {
+    }
+
+    public void j() {
+    }
+
+    public void k(Bundle bundle) {
+    }
+
+    public void l(Bundle bundle) {
+    }
+
+    public void updateColors() {
+    }
+
+    public void m(Bundle bundle, boolean z) {
     }
 }

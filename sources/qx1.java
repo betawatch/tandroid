@@ -4,9 +4,9 @@ import android.graphics.Canvas;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qx1 implements xkc {
+public final /* synthetic */ class qx1 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
 
@@ -15,13 +15,13 @@ public final /* synthetic */ class qx1 implements xkc {
         this.b = chatActivityEnterView;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         ChatActivityEnterView chatActivityEnterView = this.b;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 chatActivityEnterView.w0((Canvas) obj, false);
                 break;
             case 1:
@@ -29,7 +29,7 @@ public final /* synthetic */ class qx1 implements xkc {
                 break;
             default:
                 CharSequence charSequence = (CharSequence) obj;
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 chatActivityEnterView.F0.setText(charSequence);
                 chatActivityEnterView.F0.setSelection(charSequence.length(), charSequence.length());
                 break;

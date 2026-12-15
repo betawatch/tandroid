@@ -1,52 +1,11 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.Arrays;
-
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ypd implements hqd, msf, mh9 {
-    public static final ele a(Object obj, Object obj2) {
-        ele eleVar = (ele) obj;
-        ele eleVar2 = (ele) obj2;
-        if (!eleVar2.isEmpty()) {
-            if (!eleVar.a) {
-                if (eleVar.isEmpty()) {
-                    eleVar = new ele();
-                } else {
-                    ele eleVar3 = new ele(eleVar);
-                    eleVar3.a = true;
-                    eleVar = eleVar3;
-                }
-            }
-            eleVar.c();
-            if (!eleVar2.isEmpty()) {
-                eleVar.putAll(eleVar2);
-            }
-        }
-        return eleVar;
-    }
+public final class ypd {
+    public final /* synthetic */ bqd a;
 
-    @Override // mh9
-    public final void accept(Object obj, Object obj2) {
-        zpe zpeVar = (zpe) ((nuf) obj).k();
-        kce kceVar = new kce((TaskCompletionSource) obj2, (byte) 2);
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        int i = zud.a;
-        obtain.writeStrongBinder(kceVar);
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            zpeVar.a.transact(1, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain.recycle();
-            obtain2.recycle();
-        }
-    }
-
-    @Override // hqd
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        return Arrays.copyOfRange(bArr, i, i2 + i);
+    public ypd(bqd bqdVar) {
+        this.a = bqdVar;
     }
 }

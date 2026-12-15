@@ -1,6 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface h3a {
+public final class h3a extends x43 {
+    public long b;
+    public long[] c;
+    public long[] d;
+
+    public static Serializable h(int i, p68 p68Var) {
+        if (i == 0) {
+            return Double.valueOf(Double.longBitsToDouble(p68Var.u()));
+        }
+        if (i == 1) {
+            return Boolean.valueOf(p68Var.A() == 1);
+        }
+        if (i == 2) {
+            return j(p68Var);
+        }
+        if (i != 3) {
+            if (i == 8) {
+                return i(p68Var);
+            }
+            if (i != 10) {
+                if (i != 11) {
+                    return null;
+                }
+                Date date = new Date((long) Double.longBitsToDouble(p68Var.u()));
+                p68Var.O(2);
+                return date;
+            }
+            int E = p68Var.E();
+            ArrayList arrayList = new ArrayList(E);
+            for (int i2 = 0; i2 < E; i2++) {
+                Serializable h = h(p68Var.A(), p68Var);
+                if (h != null) {
+                    arrayList.add(h);
+                }
+            }
+            return arrayList;
+        }
+        HashMap hashMap = new HashMap();
+        while (true) {
+            String j = j(p68Var);
+            int A = p68Var.A();
+            if (A == 9) {
+                return hashMap;
+            }
+            Serializable h2 = h(A, p68Var);
+            if (h2 != null) {
+                hashMap.put(j, h2);
+            }
+        }
+    }
+
+    public static HashMap i(p68 p68Var) {
+        int E = p68Var.E();
+        HashMap hashMap = new HashMap(E);
+        for (int i = 0; i < E; i++) {
+            String j = j(p68Var);
+            Serializable h = h(p68Var.A(), p68Var);
+            if (h != null) {
+                hashMap.put(j, h);
+            }
+        }
+        return hashMap;
+    }
+
+    public static String j(p68 p68Var) {
+        int H = p68Var.H();
+        int i = p68Var.b;
+        p68Var.O(H);
+        return new String(p68Var.a, i, H);
+    }
 }

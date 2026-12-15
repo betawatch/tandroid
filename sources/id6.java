@@ -1,42 +1,70 @@
 // default package
 
-import java.util.WeakHashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class id6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kd6 b;
+public final class id6 implements r36 {
+    public final r36 a;
+    public final hd6 b;
 
-    public /* synthetic */ id6(kd6 kd6Var, byte b) {
-        this.a = b;
-        this.b = kd6Var;
+    public id6(r36 r36Var) {
+        vmb vmbVar = vmb.a;
+        this.a = r36Var;
+        this.b = new hd6(vmb.b, r36Var.d());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kd6 kd6Var = this.b;
-        switch (b) {
-            case 0:
-                eu3 eu3Var = kd6Var.c;
-                if (eu3Var != null) {
-                    eu3Var.setListSelectionHidden(true);
-                    eu3Var.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                eu3 eu3Var2 = kd6Var.c;
-                if (eu3Var2 != null) {
-                    WeakHashMap weakHashMap = qpc.a;
-                    if (eu3Var2.isAttachedToWindow() && kd6Var.c.getCount() > kd6Var.c.getChildCount() && kd6Var.c.getChildCount() <= kd6Var.y) {
-                        kd6Var.P.setInputMethodMode(2);
-                        kd6Var.f();
-                        break;
-                    }
-                }
-                break;
+    @Override // r36
+    public final void b(k40 k40Var, Object obj) {
+        Map map = (Map) obj;
+        map.getClass();
+        map.size();
+        hd6 hd6Var = this.b;
+        k40 a = k40Var.a(hd6Var);
+        Map map2 = (Map) obj;
+        map2.getClass();
+        int i = 0;
+        for (Map.Entry entry : map2.entrySet()) {
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            int i2 = i + 1;
+            a.i(hd6Var, i, vmb.a, key);
+            i += 2;
+            a.i(hd6Var, i2, this.a, value);
         }
+        a.l(hd6Var);
+    }
+
+    @Override // r36
+    public final Object c(ovf ovfVar) {
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        int size = linkedHashMap.size() << 1;
+        ovf a = ovfVar.a(d());
+        while (true) {
+            int b = a.b(d());
+            if (b == -1) {
+                a.o(d());
+                return linkedHashMap;
+            }
+            int i = b + size;
+            LinkedHashMap linkedHashMap2 = linkedHashMap;
+            vmb vmbVar = vmb.a;
+            hd6 hd6Var = this.b;
+            Object k = a.k(hd6Var, i, vmbVar, null);
+            int b2 = a.b(hd6Var);
+            if (b2 == i + 1) {
+                boolean containsKey = linkedHashMap2.containsKey(k);
+                r36 r36Var = this.a;
+                linkedHashMap2.put(k, (!containsKey || (r36Var.d().e() instanceof hv8)) ? a.k(hd6Var, b2, r36Var, null) : a.k(hd6Var, b2, r36Var, lr6.a(linkedHashMap2, k)));
+            } else {
+                gja.j(o40.i(i, b2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
+            }
+        }
+    }
+
+    @Override // r36
+    public final lha d() {
+        return this.b;
     }
 }

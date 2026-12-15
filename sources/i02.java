@@ -19,11 +19,11 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class i02 extends View implements tz5 {
-    public final ho E;
-    public final fn F;
+public abstract class i02 extends View implements p06 {
+    public final io E;
+    public final gn F;
     public final Paint G;
     public boolean H;
     public boolean I;
@@ -35,37 +35,37 @@ public abstract class i02 extends View implements tz5 {
     public final Paint O;
     public float P;
     public float Q;
-    public final wo2[] R;
-    public final fn S;
+    public final ip2[] R;
+    public final gn S;
     public final e61 T;
     public boolean U;
-    public final eb4 V;
+    public final sb4 V;
     public boolean W;
     public boolean a;
     public float a0;
-    public final fn b;
-    public final fn b0;
-    public final ewb c;
-    public final fn c0;
+    public final gn b;
+    public final gn b0;
+    public final rxb c;
+    public final gn c0;
     public int d;
     private final Path d0;
     public Drawable e;
     public final Paint e0;
     public Drawable f;
-    public final ho f0;
+    public final io f0;
     public float g0;
     public Drawable h;
-    public nc h0;
+    public oc h0;
     public final RectF i0;
     public ChatActivityEnterView j0;
     public float k0;
     public float l0;
     public float m0;
-    public final nm n;
+    public final om n;
     public int n0;
     public int o0;
     public boolean p0;
-    public final fn q0;
+    public final gn q0;
     public float r;
     public Drawable r0;
     public float s;
@@ -80,54 +80,54 @@ public abstract class i02 extends View implements tz5 {
     public boolean y;
     public final RectF y0;
 
-    public i02(int i, ewb ewbVar, Context context, boolean z) {
+    public i02(int i, rxb rxbVar, Context context, boolean z) {
         super(context);
-        r63 r63Var = r63.h;
-        this.b = new fn(this, 0L, 260L, r63Var);
-        this.F = new fn(this, 0L, 320L, r63Var);
+        f73 f73Var = f73.h;
+        this.b = new gn(this, 0L, 260L, f73Var);
+        this.F = new gn(this, 0L, 320L, f73Var);
         this.G = new Paint(1);
         this.L = -1;
         this.M = -1;
         this.O = new Paint(1);
-        this.R = new wo2[1];
-        this.S = new fn(this, 0L, 420L, r63Var);
+        this.R = new ip2[1];
+        this.S = new gn(this, 0L, 420L, f73Var);
         this.T = new e61(this);
-        this.V = new eb4((byte) 1);
-        this.b0 = new fn(this, 0L, 420L, r63Var);
-        this.c0 = new fn(this, 0L, 500L, r63Var);
+        this.V = new sb4((byte) 1);
+        this.b0 = new gn(this, 0L, 420L, f73Var);
+        this.c0 = new gn(this, 0L, 500L, f73Var);
         this.d0 = new Path();
         Paint paint = new Paint(1);
         this.e0 = paint;
-        ho hoVar = new ho(true, true, true);
-        this.f0 = hoVar;
+        io ioVar = new io(true, true, true);
+        this.f0 = ioVar;
         this.g0 = 1.0f;
         this.i0 = new RectF();
-        this.q0 = new fn(1.0f, this, 0L, 320L, r63Var);
+        this.q0 = new gn(1.0f, this, 0L, 320L, f73Var);
         this.y0 = new RectF();
         this.d = i;
-        this.c = ewbVar;
+        this.c = rxbVar;
         this.H = z;
-        ho hoVar2 = new ho(false, false, false);
-        this.E = hoVar2;
-        hoVar2.w(am.M(15.0f));
-        hoVar2.x(am.o());
-        hoVar2.u(-1);
-        hoVar2.b = 3;
-        hoVar2.setCallback(this);
-        hoVar2.N = am.q.x;
-        this.e = j10.e(context, i);
-        this.f = j10.e(context, i);
-        this.h = j10.e(context, i);
-        this.n = new nm(am.M(14.0f), this);
+        io ioVar2 = new io(false, false, false);
+        this.E = ioVar2;
+        ioVar2.w(bm.M(15.0f));
+        ioVar2.x(bm.o());
+        ioVar2.u(-1);
+        ioVar2.b = 3;
+        ioVar2.setCallback(this);
+        ioVar2.N = bm.q.x;
+        this.e = o40.e(context, i);
+        this.f = o40.e(context, i);
+        this.h = o40.e(context, i);
+        this.n = new om(bm.M(14.0f), this);
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(am.M(2.0f));
+        paint.setStrokeWidth(bm.M(2.0f));
         paint.setStrokeJoin(Paint.Join.ROUND);
         paint.setStrokeCap(Paint.Cap.ROUND);
-        hoVar.setCallback(this);
-        hoVar.u(-1);
-        hoVar.w(am.M(12.0f));
-        hoVar.x(am.o());
-        hoVar.b = 17;
+        ioVar.setCallback(this);
+        ioVar.u(-1);
+        ioVar.w(bm.M(12.0f));
+        ioVar.x(bm.o());
+        ioVar.b = 17;
     }
 
     public final void a() {
@@ -138,7 +138,7 @@ public abstract class i02 extends View implements tz5 {
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.9f, 1.0f);
         this.x0 = ofFloat;
         ofFloat.addUpdateListener(new h02(this, (byte) 0));
-        this.x0.addListener(new l91((Object) this, (byte) 12));
+        this.x0.addListener(new o91((Object) this, (byte) 12));
         this.x0.setDuration(180L);
         this.x0.setInterpolator(new OvershootInterpolator());
         this.x0.start();
@@ -152,12 +152,12 @@ public abstract class i02 extends View implements tz5 {
         return false;
     }
 
-    @Override // tz5
+    @Override // p06
     public final void d(RectF rectF) {
         float circleWidth = getCircleWidth();
         float circleHeight = getCircleHeight();
-        float measuredWidth = (getMeasuredWidth() - am.M(4.0f)) - this.P;
-        float measuredHeight = (getMeasuredHeight() - am.M(4.0f)) - this.Q;
+        float measuredWidth = (getMeasuredWidth() - bm.M(4.0f)) - this.P;
+        float measuredHeight = (getMeasuredHeight() - bm.M(4.0f)) - this.Q;
         rectF.set(measuredWidth - circleWidth, measuredHeight - circleHeight, measuredWidth, measuredHeight);
     }
 
@@ -167,14 +167,14 @@ public abstract class i02 extends View implements tz5 {
             super.draw(canvas);
             return;
         }
-        canvas.saveLayerAlpha(-am.M(6.0f), -am.M(6.0f), getWidth(), getHeight(), ru7.d4, 31);
+        canvas.saveLayerAlpha(-bm.M(6.0f), -bm.M(6.0f), getWidth(), getHeight(), ov7.d4, 31);
         super.draw(canvas);
-        float M = am.M(18.0f);
+        float M = bm.M(18.0f);
         RectF rectF = this.y0;
         float f = M / 2.0f;
-        float M2 = (rectF.left + f) - am.M(6.0f);
-        float M3 = (rectF.top + f) - am.M(6.0f);
-        canvas.drawCircle(M2, M3, am.M(2.0f) + f, jwb.Em);
+        float M2 = (rectF.left + f) - bm.M(6.0f);
+        float M3 = (rectF.top + f) - bm.M(6.0f);
+        canvas.drawCircle(M2, M3, bm.M(2.0f) + f, vxb.ym);
         canvas.drawCircle(M2, M3, f, this.G);
         if (this.J == null) {
             Drawable mutate = getContext().getResources().getDrawable(R.drawable.mini_switch_lock).mutate();
@@ -189,12 +189,12 @@ public abstract class i02 extends View implements tz5 {
             this.K = i2;
             drawable.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.SRC_IN));
         }
-        this.J.setBounds((int) (M2 - am.M(8.0f)), (int) (M3 - am.M(8.0f)), (int) (M2 + am.M(8.0f)), (int) (M3 + am.M(8.0f)));
+        this.J.setBounds((int) (M2 - bm.M(8.0f)), (int) (M3 - bm.M(8.0f)), (int) (M2 + bm.M(8.0f)), (int) (M3 + bm.M(8.0f)));
         this.J.draw(canvas);
         canvas.restore();
     }
 
-    @Override // tz5
+    @Override // p06
     public final void e(Canvas canvas, float f) {
         float U1;
         float U12;
@@ -209,29 +209,29 @@ public abstract class i02 extends View implements tz5 {
             float f4 = this.S.c;
             float f5 = this.F.c;
             if (this.t0) {
-                U1 = am.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - am.M(4.0f), f4) - this.P;
+                U1 = bm.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.M(4.0f), f4) - this.P;
                 X1 = getCircleHeight() * f4;
-                U12 = ((getMeasuredHeight() - this.Q) - am.M(4.0f)) - (X1 / 2.0f);
+                U12 = ((getMeasuredHeight() - this.Q) - bm.M(4.0f)) - (X1 / 2.0f);
             } else {
-                U1 = am.U1(am.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - am.M(4.0f), f4) - this.P, getMeasuredWidth() - am.M(9.0f), f5);
-                U12 = am.U1(((getMeasuredHeight() - this.Q) - am.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - am.M(24.0f), f5);
-                X1 = am.X1(f5, getCircleHeight(), am.M(32.0f)) * f4;
+                U1 = bm.U1(bm.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.M(4.0f), f4) - this.P, getMeasuredWidth() - bm.M(9.0f), f5);
+                U12 = bm.U1(((getMeasuredHeight() - this.Q) - bm.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - bm.M(24.0f), f5);
+                X1 = bm.X1(f5, getCircleHeight(), bm.M(32.0f)) * f4;
             }
-            float U13 = am.U1(getCircleWidth(), this.E.c() + am.M(this.H ? 20.0f : 22.0f), f5) * f4;
+            float U13 = bm.U1(getCircleWidth(), this.E.c() + bm.M(this.H ? 20.0f : 22.0f), f5) * f4;
             if (f4 > 0.0f && U13 > 0.0f && X1 > 0.0f) {
-                RectF rectF = am.P;
+                RectF rectF = bm.P;
                 float f6 = X1 / 2.0f;
                 rectF.set(U1 - U13, U12 - f6, U1, f6 + U12);
-                rectF.inset(-am.M(4.0f), -am.M(4.0f));
-                float min = (Math.min(U13, X1) / 2.0f) + am.M(4.0f);
+                rectF.inset(-bm.M(4.0f), -bm.M(4.0f));
+                float min = (Math.min(U13, X1) / 2.0f) + bm.M(4.0f);
                 canvas.drawRoundRect(rectF, min, min, paint);
             }
-            ho hoVar = this.f0;
-            float i2 = (1.0f - f5) * hoVar.i();
+            io ioVar = this.f0;
+            float i2 = (1.0f - f5) * ioVar.i();
             if (i2 > 0.0f) {
-                float max = Math.max(hoVar.c() + am.M(9.0f), am.M(18.0f));
+                float max = Math.max(ioVar.c() + bm.M(9.0f), bm.M(18.0f));
                 if (this.t0) {
-                    f2 = U1 - am.M(50.0f);
+                    f2 = U1 - bm.M(50.0f);
                     f3 = (max / 2.0f) + (U12 - (getCircleHeight() / 2.0f));
                 } else {
                     float f7 = max / 2.0f;
@@ -240,7 +240,7 @@ public abstract class i02 extends View implements tz5 {
                     f2 = measuredWidth;
                     f3 = measuredHeight;
                 }
-                canvas.drawCircle(f2, f3, ((max / 2.0f) + am.M(2.0f)) * i2 * this.g0, paint);
+                canvas.drawCircle(f2, f3, ((max / 2.0f) + bm.M(2.0f)) * i2 * this.g0, paint);
             }
         }
         draw(canvas);
@@ -257,16 +257,16 @@ public abstract class i02 extends View implements tz5 {
 
     public int getCircleHeight() {
         int i = this.M;
-        return i >= 0 ? i : getMeasuredHeight() - am.M(8.0f);
+        return i >= 0 ? i : getMeasuredHeight() - bm.M(8.0f);
     }
 
     public int getCircleWidth() {
         int i = this.L;
-        return i >= 0 ? i : getMeasuredHeight() - am.M(8.0f);
+        return i >= 0 ? i : getMeasuredHeight() - bm.M(8.0f);
     }
 
     public int getFillColor() {
-        return jwb.w0(jwb.Pe, this.c);
+        return vxb.u0(vxb.Je, this.c);
     }
 
     /* JADX WARN: Type inference failed for: r3v2, types: [int, short] */
@@ -276,8 +276,8 @@ public abstract class i02 extends View implements tz5 {
             if (!this.W && z) {
                 this.c0.e(true, 0.0f);
             }
-            fn fnVar = this.b0;
-            fnVar.f = (int) ((!z || fnVar.c < 1.0f) ? 0L : 650L);
+            gn gnVar = this.b0;
+            gnVar.f = (int) ((!z || gnVar.c < 1.0f) ? 0L : 650L);
             this.W = z;
             this.a0 = z ? -3.0f : 1.0f;
             invalidate();
@@ -290,11 +290,11 @@ public abstract class i02 extends View implements tz5 {
         }
         this.w = j;
         this.x = i;
-        ho hoVar = this.E;
+        io ioVar = this.E;
         if (j > 0) {
-            hoVar.t(t7b.a1(false, "⭐️".concat(jh6.E(j * Math.max(1, i), ',')), this.R), z, true);
+            ioVar.t(g9b.a1(false, "⭐️".concat(fi6.E(j * Math.max(1, i), ',')), this.R), z, true);
         } else {
-            hoVar.t("", z, true);
+            ioVar.t("", z, true);
         }
         if (z) {
             invalidate();
@@ -309,28 +309,28 @@ public abstract class i02 extends View implements tz5 {
 
     public final void k() {
         boolean z = this.H;
-        ewb ewbVar = this.c;
-        int w0 = z ? -1 : jwb.w0(jwb.Pe, ewbVar);
-        int w02 = jwb.w0(jwb.Ll, ewbVar);
-        int w03 = jwb.w0(jwb.Tf, ewbVar);
-        if (w0 != this.u0 || w02 != this.v0 || w03 != this.w0) {
-            this.u0 = w0;
-            this.v0 = w02;
-            this.w0 = w03;
+        rxb rxbVar = this.c;
+        int u0 = z ? -1 : vxb.u0(vxb.Je, rxbVar);
+        int u02 = vxb.u0(vxb.Fl, rxbVar);
+        int u03 = vxb.u0(vxb.Nf, rxbVar);
+        if (u0 != this.u0 || u02 != this.v0 || u03 != this.w0) {
+            this.u0 = u0;
+            this.v0 = u02;
+            this.w0 = u03;
             Drawable drawable = this.e;
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-            drawable.setColorFilter(new PorterDuffColorFilter(w0, mode));
-            this.f.setColorFilter(new PorterDuffColorFilter(Color.argb(ru7.J2, Color.red(w02), Color.green(w02), Color.blue(w02)), mode));
-            this.h.setColorFilter(new PorterDuffColorFilter(w03, mode));
+            drawable.setColorFilter(new PorterDuffColorFilter(u0, mode));
+            this.f.setColorFilter(new PorterDuffColorFilter(Color.argb(ov7.J2, Color.red(u02), Color.green(u02), Color.blue(u02)), mode));
+            this.h.setColorFilter(new PorterDuffColorFilter(u03, mode));
         }
         boolean z2 = this.H;
         Paint paint = this.G;
         if (z2) {
-            paint.setColor(jwb.w0(jwb.Pe, ewbVar));
+            paint.setColor(vxb.u0(vxb.Je, rxbVar));
         } else if (j()) {
             paint.setColor(getFillColor());
         } else {
-            paint.setColor(vo2.o(-1, 75));
+            paint.setColor(hp2.o(-1, 75));
         }
     }
 
@@ -340,7 +340,7 @@ public abstract class i02 extends View implements tz5 {
     }
 
     public final int m() {
-        return (int) am.U1(this.P + getCircleWidth() + this.P, am.M(this.H ? 20.0f : 22.0f) + am.M(18.0f) + this.E.d, (this.w > 0 ? 1.0f : 0.0f) * (f() ? 1.0f : 0.0f));
+        return (int) bm.U1(this.P + getCircleWidth() + this.P, bm.M(this.H ? 20.0f : 22.0f) + bm.M(18.0f) + this.E.d, (this.w > 0 ? 1.0f : 0.0f) * (f() ? 1.0f : 0.0f));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:33:0x00c4, code lost:
@@ -403,25 +403,25 @@ public abstract class i02 extends View implements tz5 {
         float sin;
         float sin2;
         ChatActivityEnterView chatActivityEnterView;
-        kp3 kp3Var;
+        xp3 xp3Var;
         int save = canvas.save();
         if (this.H) {
             canvas2 = canvas;
         } else {
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ru7.d4, 31);
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ov7.d4, 31);
         }
         k();
-        float O = am.O(3.0f);
-        float O2 = am.O(38.0f);
-        float O3 = am.O(20.0f);
-        ho hoVar = this.E;
+        float O = bm.O(3.0f);
+        float O2 = bm.O(38.0f);
+        float O3 = bm.O(20.0f);
+        io ioVar = this.E;
         RectF rectF = this.y0;
-        rectF.set((getMeasuredWidth() - am.U1(Math.max(O2, hoVar.c() + O3), O2, this.s)) - O, (getMeasuredHeight() - O2) - O, getMeasuredWidth() - O, getMeasuredHeight() - O);
+        rectF.set((getMeasuredWidth() - bm.U1(Math.max(O2, ioVar.c() + O3), O2, this.s)) - O, (getMeasuredHeight() - O2) - O, getMeasuredWidth() - O, getMeasuredHeight() - O);
         if (this.h0 != null && this.H && this.w <= 0 && Math.abs(rectF.width() - rectF.height()) < 1.0f) {
             ChatActivityEnterView chatActivityEnterView2 = this.j0;
             if (chatActivityEnterView2 != null) {
-                boolean z3 = chatActivityEnterView2.T1 || chatActivityEnterView2.S1 != null || ((kp3Var = chatActivityEnterView2.j1) != null && kp3Var.q());
+                boolean z3 = chatActivityEnterView2.T1 || chatActivityEnterView2.S1 != null || ((xp3Var = chatActivityEnterView2.j1) != null && xp3Var.q());
                 if (chatActivityEnterView2.Q3 != null || chatActivityEnterView2.T3 != null || (chatActivityEnterView2.W0() && !z3)) {
                     j = 1200;
                     chatActivityEnterView2.E6 = SystemClock.uptimeMillis();
@@ -443,19 +443,19 @@ public abstract class i02 extends View implements tz5 {
             z2 = this.H;
             paint = this.G;
             if (z2) {
-                canvas2.drawRoundRect(rectF, am.M(19.0f), am.M(19.0f), paint);
+                canvas2.drawRoundRect(rectF, bm.M(19.0f), bm.M(19.0f), paint);
             }
             if (z) {
                 this.h0.c(canvas2, rectF, paint.getColor());
             }
             Drawable drawable = !c() ? this.f : this.e;
             if (this.H) {
-                A = kq1.A(2, getMeasuredWidth() - (getMeasuredHeight() / 2), drawable);
+                A = ds1.A(2, getMeasuredWidth() - (getMeasuredHeight() / 2), drawable);
                 measuredHeight = (getMeasuredHeight() - drawable.getIntrinsicHeight()) / 2;
                 if (b()) {
-                    measuredHeight -= am.M(1.0f);
+                    measuredHeight -= bm.M(1.0f);
                 } else {
-                    A += am.M(2.0f);
+                    A += bm.M(2.0f);
                 }
             } else {
                 A = Math.round((rectF.right - (rectF.height() / 2.0f)) - (drawable.getIntrinsicWidth() / 2.0f));
@@ -468,8 +468,8 @@ public abstract class i02 extends View implements tz5 {
             if (d < 1.0f) {
                 canvas2.save();
                 float f14 = 1.0f - e;
-                canvas2.translate((-am.M(24.0f)) * f14, am.M(24.0f) * f14);
-                float U13 = am.U1(0.35f, 1.0f, e);
+                canvas2.translate((-bm.M(24.0f)) * f14, bm.M(24.0f) * f14);
+                float U13 = bm.U1(0.35f, 1.0f, e);
                 float f15 = A;
                 float f16 = measuredHeight;
                 canvas2.scale(U13, U13, (drawable.getIntrinsicWidth() / 2.0f) + f15, (drawable.getIntrinsicHeight() / 2.0f) + f16);
@@ -482,7 +482,7 @@ public abstract class i02 extends View implements tz5 {
                     } else {
                         f13 = 0.001f;
                         double f18 = r5.f() * 6.283185307179586d;
-                        sin = ((float) Math.sin((Math.sin(f18 / 3.0999999046325684d) * 0.6000000238418579d) + (f18 / 1.2999999523162842d))) * am.M(1.25f) * f17;
+                        sin = ((float) Math.sin((Math.sin(f18 / 3.0999999046325684d) * 0.6000000238418579d) + (f18 / 1.2999999523162842d))) * bm.M(1.25f) * f17;
                     }
                     canvas2.translate(0.0f, sin);
                     float f19 = this.h0.f.c;
@@ -495,7 +495,7 @@ public abstract class i02 extends View implements tz5 {
                     canvas2.rotate(sin2, (drawable.getIntrinsicWidth() / 2.0f) + f15, (drawable.getIntrinsicHeight() / 2.0f) + f16);
                 }
                 drawable.setBounds(A, measuredHeight, drawable.getIntrinsicWidth() + A, drawable.getIntrinsicHeight() + measuredHeight);
-                drawable.setAlpha((int) (am.U1(1.0f, 0.6f, this.b.d(this.a)) * (1.0f - d3) * 255.0f));
+                drawable.setAlpha((int) (bm.U1(1.0f, 0.6f, this.b.d(this.a)) * (1.0f - d3) * 255.0f));
                 drawable.draw(canvas2);
                 canvas2.restore();
             }
@@ -504,32 +504,32 @@ public abstract class i02 extends View implements tz5 {
             }
             if (this.t0) {
                 f = 9.0f;
-                U1 = am.U1(am.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - am.M(4.0f), d) - this.P, getMeasuredWidth() - am.M(9.0f), d3);
-                U12 = am.U1(((getMeasuredHeight() - this.Q) - am.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - am.M(24.0f), d3);
-                X1 = am.X1(d3, getCircleHeight(), am.M(32.0f)) * d;
+                U1 = bm.U1(bm.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.M(4.0f), d) - this.P, getMeasuredWidth() - bm.M(9.0f), d3);
+                U12 = bm.U1(((getMeasuredHeight() - this.Q) - bm.M(4.0f)) - (getCircleHeight() / 2.0f), getMeasuredHeight() - bm.M(24.0f), d3);
+                X1 = bm.X1(d3, getCircleHeight(), bm.M(32.0f)) * d;
             } else {
-                U1 = am.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - am.M(4.0f), d) - this.P;
+                U1 = bm.U1(getMeasuredWidth() - (getMeasuredHeight() / 2.0f), getMeasuredWidth() - bm.M(4.0f), d) - this.P;
                 X1 = getCircleHeight() * d;
                 f = 9.0f;
-                U12 = ((getMeasuredHeight() - this.Q) - am.M(4.0f)) - (X1 / 2.0f);
+                U12 = ((getMeasuredHeight() - this.Q) - bm.M(4.0f)) - (X1 / 2.0f);
             }
             float f21 = U12;
             float f22 = U1;
             Drawable drawable2 = drawable;
-            float U14 = am.U1(getCircleWidth(), hoVar.c() + am.M(!this.H ? 20.0f : 22.0f), d3);
-            float U15 = am.U1(U14, X1, this.s) * d;
+            float U14 = bm.U1(getCircleWidth(), ioVar.c() + bm.M(!this.H ? 20.0f : 22.0f), d3);
+            float U15 = bm.U1(U14, X1, this.s) * d;
             float f23 = U14 - U15;
             float f24 = f22 - (U15 / 2.0f);
             setPivotX(f24);
             setPivotY(f21);
             int i5 = A;
             int i6 = measuredHeight;
-            float U16 = am.U1(1.0f, 0.79f, this.r);
+            float U16 = bm.U1(1.0f, 0.79f, this.r);
             if (d <= 0.0f) {
                 canvas2.save();
                 this.d0.rewind();
                 float min = Math.min(U15, X1) / 2.0f;
-                RectF rectF2 = am.P;
+                RectF rectF2 = bm.P;
                 float f25 = f22 - U15;
                 float f26 = X1 / 2.0f;
                 float f27 = f21 - f26;
@@ -550,17 +550,17 @@ public abstract class i02 extends View implements tz5 {
                     }
                     f3 = d3;
                     drawable3.setColorFilter(paint.getColor(), PorterDuff.Mode.MULTIPLY);
-                    kt3.d(this.r0, centerX, centerY, 17);
-                    kt3.b(canvas2, this.r0, this.r);
+                    yt3.d(this.r0, centerX, centerY, 17);
+                    yt3.b(canvas2, this.r0, this.r);
                 } else {
                     i = save;
                     f3 = d3;
                 }
                 canvas2.scale(U16, U16, centerX, centerY);
                 if (this.s0 != null) {
-                    Rect rect = am.Q;
+                    Rect rect = bm.Q;
                     rectF2.round(rect);
-                    rect.inset(-am.M(7.0f), -am.M(7.0f));
+                    rect.inset(-bm.M(7.0f), -bm.M(7.0f));
                     this.s0.setBounds(rect);
                     this.s0.draw(canvas2);
                 }
@@ -573,7 +573,7 @@ public abstract class i02 extends View implements tz5 {
                     Paint paint3 = this.e0;
                     paint3.setColor(-1);
                     paint3.setAlpha((int) (d2 * 255.0f));
-                    float M = am.M(8.66f);
+                    float M = bm.M(8.66f);
                     rectF2.set(f24 - M, f21 - M, f24 + M, M + f21);
                     if (this.U) {
                         long currentTimeMillis = System.currentTimeMillis() % 5400;
@@ -582,9 +582,9 @@ public abstract class i02 extends View implements tz5 {
                         int i8 = 0;
                         while (i8 < 4) {
                             int i9 = i8 * 1350;
-                            eb4 eb4Var = this.V;
-                            f29 += eb4Var.getInterpolation((r38 - i9) / 667.0f) * 250.0f;
-                            max += eb4Var.getInterpolation((r38 - (i9 + 667)) / 667.0f) * 250.0f;
+                            sb4 sb4Var = this.V;
+                            f29 += sb4Var.getInterpolation((r38 - i9) / 667.0f) * 250.0f;
+                            max += sb4Var.getInterpolation((r38 - (i9 + 667)) / 667.0f) * 250.0f;
                             i8++;
                             currentTimeMillis = currentTimeMillis;
                         }
@@ -599,7 +599,7 @@ public abstract class i02 extends View implements tz5 {
                         f4 = 0.0f;
                         i4 = i7;
                         f12 = 0.6f;
-                        canvas2.drawArc(am.P, max, f29 - max, false, paint3);
+                        canvas2.drawArc(bm.P, max, f29 - max, false, paint3);
                     } else {
                         f6 = f22;
                         f7 = f24;
@@ -615,7 +615,7 @@ public abstract class i02 extends View implements tz5 {
                         canvas2.drawArc(rectF2, (-90.0f) + ((((System.currentTimeMillis() % 3000) / 1000.0f) * 120.0f) % 360.0f), this.c0.e(false, this.a0) * 360.0f, false, paint3);
                     }
                     canvas2.save();
-                    float U17 = am.U1(1.0f, f12, f8);
+                    float U17 = bm.U1(1.0f, f12, f8);
                     canvas2.scale(U17, U17, f7, f21);
                     invalidate();
                 } else {
@@ -631,15 +631,15 @@ public abstract class i02 extends View implements tz5 {
                 }
                 if (f3 > f4) {
                     if (this.t0) {
-                        hoVar.o((f6 - hoVar.d) - am.M(11.0f), f27, f6 - am.M(11.0f), f28);
+                        ioVar.o((f6 - ioVar.d) - bm.M(11.0f), f27, f6 - bm.M(11.0f), f28);
                     } else if (this.H) {
-                        hoVar.o(rectF.left + am.M(10.0f), rectF.top, rectF.right, rectF.bottom);
+                        ioVar.o(rectF.left + bm.M(10.0f), rectF.top, rectF.right, rectF.bottom);
                     } else {
-                        hoVar.o((getMeasuredWidth() - hoVar.d) - am.M(20.0f), getMeasuredHeight() - am.M(48.0f), getMeasuredWidth() - am.M(20.0f), getMeasuredHeight());
+                        ioVar.o((getMeasuredWidth() - ioVar.d) - bm.M(20.0f), getMeasuredHeight() - bm.M(48.0f), getMeasuredWidth() - bm.M(20.0f), getMeasuredHeight());
                     }
                     f11 = 1.0f;
-                    hoVar.C = (int) ((1.0f - f8) * f3 * 255.0f);
-                    hoVar.draw(canvas2);
+                    ioVar.C = (int) ((1.0f - f8) * f3 * 255.0f);
+                    ioVar.draw(canvas2);
                 } else {
                     f11 = 1.0f;
                 }
@@ -679,14 +679,14 @@ public abstract class i02 extends View implements tz5 {
                 paint2 = paint;
                 f4 = 0.0f;
             }
-            ho hoVar2 = this.f0;
-            i2 = (1.0f - f3) * hoVar2.i();
+            io ioVar2 = this.f0;
+            i2 = (1.0f - f3) * ioVar2.i();
             if (!this.I) {
-                float max2 = Math.max(hoVar2.c() + am.M(f), am.M(18.0f));
+                float max2 = Math.max(ioVar2.c() + bm.M(f), bm.M(18.0f));
                 if (this.t0) {
-                    measuredWidth = (f2 - am.M(50.0f)) + f23;
+                    measuredWidth = (f2 - bm.M(50.0f)) + f23;
                     measuredHeight2 = (max2 / 2.0f) + (f21 - (getCircleHeight() / 2.0f));
-                    f5 = am.M(0.66f);
+                    f5 = bm.M(0.66f);
                 } else {
                     float f30 = max2 / 2.0f;
                     measuredWidth = (getMeasuredWidth() - this.P) - f30;
@@ -694,33 +694,33 @@ public abstract class i02 extends View implements tz5 {
                     f5 = f4;
                 }
                 float f31 = max2 / 2.0f;
-                hoVar2.setBounds((int) (measuredWidth - f31), (int) ((measuredHeight2 - f31) - f5), (int) (measuredWidth + f31), (int) ((measuredHeight2 + f31) - f5));
+                ioVar2.setBounds((int) (measuredWidth - f31), (int) ((measuredHeight2 - f31) - f5), (int) (measuredWidth + f31), (int) ((measuredHeight2 + f31) - f5));
                 if (i2 > f4) {
-                    float U18 = am.U1(1.0f, 0.85f, this.r);
+                    float U18 = bm.U1(1.0f, 0.85f, this.r);
                     canvas2.save();
                     canvas2.scale(U18, U18, measuredWidth, measuredHeight2);
                     if (!this.H) {
-                        canvas2.drawCircle(measuredWidth, measuredHeight2, (am.M(2.0f) + f31) * i2 * this.g0, jwb.Em);
+                        canvas2.drawCircle(measuredWidth, measuredHeight2, (bm.M(2.0f) + f31) * i2 * this.g0, vxb.ym);
                         canvas2.drawCircle(measuredWidth, measuredHeight2, f31 * i2 * this.g0, paint2);
                     }
-                    hoVar2.C = (int) (i2 * 255.0f);
-                    hoVar2.draw(canvas2);
+                    ioVar2.C = (int) (i2 * 255.0f);
+                    ioVar2.draw(canvas2);
                     canvas2.restore();
                 }
             }
             if (i2 < 1.0f) {
-                int M2 = am.M(8.0f);
+                int M2 = bm.M(8.0f);
                 float f32 = f3;
-                int U19 = (int) am.U1(((getMeasuredWidth() - (getCircleWidth() / 2.0f)) - this.P) + am.M(12.0f), f2 - am.M(2.0f), f32);
-                int U110 = (int) am.U1(((getMeasuredHeight() - (getCircleHeight() / 2.0f)) - this.Q) + am.M(10.0f), getMeasuredHeight() - am.M(12.0f), f32);
+                int U19 = (int) bm.U1(((getMeasuredWidth() - (getCircleWidth() / 2.0f)) - this.P) + bm.M(12.0f), f2 - bm.M(2.0f), f32);
+                int U110 = (int) bm.U1(((getMeasuredHeight() - (getCircleHeight() / 2.0f)) - this.Q) + bm.M(10.0f), getMeasuredHeight() - bm.M(12.0f), f32);
                 int i11 = U19 - M2;
                 int i12 = U110 - M2;
                 int i13 = U19 + M2;
                 int i14 = U110 + M2;
-                nm nmVar = this.n;
-                nmVar.setBounds(i11, i12, i13, i14);
-                nmVar.w = (int) ((1.0f - i2) * 255.0f);
-                nmVar.draw(canvas2);
+                om omVar = this.n;
+                omVar.setBounds(i11, i12, i13, i14);
+                omVar.w = (int) ((1.0f - i2) * 255.0f);
+                omVar.draw(canvas2);
             }
             if (!this.H) {
                 canvas2.restore();
@@ -757,19 +757,19 @@ public abstract class i02 extends View implements tz5 {
         float f212 = U12;
         float f222 = U1;
         Drawable drawable22 = drawable;
-        float U142 = am.U1(getCircleWidth(), hoVar.c() + am.M(!this.H ? 20.0f : 22.0f), d32);
-        float U152 = am.U1(U142, X1, this.s) * d;
+        float U142 = bm.U1(getCircleWidth(), ioVar.c() + bm.M(!this.H ? 20.0f : 22.0f), d32);
+        float U152 = bm.U1(U142, X1, this.s) * d;
         float f232 = U142 - U152;
         float f242 = f222 - (U152 / 2.0f);
         setPivotX(f242);
         setPivotY(f212);
         int i52 = A;
         int i62 = measuredHeight;
-        float U162 = am.U1(1.0f, 0.79f, this.r);
+        float U162 = bm.U1(1.0f, 0.79f, this.r);
         if (d <= 0.0f) {
         }
-        ho hoVar22 = this.f0;
-        i2 = (1.0f - f3) * hoVar22.i();
+        io ioVar22 = this.f0;
+        i2 = (1.0f - f3) * ioVar22.i();
         if (!this.I) {
         }
         if (i2 < 1.0f) {
@@ -782,7 +782,7 @@ public abstract class i02 extends View implements tz5 {
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0053, code lost:
     
-        if (r0 < (r3 - ((int) am.U1((r8.Q + getCircleHeight()) + r8.Q, am.M(32.0f), r8.w > 0 ? 1.0f : 0.0f)))) goto L14;
+        if (r0 < (r3 - ((int) bm.U1((r8.Q + getCircleHeight()) + r8.Q, bm.M(32.0f), r8.w > 0 ? 1.0f : 0.0f)))) goto L14;
      */
     @Override // android.view.View
     /*
@@ -805,8 +805,8 @@ public abstract class i02 extends View implements tz5 {
 
     public void setBlurredBackgroundDrawable(rm0 rm0Var) {
         this.s0 = rm0Var;
-        rm0Var.s(am.M(22.0f));
-        this.s0.r(am.M(4.0f));
+        rm0Var.s(bm.M(22.0f));
+        this.s0.r(bm.M(4.0f));
     }
 
     public void setCircleSize(int i) {
@@ -815,8 +815,8 @@ public abstract class i02 extends View implements tz5 {
     }
 
     public void setEffect(long j) {
-        TLRPC.TL_availableEffect Z0 = li7.s1(djc.t0).Z0(j);
-        setEmoji(Z0 != null ? ay3.g(Z0.emoticon) : null);
+        TLRPC.TL_availableEffect Z0 = ij7.s1(wkc.t0).Z0(j);
+        setEmoji(Z0 != null ? oy3.g(Z0.emoticon) : null);
     }
 
     public void setEmoji(Drawable drawable) {
@@ -868,9 +868,9 @@ public abstract class i02 extends View implements tz5 {
         }
     }
 
-    @Override // tz5
+    @Override // p06
     public /* bridge */ /* synthetic */ void setScrimHidden(boolean z) {
-        ah4.a(this, z);
+        go4.a(this, z);
     }
 
     public void setScrimViewBackgroundColor(int i) {

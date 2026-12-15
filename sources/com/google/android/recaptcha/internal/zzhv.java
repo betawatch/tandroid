@@ -1,30 +1,30 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzhv extends hob implements rv4 {
+final class zzhv extends spb implements ew4 {
     int zza;
     final /* synthetic */ zzib zzb;
     final /* synthetic */ zzxn zzc;
     private /* synthetic */ Object zzd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzhv(zzib zzibVar, zzxn zzxnVar, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzhv(zzib zzibVar, zzxn zzxnVar, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzb = zzibVar;
         this.zzc = zzxnVar;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzhv zzhvVar = new zzhv(this.zzb, this.zzc, qz2Var);
         zzhvVar.zzd = obj;
         return zzhvVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhv) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzhv) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0045, code lost:
@@ -46,10 +46,10 @@ final class zzhv extends hob implements rv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        zz2 zz2Var = zz2.a;
+        m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                w6f.b(obj);
+                q8f.b(obj);
                 zzhkVar = (zzhk) this.zzd;
                 zzib zzibVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -60,11 +60,11 @@ final class zzhv extends hob implements rv4 {
                 obj = new zzhg(new zzhw(zzibVar, zzN, zzM, null));
             } else {
                 if (i != 1) {
-                    w6f.b(obj);
-                    return ulb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
+                    q8f.b(obj);
+                    return gnb.c(this.zzc.zzl(), "JAVASCRIPT_TAG", (String) obj);
                 }
                 zzhkVar = (zzhk) this.zzd;
-                w6f.b(obj);
+                q8f.b(obj);
             }
             this.zzd = null;
             this.zza = 2;

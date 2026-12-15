@@ -2,9 +2,9 @@
 
 import android.webkit.JsResult;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class nw0 implements ud {
+public final /* synthetic */ class nw0 implements vd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
     public final /* synthetic */ JsResult c;
@@ -15,8 +15,8 @@ public final /* synthetic */ class nw0 implements ud {
         this.c = jsResult;
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
         JsResult jsResult = this.c;
         boolean[] zArr = this.b;

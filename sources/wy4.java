@@ -1,23 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wy4 extends w43 {
-    public final Context e;
-    public n43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final w33 i;
-
-    public wy4(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new w33(this, new Handler(Looper.getMainLooper()), (byte) 4);
+public final class wy4 implements r68 {
+    static {
+        ra4.a();
     }
 }

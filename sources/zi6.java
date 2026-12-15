@@ -1,44 +1,48 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zi6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dj6 b;
-    public final /* synthetic */ ArrayList c;
+public final class zi6 extends d6 {
+    public final /* synthetic */ lj6 a;
 
-    public /* synthetic */ zi6(dj6 dj6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = dj6Var;
-        this.c = arrayList;
+    public zi6(lj6 lj6Var) {
+        this.a = lj6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        dj6 dj6Var = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList2 = dj6Var.b;
-                arrayList2.addAll(arrayList);
-                for (int i = 0; i < arrayList2.size(); i++) {
-                    cj6 cj6Var = (cj6) arrayList2.get(i);
-                    dj6Var.a.k(cj6Var.a, cj6Var);
-                }
-                am.f3(new zi6(dj6Var, arrayList, (byte) 1));
-                break;
-            default:
-                dj6Var.J.addAll(arrayList);
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    cj6 cj6Var2 = (cj6) arrayList.get(i2);
-                    dj6Var.K.k(cj6Var2.a, cj6Var2);
-                }
-                dj6.q();
-                ru7.e().k(ru7.I4, new Object[0]);
-                break;
+    @Override // d6
+    public final void b(int i) {
+        lj6 lj6Var = this.a;
+        if (i == -1) {
+            lj6Var.finishFragment();
+            return;
+        }
+        if (i != 1) {
+            if (i == 5) {
+                lj6Var.D0(false);
+                return;
+            }
+            if (i == 6) {
+                lj6Var.C0(null);
+                return;
+            }
+            if ((i == 2 || i == 3 || i == 4) && lj6Var.F != null) {
+                lj6Var.E0();
+                lj6Var.F.j(i != 3 ? i == 4 ? 2 : 0 : 1);
+                return;
+            }
+            return;
+        }
+        try {
+            TLRPC.GeoPoint geoPoint = lj6Var.J0.k.media.geo;
+            double d = geoPoint.lat;
+            double d2 = geoPoint._long;
+            lj6Var.getParentActivity().startActivity(new Intent("android.intent.action.VIEW", Uri.parse("geo:" + d + "," + d2 + "?q=" + d + "," + d2)));
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 }

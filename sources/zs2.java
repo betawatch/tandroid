@@ -1,33 +1,56 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.ComposeShader;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.Shader;
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class zs2 extends ys2 {
-    public final kka d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class zs2 extends Activity implements v96, z36 {
+    public final x96 a = new x96(this);
 
-    public zs2() {
-        super((byte) 0);
-        this.d = new kka(Shader.TileMode.CLAMP);
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (jrc.d(decorView, keyEvent)) {
+            return true;
+        }
+        return i2f.a(this, decorView, this, keyEvent);
     }
 
-    @Override // n4d
-    public final void E(Canvas canvas, b4d b4dVar) {
-        Paint paint = (Paint) this.a;
-        boolean f = f(b4dVar.c(), b4dVar);
-        Bitmap a = b4dVar.a();
-        kka kkaVar = this.d;
-        boolean c = f | kkaVar.c(a);
-        kkaVar.d.setLocalMatrix(b4dVar.c);
-        if (c || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(kkaVar.d, ((kka) this.b).d, PorterDuff.Mode.SRC_OVER));
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        if (jrc.d(decorView, keyEvent)) {
+            return true;
         }
-        c(canvas, b4dVar);
+        return super.dispatchKeyShortcutEvent(keyEvent);
+    }
+
+    @Override // z36
+    public final boolean i(KeyEvent keyEvent) {
+        keyEvent.getClass();
+        return super.dispatchKeyEvent(keyEvent);
+    }
+
+    @Override // android.app.Activity
+    public void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        int i = ok9.b;
+        mk9.b(this);
+    }
+
+    @Override // android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        bundle.getClass();
+        x96 x96Var = this.a;
+        x96Var.d("setCurrentState");
+        x96Var.f(m96.c);
+        super.onSaveInstanceState(bundle);
     }
 }

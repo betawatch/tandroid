@@ -1,328 +1,163 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.support.LongSparseIntArray;
+import android.app.Activity;
+import android.graphics.Typeface;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yl3 extends xz5 {
-    public zf9 e;
-    public boolean f;
-    public boolean g;
-    public final zl3 h;
-    public final /* synthetic */ am3 i;
+public final class yl3 implements fu5 {
+    public final /* synthetic */ nm3 a;
 
-    public yl3(am3 am3Var, zl3 zl3Var) {
-        this.i = am3Var;
-        this.h = zl3Var;
+    public yl3(nm3 nm3Var) {
+        this.a = nm3Var;
     }
 
-    @Override // xz5
-    public final int b(int i, int i2) {
-        if (this.g) {
-            return 0;
+    @Override // fu5
+    public final void J(float f) {
+        e41 e41Var = this.a.k4;
+        if (e41Var != null) {
+            ((v31) e41Var.e).setProgress(f * 0.9f);
         }
-        return super.b(i, i2);
     }
 
-    @Override // xz5
-    public final long d(RecyclerView recyclerView, int i, float f, float f2) {
-        am3 am3Var;
-        xh3 xh3Var;
-        if (i == 4) {
-            return 200L;
+    @Override // fu5
+    public final void P(boolean z, boolean z2) {
+        rxb rxbVar;
+        rxb rxbVar2;
+        nm3 nm3Var = this.a;
+        e41 e41Var = nm3Var.k4;
+        if (e41Var != null) {
+            e41Var.b();
+            nm3Var.k4 = null;
         }
-        if (i == 8 && (xh3Var = (am3Var = this.i).Z0) != null) {
-            am.g3(new fd(xh3Var, (byte) 1), this.h.y.e);
-            am3Var.Z0 = null;
+        Activity parentActivity = nm3Var.getParentActivity();
+        rxbVar = ((e) nm3Var).resourceProvider;
+        v31 v31Var = new v31(parentActivity, rxbVar);
+        u31 u31Var = new u31(v31Var, parentActivity);
+        v31Var.b = u31Var;
+        u31Var.setWillNotDraw(false);
+        v31Var.addView(u31Var, x2f.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        mf0 mf0Var = new mf0(parentActivity);
+        v31Var.c = mf0Var;
+        mf0Var.setRoundRadius(bm.M(14.0f));
+        u31Var.addView(mf0Var, x2f.e(28, 28, 17));
+        jo joVar = new jo(parentActivity, false, false, false);
+        v31Var.d = joVar;
+        joVar.setTypeface(Typeface.SANS_SERIF);
+        joVar.setTextSize(bm.M(15.0f));
+        joVar.setPadding(0, bm.M(8.0f), 0, bm.M(8.0f));
+        v31Var.addView(joVar, x2f.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        v31Var.setTextColor(v31Var.getThemedColor(vxb.qj));
+        v31Var.setBackground(v31Var.getThemedColor(vxb.oj));
+        if (z) {
+            mf0Var.setImageBitmap(nm3Var.h4.r);
+        } else {
+            mf0Var.setImageBitmap(PhotoViewer.r0().B4.n());
         }
-        return super.d(recyclerView, i, f, f2);
+        Activity parentActivity2 = nm3Var.getParentActivity();
+        rxbVar2 = ((e) nm3Var).resourceProvider;
+        c41 c41Var = new c41(rxbVar2, parentActivity2, true);
+        c41Var.e(fi6.M0(2131743118, null));
+        c41Var.b = new xf3(this, (byte) 8);
+        v31Var.setButton(c41Var);
+        v31Var.getButton().setVisibility(8);
+        joVar.c(fi6.M0(z2 ? 2131742249 : 2131742251, null), true, true);
+        e41 b = m41.b0(nm3Var).b(v31Var, -1);
+        nm3Var.k4 = b;
+        b.s = false;
+        b.i(false);
+        e41 e41Var2 = nm3Var.k4;
+        e41Var2.t = true;
+        e41Var2.j();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0141, code lost:
-    
-        if (uma.m(r14) == 4) goto L80;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:105:0x00e5, code lost:
-    
-        if (uma.m(r14) != 2) goto L62;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x00be, code lost:
-    
-        if (uma.m(r8) != 5) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x00f9, code lost:
-    
-        if (r14 == 1) goto L66;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001d, code lost:
-    
-        if (((org.telegram.ui.ActionBar.ActionBarLayout) r2).v() == false) goto L8;
-     */
-    @Override // xz5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int f(RecyclerView recyclerView, zf9 zf9Var) {
-        iq5 iq5Var;
-        a aVar;
-        int i;
-        boolean z;
-        int i2;
-        TLRPC.Dialog dialog;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        iq5 iq5Var2;
-        zl3 zl3Var = this.h;
-        if (!zl3Var.y.k()) {
-            am3 am3Var = this.i;
-            iq5Var = ((e) am3Var).parentLayout;
-            if (iq5Var != null) {
-                iq5Var2 = ((e) am3Var).parentLayout;
-            }
-            if (!am3Var.H3.c() && am3Var.a3 == 0) {
-                if (this.f && this.g) {
-                    View view = zf9Var.a;
-                    if (view instanceof xh3) {
-                        ((xh3) view).w = true;
-                    }
-                    this.f = false;
-                    return 0;
-                }
-                if (!am3Var.n2 && zl3Var.a() && am3Var.Y0 == null) {
-                    View view2 = zf9Var.a;
-                    if (view2 instanceof xh3) {
-                        xh3 xh3Var = (xh3) view2;
-                        long dialogId = xh3Var.getDialogId();
-                        aVar = ((e) am3Var).actionBar;
-                        if (aVar.D(null)) {
-                            TLRPC.Dialog dialog2 = (TLRPC.Dialog) am3Var.getMessagesController().T.f(dialogId);
-                            if (am3Var.a1 && dialog2 != null && am3Var.I3(dialog2) && !fi3.C(dialogId) && !am3Var.L3(zl3Var)) {
-                                xh3 xh3Var2 = (xh3) zf9Var.a;
-                                am3Var.Z0 = xh3Var2;
-                                hxb.h(jwb.d6, am3Var.getResourceProvider(), xh3Var2);
-                                this.g = false;
-                                return xz5.m(3, 0);
-                            }
-                        } else {
-                            int i9 = am3Var.T0;
-                            try {
-                                i9 = zl3Var.d.h;
-                            } catch (Exception unused) {
-                            }
-                            ol3 ol3Var = am3Var.A0;
-                            if (ol3Var != null && ol3Var.getVisibility() == 0) {
-                                i8 = ((e) am3Var).currentAccount;
-                            }
-                            if (am3Var.e1) {
-                                if (dialogId == am3Var.getUserConfig().n || dialogId == 777000 || i9 == 7 || i9 == 8) {
-                                    i = ((e) am3Var).currentAccount;
-                                }
-                                if (am3Var.getMessagesController().G2(dialogId, false)) {
-                                    int i10 = am3Var.getMessagesController().v2;
-                                    int i11 = li7.w5;
-                                }
-                                if (am3Var.Y2 == 0) {
-                                    i3 = ((e) am3Var).currentAccount;
-                                    if (dialogId >= 0 || !ve2.Y(li7.s1(i3).M0(Long.valueOf(-dialogId)))) {
-                                        i4 = ((e) am3Var).currentAccount;
-                                        if (uma.m(i4) != 3) {
-                                            i5 = ((e) am3Var).currentAccount;
-                                            if (uma.m(i5) != 1) {
-                                                i6 = ((e) am3Var).currentAccount;
-                                                if (uma.m(i6) != 0) {
-                                                    i7 = ((e) am3Var).currentAccount;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    if (!am3Var.H3.c()) {
-                                        z = true;
-                                        i2 = ((e) am3Var).currentAccount;
-                                        if (uma.m(i2) == 1 && (dialog = (TLRPC.Dialog) am3Var.getMessagesController().T.f(dialogId)) != null && am3Var.I4(zl3Var, dialog) && am3Var.getMessagesController().s2(dialog)) {
-                                            z = false;
-                                        }
-                                        this.g = false;
-                                        this.f = !(z || fi3.C(xh3Var.getDialogId())) || (uma.l1 && fi3.C(xh3Var.getDialogId()));
-                                        xh3Var.setSliding(true);
-                                        return xz5.m(0, 4);
-                                    }
-                                }
-                                z = false;
-                                i2 = ((e) am3Var).currentAccount;
-                                if (uma.m(i2) == 1) {
-                                    z = false;
-                                }
-                                this.g = false;
-                                this.f = !(z || fi3.C(xh3Var.getDialogId())) || (uma.l1 && fi3.C(xh3Var.getDialogId()));
-                                xh3Var.setSliding(true);
-                                return xz5.m(0, 4);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        return 0;
-    }
-
-    @Override // xz5
-    public final float g(float f) {
-        return 3500.0f;
-    }
-
-    @Override // xz5
-    public final float h() {
-        return 0.45f;
-    }
-
-    @Override // xz5
-    public final float i(float f) {
-        return Float.MAX_VALUE;
-    }
-
-    @Override // xz5
-    public final boolean o(RecyclerView recyclerView, zf9 zf9Var, zf9 zf9Var2) {
-        am3 am3Var = this.i;
-        ArrayList arrayList = am3Var.c1;
-        View view = zf9Var2.a;
-        if (view instanceof xh3) {
-            long dialogId = ((xh3) view).getDialogId();
-            TLRPC.Dialog dialog = (TLRPC.Dialog) am3Var.getMessagesController().T.f(dialogId);
-            if (dialog != null && am3Var.I3(dialog) && !fi3.C(dialogId)) {
-                int b = zf9Var.b();
-                int b2 = zf9Var2.b();
-                zl3 zl3Var = this.h;
-                if (zl3Var.a.getItemAnimator() == null) {
-                    zl3Var.a.setItemAnimator(zl3Var.y);
-                }
-                fk3 fk3Var = zl3Var.d;
-                am3 am3Var2 = fk3Var.S;
-                int i = fk3Var.G;
-                ArrayList o3 = am3Var2.o3(i, fk3Var.h, fk3Var.r, false);
-                int H = fk3Var.H(b);
-                int H2 = fk3Var.H(b2);
-                TLRPC.Dialog dialog2 = (TLRPC.Dialog) o3.get(H);
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) o3.get(H2);
-                int i2 = fk3Var.h;
-                if (i2 == 7 || i2 == 8) {
-                    LongSparseIntArray longSparseIntArray = li7.s1(i).N[fk3Var.h == 8 ? (char) 1 : (char) 0].j;
-                    int i3 = longSparseIntArray.get(dialog2.id);
-                    longSparseIntArray.put(dialog2.id, longSparseIntArray.get(dialog3.id));
-                    longSparseIntArray.put(dialog3.id, i3);
+    @Override // fu5
+    public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
+        bm.f3(new Runnable() { // from class: xl3
+            @Override // java.lang.Runnable
+            public final void run() {
+                a aVar;
+                yl3 yl3Var = yl3.this;
+                nm3 nm3Var = yl3Var.a;
+                TLRPC.InputFile inputFile3 = inputFile;
+                TLRPC.InputFile inputFile4 = inputFile2;
+                TLRPC.VideoSize videoSize2 = videoSize;
+                if (inputFile3 == null && inputFile4 == null && videoSize2 == null) {
+                    nm3Var.i4 = photoSize2.location;
+                    nm3Var.j4 = photoSize.location;
                 } else {
-                    int i4 = dialog2.pinnedNum;
-                    dialog2.pinnedNum = dialog3.pinnedNum;
-                    dialog3.pinnedNum = i4;
+                    if (nm3Var.i4 == null) {
+                        return;
+                    }
+                    TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
+                    if (inputFile3 != null) {
+                        tL_photos_uploadProfilePhoto.file = inputFile3;
+                        tL_photos_uploadProfilePhoto.flags |= 1;
+                    }
+                    if (inputFile4 != null) {
+                        tL_photos_uploadProfilePhoto.video = inputFile4;
+                        int i = tL_photos_uploadProfilePhoto.flags;
+                        tL_photos_uploadProfilePhoto.video_start_ts = d;
+                        tL_photos_uploadProfilePhoto.flags = i | 6;
+                    }
+                    if (videoSize2 != null) {
+                        tL_photos_uploadProfilePhoto.video_emoji_markup = videoSize2;
+                        tL_photos_uploadProfilePhoto.flags |= 16;
+                    }
+                    nm3Var.getConnectionsManager().sendRequest(tL_photos_uploadProfilePhoto, new ik1(yl3Var, str, z, (byte) 2));
                 }
-                Collections.swap(o3, H, H2);
-                fk3Var.S(null);
-                int i5 = am3Var.f0[0].s;
-                if (i5 != 7 && i5 != 8) {
-                    am3Var.b1 = true;
-                    return true;
-                }
-                qh7 qh7Var = am3Var.getMessagesController().N[am3Var.f0[0].s == 8 ? (char) 1 : (char) 0];
-                if (arrayList.contains(qh7Var)) {
-                    return true;
-                }
-                arrayList.add(qh7Var);
-                return true;
+                aVar = ((e) nm3Var).actionBar;
+                aVar.x().requestLayout();
             }
-        }
-        return false;
+        });
     }
 
-    @Override // xz5
-    public final void q(zf9 zf9Var, int i) {
-        if (zf9Var != null) {
-            this.h.a.i1(false);
-        }
-        this.e = zf9Var;
-        if (zf9Var != null) {
-            View view = zf9Var.a;
-            if (view instanceof xh3) {
-                ((xh3) view).w = false;
-            }
-        }
+    @Override // fu5
+    public final boolean e() {
+        return true;
     }
 
-    @Override // xz5
-    public final void r(zf9 zf9Var) {
-        int i;
-        am3 am3Var = this.i;
-        if (zf9Var == null) {
-            am3Var.Y0 = null;
-            return;
+    @Override // fu5
+    public final vl8 getCloseIntoObject() {
+        nm3 nm3Var = this.a;
+        e41 e41Var = nm3Var.k4;
+        if (e41Var == null) {
+            return null;
         }
-        xh3 xh3Var = (xh3) zf9Var.a;
-        long dialogId = xh3Var.getDialogId();
-        boolean C = fi3.C(dialogId);
-        zl3 zl3Var = this.h;
-        if (C) {
-            wl3 wl3Var = zl3Var.a;
-            int i2 = wl3.D3;
-            wl3Var.J1(false, xh3Var);
-            return;
-        }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) am3Var.getMessagesController().T.f(dialogId);
-        if (dialog == null) {
-            return;
-        }
-        if (!am3Var.getMessagesController().G2(dialogId, false) && am3Var.Y2 == 0) {
-            i = ((e) am3Var).currentAccount;
-            if (uma.m(i) == 1) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(Long.valueOf(dialogId));
-                am3Var.P2 = (dialog.unread_count > 0 || dialog.unread_mark) ? 1 : 0;
-                am3Var.L4(arrayList, 101, true, false, null);
-                return;
-            }
-        }
-        if (ve2.Y(am3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(Long.valueOf(dialogId));
-            am3Var.L4(arrayList2, ru7.v1, true, false, null);
-            return;
-        }
-        am3Var.Y0 = xh3Var;
-        kr1 kr1Var = new kr1((Object) this, (Object) dialog, zl3Var.d.b(), zf9Var.b(), (byte) 4);
-        am3Var.V4(true, true);
-        if (Utilities.b.nextInt(1000) != 1) {
-            kr1Var.run();
-            return;
-        }
-        y18 y18Var = am3Var.X0;
-        if (y18Var == null) {
-            wl3 wl3Var2 = zl3Var.a;
-            y18Var = new y18();
-            y18Var.a = new Paint(1);
-            Paint paint = new Paint(1);
-            y18Var.b = paint;
-            y18Var.e = 0L;
-            y18Var.f = new RectF();
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(am.M(2.0f));
-            y18Var.c = wl3Var2;
-            am3Var.X0 = y18Var;
-        }
-        y18Var.d = kr1Var;
-        y18Var.h = 0.0f;
-        y18Var.g = 0.0f;
-        y18Var.e = System.currentTimeMillis();
-        y18Var.c.invalidate();
+        v31 v31Var = (v31) e41Var.e;
+        vl8 vl8Var = new vl8();
+        int[] iArr = new int[2];
+        mf0 mf0Var = v31Var.c;
+        mf0 mf0Var2 = v31Var.c;
+        mf0Var.getLocationInWindow(iArr);
+        vl8Var.b = iArr[0];
+        vl8Var.c = iArr[1];
+        vl8Var.d = nm3Var.fragmentView;
+        ImageReceiver imageReceiver = mf0Var2.getImageReceiver();
+        vl8Var.a = imageReceiver;
+        vl8Var.e = imageReceiver.p();
+        vl8Var.i = 0;
+        vl8Var.h = vl8Var.a.X0;
+        vl8Var.k = mf0Var2.getScaleX();
+        return vl8Var;
+    }
+
+    @Override // fu5
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // fu5
+    public final boolean y() {
+        return true;
+    }
+
+    @Override // fu5
+    public final void U() {
     }
 }

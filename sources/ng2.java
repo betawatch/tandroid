@@ -1,46 +1,32 @@
 // default package
 
-import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ng2 implements Executor {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ng2 implements o0c {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ og2 b;
 
-    public /* synthetic */ ng2(Object obj, byte b) {
+    public /* synthetic */ ng2(og2 og2Var, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = og2Var;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
+    @Override // o0c
+    public final void a(TLRPC.WallPaper wallPaper) {
         byte b = this.a;
-        Object obj = this.b;
+        og2 og2Var = this.b;
         switch (b) {
             case 0:
-                ((cr3) obj).b(runnable);
-                break;
-            case 1:
-                ((gpb) obj).e(runnable);
-                break;
-            case 2:
-                ((b55) obj).post(runnable);
-                break;
-            case 3:
-                nkc.X(((e37) obj).l, runnable);
-                break;
-            case 4:
-                ((w37) obj).m0(runnable);
-                break;
-            case 5:
-                ((y47) obj).R(runnable);
-                break;
-            case 6:
-                ((gz9) obj).b.post(runnable);
+                vg2 vg2Var = og2Var.a;
+                vg2Var.N1.d();
+                vg2Var.dismiss();
                 break;
             default:
-                ((dr3) obj).postRunnable(runnable);
+                vg2 vg2Var2 = og2Var.a;
+                vg2Var2.N1.d();
+                vg2Var2.dismiss();
                 break;
         }
     }

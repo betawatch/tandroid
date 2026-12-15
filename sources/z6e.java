@@ -1,22 +1,33 @@
 // default package
 
-import android.content.Context;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class z6e extends k43 {
-    public final zl7 b;
+public abstract class z6e {
+    protected int zza;
 
-    public z6e(zl7 zl7Var) {
-        super((byte) 4);
-        this.b = zl7Var;
+    public final byte[] a() {
+        try {
+            jhe jheVar = (jhe) this;
+            int e = jheVar.e();
+            byte[] bArr = new byte[e];
+            jbe jbeVar = new jbe(e, bArr);
+            hqe a = ppe.c.a(jheVar.getClass());
+            o89 o89Var = jbeVar.a;
+            if (o89Var == null) {
+                o89Var = new o89(jbeVar);
+            }
+            a.f(jheVar, o89Var);
+            if (e - jbeVar.d == 0) {
+                return bArr;
+            }
+            throw new IllegalStateException("Did not write as much data as expected.");
+        } catch (IOException e2) {
+            gfc.h(go4.x("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
+            return null;
+        }
     }
 
-    @Override // k43
-    public final Object a(Object obj) {
-        xr5 xr5Var = (xr5) obj;
-        Context b = this.b.b();
-        m55.b.getClass();
-        return new xpe(xr5Var, f65.a(b) >= 204700000 ? new bxc(b, xr5Var) : new z41(b, xr5Var), zif.c());
-    }
+    public abstract int b(hqe hqeVar);
 }

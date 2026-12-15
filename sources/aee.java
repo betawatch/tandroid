@@ -1,42 +1,23 @@
 // default package
 
-/* loaded from: classes.dex */
-public abstract class aee {
-    public static final lee a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        a = (jde.f && jde.e) ? new lee((byte) 1) : new lee((byte) 0);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class aee extends c4 {
+    public static final Parcelable.Creator<aee> CREATOR = new xde((byte) 11);
+    public final int a;
+
+    public aee(int i) {
+        this.a = i;
     }
 
-    public static int a(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
-        }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                pb5.h();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.s(parcel, r);
     }
 }

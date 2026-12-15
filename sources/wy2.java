@@ -1,50 +1,32 @@
 // default package
 
-import java.util.concurrent.CopyOnWriteArraySet;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wy2 implements gde {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wy2 implements Runnable {
     public final /* synthetic */ byte a;
-    public Object b;
-    public volatile Object c;
+    public final /* synthetic */ ActionBarPopupWindow$ActionBarPopupWindowLayout b;
 
-    public wy2() {
-        this.a = (byte) 0;
-        this.b = new CopyOnWriteArraySet();
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 2:
-                Object obj = (gde) this.c;
-                if (obj == pl2.f) {
-                    obj = ah4.y("<supplier that returned ", String.valueOf(this.b), ">");
-                }
-                return ah4.y("Suppliers.memoize(", String.valueOf(obj), ")");
-            default:
-                return super.toString();
-        }
-    }
-
-    @Override // gde
-    public final Object zza() {
-        gde gdeVar = (gde) this.c;
-        pl2 pl2Var = pl2.f;
-        if (gdeVar != pl2Var) {
-            synchronized (this) {
-                if (((gde) this.c) != pl2Var) {
-                    Object zza = ((gde) this.c).zza();
-                    this.b = zza;
-                    this.c = pl2Var;
-                    return zza;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public /* synthetic */ wy2(byte b) {
+    public /* synthetic */ wy2(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout, byte b) {
         this.a = b;
+        this.b = actionBarPopupWindow$ActionBarPopupWindowLayout;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = this.b;
+        switch (b) {
+            case 0:
+                actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                break;
+            default:
+                if (actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack() != null) {
+                    actionBarPopupWindow$ActionBarPopupWindowLayout.getSwipeBack().b(true);
+                    break;
+                }
+                break;
+        }
     }
 }

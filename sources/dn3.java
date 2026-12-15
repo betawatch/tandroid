@@ -1,82 +1,38 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class dn3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ zf9 b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ ViewPropertyAnimator d;
-    public final /* synthetic */ zj3 e;
+public final /* synthetic */ class dn3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ en3 b;
 
-    public dn3(zj3 zj3Var, zf9 zf9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
-        this.e = zj3Var;
-        this.b = zf9Var;
-        this.d = viewPropertyAnimator;
-        this.c = view;
+    public /* synthetic */ dn3(en3 en3Var, byte b) {
+        this.a = b;
+        this.b = en3Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.setAlpha(1.0f);
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zf9 zf9Var = this.b;
-        zj3 zj3Var = this.e;
-        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        en3 en3Var = this.b;
         switch (b) {
             case 0:
-                viewPropertyAnimator.setListener(null);
-                this.c.setAlpha(1.0f);
-                zj3Var.d(zf9Var);
-                zj3Var.x.remove(zf9Var);
-                zj3Var.A();
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                zj3Var.u(zf9Var);
-                zj3Var.v.remove(zf9Var);
-                zj3Var.A();
-                View view = zf9Var.a;
-                if (view instanceof xh3) {
-                    ((xh3) view).setMoving(false);
+                en3Var.c = false;
+                en3Var.b.run();
+                ArrayList arrayList = en3Var.h;
+                if (arrayList.isEmpty() || System.currentTimeMillis() - en3Var.f > 3600000) {
+                    arrayList.clear();
+                    en3Var.e = false;
+                    en3Var.g = null;
+                    en3Var.a();
                     break;
                 }
                 break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                this.e.y();
+            default:
+                en3Var.i = false;
                 break;
         }
-    }
-
-    public dn3(zj3 zj3Var, zf9 zf9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
-        this.e = zj3Var;
-        this.b = zf9Var;
-        this.c = view;
-        this.d = viewPropertyAnimator;
-    }
-
-    private final void a(Animator animator) {
     }
 }

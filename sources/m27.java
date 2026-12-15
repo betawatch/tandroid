@@ -1,61 +1,18 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class m27 {
-    public final MediaSession a;
-    public final l27 b;
-    public final v27 c;
-    public final Bundle e;
-    public jn8 g;
-    public ArrayList h;
-    public wy6 i;
-    public byte j;
-    public int k;
-    public j27 l;
-    public x37 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
+public final class m27 {
+    public byte a = 1;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public Bundle e;
 
-    public m27(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        l27 l27Var = new l27(this);
-        this.b = l27Var;
-        this.c = new v27(a.getSessionToken(), l27Var);
-        this.e = bundle;
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final j27 b() {
-        j27 j27Var;
-        synchronized (this.d) {
-            j27Var = this.l;
-        }
-        return j27Var;
-    }
-
-    public x37 c() {
-        x37 x37Var;
-        synchronized (this.d) {
-            x37Var = this.m;
-        }
-        return x37Var;
-    }
-
-    public void d(x37 x37Var) {
-        synchronized (this.d) {
-            this.m = x37Var;
-        }
+    public m27() {
+        this.b = Build.VERSION.SDK_INT >= 30;
     }
 }

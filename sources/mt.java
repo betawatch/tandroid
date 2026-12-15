@@ -1,142 +1,95 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.Collection;
 import java.util.Iterator;
-import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mt implements Set {
-    public final /* synthetic */ ot a;
+public final class mt implements Iterator {
+    public int a;
+    public int b;
+    public boolean c;
+    public final /* synthetic */ byte d;
+    public final /* synthetic */ Object e;
 
-    public mt(ot otVar) {
-        this.a = otVar;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean contains(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean containsAll(Collection collection) {
-        return this.a.j(collection);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean equals(Object obj) {
-        ot otVar = this.a;
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof Set)) {
-            return false;
-        }
-        Set set = (Set) obj;
-        try {
-            if (otVar.c == set.size()) {
-                return otVar.j(set);
-            }
-            return false;
-        } catch (ClassCastException | NullPointerException unused) {
-            return false;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public mt(pt ptVar, byte b) {
+        this(ptVar.c);
+        this.d = b;
+        switch (b) {
+            case 1:
+                this.e = ptVar;
+                this(ptVar.c);
+                break;
+            default:
+                this.e = ptVar;
+                break;
         }
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final int hashCode() {
-        ot otVar = this.a;
-        int i = 0;
-        for (int i2 = otVar.c - 1; i2 >= 0; i2--) {
-            Object f = otVar.f(i2);
-            i += f == null ? 0 : f.hashCode();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object f;
+        if (!hasNext()) {
+            e95.p();
+            return null;
         }
-        return i;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
-    }
-
-    @Override // java.util.Set, java.util.Collection, java.lang.Iterable
-    public final Iterator iterator() {
-        return new lt(this.a, (byte) 0);
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final boolean remove(Object obj) {
-        ot otVar = this.a;
-        int d = otVar.d(obj);
-        if (d < 0) {
-            return false;
+        int i = this.b;
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                f = ((pt) obj).f(i);
+                break;
+            case 1:
+                f = ((pt) obj).i(i);
+                break;
+            default:
+                f = ((rt) obj).b[i];
+                break;
         }
-        otVar.g(d);
-        return true;
+        this.b++;
+        this.c = true;
+        return f;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean removeAll(Collection collection) {
-        return this.a.k(collection);
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            irb.b("Call next() before removing an element.");
+            return;
+        }
+        int i = this.b - 1;
+        this.b = i;
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                ((pt) obj).g(i);
+                break;
+            case 1:
+                ((pt) obj).g(i);
+                break;
+            default:
+                ((rt) obj).h(i);
+                break;
+        }
+        this.a--;
+        this.c = false;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final boolean retainAll(Collection collection) {
-        ot otVar = this.a;
-        int i = otVar.c;
-        for (int i2 = i - 1; i2 >= 0; i2--) {
-            if (!collection.contains(otVar.f(i2))) {
-                otVar.g(i2);
-            }
-        }
-        return i != otVar.c;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public mt(rt rtVar) {
+        this(rtVar.c);
+        this.d = (byte) 2;
+        this.e = rtVar;
     }
 
-    @Override // java.util.Set, java.util.Collection
-    public final int size() {
-        return this.a.c;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        ot otVar = this.a;
-        int i = otVar.c;
-        if (objArr.length < i) {
-            objArr = (Object[]) Array.newInstance(objArr.getClass().getComponentType(), i);
-        }
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = otVar.f(i2);
-        }
-        if (objArr.length > i) {
-            objArr[i] = null;
-        }
-        return objArr;
-    }
-
-    @Override // java.util.Set, java.util.Collection
-    public final Object[] toArray() {
-        ot otVar = this.a;
-        int i = otVar.c;
-        Object[] objArr = new Object[i];
-        for (int i2 = 0; i2 < i; i2++) {
-            objArr[i2] = otVar.f(i2);
-        }
-        return objArr;
+    public mt(int i) {
+        this.a = i;
     }
 }

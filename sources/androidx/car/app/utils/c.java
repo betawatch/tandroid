@@ -2,9 +2,9 @@ package androidx.car.app.utils;
 
 import android.graphics.Rect;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class c implements xh9 {
+public final /* synthetic */ class c implements zi9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ RemoteUtils$SurfaceCallbackStub b;
     public final /* synthetic */ Rect c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class c implements xh9 {
         this.c = rect;
     }
 
-    @Override // xh9
+    @Override // zi9
     public final Object a() {
         Object lambda$onVisibleAreaChanged$1;
         Object lambda$onStableAreaChanged$2;

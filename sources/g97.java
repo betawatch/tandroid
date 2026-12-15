@@ -1,56 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.Paint;
-import android.text.TextPaint;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class g97 extends mm1 {
-    public final /* synthetic */ i97 A2;
-    public final gn0 y2;
-    public final TextPaint z2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class g97 implements j73 {
+    public static final au2 b = new au2(new p61(new y41((byte) 14), ar7.b), new p61(new y41((byte) 15), ar7.c));
+    public final ArrayList a = new ArrayList();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g97(i97 i97Var, Context context, k97 k97Var) {
-        super(k97Var, context, false);
-        this.A2 = i97Var;
-        this.y2 = new gn0(i97Var.d, this, 10, false);
-        TextPaint textPaint = new TextPaint(1);
-        this.z2 = textPaint;
-        textPaint.setTypeface(am.o());
-        textPaint.setTextSize(am.M(Math.max(16, uma.R0) - 2));
-        textPaint.setColor(-1);
+    @Override // j73
+    public final long a(long j) {
+        int i = 0;
+        long j2 = -9223372036854775807L;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            long j3 = ((k73) arrayList.get(i)).b;
+            long j4 = ((k73) arrayList.get(i)).d;
+            if (j < j3) {
+                j2 = j2 == -9223372036854775807L ? j3 : Math.min(j2, j3);
+            } else {
+                if (j < j4) {
+                    j2 = j2 == -9223372036854775807L ? j4 : Math.min(j2, j4);
+                }
+                i++;
+            }
+        }
+        if (j2 != -9223372036854775807L) {
+            return j2;
+        }
+        return Long.MIN_VALUE;
     }
 
-    @Override // mm1
-    public final Paint N(String str) {
-        if ("paintChatActionText".equals(str) || "paintChatActionText2".equals(str)) {
-            return this.z2;
+    @Override // j73
+    public final boolean b(k73 k73Var, long j) {
+        long j2 = k73Var.b;
+        a7f.f(j2 != -9223372036854775807L);
+        a7f.f(k73Var.c != -9223372036854775807L);
+        boolean z = j2 <= j && j < k73Var.d;
+        ArrayList arrayList = this.a;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (j2 >= ((k73) arrayList.get(size)).b) {
+                arrayList.add(size + 1, k73Var);
+                return z;
+            }
         }
-        if ("paintChatActionBackground".equals(str)) {
-            c48 c48Var = this.A2.h;
-            c48Var.x0 = true;
-            boolean z = c48Var.D0;
-            gn0 gn0Var = this.y2;
-            if (gn0Var.r != z) {
-                gn0Var.r = z;
-                if (gn0Var.i == 10) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    colorMatrix.setSaturation(1.6f);
-                    am.o2(colorMatrix, gn0Var.r ? 0.97f : 0.92f);
-                    am.h(colorMatrix, gn0Var.r ? 0.12f : -0.06f);
-                    gn0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                    gn0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        arrayList.add(0, k73Var);
+        return z;
+    }
+
+    @Override // j73
+    public final wu5 c(long j) {
+        ArrayList arrayList = this.a;
+        if (!arrayList.isEmpty()) {
+            if (j >= ((k73) arrayList.get(0)).b) {
+                ArrayList arrayList2 = new ArrayList();
+                for (int i = 0; i < arrayList.size(); i++) {
+                    k73 k73Var = (k73) arrayList.get(i);
+                    if (j >= k73Var.b && j < k73Var.d) {
+                        arrayList2.add(k73Var);
+                    }
+                    if (j < k73Var.b) {
+                        break;
+                    }
                 }
-            }
-            Paint c = gn0Var.c(1.0f);
-            if (c != null) {
-                return c;
+                fi9 w = wu5.w(b, arrayList2);
+                tu5 p = wu5.p();
+                for (int i2 = 0; i2 < w.d; i2++) {
+                    p.d(((k73) w.get(i2)).a);
+                }
+                return p.f();
             }
         }
-        return super.N(str);
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
+    }
+
+    @Override // j73
+    public final void clear() {
+        this.a.clear();
+    }
+
+    @Override // j73
+    public final long d(long j) {
+        ArrayList arrayList = this.a;
+        if (arrayList.isEmpty()) {
+            return -9223372036854775807L;
+        }
+        if (j < ((k73) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        long j2 = ((k73) arrayList.get(0)).b;
+        for (int i = 0; i < arrayList.size(); i++) {
+            long j3 = ((k73) arrayList.get(i)).b;
+            long j4 = ((k73) arrayList.get(i)).d;
+            if (j4 > j) {
+                if (j3 > j) {
+                    break;
+                }
+                j2 = Math.max(j2, j3);
+            } else {
+                j2 = Math.max(j2, j4);
+            }
+        }
+        return j2;
+    }
+
+    @Override // j73
+    public final void e(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i >= arrayList.size()) {
+                return;
+            }
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j > j2 && j > ((k73) arrayList.get(i)).d) {
+                arrayList.remove(i);
+                i--;
+            } else if (j < j2) {
+                return;
+            }
+            i++;
+        }
     }
 }

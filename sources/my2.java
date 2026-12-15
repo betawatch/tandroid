@@ -1,26 +1,36 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.ClipData;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class my2 extends o8 {
-    public final /* synthetic */ ry2 p;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class my2 implements ny2 {
+    public final ContentInfo.Builder a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public my2(ry2 ry2Var, ViewGroup viewGroup) {
-        super(viewGroup, -2, -2);
-        this.p = ry2Var;
+    public my2(ClipData clipData, int i) {
+        this.a = ly2.a(clipData, i);
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        vy2 vy2Var = this.p.a;
-        vy2Var.k = null;
-        vy2Var.K = false;
-        if (vy2Var.R) {
-            vy2Var.b();
-        }
+    @Override // ny2
+    public final ry2 build() {
+        return new ry2(new py2(this.a.build()));
+    }
+
+    @Override // ny2
+    public final void c(Uri uri) {
+        this.a.setLinkUri(uri);
+    }
+
+    @Override // ny2
+    public final void d(int i) {
+        this.a.setFlags(i);
+    }
+
+    @Override // ny2
+    public final void setExtras(Bundle bundle) {
+        this.a.setExtras(bundle);
     }
 }

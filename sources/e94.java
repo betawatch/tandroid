@@ -1,23 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class e94 {
-    public final /* synthetic */ k94 a;
+public final /* synthetic */ class e94 implements pe6, ew2 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
 
-    public e94(k94 k94Var) {
-        this.a = k94Var;
+    public /* synthetic */ e94(float f, byte b) {
+        this.a = b;
+        this.b = f;
     }
 
-    public final void a() {
-        k94 k94Var = this.a;
-        if (!k94Var.M) {
-            if (k94Var.U) {
-                k94Var.T.getClass();
-            } else if (!k94Var.k0) {
-                return;
-            }
+    @Override // ew2
+    public final void accept(Object obj) {
+        byte b = this.a;
+        float f = this.b;
+        fp8 fp8Var = (fp8) obj;
+        switch (b) {
+            case 1:
+                fp8Var.c(f);
+                break;
+            default:
+                fp8Var.R(f);
+                break;
         }
-        k94Var.h.h(2);
+    }
+
+    @Override // pe6
+    public final void invoke(Object obj) {
+        ((so8) obj).q(this.b);
     }
 }

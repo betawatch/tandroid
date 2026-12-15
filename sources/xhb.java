@@ -1,76 +1,105 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.widget.LinearLayout;
+import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class xhb extends LinearLayout {
-    public float a;
-    public float b;
-    public ValueAnimator c;
-    public ValueAnimator d;
-    public final Paint e;
-    public final fn f;
-    public final /* synthetic */ zhb h;
+public final class xhb extends FrameLayout implements oxb {
+    public final Paint a;
+    public final Paint b;
+    public final TextView c;
+    public final TextView d;
+    public final TextView e;
+    public final s83 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xhb(zhb zhbVar, Context context) {
+    public xhb(Context context, s83 s83Var) {
         super(context);
-        this.h = zhbVar;
-        this.e = new Paint(1);
-        this.f = new fn(this);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        ValueAnimator valueAnimator = this.c;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        if (!z2) {
-            setVisibility(z ? 8 : 0);
-            float measuredHeight = z ? getMeasuredHeight() : 0.0f;
-            this.b = measuredHeight;
-            super.setTranslationY(measuredHeight + this.a);
-            return;
-        }
-        setVisibility(0);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.b, z ? getMeasuredHeight() : 0.0f);
-        this.c = ofFloat;
-        ofFloat.addUpdateListener(new whb(this, (byte) 0));
-        this.c.addListener(new z8a((byte) 4, this, z));
-        this.c.setDuration(320L);
-        this.c.setInterpolator(r63.h);
-        this.c.start();
-    }
-
-    public final /* synthetic */ void b(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        this.b = floatValue;
-        super.setTranslationY(floatValue + this.a);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int i = jwb.a7;
-        zhb zhbVar = this.h;
-        eib eibVar = zhbVar.a0;
-        int i2 = eib.T1;
-        int w0 = jwb.w0(i, eibVar.H0);
-        Paint paint = this.e;
-        paint.setColor(w0);
-        paint.setAlpha((int) (this.f.e(false, zhbVar.f.canScrollVertically(1) ? 1.0f : 0.0f) * 255.0f));
-        canvas.drawRect(0.0f, 0.0f, getWidth(), 1.0f, paint);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        this.f = s83Var;
+        paint.setColor(vxb.u0(vxb.k7, s83Var));
+        paint2.setColor(-1);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.c = textView;
+        zu2.p(14.0f, 1, 2131744225, textView, null);
+        textView.setTextColor(-1);
+        addView(textView, x2f.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setTextSize(1, 8.0f);
+        textView2.setTextColor(vxb.p1(0.5f, -1));
+        textView2.setVisibility(8);
+        textView2.setTranslationY(bm.M(9.0f));
+        addView(textView2, x2f.d(-2, -2.0f, 19, 44.0f, 0.0f, 0.0f, 0.0f));
+        TextView textView3 = new TextView(context);
+        this.e = textView3;
+        textView3.setPadding(bm.M(13.0f), 0, bm.M(13.0f), 0);
+        int M = bm.M(16.0f);
+        textView3.setBackground(vxb.g0(M, M, M, M, 536870911, 956301311, 956301311));
+        textView3.setTypeface(bm.o());
+        go4.u(14.0f, 2131743501, 1, textView3, null);
+        textView3.setTextColor(-1);
+        textView3.setGravity(17);
+        addView(textView3, x2f.d(-2, 32.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        float f2 = this.b;
-        this.a = f;
-        super.setTranslationY(f2 + f);
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float M = bm.M(23.0f);
+        float height = getHeight() / 2.0f;
+        canvas.drawCircle(M, height, bm.M(10.0f), this.a);
+        RectF rectF = bm.P;
+        rectF.set(M - bm.M(1.0f), height - bm.O(4.6f), bm.M(1.0f) + M, bm.O(1.6f) + height);
+        float M2 = bm.M(3.0f);
+        float M3 = bm.M(3.0f);
+        Paint paint = this.b;
+        canvas.drawRoundRect(rectF, M2, M3, paint);
+        rectF.set(M - bm.M(1.0f), bm.O(2.6f) + height, M + bm.M(1.0f), bm.O(4.6f) + height);
+        canvas.drawRoundRect(rectF, bm.M(3.0f), bm.M(3.0f), paint);
+    }
+
+    public void set(TLRPC.TL_error tL_error) {
+        TextView textView = this.c;
+        TextView textView2 = this.d;
+        if (tL_error == null || TextUtils.isEmpty(tL_error.text)) {
+            textView.setTranslationY(0.0f);
+            textView2.setVisibility(8);
+        } else {
+            textView.setTranslationY(-bm.O(5.33f));
+            textView2.setText(tL_error.text);
+            textView2.setVisibility(0);
+        }
+    }
+
+    @Override // android.view.View
+    public void setOnClickListener(View.OnClickListener onClickListener) {
+        this.e.setOnClickListener(onClickListener);
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        try {
+            this.a.setColor(vxb.u0(vxb.k7, this.f));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,19 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class z5e implements fy7 {
-    public static final z5e a = new z5e();
-
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class z5e {
+    public static final jc1 a(qz2 qz2Var) {
+        Unsafe unsafe;
+        jc1 jc1Var;
+        jc1 jc1Var2;
+        if (!(qz2Var instanceof vr3)) {
+            return new jc1(1, qz2Var);
         }
-        throw null;
+        vr3 vr3Var = (vr3) qz2Var;
+        long j = vr3.n;
+        loop0: while (true) {
+            unsafe = cy.a;
+            Object objectVolatile = unsafe.getObjectVolatile(vr3Var, j);
+            jc1Var = null;
+            vk9 vk9Var = ohc.b;
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(vr3Var, j, vk9Var);
+                jc1Var2 = null;
+                break;
+            }
+            if (objectVolatile instanceof jc1) {
+                do {
+                    unsafe = cy.a;
+                    if (unsafe.compareAndSwapObject(vr3Var, vr3.n, objectVolatile, vk9Var)) {
+                        jc1Var2 = (jc1) objectVolatile;
+                        break loop0;
+                    }
+                } while (unsafe.getObjectVolatile(vr3Var, j) == objectVolatile);
+            } else if (objectVolatile != vk9Var && !(objectVolatile instanceof Throwable)) {
+                e95.j(objectVolatile, "Inconsistent state ");
+                return null;
+            }
+        }
+        if (jc1Var2 != null) {
+            long j2 = jc1.n;
+            Object objectVolatile2 = unsafe.getObjectVolatile(jc1Var2, j2);
+            if (!(objectVolatile2 instanceof hs2) || ((hs2) objectVolatile2).d == null) {
+                unsafe.putIntVolatile(jc1Var2, jc1.f, 536870911);
+                unsafe.putObjectVolatile(jc1Var2, j2, k9.a);
+                jc1Var = jc1Var2;
+            } else {
+                jc1Var2.n();
+            }
+            if (jc1Var != null) {
+                return jc1Var;
+            }
+        }
+        return new jc1(2, qz2Var);
     }
 }

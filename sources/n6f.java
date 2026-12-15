@@ -1,120 +1,130 @@
 // default package
 
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class n6f extends LinkedHashMap {
-    public static final n6f b;
-    public boolean a = true;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public abstract class n6f {
+    public static int a = 1500;
 
-    static {
-        n6f n6fVar = new n6f();
-        b = n6fVar;
-        n6fVar.a = false;
+    public static boolean a() {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return false;
+        }
+        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
     }
 
-    public static int b(Object obj) {
-        if (!(obj instanceof byte[])) {
-            if (!(obj instanceof o1f)) {
-                return obj.hashCode();
-            }
-            t8d.b();
-            return 0;
+    public static void b(String[] strArr, String[] strArr2, qmc qmcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
         }
-        byte[] bArr = (byte[]) obj;
-        int length = bArr.length;
-        Charset charset = t1f.a;
-        int i = length;
-        for (byte b2 : bArr) {
-            i = (i * 31) + b2;
-        }
-        if (i == 0) {
-            return 1;
-        }
-        return i;
-    }
-
-    public final void c() {
-        if (this.a) {
+        if (activity == null) {
             return;
         }
-        t8d.b();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        c();
-        super.clear();
-    }
-
-    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof Map)) {
-            return false;
-        }
-        Map map = (Map) obj;
-        if (this == map) {
-            return true;
-        }
-        if (size() != map.size()) {
-            return false;
-        }
-        for (Map.Entry entry : entrySet()) {
-            if (!map.containsKey(entry.getKey())) {
-                return false;
-            }
-            Object value = entry.getValue();
-            Object obj2 = map.get(entry.getKey());
-            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
-                return false;
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) != 0) {
+                for (String str2 : strArr) {
+                    if (activity.shouldShowRequestPermissionRationale(str2)) {
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                        int i = vxb.F5;
+                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, vxb.v0(null, i, false), null);
+                        alertDialog$Builder.m(i, null);
+                        alertDialog$Builder.a.U = bm.V2(fi6.M0(2131746951, null));
+                        alertDialog$Builder.j(fi6.M0(2131746942, null), new jf(activity, (byte) 3));
+                        alertDialog$Builder.g(fi6.M0(2131751731, null), null);
+                        alertDialog$Builder.a.show();
+                        qmcVar.a(Boolean.FALSE);
+                        return;
+                    }
+                }
+                e(strArr2, new lf8(strArr2, activity, qmcVar, (byte) 1));
+                return;
             }
         }
-        return true;
+        qmcVar.a(Boolean.TRUE);
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int hashCode() {
-        int i = 0;
-        for (Map.Entry entry : entrySet()) {
-            i += b(entry.getKey()) ^ b(entry.getValue());
+    public static void c(int i, int i2, String[] strArr, String[] strArr2, qmc qmcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
         }
-        return i;
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        c();
-        Charset charset = t1f.a;
-        obj.getClass();
-        obj2.getClass();
-        return super.put(obj, obj2);
-    }
-
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final void putAll(Map map) {
-        c();
-        for (Object obj : map.keySet()) {
-            Charset charset = t1f.a;
-            obj.getClass();
-            map.get(obj).getClass();
+        if (activity == null) {
+            return;
         }
-        super.putAll(map);
+        for (String str : strArr) {
+            if (activity.checkSelfPermission(str) == 0) {
+                qmcVar.a(Boolean.TRUE);
+                return;
+            }
+        }
+        for (String str2 : strArr) {
+            if (!activity.shouldShowRequestPermissionRationale(str2)) {
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
+                int i3 = vxb.F5;
+                alertDialog$Builder.l(i, 72, vxb.v0(null, i3, false), null);
+                alertDialog$Builder.m(i3, null);
+                alertDialog$Builder.a.U = bm.V2(fi6.M0(i2, null));
+                alertDialog$Builder.j(fi6.M0(2131746942, null), new jf(activity, (byte) 2));
+                alertDialog$Builder.g(fi6.M0(2131751731, null), null);
+                alertDialog$Builder.a.show();
+                qmcVar.a(Boolean.FALSE);
+                return;
+            }
+        }
+        e(strArr2, new lf8(strArr2, activity, qmcVar, (byte) 0));
     }
 
-    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        c();
-        return super.remove(obj);
+    public static boolean d(String str) {
+        Context context = LaunchActivity.I1;
+        if (context == null) {
+            context = bm.X(a.b);
+        }
+        return context != null && context.checkSelfPermission(str) == 0;
+    }
+
+    public static void e(String[] strArr, qmc qmcVar) {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        int i = a;
+        a = i + 1;
+        kv7[] kv7VarArr = new kv7[1];
+        kv7VarArr[0] = new mf8(i, qmcVar, kv7VarArr);
+        ov7.e().a(kv7VarArr[0], ov7.u5);
+        activity.requestPermissions(strArr, i);
+    }
+
+    public static void f() {
+        Activity activity = LaunchActivity.I1;
+        if (activity == null) {
+            activity = bm.X(a.b);
+        }
+        if (activity == null) {
+            return;
+        }
+        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+        try {
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

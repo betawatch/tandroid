@@ -1,58 +1,55 @@
 // default package
 
+import android.os.IInterface;
 import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ljd extends c4 {
-    public static final Parcelable.Creator<ljd> CREATOR = new jid(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public final class ljd extends ked implements IInterface {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ ojd c;
 
-    public ljd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ljd(ojd ojdVar, byte b) {
+        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
+        this.b = b;
+        this.c = ojdVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof ljd) {
-            ljd ljdVar = (ljd) obj;
-            if (this.a == ljdVar.a && this.b == ljdVar.b && this.c == ljdVar.c && this.d == ljdVar.d) {
-                return true;
-            }
+    @Override // ked
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        ojd ojdVar = this.c;
+        byte b = this.b;
+        switch (i) {
+            case 101:
+                fjd.b(parcel);
+                oad.b();
+                return false;
+            case ov7.m1 /* 102 */:
+                Status status = (Status) fjd.a(parcel, Status.CREATOR);
+                fjd.b(parcel);
+                switch (b) {
+                    case 0:
+                        ojdVar.a(status);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            case ov7.n1 /* 103 */:
+                Status status2 = (Status) fjd.a(parcel, Status.CREATOR);
+                fjd.b(parcel);
+                switch (b) {
+                    case 1:
+                        ojdVar.a(status2);
+                        break;
+                    default:
+                        throw new UnsupportedOperationException();
+                }
+            default:
+                return false;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder o = ku2.o("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        o.append(this.d);
-        o.append(" system time ms: ");
-        o.append(this.c);
-        return o.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        i7f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        i7f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        i7f.s(parcel, r);
+        parcel2.writeNoException();
+        return true;
     }
 }

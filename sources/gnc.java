@@ -1,61 +1,32 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
+import org.telegram.tgnet.InputSerializedData;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gnc extends enc implements Choreographer$VsyncCallback {
-    public final Handler e;
+public final /* synthetic */ class gnc implements rmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ InputSerializedData b;
 
-    public gnc(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = nkc.q(null);
+    public /* synthetic */ gnc(InputSerializedData inputSerializedData, byte b) {
+        this.a = b;
+        this.b = inputSerializedData;
     }
 
-    @Override // enc
-    public final void a() {
-        this.b.registerDisplayListener(this, nkc.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
-    }
-
-    @Override // enc
-    public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
-    }
-
-    public final /* synthetic */ void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
+    @Override // rmc
+    public final Object a(Object obj) {
+        byte b = this.a;
+        InputSerializedData inputSerializedData = this.b;
+        boolean booleanValue = ((Boolean) obj).booleanValue();
+        switch (b) {
+            case 0:
+                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+            case 1:
+                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+            case 2:
+                return inputSerializedData.readString(booleanValue);
+            default:
+                return inputSerializedData.readByteArray(booleanValue);
         }
-    }
-
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
-        } else {
-            this.d = -9223372036854775807L;
-        }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new hub(this, (byte) 29), 500L);
     }
 }

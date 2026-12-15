@@ -1,63 +1,31 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.cast.CastDevice;
-import java.util.Arrays;
-import java.util.Set;
-import java.util.UUID;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qe1 implements wo {
-    public final CastDevice a;
-    public final ivf b;
-    public final Bundle c;
-    public final String d = UUID.randomUUID().toString();
+public final class qe1 extends c4 {
+    public static final Parcelable.Creator<qe1> CREATOR = new xde((byte) 10);
+    public ArrayList a;
+    public boolean b;
+    public boolean c;
+    public int d;
 
-    public /* synthetic */ qe1(x27 x27Var) {
-        this.a = (CastDevice) x27Var.b;
-        this.b = (ivf) x27Var.c;
-        this.c = (Bundle) x27Var.d;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
-    
-        if (r3 == r1) goto L24;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof qe1)) {
-            return false;
-        }
-        qe1 qe1Var = (qe1) obj;
-        if (d4f.a(this.a, qe1Var.a)) {
-            Bundle bundle = qe1Var.c;
-            Bundle bundle2 = this.c;
-            if (bundle2 != null && bundle != null) {
-                if (bundle2.size() == bundle.size()) {
-                    Set<String> keySet = bundle2.keySet();
-                    if (keySet.containsAll(bundle.keySet())) {
-                        for (String str : keySet) {
-                            if (!d4f.a(bundle2.get(str), bundle.get(str))) {
-                                break;
-                            }
-                        }
-                        if (d4f.a(this.d, qe1Var.d)) {
-                            return true;
-                        }
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.c, 0, this.d});
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.h(parcel, 1, this.a);
+        boolean z = this.b;
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.c;
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        int i2 = this.d;
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        c9f.s(parcel, r);
     }
 }

@@ -3,7 +3,7 @@ package org.webrtc;
 import java.nio.ByteBuffer;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public class EncodedImage implements RefCounted {
     public final ByteBuffer buffer;
@@ -16,7 +16,7 @@ public class EncodedImage implements RefCounted {
     private final RefCountDelegate refCountDelegate;
     public final int rotation;
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public enum FrameType {
         EmptyFrame(0),
         VideoFrameKey(3),
@@ -34,7 +34,7 @@ public class EncodedImage implements RefCounted {
                     return frameType;
                 }
             }
-            ih6.i(gp9.k(i, "Unknown native frame type: "));
+            ei6.j(ms9.j(i, "Unknown native frame type: "));
             return null;
         }
 
@@ -97,7 +97,7 @@ public class EncodedImage implements RefCounted {
         this.refCountDelegate.retain();
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public static class Builder {
         private ByteBuffer buffer;
         private long captureTimeNs;

@@ -1,17 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class oe5 extends gh5 {
-    @Override // gh5, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (am.R1()) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(am.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
-        } else {
-            super.onMeasure(i, i2);
+public final /* synthetic */ class oe5 implements DialogInterface.OnShowListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ de b;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ Object d;
+
+    public /* synthetic */ oe5(Object obj, de deVar, EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = deVar;
+        this.c = editTextBoldCursor;
+    }
+
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
+        byte b = this.a;
+        EditTextBoldCursor editTextBoldCursor = this.c;
+        de deVar = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                ((ue5) obj).b.f1(null, deVar, editTextBoldCursor, true);
+                break;
+            default:
+                ((pe5) obj).n1.b.f1(null, deVar, editTextBoldCursor, true);
+                break;
         }
     }
 }

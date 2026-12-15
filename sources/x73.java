@@ -1,32 +1,37 @@
 // default package
 
-import android.os.StrictMode;
-import java.util.Locale;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadFactory;
-import java.util.concurrent.atomic.AtomicLong;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class x73 implements ThreadFactory {
-    public static final ThreadFactory e = Executors.defaultThreadFactory();
-    public final AtomicLong a = new AtomicLong();
-    public final String b;
-    public final byte c;
-    public final StrictMode.ThreadPolicy d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class x73 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z73 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x73(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
-        this.b = str;
-        this.c = i;
-        this.d = threadPolicy;
+    public /* synthetic */ x73(z73 z73Var, byte b) {
+        this.a = b;
+        this.b = z73Var;
     }
 
-    @Override // java.util.concurrent.ThreadFactory
-    public final Thread newThread(Runnable runnable) {
-        Thread newThread = e.newThread(new gx2((Object) this, (Object) runnable, (byte) 24));
-        Locale locale = Locale.ROOT;
-        newThread.setName(this.b + " Thread #" + this.a.getAndIncrement());
-        return newThread;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z73 z73Var = this.b;
+        switch (b) {
+            case 0:
+                z73Var.f();
+                break;
+            default:
+                z73Var.a(false);
+                z73Var.j = 0.0f;
+                gd9 gd9Var = z73Var.n;
+                gd9Var.setCustomEmojiEnterProgress(Utilities.i(0.0f, 1.0f, 0.0f));
+                gd9Var.setSkipDraw(false);
+                z73Var.c.setVisibility(8);
+                z73Var.f();
+                break;
+        }
     }
 }

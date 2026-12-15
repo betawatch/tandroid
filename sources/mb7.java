@@ -1,164 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mb7 extends FrameLayout implements nu7, bwb {
-    public static final jb7 n;
-    public static final jb7 r;
-    public final int a;
-    public final lf0 b;
-    public final kua c;
-    public final TextView d;
-    public final zc0 e;
-    public final iab f;
-    public TLObject h;
+public final class mb7 extends zvb {
+    public final /* synthetic */ sb7 w0;
 
-    static {
-        int i = jwb.y6;
-        n = new jb7(R.drawable.msg_mini_checks, i);
-        r = new jb7(R.drawable.mini_checklist_done_outline, i);
+    public mb7(sb7 sb7Var) {
+        this.w0 = sb7Var;
+        this.g0 = sb7Var.d0.G;
     }
 
-    public mb7(Context context) {
-        super(context);
-        this.a = djc.t0;
-        this.e = new zc0((ewb) null);
-        lf0 lf0Var = new lf0(context);
-        this.b = lf0Var;
-        lf0Var.setRoundRadius(am.M(18.0f));
-        kua kuaVar = new kua(context);
-        this.c = kuaVar;
-        kuaVar.setTextSize(16);
-        kuaVar.setEllipsizeByGradient(!jh6.a0);
-        kuaVar.setImportantForAccessibility(2);
-        hxb.W(kuaVar, jwb.E8, null);
-        kuaVar.setGravity(jh6.a0 ? 5 : 3);
-        this.f = new iab(this);
-        kuaVar.setDrawablePadding(am.M(3.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 13.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setImportantForAccessibility(2);
-        hxb.X(textView, jwb.y6, null);
-        textView.setGravity(jh6.a0 ? 5 : 3);
-        if (jh6.a0) {
-            addView(lf0Var, b1f.d(34, 34.0f, 21, 0.0f, 0.0f, 10.0f, 0.0f));
-            addView(kuaVar, b1f.d(-2, -2.0f, 53, 8.0f, 5.33f, 55.0f, 0.0f));
-            addView(textView, b1f.d(-2, -2.0f, 53, 13.0f, 19.0f, 55.0f, 0.0f));
-        } else {
-            addView(lf0Var, b1f.d(34, 34.0f, 19, 10.0f, 0.0f, 0.0f, 0.0f));
-            addView(kuaVar, b1f.d(-2, -2.0f, 51, 55.0f, 5.33f, 8.0f, 0.0f));
-            addView(textView, b1f.d(-2, -2.0f, 51, 55.0f, 19.0f, 13.0f, 0.0f));
+    @Override // kwb
+    public final void H(int i, int i2, xa7 xa7Var) {
+        vv1 vv1Var;
+        xa7 xa7Var2;
+        sb7 sb7Var = this.w0;
+        mb7 mb7Var = sb7Var.e;
+        int i3 = mb7Var.v - mb7Var.u;
+        yb7 yb7Var = sb7Var.d0;
+        if (i3 > ij7.s1(yb7Var.x).n4.W1.f()) {
+            sb7Var.f();
+            return;
+        }
+        bb7 bb7Var = yb7Var.d;
+        bb7Var.e = mb7Var.u;
+        bb7Var.f = mb7Var.v;
+        xa7 a = sb7Var.a(xa7Var);
+        if (a != null && ((vv1Var = yb7Var.d.d) == null || vv1Var.m || (xa7Var2 = vv1Var.a) == null || xa7Var2.f1() != a.f1())) {
+            yb7Var.d.d = vv1.b(i, i2, a);
+        }
+        yb7Var.b();
+        yb7Var.a(true);
+    }
+
+    @Override // kwb
+    public final boolean a() {
+        xa7 a;
+        TLRPC.Message message;
+        sb7 sb7Var = this.w0;
+        if (sb7Var.a == 0 && (a = sb7Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
+            return false;
+        }
+        bb7 bb7Var = sb7Var.d0.d;
+        return bb7Var == null || !bb7Var.s;
+    }
+
+    @Override // kwb
+    public final boolean d() {
+        xa7 a;
+        TLRPC.Message message;
+        sb7 sb7Var = this.w0;
+        int i = sb7Var.a;
+        if (i != 0 || sb7Var.d0.d.i) {
+            return false;
+        }
+        return i != 0 || (a = sb7Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || du9.c(sb7Var.a(null));
+    }
+
+    @Override // kwb
+    public final rxb p() {
+        return this.g0;
+    }
+
+    @Override // zvb, kwb
+    public final void v() {
+        super.v();
+        cv cvVar = this.w0.f;
+        if (cvVar != null) {
+            cvVar.invalidate();
         }
     }
 
-    public final void a(TLObject tLObject, int i, boolean z) {
-        this.h = tLObject;
-        nm a = this.f.a(tLObject, jwb.x0(null, jwb.z9, false), false);
-        kua kuaVar = this.c;
-        kuaVar.i(a);
-        if (tLObject != null) {
-            zc0 zc0Var = this.e;
-            zc0Var.o(tLObject);
-            this.b.n(vs5.m(this.a, 1, tLObject), "50_50", zc0Var, tLObject);
-            kuaVar.l(px2.o(tLObject), false);
-        }
-        TextView textView = this.d;
-        if (i <= 0) {
-            textView.setVisibility(8);
-            kuaVar.setTranslationY(am.M(9.0f));
-        } else {
-            textView.setText(TextUtils.concat((z ? r : n).a(getContext(), null), jh6.O(i)));
-            textView.setVisibility(0);
-            kuaVar.setTranslationY(0.0f);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.z9));
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.r5) {
-            TLRPC.User user = (TLRPC.User) objArr[0];
-            TLObject tLObject = this.h;
-            TLRPC.User user2 = tLObject instanceof TLRPC.User ? (TLRPC.User) tLObject : null;
-            if (user2 == null || user == null || user2.id != user.id) {
-                return;
-            }
-            this.h = user;
-            this.c.i(this.f.a(user, jwb.x0(null, jwb.z9, false), true));
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.f.a.a();
-        ru7.f(this.a).b(this, ru7.r5);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.f.a.b();
-        ru7.f(this.a).n(this, ru7.r5);
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        String a0 = jh6.a0("AccDescrPersonHasSeen", null, 2131754807, this.c.getText());
-        TextView textView = this.d;
-        if (textView.getVisibility() == 0) {
-            StringBuilder l = j10.l(a0, " ");
-            l.append((Object) textView.getText());
-            a0 = l.toString();
-        }
-        accessibilityNodeInfo.setText(a0);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(48.0f), TLObject.FLAG_30));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        iab iabVar = this.f;
-        if (iabVar != null) {
-            try {
-                nm nmVar = iabVar.a;
-                if (nmVar != null) {
-                    int x0 = jwb.x0(null, jwb.z9, false);
-                    Integer num = nmVar.G;
-                    if (num == null || num.intValue() == x0) {
-                        return;
-                    }
-                    nmVar.k(Integer.valueOf(x0));
-                    kua kuaVar = this.c;
-                    if (kuaVar != null) {
-                        kuaVar.invalidate();
-                    }
-                }
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-        }
+    @Override // kwb
+    public final boolean y(xa7 xa7Var) {
+        sb7 sb7Var = this.w0;
+        return sb7Var.a == 0 && !sb7Var.d0.d.i && w();
     }
 }

@@ -1,85 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ua3 extends hob implements rv4 {
-    public hg9 a;
-    public byte b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ hg9 d;
-    public final /* synthetic */ va3 e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ boolean h;
+public final class ua3 implements iq4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ua3(hg9 hg9Var, va3 va3Var, Object obj, boolean z, dz2 dz2Var) {
-        super(2, dz2Var);
-        this.d = hg9Var;
-        this.e = va3Var;
-        this.f = obj;
-        this.h = z;
+    public /* synthetic */ ua3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        ua3 ua3Var = new ua3(this.d, this.e, this.f, this.h, dz2Var);
-        ua3Var.c = obj;
-        return ua3Var;
-    }
-
-    @Override // rv4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((ua3) create((zg4) obj, (dz2) obj2)).invokeSuspend(mhc.a);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x0053, code lost:
-    
-        if (r6.b(r2, r8) == r7) goto L15;
-     */
-    @Override // yg0
+    /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
+    @Override // iq4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object invokeSuspend(Object obj) {
-        zg4 zg4Var;
-        hg9 hg9Var;
-        byte b = this.b;
-        Object obj2 = this.f;
-        va3 va3Var = this.e;
-        hg9 hg9Var2 = this.d;
-        zz2 zz2Var = zz2.a;
-        if (b == 0) {
-            w6f.b(obj);
-            zg4 zg4Var2 = (zg4) this.c;
-            yw5 c = va3Var.c();
-            this.c = zg4Var2;
-            this.a = hg9Var2;
-            this.b = (byte) 1;
-            Object a = c.a(this);
-            if (a != zz2Var) {
-                zg4Var = zg4Var2;
-                obj = a;
-                hg9Var = hg9Var2;
-            }
-            return zz2Var;
-        }
-        if (b != 1) {
-            if (b != 2) {
-                xpb.d("call to 'resume' before 'invoke' with coroutine");
+    public final Object c(Object obj, qz2 qz2Var) {
+        ta3 ta3Var;
+        int i;
+        Object g;
+        byte b = this.a;
+        fjc fjcVar = fjc.a;
+        m03 m03Var = m03.a;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                if (qz2Var instanceof ta3) {
+                    ta3Var = (ta3) qz2Var;
+                    int i2 = ta3Var.b;
+                    if ((i2 & TLObject.FLAG_31) != 0) {
+                        ta3Var.b = i2 - TLObject.FLAG_31;
+                        Object obj3 = ta3Var.a;
+                        i = ta3Var.b;
+                        if (i != 0) {
+                            q8f.b(obj3);
+                            iq4 iq4Var = (iq4) obj2;
+                            bab babVar = (bab) obj;
+                            if (babVar instanceof yd9) {
+                                throw ((yd9) babVar).b;
+                            }
+                            if (babVar instanceof f93) {
+                                Object obj4 = ((f93) babVar).b;
+                                ta3Var.b = 1;
+                                return iq4Var.c(obj4, ta3Var) == m03Var ? m03Var : fjcVar;
+                            }
+                            if (!(babVar instanceof ql4 ? true : babVar instanceof lic)) {
+                                throw new ks2();
+                            }
+                            irb.b("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                        } else {
+                            if (i == 1) {
+                                q8f.b(obj3);
+                                return fjcVar;
+                            }
+                            irb.b("call to 'resume' before 'invoke' with coroutine");
+                        }
+                        return null;
+                    }
+                }
+                ta3Var = new ta3(this, qz2Var);
+                Object obj32 = ta3Var.a;
+                i = ta3Var.b;
+                if (i != 0) {
+                }
                 return null;
-            }
-            w6f.b(obj);
-            if (this.h) {
-                va3Var.h.I(new r83(obj2 != null ? obj2.hashCode() : 0, hg9Var2.a, obj2));
-            }
-            return mhc.a;
+            case 1:
+                jb3 jb3Var = (jb3) obj2;
+                return ((jb3Var.h.Q() instanceof ql4) || (g = jb3Var.g(true, qz2Var)) != m03Var) ? fjcVar : g;
+            default:
+                qia qiaVar = (qia) obj;
+                fta ftaVar = (fta) obj2;
+                qiaVar.getClass();
+                ftaVar.h = qiaVar;
+                if (ftaVar.j) {
+                    ftaVar.j = false;
+                    ftaVar.b();
+                }
+                Object e = ftaVar.e(qiaVar.a.a, cta.a, qz2Var);
+                return e == m03Var ? e : fjcVar;
         }
-        hg9Var = this.a;
-        zg4Var = (zg4) this.c;
-        w6f.b(obj);
-        hg9Var.a = ((Number) obj).intValue();
-        this.c = null;
-        this.a = null;
-        this.b = (byte) 2;
     }
 }

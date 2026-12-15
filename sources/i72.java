@@ -7,10 +7,10 @@ import android.view.View;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class i72 extends CameraView {
-    public final yz a;
+    public final zz a;
     public boolean b;
     public final /* synthetic */ ChatAttachAlertPhotoLayout c;
 
@@ -18,7 +18,7 @@ public final class i72 extends CameraView {
     public i72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, boolean z, boolean z2) {
         super(context, z, z2);
         this.c = chatAttachAlertPhotoLayout;
-        this.a = new yz((byte) 5);
+        this.a = new zz((byte) 5);
     }
 
     @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
@@ -26,7 +26,7 @@ public final class i72 extends CameraView {
         RectF rectF;
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.c;
         b32 b32Var = chatAttachAlertPhotoLayout.d;
-        if (am.n0) {
+        if (bm.n0) {
             return;
         }
         if (this.b || (!chatAttachAlertPhotoLayout.p0 && chatAttachAlertPhotoLayout.n0)) {
@@ -34,17 +34,17 @@ public final class i72 extends CameraView {
             return;
         }
         float translationY = (b32Var.d.getTranslationY() + b32Var.P1[1]) - getTranslationY();
-        wc1 wc1Var = b32Var.G4;
-        int min = (int) Math.min(translationY - (wc1Var != null ? wc1Var.d() + am.M(8.0f) : 0.0f), getMeasuredHeight());
+        zc1 zc1Var = b32Var.G4;
+        int min = (int) Math.min(translationY - (zc1Var != null ? zc1Var.d() + bm.M(8.0f) : 0.0f), getMeasuredHeight());
         boolean z = chatAttachAlertPhotoLayout.p0;
         if (z) {
-            rectF = am.P;
-            rectF.set(ah4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(this)), chatAttachAlertPhotoLayout.F1, Math.min(am.U1(Math.min(min, chatAttachAlertPhotoLayout.E1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.q0(this)));
+            rectF = bm.P;
+            rectF.set(go4.z(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.S1), Math.max(chatAttachAlertPhotoLayout.P1, chatAttachAlertPhotoLayout.w0(this)), chatAttachAlertPhotoLayout.R1, Math.min(bm.U1(Math.min(min, chatAttachAlertPhotoLayout.Q1), getMeasuredHeight(), chatAttachAlertPhotoLayout.q0), chatAttachAlertPhotoLayout.v0(this)));
         } else if (!z && !chatAttachAlertPhotoLayout.n0) {
-            am.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
+            bm.P.set(0.0f, chatAttachAlertPhotoLayout.l0, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
             return;
         } else {
-            rectF = am.P;
+            rectF = bm.P;
             rectF.set(0.0f, 0.0f, getMeasuredWidth(), Math.min(min, getMeasuredHeight()));
         }
         canvas.save();
@@ -72,9 +72,9 @@ public final class i72 extends CameraView {
         j72 j72Var = chatAttachAlertPhotoLayout.f0;
         if (j72Var != null) {
             int i = j72Var.e;
-            b32 b32Var = j72Var.f.d;
-            if (i == b32Var.M4 && j72Var.i()) {
-                b32Var.e.g();
+            ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout2 = j72Var.f;
+            if (i == chatAttachAlertPhotoLayout2.d.M4 && j72Var.l()) {
+                chatAttachAlertPhotoLayout2.o();
             }
         }
     }

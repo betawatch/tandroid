@@ -1,26 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class xnd {
-    public static final char[] a = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
+import java.util.Iterator;
 
-    public static String a(int i, byte[] bArr) {
-        int length = bArr.length;
-        char[] cArr = new char[(length << 1) + (i > 0 ? length / i : 0)];
-        int i2 = 0;
-        for (int i3 = 0; i3 < length; i3++) {
-            if (i > 0 && i3 % i == 0 && i2 > 0) {
-                cArr[i2] = '-';
-                i2++;
-            }
-            int i4 = i2 + 1;
-            byte b = bArr[i3];
-            char[] cArr2 = a;
-            cArr[i2] = cArr2[(b & 240) >>> 4];
-            i2 += 2;
-            cArr[i4] = cArr2[b & 15];
-        }
-        return new String(cArr);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class xnd extends bnd {
+    public final transient fod r;
+    public final transient cod s;
+
+    public xnd(fod fodVar, cod codVar) {
+        super((byte) 2);
+        this.r = fodVar;
+        this.s = codVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.r.get(obj) != null;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.s.listIterator(0);
+    }
+
+    @Override // red
+    public final int p(Object[] objArr) {
+        return this.s.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r.h;
     }
 }

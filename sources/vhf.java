@@ -1,63 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vhf extends isf {
-    private static final vhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private boolean zzh;
-
-    static {
-        vhf vhfVar = new vhf();
-        zzb = vhfVar;
-        isf.e(vhf.class, vhfVar);
-    }
-
-    public static thf l() {
-        return (thf) zzb.j();
-    }
-
-    public static /* synthetic */ void m(vhf vhfVar, int i) {
-        vhfVar.zzd |= 2;
-        vhfVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(vhf vhfVar, int i) {
-        vhfVar.zzd |= 4;
-        vhfVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(vhf vhfVar, boolean z) {
-        vhfVar.zzd |= 8;
-        vhfVar.zzh = z;
-    }
-
-    public static /* synthetic */ void p(vhf vhfVar, int i) {
-        vhfVar.zze = i - 1;
-        vhfVar.zzd |= 1;
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class vhf {
+    public static String a(wpe wpeVar) {
+        StringBuilder sb = new StringBuilder(wpeVar.k());
+        for (int i = 0; i < wpeVar.k(); i++) {
+            byte h = wpeVar.h(i);
+            if (h == 34) {
+                sb.append("\\\"");
+            } else if (h == 39) {
+                sb.append("\\'");
+            } else if (h != 92) {
+                switch (h) {
+                    case 7:
+                        sb.append("\\a");
+                        break;
+                    case 8:
+                        sb.append("\\b");
+                        break;
+                    case 9:
+                        sb.append("\\t");
+                        break;
+                    case 10:
+                        sb.append("\\n");
+                        break;
+                    case 11:
+                        sb.append("\\v");
+                        break;
+                    case 12:
+                        sb.append("\\f");
+                        break;
+                    case 13:
+                        sb.append("\\r");
+                        break;
+                    default:
+                        if (h < 32 || h > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((h >>> 6) & 3) + 48));
+                            sb.append((char) (((h >>> 3) & 7) + 48));
+                            sb.append((char) ((h & 7) + 48));
+                            break;
+                        } else {
+                            sb.append((char) h);
+                            break;
+                        }
+                        break;
+                }
+            } else {
+                sb.append("\\\\");
+            }
         }
-        if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", pl2.x, "zzf", "zzg", "zzh"});
-        }
-        if (i2 == 3) {
-            return new vhf();
-        }
-        if (i2 == 4) {
-            return new thf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        return sb.toString();
     }
 }

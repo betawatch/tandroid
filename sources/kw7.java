@@ -1,27 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.PostProcessor;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class kw7 implements PostProcessor {
-    @Override // android.graphics.PostProcessor
-    public final int onPostProcess(Canvas canvas) {
-        Path path = new Path();
-        path.setFillType(Path.FillType.INVERSE_EVEN_ODD);
-        int width = canvas.getWidth();
-        float f = width / 2;
-        path.addRoundRect(0.0f, 0.0f, width, canvas.getHeight(), f, f, Path.Direction.CW);
-        Paint paint = new Paint();
-        paint.setAntiAlias(true);
-        paint.setColor(0);
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
-        canvas.drawPath(path, paint);
-        return -3;
+public abstract class kw7 {
+    public bw7 a;
+    public CharSequence b;
+    public CharSequence c;
+    public boolean d = false;
+
+    public void a(Bundle bundle) {
+        if (this.d) {
+            bundle.putCharSequence("android.summaryText", this.c);
+        }
+        CharSequence charSequence = this.b;
+        if (charSequence != null) {
+            bundle.putCharSequence("android.title.big", charSequence);
+        }
+        String c = c();
+        if (c != null) {
+            bundle.putString("androidx.core.app.extra.COMPAT_TEMPLATE", c);
+        }
+    }
+
+    public abstract void b(z41 z41Var);
+
+    public String c() {
+        return null;
     }
 }

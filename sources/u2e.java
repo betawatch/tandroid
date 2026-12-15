@@ -1,19 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class u2e implements fy7 {
-    public static final u2e a = new u2e();
+import android.content.Intent;
+import android.os.Bundle;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class u2e extends bt4 implements t96 {
+    public static final WeakHashMap m0 = new WeakHashMap();
+    public final gn8 l0 = new gn8();
+
+    @Override // bt4
+    public final void A() {
+        this.V = true;
+        gn8 gn8Var = this.l0;
+        gn8Var.a = (byte) 5;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onDestroy();
+        }
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // bt4
+    public final void F() {
+        this.V = true;
+        gn8 gn8Var = this.l0;
+        gn8Var.a = (byte) 3;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onResume();
         }
-        throw null;
+    }
+
+    @Override // bt4
+    public final void G(Bundle bundle) {
+        this.l0.c(bundle);
+    }
+
+    @Override // bt4
+    public final void H() {
+        this.V = true;
+        gn8 gn8Var = this.l0;
+        gn8Var.a = (byte) 2;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onStart();
+        }
+    }
+
+    @Override // bt4
+    public final void I() {
+        this.V = true;
+        gn8 gn8Var = this.l0;
+        gn8Var.a = (byte) 4;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onStop();
+        }
+    }
+
+    @Override // t96
+    public final void a(String str, p96 p96Var) {
+        this.l0.a(str, p96Var);
+    }
+
+    @Override // t96
+    public final p96 b(Class cls, String str) {
+        return (p96) cls.cast(((Map) this.l0.b).get(str));
+    }
+
+    @Override // bt4
+    public final void i(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.i(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.l0.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+        }
+    }
+
+    @Override // bt4
+    public final void x(int i, int i2, Intent intent) {
+        super.x(i, i2, intent);
+        Iterator it = ((Map) this.l0.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onActivityResult(i, i2, intent);
+        }
+    }
+
+    @Override // bt4
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        this.l0.b(bundle);
     }
 }

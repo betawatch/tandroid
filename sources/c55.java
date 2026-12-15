@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class c55 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z04 b;
-    public final /* synthetic */ int c;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.Build;
 
-    public /* synthetic */ c55(z04 z04Var, int i, byte b) {
-        this.a = b;
-        this.b = z04Var;
-        this.c = i;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class c55 extends BitmapShader {
+    public final Bitmap a;
+    public final d55 b;
+    public final Matrix c;
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        z04 z04Var = this.b;
-        switch (b) {
-            case 0:
-                p17 p17Var = ((e55) ((wo3) z04Var.f).d).d;
-                if (p17Var != null) {
-                    p17Var.j(i);
-                    break;
-                }
-                break;
-            default:
-                p17 p17Var2 = ((e55) ((wo3) z04Var.f).d).d;
-                if (p17Var2 != null) {
-                    p17Var2.k(i);
-                    break;
-                }
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public c55(Bitmap bitmap) {
+        super(bitmap, r0, r0);
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.b = new d55();
+        this.c = new Matrix();
+        this.a = bitmap;
+        if (Build.VERSION.SDK_INT >= 33) {
+            setFilterMode(2);
         }
     }
 }

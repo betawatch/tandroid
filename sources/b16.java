@@ -1,22 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class b16 extends x06 {
-    public final /* synthetic */ h16 e;
+public final class b16 extends ujc {
+    public final Object b;
+    public boolean c;
 
-    public b16(h16 h16Var) {
-        this.e = h16Var;
+    public b16(Object obj) {
+        super((byte) 0);
+        this.b = obj;
     }
 
-    @Override // x06
-    public final boolean k() {
-        return false;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return !this.c;
     }
 
-    @Override // x06
-    public final void l(Throwable th) {
-        this.e.v();
-        throw null;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (this.c) {
+            e95.p();
+            return null;
+        }
+        this.c = true;
+        return this.b;
     }
 }

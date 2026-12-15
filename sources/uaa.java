@@ -1,28 +1,22 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class uaa extends fgc {
-    public static final /* synthetic */ int b = 0;
+public final class uaa extends rg9 {
+    public final /* synthetic */ xaa a;
 
-    static {
-        fgc.h(new uaa());
+    public uaa(xaa xaaVar) {
+        this.a = xaaVar;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        vaa vaaVar = (vaa) view;
-        vaaVar.setUser((TLRPC.User) ggcVar.H);
-        vaaVar.c(ggcVar.e, false);
-        vaaVar.setDivider(z);
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new vaa(context, true, false, ewbVar, false);
+    @Override // rg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        xaa xaaVar = this.a;
+        if (xaaVar.j1.J1) {
+            bm.w1(xaaVar.T1);
+        }
+        xaaVar.V0();
     }
 }

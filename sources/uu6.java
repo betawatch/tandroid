@@ -1,87 +1,68 @@
 // default package
 
-import org.telegram.SQLite.SQLitePreparedStatement;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class uu6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rx6 b;
-    public final /* synthetic */ TLRPC.TL_messages_stickerSet c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class uu6 extends ju6 {
+    public String B;
+    public String C;
+    public String D;
+    public int E;
+    public int F;
+    public int G;
+    public boolean H;
+    public CharSequence I;
+    public TLRPC.Document J;
+    public TLRPC.Photo K;
+    public TLRPC.PhotoSize L;
+    public TLRPC.PhotoSize M;
+    public TLRPC.BotInlineResult N;
+    public HashMap O;
 
-    public /* synthetic */ uu6(rx6 rx6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
-        this.a = b;
-        this.b = rx6Var;
-        this.c = tL_messages_stickerSet;
+    @Override // ju6
+    public final String a() {
+        if (this.L != null) {
+            uf4.H(wkc.t0);
+            return uf4.L(this.L, null, true, true).getAbsolutePath();
+        }
+        if (this.J == null) {
+            return pt5.w(this.C).getAbsolutePath();
+        }
+        uf4.H(wkc.t0);
+        return uf4.L(this.J, null, true, true).getAbsolutePath();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
-        rx6 rx6Var = this.b;
-        switch (b) {
-            case 0:
-                rx6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
-                rx6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
-                break;
-            case 1:
-                vn6 vn6Var = rx6Var.I[4];
-                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
-                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
-                    vn6Var.k(document.id, document);
-                }
-                break;
-            case 2:
-                try {
-                    SQLitePreparedStatement executeFast = rx6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                    executeFast.requery();
-                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
-                    executeFast.bindInteger(2, 6);
-                    executeFast.bindString(3, "");
-                    executeFast.bindString(4, "");
-                    executeFast.bindString(5, "");
-                    executeFast.bindInteger(6, 0);
-                    executeFast.bindInteger(7, 0);
-                    executeFast.bindInteger(8, 0);
-                    executeFast.bindInteger(9, 0);
-                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
-                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
-                    executeFast.bindByteBuffer(10, nativeByteBuffer);
-                    executeFast.step();
-                    nativeByteBuffer.reuse();
-                    executeFast.dispose();
-                    break;
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                    return;
-                }
-            case 3:
-                try {
-                    SQLitePreparedStatement executeFast2 = rx6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
-                    executeFast2.requery();
-                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
-                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
-                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
-                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
-                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
-                    executeFast2.bindLong(4, System.currentTimeMillis());
-                    String str = tL_messages_stickerSet.set.short_name;
-                    executeFast2.bindString(5, str != null ? str.toLowerCase() : "");
-                    executeFast2.step();
-                    nativeByteBuffer2.reuse();
-                    executeFast2.dispose();
-                    break;
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                    return;
-                }
-            default:
-                rx6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
-                rx6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
-                break;
+    /* renamed from: f, reason: merged with bridge method [inline-methods] */
+    public final uu6 clone() {
+        uu6 uu6Var = new uu6();
+        uu6Var.B = this.B;
+        uu6Var.C = this.C;
+        uu6Var.D = this.D;
+        uu6Var.E = this.E;
+        uu6Var.F = this.F;
+        uu6Var.G = this.G;
+        uu6Var.H = this.H;
+        uu6Var.I = this.I;
+        uu6Var.J = this.J;
+        uu6Var.K = this.K;
+        uu6Var.L = this.L;
+        uu6Var.M = this.M;
+        uu6Var.N = this.N;
+        uu6Var.O = this.O;
+        return uu6Var;
+    }
+
+    public final String g() {
+        if (this.L != null) {
+            uf4.H(wkc.t0);
+            return uf4.L(this.L, null, true, true).getAbsolutePath();
         }
+        if (this.J == null) {
+            return this.C;
+        }
+        uf4.H(wkc.t0);
+        return uf4.L(this.J, null, true, true).getAbsolutePath();
     }
 }

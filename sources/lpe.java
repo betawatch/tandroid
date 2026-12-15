@@ -1,19 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lpe implements fy7 {
-    public static final lpe a = new lpe();
-
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)));
+public abstract class lpe {
+    public static final oz2 a(d03 d03Var) {
+        if (d03Var.get(xl5.c) == null) {
+            d03Var = d03Var.plus(new r16());
+        }
+        return new oz2(d03Var);
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final Object b(ew4 ew4Var, qz2 qz2Var) {
+        d3a d3aVar = new d3a(qz2Var, qz2Var.getContext());
+        return bdf.a(d3aVar, d3aVar, ew4Var);
     }
 }

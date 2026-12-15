@@ -1,16 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class bz9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class bz9 extends gs4 {
-    @Override // gs4, dac
-    public final void g(sr4 sr4Var) {
-        rr4 a = sr4Var.a();
-        a.Q = 0;
-        a.R = 0;
-        a.t = TLObject.FLAG_13;
-        super.g(new sr4(a));
+    public /* synthetic */ bz9(int[] iArr, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = iArr;
+        this.c = runnable;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new bz9(iArr, runnable, b2));
+                break;
+            default:
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+        }
     }
 }

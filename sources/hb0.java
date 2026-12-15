@@ -1,44 +1,97 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class hb0 {
     public final String a;
-    public final long b;
-    public final long c;
+    public final String b;
+    public final String c;
+    public final bc0 d;
+    public final int e;
 
-    public hb0(long j, long j2, String str) {
+    public hb0(String str, String str2, String str3, bc0 bc0Var, int i) {
         this.a = str;
-        this.b = j;
-        this.c = j2;
+        this.b = str2;
+        this.c = str3;
+        this.d = bc0Var;
+        this.e = i;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof hb0) {
-            hb0 hb0Var = (hb0) obj;
-            if (this.a.equals(hb0Var.a) && this.b == hb0Var.b && this.c == hb0Var.c) {
-                return true;
-            }
+        if (!(obj instanceof hb0)) {
+            return false;
         }
-        return false;
+        hb0 hb0Var = (hb0) obj;
+        String str = hb0Var.a;
+        String str2 = this.a;
+        if (str2 == null) {
+            if (str != null) {
+                return false;
+            }
+        } else if (!str2.equals(str)) {
+            return false;
+        }
+        String str3 = hb0Var.b;
+        String str4 = this.b;
+        if (str4 == null) {
+            if (str3 != null) {
+                return false;
+            }
+        } else if (!str4.equals(str3)) {
+            return false;
+        }
+        String str5 = hb0Var.c;
+        String str6 = this.c;
+        if (str6 == null) {
+            if (str5 != null) {
+                return false;
+            }
+        } else if (!str6.equals(str5)) {
+            return false;
+        }
+        bc0 bc0Var = hb0Var.d;
+        bc0 bc0Var2 = this.d;
+        if (bc0Var2 == null) {
+            if (bc0Var != null) {
+                return false;
+            }
+        } else if (!bc0Var2.equals(bc0Var)) {
+            return false;
+        }
+        int i = hb0Var.e;
+        int i2 = this.e;
+        return i2 == 0 ? i == 0 : zs8.c(i2, i);
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        long j = this.b;
-        long j2 = this.c;
-        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
+        String str = this.a;
+        int hashCode = ((str == null ? 0 : str.hashCode()) ^ 1000003) * 1000003;
+        String str2 = this.b;
+        int hashCode2 = (hashCode ^ (str2 == null ? 0 : str2.hashCode())) * 1000003;
+        String str3 = this.c;
+        int hashCode3 = (hashCode2 ^ (str3 == null ? 0 : str3.hashCode())) * 1000003;
+        bc0 bc0Var = this.d;
+        int hashCode4 = (hashCode3 ^ (bc0Var == null ? 0 : bc0Var.hashCode())) * 1000003;
+        int i = this.e;
+        return hashCode4 ^ (i != 0 ? zs8.F(i) : 0);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
+        StringBuilder sb = new StringBuilder("InstallationResponse{uri=");
         sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
+        sb.append(", fid=");
         sb.append(this.b);
-        sb.append(", tokenCreationTimestamp=");
-        return xz6.p(sb, this.c, "}");
+        sb.append(", refreshToken=");
+        sb.append(this.c);
+        sb.append(", authToken=");
+        sb.append(this.d);
+        sb.append(", responseCode=");
+        int i = this.e;
+        sb.append(i != 1 ? i != 2 ? "null" : "BAD_CONFIG" : "OK");
+        sb.append("}");
+        return sb.toString();
     }
 }

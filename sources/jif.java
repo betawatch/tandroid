@@ -1,25 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum jif implements jvd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class jif {
+    public final Long a;
+    public final Long b;
+    public final Long c;
+    public final Long d;
+    public final Long e;
+    public final Long f;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    jif(int i) {
-        this.a = i;
-    }
-
-    @Override // jvd
-    public final int zza() {
-        return this.a;
+    public /* synthetic */ jif(n4f n4fVar) {
+        this.a = n4fVar.a;
+        this.b = n4fVar.b;
+        this.c = n4fVar.c;
+        this.d = n4fVar.d;
+        this.e = n4fVar.e;
+        this.f = n4fVar.f;
     }
 }

@@ -1,345 +1,154 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapShader;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.ComposeShader;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.util.SparseArray;
-import android.view.View;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import org.telegram.messenger.ImageReceiver;
+import android.view.MotionEvent;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pob extends Drawable {
-    public static float v;
-    public static float w;
-    public static long x;
-    public static fta y;
-    public static WeakReference z;
-    public Paint c;
-    public Paint d;
-    public int e;
-    public int f;
-    public ImageReceiver k;
-    public int m;
-    public Integer n;
-    public ewb o;
-    public float p;
-    public static final int[] u = new int[2];
-    public static boolean A = ae6.e(32);
-    public final ArrayList a = new ArrayList();
-    public final HashMap b = new HashMap();
-    public final Bitmap[] g = new Bitmap[3];
-    public final Canvas[] h = new Canvas[3];
-    public final LinearGradient[] i = new LinearGradient[3];
-    public final Matrix[] j = new Matrix[3];
-    public final int[] l = new int[2];
-    public float q = 1.0f;
-    public final SparseArray r = new SparseArray();
-    public boolean s = true;
-    public boolean t = false;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pob implements q8 {
+    public final int a;
+    public final da2 b;
+    public final rxb c;
+    public final ab9 d;
+    public TL_account.TL_birthday e;
+    public mub f;
+    public mub[] g;
+    public mub[] h;
+    public boolean i;
+    public mub j;
+    public final RectF k = new RectF();
+    public final Paint l = new Paint(1);
+    public final e61 m;
 
-    public final void a(Object obj, Paint paint) {
-        this.a.add(obj);
-        this.b.put(obj, new Paint(paint));
+    public pob(int i, da2 da2Var, rxb rxbVar) {
+        this.a = i;
+        this.b = da2Var;
+        this.c = rxbVar;
+        ab9 ab9Var = new ab9(R.raw.cake, bm.M(66.0f), bm.M(66.0f), true, null);
+        this.d = ab9Var;
+        ab9Var.D(false);
+        this.m = new e61(da2Var);
     }
 
-    /* renamed from: b, reason: merged with bridge method [inline-methods] */
-    public final pob clone() {
-        pob pobVar = new pob();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i >= arrayList.size()) {
-                pobVar.e = this.e;
-                pobVar.f = this.f;
-                return pobVar;
-            }
-            pobVar.a.add(arrayList.get(i));
-            Paint paint = (Paint) this.b.get(arrayList.get(i));
-            if (paint != null) {
-                Paint paint2 = new Paint();
-                paint2.setColor(paint.getColor());
-                paint2.setStrokeCap(paint.getStrokeCap());
-                paint2.setStrokeJoin(paint.getStrokeJoin());
-                paint2.setStrokeWidth(paint.getStrokeWidth());
-                paint2.setStyle(paint.getStyle());
-                pobVar.b.put(arrayList.get(i), paint2);
-            }
-            i++;
+    @Override // q8
+    public final void b(Canvas canvas) {
+        int M = bm.M(66.0f);
+        int width = (int) getWidth();
+        int i = (width - M) / 2;
+        int M2 = bm.M(9.0f) + M;
+        ab9 ab9Var = this.d;
+        ab9Var.setBounds(i, bm.M(9.0f), i + M, M2);
+        ab9Var.draw(canvas);
+        mub mubVar = this.f;
+        float f = width;
+        mubVar.c((f - mubVar.j()) / 2.0f, bm.M(15.0f) + M, 1.0f, -1, canvas);
+        int h = (int) (this.f.h() + bm.M(15.0f) + M + bm.M(17.0f));
+        int i2 = 0;
+        for (int i3 = 0; i3 < this.g.length; i3++) {
+            i2 = (int) (Math.max(this.g[i3].j(), this.h[i3].j()) + bm.M(9.0f) + bm.M(9.0f) + i2);
+        }
+        int i4 = (width - i2) / 2;
+        int i5 = 0;
+        int i6 = i4;
+        while (i5 < this.g.length) {
+            float max = Math.max(this.g[i5].j(), this.h[i5].j()) + bm.M(9.0f) + bm.M(9.0f);
+            float f2 = i6;
+            float f3 = (max / 2.0f) + f2;
+            int i7 = (int) (f2 + max);
+            mub mubVar2 = this.g[i5];
+            mubVar2.c(f3 - (mubVar2.j() / 2.0f), h, 0.75f, -1, canvas);
+            mub mubVar3 = this.h[i5];
+            mubVar3.c(f3 - (mubVar3.j() / 2.0f), bm.M(16.0f) + h, 1.0f, -1, canvas);
+            i5++;
+            i6 = i7;
+        }
+        if (this.i) {
+            int M3 = bm.M(38.0f) + h;
+            canvas.save();
+            float j = this.j.j() + bm.M(26.0f);
+            float M4 = bm.M(30.0f);
+            float f4 = M3;
+            RectF rectF = this.k;
+            rectF.set((f - j) / 2.0f, f4, (f + j) / 2.0f, f4 + M4);
+            float a = this.m.a(0.1f);
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            float f5 = M4 / 2.0f;
+            canvas.drawRoundRect(rectF, f5, f5, this.l);
+            this.j.c(bm.M(13.0f) + rectF.left, rectF.centerY(), 1.0f, -1, canvas);
+            canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, boolean z2, int i, long j, float f, float f2, float f3, float f4) {
-        int i2;
-        int i3 = this.m;
-        if (i3 >= 0) {
-            e(i3, this.o, this.p, z2);
-        }
-        float f5 = ((int) f3) / this.e;
-        float f6 = ((int) f4) / this.f;
-        float max = this.s ? Math.max(f5, f6) : Math.min(f5, f6);
-        LinearGradient[] linearGradientArr = this.i;
-        if (linearGradientArr[i] != null) {
-            float f7 = w;
-            if (f7 > 0.0f && A) {
-                if (z2) {
-                    long j2 = j - x;
-                    long j3 = j2 > 64 ? 64L : j2;
-                    if (j3 > 0) {
-                        x = j;
-                        v = xz6.d(j3, f7, 1800.0f, v);
-                        while (true) {
-                            float f8 = v;
-                            float f9 = w * 2.0f;
-                            if (f8 < f9) {
-                                break;
-                            } else {
-                                v = f8 - f9;
-                            }
-                        }
-                    }
-                } else if (y == null || z.get() == this) {
-                    long j4 = j - x;
-                    long j5 = j4 <= 64 ? j4 : 64L;
-                    long j6 = j5 < 0 ? 0L : j5;
-                    x = j;
-                    v = xz6.d(j6, w, 1800.0f, v);
-                    while (true) {
-                        float f10 = v;
-                        float f11 = w;
-                        if (f10 < f11 / 2.0f) {
-                            break;
-                        } else {
-                            v = f10 - f11;
-                        }
-                    }
-                    z = new WeakReference(this);
-                    fta ftaVar = y;
-                    if (ftaVar != null) {
-                        am.r(ftaVar);
-                    }
-                    fta ftaVar2 = new fta((byte) 8);
-                    y = ftaVar2;
-                    am.g3(ftaVar2, ((int) (1000.0f / am.r)) - 1);
+    @Override // q8
+    public final void c() {
+        this.d.N(null);
+    }
+
+    @Override // q8
+    public final void d(RectF rectF) {
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+    }
+
+    @Override // q8
+    public final float f(int i) {
+        return bm.M(4.0f);
+    }
+
+    @Override // q8
+    public final boolean g(float f, float f2, MotionEvent motionEvent) {
+        boolean contains = this.k.contains(motionEvent.getX() - f, motionEvent.getY() - f2);
+        int action = motionEvent.getAction();
+        e61 e61Var = this.m;
+        if (action == 0) {
+            e61Var.c(contains);
+        } else if (motionEvent.getAction() != 2) {
+            if (motionEvent.getAction() == 1) {
+                if (e61Var.i) {
+                    dk.l(this.b.getContext(), fi6.M0(2131751631, null), fi6.M0(2131751630, null), this.e, new kq9(this, (byte) 20), null, true, false, this.c).O2();
                 }
-                ImageReceiver imageReceiver = this.k;
-                if (imageReceiver == null || z2) {
-                    i2 = 0;
-                } else {
-                    View view = imageReceiver.e;
-                    int[] iArr = u;
-                    if (view != null) {
-                        view.getLocationInWindow(iArr);
-                    }
-                    i2 = iArr[0];
-                }
-                int i4 = z2 ? i + 1 : 0;
-                Matrix[] matrixArr = this.j;
-                Matrix matrix = matrixArr[i4];
-                if (matrix != null) {
-                    matrix.reset();
-                    if (z2) {
-                        matrixArr[i4].postTranslate(((-i2) + v) - f, 0.0f);
-                    } else {
-                        matrixArr[i4].postTranslate(((-i2) + v) - f, 0.0f);
-                    }
-                    float f12 = 1.0f / max;
-                    matrixArr[i4].postScale(f12, f12);
-                    linearGradientArr[i4].setLocalMatrix(matrixArr[i4]);
-                    ImageReceiver imageReceiver2 = this.k;
-                    if (imageReceiver2 != null && !z2) {
-                        imageReceiver2.invalidate();
-                    }
-                }
+                e61Var.c(false);
+            } else if (motionEvent.getAction() == 3) {
+                e61Var.c(false);
             }
         }
-        canvas.save();
-        canvas.translate(f, f2);
-        if (!this.s || this.t) {
-            canvas.translate(j10.c(this.e, max, f3, 2.0f), j10.c(this.f, max, f4, 2.0f));
-        }
-        canvas.scale(max, max);
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        for (int i5 = 0; i5 < size; i5++) {
-            Object obj = arrayList.get(i5);
-            if (obj instanceof Matrix) {
-                canvas.save();
-                canvas.concat((Matrix) obj);
-            } else if (obj == null) {
-                canvas.restore();
-            } else {
-                Paint paint = (Paint) this.r.get(i5);
-                if (paint == null) {
-                    paint = this.c;
-                }
-                if (z2) {
-                    paint = this.d;
-                } else if (paint == null) {
-                    paint = (Paint) this.b.get(obj);
-                }
-                int alpha = paint.getAlpha();
-                paint.setAlpha((int) (this.q * alpha));
-                if (obj instanceof Path) {
-                    canvas.drawPath((Path) obj, paint);
-                } else if (obj instanceof Rect) {
-                    canvas.drawRect((Rect) obj, paint);
-                } else if (obj instanceof RectF) {
-                    canvas.drawRect((RectF) obj, paint);
-                } else if (obj instanceof job) {
-                    job jobVar = (job) obj;
-                    canvas.drawLine(jobVar.a, jobVar.b, jobVar.c, jobVar.d, paint);
-                } else if (obj instanceof iob) {
-                    iob iobVar = (iob) obj;
-                    canvas.drawCircle(iobVar.a, iobVar.b, iobVar.c, paint);
-                } else if (obj instanceof kob) {
-                    canvas.drawOval(((kob) obj).a, paint);
-                } else if (obj instanceof mob) {
-                    mob mobVar = (mob) obj;
-                    RectF rectF = mobVar.a;
-                    float f13 = mobVar.b;
-                    canvas.drawRoundRect(rectF, f13, f13, paint);
-                }
-                paint.setAlpha(alpha);
-            }
-        }
-        canvas.restore();
+        return e61Var.i;
     }
 
-    public final void d(int i, ewb ewbVar) {
-        this.m = i;
-        this.o = ewbVar;
+    @Override // q8
+    public final float getHeight() {
+        return bm.M(140.0f) + ((int) this.f.h()) + (this.i ? bm.M(40.0f) : 0);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        c(canvas, false, 0, System.currentTimeMillis(), getBounds().left, getBounds().top, getBounds().width(), getBounds().height());
+    @Override // q8
+    public final float getWidth() {
+        return bm.M(174.0f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r16v1, types: [android.graphics.LinearGradient] */
-    /* JADX WARN: Type inference failed for: r28v1 */
-    /* JADX WARN: Type inference failed for: r28v10 */
-    /* JADX WARN: Type inference failed for: r28v11 */
-    /* JADX WARN: Type inference failed for: r28v12 */
-    /* JADX WARN: Type inference failed for: r28v13 */
-    /* JADX WARN: Type inference failed for: r28v2 */
-    /* JADX WARN: Type inference failed for: r28v3 */
-    /* JADX WARN: Type inference failed for: r28v4 */
-    /* JADX WARN: Type inference failed for: r28v5 */
-    /* JADX WARN: Type inference failed for: r28v6 */
-    /* JADX WARN: Type inference failed for: r28v7 */
-    /* JADX WARN: Type inference failed for: r28v8 */
-    /* JADX WARN: Type inference failed for: r28v9 */
-    public final void e(int i, ewb ewbVar, float f, boolean z2) {
-        BitmapShader bitmapShader;
-        Integer num = this.n;
-        int w0 = num == null ? jwb.w0(i, ewbVar) : num.intValue();
-        this.o = ewbVar;
-        int[] iArr = this.l;
-        if (iArr[z2 ? 1 : 0] != w0) {
-            this.p = f;
-            this.m = i;
-            iArr[z2 ? 1 : 0] = w0;
-            w = am.q.x << 1;
-            boolean z3 = A;
-            HashMap hashMap = this.b;
-            if (!z3) {
-                int o = vo2.o(w0, 70);
-                if (!z2) {
-                    for (Paint paint : hashMap.values()) {
-                        paint.setShader(null);
-                        paint.setColor(o);
-                    }
-                    return;
-                }
-                Paint paint2 = this.d;
-                if (paint2 == null) {
-                    paint2 = new Paint(1);
-                    this.d = paint2;
-                }
-                paint2.setShader(null);
-                this.d.setColor(o);
-                return;
-            }
-            float M = am.M(180.0f) / w;
-            int argb = Color.argb((int) ((Color.alpha(w0) / 2) * this.p), Color.red(w0), Color.green(w0), Color.blue(w0));
-            float f2 = (1.0f - M) / 2.0f;
-            float f3 = M / 2.0f;
-            Shader.TileMode tileMode = Shader.TileMode.REPEAT;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, w, 0.0f, new int[]{0, 0, argb, 0, 0}, new float[]{0.0f, f2 - f3, f2, f3 + f2, 1.0f}, tileMode);
-            LinearGradient[] linearGradientArr = this.i;
-            linearGradientArr[z2 ? 1 : 0] = linearGradient;
-            if (Build.VERSION.SDK_INT >= 28) {
-                bitmapShader = new LinearGradient(0.0f, 0.0f, w, 0.0f, new int[]{argb, argb}, (float[]) null, tileMode);
-            } else {
-                Bitmap[] bitmapArr = this.g;
-                Bitmap bitmap = bitmapArr[z2 ? 1 : 0];
-                Canvas[] canvasArr = this.h;
-                if (bitmap == null) {
-                    bitmapArr[z2 ? 1 : 0] = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-                    canvasArr[z2 ? 1 : 0] = new Canvas(bitmapArr[z2 ? 1 : 0]);
-                }
-                canvasArr[z2 ? 1 : 0].drawColor(argb);
-                bitmapShader = new BitmapShader(bitmapArr[z2 ? 1 : 0], tileMode, tileMode);
-            }
-            Matrix matrix = new Matrix();
-            this.j[z2 ? 1 : 0] = matrix;
-            linearGradientArr[z2 ? 1 : 0].setLocalMatrix(matrix);
-            if (!z2) {
-                Iterator it = hashMap.values().iterator();
-                while (it.hasNext()) {
-                    ((Paint) it.next()).setShader(new ComposeShader(linearGradientArr[z2 ? 1 : 0], bitmapShader, PorterDuff.Mode.ADD));
-                }
-            } else {
-                Paint paint3 = this.d;
-                if (paint3 == null) {
-                    paint3 = new Paint(1);
-                    this.d = paint3;
-                }
-                paint3.setShader(new ComposeShader(linearGradientArr[z2 ? 1 : 0], bitmapShader, PorterDuff.Mode.ADD));
-            }
-        }
+    @Override // q8
+    public final void h() {
+        this.d.N(this.b);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return this.e;
+    @Override // q8
+    public final boolean i() {
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return this.f;
+    @Override // q8
+    public final int j() {
+        return bm.M(8.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // q8
+    public final void k(Canvas canvas, RectF rectF, Paint paint, Paint paint2) {
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), paint);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.q = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // q8
+    public final void e(Canvas canvas) {
     }
 }

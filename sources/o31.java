@@ -7,60 +7,60 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class o31 implements dc9 {
+public final class o31 implements fd9 {
     public final /* synthetic */ p31 a;
 
     public o31(p31 p31Var) {
         this.a = p31Var;
     }
 
-    @Override // dc9
-    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
+    @Override // fd9
+    public final void m(View view, ud9 ud9Var, boolean z, boolean z2) {
         p31 p31Var = this.a;
         e eVar = p31Var.f;
         if (p31Var.e == null) {
             return;
         }
-        boolean z3 = (eVar instanceof hw1) && ((hw1) eVar).a() == djc.h(eVar.getCurrentAccount()).e();
+        boolean z3 = (eVar instanceof gw1) && ((gw1) eVar).a() == wkc.h(eVar.getCurrentAccount()).e();
         int i = 0;
         for (int i2 = 0; i2 < p31Var.e.size(); i2++) {
             int keyAt = p31Var.e.keyAt(i2);
             TLRPC.Message message = new TLRPC.Message();
             message.dialog_id = eVar.getUserConfig().e();
             message.id = keyAt;
-            ca7 ca7Var = new ca7(eVar.getCurrentAccount(), message, false, false);
+            xa7 xa7Var = new xa7(eVar.getCurrentAccount(), message, false, false);
             ArrayList arrayList = new ArrayList();
-            arrayList.add(sc9Var);
-            eVar.getSendMessagesHelper().r0(ca7Var, arrayList, sc9Var, false, false, p31Var.f, null);
+            arrayList.add(ud9Var);
+            eVar.getSendMessagesHelper().r0(xa7Var, arrayList, ud9Var, false, false, p31Var.f, null);
             i = message.id;
         }
         p31Var.j();
         e41.e();
-        am.g3(new n31(this, sc9Var, !z3, eVar.getCurrentAccount(), i), 300L);
+        bm.g3(new n31(this, ud9Var, !z3, eVar.getCurrentAccount(), i), 300L);
     }
 
-    @Override // dc9
+    @Override // fd9
     public final boolean n() {
         return true;
     }
 
-    @Override // dc9
+    @Override // fd9
     public final boolean o() {
         return false;
     }
 
-    @Override // dc9
-    public final boolean y() {
+    @Override // fd9
+    public final boolean x() {
         return false;
     }
 
-    @Override // dc9
-    public final void t() {
+    @Override // fd9
+    public final void v() {
     }
 
-    @Override // dc9
-    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // fd9
+    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

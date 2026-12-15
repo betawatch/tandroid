@@ -1,43 +1,40 @@
 // default package
 
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tt2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ConferenceCall b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ TLObject d;
-    public final /* synthetic */ TLRPC.TL_error e;
+public final class tt2 implements fha {
+    public final fha a;
+    public final wu5 b;
 
-    public /* synthetic */ tt2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = conferenceCall;
-        this.c = j;
-        this.d = tLObject;
-        this.e = tL_error;
+    public tt2(fha fhaVar, List list) {
+        this.a = fhaVar;
+        this.b = wu5.q(list);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.e;
-        TLObject tLObject = this.d;
-        long j = this.c;
-        ConferenceCall conferenceCall = this.b;
-        switch (b) {
-            case 0:
-                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
-                break;
-            case 1:
-                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
-                break;
-            default:
-                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
-                break;
-        }
+    @Override // fha
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    @Override // fha
+    public final long g() {
+        return this.a.g();
+    }
+
+    @Override // fha
+    public final boolean u(nh6 nh6Var) {
+        return this.a.u(nh6Var);
+    }
+
+    @Override // fha
+    public final long v() {
+        return this.a.v();
+    }
+
+    @Override // fha
+    public final void w(long j) {
+        this.a.w(j);
     }
 }

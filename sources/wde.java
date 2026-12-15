@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wde implements fy7 {
-    public static final wde a = new wde();
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class wde implements IInterface {
+    public final IBinder a;
+
+    public wde(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
         }
-        throw null;
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

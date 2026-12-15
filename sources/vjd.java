@@ -1,55 +1,107 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
-import java.io.IOException;
+import java.io.FileDescriptor;
+import java.io.PrintWriter;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vjd implements Continuation, rd6, ss2, bve {
-    public static final /* synthetic */ vjd b = new vjd(0);
-    public final /* synthetic */ byte a;
+public final class vjd extends Fragment implements t96 {
+    public static final WeakHashMap b = new WeakHashMap();
+    public final gn8 a = new gn8();
 
-    public /* synthetic */ vjd(byte b2) {
-        this.a = b2;
+    @Override // t96
+    public final void a(String str, p96 p96Var) {
+        this.a.a(str, p96Var);
     }
 
-    @Override // bve
-    public final byte[] a(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+    @Override // t96
+    public final p96 b(Class cls, String str) {
+        return (p96) cls.cast(((Map) this.a.b).get(str));
     }
 
-    @Override // rd6
-    public final void c(Object obj) {
-        ((u55) obj).getClass();
-    }
-
-    @Override // ss2
-    public final Object d0(ao2 ao2Var) {
-        switch (this.a) {
-            case 2:
-                synchronized (mrf.class) {
-                    mrf.a(new xpf());
-                }
-                return new rje();
-            default:
-                return new jra((Context) ao2Var.a(Context.class));
+    @Override // android.app.Fragment
+    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
+        super.dump(str, fileDescriptor, printWriter, strArr);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).dump(str, fileDescriptor, printWriter, strArr);
         }
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        if (task.isSuccessful()) {
-            return (Bundle) task.getResult();
+    @Override // t96
+    public final Activity e() {
+        return getActivity();
+    }
+
+    @Override // android.app.Fragment
+    public final void onActivityResult(int i, int i2, Intent intent) {
+        super.onActivityResult(i, i2, intent);
+        Iterator it = ((Map) this.a.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onActivityResult(i, i2, intent);
         }
-        if (Log.isLoggable("Rpc", 3)) {
-            Log.d("Rpc", "Error making request: ".concat(String.valueOf(task.getException())));
+    }
+
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a.b(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onDestroy() {
+        super.onDestroy();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 5;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onDestroy();
         }
-        throw new IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 3;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onResume();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        this.a.c(bundle);
+    }
+
+    @Override // android.app.Fragment
+    public final void onStart() {
+        super.onStart();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 2;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onStart();
+        }
+    }
+
+    @Override // android.app.Fragment
+    public final void onStop() {
+        super.onStop();
+        gn8 gn8Var = this.a;
+        gn8Var.a = (byte) 4;
+        Iterator it = ((Map) gn8Var.b).values().iterator();
+        while (it.hasNext()) {
+            ((p96) it.next()).onStop();
+        }
     }
 }

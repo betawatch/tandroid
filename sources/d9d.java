@@ -1,96 +1,20 @@
 // default package
 
-import android.os.SystemClock;
-import java.nio.charset.StandardCharsets;
-import org.json.JSONObject;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class d9d {
-    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public boolean j;
-    public int l;
-    public long f = -4611686018427387904L;
-    public long g = -4611686018427387904L;
-    public long h = -4611686018427387904L;
-    public final long[] k = new long[10];
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d9d implements RequestTimeDelegate {
+    public final /* synthetic */ f9d a;
+    public final /* synthetic */ e9d b;
 
-    public d9d(JSONObject jSONObject) {
-        boolean z = false;
-        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
-        this.a = z2;
-        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
-        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
-            z = true;
-        }
-        this.c = z;
+    public /* synthetic */ d9d(f9d f9dVar, e9d e9dVar) {
+        this.a = f9dVar;
+        this.b = e9dVar;
     }
 
-    public final synchronized boolean a(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z) {
-            long[] jArr = this.k;
-            int i = this.l;
-            if (elapsedRealtime - jArr[i] >= 1000) {
-                jArr[i] = elapsedRealtime;
-                this.l = (i + 1) % jArr.length;
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean b(long j) {
-        return this.e < this.d && j - this.f <= 10000;
-    }
-
-    public final synchronized boolean c(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z || !b(elapsedRealtime)) {
-            return false;
-        }
-        this.e = this.d;
-        return true;
-    }
-
-    public final synchronized boolean d(String str, boolean z, boolean z2) {
-        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z2 && b(elapsedRealtime)) {
-            this.e = this.d;
-            this.h = -4611686018427387904L;
-            this.j = true;
-        } else {
-            if (!this.b || z || elapsedRealtime - this.g < 1000) {
-                return false;
-            }
-            this.g = elapsedRealtime;
-        }
-        this.i = true;
-        return true;
-    }
-
-    public final synchronized boolean e(String str, boolean z) {
-        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (b(elapsedRealtime)) {
-            this.e = this.d;
-        } else if (elapsedRealtime - this.h > 10000) {
-            return false;
-        }
-        this.h = -4611686018427387904L;
-        this.j = true;
-        this.i = true;
-        return true;
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        bm.f3(new ffb((Object) this.a, (Object) this.b, j, (byte) 15));
     }
 }

@@ -1,104 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.ViewGroup;
-import java.util.HashSet;
+import java.io.ByteArrayInputStream;
+import java.io.Closeable;
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URLDecoder;
+import java.nio.charset.Charset;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public class yq7 extends wz0 implements bwb {
-    public rhc O1;
-    public final ViewGroup P1;
-    public final Paint Q1;
-    public float R1;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class yq7 {
+    public static final Logger d;
+    public volatile ServerSocket a;
+    public Thread b;
+    public jj2 c;
 
-    public yq7(Context context, ViewGroup viewGroup, ewb ewbVar) {
-        super(context, null, true, false, ewbVar);
-        this.Q1 = new Paint();
-        this.q1 = 0.1f;
-        this.P1 = viewGroup;
-        ye9 ye9Var = this.j1;
-        int i = this.s0;
-        ye9Var.setPadding(i, 0, i, 0);
-        updateColors();
-        this.O1.O(false);
+    static {
+        Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
+        Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
+        Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
+        d = Logger.getLogger(yq7.class.getName());
     }
 
-    @Override // wz0
-    public final xe9 B0(ye9 ye9Var) {
-        rhc rhcVar = new rhc(ye9Var, getContext(), this.a, 0, true, new qx4((Object) this, (byte) 22), this.H0);
-        this.O1 = rhcVar;
-        return rhcVar;
-    }
-
-    @Override // wz0
-    public void J0(float f) {
-        this.R1 = f;
-        if (this.E != null) {
-            this.E.setTranslationY(Math.max((this.b.getY() + f) + this.r0, this.E.getHeight() + (am.M(56.0f) + am.m)) - this.E.getBottom());
+    public static String a(String str) {
+        try {
+            return URLDecoder.decode(str, "UTF8");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.WARNING, "Encoding not supported, ignored", (Throwable) e);
+            return null;
         }
     }
 
-    @Override // vy0
-    public final void T(Canvas canvas) {
-        float width;
-        float f;
-        my0 my0Var = this.c;
-        float height = my0Var.getHeight();
-        float max = Math.max(height - am.n, this.b.getY() + this.R1 + this.r0);
-        if (max >= height) {
-            return;
+    public static wq7 b(int i, String str, String str2) {
+        byte[] bArr;
+        rq7 rq7Var = new rq7(str);
+        if (str2 == null) {
+            return new wq7(i, str, new ByteArrayInputStream(new byte[0]), 0L);
         }
-        if (this.b.getWidth() < my0Var.getWidth()) {
-            f = this.b.getX() + this.s0;
-            width = (this.b.getX() + this.b.getWidth()) - this.s0;
-        } else {
-            width = my0Var.getWidth();
-            f = 0.0f;
+        String str3 = rq7Var.b;
+        try {
+            if (!Charset.forName(str3 == null ? "US-ASCII" : str3).newEncoder().canEncode(str2) && str3 == null) {
+                rq7Var = new rq7(str + "; charset=UTF-8");
+            }
+            String str4 = rq7Var.b;
+            bArr = str2.getBytes(str4 != null ? str4 : "US-ASCII");
+        } catch (UnsupportedEncodingException e) {
+            d.log(Level.SEVERE, "encoding problem, responding nothing", (Throwable) e);
+            bArr = new byte[0];
         }
-        canvas.drawRect(f, max, width, height, this.Q1);
+        return new wq7(i, rq7Var.a, new ByteArrayInputStream(bArr), bArr.length);
     }
 
-    public int T0() {
-        return jwb.w0(jwb.a7, this.H0);
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.a7));
-    }
-
-    @Override // vy0, android.app.Dialog
-    public void show() {
-        if (getWindow() != null) {
-            am.T(getWindow());
-        }
-        super.show();
-        int T0 = T0();
-        t0(T0);
-        am.l3(this, am.B(T0) > 0.721f);
-        if (getWindow() != null) {
-            getWindow().getDecorView().requestApplyInsets();
+    public static final void c(Object obj) {
+        if (obj != null) {
+            try {
+                if (obj instanceof Closeable) {
+                    ((Closeable) obj).close();
+                } else if (obj instanceof Socket) {
+                    ((Socket) obj).close();
+                } else {
+                    if (!(obj instanceof ServerSocket)) {
+                        throw new IllegalArgumentException("Unknown object to close");
+                    }
+                    ((ServerSocket) obj).close();
+                }
+            } catch (IOException e) {
+                d.log(Level.SEVERE, "Could not close", (Throwable) e);
+            }
         }
     }
 
-    @Override // vy0
-    public final void t0(int i) {
-        super.t0(i);
-        am.r3(this, 0, false, null);
+    public static boolean f(wq7 wq7Var) {
+        String str = wq7Var.b;
+        if (str != null) {
+            return str.toLowerCase().contains("text/") || str.toLowerCase().contains("/json");
+        }
+        return false;
     }
 
-    @Override // bwb
-    public final void updateColors() {
-        int T0 = T0();
-        this.Q1.setColor(T0);
-        o0(T0);
-        G(T0);
-        ViewGroup viewGroup = this.P1;
-        if (viewGroup != null) {
-            viewGroup.invalidate();
+    public abstract wq7 d(uq7 uq7Var);
+
+    public final void e() {
+        this.a = new ServerSocket();
+        this.a.setReuseAddress(true);
+        q6 q6Var = new q6(this);
+        Thread thread = new Thread(q6Var);
+        this.b = thread;
+        thread.setDaemon(true);
+        this.b.setName("NanoHttpd Main Listener");
+        this.b.start();
+        while (!q6Var.b && ((IOException) q6Var.c) == null) {
+            try {
+                Thread.sleep(10L);
+            } catch (Throwable unused) {
+            }
+        }
+        IOException iOException = (IOException) q6Var.c;
+        if (iOException != null) {
+            throw iOException;
         }
     }
 }

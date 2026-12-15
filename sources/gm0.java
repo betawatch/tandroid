@@ -8,13 +8,13 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class gm0 {
-    public dr3 a;
+    public rr3 a;
     public final boolean b;
     public final View c;
-    public final k91 d;
+    public final n91 d;
     public Bitmap[] e;
     public Bitmap[] f;
     public Bitmap[] g;
@@ -31,19 +31,19 @@ public final class gm0 {
     public boolean t;
     public float u;
     public final Paint x;
-    public final ewb y;
+    public final rxb y;
     public boolean l = true;
     public boolean p = true;
     public fm0 v = new fm0(this);
     public final Paint w = new Paint(2);
 
-    public gm0(View view, k91 k91Var, ewb ewbVar) {
+    public gm0(View view, n91 n91Var, rxb rxbVar) {
         Paint paint = new Paint();
         this.x = paint;
         this.b = true;
         this.c = view;
-        this.d = k91Var;
-        this.y = ewbVar;
+        this.d = n91Var;
+        this.y = rxbVar;
         paint.setColor(-16777216);
     }
 
@@ -61,27 +61,27 @@ public final class gm0 {
         this.v.a = true;
         this.v = new fm0(this);
         for (int i = 0; i < 2; i++) {
-            k91 k91Var = this.d;
-            int measuredHeight = k91Var.getMeasuredHeight();
-            int measuredWidth = k91Var.getMeasuredWidth();
-            int M = am.M(200.0f) + am.m;
+            n91 n91Var = this.d;
+            int measuredHeight = n91Var.getMeasuredHeight();
+            int measuredWidth = n91Var.getMeasuredWidth();
+            int M = bm.M(200.0f) + bm.m;
             this.s = M;
             if (i != 0) {
                 M = measuredHeight;
             }
             Bitmap bitmap = bitmapArr[i];
-            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != k91Var.getMeasuredWidth()) {
-                dr3 dr3Var = this.a;
-                if (dr3Var != null) {
-                    dr3Var.cleanupQueue();
+            if (bitmap == null || bitmap.getHeight() != M || bitmapArr[i].getWidth() != n91Var.getMeasuredWidth()) {
+                rr3 rr3Var = this.a;
+                if (rr3Var != null) {
+                    rr3Var.cleanupQueue();
                 }
                 Bitmap[] bitmapArr2 = this.e;
                 int i2 = (int) (measuredWidth / 15.0f);
                 Bitmap.Config config = Bitmap.Config.ARGB_8888;
                 bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                ewb ewbVar = this.y;
+                rxb rxbVar = this.y;
                 if (i == 1) {
-                    this.e[i].eraseColor(jwb.w0(jwb.d6, ewbVar));
+                    this.e[i].eraseColor(vxb.u0(vxb.X5, rxbVar));
                 }
                 this.j[i] = new Canvas(this.e[i]);
                 if (i == 0) {
@@ -95,7 +95,7 @@ public final class gm0 {
                 View view = this.c;
                 Drawable background = view.getBackground();
                 if (background == null) {
-                    background = ewbVar instanceof fw1 ? ((fw1) ewbVar).m() : jwb.s0();
+                    background = rxbVar instanceof ew1 ? ((ew1) rxbVar).m() : vxb.q0();
                 }
                 view.setTag(67108867, Integer.valueOf(i));
                 if (i == 0) {
@@ -113,9 +113,9 @@ public final class gm0 {
                 this.j[i].restore();
                 Utilities.stackBlurBitmap(this.e[i], 15);
                 Paint paint = this.w;
-                paint.setAlpha(ru7.d4);
+                paint.setAlpha(ov7.d4);
                 if (i == 1) {
-                    this.g[i].eraseColor(jwb.w0(jwb.d6, ewbVar));
+                    this.g[i].eraseColor(vxb.u0(vxb.X5, rxbVar));
                 }
                 this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }

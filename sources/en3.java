@@ -1,16 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_bots;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class en3 {
-    public zf9 a;
-    public zf9 b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+    public final int a;
+    public final an3 b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public long f;
+    public String g;
+    public final ArrayList h = new ArrayList();
+    public boolean i = false;
 
-    public final String toString() {
-        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
+    public en3(int i, an3 an3Var) {
+        this.a = i;
+        this.b = an3Var;
+    }
+
+    public final void a() {
+        if (this.c || this.e) {
+            return;
+        }
+        this.c = true;
+        boolean z = this.d;
+        int i = this.a;
+        if (!z) {
+            dn3 dn3Var = new dn3(this, (byte) 0);
+            wl7 a0 = wl7.a0(i);
+            a0.a.b(new g33(this, a0, dn3Var, (byte) 4));
+            return;
+        }
+        TL_bots.getPopularAppBots getpopularappbots = new TL_bots.getPopularAppBots();
+        getpopularappbots.limit = 20;
+        String str = this.g;
+        if (str == null) {
+            str = "";
+        }
+        getpopularappbots.offset = str;
+        ConnectionsManager.getInstance(i).sendRequest(getpopularappbots, new tf(this, (byte) 18));
     }
 }

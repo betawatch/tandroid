@@ -1,110 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.LaunchActivity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class kpb extends ViewGroup {
-    public final LaunchActivity a;
-    public final Rect b;
-    public View c;
-    public int d;
-    public int e;
-    public boolean f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public class kpb extends oi3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    public kpb(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.b = new Rect();
-        this.a = launchActivity;
-        setWillNotDraw(false);
+    @Override // oi3
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog != null) {
+            return alertDialog;
+        }
+        this.s0 = false;
+        AlertDialog alertDialog2 = this.D0;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Context n = n();
+        z6f.h(n);
+        AlertDialog create = new AlertDialog.Builder(n).create();
+        this.D0 = create;
+        return create;
     }
 
-    public final void a(View view, Rect rect) {
-        View view2 = this.c;
-        if (view2 != null && view2 != view) {
-            removeView(view2);
-        }
-        this.c = view;
-        Rect rect2 = this.b;
-        if (rect != null) {
-            rect2.set(rect);
-        } else {
-            rect2.setEmpty();
-        }
-        if (view != null && view.getParent() != this) {
-            am.E2(view);
-            addView(view);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null || !this.f) {
-            return;
-        }
-        canvas.drawColor(-16777216);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.c == null) {
-            return;
-        }
-        if (!this.f) {
-            Rect rect = this.b;
-            if (!rect.isEmpty()) {
-                this.c.layout(rect.left, rect.top, rect.right, rect.bottom);
-                return;
-            }
-        }
-        this.c.layout(0, 0, i3 - i, i4 - i2);
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onMeasure(int i, int i2) {
-        boolean z;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        if (!am.I1(this.a)) {
-            this.d = size;
-            this.e = size2;
-        } else if (size < this.d || size2 < this.e) {
-            z = true;
-            this.f = z;
-            setMeasuredDimension(size, size2);
-            if (this.c == null) {
-                boolean z2 = this.f;
-                Rect rect = this.b;
-                boolean z3 = z2 || rect.isEmpty();
-                View view = this.c;
-                if (!z3) {
-                    size = rect.width();
-                }
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
-                if (!z3) {
-                    size2 = rect.height();
-                }
-                view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                return;
-            }
-            return;
-        }
-        z = false;
-        this.f = z;
-        setMeasuredDimension(size, size2);
-        if (this.c == null) {
+    @Override // oi3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 }

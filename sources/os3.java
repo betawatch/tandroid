@@ -1,162 +1,39 @@
 // default package
 
-import android.app.Activity;
-import android.net.Uri;
-import android.os.Build;
-import android.view.ViewPropertyAnimator;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class os3 extends ImageView {
-    public int a;
-    public FrameLayout b;
-    public boolean c;
-    public boolean d;
-    public boolean e;
-    public bk2 f;
-    public kib h;
-    public ns3 n;
-    public kgb r;
-    public ls3 s;
-    public Uri w;
-    public boolean x;
-    public boolean y;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class os3 extends vh0 {
+    public ts3 d;
 
-    public final void a() {
-        kib kibVar = this.h;
-        int i = Build.VERSION.SDK_INT;
-        if ((i <= 28 || o21.b) && getContext().checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != 0) {
-            Activity X = am.X(getContext());
-            if (X != null) {
-                X.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, ru7.x1);
-                return;
-            }
-            return;
-        }
-        if (this.c || this.r == null) {
-            return;
-        }
-        if (this.w != null) {
-            if (i >= 30) {
-                getContext().getContentResolver().delete(this.w, null);
-                this.w = null;
-            } else if (i < 29) {
-                try {
-                    new File(this.w.toString()).delete();
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                }
-                this.w = null;
-            }
-        }
-        this.c = true;
-        ns3 ns3Var = this.n;
-        if (ns3Var != null) {
-            ns3Var.a();
-            this.n = null;
-        }
-        ls3 ls3Var = this.s;
-        if (ls3Var != null) {
-            ls3Var.a(true);
-            this.s = null;
-        }
-        if (kibVar != null) {
-            this.e = true;
-            kibVar.a(new is3(this, (byte) 0));
-        }
-        d();
-        if (kibVar == null) {
-            b();
-        }
+    @Override // vh0
+    public final fg9 a() {
+        ts3 ts3Var = new ts3(wkc.t0, this.a);
+        this.d = ts3Var;
+        ts3Var.r = this;
+        return ts3Var;
     }
 
-    public final void b() {
-        kgb kgbVar;
-        if (!this.e || (kgbVar = this.r) == null) {
-            return;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        ts3 ts3Var = this.d;
+        Context context = getContext();
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ArrayList arrayList = ts3Var.f;
+        vs3 vs3Var = new vs3(context, ts3Var.c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            vs3Var.a((us3) arrayList.get(i4));
+            vs3Var.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(measuredHeight, TLObject.FLAG_31));
+            ((us3) arrayList.get(i4)).e = i3;
+            i3 += vs3Var.getMeasuredHeight();
         }
-        byte b = 0;
-        this.e = false;
-        byte b2 = 1;
-        if (kgbVar.D()) {
-            this.d = true;
-            ns3 ns3Var = new ns3(getContext());
-            this.n = ns3Var;
-            ns3Var.setOnCancelListener(new is3(this, (byte) 1));
-            this.b.addView(this.n);
-            File t0 = am.t0(false);
-            this.s = new ls3(this.a, this.r, t0, new js3(this, t0, b), new ks3(this, (byte) 0), new is3(this, (byte) 2));
-        } else {
-            this.d = false;
-            File r0 = am.r0("png", false);
-            if (r0 == null) {
-                this.n.b(R.raw.error, 3500, jh6.N0("UnknownError"));
-                this.c = false;
-                d();
-                return;
-            }
-            Utilities.i.b(new js3(this, r0, b2));
-        }
-        d();
-    }
-
-    public final void c(String str) {
-        ns3 ns3Var = this.n;
-        if (ns3Var != null) {
-            ns3Var.a();
-            this.n = null;
-        }
-        ns3 ns3Var2 = new ns3(getContext());
-        this.n = ns3Var2;
-        ns3Var2.b(R.raw.error, 3500, str);
-        this.b.addView(this.n);
-    }
-
-    public final void d() {
-        boolean z = this.x;
-        boolean z2 = this.c;
-        boolean z3 = false;
-        if (z != (z2 && !this.d)) {
-            boolean z4 = z2 && !this.d;
-            this.x = z4;
-            if (z4) {
-                am.P3(this, this.f);
-            } else {
-                am.O3(this, R.drawable.media_download);
-            }
-        }
-        if (this.y != (this.c && this.d)) {
-            clearAnimation();
-            ViewPropertyAnimator animate = animate();
-            if (this.c && this.d) {
-                z3 = true;
-            }
-            this.y = z3;
-            animate.alpha(z3 ? 0.4f : 1.0f).start();
-        }
-    }
-
-    public void setEntry(kgb kgbVar) {
-        this.w = null;
-        this.r = kgbVar;
-        ls3 ls3Var = this.s;
-        if (ls3Var != null) {
-            ls3Var.a(true);
-            this.s = null;
-        }
-        ns3 ns3Var = this.n;
-        if (ns3Var != null) {
-            ns3Var.a();
-            this.n = null;
-        }
-        if (kgbVar == null) {
-            this.c = false;
-            d();
-        }
+        ts3Var.n = i3;
     }
 }

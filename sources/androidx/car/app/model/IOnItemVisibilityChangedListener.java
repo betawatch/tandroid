@@ -6,18 +6,18 @@ import android.os.IInterface;
 import android.os.Parcel;
 import androidx.car.app.IOnDoneCallback;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public interface IOnItemVisibilityChangedListener extends IInterface {
     public static final String DESCRIPTOR = "androidx$car$app$model$IOnItemVisibilityChangedListener".replace('$', '.');
 
     void onItemVisibilityChanged(int i, int i2, IOnDoneCallback iOnDoneCallback);
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public static abstract class Stub extends Binder implements IOnItemVisibilityChangedListener {
         static final int TRANSACTION_onItemVisibilityChanged = 2;
 
-        /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+        /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
         private static class Proxy implements IOnItemVisibilityChangedListener {
             private IBinder mRemote;
 
@@ -84,7 +84,7 @@ public interface IOnItemVisibilityChangedListener extends IInterface {
         }
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public static class Default implements IOnItemVisibilityChangedListener {
         @Override // android.os.IInterface
         public IBinder asBinder() {

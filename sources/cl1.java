@@ -1,67 +1,114 @@
 // default package
 
-import j$.util.Objects;
+import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class cl1 implements al1 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final m46 d;
+public final class cl1 extends c8a {
+    public final i21 g;
+    public final /* synthetic */ AtomicReferenceArray h;
 
-    public cl1(long j, long j2, boolean z, m46 m46Var) {
-        g5f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
-        this.a = j;
-        this.b = j2;
-        this.c = z;
-        this.d = m46Var;
+    public cl1(long j, cl1 cl1Var, i21 i21Var, int i) {
+        super(j, cl1Var, i);
+        this.g = i21Var;
+        this.h = new AtomicReferenceArray(k21.b << 1);
     }
 
-    @Override // il7
-    public final sr4 a() {
-        return null;
+    @Override // c8a
+    public final int g() {
+        return k21.b;
     }
 
-    @Override // il7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0042, code lost:
+    
+        n(r5, null);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x0045, code lost:
+    
+        if (r0 == false) goto L57;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0047, code lost:
+    
+        r2.getClass();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x004a, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:?, code lost:
+    
+        return;
+     */
+    @Override // c8a
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(int i, d03 d03Var) {
+        int i2 = k21.b;
+        boolean z = i >= i2;
+        if (z) {
+            i -= i2;
         }
-        if (obj == null || cl1.class != obj.getClass()) {
-            return false;
+        this.h.get(i << 1);
+        while (true) {
+            Object l = l(i);
+            boolean z2 = l instanceof ryc;
+            i21 i21Var = this.g;
+            if (z2 || (l instanceof syc)) {
+                if (k(i, l, z ? k21.j : k21.k)) {
+                    n(i, null);
+                    m(i, !z);
+                    if (z) {
+                        i21Var.getClass();
+                        return;
+                    }
+                    return;
+                }
+            } else {
+                if (l == k21.j || l == k21.k) {
+                    break;
+                }
+                if (l != k21.g && l != k21.f) {
+                    if (l == k21.i || l == k21.d || l == k21.l) {
+                        return;
+                    }
+                    e95.j(l, "unexpected state: ");
+                    return;
+                }
+            }
         }
-        cl1 cl1Var = (cl1) obj;
-        return this.a == cl1Var.a && this.b == cl1Var.b && this.c == cl1Var.c && Objects.equals(this.d, cl1Var.d);
     }
 
-    public final int hashCode() {
-        int b = (((z1f.b(this.b) + ((z1f.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        m46 m46Var = this.d;
-        return b + (m46Var != null ? m46Var.hashCode() : 0);
+    public final boolean k(int i, Object obj, Object obj2) {
+        AtomicReferenceArray atomicReferenceArray;
+        int i2 = (i << 1) + 1;
+        do {
+            atomicReferenceArray = this.h;
+            if (atomicReferenceArray.compareAndSet(i2, obj, obj2)) {
+                return true;
+            }
+        } while (atomicReferenceArray.get(i2) == obj);
+        return false;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Chapter: startTimeMs=");
-        long j = this.a;
-        sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
-        long j2 = this.b;
-        String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : xz6.n(j2, ", endTimeMs="));
-        sb.append(this.c ? ", hidden" : "");
-        m46 m46Var = this.d;
-        if (m46Var != null) {
-            str = ", title=" + m46Var;
+    public final Object l(int i) {
+        return this.h.get((i << 1) + 1);
+    }
+
+    public final void m(int i, boolean z) {
+        if (z) {
+            i21 i21Var = this.g;
+            i21Var.getClass();
+            i21Var.F((this.d * k21.b) + i);
         }
-        sb.append(str);
-        return sb.toString();
+        i();
     }
 
-    @Override // il7
-    public final void b(sy6 sy6Var) {
+    public final void n(int i, Object obj) {
+        this.h.set(i << 1, obj);
+    }
+
+    public final void o(int i, vk9 vk9Var) {
+        this.h.set((i << 1) + 1, vk9Var);
     }
 }

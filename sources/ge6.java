@@ -1,274 +1,330 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
+import android.content.res.TypedArray;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.Handler;
+import android.util.AttributeSet;
+import android.util.Log;
 import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.widget.AdapterView;
+import android.widget.ListAdapter;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ge6 extends FrameLayout implements bwb {
-    public final /* synthetic */ ie6 E;
-    public final mi0 a;
-    public final SpannableStringBuilder b;
-    public final pi2 c;
-    public final TextView d;
-    public final pi2 e;
-    public final TextView f;
-    public final l6a h;
-    public final ee6 n;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class ge6 implements vta {
+    public static final Method Q;
+    public static final Method R;
+    public static final Method S;
+    public p73 E;
+    public View F;
+    public AdapterView.OnItemClickListener G;
+    public final Handler L;
+    public Rect N;
+    public boolean O;
+    public final nq P;
+    public final Context a;
+    public ListAdapter b;
+    public su3 c;
+    public int f;
+    public int h;
     public boolean r;
-    public float s;
-    public ValueAnimator w;
-    public float x;
-    public ValueAnimator y;
+    public boolean s;
+    public boolean w;
+    public final int d = -2;
+    public int e = -2;
+    public final short n = 1002;
+    public int x = 0;
+    public final int y = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public final ee6 H = new ee6(this, 1);
+    public final i44 I = new i44(this, 3);
+    public final fe6 J = new fe6(this);
+    public final ee6 K = new ee6(this, 0);
+    public final Rect M = new Rect();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public ge6(ie6 ie6Var, Context context) {
-        super(context);
-        this.E = ie6Var;
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setGravity(jh6.a0 ? 5 : 3);
-        linearLayout.setImportantForAccessibility(4);
-        TextView textView = new TextView(context);
-        boolean z = true;
-        ku2.s(textView, 1, 15.0f);
-        int i = jwb.L6;
-        hxb.X(textView, i, null);
-        textView.setGravity(jh6.a0 ? 5 : 3);
-        textView.setText(jh6.N0("LiteBatteryTitle"));
-        linearLayout.addView(textView, b1f.r(-2, -2, 16));
-        pi2 pi2Var = new pi2(context, z, false, 0 == true ? 1 : 0);
-        pi2Var.w = jwb.b0(am.M(4.0f), jwb.r1(0.15f, jwb.x0(null, i, false)));
-        this.c = pi2Var;
-        pi2Var.setTypeface(am.o());
-        pi2Var.setPadding(am.M(5.33f), am.M(2.0f), am.M(5.33f), am.M(2.0f));
-        pi2Var.setTextSize(am.M(12.0f));
-        hxb.U(pi2Var, i, null);
-        linearLayout.addView(pi2Var, b1f.t(-2, 17, 16, 6, 1, 0, 0));
-        addView(linearLayout, b1f.d(-1, -2.0f, 55, 21.0f, 17.0f, 21.0f, 0.0f));
-        l6a l6aVar = new l6a(null, context, true);
-        this.h = l6aVar;
-        l6aVar.setReportChanges(true);
-        l6aVar.setDelegate(new w64(this, (byte) 15));
-        l6aVar.setProgress(ae6.c() / 100.0f);
-        l6aVar.setImportantForAccessibility(2);
-        addView(l6aVar, b1f.d(-1, 44.0f, 48, 6.0f, 68.0f, 6.0f, 0.0f));
-        FrameLayout frameLayout = new FrameLayout(context);
-        frameLayout.setImportantForAccessibility(4);
-        TextView textView2 = new TextView(context);
-        this.d = textView2;
-        textView2.setTextSize(1, 13.0f);
-        int i2 = jwb.y6;
-        textView2.setTextColor(jwb.x0(null, i2, false));
-        textView2.setGravity(3);
-        textView2.setText(jh6.M0(2131748601, null));
-        frameLayout.addView(textView2, b1f.e(-2, -2, 19));
-        pi2 pi2Var2 = new pi2(this, context);
-        this.e = pi2Var2;
-        pi2Var2.b(0.45f, 240L, r63.h);
-        pi2Var2.setGravity(1);
-        pi2Var2.setTextSize(am.M(13.0f));
-        hxb.U(pi2Var2, jwb.n6, null);
-        frameLayout.addView(pi2Var2, b1f.e(-2, -2, 17));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("b");
-        this.b = spannableStringBuilder;
-        mi0 mi0Var = new mi0();
-        this.a = mi0Var;
-        mi0Var.a = pi2Var2.getPaint();
-        mi0Var.f = am.M(1.5f);
-        mi0Var.setBounds(am.M(3.0f), am.M(-20.0f), am.M(23.0f), 0);
-        spannableStringBuilder.setSpan(new ImageSpan(mi0Var, 0), 0, spannableStringBuilder.length(), 33);
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 13.0f);
-        textView3.setTextColor(jwb.x0(null, i2, false));
-        textView3.setGravity(5);
-        textView3.setText(jh6.M0(2131748600, null));
-        frameLayout.addView(textView3, b1f.e(-2, -2, 21));
-        addView(frameLayout, b1f.d(-1, -2.0f, 55, 21.0f, 52.0f, 21.0f, 0.0f));
-        this.n = new ee6(this, 0 == true ? 1 : 0);
-        a();
-    }
-
-    public final void a() {
-        int c = ae6.c();
-        pi2 pi2Var = this.e;
-        pi2Var.a();
-        final byte b = 0;
-        final byte b2 = 1;
-        if (c <= 0) {
-            pi2Var.c(jh6.M0(2131748603, null), !jh6.a0, true);
-        } else if (c >= 100) {
-            pi2Var.c(jh6.M0(2131748602, null), !jh6.a0, true);
-        } else {
-            float f = c;
-            this.a.a(true, f / 100.0f);
-            pi2Var.c(am.J2(jh6.M0(2131748594, null), TextUtils.concat(String.format("%d%% ", Integer.valueOf(Math.round(f))), this.b), "%s"), !jh6.a0, true);
-        }
-        String upperCase = jh6.M0(ae6.f() ? 2131748600 : 2131748601, null).toUpperCase();
-        pi2 pi2Var2 = this.c;
-        pi2Var2.setText(upperCase);
-        boolean z = c > 0 && c < 100;
-        if (z != this.r) {
-            this.r = z;
-            pi2Var2.clearAnimation();
-            zr8.t(pi2Var2.animate().alpha(z ? 1.0f : 0.0f), r63.h, 220L);
-        }
-        float f2 = c >= 100 ? 1.0f : 0.0f;
-        if (this.s != f2) {
-            this.s = f2;
-            ValueAnimator valueAnimator = this.w;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.w = null;
-            }
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, f2);
-            this.w = ofFloat;
-            ofFloat.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: de6
-                public final /* synthetic */ ge6 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                    byte b3 = b;
-                    ge6 ge6Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            TextView textView = ge6Var.f;
-                            int x0 = jwb.x0(null, jwb.y6, false);
-                            int x02 = jwb.x0(null, jwb.n6, false);
-                            float floatValue = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                            ge6Var.s = floatValue;
-                            textView.setTextColor(vo2.f(floatValue, x0, x02));
-                            break;
-                        default:
-                            TextView textView2 = ge6Var.d;
-                            int x03 = jwb.x0(null, jwb.y6, false);
-                            int x04 = jwb.x0(null, jwb.n6, false);
-                            float floatValue2 = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                            ge6Var.x = floatValue2;
-                            textView2.setTextColor(vo2.f(floatValue2, x03, x04));
-                            break;
-                    }
-                }
-            });
-            this.w.addListener(new fe6(this, f2, (byte) 0));
-            this.w.setInterpolator(r63.h);
-            this.w.setDuration(320L);
-            this.w.start();
-        }
-        float f3 = c <= 0 ? 1.0f : 0.0f;
-        if (this.x != f3) {
-            this.x = f3;
-            ValueAnimator valueAnimator2 = this.y;
-            if (valueAnimator2 != null) {
-                valueAnimator2.cancel();
-                this.y = null;
-            }
-            ValueAnimator ofFloat2 = ValueAnimator.ofFloat(this.x, f3);
-            this.y = ofFloat2;
-            ofFloat2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: de6
-                public final /* synthetic */ ge6 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator22) {
-                    byte b3 = b2;
-                    ge6 ge6Var = this.b;
-                    switch (b3) {
-                        case 0:
-                            TextView textView = ge6Var.f;
-                            int x0 = jwb.x0(null, jwb.y6, false);
-                            int x02 = jwb.x0(null, jwb.n6, false);
-                            float floatValue = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                            ge6Var.s = floatValue;
-                            textView.setTextColor(vo2.f(floatValue, x0, x02));
-                            break;
-                        default:
-                            TextView textView2 = ge6Var.d;
-                            int x03 = jwb.x0(null, jwb.y6, false);
-                            int x04 = jwb.x0(null, jwb.n6, false);
-                            float floatValue2 = ((Float) valueAnimator22.getAnimatedValue()).floatValue();
-                            ge6Var.x = floatValue2;
-                            textView2.setTextColor(vo2.f(floatValue2, x03, x04));
-                            break;
-                    }
-                }
-            });
-            this.y.addListener(new fe6(this, f3, (byte) 1));
-            this.y.setInterpolator(r63.h);
-            this.y.setDuration(320L);
-            this.y.start();
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.y6));
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        this.n.onInitializeAccessibilityNodeInfo(this, accessibilityNodeInfo);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(112.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final void onPopulateAccessibilityEvent(AccessibilityEvent accessibilityEvent) {
-        super.onPopulateAccessibilityEvent(accessibilityEvent);
-        this.n.onPopulateAccessibilityEvent(this, accessibilityEvent);
-    }
-
-    @Override // android.view.View
-    public final boolean performAccessibilityAction(int i, Bundle bundle) {
-        return this.n.performAccessibilityAction(this, i, bundle);
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        ValueAnimator valueAnimator;
-        TextView textView = this.f;
-        if (textView != null) {
+    static {
+        int i = Build.VERSION.SDK_INT;
+        Class cls = Boolean.TYPE;
+        if (i <= 28) {
             try {
-                ValueAnimator valueAnimator2 = this.w;
-                if (valueAnimator2 == null || !valueAnimator2.isRunning()) {
-                    textView.setTextColor(vo2.f(this.s, jwb.x0(null, jwb.y6, false), jwb.x0(null, jwb.n6, false)));
+                Q = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
+            } catch (NoSuchMethodException unused) {
+                Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
+            }
+            try {
+                S = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
+            } catch (NoSuchMethodException unused2) {
+                Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
+            }
+        }
+        if (Build.VERSION.SDK_INT <= 23) {
+            try {
+                R = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
+            } catch (NoSuchMethodException unused3) {
+                Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
+            }
+        }
+    }
+
+    public ge6(Context context, AttributeSet attributeSet, int i) {
+        int resourceId;
+        this.a = context;
+        this.L = new Handler(context.getMainLooper());
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, va9.o, i, 0);
+        this.f = obtainStyledAttributes.getDimensionPixelOffset(0, 0);
+        int dimensionPixelOffset = obtainStyledAttributes.getDimensionPixelOffset(1, 0);
+        this.h = dimensionPixelOffset;
+        if (dimensionPixelOffset != 0) {
+            this.r = true;
+        }
+        obtainStyledAttributes.recycle();
+        nq nqVar = new nq(context, attributeSet, i, 0);
+        TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, va9.s, i, 0);
+        if (obtainStyledAttributes2.hasValue(2)) {
+            nqVar.setOverlapAnchor(obtainStyledAttributes2.getBoolean(2, false));
+        }
+        nqVar.setBackgroundDrawable((!obtainStyledAttributes2.hasValue(0) || (resourceId = obtainStyledAttributes2.getResourceId(0, 0)) == 0) ? obtainStyledAttributes2.getDrawable(0) : u1e.a(context, resourceId));
+        obtainStyledAttributes2.recycle();
+        this.P = nqVar;
+        nqVar.setInputMethodMode(1);
+    }
+
+    @Override // vta
+    public final boolean a() {
+        return this.P.isShowing();
+    }
+
+    public final int b() {
+        return this.f;
+    }
+
+    public final void c(int i) {
+        this.f = i;
+    }
+
+    @Override // vta
+    public final su3 d() {
+        return this.c;
+    }
+
+    @Override // vta
+    public final void dismiss() {
+        nq nqVar = this.P;
+        nqVar.dismiss();
+        nqVar.setContentView(null);
+        this.c = null;
+        this.L.removeCallbacks(this.H);
+    }
+
+    @Override // vta
+    public final void f() {
+        int i;
+        int a;
+        int paddingBottom;
+        su3 su3Var;
+        su3 su3Var2 = this.c;
+        Context context = this.a;
+        nq nqVar = this.P;
+        if (su3Var2 == null) {
+            su3 p = p(context, !this.O);
+            this.c = p;
+            p.setAdapter(this.b);
+            this.c.setOnItemClickListener(this.G);
+            this.c.setFocusable(true);
+            this.c.setFocusableInTouchMode(true);
+            this.c.setOnItemSelectedListener(new be6(this, (byte) 0));
+            this.c.setOnScrollListener(this.J);
+            nqVar.setContentView(this.c);
+        }
+        Drawable background = nqVar.getBackground();
+        Rect rect = this.M;
+        if (background != null) {
+            background.getPadding(rect);
+            int i2 = rect.top;
+            i = rect.bottom + i2;
+            if (!this.r) {
+                this.h = -i2;
+            }
+        } else {
+            rect.setEmpty();
+            i = 0;
+        }
+        boolean z = nqVar.getInputMethodMode() == 2;
+        View view = this.F;
+        int i3 = this.h;
+        if (Build.VERSION.SDK_INT <= 23) {
+            Method method = R;
+            if (method != null) {
+                try {
+                    a = ((Integer) method.invoke(nqVar, view, Integer.valueOf(i3), Boolean.valueOf(z))).intValue();
+                } catch (Exception unused) {
+                    Log.i("ListPopupWindow", "Could not call getMaxAvailableHeightMethod(View, int, boolean) on PopupWindow. Using the public version.");
                 }
-            } catch (Exception e) {
-                lf4.g(e, true);
+            }
+            a = nqVar.getMaxAvailableHeight(view, i3);
+        } else {
+            a = ce6.a(nqVar, view, i3, z);
+        }
+        int i4 = this.d;
+        if (i4 == -1) {
+            paddingBottom = a + i;
+        } else {
+            int i5 = this.e;
+            int a2 = this.c.a(i5 != -2 ? i5 != -1 ? View.MeasureSpec.makeMeasureSpec(i5, TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_30) : View.MeasureSpec.makeMeasureSpec(context.getResources().getDisplayMetrics().widthPixels - (rect.left + rect.right), TLObject.FLAG_31), a);
+            paddingBottom = a2 + (a2 > 0 ? this.c.getPaddingBottom() + this.c.getPaddingTop() + i : 0);
+        }
+        boolean z2 = nqVar.getInputMethodMode() == 2;
+        nqVar.setWindowLayoutType(this.n);
+        if (nqVar.isShowing()) {
+            View view2 = this.F;
+            WeakHashMap weakHashMap = jrc.a;
+            if (view2.isAttachedToWindow()) {
+                int i6 = this.e;
+                if (i6 == -1) {
+                    i6 = -1;
+                } else if (i6 == -2) {
+                    i6 = this.F.getWidth();
+                }
+                if (i4 == -1) {
+                    i4 = z2 ? paddingBottom : -1;
+                    int i7 = this.e;
+                    if (z2) {
+                        nqVar.setWidth(i7 == -1 ? -1 : 0);
+                        nqVar.setHeight(0);
+                    } else {
+                        nqVar.setWidth(i7 == -1 ? -1 : 0);
+                        nqVar.setHeight(-1);
+                    }
+                } else if (i4 == -2) {
+                    i4 = paddingBottom;
+                }
+                nqVar.setOutsideTouchable(true);
+                View view3 = this.F;
+                int i8 = i6;
+                int i9 = this.f;
+                int i10 = this.h;
+                int i11 = i8 < 0 ? -1 : i8;
+                if (i4 < 0) {
+                    i4 = -1;
+                }
+                nqVar.update(view3, i9, i10, i11, i4);
                 return;
             }
+            return;
         }
-        TextView textView2 = this.d;
-        if (textView2 != null && ((valueAnimator = this.y) == null || !valueAnimator.isRunning())) {
-            textView2.setTextColor(vo2.f(this.x, jwb.x0(null, jwb.y6, false), jwb.x0(null, jwb.n6, false)));
+        int i12 = this.e;
+        if (i12 == -1) {
+            i12 = -1;
+        } else if (i12 == -2) {
+            i12 = this.F.getWidth();
         }
-        pi2 pi2Var = this.c;
-        if (pi2Var != null) {
-            pi2Var.invalidate();
+        if (i4 == -1) {
+            i4 = -1;
+        } else if (i4 == -2) {
+            i4 = paddingBottom;
         }
+        nqVar.setWidth(i12);
+        nqVar.setHeight(i4);
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method2 = Q;
+            if (method2 != null) {
+                try {
+                    method2.invoke(nqVar, Boolean.TRUE);
+                } catch (Exception unused2) {
+                    Log.i("ListPopupWindow", "Could not call setClipToScreenEnabled() on PopupWindow. Oh well.");
+                }
+            }
+        } else {
+            de6.b(nqVar, true);
+        }
+        nqVar.setOutsideTouchable(true);
+        nqVar.setTouchInterceptor(this.I);
+        if (this.w) {
+            nqVar.setOverlapAnchor(this.s);
+        }
+        if (Build.VERSION.SDK_INT <= 28) {
+            Method method3 = S;
+            if (method3 != null) {
+                try {
+                    method3.invoke(nqVar, this.N);
+                } catch (Exception e) {
+                    Log.e("ListPopupWindow", "Could not invoke setEpicenterBounds on PopupWindow", e);
+                }
+            }
+        } else {
+            de6.a(nqVar, this.N);
+        }
+        nqVar.showAsDropDown(this.F, this.f, this.h, this.x);
+        this.c.setSelection(-1);
+        if ((!this.O || this.c.isInTouchMode()) && (su3Var = this.c) != null) {
+            su3Var.setListSelectionHidden(true);
+            su3Var.requestLayout();
+        }
+        if (this.O) {
+            return;
+        }
+        this.L.post(this.K);
+    }
+
+    public final Drawable g() {
+        return this.P.getBackground();
+    }
+
+    public final void i(Drawable drawable) {
+        this.P.setBackgroundDrawable(drawable);
+    }
+
+    public final void k(int i) {
+        this.h = i;
+        this.r = true;
+    }
+
+    public final int n() {
+        if (this.r) {
+            return this.h;
+        }
+        return 0;
+    }
+
+    public void o(ListAdapter listAdapter) {
+        p73 p73Var = this.E;
+        if (p73Var == null) {
+            this.E = new p73(this, (byte) 1);
+        } else {
+            ListAdapter listAdapter2 = this.b;
+            if (listAdapter2 != null) {
+                listAdapter2.unregisterDataSetObserver(p73Var);
+            }
+        }
+        this.b = listAdapter;
+        if (listAdapter != null) {
+            listAdapter.registerDataSetObserver(this.E);
+        }
+        su3 su3Var = this.c;
+        if (su3Var != null) {
+            su3Var.setAdapter(this.b);
+        }
+    }
+
+    public su3 p(Context context, boolean z) {
+        return new su3(context, z);
+    }
+
+    public final void q(int i) {
+        Drawable background = this.P.getBackground();
+        if (background == null) {
+            this.e = i;
+            return;
+        }
+        Rect rect = this.M;
+        background.getPadding(rect);
+        this.e = rect.left + rect.right + i;
     }
 }

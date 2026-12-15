@@ -1,78 +1,25 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class l9a implements TextWatcher {
-    public final mw9 a = new mw9(this, 21);
-    public final /* synthetic */ s9a b;
+public final class l9a extends FrameLayout {
+    public FrameLayout a;
+    public mj b;
+    public ft8 c;
+    public String d;
+    public ValueAnimator e;
+    public float f;
+    public Boolean h;
+    public ValueAnimator n;
 
-    public l9a(s9a s9aVar) {
-        this.b = s9aVar;
-    }
-
-    public final void a() {
-        boolean z;
-        boolean z2;
-        TLRPC.TL_channelParticipantsSearch tL_channelParticipantsSearch = new TLRPC.TL_channelParticipantsSearch();
-        s9a s9aVar = this.b;
-        String obj = s9aVar.T1.getText().toString();
-        tL_channelParticipantsSearch.q = obj;
-        r9a r9aVar = s9aVar.X1;
-        TLRPC.ChannelParticipantsFilter channelParticipantsFilter = r9aVar.c;
-        if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsSearch) {
-            z = !TextUtils.equals(channelParticipantsFilter.q, obj);
-            z2 = false;
-        } else {
-            z = true;
-            z2 = true;
-        }
-        r9aVar.c = tL_channelParticipantsSearch;
-        if (z) {
-            if (z2) {
-                r9aVar.r = false;
-                if (r9aVar.n >= 0) {
-                    ConnectionsManager.getInstance(r9aVar.a).cancelRequest(r9aVar.n, true);
-                    r9aVar.n = -1;
-                }
-                r9aVar.f = false;
-                r9aVar.d.clear();
-                r9aVar.h = false;
-            } else {
-                r9aVar.r = true;
-                r9aVar.h = false;
-            }
-            r9aVar.b();
-        }
-        rhc rhcVar = s9aVar.Z1;
-        if (rhcVar != null) {
-            rhcVar.O(true);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        int length = editable.length();
-        mw9 mw9Var = this.a;
-        if (length <= 0) {
-            am.r(mw9Var);
-            a();
-        } else {
-            am.r(mw9Var);
-            am.g3(mw9Var, 300L);
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(5.0f), bm.M(8.0f), bm.M(5.0f), bm.M(8.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + bm.M(44.0f), TLObject.FLAG_30));
     }
 }

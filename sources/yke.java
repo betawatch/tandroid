@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yke implements fy7 {
+public final class yke implements cz7 {
     public static final yke a = new yke();
+    public static final pe4 b = new pe4("imageFormat", o40.o(c4c.q(szd.class, new kyd(1))));
+    public static final pe4 c = new pe4("originalImageSize", o40.o(c4c.q(szd.class, new kyd(2))));
+    public static final pe4 d = new pe4("compressedImageSize", o40.o(c4c.q(szd.class, new kyd(3))));
+    public static final pe4 e = new pe4("isOdmlImage", o40.o(c4c.q(szd.class, new kyd(4))));
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        z5f z5fVar = (z5f) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, z5fVar.a);
+        dz7Var.a(c, z5fVar.b);
+        dz7Var.a(d, null);
+        dz7Var.a(e, null);
     }
 }

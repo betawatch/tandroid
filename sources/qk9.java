@@ -1,37 +1,74 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class qk9 extends c8 {
-    public final int b0;
-    public long c0;
-    public ok9 d0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class qk9 extends sk9 implements e93 {
+    public final d8a f;
 
-    public qk9(int i, ewb ewbVar, Context context) {
-        super(0, ewbVar, context, false, false);
-        this.b0 = i;
-        setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
-        int i2 = jwb.E8;
-        int i3 = jwb.F8;
-        c(i2, i3);
-        h(jwb.w0(i3, ewbVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(am.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new hd(this, (byte) 16));
+    public qk9(fs4 fs4Var, wu5 wu5Var, d8a d8aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(fs4Var, wu5Var, d8aVar, arrayList, arrayList2, arrayList3);
+        this.f = d8aVar;
     }
 
-    @Override // c8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = am.M(250.0f);
+    @Override // e93
+    public final long A0(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override // e93
+    public final long F(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override // e93
+    public final long P1() {
+        return this.f.d;
+    }
+
+    @Override // e93
+    public final long T(long j, long j2) {
+        d8a d8aVar = this.f;
+        if (d8aVar.f != null) {
+            return -9223372036854775807L;
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+        long c = d8aVar.c(j, j2) + d8aVar.d(j, j2);
+        return (d8aVar.f(c, j) + d8aVar.h(c)) - d8aVar.i;
+    }
+
+    @Override // e93
+    public final mb9 V(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override // e93
+    public final long Z1(long j) {
+        return this.f.e(j);
+    }
+
+    @Override // e93
+    public final long c(long j) {
+        return this.f.h(j);
+    }
+
+    @Override // e93
+    public final long g2(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override // e93
+    public final boolean i1() {
+        return this.f.j();
+    }
+
+    @Override // e93
+    public final long y(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override // sk9
+    public final e93 b() {
+        return this;
     }
 }

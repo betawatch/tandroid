@@ -1,63 +1,42 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qi1 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public boolean b = false;
-    public final /* synthetic */ nu7 c;
+public final class qi1 extends jaa {
+    public final /* synthetic */ li1 f2;
+    public final /* synthetic */ y9a[] g2;
+    public final /* synthetic */ ij1 h2;
 
-    public /* synthetic */ qi1(nu7 nu7Var, byte b) {
-        this.a = b;
-        this.c = nu7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qi1(ij1 ij1Var, ij1 ij1Var2, Activity activity, Integer num, int i, rxb rxbVar, int i2, int i3, li1 li1Var, y9a[] y9aVarArr) {
+        super(ij1Var2, activity, true, num, i, true, rxbVar, i2, i3);
+        this.h2 = ij1Var;
+        this.f2 = li1Var;
+        this.g2 = y9aVarArr;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        nu7 nu7Var = this.c;
-        switch (b) {
-            case 0:
-                fj1 fj1Var = (fj1) nu7Var;
-                fj1Var.o0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fj1Var.n0.invalidate();
-                if (!this.b && fj1Var.o0 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 1:
-                sb8 sb8Var = (sb8) nu7Var;
-                sb8Var.Z = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                sb8Var.Y.invalidate();
-                if (!this.b && sb8Var.Z > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            case 2:
-                bkb bkbVar = (bkb) nu7Var;
-                bkbVar.F2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ljb ljbVar = bkbVar.E2;
-                if (ljbVar != null) {
-                    ljbVar.invalidate();
-                }
-                if (!this.b && bkbVar.F2 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
-            default:
-                zyb zybVar = (zyb) nu7Var;
-                zybVar.k2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zybVar.j2.invalidate();
-                if (!this.b && zybVar.k2 > 0.5f) {
-                    this.b = true;
-                    break;
-                }
-                break;
+    @Override // jaa
+    public final long getDialogId() {
+        return this.h2.a;
+    }
+
+    @Override // jaa
+    public final float getScrimDrawableTranslationY() {
+        return 0.0f;
+    }
+
+    @Override // jaa
+    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+        this.f2.a(Long.valueOf(l == null ? 0L : l.longValue()), num, tL_starGiftUnique);
+        y9a y9aVar = this.g2[0];
+        if (y9aVar != null) {
+            this.h2.R = null;
+            y9aVar.dismiss();
         }
     }
 }

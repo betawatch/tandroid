@@ -1,58 +1,51 @@
 // default package
 
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class d5a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l5a b;
-    public final /* synthetic */ long c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class d5a implements TextView.OnEditorActionListener {
+    public final /* synthetic */ c5a a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ TLRPC.Reaction c;
+    public final /* synthetic */ de[] d;
+    public final /* synthetic */ View e;
 
-    public /* synthetic */ d5a(l5a l5aVar, long j, byte b) {
-        this.a = b;
-        this.b = l5aVar;
-        this.c = j;
+    public d5a(c5a c5aVar, int i, TLRPC.Reaction reaction, de[] deVarArr, View view) {
+        this.a = c5aVar;
+        this.b = i;
+        this.c = reaction;
+        this.d = deVarArr;
+        this.e = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 2;
-        long j = this.c;
-        byte b3 = 1;
-        l5a l5aVar = this.b;
-        switch (b) {
-            case 0:
-                vn6 vn6Var = l5aVar.getMessagesController().T;
-                long j2 = this.c;
-                TLRPC.Dialog dialog = (TLRPC.Dialog) vn6Var.f(j2);
-                if (dialog != null) {
-                    dialog.unread_count = 0;
-                    l5aVar.getMessagesController().U.l(dialog.id);
-                }
-                l5aVar.getMessagesStorage().a.b(new d5a(l5aVar, j2, b3));
-                zk7 messagesStorage = l5aVar.getMessagesStorage();
-                messagesStorage.a.b(new bj7(messagesStorage, 1, j2, (byte) 0));
-                l5aVar.getNotificationCenter().k(3, new Object[0]);
-                l5aVar.getNotificationCenter().k(44, Long.valueOf(j2), Boolean.FALSE, null);
-                break;
-            case 1:
-                am.f3(new d5a(l5aVar, j, b2));
-                break;
-            case 2:
-                pw7 notificationsController = l5aVar.getNotificationsController();
-                long j3 = this.c;
-                notificationsController.L(null, j3, 0, ConnectionsManager.DEFAULT_DATACENTER_ID, false);
-                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
-                longSparseIntArray.put(j3, 0);
-                l5aVar.getNotificationsController().J(longSparseIntArray);
-                break;
-            default:
-                l5aVar.getMessagesController().V(0, j, false);
-                break;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
+        c5a c5aVar = this.a;
+        String obj = c5aVar.getText().toString();
+        if (obj.length() > 12) {
+            bm.C3(c5aVar);
+            return true;
+        }
+        ij7.s1(this.b).x4(ud9.d(this.c), obj);
+        de[] deVarArr = this.d;
+        de deVar = deVarArr[0];
+        if (deVar != null) {
+            deVar.dismiss();
+        }
+        if (deVarArr[0] == i5a.I) {
+            i5a.I = null;
+        }
+        View view = this.e;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

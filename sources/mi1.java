@@ -1,20 +1,39 @@
 // default package
 
-import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mi1 extends da6 {
-    public final /* synthetic */ int O2;
+public final /* synthetic */ class mi1 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ij1 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mi1(fj1 fj1Var, Activity activity, int i, int i2, ewb ewbVar, int i3) {
-        super(i, i2, ewbVar, activity, fj1Var);
-        this.O2 = i3;
+    public /* synthetic */ mi1(ij1 ij1Var, byte b) {
+        this.a = b;
+        this.b = ij1Var;
     }
 
-    @Override // da6
-    public final int V0() {
-        return this.O2;
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ij1 ij1Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) obj;
+                ij1Var.F = wallPaper;
+                ij1Var.G = wallPaper;
+                ij1Var.H = wallPaper;
+                ij1Var.f1(false);
+                ij1Var.i1(false);
+                bm.g3(new ni1(ij1Var, (byte) 0), 350L);
+                break;
+            case 1:
+                ij1Var.Y0((ii1) obj);
+                break;
+            default:
+                ij1Var.e1((TL_stories.TL_premium_boostsStatus) obj);
+                break;
+        }
     }
 }

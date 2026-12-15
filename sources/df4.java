@@ -1,21 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class df4 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ gf4 d;
-
-    public df4(gf4 gf4Var, boolean z, String str, boolean z2) {
-        this.d = gf4Var;
-        this.a = z;
-        this.b = str;
-        this.c = z2;
-    }
-
-    public final void a() {
-        gf4.K.b(new mb1(this, this.a, this.b, this.c, (byte) 2));
-    }
+    public int a;
+    public long b;
+    public int c;
+    public int d;
+    public long e;
+    public TLRPC.TL_upload_file f;
+    public TLRPC.TL_upload_webFile g;
+    public TLRPC.TL_upload_cdnFile h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public Runnable l;
 }

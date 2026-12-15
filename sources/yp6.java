@@ -1,332 +1,492 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yp6 extends xe9 {
-    public final Context c;
-    public final /* synthetic */ zp6 d;
+public final class yp6 extends jn implements n06 {
+    public static final float[] T = {12.0f, 12.0f, 10.0f};
+    public static final int[] U = {16, 8, 4};
+    public int[] E;
+    public int[] F;
+    public int[] G;
+    public int H;
+    public final d86 I;
+    public boolean J;
+    public final Paint K;
+    public final jza L;
+    public final jza M;
+    public float N;
+    public float O;
+    public View P;
+    public final HashSet Q;
+    public final on0 R;
+    public final nl2 S;
+    public final rxb s;
+    public int w;
+    public float[] x;
+    public float[] y;
 
-    public yp6(zp6 zp6Var, Context context) {
-        this.d = zp6Var;
-        this.c = context;
+    public yp6(Context context, rxb rxbVar) {
+        super(context);
+        this.I = new d86(this, (byte) 18);
+        this.K = new Paint(1);
+        new kza(1.0f);
+        new kza(1.0f);
+        jza jzaVar = new jza(this, new c31((byte) 1));
+        this.L = jzaVar;
+        jza jzaVar2 = new jza(this, new c31((byte) 2));
+        this.M = jzaVar2;
+        jzaVar.m = ds1.n(1.0f, 1500.0f, 0.75f);
+        kza kzaVar = new kza(1.0f);
+        kzaVar.b(250.0f);
+        kzaVar.a(0.25f);
+        kza kzaVar2 = new kza(1.0f);
+        kzaVar2.b(250.0f);
+        kzaVar2.a(0.25f);
+        kza kzaVar3 = new kza(1.0f);
+        kzaVar3.b(1500.0f);
+        kzaVar3.a(0.75f);
+        jzaVar2.m = kzaVar3;
+        this.Q = new HashSet();
+        this.R = new on0(0, new x55((Object) this, (byte) 29), f73.h, 380L, false);
+        this.S = new nl2(new pd3(this, (byte) 20));
+        this.s = rxbVar;
     }
 
-    @Override // df9
-    public final void A(zf9 zf9Var) {
-        View view = zf9Var.a;
-        if (view instanceof ip6) {
-            ((ip6) view).a();
-        }
-    }
-
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        int b = zf9Var.b();
-        zp6 zp6Var = this.d;
-        if (zp6Var.R == b || zp6Var.y == b) {
-            return true;
-        }
-        if (b >= zp6Var.E && b < zp6Var.F) {
-            return true;
-        }
-        if ((b < zp6Var.I || b >= zp6Var.J) && b != zp6Var.O) {
-            return b >= zp6Var.V && b < zp6Var.W;
-        }
-        return true;
-    }
-
-    @Override // df9
-    public final int b() {
-        return this.d.Y;
-    }
-
-    @Override // df9
-    public final int d(int i) {
-        zp6 zp6Var = this.d;
-        if (i == zp6Var.r) {
-            return 0;
-        }
-        if (i == zp6Var.s || i == zp6Var.M || i == zp6Var.T || i == zp6Var.Q) {
-            return 1;
-        }
-        if (i == zp6Var.w) {
-            return 2;
-        }
-        if (i == zp6Var.y) {
-            return 3;
-        }
-        if (i == zp6Var.x || i == zp6Var.K || i == zp6Var.N || i == zp6Var.S || i == zp6Var.U) {
-            return 4;
-        }
-        if (i >= zp6Var.E && i < zp6Var.F) {
-            return 5;
-        }
-        if (i >= zp6Var.I && i < zp6Var.J) {
-            return 5;
-        }
-        if (i == zp6Var.G) {
-            return 6;
-        }
-        if (i == zp6Var.L) {
-            return 7;
-        }
-        if (i == zp6Var.O) {
-            return 8;
-        }
-        if (i == zp6Var.P) {
-            return 9;
-        }
-        if (i == zp6Var.R) {
-            return 10;
-        }
-        if (i < zp6Var.V || i >= zp6Var.W) {
-            return i == zp6Var.H ? 11 : 1;
-        }
-        return 10;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:53:0x00f2, code lost:
-    
-        if (r15 == (r0.F - 1)) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0106, code lost:
-    
-        r8 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0104, code lost:
-    
-        if (r15 == (r0.J - 1)) goto L55;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0099  */
-    @Override // df9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(zf9 zf9Var, int i) {
-        TLRPC.TL_chatInviteExported tL_chatInviteExported;
-        int i2;
-        TLRPC.User user;
-        zp6 zp6Var = this.d;
-        ArrayList arrayList = zp6Var.j0;
-        long j = zp6Var.f;
-        long j2 = zp6Var.n;
-        int i3 = zf9Var.f;
-        View view = zf9Var.a;
-        boolean z = true;
-        if (i3 == 1) {
-            yk5 yk5Var = (yk5) view;
-            if (i == zp6Var.s) {
-                if (zp6Var.p0 && j == djc.h(zp6Var.getAccountInstance().a).n) {
-                    yk5Var.setText(jh6.M0(2131746249, null));
-                    return;
-                } else if (j == djc.h(zp6Var.getAccountInstance().a).n) {
-                    yk5Var.setText(jh6.M0(2131752369, null));
-                    return;
-                } else {
-                    yk5Var.setText(jh6.M0(2131746978, null));
-                    return;
-                }
-            }
-            if (i == zp6Var.M) {
-                yk5Var.setText(jh6.M0(2131745668, null));
-                return;
-            } else if (i == zp6Var.Q) {
-                yk5Var.setText(jh6.M0(2131748607, null));
-                return;
-            } else {
-                if (i == zp6Var.T) {
-                    yk5Var.setText(jh6.M0(2131748608, null));
-                    return;
-                }
-                return;
-            }
-        }
-        if (i3 == 2) {
-            bb6 bb6Var = (bb6) view;
-            bb6Var.setCanEdit(j == djc.h(zp6Var.getAccountInstance().a).n);
-            if (zp6Var.p0 && j == djc.h(zp6Var.getAccountInstance().a).n) {
-                if (zp6Var.d != null) {
-                    bb6Var.setLink("https://t.me/" + ve2.K(zp6Var.c, false));
-                    bb6Var.e(0, null, false);
-                    bb6Var.b(true);
-                    return;
-                }
-                return;
-            }
-            bb6Var.b(!zp6Var.q0);
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = zp6Var.e;
-            if (tL_chatInviteExported2 != null) {
-                bb6Var.setLink(tL_chatInviteExported2.link);
-                bb6Var.c(tL_chatInviteExported2, j2);
-                return;
-            } else {
-                bb6Var.setLink(null);
-                bb6Var.e(0, null, false);
-                return;
-            }
-        }
-        if (i3 == 3) {
-            l43 l43Var = (l43) view;
-            Context context = this.c;
-            Drawable drawable = context.getResources().getDrawable(R.drawable.poll_add_circle);
-            Drawable drawable2 = context.getResources().getDrawable(R.drawable.poll_add_plus);
-            int i4 = jwb.N6;
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            hxb.x(l43Var, drawable, i4, null, mode);
-            hxb.x(l43Var, drawable2, jwb.k7, null, mode);
-            zo2 zo2Var = new zo2(drawable, drawable2);
-            String M0 = jh6.M0(2131751672, null);
-            boolean z2 = !arrayList.isEmpty();
-            l43Var.a.l(M0, false);
-            l43Var.b.setImageDrawable(zo2Var);
-            l43Var.c = z2;
+    public static void n(View view, float f, float f2) {
+        float f3;
+        float f4;
+        float width = view.getWidth();
+        float height = view.getHeight();
+        if (width <= 0.0f || height <= 0.0f) {
             return;
         }
-        if (i3 == 5) {
-            int i5 = zp6Var.E;
-            if (i < i5 || i >= zp6Var.F) {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) zp6Var.k0.get(i - zp6Var.I);
-            } else {
-                tL_chatInviteExported = (TLRPC.TL_chatInviteExported) arrayList.get(i - i5);
-            }
-            wp6 wp6Var = (wp6) view;
-            wp6Var.b(tL_chatInviteExported, i - zp6Var.E);
-            wp6Var.I = z;
-            return;
+        float f5 = width * 0.5f;
+        float f6 = height * 0.5f;
+        float f7 = f - f5;
+        float f8 = f2 - f6;
+        float f9 = f7 / f5;
+        float f10 = f8 / f6;
+        float sqrt = (float) Math.sqrt((f10 * f10) + (f9 * f9));
+        if (sqrt > 1.0E-4f) {
+            float f11 = ((1.5f * sqrt) / (0.5f + sqrt)) / sqrt;
+            f3 = (f7 * f11) + f5;
+            f4 = (f8 * f11) + f6;
+        } else {
+            f3 = f5;
+            f4 = f6;
         }
-        switch (i3) {
-            case 9:
-                rtb rtbVar = (rtb) view;
-                TLRPC.ChatFull N0 = zp6Var.getMessagesController().N0(j2);
-                TLRPC.Chat M02 = zp6Var.getMessagesController().M0(Long.valueOf(j2));
-                if (N0 == null || !N0.paid_media_allowed || !ve2.V(M02)) {
-                    rtbVar.setText(jh6.M0(2131752350, null));
-                    break;
-                } else {
-                    rtbVar.setText(jh6.M0(2131752349, null));
-                    break;
-                }
-                break;
-            case 10:
-                ip6 ip6Var = (ip6) view;
-                if (i != zp6Var.R) {
-                    TLRPC.TL_chatAdminWithInvites tL_chatAdminWithInvites = (TLRPC.TL_chatAdminWithInvites) zp6Var.n0.get(i - zp6Var.V);
-                    TLRPC.User user2 = (TLRPC.User) zp6Var.l0.get(Long.valueOf(tL_chatAdminWithInvites.admin_id));
-                    int i6 = tL_chatAdminWithInvites.invites_count;
-                    if (i != zp6Var.W - 1) {
-                        i2 = i6;
-                        user = user2;
-                        if (user == null) {
-                            ip6Var.c(user, px2.m(0, user.first_name, user.last_name), jh6.G(i2, "InviteLinkCount", new Object[0]), z);
-                            break;
+        float U1 = bm.U1(f5, f3, 1.0f);
+        float U12 = bm.U1(f6, f4, 3.0f);
+        view.setPivotX(U1);
+        view.setPivotY(U12);
+    }
+
+    public static float p(View view) {
+        return (view.getWidth() * 0.5f) + view.getX();
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setSkipDrawSelector(boolean z) {
+        this.J = z;
+        if (z) {
+            this.K.setColor(vxb.p1(0.09f, vxb.u0(vxb.Jl, this.s)));
+        }
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt.getVisibility() == 0 && (childAt instanceof n55)) {
+                ((n55) childAt).setSkipDrawSelector(z);
+            }
+        }
+        invalidate();
+    }
+
+    @Override // n06
+    public final void d(l06 l06Var) {
+        if (getBackground() instanceof rm0) {
+            l06Var.a(((rm0) getBackground()).m());
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        int width;
+        if (this.J) {
+            float f = this.N + this.O;
+            float f2 = 0.0f;
+            if (getChildCount() != 0) {
+                View view = null;
+                View view2 = null;
+                for (int i = 0; i < getChildCount(); i++) {
+                    View childAt = getChildAt(i);
+                    if (childAt != null && childAt.getVisibility() == 0) {
+                        float width2 = (childAt.getWidth() * 0.5f) + childAt.getX();
+                        if (width2 <= f && (view == null || width2 > p(view))) {
+                            view = childAt;
                         }
-                    } else {
-                        i2 = i6;
-                        user = user2;
+                        if (width2 >= f && (view2 == null || width2 < p(view2))) {
+                            view2 = childAt;
+                        }
                     }
+                }
+                if (view == null) {
+                    if (view2 != null) {
+                        width = view2.getWidth();
+                    }
+                } else if (view2 == null) {
+                    width = view.getWidth();
                 } else {
-                    user = zp6Var.getMessagesController().X1(Long.valueOf(j));
-                    i2 = zp6Var.g0;
+                    float p = p(view);
+                    float p2 = p(view2);
+                    width = (view == view2 || p == p2) ? view.getWidth() : bm.X1((f - p) / (p2 - p), view.getWidth(), view2.getWidth());
                 }
-                z = false;
-                if (user == null) {
-                }
-                break;
-            case 11:
-                rtb rtbVar2 = (rtb) view;
-                if (i == zp6Var.H) {
-                    TLRPC.ChatFull N02 = zp6Var.getMessagesController().N0(j2);
-                    TLRPC.Chat M03 = zp6Var.getMessagesController().M0(Long.valueOf(j2));
-                    if (N02 == null || !N02.paid_media_allowed || !ve2.V(M03)) {
-                        rtbVar2.setText(jh6.M0(2131752350, null));
-                        break;
-                    } else {
-                        rtbVar2.setText(jh6.M0(2131752349, null));
-                        break;
-                    }
-                }
-                break;
+                f2 = width;
+            }
+            float height = (getHeight() - getPaddingTop()) - getPaddingBottom();
+            float f3 = f2 / 2.0f;
+            float f4 = height / 2.0f;
+            canvas2 = canvas;
+            canvas2.drawRoundRect(f - f3, (getHeight() - height) / 2.0f, f + f3, (getHeight() + height) / 2.0f, f4, f4, this.K);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        this.S.a(this, motionEvent);
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // jn
+    public final void f() {
+        o();
+    }
+
+    @Override // jn
+    public final void g(View view, float f) {
+        float U1 = bm.U1(0.7f, 1.0f, f);
+        view.setAlpha(f);
+        view.setScaleX(U1);
+        view.setScaleY(U1);
+    }
+
+    public final void l() {
+        int i = (Math.abs(getScaleX() - 1.0f) >= 1.0E-4f || Math.abs(getScaleY() - 1.0f) >= 1.0E-4f) ? 2 : 0;
+        if (getLayerType() != i) {
+            setLayerType(i, null);
+            invalidate();
         }
     }
 
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
+    public final void m(boolean z, boolean z2, float f) {
         View view;
-        ewb ewbVar;
-        ewb ewbVar2;
-        zp6 zp6Var = this.d;
-        Context context = this.c;
-        switch (i) {
-            case 1:
-                view = new yk5(context, 23);
-                break;
-            case 2:
-                bb6 bb6Var = new bb6(this.c, zp6Var, null, true, zp6Var.h);
-                bb6Var.setPermanent(true);
-                bb6Var.setDelegate(new xp6(this, bb6Var));
-                view = bb6Var;
-                break;
-            case 3:
-                ewbVar = ((e) zp6Var).resourceProvider;
-                view = new l43(64, ewbVar, context);
-                break;
-            case 4:
-                view = new mka(context, (gp9) null);
-                break;
-            case 5:
-                view = new wp6(zp6Var, context);
-                break;
-            case 6:
-                ao4 ao4Var = new ao4(context, null);
-                ao4Var.setIsSingleCell(true);
-                ao4Var.setViewType(9);
-                ao4Var.x = false;
-                view = ao4Var;
-                break;
-            case 7:
-                view = new mka(context, (gp9) null);
-                break;
-            case 8:
-                avb avbVar = new avb(context);
-                avbVar.b(jh6.M0(2131751534, null), false);
-                hxb.X(avbVar.getTextView(), jwb.p7, null);
-                view = avbVar;
-                break;
-            case 9:
-                view = new rtb(context);
-                break;
-            case 10:
-                view = new ip6(this.c, 8, 6, false, null);
-                break;
-            case 11:
-                ewbVar2 = ((e) zp6Var).resourceProvider;
-                view = new rtb(context, ewbVar2);
-                break;
-            default:
-                FrameLayout b6Var = new b6(context, (byte) 20);
-                b6Var.addView(new sp6(context), b1f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
-                TextView textView = new TextView(context);
-                hxb.X(textView, jwb.g9, null);
-                textView.setTextSize(1, 14.0f);
-                textView.setGravity(17);
-                textView.setText(jh6.M0(zp6Var.h ? 2131746530 : 2131746531, null));
-                b6Var.addView(textView, b1f.d(-1, -2.0f, 51, 52.0f, 143.0f, 52.0f, 18.0f));
-                b6Var.setTag(-33024);
-                view = b6Var;
-                break;
+        float f2 = Float.MAX_VALUE;
+        int i = 0;
+        if (getChildCount() != 0) {
+            float f3 = -3.4028235E38f;
+            float f4 = Float.MAX_VALUE;
+            boolean z3 = false;
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt != null && childAt.getVisibility() == 0) {
+                    float width = (childAt.getWidth() * 0.5f) + childAt.getX();
+                    if (width < f4) {
+                        f4 = width;
+                    }
+                    if (width > f3) {
+                        f3 = width;
+                    }
+                    z3 = true;
+                }
+            }
+            if (z3) {
+                if (f < f4) {
+                    f = f4;
+                } else if (f > f3) {
+                    f = f3;
+                }
+            }
         }
-        return xz6.h(view, view, -1, -2);
+        View view2 = null;
+        if (getChildCount() == 0) {
+            view = null;
+        } else {
+            view = null;
+            for (int i3 = 0; i3 < getChildCount(); i3++) {
+                View childAt2 = getChildAt(i3);
+                if (childAt2 != null && childAt2.getVisibility() == 0) {
+                    float abs = Math.abs(((childAt2.getWidth() * 0.5f) + childAt2.getX()) - f);
+                    if (abs < f2) {
+                        view = childAt2;
+                        f2 = abs;
+                    }
+                }
+            }
+        }
+        jza jzaVar = this.M;
+        if (z) {
+            int childCount = getChildCount();
+            while (true) {
+                if (i >= childCount) {
+                    break;
+                }
+                View childAt3 = getChildAt(i);
+                if (childAt3.getVisibility() == 0 && (childAt3 instanceof n55) && ((n55) childAt3).h.f) {
+                    view2 = childAt3;
+                    break;
+                }
+                i++;
+            }
+            if (view2 != null) {
+                float width2 = (view2.getWidth() / 2.0f) + view2.getX();
+                this.N = width2;
+                this.O = width2 - f;
+                this.L.c(0.0f);
+                if (view2 != view && view != null) {
+                    view.performClick();
+                }
+            }
+            jzaVar.d();
+        }
+        if (!z2) {
+            this.N = f;
+            invalidate();
+        }
+        if (view != null) {
+            this.P = view;
+            r(view, true);
+            if (z2) {
+                float width3 = view.getWidth();
+                float x = (width3 / 2.0f) + view.getX();
+                if (0.0f == width3 && 0.0f == x) {
+                    return;
+                }
+                jzaVar.c(x);
+            }
+        }
+    }
+
+    public final void o() {
+        int entriesCount = getEntriesCount();
+        for (int i = 0; i < entriesCount; i++) {
+            md6 i2 = this.c.i(i);
+            ((n55) ((in) i2.a).a).setVisualWidth(i2.b().width());
+        }
+    }
+
+    @Override // jn, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        o();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // jn, android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int[] iArr;
+        float[] fArr;
+        int i3;
+        float f;
+        int i4;
+        float f2;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
+        int i5 = this.w;
+        if (i5 > 0 && size > i5) {
+            size = i5;
+        }
+        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
+        int min = Math.min(bm.M(320.0f), paddingLeft);
+        int i6 = 0;
+        float f3 = -1.0f;
+        while (true) {
+            iArr = U;
+            fArr = T;
+            if (i6 >= 3) {
+                i3 = 0;
+                f = 0.0f;
+                i4 = 1;
+                i6 = 2;
+                break;
+            }
+            if (fArr[i6] != f3) {
+                int childCount = getChildCount();
+                float[] fArr2 = this.x;
+                if (fArr2 == null || fArr2.length < childCount) {
+                    this.x = new float[childCount];
+                    this.y = new float[childCount];
+                    this.E = new int[childCount];
+                    this.G = new int[childCount];
+                    this.F = new int[childCount];
+                }
+                int i7 = 0;
+                for (int i8 = 0; i8 < childCount; i8++) {
+                    View childAt = getChildAt(i8);
+                    if (e(childAt)) {
+                        if (childAt instanceof xp6) {
+                            n55 n55Var = (n55) ((xp6) childAt);
+                            TextPaint textPaint = n55Var.a0;
+                            if (textPaint == null) {
+                                textPaint = new TextPaint(n55Var.G);
+                                n55Var.a0 = textPaint;
+                            }
+                            textPaint.setTextSize(bm.M(r9));
+                            f2 = n55Var.a0.measureText(n55Var.a.getText().toString());
+                        } else {
+                            f2 = 0.0f;
+                        }
+                        this.x[i8] = f2;
+                        i7++;
+                    } else {
+                        this.x[i8] = -1.0f;
+                    }
+                }
+                i3 = 0;
+                f = 0.0f;
+                i4 = 1;
+                this.H = i7;
+                f3 = fArr[i6];
+            } else {
+                i3 = 0;
+                f = 0.0f;
+                i4 = 1;
+            }
+            int M = bm.M(iArr[i6]);
+            int childCount2 = getChildCount();
+            float f4 = f;
+            for (int i9 = i3; i9 < childCount2; i9++) {
+                if (e(getChildAt(i9))) {
+                    f4 += this.x[i9] + (M << 1);
+                }
+            }
+            if (f4 <= paddingLeft || i6 == 2) {
+                break;
+            } else {
+                i6++;
+            }
+        }
+        float f5 = fArr[i6];
+        int childCount3 = getChildCount();
+        for (int i10 = i3; i10 < childCount3; i10++) {
+            View childAt2 = getChildAt(i10);
+            if (childAt2 instanceof xp6) {
+                ((n55) ((xp6) childAt2)).setTextSizeDp(f5);
+            }
+        }
+        int M2 = bm.M(iArr[i6]);
+        int i11 = i4;
+        int i12 = M2 << i11;
+        int max = (paddingLeft / Math.max(i11, this.H)) - i12;
+        int childCount4 = getChildCount();
+        int i13 = i3;
+        int i14 = i13;
+        float f6 = f;
+        while (i13 < childCount4) {
+            if (e(getChildAt(i13))) {
+                float[] fArr3 = this.y;
+                float f7 = this.x[i13] + i12;
+                fArr3[i13] = f7;
+                int[] iArr2 = this.E;
+                int i15 = f7 > ((float) (max + i12)) ? i3 : i11;
+                iArr2[i13] = i15;
+                f6 += f7;
+                i14 += i15;
+            } else {
+                float[] fArr4 = this.x;
+                this.y[i13] = f;
+                fArr4[i13] = f;
+                this.E[i13] = i3;
+            }
+            i13++;
+        }
+        if (i14 == 0) {
+            int childCount5 = getChildCount();
+            for (int i16 = i3; i16 < childCount5; i16++) {
+                this.E[i16] = e(getChildAt(i16)) ? 1 : 0;
+            }
+            i14 = this.H;
+        }
+        float f8 = paddingLeft;
+        if (f6 > f8) {
+            float f9 = f8 / f6;
+            int childCount6 = getChildCount();
+            for (int i17 = i3; i17 < childCount6; i17++) {
+                float[] fArr5 = this.y;
+                fArr5[i17] = fArr5[i17] * f9;
+            }
+        } else {
+            float f10 = min;
+            if (f6 < f10) {
+                float f11 = (f10 - f6) / i14;
+                int childCount7 = getChildCount();
+                for (int i18 = i3; i18 < childCount7; i18++) {
+                    float[] fArr6 = this.y;
+                    fArr6[i18] = (this.E[i18] * f11) + fArr6[i18];
+                }
+            }
+        }
+        int childCount8 = getChildCount();
+        int i19 = i3;
+        int i20 = i19;
+        while (i19 < childCount8) {
+            if (e(getChildAt(i19))) {
+                this.F[i19] = Math.round(this.y[i19]);
+                this.G[i19] = i20;
+                i20 += this.F[i19];
+            }
+            i19++;
+        }
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + i20, size2);
+        int childCount9 = getChildCount();
+        for (int i21 = i3; i21 < childCount9; i21++) {
+            getChildAt(i21).measure(View.MeasureSpec.makeMeasureSpec(this.F[i21], TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(paddingTop, TLObject.FLAG_30));
+        }
+        a();
+    }
+
+    public final /* synthetic */ void q() {
+        setSkipDrawSelector(false);
+    }
+
+    public final void r(View view, boolean z) {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof n55) {
+                ((n55) childAt).f(childAt == view, z);
+            }
+        }
+    }
+
+    public void setMaxWidth(int i) {
+        if (this.w != i) {
+            this.w = i;
+            requestLayout();
+        }
+    }
+
+    @Override // android.view.View
+    public void setScaleX(float f) {
+        super.setScaleX(f);
+        l();
+    }
+
+    @Override // android.view.View
+    public void setScaleY(float f) {
+        super.setScaleY(f);
+        l();
     }
 }

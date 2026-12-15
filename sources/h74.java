@@ -1,44 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class h74 extends tz2 {
-    public static final /* synthetic */ int f = 0;
-    public long c;
-    public boolean d;
-    public jt e;
+import android.content.SharedPreferences;
 
-    public final void f(boolean z) {
-        long j = this.c - (z ? 4294967296L : 1L);
-        this.c = j;
-        if (j > 0 || !this.d) {
-            return;
-        }
-        shutdown();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class h74 {
+    public final String a;
+    public final Enum b;
+    public volatile boolean c;
+    public volatile Enum d;
+
+    public h74(String str, Enum r2) {
+        this.a = str;
+        this.b = r2;
     }
 
-    public final void g(boolean z) {
-        this.c = (z ? 4294967296L : 1L) + this.c;
-        if (z) {
-            return;
+    public final Enum a() {
+        if (!this.c) {
+            synchronized (this) {
+                if (!this.c) {
+                    SharedPreferences sharedPreferences = cla.a;
+                    String str = this.a;
+                    Enum r2 = this.b;
+                    String string = sharedPreferences.getString(str, r2.name());
+                    if (string != null) {
+                        try {
+                            r2 = Enum.valueOf(r2.getDeclaringClass(), string);
+                        } catch (IllegalArgumentException unused) {
+                        }
+                    }
+                    this.d = r2;
+                    this.c = true;
+                }
+            }
         }
-        this.d = true;
+        return this.d;
     }
 
-    public abstract long h();
-
-    public final boolean i() {
-        jt jtVar = this.e;
-        if (jtVar == null) {
-            return false;
-        }
-        jr3 jr3Var = (jr3) (jtVar.isEmpty() ? null : jtVar.removeFirst());
-        if (jr3Var == null) {
-            return false;
-        }
-        jr3Var.run();
-        return true;
+    public final synchronized void b(Enum r3) {
+        this.d = r3;
+        this.c = true;
+        cla.a.edit().putString(this.a, r3.name()).apply();
     }
-
-    public abstract void shutdown();
 }

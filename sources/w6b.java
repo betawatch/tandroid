@@ -1,36 +1,52 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class w6b extends ReplacementSpan {
-    public final Paint a;
-    public final ysb b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class w6b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y6b b;
 
-    public w6b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(jwb.r1(0.1f, i));
-        this.b = new ysb(str, 13.0f, am.o());
+    public /* synthetic */ w6b(y6b y6bVar, byte b) {
+        this.a = b;
+        this.b = y6bVar;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = am.P;
-        rectF.set(f, (r12 - am.M(20.0f)) / 2.0f, am.M(12.0f) + f + this.b.c, (am.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + am.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (am.M(12.0f) + this.b.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y6b y6bVar = this.b;
+        switch (b) {
+            case 0:
+                y6bVar.b();
+                break;
+            case 1:
+                y6bVar.a();
+                break;
+            default:
+                e41 e41Var = y6bVar.d;
+                a7b a7bVar = y6bVar.q;
+                w6b w6bVar = y6bVar.p;
+                xa7 xa7Var = y6bVar.b;
+                if (!y6bVar.l) {
+                    y6bVar.l = true;
+                    xa7Var.f((int) y6bVar.k, y6bVar.c(), true);
+                    long j = a7bVar.g;
+                    int i = a7bVar.a;
+                    a7bVar.g = j + y6bVar.k;
+                    ov7.f(i).k(ov7.B3, new Object[0]);
+                    y6bVar.k = 0L;
+                    ov7.f(i).k(ov7.q1, Long.valueOf(xa7.B0(xa7Var.k)), Integer.valueOf(xa7Var.f1()), xa7Var.k.reactions);
+                }
+                if (!y6bVar.m) {
+                    y6bVar.m = true;
+                    y6bVar.f.b = 5000L;
+                    bm.r(w6bVar);
+                    bm.g3(w6bVar, 5000L);
+                    e41Var.k(true);
+                    e41Var.w = w6bVar;
+                }
+                y6bVar.e.b.setText(y6bVar.d());
+                break;
+        }
     }
 }

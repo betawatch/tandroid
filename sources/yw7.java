@@ -1,39 +1,21 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.content.Context;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yw7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zw7 b;
-    public final /* synthetic */ String c;
+public final class yw7 extends Switch {
+    public final /* synthetic */ zw7 b0;
 
-    public /* synthetic */ yw7(zw7 zw7Var, String str, byte b) {
-        this.a = b;
-        this.b = zw7Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yw7(zw7 zw7Var, Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        this.b0 = zw7Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                zw7 zw7Var = this.b;
-                String str = this.c;
-                zw7Var.getClass();
-                am.f3(new yw7(zw7Var, str, r1));
-                break;
-            default:
-                zw7 zw7Var2 = this.b;
-                String str2 = this.c;
-                g3a g3aVar = zw7Var2.h;
-                int i = zw7Var2.n.s;
-                g3aVar.g(str2, true, (i == 1 || i == 3) ? (byte) 0 : (byte) 1, true, false, 0L, false, 0, 0);
-                Utilities.g.b(new fi7(zw7Var2, str2, new ArrayList(zw7Var2.n.x), (byte) 19));
-                break;
-        }
+    @Override // org.telegram.ui.Components.Switch
+    public final int a(int i) {
+        return this.b0.a(i);
     }
 }

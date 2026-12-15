@@ -27,35 +27,35 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.b;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wv0 implements qkc {
+public final /* synthetic */ class wv0 implements jmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ wv0(x2d x2dVar, c cVar, TLRPC.User user, String str) {
+    public /* synthetic */ wv0(r4d r4dVar, c cVar, TLRPC.User user, String str) {
         this.a = (byte) 18;
-        this.b = x2dVar;
+        this.b = r4dVar;
         this.c = cVar;
         this.e = user;
         this.d = str;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:286:0x0690  */
-    /* JADX WARN: Removed duplicated region for block: B:290:0x06a5 A[Catch: Exception -> 0x06ba, all -> 0x0728, TRY_LEAVE, TryCatch #4 {all -> 0x0728, blocks: (B:224:0x058e, B:227:0x0592, B:242:0x05dd, B:243:0x05e0, B:248:0x05d2, B:251:0x05ea, B:268:0x0642, B:269:0x0645, B:271:0x0656, B:274:0x065a, B:287:0x0691, B:288:0x0694, B:290:0x06a5, B:293:0x06a9, B:300:0x06b3), top: B:223:0x058e }] */
-    /* JADX WARN: Removed duplicated region for block: B:343:0x0755  */
-    /* JADX WARN: Removed duplicated region for block: B:347:0x0762  */
-    /* JADX WARN: Removed duplicated region for block: B:349:0x0767  */
-    /* JADX WARN: Removed duplicated region for block: B:351:0x076c  */
+    /* JADX WARN: Removed duplicated region for block: B:286:0x068f  */
+    /* JADX WARN: Removed duplicated region for block: B:290:0x06a4 A[Catch: Exception -> 0x06b9, all -> 0x0727, TRY_LEAVE, TryCatch #3 {all -> 0x0727, blocks: (B:224:0x058d, B:227:0x0591, B:242:0x05dc, B:243:0x05df, B:248:0x05d1, B:251:0x05e9, B:268:0x0641, B:269:0x0644, B:271:0x0655, B:274:0x0659, B:287:0x0690, B:288:0x0693, B:290:0x06a4, B:293:0x06a8, B:300:0x06b2), top: B:223:0x058d }] */
+    /* JADX WARN: Removed duplicated region for block: B:343:0x0754  */
+    /* JADX WARN: Removed duplicated region for block: B:347:0x0761  */
+    /* JADX WARN: Removed duplicated region for block: B:349:0x0766  */
+    /* JADX WARN: Removed duplicated region for block: B:351:0x076b  */
     /* JADX WARN: Removed duplicated region for block: B:356:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:358:0x0758 A[Catch: all -> 0x077a, TryCatch #18 {all -> 0x077a, blocks: (B:341:0x074a, B:344:0x075c, B:358:0x0758), top: B:340:0x074a }] */
-    /* JADX WARN: Removed duplicated region for block: B:362:0x077e  */
-    /* JADX WARN: Removed duplicated region for block: B:364:0x0783  */
-    /* JADX WARN: Removed duplicated region for block: B:366:0x0788  */
-    @Override // qkc
+    /* JADX WARN: Removed duplicated region for block: B:358:0x0757 A[Catch: all -> 0x0779, TryCatch #18 {all -> 0x0779, blocks: (B:341:0x0749, B:344:0x075b, B:358:0x0757), top: B:340:0x0749 }] */
+    /* JADX WARN: Removed duplicated region for block: B:362:0x077d  */
+    /* JADX WARN: Removed duplicated region for block: B:364:0x0782  */
+    /* JADX WARN: Removed duplicated region for block: B:366:0x0787  */
+    @Override // jmc
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -74,10 +74,12 @@ public final /* synthetic */ class wv0 implements qkc {
         Long l2;
         Long l3;
         int i;
+        byte[] byteArray;
+        byte[][] bArr5;
         String str3;
         String str4;
         AlertDialog$Builder alertDialog$Builder;
-        ca7 ca7Var;
+        xa7 xa7Var;
         str = "NULL_ERROR";
         int i2 = 0;
         switch (this.a) {
@@ -89,18 +91,18 @@ public final /* synthetic */ class wv0 implements qkc {
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (updates == null) {
-                    ewb ewbVar = zw0Var.e;
+                    rxb rxbVar = zw0Var.e;
                     if (tL_error != null) {
-                        new m41(zw0Var, ewbVar).g0(tL_error, false);
+                        new m41(zw0Var, rxbVar).g0(tL_error, false);
                         zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str5, "req_id"));
                         return;
                     } else {
-                        new m41(zw0Var, ewbVar).f0("UNKNOWN_BUTTON", false);
+                        new m41(zw0Var, rxbVar).f0("UNKNOWN_BUTTON", false);
                         zw0Var.u(ww0Var, "requested_chat_failed", zw0.x(str5, "req_id"));
                         return;
                     }
                 }
-                li7.s1(zw0Var.N).Z3(updates, false);
+                ij7.s1(zw0Var.N).Z3(updates, false);
                 zw0Var.u(ww0Var, "requested_chat_sent", zw0.x(str5, "req_id"));
                 long j = zw0Var.V.id;
                 Bundle bundle = new Bundle();
@@ -117,40 +119,40 @@ public final /* synthetic */ class wv0 implements qkc {
                 }
                 return;
             case 1:
-                oz4 oz4Var = (oz4) this.b;
-                sz szVar = (sz) this.c;
-                lz4 lz4Var = (lz4) this.d;
+                c05 c05Var = (c05) this.b;
+                tz tzVar = (tz) this.c;
+                zz4 zz4Var = (zz4) this.d;
                 TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = (TLRPC.TL_payments_getPaymentForm) this.e;
                 TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (tL_error2 != null) {
-                    szVar.a(Boolean.FALSE, tL_error2.text);
-                    lz4Var.f = false;
+                    tzVar.a(Boolean.FALSE, tL_error2.text);
+                    zz4Var.f = false;
                     return;
                 }
                 byte b = 0;
                 if (!(paymentForm instanceof TLRPC.TL_payments_paymentFormStarGift)) {
-                    szVar.a(Boolean.FALSE, "NO_PAYMENT_FORM");
-                    lz4Var.f = false;
+                    tzVar.a(Boolean.FALSE, "NO_PAYMENT_FORM");
+                    zz4Var.f = false;
                     return;
                 } else {
                     TL_stars.TL_payments_sendStarsForm tL_payments_sendStarsForm = new TL_stars.TL_payments_sendStarsForm();
                     tL_payments_sendStarsForm.form_id = ((TLRPC.TL_payments_paymentFormStarGift) paymentForm).form_id;
                     tL_payments_sendStarsForm.invoice = tL_payments_getPaymentForm.invoice;
-                    oz4Var.getConnectionsManager().sendRequestTyped(tL_payments_sendStarsForm, new sc(b), new p((Object) oz4Var, (Object) lz4Var, (Object) szVar, (byte) 10));
+                    c05Var.getConnectionsManager().sendRequestTyped(tL_payments_sendStarsForm, new tc(b), new p((Object) c05Var, (Object) zz4Var, (Object) tzVar, (byte) 10));
                     return;
                 }
             case 2:
                 c cVar = (c) this.b;
-                z75 z75Var = (z75) this.c;
+                p85 p85Var = (p85) this.c;
                 String str6 = (String) this.d;
                 Runnable runnable = (Runnable) this.e;
                 TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
                 if (apiresponse != null) {
                     try {
-                        z75Var.b = Long.parseLong(new JSONObject(apiresponse.response.data).getString("balance"));
-                        if (cVar.Q.get(str6) == z75Var) {
-                            cVar.B0(z75Var);
+                        p85Var.b = Long.parseLong(new JSONObject(apiresponse.response.data).getString("balance"));
+                        if (cVar.R.get(str6) == p85Var) {
+                            cVar.C0(p85Var);
                             cVar.W();
                         }
                     } catch (Exception e) {
@@ -160,13 +162,13 @@ public final /* synthetic */ class wv0 implements qkc {
                 runnable.run();
                 return;
             case 3:
-                ((c) this.b).h0((g85) this.c, true, new wv0(this.d, obj2, this.e, obj, (byte) 5));
+                ((c) this.b).h0((w85) this.c, true, new wv0(this.d, obj2, this.e, obj, (byte) 5));
                 return;
             case 4:
                 c cVar2 = (c) this.b;
                 tx1 tx1Var = (tx1) this.c;
-                g85 g85Var = (g85) this.d;
-                byte[] bArr5 = (byte[]) this.e;
+                w85 w85Var = (w85) this.d;
+                byte[] bArr6 = (byte[]) this.e;
                 Vector vector = (Vector) obj;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj2;
                 if (vector == null) {
@@ -186,9 +188,9 @@ public final /* synthetic */ class wv0 implements qkc {
                     tx1Var.a("INVALID_BACKUP_HOLDERS_COUNT");
                     return;
                 }
-                byte[][] bArr6 = new byte[size][];
+                byte[][] bArr7 = new byte[size][];
                 try {
-                    c = g85Var.c();
+                    c = w85Var.c();
                 } catch (Exception e2) {
                     e = e2;
                     str2 = "NULL_ERROR";
@@ -200,7 +202,7 @@ public final /* synthetic */ class wv0 implements qkc {
                 try {
                     bArr2 = c.e0(c);
                     try {
-                        bArr3 = c.t0(bArr2, new SecureRandom());
+                        bArr3 = c.u0(bArr2, new SecureRandom());
                         try {
                             try {
                             } catch (Exception e3) {
@@ -210,21 +212,21 @@ public final /* synthetic */ class wv0 implements qkc {
                             try {
                                 if (o21.a) {
                                     c2 = 2;
-                                    byte[] bArr7 = new byte[ru7.r3];
+                                    byte[] bArr8 = new byte[ov7.r3];
                                     try {
                                         int length = bArr3.length;
                                         c3 = 1;
                                         int i3 = 0;
                                         while (i3 < length) {
-                                            byte[] bArr8 = bArr3[i3];
+                                            byte[] bArr9 = bArr3[i3];
                                             String str7 = str;
-                                            while (i2 < bArr8.length) {
+                                            while (i2 < bArr9.length) {
                                                 try {
-                                                    bArr7[i2] = (byte) (bArr7[i2] ^ bArr8[i2]);
+                                                    bArr8[i2] = (byte) (bArr8[i2] ^ bArr9[i2]);
                                                     i2++;
                                                 } catch (Throwable th2) {
                                                     th = th2;
-                                                    Arrays.fill(bArr7, (byte) 0);
+                                                    Arrays.fill(bArr8, (byte) 0);
                                                     throw th;
                                                 }
                                             }
@@ -232,8 +234,8 @@ public final /* synthetic */ class wv0 implements qkc {
                                             str = str7;
                                             i2 = 0;
                                         }
-                                        c.S("enable backup: diagnostics sharesReconstructPaddedMnemonic=" + Arrays.equals(bArr2, bArr7));
-                                        Arrays.fill(bArr7, (byte) 0);
+                                        c.S("enable backup: diagnostics sharesReconstructPaddedMnemonic=" + Arrays.equals(bArr2, bArr8));
+                                        Arrays.fill(bArr8, (byte) 0);
                                     } catch (Throwable th3) {
                                         th = th3;
                                     }
@@ -249,121 +251,121 @@ public final /* synthetic */ class wv0 implements qkc {
                                         TL_wallet.mnemonic_decryptedKeyPart mnemonic_decryptedkeypart = new TL_wallet.mnemonic_decryptedKeyPart();
                                         mnemonic_decryptedkeypart.share = bArr3[i4];
                                         mnemonic_decryptedkeypart.serializeToStream(serializedData2);
-                                        byte[] byteArray = serializedData2.toByteArray();
-                                        byte[][] bArr9 = bArr6;
+                                        byteArray = serializedData2.toByteArray();
+                                        bArr5 = bArr7;
+                                    } catch (Throwable th4) {
+                                        th = th4;
+                                        serializedData = serializedData2;
+                                        bArr4 = null;
+                                    }
+                                    try {
+                                        long key_generate_temporary_private_key = ConferenceCall.key_generate_temporary_private_key();
+                                        l2 = Long.valueOf(key_generate_temporary_private_key);
+                                        int i5 = i4;
                                         try {
-                                            long key_generate_temporary_private_key = ConferenceCall.key_generate_temporary_private_key();
-                                            l2 = Long.valueOf(key_generate_temporary_private_key);
-                                            int i5 = i4;
+                                            byte[] key_to_public_key = ConferenceCall.key_to_public_key(key_generate_temporary_private_key);
+                                            serializedData = serializedData2;
                                             try {
-                                                byte[] key_to_public_key = ConferenceCall.key_to_public_key(key_generate_temporary_private_key);
-                                                serializedData = serializedData2;
+                                                long key_from_public_key = ConferenceCall.key_from_public_key(holderdc.public_key);
+                                                l3 = Long.valueOf(key_from_public_key);
                                                 try {
-                                                    long key_from_public_key = ConferenceCall.key_from_public_key(holderdc.public_key);
-                                                    l3 = Long.valueOf(key_from_public_key);
+                                                    long key_from_ecdh = ConferenceCall.key_from_ecdh(key_generate_temporary_private_key, key_from_public_key);
+                                                    Long valueOf = Long.valueOf(key_from_ecdh);
                                                     try {
-                                                        long key_from_ecdh = ConferenceCall.key_from_ecdh(key_generate_temporary_private_key, key_from_public_key);
-                                                        Long valueOf = Long.valueOf(key_from_ecdh);
-                                                        try {
-                                                            byte[] encrypt_message_for_one = ConferenceCall.encrypt_message_for_one(key_from_ecdh, byteArray);
-                                                            byte[] bArr10 = new byte[encrypt_message_for_one.length + 32];
-                                                            System.arraycopy(key_to_public_key, 0, bArr10, 0, 32);
-                                                            System.arraycopy(encrypt_message_for_one, 0, bArr10, 32, encrypt_message_for_one.length);
-                                                            bArr9[i5] = bArr10;
-                                                            if (byteArray != null) {
-                                                                Arrays.fill(byteArray, (byte) 0);
-                                                            }
-                                                            serializedData.cleanup();
-                                                            Long[] lArr = new Long[3];
-                                                            lArr[0] = valueOf;
-                                                            lArr[c3] = l3;
-                                                            lArr[c2] = l2;
-                                                            int i6 = 0;
-                                                            for (int i7 = 3; i6 < i7; i7 = 3) {
-                                                                Long l4 = lArr[i6];
-                                                                if (l4 != null) {
-                                                                    try {
-                                                                        ConferenceCall.key_destroy(l4.longValue());
-                                                                    } catch (Exception unused) {
-                                                                    }
-                                                                }
-                                                                i6++;
-                                                            }
-                                                            i4 = i5 + 1;
-                                                            bArr6 = bArr9;
-                                                        } catch (Throwable th4) {
-                                                            th = th4;
-                                                            bArr4 = byteArray;
-                                                            l = valueOf;
-                                                            if (bArr4 != null) {
-                                                            }
-                                                            serializedData.cleanup();
-                                                            Long[] lArr2 = new Long[3];
-                                                            lArr2[0] = l;
-                                                            lArr2[c3] = l3;
-                                                            lArr2[c2] = l2;
-                                                            while (i < 3) {
-                                                            }
-                                                            throw th;
+                                                        byte[] encrypt_message_for_one = ConferenceCall.encrypt_message_for_one(key_from_ecdh, byteArray);
+                                                        byte[] bArr10 = new byte[encrypt_message_for_one.length + 32];
+                                                        System.arraycopy(key_to_public_key, 0, bArr10, 0, 32);
+                                                        System.arraycopy(encrypt_message_for_one, 0, bArr10, 32, encrypt_message_for_one.length);
+                                                        bArr5[i5] = bArr10;
+                                                        if (byteArray != null) {
+                                                            Arrays.fill(byteArray, (byte) 0);
                                                         }
+                                                        serializedData.cleanup();
+                                                        Long[] lArr = new Long[3];
+                                                        lArr[0] = valueOf;
+                                                        lArr[c3] = l3;
+                                                        lArr[c2] = l2;
+                                                        int i6 = 0;
+                                                        for (int i7 = 3; i6 < i7; i7 = 3) {
+                                                            Long l4 = lArr[i6];
+                                                            if (l4 != null) {
+                                                                try {
+                                                                    ConferenceCall.key_destroy(l4.longValue());
+                                                                } catch (Exception unused) {
+                                                                }
+                                                            }
+                                                            i6++;
+                                                        }
+                                                        i4 = i5 + 1;
+                                                        bArr7 = bArr5;
                                                     } catch (Throwable th5) {
                                                         th = th5;
                                                         bArr4 = byteArray;
-                                                        l = null;
+                                                        l = valueOf;
+                                                        if (bArr4 != null) {
+                                                            Arrays.fill(bArr4, (byte) 0);
+                                                        }
+                                                        serializedData.cleanup();
+                                                        Long[] lArr2 = new Long[3];
+                                                        lArr2[0] = l;
+                                                        lArr2[c3] = l3;
+                                                        lArr2[c2] = l2;
+                                                        for (i = 0; i < 3; i++) {
+                                                            Long l5 = lArr2[i];
+                                                            if (l5 != null) {
+                                                                try {
+                                                                    ConferenceCall.key_destroy(l5.longValue());
+                                                                } catch (Exception unused2) {
+                                                                }
+                                                            }
+                                                        }
+                                                        throw th;
                                                     }
                                                 } catch (Throwable th6) {
                                                     th = th6;
                                                     bArr4 = byteArray;
                                                     l = null;
-                                                    l3 = null;
-                                                    if (bArr4 != null) {
-                                                    }
-                                                    serializedData.cleanup();
-                                                    Long[] lArr22 = new Long[3];
-                                                    lArr22[0] = l;
-                                                    lArr22[c3] = l3;
-                                                    lArr22[c2] = l2;
-                                                    while (i < 3) {
-                                                    }
-                                                    throw th;
                                                 }
                                             } catch (Throwable th7) {
                                                 th = th7;
-                                                serializedData = serializedData2;
+                                                bArr4 = byteArray;
+                                                l = null;
+                                                l3 = null;
+                                                if (bArr4 != null) {
+                                                }
+                                                serializedData.cleanup();
+                                                Long[] lArr22 = new Long[3];
+                                                lArr22[0] = l;
+                                                lArr22[c3] = l3;
+                                                lArr22[c2] = l2;
+                                                while (i < 3) {
+                                                }
+                                                throw th;
                                             }
                                         } catch (Throwable th8) {
                                             th = th8;
                                             serializedData = serializedData2;
-                                            bArr4 = byteArray;
-                                            l = null;
-                                            l2 = null;
-                                            l3 = null;
-                                            if (bArr4 != null) {
-                                                Arrays.fill(bArr4, (byte) 0);
-                                            }
-                                            serializedData.cleanup();
-                                            Long[] lArr222 = new Long[3];
-                                            lArr222[0] = l;
-                                            lArr222[c3] = l3;
-                                            lArr222[c2] = l2;
-                                            for (i = 0; i < 3; i++) {
-                                                Long l5 = lArr222[i];
-                                                if (l5 != null) {
-                                                    try {
-                                                        ConferenceCall.key_destroy(l5.longValue());
-                                                    } catch (Exception unused2) {
-                                                    }
-                                                }
-                                            }
-                                            throw th;
                                         }
                                     } catch (Throwable th9) {
                                         th = th9;
                                         serializedData = serializedData2;
-                                        bArr4 = null;
+                                        bArr4 = byteArray;
+                                        l = null;
+                                        l2 = null;
+                                        l3 = null;
+                                        if (bArr4 != null) {
+                                        }
+                                        serializedData.cleanup();
+                                        Long[] lArr222 = new Long[3];
+                                        lArr222[0] = l;
+                                        lArr222[c3] = l3;
+                                        lArr222[c2] = l2;
+                                        while (i < 3) {
+                                        }
+                                        throw th;
                                     }
                                 }
-                                byte[][] bArr11 = bArr6;
+                                byte[][] bArr11 = bArr7;
                                 byte b2 = 0;
                                 Arrays.fill(c, (byte) 0);
                                 Arrays.fill(bArr2, (byte) 0);
@@ -383,8 +385,8 @@ public final /* synthetic */ class wv0 implements qkc {
                                 }
                                 TL_wallet.enableBackup enablebackup = new TL_wallet.enableBackup();
                                 enablebackup.parts = new ArrayList<>(Arrays.asList(bArr11));
-                                enablebackup.new_public_key = bArr5;
-                                cVar2.h0(g85Var, false, new p((Object) cVar2, (Object) tx1Var, (Object) enablebackup, (byte) 17));
+                                enablebackup.new_public_key = bArr6;
+                                cVar2.h0(w85Var, false, new p((Object) cVar2, (Object) tx1Var, (Object) enablebackup, (byte) 17));
                                 return;
                             } catch (Exception e4) {
                                 e = e4;
@@ -501,15 +503,15 @@ public final /* synthetic */ class wv0 implements qkc {
                 }
                 break;
             case 5:
-                xkc xkcVar = (xkc) this.b;
-                xkc xkcVar2 = (xkc) this.c;
+                qmc qmcVar = (qmc) this.b;
+                qmc qmcVar2 = (qmc) this.c;
                 byte[] bArr12 = (byte[]) this.d;
                 TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP = (TLRPC.InputCheckPasswordSRP) this.e;
                 WalletEngine2.ImportedWalletProof importedWalletProof = (WalletEngine2.ImportedWalletProof) obj;
                 String str8 = (String) obj2;
                 if (importedWalletProof == null) {
-                    xkcVar.a(str8 != null ? str8 : "NULL_ERROR");
-                    xkcVar2.a(null);
+                    qmcVar.a(str8 != null ? str8 : "NULL_ERROR");
+                    qmcVar2.a(null);
                     return;
                 }
                 TL_wallet.replaceWallet replacewallet = new TL_wallet.replaceWallet();
@@ -522,24 +524,24 @@ public final /* synthetic */ class wv0 implements qkc {
                 walletownershipproof.timestamp = importedWalletProof.timestamp;
                 replacewallet.wallet = inputwalletimported;
                 replacewallet.password = inputCheckPasswordSRP;
-                xkcVar2.a(replacewallet);
+                qmcVar2.a(replacewallet);
                 return;
             case 6:
-                y75 y75Var = (y75) this.b;
+                o85 o85Var = (o85) this.b;
                 TL_wallet.nftItem nftitem = (TL_wallet.nftItem) this.c;
                 String str9 = (String) this.d;
-                qkc qkcVar = (qkc) this.e;
+                jmc jmcVar = (jmc) this.e;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str10 = (String) obj2;
                 if (wallettransaction != null) {
                     wallettransaction.nft = nftitem;
                     wallettransaction.comment = str9;
-                    wallettransaction.date = ConnectionsManager.getInstance(y75Var.h.a).getCurrentTime();
+                    wallettransaction.date = ConnectionsManager.getInstance(o85Var.h.a).getCurrentTime();
                 }
-                if (y75Var.a) {
+                if (o85Var.a) {
                     return;
                 }
-                qkcVar.a(wallettransaction, str10);
+                jmcVar.a(wallettransaction, str10);
                 return;
             case 7:
                 b bVar = (b) this.b;
@@ -548,7 +550,7 @@ public final /* synthetic */ class wv0 implements qkc {
                 String str13 = (String) this.e;
                 TL_wallet.walletUserAddress walletuseraddress = (TL_wallet.walletUserAddress) obj;
                 bVar.getClass();
-                if (walletuseraddress == null || walletuseraddress.user_id == 0 || li7.s1(bVar.n.a).X1(Long.valueOf(walletuseraddress.user_id)) == null) {
+                if (walletuseraddress == null || walletuseraddress.user_id == 0 || ij7.s1(bVar.n.a).X1(Long.valueOf(walletuseraddress.user_id)) == null) {
                     return;
                 }
                 ArrayList arrayList = bVar.b;
@@ -574,137 +576,137 @@ public final /* synthetic */ class wv0 implements qkc {
                 }
                 return;
             case 8:
-                la5 la5Var = (la5) this.b;
-                ha5 ha5Var = (ha5) this.c;
-                g85 g85Var2 = (g85) this.d;
-                t75 t75Var = (t75) this.e;
+                cb5 cb5Var = (cb5) this.b;
+                ya5 ya5Var = (ya5) this.c;
+                w85 w85Var2 = (w85) this.d;
+                j85 j85Var = (j85) this.e;
                 String str14 = (String) obj;
                 String str15 = (String) obj2;
                 if (str14 != null) {
                     try {
-                        if (la5Var.A(ha5Var) && !la5Var.i(ha5Var)) {
-                            la5Var.y(ha5Var, g85Var2, new JSONObject().put("internalBoc", str14), -1, null, t75Var);
+                        if (cb5Var.A(ya5Var) && !cb5Var.i(ya5Var)) {
+                            cb5Var.y(ya5Var, w85Var2, new JSONObject().put("internalBoc", str14), -1, null, j85Var);
                             return;
                         }
                     } catch (JSONException e7) {
-                        la5Var.y(ha5Var, g85Var2, null, 0, la5.h("sign message response", e7), t75Var);
+                        cb5Var.y(ya5Var, w85Var2, null, 0, cb5.h("sign message response", e7), j85Var);
                         return;
                     }
                 }
                 if (str15 == null) {
                     str15 = "Request expired or wallet changed";
                 }
-                la5Var.y(ha5Var, g85Var2, null, 0, str15, t75Var);
+                cb5Var.y(ya5Var, w85Var2, null, 0, str15, j85Var);
                 return;
             case 9:
-                la5 la5Var2 = (la5) this.b;
-                ha5 ha5Var2 = (ha5) this.c;
-                g85 g85Var3 = (g85) this.d;
-                xkc xkcVar3 = (xkc) this.e;
+                cb5 cb5Var2 = (cb5) this.b;
+                ya5 ya5Var2 = (ya5) this.c;
+                w85 w85Var3 = (w85) this.d;
+                qmc qmcVar3 = (qmc) this.e;
                 TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj;
                 String str16 = (String) obj2;
-                if (sendtransfer != null && str16 == null && la5Var2.A(ha5Var2) && !la5Var2.i(ha5Var2)) {
-                    Utilities.e.b(new v15((Object) la5Var2, (Object) sendtransfer, (Object) ha5Var2, (Object) xkcVar3, (Object) g85Var3, (byte) 3));
+                if (sendtransfer != null && str16 == null && cb5Var2.A(ya5Var2) && !cb5Var2.i(ya5Var2)) {
+                    Utilities.e.b(new j25((Object) cb5Var2, (Object) sendtransfer, (Object) ya5Var2, (Object) qmcVar3, (Object) w85Var3, (byte) 3));
                     return;
                 }
                 if (str16 == null) {
                     str16 = "Transfer unavailable or request expired";
                 }
-                la5Var2.y(ha5Var2, g85Var3, null, 0, str16, xkcVar3);
+                cb5Var2.y(ya5Var2, w85Var3, null, 0, str16, qmcVar3);
                 return;
             case 10:
-                t75 t75Var2 = (t75) this.b;
-                g85 g85Var4 = (g85) this.c;
-                ha5 ha5Var3 = (ha5) this.d;
-                da5 da5Var = (da5) this.e;
+                j85 j85Var2 = (j85) this.b;
+                w85 w85Var4 = (w85) this.c;
+                ya5 ya5Var3 = (ya5) this.d;
+                ua5 ua5Var = (ua5) this.e;
                 TL_wallet.tonConnectChallenge tonconnectchallenge = (TL_wallet.tonConnectChallenge) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
                 if (tonconnectchallenge == null || tL_error4 != null) {
-                    t75Var2.a(la5.z(tL_error4, "registerKey"));
+                    j85Var2.a(cb5.z(tL_error4, "registerKey"));
                     return;
                 } else {
-                    Utilities.e.b(new v15((Object) g85Var4, (Object) ha5Var3, (Object) tonconnectchallenge, (Object) t75Var2, (Object) da5Var, (byte) 2));
+                    Utilities.e.b(new j25((Object) w85Var4, (Object) ya5Var3, (Object) tonconnectchallenge, (Object) j85Var2, (Object) ua5Var, (byte) 2));
                     return;
                 }
             case 11:
-                rx6 rx6Var = (rx6) this.b;
-                px6 px6Var = (px6) this.c;
-                qx6 qx6Var = (qx6) this.d;
-                xkc xkcVar4 = (xkc) this.e;
+                my6 my6Var = (my6) this.b;
+                ky6 ky6Var = (ky6) this.c;
+                ly6 ly6Var = (ly6) this.d;
+                qmc qmcVar4 = (qmc) this.e;
                 TLRPC.messages_FoundStickers messages_foundstickers = (TLRPC.messages_FoundStickers) obj;
-                rx6Var.S1.remove(px6Var);
-                if (qx6Var == null) {
-                    qx6Var = new qx6();
+                my6Var.S1.remove(ky6Var);
+                if (ly6Var == null) {
+                    ly6Var = new ly6();
                 }
-                ArrayList arrayList2 = qx6Var.a;
+                ArrayList arrayList2 = ly6Var.a;
                 if (messages_foundstickers instanceof TLRPC.TL_messages_foundStickers) {
                     TLRPC.TL_messages_foundStickers tL_messages_foundStickers = (TLRPC.TL_messages_foundStickers) messages_foundstickers;
                     arrayList2.addAll(tL_messages_foundStickers.stickers);
-                    qx6Var.b = (tL_messages_foundStickers.flags & 1) != 0 ? Integer.valueOf(tL_messages_foundStickers.next_offset) : null;
+                    ly6Var.b = (tL_messages_foundStickers.flags & 1) != 0 ? Integer.valueOf(tL_messages_foundStickers.next_offset) : null;
                 }
-                rx6Var.T1.put(px6Var, qx6Var);
-                xkcVar4.a(arrayList2);
+                my6Var.T1.put(ky6Var, ly6Var);
+                qmcVar4.a(arrayList2);
                 return;
             case 12:
-                rx6 rx6Var2 = (rx6) this.b;
+                my6 my6Var2 = (my6) this.b;
                 String str17 = (String) this.d;
-                xkc xkcVar5 = (xkc) this.c;
+                qmc qmcVar5 = (qmc) this.c;
                 TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) this.e;
                 TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj2;
-                rx6Var2.J0.remove(str17);
-                if (xkcVar5 != null) {
-                    xkcVar5.a(tL_messages_stickerSet);
+                my6Var2.J0.remove(str17);
+                if (qmcVar5 != null) {
+                    qmcVar5.a(tL_messages_stickerSet);
                 }
                 if (tL_messages_stickerSet != null) {
                     TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
                     if (stickerSet != null) {
-                        rx6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
-                        rx6Var2.O.put(tL_messages_stickerSet.set.short_name.toLowerCase(), tL_messages_stickerSet);
+                        my6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
+                        my6Var2.O.put(tL_messages_stickerSet.set.short_name.toLowerCase(), tL_messages_stickerSet);
                         if (inputStickerSet instanceof TLRPC.TL_inputStickerSetEmojiDefaultStatuses) {
-                            rx6Var2.P = tL_messages_stickerSet;
-                            rx6Var2.Q = tL_messages_stickerSet;
+                            my6Var2.P = tL_messages_stickerSet;
+                            my6Var2.Q = tL_messages_stickerSet;
                         }
                     }
-                    rx6Var2.Y1(tL_messages_stickerSet);
-                    rx6Var2.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
+                    my6Var2.Y1(tL_messages_stickerSet);
+                    my6Var2.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                     return;
                 }
                 return;
             case 13:
-                bt7 bt7Var = (bt7) this.b;
+                yt7 yt7Var = (yt7) this.b;
                 String str18 = (String) this.d;
-                fi7 fi7Var = (fi7) this.c;
+                cj7 cj7Var = (cj7) this.c;
                 Activity activity = (Activity) this.e;
                 Boolean bool = (Boolean) obj2;
                 if (((Boolean) obj).booleanValue()) {
                     if (bool.booleanValue()) {
-                        bt7Var.a().m(str18, true);
+                        yt7Var.a().m(str18, true);
                     }
-                    fi7Var.run();
+                    cj7Var.run();
                     v11.o(activity, str18, false, null);
                     return;
                 }
                 return;
             case 14:
-                ce ceVar = (ce) this.b;
-                i95 i95Var = (i95) this.c;
+                de deVar = (de) this.b;
+                z95 z95Var = (z95) this.c;
                 String str19 = (String) this.d;
-                ewb ewbVar2 = (ewb) this.e;
-                ceVar.dismiss();
+                rxb rxbVar2 = (rxb) this.e;
+                deVar.dismiss();
                 if (((TLRPC.Bool) obj) instanceof TLRPC.TL_boolTrue) {
-                    i95Var.run();
+                    z95Var.run();
                     return;
                 }
-                vy0 vy0Var = ay7.a;
+                vy0 vy0Var = xy7.a;
                 if (vy0Var != null) {
                     vy0Var.dismiss();
-                    ay7.a = null;
+                    xy7.a = null;
                 }
-                ay7.a().I(R.raw.error, jh6.M0(2131753115, null), TextUtils.isEmpty(str19) ? jh6.M0(2131753116, null) : am.O2(jwb.w0(jwb.vj, ewbVar2), jh6.a0(null, null, 2131753117, str19))).j();
+                xy7.a().I(R.raw.error, fi6.M0(2131753115, null), TextUtils.isEmpty(str19) ? fi6.M0(2131753116, null) : bm.O2(vxb.u0(vxb.pj, rxbVar2), fi6.a0(null, null, 2131753117, str19))).j();
                 return;
             case 15:
-                d3b d3bVar = (d3b) this.b;
-                qkc qkcVar2 = (qkc) this.c;
+                p4b p4bVar = (p4b) this.b;
+                jmc jmcVar2 = (jmc) this.c;
                 ArrayList arrayList3 = (ArrayList) this.d;
                 Runnable runnable2 = (Runnable) this.e;
                 TLRPC.Updates updates2 = (TLRPC.Updates) obj;
@@ -712,29 +714,29 @@ public final /* synthetic */ class wv0 implements qkc {
                 if (updates2 == null) {
                     if (tL_error5 != null) {
                         if ("STARGIFT_CRAFT_UNAVAILABLE".equalsIgnoreCase(tL_error5.text)) {
-                            alertDialog$Builder = new AlertDialog$Builder(0, new e83(), d3bVar.getContext());
-                            alertDialog$Builder.a.S = jh6.M0(2131749696, null);
-                            alertDialog$Builder.a.U = am.V2(jh6.M0(2131749698, null));
+                            alertDialog$Builder = new AlertDialog$Builder(0, new s83(), p4bVar.getContext());
+                            alertDialog$Builder.a.S = fi6.M0(2131749689, null);
+                            alertDialog$Builder.a.U = bm.V2(fi6.M0(2131749691, null));
                         } else {
                             String str20 = tL_error5.text;
                             if (str20 == null || !str20.startsWith("STARGIFT_CRAFT_TOO_EARLY_")) {
-                                d3bVar.j().g0(tL_error5, false);
+                                p4bVar.j().g0(tL_error5, false);
                                 runnable2.run();
                                 return;
                             } else {
-                                long parseLong = Long.parseLong(tL_error5.text.substring(25)) + ConnectionsManager.getInstance(d3bVar.a).getCurrentTime();
-                                alertDialog$Builder = new AlertDialog$Builder(0, new e83(), d3bVar.getContext());
-                                alertDialog$Builder.a.S = jh6.M0(2131749696, null);
-                                alertDialog$Builder.a.U = am.V2(jh6.a0(null, null, 2131749697, jh6.x(parseLong, true)));
+                                long parseLong = Long.parseLong(tL_error5.text.substring(25)) + ConnectionsManager.getInstance(p4bVar.a).getCurrentTime();
+                                alertDialog$Builder = new AlertDialog$Builder(0, new s83(), p4bVar.getContext());
+                                alertDialog$Builder.a.S = fi6.M0(2131749689, null);
+                                alertDialog$Builder.a.U = bm.V2(fi6.a0(null, null, 2131749690, fi6.x(parseLong, true)));
                             }
                         }
-                        j10.u(null, 2131747489, alertDialog$Builder, null);
+                        o40.v(null, 2131747473, alertDialog$Builder, null);
                         runnable2.run();
                         return;
                     }
                     return;
                 }
-                ArrayList y0 = li7.y0(updates2, TL_update.TL_updateNewMessage.class);
+                ArrayList y0 = ij7.y0(updates2, TL_update.TL_updateNewMessage.class);
                 int size3 = y0.size();
                 int i13 = 0;
                 while (true) {
@@ -743,73 +745,73 @@ public final /* synthetic */ class wv0 implements qkc {
                         i13++;
                         TLRPC.Message message = ((TL_update.TL_updateNewMessage) obj4).message;
                         if (message != null && (message.action instanceof TLRPC.TL_messageActionStarGiftUnique)) {
-                            ca7Var = new ca7(d3bVar.a, message, false, false);
+                            xa7Var = new xa7(p4bVar.a, message, false, false);
                         }
                     } else {
-                        ca7Var = null;
+                        xa7Var = null;
                     }
                 }
-                li7.s1(d3bVar.a).Z3(updates2, false);
-                if (ca7Var != null) {
-                    TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) ca7Var.k.action).gift;
-                    qkcVar2.a(starGift, new ex8((Object) d3bVar, (Object) ca7Var, (Object) arrayList3, (Object) starGift, (byte) 29));
+                ij7.s1(p4bVar.a).Z3(updates2, false);
+                if (xa7Var != null) {
+                    TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) xa7Var.k.action).gift;
+                    jmcVar2.a(starGift, new x1b((Object) p4bVar, (Object) xa7Var, (Object) arrayList3, (Object) starGift, (byte) 0));
                     return;
                 }
-                qkcVar2.a(null, null);
-                o5b.v(d3bVar.a, false).L();
-                f5b D = o5b.v(d3bVar.a, false).D(djc.h(d3bVar.a).e(), false);
+                jmcVar2.a(null, null);
+                a7b.v(p4bVar.a, false).L();
+                r6b D = a7b.v(p4bVar.a, false).D(wkc.h(p4bVar.a).e(), false);
                 if (D != null) {
                     D.m(arrayList3, null);
                     return;
                 }
                 return;
             case 16:
-                d3b d3bVar2 = (d3b) this.b;
+                p4b p4bVar2 = (p4b) this.b;
                 u11 u11Var = (u11) this.c;
-                d25 d25Var = (d25) this.d;
-                m0b m0bVar = (m0b) this.e;
+                r25 r25Var = (r25) this.d;
+                v1b v1bVar = (v1b) this.e;
                 TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
                 TLRPC.TL_error tL_error6 = (TLRPC.TL_error) obj2;
                 if (stargiftdepositpayload != null) {
-                    m0bVar.a(stargiftdepositpayload);
+                    v1bVar.a(stargiftdepositpayload);
                     return;
                 } else {
                     u11Var.b();
-                    (d25Var != null ? new m41(d25Var.c, d3bVar2.H0) : d3bVar2.j()).g0(tL_error6, false);
+                    (r25Var != null ? new m41(r25Var.c, p4bVar2.H0) : p4bVar2.j()).g0(tL_error6, false);
                     return;
                 }
             case 17:
                 boolean[] zArr = (boolean[]) this.b;
-                yq7[] yq7VarArr = (yq7[]) this.c;
-                ewb ewbVar3 = (ewb) this.d;
-                xxa xxaVar = (xxa) this.e;
+                ur7[] ur7VarArr = (ur7[]) this.c;
+                rxb rxbVar3 = (rxb) this.d;
+                hza hzaVar = (hza) this.e;
                 String str21 = (String) obj;
                 String str22 = (String) obj2;
                 zArr[0] = false;
                 if (str22 != null) {
-                    new m41(yq7VarArr[0].E, ewbVar3).f0(str22, false);
+                    new m41(ur7VarArr[0].E, rxbVar3).f0(str22, false);
                     return;
                 }
-                xxaVar.setPadding(am.M(19.0f), am.M(9.0f), am.M(15.0f), am.M(8.0f));
+                hzaVar.setPadding(bm.M(19.0f), bm.M(9.0f), bm.M(15.0f), bm.M(8.0f));
                 SpannableString spannableString = new SpannableString(str21);
-                bvb bvbVar = new bvb();
-                bvbVar.a |= 256;
-                spannableString.setSpan(new cvb(bvbVar, 0), 0, spannableString.length(), 33);
-                xxaVar.setText(spannableString);
-                xxaVar.setTextIsSelectable(true);
-                xxaVar.setOnClickListener(null);
-                xxaVar.setStateListAnimator(null);
-                if (xxaVar.d || xxaVar.f) {
+                owb owbVar = new owb();
+                owbVar.a |= 256;
+                spannableString.setSpan(new pwb(owbVar, 0), 0, spannableString.length(), 33);
+                hzaVar.setText(spannableString);
+                hzaVar.setTextIsSelectable(true);
+                hzaVar.setOnClickListener(null);
+                hzaVar.setStateListAnimator(null);
+                if (hzaVar.d || hzaVar.f) {
                     return;
                 }
-                xxaVar.e = true;
-                if (xxaVar.getLayout() == null || xxaVar.isLayoutRequested()) {
+                hzaVar.e = true;
+                if (hzaVar.getLayout() == null || hzaVar.isLayoutRequested()) {
                     return;
                 }
-                xxaVar.c((xxaVar.getWidth() / 2.0f) - xxaVar.getPaddingLeft(), ((xxaVar.getHeight() / 2.0f) - xxaVar.getPaddingTop()) + xxaVar.getScrollY());
+                hzaVar.c((hzaVar.getWidth() / 2.0f) - hzaVar.getPaddingLeft(), ((hzaVar.getHeight() / 2.0f) - hzaVar.getPaddingTop()) + hzaVar.getScrollY());
                 return;
             default:
-                ((x2d) this.b).i0((c) this.c, (TLRPC.User) this.e, (String) this.d, (TL_wallet.walletTransaction) obj, (String) obj2);
+                ((r4d) this.b).i0((c) this.c, (TLRPC.User) this.e, (String) this.d, (TL_wallet.walletTransaction) obj, (String) obj2);
                 return;
         }
     }

@@ -1,32 +1,50 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wy5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xy5 b;
+public final class wy5 extends ag9 {
+    public int g3;
+    public final /* synthetic */ jz5 h3;
 
-    public /* synthetic */ wy5(xy5 xy5Var, byte b) {
-        this.a = b;
-        this.b = xy5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wy5(jz5 jz5Var, Context context) {
+        super(context, null);
+        this.h3 = jz5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        xy5 xy5Var = this.b;
-        switch (b) {
-            case 0:
-                xy5Var.e.T1 = null;
-                xy5Var.requestLayout();
-                break;
-            default:
-                xy5Var.e.T1 = null;
-                xy5Var.a = false;
-                break;
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        jz5 jz5Var = this.h3;
+        wy5 wy5Var = jz5Var.L1;
+        if (this.g3 != View.MeasureSpec.getSize(i2)) {
+            this.g3 = View.MeasureSpec.getSize(i2);
+            jz5Var.Q1 = true;
+            wy5Var.setPadding(0, 0, 0, 0);
+            jz5Var.Q1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
+            int measuredHeight = getMeasuredHeight();
+            int i3 = this.g3;
+            int i4 = (int) ((i3 / 5.0f) * 2.0f);
+            if (i4 < bm.M(60.0f) + (i3 - measuredHeight)) {
+                i4 = this.g3 - measuredHeight;
+            }
+            jz5Var.Q1 = true;
+            wy5Var.setPadding(0, i4, 0, 0);
+            jz5Var.Q1 = false;
+            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
         }
+        super.onMeasure(i, i2);
+    }
+
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.h3.Q1) {
+            return;
+        }
+        super.requestLayout();
     }
 }

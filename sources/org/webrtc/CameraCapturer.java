@@ -9,7 +9,7 @@ import java.util.List;
 import org.webrtc.CameraSession;
 import org.webrtc.CameraVideoCapturer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 abstract class CameraCapturer implements CameraVideoCapturer {
     private static final int MAX_OPEN_CAMERA_ATTEMPTS = 3;
@@ -179,7 +179,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
     private final Object stateLock = new Object();
     private SwitchState switchState = SwitchState.IDLE;
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     enum SwitchState {
         IDLE,
         PENDING,
@@ -217,13 +217,13 @@ abstract class CameraCapturer implements CameraVideoCapturer {
         List asList = Arrays.asList(cameraEnumerator.getDeviceNames());
         this.uiThreadHandler = new Handler(Looper.getMainLooper());
         if (asList.isEmpty()) {
-            ul4.i("No cameras attached.");
+            im4.j("No cameras attached.");
             throw null;
         }
         if (asList.contains(this.cameraName)) {
             return;
         }
-        ih6.i(j10.k(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
+        ei6.j(o40.l(new StringBuilder("Camera name "), this.cameraName, " does not match any known camera device."));
         throw null;
     }
 
@@ -233,7 +233,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
             return;
         }
         Logging.e(TAG, "Check is on camera thread failed.");
-        ul4.i("Not on camera thread.");
+        im4.j("Not on camera thread.");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -260,7 +260,7 @@ abstract class CameraCapturer implements CameraVideoCapturer {
     public void switchCameraInternal(CameraVideoCapturer.CameraSwitchHandler cameraSwitchHandler, String str) {
         Logging.d(TAG, "switchCamera internal");
         if (!Arrays.asList(this.cameraEnumerator.getDeviceNames()).contains(str)) {
-            reportCameraSwitchError(j10.i("Attempted to switch to unknown camera device ", str), cameraSwitchHandler);
+            reportCameraSwitchError(o40.j("Attempted to switch to unknown camera device ", str), cameraSwitchHandler);
             return;
         }
         synchronized (this.stateLock) {
@@ -306,9 +306,9 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override // org.webrtc.VideoCapturer
     public void changeCaptureFormat(int i, int i2, int i3) {
-        StringBuilder o = ku2.o("changeCaptureFormat: ", i, "x", i2, "@");
-        o.append(i3);
-        Logging.d(TAG, o.toString());
+        StringBuilder n = zu2.n("changeCaptureFormat: ", i, "x", i2, "@");
+        n.append(i3);
+        Logging.d(TAG, n.toString());
         synchronized (this.stateLock) {
             stopCapture();
             startCapture(i, i2, i3);
@@ -374,11 +374,11 @@ abstract class CameraCapturer implements CameraVideoCapturer {
 
     @Override // org.webrtc.VideoCapturer
     public void startCapture(int i, int i2, int i3) {
-        StringBuilder o = ku2.o("startCapture: ", i, "x", i2, "@");
-        o.append(i3);
-        Logging.d(TAG, o.toString());
+        StringBuilder n = zu2.n("startCapture: ", i, "x", i2, "@");
+        n.append(i3);
+        Logging.d(TAG, n.toString());
         if (this.applicationContext == null) {
-            ul4.i("CameraCapturer must be initialized before calling startCapture.");
+            im4.j("CameraCapturer must be initialized before calling startCapture.");
             return;
         }
         synchronized (this.stateLock) {

@@ -1,36 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class x1a extends c2 implements a03 {
-    public final dz2 e;
+public final class x1a extends h2 {
+    public static final /* synthetic */ vl4 f;
+    public static final /* synthetic */ vl4 h;
+    public static final /* synthetic */ vl4 n;
+    public List e;
 
-    public x1a(dz2 dz2Var, qz2 qz2Var) {
-        super(qz2Var, true);
-        this.e = dz2Var;
+    static {
+        pb4 pb4Var = new pb4(x1a.class, "SampleToChunkBox.java");
+        f = pb4Var.e(pb4Var.d("getEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.util.List"));
+        h = pb4Var.e(pb4Var.d("setEntries", "com.coremedia.iso.boxes.SampleToChunkBox", "java.util.List", "entries", "void"));
+        n = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SampleToChunkBox", "", "", "java.lang.String"));
+        pb4Var.e(pb4Var.d("blowup", "com.coremedia.iso.boxes.SampleToChunkBox", "int", "chunkCount", "[J"));
     }
 
-    @Override // h16
-    public final boolean A() {
-        return true;
-    }
-
-    @Override // h16
-    public void f(Object obj) {
-        vfc.c(zye.a(this.e), s7e.a(obj));
-    }
-
-    @Override // h16
-    public void g(Object obj) {
-        this.e.resumeWith(s7e.a(obj));
-    }
-
-    @Override // a03
-    public final a03 getCallerFrame() {
-        dz2 dz2Var = this.e;
-        if (dz2Var instanceof a03) {
-            return (a03) dz2Var;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        int a = d6e.a(w0f.g(byteBuffer));
+        this.e = new ArrayList(a);
+        for (int i = 0; i < a; i++) {
+            this.e.add(new w1a(w0f.g(byteBuffer), w0f.g(byteBuffer), w0f.g(byteBuffer)));
         }
-        return null;
+    }
+
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        byteBuffer.putInt(this.e.size());
+        for (w1a w1aVar : this.e) {
+            byteBuffer.putInt((int) w1aVar.a);
+            byteBuffer.putInt((int) w1aVar.b);
+            byteBuffer.putInt((int) w1aVar.c);
+        }
+    }
+
+    @Override // z1
+    public final long getContentSize() {
+        return (this.e.size() * 12) + 8;
+    }
+
+    public final String toString() {
+        wha b = pb4.b(n, this, this);
+        yk9.a().getClass();
+        yk9.b(b);
+        return "SampleToChunkBox[entryCount=" + this.e.size() + "]";
     }
 }

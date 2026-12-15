@@ -1,50 +1,233 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.app.Activity;
+import android.content.Context;
+import android.text.TextUtils;
+import android.util.Property;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yk4 extends xre {
-    public final /* synthetic */ dl4 a;
+public final class yk4 extends vy0 implements kv7 {
+    public static final /* synthetic */ int s1 = 0;
+    public int h1;
+    public final cv i1;
+    public final t82 j1;
+    public final TextView k1;
+    public AnimatorSet l1;
+    public final View m1;
+    public int n1;
+    public boolean o1;
+    public ow2 p1;
+    public final ArrayList q1;
+    public final ArrayList r1;
 
-    public yk4(dl4 dl4Var) {
-        this.a = dl4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yk4(nm3 nm3Var, ArrayList arrayList) {
+        super(nm3Var.getParentActivity(), false);
+        byte b = 0;
+        G();
+        this.r1 = arrayList;
+        this.q1 = new ArrayList(nm3Var.getMessagesController().I0);
+        int i = 0;
+        while (i < this.q1.size()) {
+            if (((ni7) this.q1.get(i)).d()) {
+                this.q1.remove(i);
+                i--;
+            }
+            i++;
+        }
+        Activity parentActivity = nm3Var.getParentActivity();
+        rc2 rc2Var = new rc2(this, parentActivity);
+        this.b = rc2Var;
+        rc2Var.setWillNotDraw(false);
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.setPadding(i2, 0, i2, 0);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, bm.h1(), 51);
+        layoutParams.topMargin = bm.M(48.0f);
+        View view = new View(parentActivity);
+        this.m1 = view;
+        xyb.h(vxb.P5, null, view);
+        view.setAlpha(0.0f);
+        view.setVisibility(4);
+        view.setTag(1);
+        this.b.addView(view, layoutParams);
+        cv cvVar = new cv((byte) 21, (Context) parentActivity, (Object) this);
+        this.i1 = cvVar;
+        cvVar.setTag(14);
+        getContext();
+        cvVar.setLayoutManager(new lb6(1, false));
+        t82 t82Var = new t82(this, parentActivity, (byte) 4);
+        this.j1 = t82Var;
+        cvVar.setAdapter(t82Var);
+        cvVar.setVerticalScrollBarEnabled(false);
+        cvVar.setPadding(bm.M(10.0f), 0, bm.M(10.0f), 0);
+        cvVar.setClipToPadding(false);
+        xyb.l(cvVar, 21, vxb.u5, null);
+        cvVar.setOnScrollListener(new br2(this, (byte) 13));
+        cvVar.setOnItemClickListener(new xk4(this, b));
+        this.b.addView(cvVar, x2f.d(-1, -1.0f, 51, 0.0f, 48.0f, 0.0f, 0.0f));
+        TextView textView = new TextView(parentActivity);
+        this.k1 = textView;
+        textView.setLines(1);
+        textView.setSingleLine(true);
+        xyb.X(textView, vxb.d5, null);
+        textView.setTextSize(1, 20.0f);
+        xyb.G(textView, vxb.e5, null);
+        xyb.C(textView, vxb.f5, null);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setPadding(bm.M(24.0f), 0, bm.M(24.0f), 0);
+        textView.setGravity(16);
+        textView.setText(fi6.M0(2131750752, null));
+        textView.setTypeface(bm.o());
+        this.b.addView(textView, x2f.d(-1, 50.0f, 51, 0.0f, 0.0f, 40.0f, 0.0f));
+        ov7.e().b(this, ov7.n4);
     }
 
-    @Override // xre
-    public final boolean b(int i, int i2) {
-        dl4 dl4Var = this.a;
-        bl4 bl4Var = (bl4) dl4Var.h3.get(i);
-        bl4 bl4Var2 = (bl4) dl4Var.g3.get(i2);
-        if (!bl4Var.b(bl4Var2)) {
-            return false;
-        }
-        byte b = bl4Var.d;
-        if (b != 4) {
-            return b == 6 ? bl4Var.c.equals(bl4Var2.c) : b == 7;
-        }
-        TLObject tLObject = bl4Var.f;
-        if (tLObject instanceof TLRPC.User) {
-            TLObject tLObject2 = bl4Var2.f;
-            if (tLObject2 instanceof TLRPC.User) {
-                return ((TLRPC.User) tLObject).id == ((TLRPC.User) tLObject2).id;
+    public static ArrayList y0(e eVar, ni7 ni7Var, ArrayList arrayList, boolean z, boolean z2) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            long longValue = ((Long) arrayList.get(i)).longValue();
+            if (ri3.B(longValue)) {
+                TLRPC.EncryptedChat a1 = eVar.getMessagesController().a1(Integer.valueOf((int) (longValue & 4294967295L)));
+                if (a1 != null) {
+                    longValue = a1.user_id;
+                    if (arrayList2.contains(Long.valueOf(longValue))) {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+            }
+            if (ni7Var != null) {
+                if (z) {
+                    if (ni7Var.h.contains(Long.valueOf(longValue))) {
+                        continue;
+                    }
+                } else if (ni7Var.i.contains(Long.valueOf(longValue))) {
+                    continue;
+                }
+            }
+            arrayList2.add(Long.valueOf(longValue));
+            if (z2) {
+                break;
             }
         }
-        if (!(tLObject instanceof TLRPC.Chat)) {
-            return false;
+        return arrayList2;
+    }
+
+    @Override // vy0
+    public final boolean A() {
+        return false;
+    }
+
+    public final void A0() {
+        cv cvVar = this.i1;
+        int childCount = cvVar.getChildCount();
+        View view = this.m1;
+        TextView textView = this.k1;
+        if (childCount <= 0) {
+            int paddingTop = cvVar.getPaddingTop();
+            this.n1 = paddingTop;
+            cvVar.setTopGlowOffset(paddingTop);
+            textView.setTranslationY(this.n1);
+            view.setTranslationY(this.n1);
+            this.b.invalidate();
+            return;
         }
-        TLObject tLObject3 = bl4Var2.f;
-        return (tLObject3 instanceof TLRPC.Chat) && ((TLRPC.Chat) tLObject).id == ((TLRPC.Chat) tLObject3).id;
+        int i = 0;
+        View childAt = cvVar.getChildAt(0);
+        kf9 kf9Var = (kf9) cvVar.I(childAt);
+        int top = childAt.getTop();
+        if (top < 0 || kf9Var == null || kf9Var.b() != 0) {
+            z0(true);
+        } else {
+            z0(false);
+            i = top;
+        }
+        if (this.n1 != i) {
+            this.n1 = i;
+            cvVar.setTopGlowOffset(i);
+            textView.setTranslationY(this.n1);
+            view.setTranslationY(this.n1);
+            this.b.invalidate();
+        }
     }
 
-    @Override // xre
-    public final int c() {
-        return this.a.g3.size();
+    @Override // kv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ov7.n4) {
+            bm.e0(this.i1, new jn0((byte) 11));
+        }
     }
 
-    @Override // xre
-    public final int d() {
-        return this.a.h3.size();
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        super.dismiss();
+        ov7.e().n(this, ov7.n4);
+    }
+
+    @Override // vy0
+    public final void l0() {
+        super.l0();
+        cv cvVar = this.i1;
+        if (cvVar != null) {
+            try {
+                int u0 = vxb.u0(vxb.xi, this.H0);
+                if (u0 != this.h1) {
+                    this.h1 = u0;
+                    for (int i = 0; i < cvVar.getChildCount(); i++) {
+                        View childAt = cvVar.getChildAt(i);
+                        if ((childAt instanceof py0) && ((py0) childAt).getTextView() != null) {
+                            ((py0) childAt).getTextView().setEmojiColor(u0);
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        }
+    }
+
+    public final void z0(boolean z) {
+        Integer num;
+        byte b = 1;
+        View view = this.m1;
+        Object tag = view.getTag();
+        if (z) {
+            if (tag == null) {
+                return;
+            } else {
+                num = null;
+            }
+        } else if (tag != null) {
+            return;
+        } else {
+            num = 1;
+        }
+        view.setTag(num);
+        if (z) {
+            view.setVisibility(0);
+        }
+        AnimatorSet animatorSet = this.l1;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+        }
+        AnimatorSet animatorSet2 = new AnimatorSet();
+        this.l1 = animatorSet2;
+        animatorSet2.playTogether(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.ALPHA, z ? 1.0f : 0.0f));
+        this.l1.setDuration(150L);
+        this.l1.addListener(new dj4(b, this, z));
+        this.l1.start();
     }
 }

@@ -1,37 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum w3f implements oxd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
-
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    w3f(int i) {
-        this.a = i;
-    }
-
-    @Override // oxd
-    public final int zza() {
-        return this.a;
+public abstract class w3f {
+    public static int a(cl0 cl0Var, boolean z) {
+        int i = cl0Var.b;
+        int i2 = cl0Var.c;
+        if (!z) {
+            i2 = i;
+            i = i2;
+        }
+        byte[][] bArr = (byte[][]) cl0Var.d;
+        int i3 = 0;
+        for (int i4 = 0; i4 < i2; i4++) {
+            byte b = -1;
+            int i5 = 0;
+            for (int i6 = 0; i6 < i; i6++) {
+                byte b2 = z ? bArr[i4][i6] : bArr[i6][i4];
+                if (b2 == b) {
+                    i5++;
+                } else {
+                    if (i5 >= 5) {
+                        i3 += i5 - 2;
+                    }
+                    i5 = 1;
+                    b = b2;
+                }
+            }
+            if (i5 >= 5) {
+                i3 = (i5 - 2) + i3;
+            }
+        }
+        return i3;
     }
 }

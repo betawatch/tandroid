@@ -1,131 +1,61 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.view.ViewPropertyAnimator;
-import android.widget.ImageView;
-import java.util.HashSet;
+import android.graphics.Rect;
+import android.text.Layout;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class go9 extends ImageView implements bwb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public boolean d;
-    public byte e;
-    public int f;
-    public final ewb h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
+public final class go9 implements iwb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ io9 d;
 
-    public go9(int i, ewb ewbVar, Context context) {
-        super(context);
-        this.e = (byte) 20;
-        this.f = jwb.d6;
-        this.n = true;
-        this.s = true;
+    public go9(io9 io9Var, Layout layout, int i, int i2) {
+        this.d = io9Var;
+        this.a = layout;
         this.b = i;
-        this.a = i;
-        this.h = ewbVar;
-        if (i != 0) {
-            setImageResource(i);
+        this.c = i2;
+    }
+
+    @Override // iwb
+    public final Layout a() {
+        return this.a;
+    }
+
+    @Override // iwb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // iwb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // iwb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // iwb
+    public final CharSequence getText() {
+        wl0 wl0Var = this.d.f;
+        if (wl0Var == null) {
+            return "";
         }
-        setScaleType(ImageView.ScaleType.CENTER);
-        n7f.a(this);
-        updateColors();
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        return pageBlock instanceof TL_iv.pageBlockDetails ? ev9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
     }
 
-    public final void a() {
-        e(this.a);
+    @Override // iwb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.Di));
-        hashSet.add(Integer.valueOf(jwb.G6));
-        hashSet.add(Integer.valueOf(jwb.i6));
-        hashSet.add(Integer.valueOf(this.f));
-    }
-
-    public final void b() {
-        if (this.s) {
-            this.s = false;
-            updateColors();
-        }
-    }
-
-    public final void c(int i) {
-        if (this.f == i) {
-            return;
-        }
-        this.f = i;
-        updateColors();
-    }
-
-    public final void d() {
-        this.c = true;
-        io9 io9Var = new io9(getContext(), this.b);
-        io9Var.d = this.f;
-        io9Var.a(this.d);
-        setImageDrawable(io9Var);
-    }
-
-    public final void e(int i) {
-        if (this.b == i) {
-            return;
-        }
-        this.b = i;
-        if (!this.c) {
-            am.O3(this, i);
-            return;
-        }
-        io9 io9Var = new io9(getContext(), i);
-        io9Var.d = this.f;
-        io9Var.a(this.d);
-        am.P3(this, io9Var);
-    }
-
-    @Override // android.view.View
-    public void setEnabled(boolean z) {
-        if (this.n == z) {
-            return;
-        }
-        setClickable(z);
-        ViewPropertyAnimator animate = animate();
-        this.n = z;
-        animate.alpha(z ? 1.0f : 0.5f).setDuration(320L).setInterpolator(r63.h).start();
-    }
-
-    public void setPremiumLocked(boolean z) {
-        this.d = z;
-        if (getDrawable() instanceof io9) {
-            ((io9) getDrawable()).a(z);
-        }
-    }
-
-    @Override // android.widget.ImageView, android.view.View
-    public void setSelected(boolean z) {
-        if (this.r == z) {
-            return;
-        }
-        this.r = z;
-        updateColors();
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        boolean z = this.r;
-        ewb ewbVar = this.h;
-        if (!z) {
-            setBackground(jwb.Z(jwb.w0(this.f, ewbVar), jwb.w0(jwb.i6, ewbVar), am.M(this.e), am.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(jwb.w0(jwb.G6, ewbVar), PorterDuff.Mode.SRC_IN));
-        } else {
-            int x0 = jwb.x0(null, this.s ? jwb.Di : jwb.G6, false);
-            setBackground(jwb.Z(jwb.v(jwb.w0(this.f, ewbVar), jwb.r1(0.1f, x0)), jwb.r1(0.1f, x0), am.M(this.e), am.M(this.e)));
-            setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
-        }
+    @Override // iwb
+    public final int getY() {
+        return this.c;
     }
 }

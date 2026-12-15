@@ -1,12 +1,17 @@
 // default package
 
-import android.graphics.ImageDecoder;
+import android.app.Notification;
+import android.app.Person;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hw7 implements ImageDecoder.OnHeaderDecodedListener {
-    @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
-    public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source) {
-        imageDecoder.setPostProcessor(new kw7());
+public abstract class hw7 {
+    public static Parcelable a(Person person) {
+        return person;
+    }
+
+    public static Notification.MessagingStyle.Message b(CharSequence charSequence, long j, Person person) {
+        return new Notification.MessagingStyle.Message(charSequence, j, person);
     }
 }

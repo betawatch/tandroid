@@ -1,30 +1,21 @@
 // default package
 
-import android.content.ClipboardManager;
-import org.telegram.ui.ActionBar.e;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l59 implements ClipboardManager.OnPrimaryClipChangedListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class l59 {
+    public static final t59 a;
 
-    public /* synthetic */ l59(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
-    }
-
-    @Override // android.content.ClipboardManager.OnPrimaryClipChangedListener
-    public final void onPrimaryClipChanged() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                ((p59) eVar).d0();
-                break;
-            default:
-                ((x2d) eVar).l0(true);
-                break;
-        }
+    static {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap.put(l59.class, s80.a);
+        hashMap2.remove(l59.class);
+        hashMap.put(bm7.class, r80.a);
+        hashMap2.remove(bm7.class);
+        hashMap.put(am7.class, q80.a);
+        hashMap2.remove(am7.class);
+        a = new t59(new HashMap(hashMap), new HashMap(hashMap2));
     }
 }

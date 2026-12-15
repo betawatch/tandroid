@@ -1,19 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class ize {
-    public static final Object a(ep7 ep7Var, qr8 qr8Var, Serializable serializable) {
-        ep7Var.getClass();
-        qr8Var.getClass();
-        Object obj = ep7Var.a.get(qr8Var);
-        if (obj instanceof byte[]) {
-            byte[] bArr = (byte[]) obj;
-            obj = Arrays.copyOf(bArr, bArr.length);
+public final class ize implements cz7 {
+    public static final ize a = new ize();
+
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return obj == null ? serializable : obj;
+        throw null;
     }
 }

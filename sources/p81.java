@@ -1,32 +1,228 @@
 // default package
 
-import android.view.View;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class p81 implements me9 {
-    public final /* synthetic */ ye9 a;
-    public final /* synthetic */ q81 b;
+public final class p81 {
+    public final boolean a;
+    public long k;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public long r;
+    public long s;
+    public long t;
+    public long u;
+    public long v;
+    public ArrayList b = new ArrayList();
+    public final LongSparseArray c = new LongSparseArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public final ArrayList f = new ArrayList();
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public final HashSet i = new HashSet();
+    public final HashSet j = new HashSet();
+    public final HashSet l = new HashSet();
 
-    public p81(q81 q81Var, ye9 ye9Var) {
-        this.b = q81Var;
-        this.a = ye9Var;
+    public p81(boolean z) {
+        this.a = z;
     }
 
-    @Override // me9
-    public final void d(int i, View view) {
-        g91 g91Var = this.b.f;
-        ye9 ye9Var = this.a;
-        r81 r81Var = (r81) ye9Var.getAdapter();
-        z81 z81Var = (z81) r81Var.e.get(i);
-        if (view instanceof hra) {
-            int i2 = g91.H;
-            g91Var.c(z81Var, (b91) r81Var, ye9Var);
-        } else {
-            v81 v81Var = g91Var.G;
-            if (v81Var != null) {
-                v81Var.k(z81Var.c, z81Var.d, false);
+    public final void a(int i, boolean z) {
+        if (this.a) {
+            if (!z) {
+                if (i == 0) {
+                    this.m = false;
+                    return;
+                }
+                if (i == 1) {
+                    this.n = false;
+                    return;
+                }
+                if (i == 2) {
+                    this.o = false;
+                    return;
+                } else if (i == 3) {
+                    this.p = false;
+                    return;
+                } else {
+                    if (i == 4) {
+                        this.q = false;
+                        return;
+                    }
+                    return;
+                }
+            }
+            ArrayList arrayList = this.d;
+            if (i == 0) {
+                this.m = b(i, arrayList);
+                return;
+            }
+            if (i == 1) {
+                this.n = b(i, arrayList);
+                return;
+            }
+            if (i == 2) {
+                this.o = b(i, this.e);
+                return;
+            }
+            if (i == 3) {
+                this.p = b(i, this.f);
+            } else if (i == 4) {
+                this.q = b(i, this.g);
+            } else if (i == 7) {
+                b(i, this.h);
             }
         }
+    }
+
+    public final boolean b(int i, ArrayList arrayList) {
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (((o81) arrayList.get(i2)).d == i && !this.j.contains(arrayList.get(i2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public final void c() {
+        if (this.a) {
+            return;
+        }
+        HashSet hashSet = this.i;
+        hashSet.clear();
+        HashSet hashSet2 = this.j;
+        Iterator it = hashSet2.iterator();
+        while (it.hasNext()) {
+            long j = ((o81) it.next()).b;
+            if (j != 0) {
+                hashSet.add(Long.valueOf(j));
+            }
+        }
+        HashSet hashSet3 = this.l;
+        hashSet3.clear();
+        Iterator it2 = hashSet.iterator();
+        while (it2.hasNext()) {
+            f81 f81Var = (f81) this.c.get(((Long) it2.next()).longValue());
+            if (f81Var != null) {
+                SparseArray sparseArray = f81Var.d;
+                int i = 0;
+                while (true) {
+                    if (i >= sparseArray.size()) {
+                        hashSet3.add(Long.valueOf(f81Var.a));
+                        break;
+                    }
+                    ArrayList arrayList = ((g81) sparseArray.valueAt(i)).b;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!hashSet2.contains((o81) obj)) {
+                            break;
+                        }
+                    }
+                    i++;
+                }
+            }
+        }
+    }
+
+    public final void d() {
+        this.k = 0L;
+        this.j.clear();
+        this.l.clear();
+    }
+
+    public final ArrayList e(int i) {
+        if (i == 0 || i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.e;
+        }
+        if (i == 3) {
+            return this.f;
+        }
+        if (i == 4) {
+            return this.g;
+        }
+        if (i == 7) {
+            return this.h;
+        }
+        return null;
+    }
+
+    public final long f(int i) {
+        if (i == 0) {
+            return this.r;
+        }
+        if (i == 1) {
+            return this.s;
+        }
+        if (i == 2) {
+            return this.t;
+        }
+        if (i == 3) {
+            return this.u;
+        }
+        if (i == 4) {
+            return this.v;
+        }
+        return -1L;
+    }
+
+    public final void g(o81 o81Var, boolean z) {
+        long j = o81Var.c;
+        if (!z) {
+            j = -j;
+        }
+        byte b = o81Var.d;
+        if (b == 0) {
+            this.r += j;
+            return;
+        }
+        if (b == 1) {
+            this.s += j;
+            return;
+        }
+        if (b == 2) {
+            this.t += j;
+        } else if (b == 3) {
+            this.u += j;
+        } else if (b == 4) {
+            this.v += j;
+        }
+    }
+
+    public final boolean h() {
+        if (this.d.isEmpty() && this.e.isEmpty() && this.f.isEmpty()) {
+            return this.a || this.b.isEmpty();
+        }
+        return false;
+    }
+
+    public final void i(o81 o81Var) {
+        HashSet hashSet = this.j;
+        if (hashSet.contains(o81Var)) {
+            hashSet.remove(o81Var);
+            g(o81Var, false);
+            this.k -= o81Var.c;
+            a(o81Var.d, false);
+        } else {
+            hashSet.add(o81Var);
+            g(o81Var, true);
+            this.k += o81Var.c;
+            a(o81Var.d, true);
+        }
+        c();
     }
 }

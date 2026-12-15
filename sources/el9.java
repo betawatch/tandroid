@@ -1,45 +1,26 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceArray;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class el9 implements kv7 {
+    public final /* synthetic */ ov7 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ qmc d;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class el9 {
-    private volatile AtomicReferenceArray<Object> array;
-
-    public el9(int i) {
-        this.array = new AtomicReferenceArray<>(i);
+    public el9(ov7 ov7Var, int i, boolean z, qmc qmcVar) {
+        this.a = ov7Var;
+        this.b = i;
+        this.c = z;
+        this.d = qmcVar;
     }
 
-    public final int a() {
-        return this.array.length();
-    }
-
-    public final Object b(int i) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        if (i < atomicReferenceArray.length()) {
-            return atomicReferenceArray.get(i);
+    @Override // kv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        this.a.n(this, ov7.I3);
+        em9 f0 = em9.f0(this.b, this.c);
+        if (f0 != null) {
+            this.d.a(f0);
         }
-        return null;
-    }
-
-    public final void c(int i, vz2 vz2Var) {
-        AtomicReferenceArray<Object> atomicReferenceArray = this.array;
-        int length = atomicReferenceArray.length();
-        if (i < length) {
-            atomicReferenceArray.set(i, vz2Var);
-            return;
-        }
-        int i2 = i + 1;
-        int i3 = length << 1;
-        if (i2 < i3) {
-            i2 = i3;
-        }
-        AtomicReferenceArray<Object> atomicReferenceArray2 = new AtomicReferenceArray<>(i2);
-        for (int i4 = 0; i4 < length; i4++) {
-            atomicReferenceArray2.set(i4, atomicReferenceArray.get(i4));
-        }
-        atomicReferenceArray2.set(i, vz2Var);
-        this.array = atomicReferenceArray2;
     }
 }

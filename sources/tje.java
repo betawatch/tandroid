@@ -1,28 +1,19 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tje extends cid {
-    public final /* synthetic */ rh0 g;
+public final class tje implements cz7 {
+    public static final tje a = new tje();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tje(rh0 rh0Var, int i, Bundle bundle) {
-        super(rh0Var, i, bundle);
-        this.g = rh0Var;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
     }
 
-    @Override // cid
-    public final boolean a() {
-        this.g.o.a(av2.f);
-        return true;
-    }
-
-    @Override // cid
-    public final void b(av2 av2Var) {
-        rh0 rh0Var = this.g;
-        rh0Var.o.a(av2Var);
-        rh0Var.s(av2Var);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

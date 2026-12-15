@@ -9,40 +9,40 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ot1 implements dc9 {
-    public final /* synthetic */ hw1 a;
+public final class ot1 implements fd9 {
+    public final /* synthetic */ gw1 a;
 
-    public ot1(hw1 hw1Var) {
-        this.a = hw1Var;
+    public ot1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:23:0x0088, code lost:
     
         if (r4 == null) goto L24;
      */
-    @Override // dc9
+    @Override // fd9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void l(View view, sc9 sc9Var, boolean z, boolean z2) {
+    public final void m(View view, ud9 ud9Var, boolean z, boolean z2) {
         TLRPC.Document e;
         HashSet hashSet;
         int i;
         int i2;
-        ca7 ca7Var;
+        xa7 xa7Var;
         TLRPC.Message message;
-        hw1 hw1Var = this.a;
-        nt1 nt1Var = hw1Var.Zb;
-        SparseArray[] sparseArrayArr = hw1Var.o6;
+        gw1 gw1Var = this.a;
+        nt1 nt1Var = gw1Var.Yb;
+        SparseArray[] sparseArrayArr = gw1Var.o6;
         if (nt1Var != null) {
-            if (hw1Var.a() == hw1Var.getUserConfig().e() && !hw1Var.getUserConfig().p()) {
-                new os8((e) hw1Var, 24, true).show();
-                hw1Var.M5(false);
+            if (gw1Var.a() == gw1Var.getUserConfig().e() && !gw1Var.getUserConfig().p()) {
+                new ot8((e) gw1Var, 24, true).show();
+                gw1Var.K5(false);
                 return;
             }
-            boolean contains = hw1Var.Zb.getSelectedReactions().contains(sc9Var);
+            boolean contains = gw1Var.Yb.getSelectedReactions().contains(ud9Var);
             HashSet hashSet2 = new HashSet();
             int i3 = 0;
             boolean z3 = false;
@@ -54,12 +54,12 @@ public final class ot1 implements dc9 {
                 int i5 = i4;
                 int i6 = 0;
                 while (i6 < sparseArrayArr[i3].size()) {
-                    ca7 ca7Var2 = (ca7) sparseArrayArr[i3].valueAt(i6);
-                    if (ca7Var2.A2()) {
-                        x97 v7 = hw1Var.v7(ca7Var2);
-                        if (v7 != null && !hashSet2.contains(Long.valueOf(v7.a))) {
-                            hashSet2.add(Long.valueOf(v7.a));
-                            ca7Var2 = v7.c();
+                    xa7 xa7Var2 = (xa7) sparseArrayArr[i3].valueAt(i6);
+                    if (xa7Var2.B2()) {
+                        sa7 r7 = gw1Var.r7(xa7Var2);
+                        if (r7 != null && !hashSet2.contains(Long.valueOf(r7.a))) {
+                            hashSet2.add(Long.valueOf(r7.a));
+                            xa7Var2 = r7.c();
                         }
                         hashSet = hashSet2;
                         i = i3;
@@ -68,13 +68,13 @@ public final class ot1 implements dc9 {
                         i3 = i;
                         hashSet2 = hashSet;
                     }
-                    if (ca7Var2.w2(sc9Var) == contains) {
+                    if (xa7Var2.w2(ud9Var) == contains) {
                         int i7 = i3;
-                        ca7Var = ca7Var2;
+                        xa7Var = xa7Var2;
                         i2 = i6;
                         i = i7;
                         hashSet = hashSet2;
-                        hw1Var.xb(hw1Var.M6(ca7Var2.f1(), false), ca7Var, null, null, 0.0f, 0.0f, sc9Var, false, false, false, true);
+                        gw1Var.tb(gw1Var.K6(xa7Var2.f1(), false), xa7Var, null, null, 0.0f, 0.0f, ud9Var, false, false, false, true);
                         if (!contains) {
                             i5++;
                         }
@@ -82,32 +82,32 @@ public final class ot1 implements dc9 {
                         hashSet = hashSet2;
                         i = i3;
                         i2 = i6;
-                        ca7Var = ca7Var2;
+                        xa7Var = xa7Var2;
                     }
-                    if (ca7Var.k != null) {
-                        boolean z7 = hw1Var.D0.O;
+                    if (xa7Var.k != null) {
+                        boolean z7 = gw1Var.D0.O;
                         if (z7) {
-                            ca7 ca7Var3 = (ca7) hw1Var.G6[0].get(ca7Var.f1());
-                            if (ca7Var3 != null && (message = ca7Var3.k) != null) {
-                                message.reactions = ca7Var.k.reactions;
+                            xa7 xa7Var3 = (xa7) gw1Var.G6[0].get(xa7Var.f1());
+                            if (xa7Var3 != null && (message = xa7Var3.k) != null) {
+                                message.reactions = xa7Var.k.reactions;
                             }
-                        } else if (!z7 && hw1Var.F3 != null) {
+                        } else if (!z7 && gw1Var.F3 != null) {
                             z5 = true;
                         }
                     }
-                    if (hw1Var.D0.O && !ca7Var.w2(hw1Var.F3)) {
-                        x97 v72 = hw1Var.v7(ca7Var);
-                        if (v72 != null) {
-                            ArrayList arrayList = v72.d;
+                    if (gw1Var.D0.O && !xa7Var.w2(gw1Var.F3)) {
+                        sa7 r72 = gw1Var.r7(xa7Var);
+                        if (r72 != null) {
+                            ArrayList arrayList = r72.d;
                             for (int i8 = 0; i8 < arrayList.size(); i8++) {
-                                hw1Var.getMediaDataController().Q1(((ca7) arrayList.get(i8)).f1());
+                                gw1Var.getMediaDataController().Q1(((xa7) arrayList.get(i8)).f1());
                             }
                         } else {
-                            hw1Var.getMediaDataController().Q1(ca7Var.f1());
+                            gw1Var.getMediaDataController().Q1(xa7Var.f1());
                         }
-                        pi7 pi7Var = hw1Var.b4;
-                        if (pi7Var != null) {
-                            pi7Var.f();
+                        mj7 mj7Var = gw1Var.b4;
+                        if (mj7Var != null) {
+                            mj7Var.f();
                         }
                         z5 = true;
                         z6 = true;
@@ -122,49 +122,49 @@ public final class ot1 implements dc9 {
                 i4 = i5;
             }
             if (z3) {
-                hw1Var.Vc(z4);
+                gw1Var.Sc(z4);
             }
-            hw1Var.M5(true);
+            gw1Var.K5(true);
             if (i4 > 0) {
-                long j = sc9Var.g;
-                int i9 = djc.t0;
+                long j = ud9Var.g;
+                int i9 = wkc.t0;
                 if (j == 0) {
-                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) rx6.d0(i9).r.get(sc9Var.f);
+                    TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) my6.d0(i9).r.get(ud9Var.f);
                     if (tL_availableReaction == null) {
                         return;
                     } else {
                         e = tL_availableReaction.activate_animation;
                     }
                 } else {
-                    e = pm.e(i9, j);
+                    e = qm.e(i9, j);
                 }
                 if (e != null) {
-                    m41.b0(hw1Var).y(i4, e, null).k(true);
+                    m41.b0(gw1Var).y(i4, e, null).k(true);
                 }
             }
         }
     }
 
-    @Override // dc9
+    @Override // fd9
     public final boolean n() {
         return true;
     }
 
-    @Override // dc9
+    @Override // fd9
     public final boolean o() {
         return false;
     }
 
-    @Override // dc9
-    public final boolean y() {
+    @Override // fd9
+    public final boolean x() {
         return false;
     }
 
-    @Override // dc9
-    public final void t() {
+    @Override // fd9
+    public final void v() {
     }
 
-    @Override // dc9
-    public final void r(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
+    @Override // fd9
+    public final void t(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

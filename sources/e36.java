@@ -1,39 +1,23 @@
 // default package
 
-import android.view.View;
-import android.view.ViewTreeObserver;
+import j$.util.DesugarTimeZone;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class e36 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ f36 c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class e36 implements zmc {
+    public static final SimpleDateFormat a;
 
-    public e36(f36 f36Var, boolean z, View view) {
-        this.c = f36Var;
-        this.a = z;
-        this.b = view;
+    static {
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+        a = simpleDateFormat;
+        simpleDateFormat.setTimeZone(DesugarTimeZone.getTimeZone("UTC"));
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        f36 f36Var = this.c;
-        if (z) {
-            f36Var.b = view.getRootView();
-        }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(f36Var.j);
-        view2.addOnLayoutChangeListener(f36Var.i);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        f36 f36Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(f36Var.j);
-        view2.removeOnLayoutChangeListener(f36Var.i);
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        ((anc) obj2).b(a.format((Date) obj));
     }
 }

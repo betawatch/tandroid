@@ -1,7 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Bundle;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface ss2 {
-    Object d0(ao2 ao2Var);
+public final /* synthetic */ class ss2 implements o2a {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ss2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // o2a
+    public final Bundle c() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                Bundle bundle = new Bundle();
+                us2 us2Var = ((at2) obj).x;
+                us2Var.getClass();
+                HashMap hashMap = us2Var.b;
+                bundle.putIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS", new ArrayList<>(hashMap.values()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS", new ArrayList<>(hashMap.keySet()));
+                bundle.putStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS", new ArrayList<>(us2Var.d));
+                bundle.putBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT", (Bundle) us2Var.g.clone());
+                return bundle;
+            case 1:
+                et4 et4Var = (et4) obj;
+                while (et4.v(et4Var.t())) {
+                }
+                et4Var.L.e(l96.ON_STOP);
+                return new Bundle();
+            case 2:
+                return ((fu4) obj).Y();
+            default:
+                return i2a.a((i2a) obj);
+        }
+    }
 }

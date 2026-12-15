@@ -1,35 +1,22 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fuc implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ zk7 c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class fuc implements RendererCommon.RendererEvents {
+    public final /* synthetic */ ouc a;
 
-    public /* synthetic */ fuc(VoIPService voIPService, zk7 zk7Var, byte b) {
-        this.a = b;
-        this.b = voIPService;
-        this.c = zk7Var;
+    public fuc(ouc oucVar) {
+        this.a = oucVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        zk7 zk7Var = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startOutgoingCall$11(zk7Var, tLObject, tL_error);
-                break;
-            default:
-                voIPService.lambda$acceptIncomingCall$100(zk7Var, tLObject, tL_error);
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        bm.f3(new koc(this, (byte) 11));
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

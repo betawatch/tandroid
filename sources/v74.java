@@ -1,33 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class v74 extends c4 {
-    public static final Parcelable.Creator<v74> CREATOR = new ytd((byte) 19);
-    public String a;
+public abstract class v74 extends g03 {
+    public static final /* synthetic */ int f = 0;
+    public long c;
+    public boolean d;
+    public kt e;
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void f(boolean z) {
+        long j = this.c - (z ? 4294967296L : 1L);
+        this.c = j;
+        if (j > 0 || !this.d) {
+            return;
         }
-        if (obj instanceof v74) {
-            return d4f.a(this.a, ((v74) obj).a);
+        shutdown();
+    }
+
+    public final void g(boolean z) {
+        this.c = (z ? 4294967296L : 1L) + this.c;
+        if (z) {
+            return;
         }
-        return false;
+        this.d = true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    public abstract long h();
+
+    public final boolean i() {
+        kt ktVar = this.e;
+        if (ktVar == null) {
+            return false;
+        }
+        xr3 xr3Var = (xr3) (ktVar.isEmpty() ? null : ktVar.removeFirst());
+        if (xr3Var == null) {
+            return false;
+        }
+        xr3Var.run();
+        return true;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.s(parcel, r);
-    }
+    public abstract void shutdown();
 }

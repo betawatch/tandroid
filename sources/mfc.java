@@ -1,38 +1,75 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mfc implements ud {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tfc b;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public /* synthetic */ mfc(tfc tfcVar, byte b) {
-        this.a = b;
-        this.b = tfcVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class mfc extends rg9 {
+    public final /* synthetic */ byte a = 1;
+    public int b;
+    public final /* synthetic */ Object c;
+
+    public mfc(ko0 ko0Var, int i) {
+        this.c = ko0Var;
+        this.b = i;
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        tfc tfcVar = this.b;
-        switch (b) {
+    @Override // rg9
+    public final void a(RecyclerView recyclerView, int i) {
+        s3d s3dVar;
+        switch (this.a) {
             case 0:
-                tfcVar.finishFragment();
-                break;
-            case 1:
-                tfcVar.C0();
-                tfcVar.finishFragment();
-                break;
-            case 2:
-                tfcVar.R = "";
-                tfcVar.F0(false);
-                break;
-            case 3:
-                tfcVar.j0();
+                if (i == 0) {
+                    this.b = 0;
+                    break;
+                }
                 break;
             default:
-                tfcVar.p0();
+                if (i == 1 && (s3dVar = ((z0d) ((ko0) this.c).c).o0) != null) {
+                    s3dVar.a();
+                    break;
+                }
                 break;
         }
+    }
+
+    @Override // rg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                pfc pfcVar = (pfc) obj;
+                dgc dgcVar = pfcVar.j1;
+                this.b += i2;
+                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > bm.M(96.0f)) {
+                    View findFocus = dgcVar.findFocus();
+                    if (findFocus == null) {
+                        findFocus = dgcVar;
+                    }
+                    bm.w1(findFocus);
+                }
+                if (i2 != 0 && dgcVar.c()) {
+                    pfcVar.k1 = dgcVar.getContentTopOffset();
+                    pfcVar.b.invalidate();
+                    break;
+                }
+                break;
+            default:
+                int i3 = this.b;
+                z0d z0dVar = (z0d) ((ko0) obj).c;
+                if (i3 != 0) {
+                    recyclerView.post(new gzc(z0dVar, (byte) 9));
+                    break;
+                } else {
+                    z0dVar.J0();
+                    break;
+                }
+        }
+    }
+
+    public mfc(pfc pfcVar) {
+        this.c = pfcVar;
     }
 }

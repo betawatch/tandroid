@@ -1,25 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.ImageButton;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class mp4 extends ImageButton {
-    public final /* synthetic */ rp4 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class mp4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ rp4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mp4(rp4 rp4Var, Context context) {
-        super(context);
-        this.a = rp4Var;
+    public /* synthetic */ mp4(rp4 rp4Var, byte b) {
+        this.a = b;
+        this.b = rp4Var;
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.a.N) {
-            return false;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        rp4 rp4Var = this.b;
+        switch (b) {
+            case 0:
+                rp4Var.a.c(false, true);
+                break;
+            default:
+                rp4Var.y = null;
+                break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

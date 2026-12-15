@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.graphics.Bitmap;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class wx1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -52,15 +52,15 @@ public final class wx1 extends AnimatorListenerAdapter {
                 }
                 break;
             case 1:
-                if (chatActivityEnterView.S7) {
+                if (chatActivityEnterView.Q7) {
                     chatActivityEnterView.l2.setVisibility(this.b ? 0 : 8);
                     break;
                 }
                 break;
             case 2:
                 if (!this.b) {
-                    int i = ChatActivityEnterView.W7;
-                    chatActivityEnterView.t(1.0f);
+                    int i = ChatActivityEnterView.U7;
+                    chatActivityEnterView.s(1.0f);
                 }
                 chatActivityEnterView.R0.setRotation(0.0f);
                 chatActivityEnterView.X5 = false;
@@ -74,9 +74,9 @@ public final class wx1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                s3b s3bVar = chatActivityEnterView.L5;
-                if (s3bVar != null) {
-                    s3bVar.a();
+                e5b e5bVar = chatActivityEnterView.L5;
+                if (e5bVar != null) {
+                    e5bVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

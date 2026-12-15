@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class b01 {
     public final int a;
@@ -8,20 +8,20 @@ public final class b01 {
     public int c;
     public long d;
     public final boolean e;
-    public final o58 f;
-    public final o58 g;
+    public final p68 f;
+    public final p68 g;
     public int h;
     public int i;
 
-    public b01(o58 o58Var, o58 o58Var2, boolean z) {
-        this.g = o58Var;
-        this.f = o58Var2;
+    public b01(p68 p68Var, p68 p68Var2, boolean z) {
+        this.g = p68Var;
+        this.f = p68Var2;
         this.e = z;
-        o58Var2.N(12);
-        this.a = o58Var2.E();
-        o58Var.N(12);
-        this.i = o58Var.E();
-        vte.a("first_chunk must be 1", o58Var.m() == 1);
+        p68Var2.N(12);
+        this.a = p68Var2.E();
+        p68Var.N(12);
+        this.i = p68Var.E();
+        tve.a("first_chunk must be 1", p68Var.m() == 1);
         this.b = -1;
     }
 
@@ -32,15 +32,15 @@ public final class b01 {
             return false;
         }
         boolean z = this.e;
-        o58 o58Var = this.f;
-        this.d = z ? o58Var.G() : o58Var.C();
+        p68 p68Var = this.f;
+        this.d = z ? p68Var.G() : p68Var.C();
         if (this.b == this.h) {
-            o58 o58Var2 = this.g;
-            this.c = o58Var2.E();
-            o58Var2.O(4);
+            p68 p68Var2 = this.g;
+            this.c = p68Var2.E();
+            p68Var2.O(4);
             int i2 = this.i - 1;
             this.i = i2;
-            this.h = i2 > 0 ? o58Var2.E() - 1 : -1;
+            this.h = i2 > 0 ? p68Var2.E() - 1 : -1;
         }
         return true;
     }

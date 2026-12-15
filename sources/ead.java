@@ -1,24 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class ead {
-    public final String a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-    public final float[][] g;
-    public fad h;
+import java.util.Set;
 
-    public ead(String str, int i, int i2, int i3, int[] iArr, int[] iArr2, float[][] fArr) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
-        this.g = fArr;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ead {
+    public String a;
+    public String b;
+    public Set c;
+    public String d;
+    public String e;
+    public int f;
+    public boolean g;
+    public int h;
+    public boolean i;
+    public int j;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public float o;
+    public int p;
+    public boolean q;
+
+    public static int a(int i, int i2, String str, String str2) {
+        if (str.isEmpty() || i == -1) {
+            return i;
+        }
+        if (str.equals(str2)) {
+            return i + i2;
+        }
+        return -1;
     }
 }

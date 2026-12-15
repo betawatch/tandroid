@@ -3,7 +3,7 @@
 import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vt0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,18 +24,18 @@ public final /* synthetic */ class vt0 implements Runnable {
                 int currentTime = ju0Var.getConnectionsManager().getCurrentTime();
                 ju0Var.b0.setEnabled(ju0Var.Z > 0 || ju0Var.Q > currentTime);
                 int i = ju0Var.Q;
-                wb wbVar = ju0Var.b0;
+                xb xbVar = ju0Var.b0;
                 if (currentTime >= i) {
-                    wbVar.g(null, true);
-                    ju0Var.b0.i(t7b.a1(false, ju0Var.Y ? jh6.M0(2131752944, null) : jh6.H(' ', "BotStarsButtonWithdrawShort", (int) ju0Var.Z), ju0Var.d0), true, true);
+                    xbVar.g(null, true);
+                    ju0Var.b0.i(g9b.a1(false, ju0Var.Y ? fi6.M0(2131752944, null) : fi6.H(' ', "BotStarsButtonWithdrawShort", (int) ju0Var.Z), ju0Var.d0), true, true);
                     break;
                 } else {
-                    wbVar.i(jh6.M0(2131752943, null), true, true);
+                    xbVar.i(fi6.M0(2131752943, null), true, true);
                     if (ju0Var.s0 == null) {
                         ju0Var.s0 = new SpannableStringBuilder("l");
-                        wo2 wo2Var = new wo2(R.drawable.mini_switch_lock, 0);
-                        wo2Var.n = 1;
-                        ju0Var.s0.setSpan(wo2Var, 0, 1, 33);
+                        ip2 ip2Var = new ip2(R.drawable.mini_switch_lock, 0);
+                        ip2Var.n = 1;
+                        ju0Var.s0.setSpan(ip2Var, 0, 1, 33);
                     }
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                     spannableStringBuilder.append((CharSequence) ju0Var.s0).append((CharSequence) ju0.y0(ju0Var.Q - currentTime));
@@ -44,11 +44,11 @@ public final /* synthetic */ class vt0 implements Runnable {
                     if (e41Var != null) {
                         i31 i31Var = e41Var.e;
                         if ((i31Var instanceof l31) && i31Var.isAttachedToWindow()) {
-                            gp9.r(null, null, 2131752927, new Object[]{ju0.y0(ju0Var.Q - currentTime)}, ((l31) ju0Var.k0.e).b);
+                            ms9.q(null, null, 2131752927, new Object[]{ju0.y0(ju0Var.Q - currentTime)}, ((l31) ju0Var.k0.e).b);
                         }
                     }
-                    am.r(vt0Var);
-                    am.g3(vt0Var, 1000L);
+                    bm.r(vt0Var);
+                    bm.g3(vt0Var, 1000L);
                     break;
                 }
                 break;
@@ -56,16 +56,16 @@ public final /* synthetic */ class vt0 implements Runnable {
                 ju0Var.v0();
                 break;
             case 2:
-                v11.u(ju0Var.getParentActivity(), jh6.M0(2131752931, null));
+                v11.u(ju0Var.getParentActivity(), fi6.M0(2131752931, null));
                 break;
             case 3:
                 ju0Var.t0();
                 break;
             case 4:
-                v11.u(ju0Var.getParentActivity(), jh6.M0(2131753007, null));
+                v11.u(ju0Var.getParentActivity(), fi6.M0(2131753007, null));
                 break;
             case 5:
-                v11.u(ju0Var.getParentActivity(), jh6.M0(2131753027, null));
+                v11.u(ju0Var.getParentActivity(), fi6.M0(2131753027, null));
                 break;
             default:
                 ju0Var.c0.setLoading(false);

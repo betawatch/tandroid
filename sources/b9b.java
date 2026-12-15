@@ -1,63 +1,29 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class b9b extends uqc {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ FrameLayout d;
-    public final /* synthetic */ cab e;
+public final /* synthetic */ class b9b implements Runnable {
+    public final /* synthetic */ long a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public b9b(cab cabVar, boolean z, boolean z2, boolean z3, FrameLayout frameLayout) {
-        this.e = cabVar;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = frameLayout;
+    public /* synthetic */ b9b(int i, int i2, long j, boolean z) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 
-    @Override // uqc
-    public final View d(int i) {
-        cab cabVar = this.e;
-        if (cabVar.o0) {
-            return cabVar.j0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        long j = this.a;
+        int i = this.b;
+        int i2 = this.c;
+        if (j != 0) {
+            tu0.g(i).p(i2, j);
+        } else {
+            a7b.v(i, this.d).W(i2);
         }
-        if (this.a) {
-            if (i != 0) {
-                i--;
-            }
-            return this.d;
-        }
-        if (this.b) {
-            if (i == 0) {
-                return cabVar.j0;
-            }
-            i--;
-        }
-        if (this.c && i == 0) {
-            return cabVar.k0;
-        }
-        return this.d;
-    }
-
-    @Override // uqc
-    public final int e() {
-        if (this.e.o0) {
-            return 1;
-        }
-        return (this.a ? 1 : 0) + (this.b ? 1 : 0) + (this.c ? 1 : 0);
-    }
-
-    @Override // uqc
-    public final int h(int i) {
-        return i;
-    }
-
-    @Override // uqc
-    public final void b(View view, int i, int i2) {
     }
 }

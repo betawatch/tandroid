@@ -1,167 +1,248 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import java.io.Serializable;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.text.InputFilter;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class cda implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Serializable h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class cda extends vy0 {
+    public final t28 h1;
+    public final EditTextBoldCursor i1;
+    public final TextView j1;
+    public final jo k1;
+    public final o61 l1;
+    public final jo m1;
+    public final uub n1;
+    public final ImageView o1;
+    public final ImageView p1;
+    public final ik q1;
+    public final ik r1;
+    public final ik s1;
+    public final ik t1;
+    public ik u1;
+    public int v1;
 
-    public /* synthetic */ cda(pj0 pj0Var, Bitmap bitmap, int i, int i2, String str, boolean z) {
-        this.e = pj0Var;
-        this.f = bitmap;
-        this.b = i;
-        this.c = i2;
-        this.h = str;
-        this.d = z;
-    }
-
-    /* JADX WARN: Type inference failed for: r1v7, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ifa ifaVar;
-        int i;
-        int i2;
-        int i3;
-        byte b = this.a;
-        int i4 = 5;
-        int i5 = this.c;
-        int i6 = this.b;
-        Object obj = this.f;
-        Serializable serializable = this.h;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                ifa ifaVar2 = (ifa) obj2;
-                TLRPC.Message message = (TLRPC.Message) obj;
-                ArrayList arrayList = (ArrayList) serializable;
-                boolean d5 = ca7.d5(message);
-                boolean z = this.d;
-                if (d5) {
-                    i4 = 9;
-                } else if (message.quick_reply_shortcut_id == 0 && message.quick_reply_shortcut == null) {
-                    i4 = z ? 1 : 0;
-                }
-                zk7 messagesStorage = ifaVar2.getMessagesStorage();
-                long j = message.random_id;
-                long C1 = ca7.C1(message.peer_id);
-                int i7 = this.b;
-                messagesStorage.d2(j, C1, Integer.valueOf(i7), message.id, 0, z ? 1 : 0, message.quick_reply_shortcut_id);
-                int i8 = i4;
-                ifaVar2.getMessagesStorage().l1(arrayList, true, false, false, 0, false, i8, message.quick_reply_shortcut_id);
-                if (ca7.f3(message)) {
-                    long C12 = ca7.C1(message.peer_id);
-                    ArrayList arrayList2 = new ArrayList(1);
-                    arrayList2.add(Integer.valueOf(message.id));
-                    ifaVar2.getMessagesStorage().Q0(C12, arrayList2, false, false, i8, (int) ca7.a2(ifaVar2.currentAccount, message, 0));
-                    ifaVar2.getMessagesStorage().U1(C12, -C12, arrayList2, null);
-                    ifaVar = ifaVar2;
-                    am.f3(new gda(ifaVar, C12, arrayList2, (byte) 0));
-                } else {
-                    ifaVar = ifaVar2;
-                }
-                am.f3(new n31(ifaVar, message, i7, this.c, z));
-                break;
-            case 1:
-                pj0 pj0Var = (pj0) obj2;
-                Bitmap bitmap = (Bitmap) obj;
-                String str = (String) serializable;
-                Paint paint = (Paint) pj0Var.d;
-                ?? r1 = pj0Var.b;
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    float width = bitmap.getWidth() / bitmap.getHeight();
-                    int round = (int) Math.round(Math.sqrt(width * 324.0f));
-                    int round2 = (int) Math.round(Math.sqrt(324.0f / width));
-                    if (i6 == 90 || i6 == 270) {
-                        i = round2;
-                        i2 = round;
-                    } else {
-                        i2 = round2;
-                        i = round;
-                    }
-                    int i9 = (r1 == true ? 1 : 0) << 1;
-                    Bitmap createBitmap = Bitmap.createBitmap(i9 + i, i9 + i2, Bitmap.Config.ARGB_8888);
-                    Canvas canvas = new Canvas(createBitmap);
-                    Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                    int i10 = (r1 == true ? 1 : 0) + round;
-                    int i11 = (r1 == true ? 1 : 0) + round2;
-                    Rect rect2 = new Rect(r1 == true ? 1 : 0, r1 == true ? 1 : 0, i10, i11);
-                    float f = r1 == true ? 1.0f : 0.0f;
-                    canvas.translate((i / 2.0f) + f, (i2 / 2.0f) + f);
-                    if (i5 == 1) {
-                        canvas.scale(-1.0f, 1.0f);
-                    } else if (i5 == 2) {
-                        canvas.scale(1.0f, -1.0f);
-                    }
-                    canvas.rotate(i6);
-                    float f2 = -(r1 == true ? 1 : 0);
-                    gp9.n(round2, 2.0f, f2, f2 - (round / 2.0f), canvas);
-                    try {
-                        canvas.drawBitmap(bitmap, rect, rect2, (Paint) null);
-                    } catch (Exception unused) {
-                    }
-                    Utilities.stackBlurBitmap(createBitmap, 6);
-                    if (r1 > 0) {
-                        float f3 = i10;
-                        canvas.drawRect(0.0f, 0.0f, f3, f, paint);
-                        float f4 = i11;
-                        canvas.drawRect(0.0f, f, f, f4, paint);
-                        float f5 = i10 + (r1 == true ? 1 : 0);
-                        canvas.drawRect(f3, f, f5, f4, paint);
-                        canvas.drawRect(0.0f, f4, f5, i11 + (r1 == true ? 1 : 0), paint);
-                    }
-                    am.f3(new ig7((Object) pj0Var, (Object) str, (Object) createBitmap, this.d, (Object) bitmap, (byte) 2));
-                    break;
-                }
-                break;
-            default:
-                ArrayList arrayList3 = (ArrayList) serializable;
-                ArrayList arrayList4 = (ArrayList) obj;
-                hw1 hw1Var = ((xt1) obj2).b;
-                if (this.d) {
-                    i3 = ((e) hw1Var).currentAccount;
-                    li7.s1(i3).Z3.edit().remove("pin_" + hw1Var.l6).commit();
-                    hw1Var.jd(0, true);
-                } else {
-                    hw1Var.getNotificationCenter().k(59, Long.valueOf(hw1Var.l6), arrayList3, Boolean.TRUE, arrayList4, null, 0, Integer.valueOf(i6), Boolean.valueOf(hw1Var.g5));
-                }
-                if (i5 == hw1Var.R3) {
-                    hw1Var.P3 = null;
-                    break;
-                }
-                break;
+    public cda(Context context, rxb rxbVar, int i, ik ikVar, qo9 qo9Var) {
+        super(1, rxbVar, context, true);
+        this.a = i;
+        this.O0 = true;
+        this.y = true;
+        gs gsVar = ij7.s1(i).n4;
+        long max = Math.max(gsVar.q.f(), 10000000L);
+        jk jkVar = jk.b;
+        this.s1 = ik.j(max, jkVar);
+        this.t1 = ik.j(gsVar.r.f(), jkVar);
+        long f = gsVar.o.f();
+        jk jkVar2 = jk.a;
+        this.q1 = ik.h(f, jkVar2);
+        this.r1 = ik.h(gsVar.p.f(), jkVar2);
+        I(vxb.b5);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        LinearLayout i2 = ms9.i(context, 0);
+        linearLayout.addView(i2, x2f.t(-1, 56, 55, 0, 0, 0, 0));
+        jo joVar = new jo(context, false, false, false);
+        this.k1 = joVar;
+        int i3 = vxb.A6;
+        xyb.U(joVar, i3, null);
+        joVar.setTextSize(bm.M(20.0f));
+        joVar.setGravity(8388627);
+        joVar.setTypeface(bm.o());
+        i2.addView(joVar, x2f.q(-1, -1, 1.0f, ov7.D1, 22, 0, 22, 0));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        linearLayout2.setOrientation(1);
+        linearLayout.addView(linearLayout2, x2f.l(1.0f, -1, -2));
+        t28 t28Var = new t28(context, null);
+        this.h1 = t28Var;
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.i1 = editTextBoldCursor;
+        editTextBoldCursor.setCursorSize(bm.M(20.0f));
+        editTextBoldCursor.setCursorWidth(1.5f);
+        editTextBoldCursor.setImeOptions(268435462);
+        editTextBoldCursor.setTextSize(1, 17.0f);
+        editTextBoldCursor.setMaxLines(1);
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(bm.M(42.0f), bm.M(16.0f), bm.M(16.0f), bm.M(16.0f));
+        xyb.X(editTextBoldCursor, i3, null);
+        editTextBoldCursor.requestFocus();
+        t28Var.setLeftPadding(bm.M(28.0f));
+        t28Var.e(editTextBoldCursor);
+        t28Var.b(1.0f, ikVar != null && !ikVar.l() ? 1.0f : 0.0f, false);
+        t28Var.setForceUseCenter2(true);
+        editTextBoldCursor.setOnFocusChangeListener(new cu0(this, (byte) 18));
+        t28Var.addView(editTextBoldCursor, x2f.e(-1, -2, 48));
+        linearLayout2.addView(t28Var, x2f.k(18.0f, 0.0f, 18.0f, 0.0f, -1, 58));
+        ImageView imageView = new ImageView(context);
+        this.o1 = imageView;
+        imageView.setImageResource(R.drawable.star_small_inner);
+        t28Var.addView(imageView, x2f.d(22, 22.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(context);
+        this.p1 = imageView2;
+        imageView2.setImageResource(R.drawable.mini_gram_72);
+        t28Var.addView(imageView2, x2f.d(22, 22.0f, 19, 14.0f, 0.0f, 0.0f, 0.0f));
+        jo joVar2 = new jo(context, false, false, false);
+        this.m1 = joVar2;
+        int i4 = vxb.s6;
+        xyb.U(joVar2, i4, null);
+        joVar2.setTextSize(bm.M(13.0f));
+        joVar2.setGravity(5);
+        t28Var.addView(joVar2, x2f.d(-2, -1.0f, 21, 0.0f, 0.0f, 16.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.j1 = textView;
+        xyb.X(textView, i4, null);
+        textView.setTextSize(1, 13.0f);
+        linearLayout2.addView(textView, x2f.t(-1, -2, 55, 33, 4, 33, 0));
+        uub uubVar = new uub(context);
+        this.n1 = uubVar;
+        uubVar.c.setLayoutParams(x2f.d(20, 20.0f, (fi6.a0 ? 5 : 3) | 48, 22.0f, 22.0f, 22.0f, 0.0f));
+        uubVar.b(fi6.M0(2131745767, null), fi6.M0(2131745768, null), true, false);
+        uubVar.setOnClickListener(new mu8(this, (byte) 26));
+        linearLayout2.addView(uubVar, x2f.t(-1, -2, 55, 0, 16, 0, 16));
+        LinearLayout linearLayout3 = new LinearLayout(context);
+        linearLayout3.setOrientation(1);
+        linearLayout.addView(linearLayout3, x2f.r(-1, -2, 80));
+        o61 i5 = c4c.i(24, rxbVar, context, true);
+        this.l1 = i5;
+        i5.setOnClickListener(new gy8(this, qo9Var, (byte) 13));
+        i5.i(fi6.M0(2131745791, null), false, true);
+        linearLayout3.addView(i5, x2f.k(18.0f, 0.0f, 18.0f, 8.0f, -1, 48));
+        if (ikVar != null) {
+            z0(ik.j(ikVar.b, ikVar.a), !ikVar.l(), true, false);
+        } else {
+            z0(ik.j(0L, jkVar2), false, true, false);
         }
+        this.N = linearLayout;
+        editTextBoldCursor.addTextChangedListener(new nm6(this, (byte) 15));
     }
 
-    public /* synthetic */ cda(xt1 xt1Var, boolean z, ArrayList arrayList, ArrayList arrayList2, int i, int i2) {
-        this.e = xt1Var;
-        this.d = z;
-        this.h = arrayList;
-        this.f = arrayList2;
-        this.b = i;
-        this.c = i2;
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        bm.g3(new fv9(this, (byte) 28), 50L);
     }
 
-    public /* synthetic */ cda(ifa ifaVar, boolean z, TLRPC.Message message, int i, ArrayList arrayList, int i2) {
-        this.e = ifaVar;
-        this.d = z;
-        this.f = message;
-        this.b = i;
-        this.h = arrayList;
-        this.c = i2;
+    public final ik y0() {
+        return this.u1.a == jk.b ? this.t1 : this.r1;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void z0(ik ikVar, boolean z, boolean z2, boolean z3) {
+        int i;
+        jk jkVar = jk.b;
+        jk jkVar2 = jk.a;
+        ik ikVar2 = this.u1;
+        int i2 = this.v1;
+        this.v1 = 0;
+        if (ikVar != null) {
+            this.u1 = ikVar;
+        } else {
+            this.u1 = ik.j(0L, ikVar2.a);
+            this.v1 |= 1;
+        }
+        long j = y0().b;
+        ik ikVar3 = this.u1;
+        if (j < ikVar3.b) {
+            this.v1 |= 4;
+        }
+        if (!ikVar3.l()) {
+            ik ikVar4 = this.u1;
+            if ((ikVar4.a == jkVar ? this.s1 : this.q1).b > ikVar4.b) {
+                this.v1 |= 2;
+            }
+        }
+        boolean z4 = z2 || ikVar2.a != this.u1.a;
+        boolean z5 = z2 || ikVar2.b != this.u1.b;
+        boolean z6 = z2 || i2 != this.v1;
+        if (z6) {
+            this.h1.a((this.v1 & (-9)) == 0 ? 0.0f : 1.0f);
+        }
+        if (z4) {
+            ImageView imageView = this.p1;
+            jo joVar = this.k1;
+            EditTextBoldCursor editTextBoldCursor = this.i1;
+            i = 0;
+            jk jkVar3 = this.u1.a;
+            if (jkVar3 == jkVar2) {
+                joVar.c(fi6.M0(2131745762, null), z3, true);
+                editTextBoldCursor.setInputType(2);
+                editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(y0().a()).length())});
+            } else if (jkVar3 == jkVar) {
+                joVar.c(fi6.M0(2131745761, null), z3, true);
+                editTextBoldCursor.setInputType(8194);
+                editTextBoldCursor.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Long.toString(y0().a()).length() + 3)});
+            }
+            this.n1.c.a(this.u1.a == jkVar, z3);
+            ImageView imageView2 = this.o1;
+            if (z3) {
+                imageView2.animate().alpha(this.u1.a == jkVar2 ? 1.0f : 0.0f).scaleX(this.u1.a == jkVar2 ? 1.0f : 0.0f).scaleY(this.u1.a == jkVar2 ? 1.0f : 0.0f).setDuration(180L).start();
+                imageView.animate().alpha(this.u1.a == jkVar ? 1.0f : 0.0f).scaleX(this.u1.a == jkVar ? 1.0f : 0.0f).scaleY(this.u1.a == jkVar ? 1.0f : 0.0f).setDuration(180L).start();
+            } else {
+                imageView2.setAlpha(this.u1.a == jkVar2 ? 1.0f : 0.0f);
+                imageView.setAlpha(this.u1.a == jkVar ? 1.0f : 0.0f);
+            }
+        } else {
+            i = 0;
+        }
+        if (z4 || z6) {
+            t28 t28Var = this.h1;
+            int i3 = this.v1;
+            if ((i3 & 4) != 0) {
+                Object[] objArr = new Object[1];
+                objArr[i] = y0().g();
+                t28Var.setText(fi6.a0(null, null, 2131745764, objArr));
+            } else {
+                int i4 = i3 & 2;
+                ik ikVar5 = this.u1;
+                if (i4 != 0) {
+                    ik ikVar6 = ikVar5.a == jkVar ? this.s1 : this.q1;
+                    Object[] objArr2 = new Object[1];
+                    objArr2[i] = ikVar6.g();
+                    t28Var.setText(fi6.a0(null, null, 2131745763, objArr2));
+                } else {
+                    t28Var.setText(fi6.M0(ikVar5.a == jkVar2 ? 2131745766 : 2131745765, null));
+                }
+            }
+        }
+        if (z4 || z5 || z6) {
+            o61 o61Var = this.l1;
+            boolean z7 = (this.v1 != 0 || this.u1.b <= 0) ? i : 1;
+            if (o61Var.e0 != z7) {
+                o61Var.setEnabled(z7);
+                o61Var.setClickable(z7);
+                if (z3) {
+                    zs8.t(o61Var.animate(), z7 != 0 ? 1.0f : 0.6f, 180L);
+                } else {
+                    o61Var.setAlpha(z7 != 0 ? 1.0f : 0.6f);
+                }
+            }
+        }
+        if (z4 || z5) {
+            gs gsVar = ij7.s1(this.a).n4;
+            ik ikVar7 = this.u1;
+            jk jkVar4 = ikVar7.a;
+            if (jkVar4 == jkVar2) {
+                this.j1.setText(bm.V2(fi6.G((int) ik.j((ikVar7.b * gsVar.m.f()) / 1000, ikVar7.a).a(), "ResellGiftInfo", new Object[i])));
+            } else if (jkVar4 == jkVar) {
+                this.j1.setText(bm.V2(fi6.a0(null, null, 2131745771, ik.j((ikVar7.b * gsVar.n.f()) / 1000, ikVar7.a).b())));
+            }
+            StringBuilder sb = new StringBuilder(10);
+            sb.append('~');
+            jk jkVar5 = this.u1.a;
+            int i5 = this.a;
+            double d = jkVar5 == jkVar ? ij7.s1(i5).n4.k.i : ij7.s1(i5).n4.B3.i * 1.0E-5d;
+            mj0.h();
+            sb.append(mj0.f("USD", 2, (long) (this.u1.c() * d * 100.0d), false));
+            this.m1.c(sb, z3, true);
+        }
+        if (z && z5) {
+            String b = this.u1.b();
+            this.i1.setText(b);
+            this.i1.setSelection(b.length());
+        }
     }
 }

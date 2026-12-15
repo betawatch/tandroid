@@ -1,107 +1,18 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d1c {
-    public long a;
-    public long b;
-    public long c;
-    public final ThreadLocal d = new ThreadLocal();
+public abstract class d1c {
+    public static final ThreadLocal a = new ThreadLocal();
 
-    public d1c(long j) {
-        g(j);
-    }
-
-    public final synchronized long a(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
+    public static v74 a() {
+        ThreadLocal threadLocal = a;
+        v74 v74Var = (v74) threadLocal.get();
+        if (v74Var != null) {
+            return v74Var;
         }
-        if (!f()) {
-            long j2 = this.a;
-            if (j2 == 9223372036854775806L) {
-                Long l = (Long) this.d.get();
-                l.getClass();
-                j2 = l.longValue();
-            }
-            this.b = j2 - j;
-            notifyAll();
-        }
-        this.c = j;
-        return j + this.b;
-    }
-
-    public final synchronized long b(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = nkc.a;
-            long b0 = nkc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = (4294967296L + b0) / 8589934592L;
-            long j4 = ((j3 - 1) * 8589934592L) + j;
-            long j5 = (j3 * 8589934592L) + j;
-            j = Math.abs(j4 - b0) < Math.abs(j5 - b0) ? j4 : j5;
-        }
-        long j6 = j;
-        String str2 = nkc.a;
-        return a(nkc.b0(j6, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long c(long j) {
-        if (j == -9223372036854775807L) {
-            return -9223372036854775807L;
-        }
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            String str = nkc.a;
-            long b0 = nkc.b0(j2, 90000L, 1000000L, RoundingMode.DOWN);
-            long j3 = b0 / 8589934592L;
-            Long.signum(j3);
-            long j4 = (j3 * 8589934592L) + j;
-            j = j4 >= b0 ? j4 : ((j3 + 1) * 8589934592L) + j;
-        }
-        long j5 = j;
-        String str2 = nkc.a;
-        return a(nkc.b0(j5, 1000000L, 90000L, RoundingMode.DOWN));
-    }
-
-    public final synchronized long d() {
-        long j;
-        j = this.a;
-        if (j == Long.MAX_VALUE || j == 9223372036854775806L) {
-            j = -9223372036854775807L;
-        }
-        return j;
-    }
-
-    public final synchronized long e() {
-        return this.b;
-    }
-
-    public final synchronized boolean f() {
-        return this.b != -9223372036854775807L;
-    }
-
-    public final synchronized void g(long j) {
-        this.a = j;
-        this.b = j == Long.MAX_VALUE ? 0L : -9223372036854775807L;
-        this.c = -9223372036854775807L;
-    }
-
-    public final synchronized void h(long j, boolean z) {
-        g5f.p(this.a == 9223372036854775806L);
-        if (f()) {
-            return;
-        }
-        if (z) {
-            this.d.set(Long.valueOf(j));
-        } else {
-            while (!f()) {
-                wait();
-            }
-        }
+        am0 am0Var = new am0(Thread.currentThread());
+        threadLocal.set(am0Var);
+        return am0Var;
     }
 }

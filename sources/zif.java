@@ -1,39 +1,38 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class zif {
-    public static lcf a;
-
-    public static synchronized ohf a(vgf vgfVar) {
-        ohf ohfVar;
-        synchronized (zif.class) {
-            lcf lcfVar = a;
-            if (lcfVar == null) {
-                lcfVar = new lcf((byte) 2);
-                a = lcfVar;
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = jjf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ei6.j(ms9.j(i2, "negative size: "));
+                    return;
+                }
+                a = jjf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            ohfVar = (ohf) lcfVar.c(vgfVar);
+            throw new IndexOutOfBoundsException(a);
         }
-        return ohfVar;
     }
 
-    public static /* synthetic */ boolean b(Unsafe unsafe, ipf ipfVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(ipfVar, j, obj, obj2)) {
-            if (unsafe.getObject(ipfVar, j) != obj && unsafe.getObject(ipfVar, j) != obj) {
-                return false;
-            }
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : jjf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        return true;
     }
 
-    public static synchronized ohf c() {
-        ohf a2;
-        synchronized (zif.class) {
-            a2 = a(new vgf());
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return jjf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        return a2;
+        if (i2 >= 0) {
+            return jjf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ei6.j(ms9.j(i2, "negative size: "));
+        return null;
     }
 }

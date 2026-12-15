@@ -1,35 +1,70 @@
 // default package
 
-import android.os.Build;
+import android.view.animation.DecelerateInterpolator;
+import android.view.inputmethod.InputMethodManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yy extends tbd {
-    public final /* synthetic */ byte J;
-    public final /* synthetic */ Object K;
+public final /* synthetic */ class yy implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ hz b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yy(Object obj, Runnable runnable, byte b) {
-        super(runnable);
-        this.J = b;
-        this.K = obj;
+    public /* synthetic */ yy(hz hzVar, byte b) {
+        this.a = b;
+        this.b = hzVar;
     }
 
-    @Override // tbd
-    public final kbd b(kbd kbdVar) {
-        byte b = this.J;
-        Object obj = this.K;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        hz hzVar = this.b;
         switch (b) {
             case 0:
-                if (kbdVar == null || ((gz) obj).i(kbdVar)) {
-                    return kbdVar;
+                hzVar.b.invalidate();
+                k22 k22Var = hzVar.d;
+                if (k22Var != null) {
+                    k22Var.invalidate();
+                    break;
                 }
-                int i = Build.VERSION.SDK_INT;
-                abd zadVar = i >= 34 ? new zad(kbdVar) : i >= 30 ? new yad(kbdVar) : i >= 29 ? new xad(kbdVar) : new wad(kbdVar);
-                zadVar.c(8, xv5.e);
-                return zadVar.b();
+                break;
+            case 1:
+                hzVar.q();
+                break;
+            case 2:
+                hzVar.U = false;
+                if (!hzVar.N) {
+                    hzVar.q();
+                    break;
+                }
+                break;
+            case 3:
+                if (!hzVar.N) {
+                    if (hzVar.b0 >= 0 && hzVar.T.g > 0) {
+                        hzVar.t();
+                        break;
+                    } else {
+                        hzVar.f();
+                        break;
+                    }
+                }
+                break;
             default:
-                return ((hw1) obj).R6(kbdVar);
+                DecelerateInterpolator decelerateInterpolator = hz.q0;
+                ez ezVar = hzVar.b;
+                if (hzVar.b0 >= 0 && ezVar.getWindowToken() != null) {
+                    try {
+                        InputMethodManager inputMethodManager = (InputMethodManager) ezVar.getContext().getSystemService("input_method");
+                        if (inputMethodManager != null && !inputMethodManager.hideSoftInputFromWindow(ezVar.getWindowToken(), 0, new cz(hzVar, hzVar.c0)) && !hzVar.d0) {
+                            yy yyVar = hzVar.e0;
+                            bm.r(yyVar);
+                            bm.g3(yyVar, 2500L);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                    }
+                }
+                break;
         }
     }
 }

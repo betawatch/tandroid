@@ -1,34 +1,38 @@
 // default package
 
-import android.graphics.RectF;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cv1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ td2 b;
-    public final /* synthetic */ RectF c;
+    public final /* synthetic */ qv1 b;
+    public final /* synthetic */ TLRPC.Chat c;
 
-    public /* synthetic */ cv1(td2 td2Var, RectF rectF, byte b) {
+    public /* synthetic */ cv1(qv1 qv1Var, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = td2Var;
-        this.c = rectF;
+        this.b = qv1Var;
+        this.c = chat;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        RectF rectF = this.c;
-        td2 td2Var = this.b;
+        TLRPC.Chat chat = this.c;
+        qv1 qv1Var = this.b;
         switch (b) {
             case 0:
-                am.g3(new cv1(td2Var, rectF, (byte) 1), 400L);
+                m41.b0(qv1Var.a).Q(R.raw.contact_check, 36, fi6.a0(null, null, 2131742293, chat.title)).k(true);
+                break;
+            case 1:
+                qv1Var.i(chat);
+                break;
+            case 2:
+                qv1Var.a(chat);
                 break;
             default:
-                if (td2Var.getScrimBlockBounds() == rectF) {
-                    td2Var.setScrimBlockBounds(null);
-                    break;
-                }
+                qv1Var.a.xa(chat);
                 break;
         }
     }

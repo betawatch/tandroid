@@ -1,31 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.ArrayList;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class fe0 implements cc1 {
-    public final ee0[] a;
+public final class fe0 extends t16 {
+    public static final /* synthetic */ long n = cy.a.objectFieldOffset(fe0.class.getDeclaredField("_disposer$volatile"));
+    private volatile /* synthetic */ Object _disposer$volatile;
+    public final jc1 e;
+    public bs3 f;
+    public final /* synthetic */ he0 h;
 
-    public fe0(ee0[] ee0VarArr) {
-        this.a = ee0VarArr;
+    public fe0(he0 he0Var, jc1 jc1Var) {
+        this.h = he0Var;
+        this.e = jc1Var;
     }
 
-    @Override // cc1
-    public final void a(Throwable th) {
-        b();
-    }
-
-    public final void b() {
-        for (ee0 ee0Var : this.a) {
-            nr3 nr3Var = ee0Var.f;
-            if (nr3Var == null) {
-                fx5.e("handle");
-                throw null;
+    @Override // t16
+    public final void l(Throwable th) {
+        jc1 jc1Var = this.e;
+        if (th != null) {
+            vk9 E = jc1Var.E(new js2(th, false), null);
+            if (E != null) {
+                jc1Var.e(E);
+                ge0 ge0Var = (ge0) cy.a.getObjectVolatile(this, n);
+                if (ge0Var != null) {
+                    ge0Var.b();
+                    return;
+                }
+                return;
             }
-            nr3Var.dispose();
+            return;
         }
-    }
-
-    public final String toString() {
-        return "DisposeHandlersOnCancel[" + this.a + ']';
+        AtomicIntegerFieldUpdater atomicIntegerFieldUpdater = he0.b;
+        he0 he0Var = this.h;
+        if (atomicIntegerFieldUpdater.decrementAndGet(he0Var) == 0) {
+            ng3[] ng3VarArr = he0Var.a;
+            ArrayList arrayList = new ArrayList(ng3VarArr.length);
+            for (ng3 ng3Var : ng3VarArr) {
+                arrayList.add(ng3Var.getCompleted());
+            }
+            jc1Var.resumeWith(arrayList);
+        }
     }
 }

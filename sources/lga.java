@@ -1,112 +1,123 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import j$.util.Objects;
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lga implements ServiceConnection {
-    public final /* synthetic */ byte a;
-    public Object b;
+public final class lga {
+    public int A;
+    public int B;
+    public int C;
+    public Object D;
+    public ta7 E;
+    public boolean F;
+    public boolean G;
+    public TL_stories.StoryItem H;
+    public TL_stories.StoryItem I;
+    public vv1 J;
+    public xda K;
+    public boolean L;
+    public boolean M;
+    public ArrayList N;
+    public String O;
+    public int P;
+    public long Q;
+    public long R;
+    public long S;
+    public long T;
+    public boolean U;
+    public md7 V;
+    public boolean W;
+    public long X;
+    public long Y;
+    public long Z;
+    public String a;
+    public TL_iv.RichMessage a0;
+    public String b;
+    public ArrayList b0;
+    public TLRPC.MessageMedia c;
+    public TLRPC.TL_photo d;
+    public qoc e;
+    public TLRPC.User f;
+    public TLRPC.TL_document g;
+    public TLRPC.TL_game h;
+    public TLRPC.TL_messageMediaPoll i;
+    public br8 j;
+    public int k;
+    public TLRPC.TL_messageMediaToDo l;
+    public TLRPC.TL_messageMediaInvoice m;
+    public TLRPC.TL_messageMediaWebPage n;
+    public TLRPC.PhotoSize o;
+    public long p;
+    public String q;
+    public xa7 r;
+    public xa7 s;
+    public TLRPC.WebPage t;
+    public boolean u;
+    public xa7 v;
+    public ArrayList w;
+    public TLRPC.ReplyMarkup x;
+    public HashMap y;
+    public boolean z;
 
-    public /* synthetic */ lga(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public static lga a(long j, String str) {
+        return c(str, null, null, null, null, null, null, null, null, null, j, null, null, null, null, true, null, null, null, null, false, 0, 0, 0, null, null, false, false);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        jj2 jj2Var;
-        no5 no5Var = null;
-        rnd rndVar = null;
-        switch (this.a) {
-            case 0:
-                int i = mo5.a;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface = iBinder.queryLocalInterface("android.support.customtabs.ICustomTabsService");
-                    if (queryLocalInterface == null || !(queryLocalInterface instanceof no5)) {
-                        lo5 lo5Var = new lo5();
-                        lo5Var.a = iBinder;
-                        no5Var = lo5Var;
-                    } else {
-                        no5Var = (no5) queryLocalInterface;
-                    }
-                }
-                jj2 jj2Var2 = new jj2((Object) no5Var, (Object) componentName, (byte) 18);
-                if (((t11) ((WeakReference) this.b).get()) != null) {
-                    v11.b = jj2Var2;
-                    if (li7.s1(djc.t0).U2() && (jj2Var = v11.b) != null) {
-                        try {
-                            ((lo5) ((no5) jj2Var.b)).b();
-                            break;
-                        } catch (RemoteException unused) {
-                            return;
-                        } catch (Exception e) {
-                            lf4.g(e, true);
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                wcd wcdVar = (wcd) this.b;
-                wcdVar.b.b("ServiceConnectionImpl.onServiceConnected(%s)", componentName);
-                wcdVar.a().post(new ucd(this, iBinder));
-                break;
-            default:
-                nud.g("BillingClientTesting", "Billing Override Service connected.");
-                bwd bwdVar = (bwd) this.b;
-                int i2 = dnd.b;
-                if (iBinder != null) {
-                    IInterface queryLocalInterface2 = iBinder.queryLocalInterface("com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService");
-                    rndVar = queryLocalInterface2 instanceof rnd ? (rnd) queryLocalInterface2 : new vmd(iBinder, "com.google.android.apps.play.billingtestcompanion.aidl.IBillingOverrideService", (byte) 10);
-                }
-                bwdVar.E = rndVar;
-                bwdVar.D = (byte) 2;
-                int i3 = owd.a;
-                sve c = owd.c(26, qxe.b);
-                Objects.requireNonNull(c, "ApiSuccess should not be null");
-                qec qecVar = bwdVar.h;
-                qecVar.getClass();
-                try {
-                    qecVar.K(c, (yye) qecVar.b);
-                    break;
-                } catch (Throwable th) {
-                    nud.i("BillingLogger", "Unable to log.", th);
-                }
-        }
+    public static lga b(String str, long j, xa7 xa7Var, xa7 xa7Var2, TLRPC.WebPage webPage, boolean z, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, ta7 ta7Var, boolean z3) {
+        return c(str, null, null, null, null, null, null, null, null, null, j, null, xa7Var, xa7Var2, webPage, z, null, arrayList, replyMarkup, hashMap, z2, i, i2, 0, null, ta7Var, z3, false);
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        byte b = 0;
-        switch (this.a) {
-            case 0:
-                if (((t11) ((WeakReference) this.b).get()) != null) {
-                    v11.b = null;
-                    break;
-                }
-                break;
-            case 1:
-                wcd wcdVar = (wcd) this.b;
-                wcdVar.b.b("ServiceConnectionImpl.onServiceDisconnected(%s)", componentName);
-                wcdVar.a().post(new vcd(this, b));
-                break;
-            default:
-                nud.h("BillingClientTesting", "Billing Override Service disconnected.");
-                bwd bwdVar = (bwd) this.b;
-                bwdVar.E = null;
-                bwdVar.D = (byte) 0;
-                break;
-        }
+    public static lga c(String str, String str2, TLRPC.MessageMedia messageMedia, TLRPC.TL_photo tL_photo, qoc qocVar, TLRPC.User user, TLRPC.TL_document tL_document, TLRPC.TL_game tL_game, TLRPC.TL_messageMediaPoll tL_messageMediaPoll, TLRPC.TL_messageMediaInvoice tL_messageMediaInvoice, long j, String str3, xa7 xa7Var, xa7 xa7Var2, TLRPC.WebPage webPage, boolean z, xa7 xa7Var3, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z2, int i, int i2, int i3, Object obj, ta7 ta7Var, boolean z3, boolean z4) {
+        lga lgaVar = new lga();
+        lgaVar.a = str;
+        lgaVar.b = str2;
+        lgaVar.c = messageMedia;
+        lgaVar.d = tL_photo;
+        lgaVar.e = qocVar;
+        lgaVar.f = user;
+        lgaVar.g = tL_document;
+        lgaVar.h = tL_game;
+        lgaVar.i = tL_messageMediaPoll;
+        lgaVar.m = tL_messageMediaInvoice;
+        lgaVar.p = j;
+        lgaVar.q = str3;
+        lgaVar.r = xa7Var;
+        lgaVar.s = xa7Var2;
+        lgaVar.t = webPage;
+        lgaVar.u = z;
+        lgaVar.v = xa7Var3;
+        lgaVar.w = arrayList;
+        lgaVar.x = replyMarkup;
+        lgaVar.y = hashMap;
+        lgaVar.z = z2;
+        lgaVar.A = i;
+        lgaVar.B = i2;
+        lgaVar.C = i3;
+        lgaVar.D = obj;
+        lgaVar.E = ta7Var;
+        lgaVar.F = z3;
+        lgaVar.G = z4;
+        return lgaVar;
     }
 
-    public /* synthetic */ lga() {
-        this.a = (byte) 0;
+    public static lga d(TLRPC.MessageMedia messageMedia, long j, xa7 xa7Var, xa7 xa7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i) {
+        return c(null, null, messageMedia, null, null, null, null, null, null, null, j, null, xa7Var, xa7Var2, null, true, null, null, replyMarkup, hashMap, z, i, 0, 0, null, null, false, false);
+    }
+
+    public static lga e(TLRPC.TL_document tL_document, qoc qocVar, String str, long j, xa7 xa7Var, xa7 xa7Var2, String str2, ArrayList arrayList, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, boolean z2) {
+        return c(null, str2, null, null, qocVar, null, tL_document, null, null, null, j, str, xa7Var, xa7Var2, null, true, null, arrayList, null, hashMap, z, i, i2, i3, obj, null, false, z2);
+    }
+
+    public static lga f(TLRPC.TL_document tL_document, qoc qocVar, String str, long j, xa7 xa7Var, xa7 xa7Var2, String str2, ArrayList arrayList, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2, int i3, Object obj, ta7 ta7Var, boolean z2) {
+        return c(null, str2, null, null, qocVar, null, tL_document, null, null, null, j, str, xa7Var, xa7Var2, null, true, null, arrayList, replyMarkup, hashMap, z, i, i2, i3, obj, ta7Var, z2, false);
+    }
+
+    public static lga g(TLRPC.User user, long j, xa7 xa7Var, xa7 xa7Var2, TLRPC.ReplyMarkup replyMarkup, HashMap hashMap, boolean z, int i, int i2) {
+        return c(null, null, null, null, null, user, null, null, null, null, j, null, xa7Var, xa7Var2, null, true, null, null, replyMarkup, hashMap, z, i, i2, 0, null, null, false, false);
     }
 }

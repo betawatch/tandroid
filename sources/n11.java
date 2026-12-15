@@ -15,7 +15,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import org.telegram.messenger.voip.NativeInstance;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class n11 {
     public final NativeInstance a;
@@ -88,7 +88,7 @@ public final class n11 {
                 Long l = (Long) this.i.get(str);
                 if (l != null) {
                 }
-                zd0 a = zd0.a(f11Var.e, f11Var.d);
+                ae0 a = ae0.a(f11Var.e, f11Var.d);
                 if (a == null || a.c <= 0) {
                     Map.-EL.merge(this.g, f11Var.a, Long.valueOf(j), new h11((byte) 0));
                     return false;
@@ -102,7 +102,7 @@ public final class n11 {
                 m11 m11Var2 = m11Var;
                 byte[] bArr = f11Var.d;
                 int i = a.b;
-                m11Var2.c.post(new gd7((Object) m11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
+                m11Var2.c.post(new de7((Object) m11Var2, j, (Object) Arrays.copyOfRange(bArr, i, a.c + i), a.a, (byte) 3));
                 return true;
             }
             Long l2 = (Long) this.h.get(str);
@@ -119,7 +119,7 @@ public final class n11 {
 
     public final void b(String str, Throwable th) {
         if (o21.a) {
-            lf4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
+            zf4.e("[BroadcastHwVideo] " + str + " falls back to software", th);
         }
         this.c.add(str);
         HashSet hashSet = new HashSet(this.d);

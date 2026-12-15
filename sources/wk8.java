@@ -1,119 +1,106 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.TextPaint;
-import android.view.MotionEvent;
-import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wk8 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public final String h;
-    public final String n;
-    public int r;
-    public final /* synthetic */ PhotoViewer s;
+public final class wk8 extends jl8 {
+    public final /* synthetic */ byte p0;
+    public final /* synthetic */ kv7 q0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wk8(Context context, PhotoViewer photoViewer) {
-        super(context);
-        this.s = photoViewer;
-        this.a = new Paint(1);
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        textPaint.setTextSize(am.M(14.0f));
-        textPaint.setColor(-3289651);
-        this.h = jh6.M0(2131754732, "AccDescrVideoCompressLow");
-        this.n = jh6.M0(2131754733, "AccDescrVideoCompressHigh");
-        setImportantForAccessibility(1);
-        setFocusable(true);
-        setAccessibilityDelegate(new ee6(this, (byte) 1));
+    public /* synthetic */ wk8(kv7 kv7Var, Context context, ml8 ml8Var, FrameLayout frameLayout, byte b) {
+        super(context, ml8Var, frameLayout);
+        this.p0 = b;
+        this.q0 = kv7Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.s.g8 != 1) {
-            this.f = (((getMeasuredWidth() - (this.c * this.s.g8)) - (((this.s.g8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.g8 - 1);
-        } else {
-            this.f = ((getMeasuredWidth() - (this.c * this.s.g8)) - (this.d << 1)) - (this.e << 1);
+    @Override // jl8
+    public final boolean D() {
+        switch (this.p0) {
+            case 0:
+                return !((PhotoViewer) this.q0).s;
+            default:
+                return super.D();
         }
-        int M = am.M(6.0f) + (getMeasuredHeight() / 2);
-        int i = 0;
-        while (i < this.s.g8) {
-            int i2 = this.e;
-            int i3 = this.f + (this.d << 1);
-            int i4 = this.c;
-            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
-            int i6 = this.s.f8;
-            Paint paint = this.a;
-            if (i <= i6) {
-                paint.setColor(-11292945);
-            } else {
-                paint.setColor(1728053247);
-            }
-            canvas.drawCircle(i5, M, i == this.s.f8 ? am.M(6.0f) : this.c / 2, this.a);
-            if (i != 0) {
-                canvas.drawRect((i == this.s.f8 + 1 ? am.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - am.M(1.0f), (r4 + this.f) - (i == this.s.f8 ? am.O(2.0f) : 0.0f), am.M(2.0f) + M, this.a);
-            }
-            i++;
-        }
-        canvas.drawText(this.h, this.e, M - am.M(16.0f), this.b);
-        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - am.M(16.0f), this.b);
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.c = am.M(8.0f);
-        this.d = am.M(2.0f);
-        this.e = am.M(18.0f);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float x = motionEvent.getX();
-        if (motionEvent.getAction() == 0) {
-            this.r = this.s.f8;
-            getParent().requestDisallowInterceptTouchEvent(true);
-        }
-        int i = 0;
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
-            while (true) {
-                if (i >= this.s.g8) {
+    @Override // jl8
+    public final void E() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.K && getScrollY() <= 0) {
+                    bm.g3(secretMediaViewer.q1, 3000L);
                     break;
                 }
-                int i2 = this.e;
-                int i3 = this.f;
-                int i4 = this.d;
-                int i5 = this.c;
-                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
-                int i7 = i5 / 2;
-                int i8 = i6 + i7;
-                int i9 = (i3 / 2) + i7 + i4;
-                if (x <= i8 - i9 || x >= i8 + i9) {
-                    i++;
-                } else if (this.s.f8 != i) {
-                    this.s.f8 = i;
-                    this.s.O();
-                    invalidate();
-                    return true;
-                }
-            }
-        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            if (this.s.f8 != this.r) {
-                this.s.x1(1);
-            }
-            this.s.K6 = false;
-            return true;
+                break;
         }
-        return true;
+    }
+
+    @Override // jl8
+    public final void F() {
+        switch (this.p0) {
+            case 1:
+                bm.r(((SecretMediaViewer) this.q0).q1);
+                break;
+        }
+    }
+
+    @Override // jl8
+    public final void G() {
+        switch (this.p0) {
+            case 1:
+                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) this.q0;
+                if (secretMediaViewer.J0 == null) {
+                    secretMediaViewer.l(((float) getScrollY()) < ((float) getMeasuredHeight()) / 3.0f && secretMediaViewer.j0, true);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.p0) {
+            case 0:
+                super.invalidate();
+                PhotoViewer photoViewer = (PhotoViewer) this.q0;
+                yj8[] yj8VarArr = photoViewer.X0;
+                ImageView[] imageViewArr = photoViewer.y3;
+                if (photoViewer.K) {
+                    int scrollY = getScrollY();
+                    float translationY = photoViewer.R1.getTranslationY();
+                    boolean z = scrollY == 0 && translationY == 0.0f;
+                    boolean z2 = scrollY == 0 && translationY == 0.0f;
+                    if (!z) {
+                        int b = yj8VarArr[0].b() + yj8VarArr[0].j;
+                        int top = (((photoViewer.a2.getTop() + ((int) translationY)) - scrollY) + (a.getCurrentActionBarHeight() + (D() ? bm.m : 0))) - bm.M(12.0f);
+                        boolean z3 = top > bm.M(32.0f) + ((int) imageViewArr[0].getY());
+                        z = top > b;
+                        z2 = z3;
+                    }
+                    if (photoViewer.z3) {
+                        if (imageViewArr[0].getTag() != null && ((Integer) imageViewArr[0].getTag()).intValue() == 3 && z2) {
+                            imageViewArr[0].setTag(2);
+                            imageViewArr[0].animate().alpha(1.0f).setDuration(150L).setListener(new x38(this, (byte) 15)).start();
+                        } else if (imageViewArr[0].getTag() == null && !z2) {
+                            imageViewArr[0].setTag(3);
+                            imageViewArr[0].animate().alpha(0.0f).setListener(null).setDuration(150L).start();
+                        }
+                    }
+                    yj8VarArr[0].e(2, z ? 1.0f : 0.0f, true);
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
     }
 }

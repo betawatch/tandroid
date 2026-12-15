@@ -1,60 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.List;
-import java.util.TreeSet;
+import android.os.Build;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ep extends c4 {
-    public static final Parcelable.Creator<ep> CREATOR = new qed((byte) 6);
-    public final ArrayList a;
-    public final boolean b;
-    public final String c;
-    public final String d;
+public abstract class ep {
+    public static final HashSet c = new HashSet();
+    public final String a;
+    public final String b;
 
-    public ep(ArrayList arrayList, boolean z, String str, String str2) {
-        f5f.h(arrayList);
-        this.a = arrayList;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
+    public ep(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        c.add(this);
     }
 
-    public static ep b(List list, boolean z) {
-        TreeSet treeSet = new TreeSet(uz6.h);
-        Iterator it = list.iterator();
-        while (it.hasNext()) {
-            Collections.addAll(treeSet, ((f18) it.next()).a());
+    public boolean a() {
+        return Build.VERSION.SDK_INT >= 33;
+    }
+
+    public boolean b() {
+        HashSet hashSet = cp.a;
+        String str = this.b;
+        if (hashSet.contains(str)) {
+            return true;
         }
-        return new ep(new ArrayList(treeSet), z, null, null);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == null || !(obj instanceof ep)) {
-            return false;
-        }
-        ep epVar = (ep) obj;
-        return this.b == epVar.b && d4f.a(this.a, epVar.a) && d4f.a(this.c, epVar.c) && d4f.a(this.d, epVar.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.b), this.a, this.c, this.d});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.p(parcel, 1, this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        i7f.l(parcel, 3, this.c);
-        i7f.l(parcel, 4, this.d);
-        i7f.s(parcel, r);
+        String str2 = Build.TYPE;
+        return ("eng".equals(str2) || "userdebug".equals(str2)) && hashSet.contains(str.concat(":dev"));
     }
 }

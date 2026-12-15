@@ -1,29 +1,39 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class wr3 extends ReplacementSpan {
-    public int b;
-    public final Paint a = new Paint(1);
-    public float c = 3.0f;
-    public float d = 3.0f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class wr3 extends d3a {
+    public static final /* synthetic */ long f = cy.a.objectFieldOffset(wr3.class.getDeclaredField("_decision$volatile"));
+    private volatile /* synthetic */ int _decision$volatile;
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int color = paint.getColor();
-        Paint paint2 = this.a;
-        if (color != 0) {
-            paint2.setColor(paint.getColor());
-        }
-        canvas.drawCircle(f + (am.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, am.O(this.d) / 2.0f, paint2);
+    @Override // d3a, d26
+    public final void f(Object obj) {
+        g(obj);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return am.M(this.c);
+    @Override // d3a, d26
+    public final void g(Object obj) {
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = f;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile != 0) {
+                if (intVolatile == 1) {
+                    ohc.c(t0f.a(this.e), r9e.a(obj));
+                    return;
+                } else {
+                    irb.b("Already resumed");
+                    return;
+                }
+            }
+            wr3 wr3Var = this;
+            if (unsafe.compareAndSwapInt(wr3Var, j, 0, 2)) {
+                return;
+            } else {
+                this = wr3Var;
+            }
+        }
     }
 }

@@ -1,54 +1,42 @@
 // default package
 
-import android.widget.TextView;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class rfc extends d6 {
-    public final /* synthetic */ tfc a;
+public final class rfc {
+    public final /* synthetic */ agc a;
+    public final /* synthetic */ dgc b;
 
-    public rfc(tfc tfcVar) {
-        this.a = tfcVar;
+    public rfc(dgc dgcVar, agc agcVar) {
+        this.b = dgcVar;
+        this.a = agcVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        iq5 iq5Var;
-        tfc tfcVar = this.a;
-        if (i == -1) {
-            if (tfcVar.J >= 0) {
-                iq5Var = ((e) tfcVar).parentLayout;
-                if (iq5Var.getFragmentStack().size() == 1) {
-                    tfcVar.I0();
-                    return;
-                }
+    public final int a() {
+        return this.b.s.w;
+    }
+
+    public final void b(boolean z) {
+        dgc dgcVar = this.b;
+        tfc tfcVar = dgcVar.n;
+        if (z) {
+            fg9 adapter = tfcVar.getAdapter();
+            teb tebVar = dgcVar.w;
+            if (adapter == tebVar) {
+                return;
+            } else {
+                tfcVar.setAdapter(tebVar);
             }
-            tfcVar.finishFragment();
-            return;
-        }
-        if (i == 2) {
-            tfcVar.D0();
-            return;
-        }
-        if (i == 1) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tfcVar.getParentActivity());
-            TL_account.Password password = tfcVar.U;
-            String M0 = (password == null || !password.has_password) ? jh6.M0(2131752553, null) : jh6.M0(2131752561, null);
-            String M02 = jh6.M0(2131752560, null);
-            String M03 = jh6.M0(2131754946, null);
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.U = M0;
-            ceVar.S = M02;
-            alertDialog$Builder.j(M03, new cyb(this, (byte) 5));
-            alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-            tfcVar.showDialog(ceVar);
-            TextView textView = (TextView) ceVar.d(-1);
-            if (textView != null) {
-                hxb.X(textView, jwb.q7, null);
+        } else {
+            fg9 adapter2 = tfcVar.getAdapter();
+            cgc cgcVar = dgcVar.s;
+            if (adapter2 == cgcVar) {
+                return;
+            } else {
+                tfcVar.setAdapter(cgcVar);
             }
+        }
+        if (tfcVar.getAdapter().b() > 0) {
+            dgcVar.r.h1(0, bm.M(58.0f) + (-tfcVar.getPaddingTop()) + dgcVar.F, false);
         }
     }
 }

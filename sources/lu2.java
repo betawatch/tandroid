@@ -1,27 +1,84 @@
 // default package
 
-import java.util.Set;
+import android.view.View;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class lu2 extends zt2 {
-    public Object d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class lu2 {
+    public int a = 1;
+    public Object b;
+    public Object c;
 
-    public final mu2 u(nu2 nu2Var) {
-        mu2 mu2Var = new mu2(s(), (Set) this.d, this.a);
-        q(nu2Var, mu2Var);
-        return mu2Var;
+    public abstract int a(View view);
+
+    public abstract int b(View view);
+
+    public abstract int c(View view);
+
+    public abstract int d(View view);
+
+    public abstract int e();
+
+    public abstract int f();
+
+    public abstract int g();
+
+    public abstract int h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract int k();
+
+    public abstract int l(View view);
+
+    public abstract int m(View view);
+
+    public final void n() {
+        this.a = 2;
     }
 
-    public final ou2 v(nu2 nu2Var) {
-        ou2 ou2Var = new ou2(this.a, s(), (String) this.d);
-        q(nu2Var, ou2Var);
-        return ou2Var;
+    public final void o(String str) {
+        this.b = str;
     }
 
-    public final pu2 w(nu2 nu2Var) {
-        pu2 pu2Var = new pu2(s(), (Set) this.d, this.a);
-        q(nu2Var, pu2Var);
-        return pu2Var;
+    public abstract void p(int i);
+
+    public final void q(yu2 yu2Var, ou2 ou2Var) {
+        String str = (String) this.c;
+        if (str != null && !str.isEmpty()) {
+            ou2Var.b = (String) this.c;
+        }
+        HashMap hashMap = yu2Var.a;
+        String str2 = ou2Var.a;
+        if (hashMap.containsKey(str2)) {
+            irb.b(o40.j("Config key registered twice: ", str2));
+        } else if (yu2Var.b.add(ou2Var.e())) {
+            hashMap.put(str2, ou2Var);
+        } else {
+            e95.q(ou2Var.e(), "Config storage key used twice: ");
+        }
+    }
+
+    public final void r(boolean z, Number number) {
+        if (z) {
+            return;
+        }
+        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
+    }
+
+    public final String s() {
+        String str = (String) this.b;
+        if (str != null && !str.isEmpty()) {
+            return (String) this.b;
+        }
+        irb.b("Config key without a name");
+        return null;
+    }
+
+    public final void t(String str) {
+        this.c = str;
     }
 }

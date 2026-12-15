@@ -1,536 +1,335 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class qn7 {
+    public final float[] a;
+    public final float[] b;
+    public final float c;
+    public final float d;
+    public final float e;
+    public final boolean f;
+    public final float[] g;
+    public final float[] h;
+    public final float[] i;
+    public final float[] j = new float[3];
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qn7 implements lx3 {
-    public String e;
-    public dac f;
-    public boolean i;
-    public int k;
-    public int l;
-    public int n;
-    public int o;
-    public int s;
-    public boolean u;
-    public byte d = 0;
-    public final o58 a = new o58(2, new byte[15]);
-    public final jf1 b = new jf1();
-    public final o58 c = new o58();
-    public final z01 p = new z01();
-    public int q = -2147483647;
-    public int r = -1;
-    public long t = -1;
-    public boolean j = true;
-    public boolean m = true;
-    public double g = -9.223372036854776E18d;
-    public double h = -9.223372036854776E18d;
+    public qn7(float[] fArr, float[] fArr2, float f, float f2, float f3) {
+        this.a = fArr;
+        this.b = fArr2;
+        this.c = f;
+        this.d = f2;
+        this.e = f3;
+        this.f = f2 > f;
+        this.g = new float[fArr.length];
+        this.h = new float[fArr.length];
+        this.i = new float[fArr.length];
+    }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x0402  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x045e A[SYNTHETIC] */
-    @Override // lx3
+    /* JADX WARN: Removed duplicated region for block: B:75:0x01ab  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(o58 o58Var) {
+    public final void a(int[] iArr, int[] iArr2, float f, rn7 rn7Var, boolean z) {
+        float[] fArr;
+        float[] fArr2;
+        float[] fArr3;
+        float[] fArr4;
         int i;
-        byte b;
         int i2;
+        float f2;
         int i3;
         int i4;
-        char c;
-        byte[] bArr;
-        double d;
+        float[] fArr5;
+        float f3;
+        float min;
         int i5;
-        long j;
-        this.f.getClass();
-        while (o58Var.a() > 0) {
-            byte b2 = this.d;
-            int i6 = 8;
-            int i7 = 3;
-            int i8 = 1;
-            if (b2 != 0) {
-                o58 o58Var2 = this.c;
-                z01 z01Var = this.p;
-                if (b2 == 1) {
-                    int a = o58Var.a();
-                    o58 o58Var3 = this.a;
-                    int min = Math.min(a, o58Var3.a());
-                    o58Var.k(o58Var3.b, min, o58Var3.a);
-                    o58Var3.O(min);
-                    if (o58Var3.a() == 0) {
-                        int i9 = o58Var3.c;
-                        byte[] bArr2 = o58Var3.a;
-                        jf1 jf1Var = this.b;
-                        jf1Var.j(i9, bArr2);
-                        jf1Var.d();
-                        int a2 = j3f.a(jf1Var, 3, 8, 8);
-                        z01Var.b = a2;
-                        if (a2 != -1) {
-                            w1f.a(w1f.a(3L, 255L), 4294967296L);
-                            if (jf1Var.b() >= 2) {
-                                long h = jf1Var.h(2);
-                                if (h == 3) {
-                                    if (jf1Var.b() >= 8) {
-                                        long h2 = jf1Var.h(8);
-                                        h += h2;
-                                        if (h2 == 255) {
-                                            if (jf1Var.b() >= 32) {
-                                                h = jf1Var.h(32) + h;
-                                            }
-                                        }
-                                    }
-                                }
-                                j = h;
-                                z01Var.c = j;
-                                if (j != -1) {
-                                    if (j > 16) {
-                                        throw r58.d("Contains sub-stream with an invalid packet label " + z01Var.c);
-                                    }
-                                    if (j == 0) {
-                                        int i10 = z01Var.b;
-                                        if (i10 == 1) {
-                                            throw r58.a("Mpegh3daConfig packet with invalid packet label 0", null);
-                                        }
-                                        if (i10 == 2) {
-                                            throw r58.a("Mpegh3daFrame packet with invalid packet label 0", null);
-                                        }
-                                        if (i10 == 17) {
-                                            throw r58.a("AudioTruncation packet with invalid packet label 0", null);
-                                        }
-                                    }
-                                    int a3 = j3f.a(jf1Var, 11, 24, 24);
-                                    z01Var.d = a3;
-                                    if (a3 != -1) {
-                                        this.n = 0;
-                                        this.o = a3 + i9 + this.o;
-                                        o58Var3.N(0);
-                                        this.f.e(o58Var3.c, o58Var3);
-                                        o58Var3.K(2);
-                                        o58Var2.K(z01Var.d);
-                                        this.m = true;
-                                        this.d = (byte) 2;
-                                    }
-                                }
-                            }
-                            j = -1;
-                            z01Var.c = j;
-                            if (j != -1) {
-                            }
-                        }
-                        int i11 = o58Var3.c;
-                        if (i11 < 15) {
-                            o58Var3.M(i11 + 1);
-                            this.m = false;
-                        }
-                    } else {
-                        this.m = false;
-                    }
+        float f4;
+        float f5;
+        int i6;
+        int i7;
+        qn7 qn7Var = this;
+        int length = iArr.length;
+        int length2 = iArr2.length;
+        int i8 = 0;
+        int i9 = 0;
+        float f6 = 0.0f;
+        while (true) {
+            fArr = qn7Var.h;
+            fArr2 = qn7Var.a;
+            fArr3 = qn7Var.g;
+            if (i8 >= length2) {
+                break;
+            }
+            int i10 = iArr2[i8];
+            int i11 = 0;
+            int i12 = 0;
+            double d = 0.0d;
+            while (i12 < i10) {
+                float[] fArr6 = fArr3;
+                float f7 = fArr2[iArr[i9 + i12]];
+                if (f7 > 0.0f) {
+                    i6 = i8;
+                    i7 = i9;
+                    i11++;
+                    d = Math.log(f7) + d;
                 } else {
-                    if (b2 != 2) {
-                        xpb.b();
-                        return;
+                    i6 = i8;
+                    i7 = i9;
+                }
+                i12++;
+                i8 = i6;
+                fArr3 = fArr6;
+                i9 = i7;
+            }
+            float[] fArr7 = fArr3;
+            int i13 = i8;
+            int i14 = i9;
+            float exp = i11 > 0 ? (float) Math.exp(d / i11) : 1.0f;
+            float f8 = 0.0f;
+            int i15 = 0;
+            while (i15 < i10) {
+                int i16 = i14 + i15;
+                float f9 = fArr2[iArr[i16]];
+                if (f9 > 0.0f) {
+                    i5 = i15;
+                    f4 = f8;
+                    f5 = a37.d(f9, exp, 1.22f, 0.8196721f);
+                } else {
+                    i5 = i15;
+                    f4 = f8;
+                    f5 = 1.0f;
+                }
+                fArr7[i16] = f5;
+                f8 = f4 + f5;
+                i15 = i5 + 1;
+            }
+            float f10 = f8;
+            for (int i17 = 0; i17 < i10; i17++) {
+                int i18 = i14 + i17;
+                fArr7[i18] = fArr7[i18] / f10;
+            }
+            float f11 = 1.0f / (exp * f10);
+            fArr[i13] = f11;
+            f6 += f11;
+            i9 = i14 + iArr2[i13];
+            i8 = i13 + 1;
+        }
+        float f12 = 1.0f;
+        int i19 = 0;
+        while (i19 <= 8) {
+            float f13 = 8.0f;
+            float f14 = i19 / 8.0f;
+            float f15 = 0.0f;
+            int i20 = 0;
+            while (true) {
+                fArr4 = qn7Var.i;
+                if (i20 >= length2) {
+                    break;
+                }
+                float f16 = f13;
+                int i21 = i20;
+                int i22 = length;
+                float pow = (float) (Math.pow(iArr2[i20] / length, f14) * Math.pow(fArr[i20] / f6, f12 - f14));
+                fArr4[i21] = pow;
+                f15 += pow;
+                i20 = i21 + 1;
+                i19 = i19;
+                f13 = f16;
+                length = i22;
+                f6 = f6;
+                fArr = fArr;
+            }
+            int i23 = length;
+            int i24 = i19;
+            float f17 = f13;
+            float f18 = f6;
+            float[] fArr8 = fArr;
+            for (int i25 = 0; i25 < length2; i25++) {
+                fArr4[i25] = fArr4[i25] / f15;
+            }
+            float f19 = qn7Var.e;
+            float[] fArr9 = qn7Var.b;
+            boolean z2 = qn7Var.f;
+            float f20 = qn7Var.c;
+            float[] fArr10 = qn7Var.j;
+            if (z2) {
+                int i26 = 0;
+                int i27 = 0;
+                double d2 = 0.0d;
+                double d3 = 0.0d;
+                i2 = 1;
+                while (i26 < iArr2.length) {
+                    int i28 = 0;
+                    while (i28 < iArr2[i26]) {
+                        int i29 = iArr[i27];
+                        float f21 = fArr2[i29];
+                        int i30 = i26;
+                        int i31 = length2;
+                        double d4 = f21 > 0.0f ? fArr9[i29] : 0.3f;
+                        if (f21 <= 0.0f) {
+                            f21 = f12;
+                        }
+                        d2 = (Math.log((f21 * fArr4[i30]) / fArr3[i27]) * d4) + d2;
+                        d3 += d4;
+                        i28++;
+                        i27++;
+                        length2 = i31;
+                        i26 = i30;
                     }
-                    int i12 = z01Var.b;
-                    if (i12 == 1 || i12 == 17) {
-                        int i13 = o58Var.b;
-                        int min2 = Math.min(o58Var.a(), o58Var2.a());
-                        o58Var.k(o58Var2.b, min2, o58Var2.a);
-                        o58Var2.O(min2);
-                        o58Var.N(i13);
-                    }
-                    int min3 = Math.min(o58Var.a(), z01Var.d - this.n);
-                    this.f.e(min3, o58Var);
-                    int i14 = this.n + min3;
-                    this.n = i14;
-                    if (i14 != z01Var.d) {
-                        continue;
-                    } else {
-                        int i15 = z01Var.b;
-                        if (i15 == 1) {
-                            byte[] bArr3 = o58Var2.a;
-                            jf1 jf1Var2 = new jf1(bArr3.length, bArr3);
-                            int f = jf1Var2.f(8);
-                            int f2 = jf1Var2.f(5);
-                            if (f2 != 31) {
-                                switch (f2) {
-                                    case 0:
-                                        i3 = 96000;
-                                        break;
-                                    case 1:
-                                        i3 = 88200;
-                                        break;
-                                    case 2:
-                                        i3 = 64000;
-                                        break;
-                                    case 3:
-                                        i3 = 48000;
-                                        break;
-                                    case 4:
-                                        i3 = 44100;
-                                        break;
-                                    case 5:
-                                        i3 = 32000;
-                                        break;
-                                    case 6:
-                                        i3 = 24000;
-                                        break;
-                                    case 7:
-                                        i3 = 22050;
-                                        break;
-                                    case 8:
-                                        i3 = zd1.AUDIO_CONTENT_SAMPLING_RATE;
-                                        break;
-                                    case 9:
-                                        i3 = 12000;
-                                        break;
-                                    case 10:
-                                        i3 = 11025;
-                                        break;
-                                    case 11:
-                                        i3 = 8000;
-                                        break;
-                                    case 12:
-                                        i3 = 7350;
-                                        break;
-                                    case 13:
-                                    case 14:
-                                    default:
-                                        throw r58.d("Unsupported sampling rate index " + f2);
-                                    case 15:
-                                        i3 = 57600;
-                                        break;
-                                    case 16:
-                                        i3 = 51200;
-                                        break;
-                                    case 17:
-                                        i3 = 40000;
-                                        break;
-                                    case 18:
-                                        i3 = 38400;
-                                        break;
-                                    case 19:
-                                        i3 = 34150;
-                                        break;
-                                    case 20:
-                                        i3 = 28800;
-                                        break;
-                                    case 21:
-                                        i3 = 25600;
-                                        break;
-                                    case 22:
-                                        i3 = 20000;
-                                        break;
-                                    case 23:
-                                        i3 = 19200;
-                                        break;
-                                    case 24:
-                                        i3 = 17075;
-                                        break;
-                                    case 25:
-                                        i3 = 14400;
-                                        break;
-                                    case 26:
-                                        i3 = 12800;
-                                        break;
-                                    case 27:
-                                        i3 = 9600;
-                                        break;
-                                }
-                            } else {
-                                i3 = jf1Var2.f(24);
-                            }
-                            int f3 = jf1Var2.f(3);
-                            if (f3 == 0) {
-                                i4 = 768;
-                            } else if (f3 == 1) {
-                                i4 = 1024;
-                            } else if (f3 == 2 || f3 == 3) {
-                                i4 = 2048;
-                            } else {
-                                if (f3 != 4) {
-                                    throw r58.d("Unsupported coreSbrFrameLengthIndex " + f3);
-                                }
-                                i4 = TLObject.FLAG_12;
-                            }
-                            int i16 = i4;
-                            if (f3 == 0 || f3 == 1) {
-                                c = 0;
-                            } else if (f3 == 2) {
-                                c = 2;
-                            } else if (f3 == 3) {
-                                c = 3;
-                            } else {
-                                if (f3 != 4) {
-                                    throw r58.d("Unsupported coreSbrFrameLengthIndex " + f3);
-                                }
-                                c = 1;
-                            }
-                            jf1Var2.n(2);
-                            j3f.c(jf1Var2);
-                            int f4 = jf1Var2.f(5);
-                            int i17 = 0;
-                            int i18 = 0;
-                            while (true) {
-                                int i19 = i8;
-                                int i20 = 16;
-                                if (i17 < f4 + 1) {
-                                    int f5 = jf1Var2.f(3);
-                                    i18 = j3f.a(jf1Var2, 5, 8, 16) + 1 + i18;
-                                    if ((f5 == 0 || f5 == 2) && jf1Var2.e()) {
-                                        j3f.c(jf1Var2);
-                                    }
-                                    i17++;
-                                    i8 = i19;
+                    i26++;
+                }
+                i = length2;
+                f2 = 0.3f;
+                float exp2 = (float) Math.exp(d2 / d3);
+                float f22 = qn7Var.d;
+                fArr10[0] = Math.max(f20, Math.min(f22, exp2));
+                if (f19 >= f20 && f19 <= f22) {
+                    fArr10[1] = f19;
+                    i3 = 2;
+                    i4 = 0;
+                    while (i4 < i3) {
+                        float f23 = fArr10[i4];
+                        int i32 = i3;
+                        int i33 = i4;
+                        float log = (float) Math.log(f23);
+                        if (f19 > 0.0f) {
+                            fArr5 = fArr9;
+                            f3 = (Math.abs(log - ((float) Math.log(f19))) * 0.08f) + 0.0f;
+                        } else {
+                            fArr5 = fArr9;
+                            f3 = 0.0f;
+                        }
+                        if (z2) {
+                            f3 = o40.y(log, 0.4f, log, f3);
+                        }
+                        float f24 = f + f3;
+                        int length3 = iArr.length;
+                        float f25 = Float.MAX_VALUE;
+                        float[] fArr11 = fArr5;
+                        float f26 = 0.0f;
+                        float f27 = 0.0f;
+                        int i34 = 0;
+                        int i35 = 0;
+                        while (i34 < iArr2.length) {
+                            float f28 = fArr4[i34];
+                            int i36 = i35;
+                            int i37 = i34;
+                            float f29 = f26;
+                            int i38 = i36;
+                            float f30 = f19;
+                            int i39 = 0;
+                            while (i39 < iArr2[i37]) {
+                                float f31 = fArr3[i38] * f28;
+                                f25 = Math.min(f25, f31);
+                                float max = Math.max(f29, f31);
+                                float f32 = fArr2[iArr[i38]];
+                                int i40 = i39;
+                                float f33 = (fArr3[i38] * f23) / f28;
+                                if (f32 > 0.0f) {
+                                    float min2 = f12 - (Math.min(f32, f33) / Math.max(f32, f33));
+                                    min = (((min2 * 1.5f * min2) + min2) * fArr11[iArr[i38]]) + f27;
                                 } else {
-                                    int a4 = j3f.a(jf1Var2, 4, 8, 16) + 1;
-                                    jf1Var2.m();
-                                    int i21 = 0;
-                                    while (i21 < a4) {
-                                        int f6 = jf1Var2.f(2);
-                                        if (f6 == 0) {
-                                            jf1Var2.n(i7);
-                                            if (jf1Var2.e()) {
-                                                jf1Var2.n(13);
-                                            }
-                                            if (c > 0) {
-                                                j3f.b(jf1Var2);
-                                            }
-                                        } else if (f6 == i19) {
-                                            jf1Var2.n(i7);
-                                            if (jf1Var2.e()) {
-                                                jf1Var2.n(13);
-                                                jf1Var2.m();
-                                            }
-                                            if (c > 0) {
-                                                j3f.b(jf1Var2);
-                                                i5 = jf1Var2.f(2);
-                                            } else {
-                                                i5 = 0;
-                                            }
-                                            if (i5 > 0) {
-                                                jf1Var2.n(6);
-                                                int f7 = jf1Var2.f(2);
-                                                jf1Var2.n(4);
-                                                if (jf1Var2.e()) {
-                                                    jf1Var2.n(5);
-                                                }
-                                                if (i5 == 2 || i5 == i7) {
-                                                    jf1Var2.n(6);
-                                                }
-                                                if (f7 == 2) {
-                                                    jf1Var2.m();
-                                                }
-                                            }
-                                            int floor = ((int) Math.floor(Math.log(i18 - 1) / 0.6931471805599453d)) + 1;
-                                            int f8 = jf1Var2.f(2);
-                                            if (f8 > 0 && jf1Var2.e()) {
-                                                jf1Var2.n(floor);
-                                            }
-                                            if (jf1Var2.e()) {
-                                                jf1Var2.n(floor);
-                                            }
-                                            if (c == 0 && f8 == 0) {
-                                                jf1Var2.m();
-                                            }
-                                        } else if (f6 == i7) {
-                                            j3f.a(jf1Var2, 4, i6, i20);
-                                            int a5 = j3f.a(jf1Var2, 4, i6, i20);
-                                            if (jf1Var2.e()) {
-                                                j3f.a(jf1Var2, i6, i20, 0);
-                                            }
-                                            jf1Var2.m();
-                                            if (a5 > 0) {
-                                                jf1Var2.n(a5 << 3);
-                                            }
-                                        }
-                                        i21++;
-                                        i6 = 8;
-                                        i7 = 3;
-                                        i20 = 16;
-                                        i19 = 1;
-                                    }
-                                    if (jf1Var2.e()) {
-                                        int i22 = 8;
-                                        int a6 = j3f.a(jf1Var2, 2, 4, 8) + 1;
-                                        int i23 = 0;
-                                        bArr = null;
-                                        while (i23 < a6) {
-                                            int a7 = j3f.a(jf1Var2, 4, i22, 16);
-                                            int a8 = j3f.a(jf1Var2, 4, i22, 16);
-                                            if (a7 == 7) {
-                                                int f9 = jf1Var2.f(4) + 1;
-                                                jf1Var2.n(4);
-                                                byte[] bArr4 = new byte[f9];
-                                                int i24 = 0;
-                                                while (i24 < f9) {
-                                                    bArr4[i24] = (byte) jf1Var2.f(i22);
-                                                    i24++;
-                                                    i22 = 8;
-                                                }
-                                                bArr = bArr4;
-                                            } else {
-                                                jf1Var2.n(a8 << 3);
-                                            }
-                                            i23++;
-                                            i22 = 8;
-                                        }
-                                    } else {
-                                        bArr = null;
-                                    }
-                                    switch (i3) {
-                                        case 14700:
-                                        case zd1.AUDIO_CONTENT_SAMPLING_RATE /* 16000 */:
-                                            d = 3.0d;
-                                            break;
-                                        case 22050:
-                                        case 24000:
-                                            d = 2.0d;
-                                            break;
-                                        case 29400:
-                                        case 32000:
-                                        case 58800:
-                                        case 64000:
-                                            d = 1.5d;
-                                            break;
-                                        case 44100:
-                                        case 48000:
-                                        case 88200:
-                                        case 96000:
-                                            d = 1.0d;
-                                            break;
-                                        default:
-                                            throw r58.d("Unsupported sampling rate " + i3);
-                                    }
-                                    this.q = (int) (i3 * d);
-                                    this.r = (int) (i16 * d);
-                                    long j2 = this.t;
-                                    long j3 = z01Var.c;
-                                    if (j2 != j3) {
-                                        this.t = j3;
-                                        String concat = f != -1 ? "mhm1".concat(String.format(".%02X", Integer.valueOf(f))) : "mhm1";
-                                        dh9 v = (bArr == null || bArr.length <= 0) ? null : bu5.v(nkc.b, bArr);
-                                        rr4 rr4Var = new rr4();
-                                        rr4Var.a = this.e;
-                                        rr4Var.r = tl7.n("video/mp2t");
-                                        rr4Var.s = tl7.n("audio/mhm1");
-                                        rr4Var.O = this.q;
-                                        rr4Var.k = concat;
-                                        rr4Var.v = v;
-                                        this.f.g(new sr4(rr4Var));
-                                    }
-                                    b = 1;
-                                    this.u = true;
+                                    float f34 = f12;
+                                    min = ((f34 - (Math.min(f34, f33) / Math.max(f34, f33))) * f2) + f27;
                                 }
+                                float f35 = min;
+                                float log2 = (float) Math.log(f31 * length3);
+                                f27 = o40.y(log2, f2, log2, f35);
+                                i39 = i40 + 1;
+                                i38++;
+                                f29 = max;
+                                f12 = 1.0f;
+                            }
+                            int i41 = i37 + 1;
+                            i35 = i38;
+                            f19 = f30;
+                            f12 = 1.0f;
+                            f26 = f29;
+                            i34 = i41;
+                        }
+                        float f36 = f19;
+                        float log3 = (float) Math.log((f26 / f25) / 1.5f);
+                        if (log3 > 0.0f) {
+                            f27 = (log3 * f17) + f27;
+                        }
+                        float f37 = f24 + f27;
+                        if (f37 < rn7Var.f - 1.0E-5f) {
+                            int length4 = iArr.length;
+                            rn7Var.f = f37;
+                            rn7Var.d = z;
+                            rn7Var.c = (int[]) iArr.clone();
+                            rn7Var.e = (int[]) iArr2.clone();
+                            f12 = 1.0f;
+                            rn7Var.a = z ? 1.0f / f23 : f23;
+                            rn7Var.b = new float[length4 << 2];
+                            float f38 = 0.0f;
+                            int i42 = 0;
+                            int i43 = 0;
+                            while (i42 < iArr2.length) {
+                                float f39 = i42 == iArr2.length + (-1) ? 1.0f : fArr4[i42] + f38;
+                                float f40 = 0.0f;
+                                int i44 = 0;
+                                while (true) {
+                                    int i45 = iArr2[i42];
+                                    if (i44 < i45) {
+                                        float f41 = i44 == i45 + (-1) ? 1.0f : f40 + fArr3[i43];
+                                        int i46 = iArr[i43];
+                                        int i47 = i42;
+                                        float[] fArr12 = rn7Var.b;
+                                        int i48 = i46 << 2;
+                                        if (z) {
+                                            fArr12[i48] = f38;
+                                            fArr12[i48 + 1] = f40;
+                                            fArr12[i48 + 2] = f39;
+                                            fArr12[i48 + 3] = f41;
+                                        } else {
+                                            fArr12[i48] = f40;
+                                            fArr12[i48 + 1] = f38;
+                                            fArr12[i48 + 2] = f41;
+                                            fArr12[i48 + 3] = f39;
+                                        }
+                                        i44++;
+                                        i43++;
+                                        f40 = f41;
+                                        i42 = i47;
+                                    }
+                                }
+                                i42++;
+                                f38 = f39;
                             }
                         } else {
-                            if (i15 == 17) {
-                                byte[] bArr5 = o58Var2.a;
-                                jf1 jf1Var3 = new jf1(bArr5.length, bArr5);
-                                if (jf1Var3.e()) {
-                                    jf1Var3.n(2);
-                                    i2 = jf1Var3.f(13);
-                                } else {
-                                    i2 = 0;
-                                }
-                                this.s = i2;
-                            } else if (i15 == 2) {
-                                if (this.u) {
-                                    this.j = false;
-                                    i = 1;
-                                } else {
-                                    i = 0;
-                                }
-                                double d2 = ((this.r - this.s) * 1000000.0d) / this.q;
-                                long round = Math.round(this.g);
-                                if (this.i) {
-                                    this.i = false;
-                                    this.g = this.h;
-                                } else {
-                                    this.g += d2;
-                                }
-                                this.f.a(round, i, this.o, 0, null);
-                                this.u = false;
-                                this.s = 0;
-                                this.o = 0;
-                            }
-                            b = 1;
+                            f12 = 1.0f;
                         }
-                        this.d = b;
+                        i4 = i33 + 1;
+                        f2 = 0.3f;
+                        i3 = i32;
+                        fArr9 = fArr11;
+                        f19 = f36;
                     }
+                    i19 = i24 + 1;
+                    qn7Var = this;
+                    length = i23;
+                    f6 = f18;
+                    fArr = fArr8;
+                    length2 = i;
                 }
             } else {
-                int i25 = this.k;
-                if ((i25 & 2) == 0) {
-                    o58Var.N(o58Var.c);
-                } else {
-                    if ((i25 & 4) == 0) {
-                        while (o58Var.a() > 0) {
-                            int i26 = this.l << 8;
-                            this.l = i26;
-                            int A = i26 | o58Var.A();
-                            this.l = A;
-                            if ((A & 16777215) == 12583333) {
-                                o58Var.N(o58Var.b - 3);
-                                this.l = 0;
-                            }
-                        }
-                    }
-                    this.d = (byte) 1;
-                }
+                i = length2;
+                i2 = 1;
+                f2 = 0.3f;
+                fArr10[0] = f20;
             }
-        }
-    }
-
-    @Override // lx3
-    public final void d() {
-        this.d = (byte) 0;
-        this.l = 0;
-        this.a.K(2);
-        this.n = 0;
-        this.o = 0;
-        this.q = -2147483647;
-        this.r = -1;
-        this.s = 0;
-        this.t = -1L;
-        this.u = false;
-        this.i = false;
-        this.m = true;
-        this.j = true;
-        this.g = -9.223372036854776E18d;
-        this.h = -9.223372036854776E18d;
-    }
-
-    @Override // lx3
-    public final void g(int i, long j) {
-        this.k = i;
-        if (!this.j && (this.o != 0 || !this.m)) {
-            this.i = true;
-        }
-        if (j != -9223372036854775807L) {
-            if (this.i) {
-                this.h = j;
-            } else {
-                this.g = j;
+            i3 = i2;
+            i4 = 0;
+            while (i4 < i3) {
             }
+            i19 = i24 + 1;
+            qn7Var = this;
+            length = i23;
+            f6 = f18;
+            fArr = fArr8;
+            length2 = i;
         }
-    }
-
-    @Override // lx3
-    public final void h(na4 na4Var, tec tecVar) {
-        tecVar.a();
-        tecVar.b();
-        this.e = tecVar.e;
-        tecVar.b();
-        this.f = na4Var.o0(tecVar.d, 1);
-    }
-
-    @Override // lx3
-    public final void e() {
-    }
-
-    @Override // lx3
-    public final void f() {
     }
 }

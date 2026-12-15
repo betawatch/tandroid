@@ -1,296 +1,245 @@
 // default package
 
 import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Build;
+import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkRequest;
 import android.os.Bundle;
-import android.os.Handler;
+import android.os.IBinder;
+import android.os.IInterface;
 import android.os.Parcel;
 import android.os.RemoteException;
-import android.support.v4.media.MediaMetadataCompat;
+import android.text.TextUtils;
 import android.util.Log;
-import com.google.android.gms.cast.CastDevice;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import java.lang.reflect.Field;
-import java.util.HashSet;
+import j$.util.DesugarCollections;
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import org.telegram.messenger.chromecast.ChromecastOptionsProvider;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class we1 extends nga {
-    public static final dk6 m = new dk6("CastSession", null);
-    public final Context c;
-    public final HashSet d;
-    public final wld e;
-    public final ve1 f;
-    public final gqd g;
-    public final xtf h;
-    public rsd i;
-    public ph9 j;
-    public CastDevice k;
-    public ykd l;
+public final class we1 {
+    public static final zk6 l = new zk6("CastContext", null);
+    public static final Object m = new Object();
+    public static volatile we1 n;
+    public final Context a;
+    public final wmd b;
+    public final dja c;
+    public final gld d;
+    public final ze1 e;
+    public final ne4 f;
+    public final zld g;
+    public final bqd h;
+    public final List i;
+    public final gtd j;
+    public final omd k;
 
-    public we1(Context context, String str, String str2, ve1 ve1Var, gqd gqdVar, xtf xtfVar) {
-        super(context, str, str2);
-        this.d = new HashSet();
-        this.c = context.getApplicationContext();
-        this.f = ve1Var;
-        this.g = gqdVar;
-        this.h = xtfVar;
-        mq5 f = f();
-        hjd hjdVar = new hjd(this);
-        dk6 dk6Var = jkd.a;
-        wld wldVar = null;
-        if (f != null) {
-            try {
-                wldVar = jkd.b(context).Z(ve1Var, f, hjdVar);
-            } catch (RemoteException | om7 e) {
-                jkd.a.a(e, "Unable to call %s on %s.", "newCastSessionImpl", fld.class.getSimpleName());
+    public we1(Context context, ze1 ze1Var, List list, yrd yrdVar, ne4 ne4Var) {
+        aod aodVar;
+        xpd xpdVar;
+        LinkProperties linkProperties;
+        this.a = context;
+        this.e = ze1Var;
+        this.f = ne4Var;
+        this.i = list;
+        this.h = new bqd(context);
+        this.j = yrdVar.e;
+        if (TextUtils.isEmpty(ze1Var.a)) {
+            this.k = null;
+        } else {
+            this.k = new omd(context, ze1Var, yrdVar);
+        }
+        HashMap hashMap = new HashMap();
+        omd omdVar = this.k;
+        if (omdVar != null) {
+            hashMap.put(omdVar.b, omdVar.c);
+        }
+        byte b = 1;
+        if (list != null) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                omd omdVar2 = (omd) it.next();
+                z6f.i(omdVar2, "Additional SessionProvider must not be null.");
+                String str = omdVar2.b;
+                z6f.g(str, "Category for SessionProvider must not be null or empty string.");
+                z6f.a("SessionProvider for category " + str + " already added", !hashMap.containsKey(str));
+                hashMap.put(str, omdVar2.c);
             }
         }
-        this.e = wldVar;
-    }
-
-    public static void g(we1 we1Var, int i) {
-        xtf xtfVar = we1Var.h;
-        if (xtfVar.q) {
-            xtfVar.q = false;
-            ph9 ph9Var = xtfVar.n;
-            if (ph9Var != null) {
-                pof pofVar = xtfVar.m;
-                f5f.e("Must be called from the main thread.");
-                if (pofVar != null) {
-                    ph9Var.i.remove(pofVar);
-                }
-            }
-            xtfVar.c.T(null);
-            ao2 ao2Var = xtfVar.h;
-            if (ao2Var != null) {
-                ao2Var.K();
-                ao2Var.f = null;
-            }
-            ao2 ao2Var2 = xtfVar.i;
-            if (ao2Var2 != null) {
-                ao2Var2.K();
-                ao2Var2.f = null;
-            }
-            x27 x27Var = xtfVar.p;
-            if (x27Var != null) {
-                x27Var.n0(null, null);
-                xtfVar.p.q0(new MediaMetadataCompat(new Bundle()));
-                xtfVar.j(0, null);
-            }
-            x27 x27Var2 = xtfVar.p;
-            if (x27Var2 != null) {
-                x27Var2.l0(false);
-                k27 k27Var = (k27) xtfVar.p.b;
-                MediaSession mediaSession = k27Var.a;
-                k27Var.e.kill();
-                if (Build.VERSION.SDK_INT == 27) {
-                    try {
-                        Field declaredField = mediaSession.getClass().getDeclaredField("mCallback");
-                        declaredField.setAccessible(true);
-                        Handler handler = (Handler) declaredField.get(mediaSession);
-                        if (handler != null) {
-                            handler.removeCallbacksAndMessages(null);
-                        }
-                    } catch (Exception e) {
-                        Log.w("MediaSessionCompat", "Exception happened while accessing MediaSession.mCallback.", e);
-                    }
-                }
-                mediaSession.setCallback(null);
-                k27Var.b.a.set(null);
-                mediaSession.release();
-                xtfVar.p = null;
-            }
-            xtfVar.n = null;
-            xtfVar.o = null;
-            xtfVar.h();
-            if (i == 0) {
-                xtfVar.i();
-            }
-        }
-        rsd rsdVar = we1Var.i;
-        if (rsdVar != null) {
-            esb b = fsb.b();
-            b.a = cl5.e;
-            b.d = (char) 8403;
-            rsdVar.e(1, b.a());
-            rsdVar.h();
-            qd6 qd6Var = av4.R(rsdVar.g, rsdVar.l, "castDeviceControllerListenerKey").b;
-            f5f.i(qd6Var, "Key must not be null");
-            rsdVar.c(qd6Var, 8415);
-            we1Var.i = null;
-        }
-        we1Var.k = null;
-        ph9 ph9Var2 = we1Var.j;
-        if (ph9Var2 != null) {
-            ph9Var2.v(null);
-            we1Var.j = null;
-        }
-    }
-
-    public static void h(we1 we1Var, String str, Task task) {
-        dk6 dk6Var = m;
-        wld wldVar = we1Var.e;
-        if (wldVar == null) {
-            return;
-        }
-        byte b = 0;
+        ze1Var.G = new ubf(1);
         try {
-            if (!task.isSuccessful()) {
-                Exception exception = task.getException();
-                if (!(exception instanceof ap)) {
-                    lld lldVar = (lld) wldVar;
-                    Parcel R = lldVar.R();
-                    R.writeInt(2476);
-                    lldVar.V(R, 5);
-                    return;
+            wmd a = dmd.a(context, ze1Var, yrdVar, hashMap);
+            this.b = a;
+            try {
+                mmd mmdVar = (mmd) a;
+                Parcel T = mmdVar.T(mmdVar.R(), 6);
+                IBinder readStrongBinder = T.readStrongBinder();
+                if (readStrongBinder == null) {
+                    aodVar = null;
+                } else {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IDiscoveryManager");
+                    aodVar = queryLocalInterface instanceof aod ? (aod) queryLocalInterface : new aod(readStrongBinder, "com.google.android.gms.cast.framework.IDiscoveryManager", (byte) 3);
                 }
-                int statusCode = ((ap) exception).getStatusCode();
-                lld lldVar2 = (lld) wldVar;
-                Parcel R2 = lldVar2.R();
-                R2.writeInt(statusCode);
-                lldVar2.V(R2, 5);
-                return;
+                T.recycle();
+                this.d = new gld(aodVar);
+                try {
+                    mmd mmdVar2 = (mmd) a;
+                    Parcel T2 = mmdVar2.T(mmdVar2.R(), 5);
+                    IBinder readStrongBinder2 = T2.readStrongBinder();
+                    if (readStrongBinder2 == null) {
+                        xpdVar = null;
+                    } else {
+                        IInterface queryLocalInterface2 = readStrongBinder2.queryLocalInterface("com.google.android.gms.cast.framework.ISessionManager");
+                        xpdVar = queryLocalInterface2 instanceof xpd ? (xpd) queryLocalInterface2 : new xpd(readStrongBinder2, "com.google.android.gms.cast.framework.ISessionManager", (byte) 3);
+                    }
+                    T2.recycle();
+                    dja djaVar = new dja(xpdVar, context);
+                    this.c = djaVar;
+                    z6f.g("PrecacheManager", "The log tag cannot be null or empty.");
+                    gtd gtdVar = this.j;
+                    if (gtdVar != null) {
+                        gtdVar.f = djaVar;
+                        gtdVar.c.post(new ssd(gtdVar, b));
+                    }
+                    ExecutorService newFixedThreadPool = Executors.newFixedThreadPool(3);
+                    w3e w3eVar = new w3e(context, newFixedThreadPool instanceof trf ? (trf) newFixedThreadPool : newFixedThreadPool instanceof ScheduledExecutorService ? new gsf((ScheduledExecutorService) newFixedThreadPool) : new trf(newFixedThreadPool));
+                    z6f.g("BaseNetUtils", "The log tag cannot be null or empty.");
+                    ConnectivityManager connectivityManager = w3eVar.c;
+                    w3e.j.b("Start monitoring connectivity changes", new Object[0]);
+                    if (!w3eVar.f && connectivityManager != null && td.b(w3eVar.g, "android.permission.ACCESS_NETWORK_STATE") == 0) {
+                        Network activeNetwork = connectivityManager.getActiveNetwork();
+                        if (activeNetwork != null && (linkProperties = connectivityManager.getLinkProperties(activeNetwork)) != null) {
+                            w3eVar.a(activeNetwork, linkProperties);
+                        }
+                        connectivityManager.registerNetworkCallback(new NetworkRequest.Builder().addTransportType(1).build(), w3eVar.b);
+                        w3eVar.f = true;
+                    }
+                    zld zldVar = new zld();
+                    this.g = zldVar;
+                    try {
+                        mmd mmdVar3 = (mmd) a;
+                        Parcel R = mmdVar3.R();
+                        qvd.d(R, zldVar);
+                        mmdVar3.V(R, 3);
+                        zldVar.b.add(this.h.a);
+                        if (!DesugarCollections.unmodifiableList(ze1Var.x).isEmpty()) {
+                            zk6 zk6Var = l;
+                            Log.i(zk6Var.a, zk6Var.d("Setting Route Discovery for appIds: ".concat(String.valueOf(DesugarCollections.unmodifiableList(this.e.x))), new Object[0]));
+                            bqd bqdVar = this.h;
+                            List unmodifiableList = DesugarCollections.unmodifiableList(this.e.x);
+                            bqdVar.getClass();
+                            bqd.f.b(go4.n(unmodifiableList.size(), "SetRouteDiscovery for ", " IDs"), new Object[0]);
+                            LinkedHashSet<String> linkedHashSet = new LinkedHashSet();
+                            Iterator it2 = unmodifiableList.iterator();
+                            while (it2.hasNext()) {
+                                linkedHashSet.add(chf.a((String) it2.next()));
+                            }
+                            bqd.f.b("resetting routes. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(bqdVar.c.keySet())), new Object[0]);
+                            HashMap hashMap2 = new HashMap();
+                            synchronized (bqdVar.c) {
+                                for (String str2 : linkedHashSet) {
+                                    spd spdVar = (spd) bqdVar.c.get(chf.a(str2));
+                                    if (spdVar != null) {
+                                        hashMap2.put(str2, spdVar);
+                                    }
+                                }
+                                bqdVar.c.clear();
+                                bqdVar.c.putAll(hashMap2);
+                            }
+                            bqd.f.b("Routes reset. appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(bqdVar.c.keySet())), new Object[0]);
+                            synchronized (bqdVar.d) {
+                                bqdVar.d.clear();
+                                bqdVar.d.addAll(linkedHashSet);
+                            }
+                            bqdVar.m();
+                        }
+                        ne4Var.m(new String[]{"com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_ENABLED", "com.google.android.gms.cast.FLAG_CLIENT_SESSION_ANALYTICS_MODE", "com.google.android.gms.cast.FLAG_FIRELOG_UPLOAD_MODE", "com.google.android.gms.cast.FLAG_ANALYTICS_LOGGING_BUCKET_SIZE", "com.google.android.gms.cast.FLAG_CLIENT_FEATURE_USAGE_ANALYTICS_ENABLED"}).addOnSuccessListener(new c1e(this));
+                        qtb b2 = rtb.b();
+                        b2.a = new mid(ne4Var, new String[]{"com.google.android.gms.cast.MAP_CAST_STATUS_CODES_TO_CAST_REASON_CODES"}, (byte) 8);
+                        b2.c = new vb4[]{ttd.d};
+                        b2.b = false;
+                        b2.d = (char) 8427;
+                        ne4Var.e(0, b2.a()).addOnSuccessListener(new jkd(this));
+                    } catch (RemoteException e) {
+                        tu3.f("Failed to call addAppVisibilityListener", e);
+                        throw null;
+                    }
+                } catch (RemoteException e2) {
+                    tu3.f("Failed to call getSessionManagerImpl", e2);
+                    throw null;
+                }
+            } catch (RemoteException e3) {
+                tu3.f("Failed to call getDiscoveryManagerImpl", e3);
+                throw null;
             }
-            wmf wmfVar = (wmf) task.getResult();
-            Status status = wmfVar.a;
-            if (!status.b()) {
-                dk6Var.b("%s() -> failure result", str);
-                int i = status.a;
-                lld lldVar3 = (lld) wldVar;
-                Parcel R3 = lldVar3.R();
-                R3.writeInt(i);
-                lldVar3.V(R3, 5);
-                return;
-            }
-            dk6Var.b("%s() -> success result", str);
-            ph9 ph9Var = new ph9(new qmd());
-            we1Var.j = ph9Var;
-            ph9Var.v(we1Var.i);
-            we1Var.j.p(new pof(we1Var, b));
-            we1Var.j.u();
-            xtf xtfVar = we1Var.h;
-            ph9 ph9Var2 = we1Var.j;
-            f5f.e("Must be called from the main thread.");
-            xtfVar.a(ph9Var2, we1Var.k);
-            us usVar = wmfVar.b;
-            f5f.h(usVar);
-            String str2 = wmfVar.c;
-            String str3 = wmfVar.d;
-            f5f.h(str3);
-            boolean z = wmfVar.e;
-            lld lldVar4 = (lld) wldVar;
-            Parcel R4 = lldVar4.R();
-            ztd.c(R4, usVar);
-            R4.writeString(str2);
-            R4.writeString(str3);
-            R4.writeInt(z ? 1 : 0);
-            lldVar4.V(R4, 4);
-        } catch (RemoteException e) {
-            dk6Var.a(e, "Unable to call %s on %s.", "methods", wld.class.getSimpleName());
+        } catch (RemoteException e4) {
+            tu3.f("Failed to call newCastContextImpl", e4);
+            throw null;
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0049  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void i(Bundle bundle) {
-        boolean z;
-        ynd yndVar = this.a;
-        dk6 dk6Var = nga.b;
-        CastDevice b = CastDevice.b(bundle);
-        this.k = b;
-        if (b != null) {
-            rsd rsdVar = this.i;
-            if (rsdVar != null) {
-                esb b2 = fsb.b();
-                b2.a = cl5.e;
-                b2.d = (char) 8403;
-                rsdVar.e(1, b2.a());
-                rsdVar.h();
-                qd6 qd6Var = av4.R(rsdVar.g, rsdVar.l, "castDeviceControllerListenerKey").b;
-                f5f.i(qd6Var, "Key must not be null");
-                rsdVar.c(qd6Var, 8415);
-                this.i = null;
-            }
-            m.b("Acquiring a connection to Google Play Services for %s", this.k);
-            CastDevice castDevice = this.k;
-            f5f.h(castDevice);
-            Bundle bundle2 = new Bundle();
-            ve1 ve1Var = this.f;
-            te1 te1Var = ve1Var == null ? null : ve1Var.f;
-            xv7 xv7Var = te1Var != null ? te1Var.d : null;
-            boolean z2 = te1Var != null && te1Var.e;
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_CAST_FRAMEWORK_NOTIFICATION_ENABLED", xv7Var != null);
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_CAST_REMOTE_CONTROL_NOTIFICATION_ENABLED", z2);
-            bundle2.putBoolean("com.google.android.gms.cast.EXTRA_CAST_ALWAYS_FOLLOW_SESSION_ENABLED", this.g.f);
-            x27 x27Var = new x27(castDevice, new ivf(this));
-            x27Var.d = bundle2;
-            qe1 qe1Var = new qe1(x27Var);
-            Context context = this.c;
-            int i = re1.a;
-            rsd rsdVar2 = new rsd(context, qe1Var);
-            rsdVar2.F.add(new zid(this));
-            this.i = rsdVar2;
-            sd6 R = av4.R(rsdVar2.g, rsdVar2.l, "castDeviceControllerListenerKey");
-            ah9 ah9Var = new ah9();
-            ah9Var.e = true;
-            q79 q79Var = new q79(rsdVar2, (byte) 29);
-            wcf wcfVar = wcf.f;
-            ah9Var.c = R;
-            ah9Var.a = q79Var;
-            ah9Var.b = wcfVar;
-            ah9Var.d = new hb4[]{csd.a};
-            ah9Var.f = (short) 8428;
-            rsdVar2.b(ah9Var.a());
-            return;
-        }
-        f5f.e("Must be called from the main thread.");
-        if (yndVar != null) {
-            try {
-                lnd lndVar = (lnd) yndVar;
-                Parcel T = lndVar.T(lndVar.R(), 9);
-                int i2 = ztd.a;
-                z = T.readInt() != 0;
-                T.recycle();
-            } catch (RemoteException e) {
-                dk6Var.a(e, "Unable to call %s on %s.", "isResuming", ynd.class.getSimpleName());
-            }
-            if (z) {
-                if (yndVar != null) {
+    public static we1 c(Context context) {
+        z6f.e("Must be called from the main thread.");
+        if (n == null) {
+            synchronized (m) {
+                if (n == null) {
+                    Context applicationContext = context.getApplicationContext();
+                    ChromecastOptionsProvider d = d(applicationContext);
+                    ze1 castOptions = d.getCastOptions(applicationContext);
+                    ne4 ne4Var = new ne4(applicationContext, ne4.u, xo.g, z55.c);
                     try {
-                        lnd lndVar2 = (lnd) yndVar;
-                        Parcel R2 = lndVar2.R();
-                        R2.writeInt(2151);
-                        lndVar2.V(R2, 12);
-                        return;
-                    } catch (RemoteException e2) {
-                        dk6Var.a(e2, "Unable to call %s on %s.", "notifyFailedToStartSession", ynd.class.getSimpleName());
-                        return;
+                        n = new we1(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new yrd(applicationContext, l27.d(applicationContext), castOptions, ne4Var), ne4Var);
+                    } catch (ln7 e) {
+                        throw new RuntimeException(e);
                     }
                 }
-                return;
             }
-            if (yndVar != null) {
-                try {
-                    lnd lndVar3 = (lnd) yndVar;
-                    Parcel R3 = lndVar3.R();
-                    R3.writeInt(2153);
-                    lndVar3.V(R3, 15);
-                    return;
-                } catch (RemoteException e3) {
-                    dk6Var.a(e3, "Unable to call %s on %s.", "notifyFailedToResumeSession", ynd.class.getSimpleName());
-                    return;
-                }
+        }
+        return n;
+    }
+
+    public static ChromecastOptionsProvider d(Context context) {
+        try {
+            q53 a = ydd.a(context);
+            Bundle bundle = a.a.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
+            if (bundle == null) {
+                l.c(new Object[0]);
             }
-            return;
+            String string = bundle.getString("com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME");
+            if (string != null) {
+                return (ChromecastOptionsProvider) Class.forName(string).asSubclass(ChromecastOptionsProvider.class).getDeclaredConstructor(null).newInstance(null);
+            }
+            throw new IllegalStateException("The fully qualified name of the implementation of OptionsProvider must be provided as a metadata in the AndroidManifest.xml with key com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME.");
+        } catch (PackageManager.NameNotFoundException | ClassNotFoundException | IllegalAccessException | InstantiationException | NoSuchMethodException | NullPointerException | InvocationTargetException e) {
+            tu3.f("Failed to initialize CastContext.", e);
+            return null;
         }
-        z = false;
-        if (z) {
+    }
+
+    public final d27 a() {
+        z6f.e("Must be called from the main thread.");
+        try {
+            mmd mmdVar = (mmd) this.b;
+            Parcel T = mmdVar.T(mmdVar.R(), 1);
+            Bundle bundle = (Bundle) qvd.a(T, Bundle.CREATOR);
+            T.recycle();
+            return d27.b(bundle);
+        } catch (RemoteException e) {
+            l.a(e, "Unable to call %s on %s.", "getMergedSelectorAsBundle", wmd.class.getSimpleName());
+            return null;
         }
+    }
+
+    public final dja b() {
+        z6f.e("Must be called from the main thread.");
+        return this.c;
     }
 }

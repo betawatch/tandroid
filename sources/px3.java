@@ -1,92 +1,63 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.view.ViewParent;
-import android.webkit.WebView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class px3 extends WebView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ KeyEvent.Callback c;
+public final class px3 extends t06 {
+    public boolean e;
+    public final /* synthetic */ rx3 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ px3(KeyEvent.Callback callback, Context context, Context context2, byte b) {
-        super(context);
-        this.a = b;
-        this.c = callback;
-        this.b = context2;
+    public px3(rx3 rx3Var) {
+        this.f = rx3Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        switch (this.a) {
-            case 1:
-                super.draw(canvas);
-                ViewParent parent = getParent();
-                ck8 ck8Var = (ck8) this.c;
-                if (parent != ck8Var && ck8Var.h.getVisibility() == 0) {
-                    canvas.drawColor(-16777216);
-                    ck8Var.j(canvas, getWidth(), getHeight());
-                    break;
-                }
-                break;
-            default:
-                super.draw(canvas);
-                break;
+    @Override // t06
+    public final void a(RecyclerView recyclerView, bh9 bh9Var) {
+        super.a(recyclerView, bh9Var);
+        bh9Var.a.setPressed(false);
+    }
+
+    @Override // t06
+    public final boolean o(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2) {
+        if (bh9Var.f != bh9Var2.f) {
+            return false;
         }
-    }
-
-    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 0:
-                am.u((Activity) this.b, true);
-                super.onAttachedToWindow();
-                break;
-            default:
-                am.u(this.b, true);
-                super.onAttachedToWindow();
-                break;
+        int b = bh9Var.b();
+        int b2 = bh9Var2.b();
+        rx3 rx3Var = this.f;
+        ox3 ox3Var = rx3Var.a;
+        rx3 rx3Var2 = ox3Var.f;
+        int i = rx3Var2.n;
+        ArrayList arrayList = rx3Var2.e;
+        int i2 = b - i;
+        int i3 = b2 - i;
+        int i4 = rx3Var2.r - i;
+        if (i2 >= 0 && i3 >= 0 && i2 < i4 && i3 < i4) {
+            Long l = (Long) arrayList.get(i2);
+            arrayList.set(i2, (Long) arrayList.get(i3));
+            arrayList.set(i3, l);
+            ox3Var.j(b, b2);
+            ((hj5) bh9Var.a).setDrawDivider(b2 != rx3Var.r - 1);
+            ((hj5) bh9Var2.a).setDrawDivider(b != rx3Var.r - 1);
+            this.e = true;
         }
+        return true;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 0:
-                am.u((Activity) this.b, false);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                am.u(this.b, false);
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 0:
-                boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (onTouchEvent) {
-                    int action = motionEvent.getAction();
-                    tx3 tx3Var = (tx3) this.c;
-                    if (action == 1) {
-                        tx3Var.C0 = false;
-                    } else {
-                        tx3Var.C0 = true;
-                    }
-                }
-                return onTouchEvent;
-            default:
-                return super.onTouchEvent(motionEvent);
+    @Override // t06
+    public final void q(bh9 bh9Var, int i) {
+        rx3 rx3Var = this.f;
+        if (i != 0) {
+            rx3Var.b.O0(false);
+            bh9Var.a.setPressed(true);
+        } else if (this.e) {
+            qx3 qx3Var = rx3Var.f;
+            if (qx3Var != null) {
+                qx3Var.a();
+            }
+            this.e = false;
         }
     }
 }

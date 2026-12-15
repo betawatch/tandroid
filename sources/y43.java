@@ -1,42 +1,72 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class y43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b53 b;
-    public final /* synthetic */ Throwable c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Typeface;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ y43(b53 b53Var, Throwable th, byte b) {
-        this.a = b;
-        this.b = b53Var;
-        this.c = th;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class y43 extends FrameLayout {
+    public final sva a;
+    public final ImageView b;
+    public boolean c;
+    public byte d;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public y43(int i, rxb rxbVar, Context context) {
+        super(context);
+        this.d = i;
+        sva svaVar = new sva(context);
+        this.a = svaVar;
+        svaVar.setTextSize(16);
+        svaVar.setGravity(fi6.a0 ? 5 : 3);
+        int i2 = vxb.i6;
+        xyb.W(svaVar, i2, rxbVar);
+        svaVar.setTag(Integer.valueOf(i2));
+        addView(svaVar);
+        ImageView imageView = new ImageView(context);
+        this.b = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        addView(imageView);
+        setWillNotDraw(false);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Throwable th = this.c;
-        b53 b53Var = this.b;
-        switch (b) {
-            case 0:
-                n43 n43Var = b53Var.f;
-                if (n43Var != null) {
-                    n43Var.D(new y33(new i1((byte) 26), th.getMessage()));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
-            default:
-                n43 n43Var2 = b53Var.f;
-                if (n43Var2 != null) {
-                    n43Var2.D(new a33(th.getMessage(), (byte) 2));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c) {
+            canvas.drawLine(bm.M(this.d), getMeasuredHeight() - 1, bm.M(23.0f) + getMeasuredWidth(), getMeasuredHeight(), vxb.h0);
         }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int M;
+        int i5 = i3 - i;
+        sva svaVar = this.a;
+        int textHeight = ((i4 - i2) - svaVar.getTextHeight()) / 2;
+        boolean z2 = fi6.a0;
+        ImageView imageView = this.b;
+        if (z2) {
+            M = (getMeasuredWidth() - svaVar.getMeasuredWidth()) - bm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        } else {
+            M = bm.M(imageView.getVisibility() == 0 ? this.d : 25.0f);
+        }
+        svaVar.layout(M, textHeight, svaVar.getMeasuredWidth() + M, svaVar.getMeasuredHeight() + textHeight);
+        int M2 = !fi6.a0 ? (bm.M(this.d) - imageView.getMeasuredWidth()) / 2 : (i5 - imageView.getMeasuredWidth()) - bm.M(25.0f);
+        imageView.layout(M2, 0, imageView.getMeasuredWidth() + M2, imageView.getMeasuredHeight());
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        Typeface typeface = bm.a;
+        this.a.measure(zs8.f(94.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(20.0f), TLObject.FLAG_30));
+        this.b.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+        setMeasuredDimension(size, bm.M(50.0f));
     }
 }

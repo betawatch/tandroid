@@ -1,92 +1,123 @@
 // default package
 
-import android.graphics.RecordingCanvas;
-import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.util.SparseArray;
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ai9 {
-    public final RenderNode a;
-    public final w41 b;
-    public final anb c = new anb();
-    public long d = 0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ai9 extends b27 implements wh9 {
+    public final String a;
+    public final String b;
+    public boolean c;
+    public int d = -1;
     public int e;
-    public int f;
+    public vh9 f;
+    public int g;
+    public final /* synthetic */ bi9 h;
 
-    public ai9(RenderNode renderNode, w41 w41Var) {
-        this.a = renderNode;
-        this.b = w41Var;
+    public ai9(bi9 bi9Var, String str, String str2) {
+        this.h = bi9Var;
+        this.a = str;
+        this.b = str2;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a() {
-        RecordingCanvas recordingCanvas;
-        int width = this.a.getWidth();
-        int height = this.a.getHeight();
-        anb anbVar = this.c;
-        anbVar.a = 0L;
-        int i = 0;
-        anbVar.b = false;
-        w41 w41Var = this.b;
-        boolean z = w41Var.b;
-        bp6 bp6Var = (bp6) w41Var.c;
-        int themedColor = bp6Var.getThemedColor(jwb.d6);
-        RectF rectF = bp6Var.Z;
-        anbVar.a(themedColor);
-        anbVar.b(uma.f());
-        SparseArray sparseArray = bp6Var.a;
-        int size = sparseArray.size();
-        for (int i2 = 0; i2 < size; i2++) {
-            e eVar = ((nqc) sparseArray.valueAt(i2)).a;
-            View view = eVar.fragmentView;
-            if (view != null && frc.c(view, bp6Var.b, rectF) && rectF.right > 0.0f && rectF.left < bp6Var.fragmentView.getMeasuredWidth()) {
-                ap6 ap6Var = (ap6) eVar;
-                if ((z ? ap6Var.j() : ap6Var.B()) != null) {
-                    anbVar.c(rectF.left);
-                    anbVar.c(rectF.top);
-                    anbVar.a(eVar.getClassGuid());
-                }
+    @Override // wh9
+    public final int a() {
+        return this.g;
+    }
+
+    @Override // wh9
+    public final void b(vh9 vh9Var) {
+        this.f = vh9Var;
+        int i = vh9Var.e;
+        vh9Var.e = i + 1;
+        Bundle bundle = new Bundle();
+        bundle.putString("routeId", this.a);
+        bundle.putString("routeGroupId", this.b);
+        int i2 = vh9Var.d;
+        vh9Var.d = i2 + 1;
+        vh9Var.b(3, i2, i, null, bundle);
+        this.g = i;
+        if (this.c) {
+            vh9Var.a(i);
+            int i3 = this.d;
+            if (i3 >= 0) {
+                vh9Var.c(this.g, i3);
+                this.d = -1;
+            }
+            int i4 = this.e;
+            if (i4 != 0) {
+                vh9Var.d(this.g, i4);
+                this.e = 0;
             }
         }
-        long j = anbVar.b ? -1L : anbVar.a;
-        boolean z2 = (this.a.hasDisplayList() && width == this.e && height == this.f && j == this.d && j != -1) ? false : true;
-        this.e = width;
-        this.f = height;
-        this.d = j;
-        if (z2) {
-            RecordingCanvas beginRecording = this.a.beginRecording();
-            View view2 = bp6Var.fragmentView;
-            SparseArray sparseArray2 = bp6Var.a;
-            RectF rectF2 = bp6Var.Z;
-            int measuredWidth = view2.getMeasuredWidth();
-            int measuredHeight = bp6Var.fragmentView.getMeasuredHeight();
-            beginRecording.drawColor(bp6Var.getThemedColor(jwb.d6));
-            int size2 = sparseArray2.size();
-            while (i < size2) {
-                e eVar2 = ((nqc) sparseArray2.valueAt(i)).a;
-                View view3 = eVar2.fragmentView;
-                if (view3 != null && frc.c(view3, bp6Var.b, rectF2) && rectF2.right > 0.0f && rectF2.left < bp6Var.fragmentView.getMeasuredWidth()) {
-                    ap6 ap6Var2 = (ap6) eVar2;
-                    v45 j2 = z ? ap6Var2.j() : ap6Var2.B();
-                    if (j2 != null) {
-                        beginRecording.save();
-                        beginRecording.translate(rectF2.left, rectF2.top);
-                        recordingCanvas = beginRecording;
-                        j2.P(0.0f, 0.0f, measuredWidth, measuredHeight, recordingCanvas);
-                        recordingCanvas.restore();
-                        i++;
-                        beginRecording = recordingCanvas;
-                    }
-                }
-                recordingCanvas = beginRecording;
-                i++;
-                beginRecording = recordingCanvas;
-            }
-            this.a.endRecording();
+    }
+
+    @Override // wh9
+    public final void c() {
+        vh9 vh9Var = this.f;
+        if (vh9Var != null) {
+            int i = this.g;
+            int i2 = vh9Var.d;
+            vh9Var.d = i2 + 1;
+            vh9Var.b(4, i2, i, null, null);
+            this.f = null;
+            this.g = 0;
+        }
+    }
+
+    @Override // b27
+    public final void d() {
+        bi9 bi9Var = this.h;
+        bi9Var.w.remove(this);
+        c();
+        bi9Var.r();
+    }
+
+    @Override // b27
+    public final void e() {
+        this.c = true;
+        vh9 vh9Var = this.f;
+        if (vh9Var != null) {
+            vh9Var.a(this.g);
+        }
+    }
+
+    @Override // b27
+    public final void f(int i) {
+        vh9 vh9Var = this.f;
+        if (vh9Var != null) {
+            vh9Var.c(this.g, i);
+        } else {
+            this.d = i;
+            this.e = 0;
+        }
+    }
+
+    @Override // b27
+    public final void g() {
+        h(0);
+    }
+
+    @Override // b27
+    public final void h(int i) {
+        this.c = false;
+        vh9 vh9Var = this.f;
+        if (vh9Var != null) {
+            int i2 = this.g;
+            Bundle j = a37.j(i, "unselectReason");
+            int i3 = vh9Var.d;
+            vh9Var.d = i3 + 1;
+            vh9Var.b(6, i3, i2, null, j);
+        }
+    }
+
+    @Override // b27
+    public final void i(int i) {
+        vh9 vh9Var = this.f;
+        if (vh9Var != null) {
+            vh9Var.d(this.g, i);
+        } else {
+            this.e += i;
         }
     }
 }

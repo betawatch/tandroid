@@ -2,40 +2,40 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z72 implements g62, ud, xk7 {
+public final /* synthetic */ class z72 implements g62, vd, ul7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xkc b;
+    public final /* synthetic */ qmc b;
 
-    public /* synthetic */ z72(xkc xkcVar, byte b) {
+    public /* synthetic */ z72(qmc qmcVar, byte b) {
         this.a = b;
-        this.b = xkcVar;
+        this.b = qmcVar;
     }
 
-    @Override // xk7
+    @Override // ul7
     public final void a(String str) {
         this.b.a(str);
     }
 
     @Override // g62
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
-        this.b.a(new xo8(messageMedia));
+        this.b.a(new xp8(messageMedia));
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        xkc xkcVar = this.b;
+        qmc qmcVar = this.b;
         switch (b) {
             case 1:
-                if (xkcVar != null) {
-                    xkcVar.a(Boolean.FALSE);
+                if (qmcVar != null) {
+                    qmcVar.a(Boolean.FALSE);
                     break;
                 }
                 break;
             default:
-                xkcVar.a(ceVar.h(i, true, true));
+                qmcVar.a(deVar.h(i, true, true));
                 break;
         }
     }

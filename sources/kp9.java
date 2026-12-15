@@ -1,52 +1,71 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.HorizontalScrollView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class kp9 {
-    public final /* synthetic */ cq9 a;
+public final class kp9 extends HorizontalScrollView {
+    public final jp3 a;
+    public final gn b;
+    public final gn c;
+    public final /* synthetic */ pp9 d;
 
-    public kp9(cq9 cq9Var) {
-        this.a = cq9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kp9(pp9 pp9Var, Context context) {
+        super(context);
+        this.d = pp9Var;
+        this.a = new jp3((byte) 8);
+        f73 f73Var = f73.h;
+        this.b = new gn(300L, this, f73Var);
+        this.c = new gn(300L, this, f73Var);
     }
 
-    public final void a(wl0 wl0Var) {
-        cq9 cq9Var = this.a;
-        ArrayList arrayList = cq9Var.u3;
-        int indexOf = arrayList.indexOf(wl0Var);
-        if (indexOf < 0 || !cq9.A3(wl0Var)) {
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Canvas canvas2;
+        float d = this.b.d(canScrollHorizontally(-1));
+        float d2 = this.c.d(canScrollHorizontally(1));
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(getScrollX(), 0.0f, getWidth() + getScrollX(), getHeight(), ov7.d4, 31);
+        } else {
+            canvas2 = canvas;
+        }
+        super.dispatchDraw(canvas2);
+        if (d > 0.0f || d2 > 0.0f) {
+            canvas2.save();
+            jp3 jp3Var = this.a;
+            if (d > 0.0f) {
+                RectF rectF = bm.P;
+                rectF.set(getScrollX(), 0.0f, bm.M(48.0f) + getScrollX(), getHeight());
+                jp3Var.q(canvas2, rectF, 0, d);
+            }
+            if (d2 > 0.0f) {
+                RectF rectF2 = bm.P;
+                rectF2.set((getWidth() + getScrollX()) - bm.M(48.0f), 0.0f, getWidth() + getScrollX(), getHeight());
+                jp3Var.q(canvas2, rectF2, 2, d2);
+            }
+            canvas2.restore();
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int mode = View.MeasureSpec.getMode(i);
+        if (mode == 1073741824) {
+            super.onMeasure(i, i2);
             return;
         }
-        int T3 = cq9Var.T3(indexOf);
-        if (T3 >= arrayList.size()) {
-            T3 = arrayList.size() - 1;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 0), i2);
+        int measuredWidth = getMeasuredWidth();
+        int i3 = this.d.l0;
+        if (mode == Integer.MIN_VALUE) {
+            i3 = Math.min(i3, View.MeasureSpec.getSize(i));
         }
-        oo9 oo9Var = cq9Var.S3;
-        if (oo9Var != null) {
-            oo9Var.d();
-        }
-        while (T3 >= indexOf) {
-            arrayList.remove(T3);
-            T3--;
-        }
-        wl0 wl0Var2 = null;
-        wl0 wl0Var3 = indexOf > 0 ? (wl0) arrayList.get(indexOf - 1) : null;
-        if (wl0Var3 != null && !wl0Var3.i && !cq9.A3(wl0Var3) && !cq9.H3(wl0Var3.b)) {
-            wl0Var2 = wl0Var3;
-        }
-        if (arrayList.isEmpty()) {
-            wl0Var2 = new wl0(new TL_iv.pageBlockParagraph(), 0, 0);
-            arrayList.add(wl0Var2);
-        }
-        cq9Var.h3.O(false);
-        oo9 oo9Var2 = cq9Var.S3;
-        if (oo9Var2 != null) {
-            oo9Var2.h();
-        }
-        if (wl0Var2 != null) {
-            cq9Var.post(new vo9(cq9Var, wl0Var2, (byte) 23));
-        }
+        setMeasuredDimension(Math.min(measuredWidth, i3), getMeasuredHeight());
     }
 }

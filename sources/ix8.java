@@ -1,36 +1,37 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import org.telegram.ui.ProfileActivity;
+import android.os.Handler;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ix8 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ProfileActivity b;
-    public final /* synthetic */ String c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ix8 implements v96 {
+    public static final ix8 r = new ix8();
+    public int a;
+    public int b;
+    public Handler e;
+    public boolean c = true;
+    public boolean d = true;
+    public final x96 f = new x96(this);
+    public final dl8 h = new dl8(this, 18);
+    public final hx8 n = new hx8((Object) this, (byte) 0);
 
-    public /* synthetic */ ix8(ProfileActivity profileActivity, String str, byte b) {
-        this.a = b;
-        this.b = profileActivity;
-        this.c = str;
+    public final void a() {
+        int i = this.b + 1;
+        this.b = i;
+        if (i == 1) {
+            if (this.c) {
+                this.f.e(l96.ON_RESUME);
+                this.c = false;
+            } else {
+                Handler handler = this.e;
+                handler.getClass();
+                handler.removeCallbacks(this.h);
+            }
+        }
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        String str = this.c;
-        ProfileActivity profileActivity = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                v11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                break;
-            default:
-                RectF rectF2 = ProfileActivity.s7;
-                v11.u(profileActivity.getParentActivity(), "https://" + profileActivity.getMessagesController().P2 + "/nft/" + str);
-                break;
-        }
+    @Override // v96
+    public final x96 m() {
+        return this.f;
     }
 }

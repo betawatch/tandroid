@@ -1,29 +1,21 @@
 // default package
 
-import android.content.Context;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wrf {
-    public static WeakReference b;
-    public final zd4 a;
+public final class wrf implements IInterface {
+    public final IBinder a;
+    public final String b;
 
-    public wrf(Context context) {
-        this.a = new zd4(context, s6e.a, wo.g, new rrf((byte) 19));
+    public wrf(IBinder iBinder, String str) {
+        this.a = iBinder;
+        this.b = str;
     }
 
-    public static synchronized wrf a(LaunchActivity launchActivity) {
-        wrf wrfVar;
-        synchronized (wrf.class) {
-            WeakReference weakReference = b;
-            wrfVar = weakReference == null ? null : (wrf) weakReference.get();
-            if (wrfVar == null) {
-                wrfVar = new wrf(launchActivity.getApplicationContext());
-                b = new WeakReference(wrfVar);
-            }
-        }
-        return wrfVar;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

@@ -1,40 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.graphics.Rect;
+import android.text.Layout;
+import android.view.View;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wm {
-    public ArrayList a;
-    public HashMap b;
-    public ArrayList c;
+public final class wm implements ym {
+    public final WeakReference a;
+    public final boolean b;
+    public Layout c;
+    public bn d;
+    public Rect e;
+    public qm f;
+    public ky3 h;
+    public boolean n;
+    public float r;
+    public float s;
+    public boolean w;
 
-    public final void a() {
-        ArrayList arrayList = this.a;
-        for (int i = 0; i < arrayList.size(); i++) {
-            ((vm) arrayList.get(i)).d.spanDrawn = false;
-        }
+    public wm(View view, boolean z) {
+        this.a = new WeakReference(view);
+        this.b = z;
     }
 
-    public final void b(int i) {
-        vm vmVar = (vm) this.a.remove(i);
-        HashMap hashMap = this.b;
-        ym ymVar = (ym) hashMap.get(vmVar.c);
-        if (ymVar == null) {
-            ul4.i("!!!");
+    @Override // ym
+    public final void invalidate() {
+        View view = (View) this.a.get();
+        if (view == null) {
             return;
         }
-        ArrayList arrayList = ymVar.b;
-        arrayList.remove(vmVar);
-        ymVar.a();
-        if (arrayList.isEmpty()) {
-            hashMap.remove(vmVar.c);
-            this.c.remove(ymVar);
-        }
-        pm pmVar = vmVar.f;
-        if (pmVar != null) {
-            pmVar.n(vmVar);
+        if (!this.b || view.getParent() == null) {
+            view.invalidate();
+        } else {
+            ((View) view.getParent()).invalidate();
         }
     }
 }

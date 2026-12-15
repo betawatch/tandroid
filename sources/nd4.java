@@ -1,203 +1,180 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLMethod;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.BubbleActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
-import org.webrtc.MediaStreamTrack;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class nd4 {
-    public static final w64 a = new w64((byte) 1);
-    public static long b;
-    public static long c;
-    public static final HashMap d;
-    public static final dr3 e;
-    public static final HashMap f;
-    public static final jj2 g;
-    public static qd4 h;
-    public static String i;
-    public static final oj2 j;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class nd4 extends TextView implements oxb {
+    public om a;
+    public final Paint b;
+    private final Path c;
+    public final RectF d;
+    public ValueAnimator e;
+    public float f;
+    public float h;
+    public float n;
+    public boolean r;
+    public int s;
+    public final /* synthetic */ sd4 w;
 
-    static {
-        ss ssVar = ss.f;
-        if (ssVar != null) {
-            ssVar.d.add(new jd4());
-        }
-        d = new HashMap();
-        e = new dr3("feedEvents", true);
-        f = new HashMap();
-        g = new jj2((byte) 27, false);
-        j = new oj2((byte) 1);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nd4(sd4 sd4Var, Context context) {
+        super(context);
+        this.w = sd4Var;
+        this.b = new Paint(1);
+        this.c = new Path();
+        this.d = new RectF();
+        this.h = -1.0f;
+        int M = bm.M(14.0f);
+        int p1 = vxb.p1(0.25f, vxb.u0(vxb.h6, sd4Var.a));
+        setForeground(vxb.g0(M, M, M, M, 0, p1, p1));
     }
 
-    public static void a(ArrayList arrayList) {
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            int[] iArr = (int[]) obj;
-            ConnectionsManager.getInstance(iArr[0]).cancelRequest(iArr[1], false);
+    public final void a(boolean z, boolean z2) {
+        if (z2 && isSelected() == z) {
+            return;
         }
-    }
-
-    public static boolean b(e eVar) {
-        return eVar.getVisibleDialog() != null && eVar.getVisibleDialog().isShowing();
-    }
-
-    public static void c(int i2, qd4 qd4Var, String str) {
-        h = str != null ? qd4Var : null;
-        i = str;
-        String i3 = i(i2);
-        qd4 a2 = qd4.a(qd4Var.b());
-        if (i3 != null) {
-            e.postRunnable(new gd4(i3, a2, (byte) 1));
+        setSelected(z);
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-    }
-
-    public static boolean d(ye9 ye9Var) {
-        if (ye9Var != null && ye9Var.isShown() && ye9Var.getWidth() > 0) {
-            float f2 = 1.0f;
-            View view = ye9Var;
-            while (view != null) {
-                f2 *= view.getAlpha();
-                view = view.getParent() instanceof View ? (View) view.getParent() : null;
-            }
-            ye9Var.getLocationInWindow(new int[2]);
-            if (f2 >= 0.5f) {
-                if (Math.min(ye9Var.getWidth() + r2[0], ye9Var.getRootView().getWidth()) - Math.max(r2[0], 0) >= ye9Var.getWidth() / 2.0f) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean e(e eVar) {
-        iq5 iq5Var = null;
-        if ((eVar == null ? null : eVar.getParentActivity()) instanceof BubbleActivity) {
-            if (a.E) {
-                return false;
-            }
-        } else if (a.x) {
-            return false;
-        }
-        iq5 parentLayout = eVar == null ? null : eVar.getParentLayout();
-        LaunchActivity launchActivity = (eVar == null || !(eVar.getParentActivity() instanceof LaunchActivity)) ? null : (LaunchActivity) eVar.getParentActivity();
-        ActionBarLayout actionBarLayout = launchActivity != null ? launchActivity.q0 : null;
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.Q;
-            if (!arrayList.isEmpty()) {
-                iq5Var = (iq5) j10.g(1, arrayList);
-            }
-        }
-        if (parentLayout == null || parentLayout.getSafeLastFragment() != eVar || e.hasSheets(eVar) || b(eVar) || uma.B) {
-            return false;
-        }
-        if (actionBarLayout != null && actionBarLayout != parentLayout && actionBarLayout.getLastFragment() != null) {
-            return false;
-        }
-        if (iq5Var == null || iq5Var == parentLayout) {
-            return (PhotoViewer.C0() && PhotoViewer.r0().V0()) ? false : true;
-        }
-        return false;
-    }
-
-    public static String f(ca7 ca7Var) {
-        if (ca7Var.t4() || ca7Var.K2()) {
-            return null;
-        }
-        return ca7Var.h4() ? "round" : ca7.u3(ca7Var.k) ? "gif" : ca7.L4(ca7Var.k) ? MediaStreamTrack.VIDEO_TRACK_KIND : ca7.R4(ca7Var.k) ? "voice" : ca7Var.F0() != null ? "document" : "photo";
-    }
-
-    public static int g(int i2) {
-        return ConnectionsManager.getInstance(i2).getCurrentTime();
-    }
-
-    public static sd4 h(String str) {
-        HashMap hashMap = f;
-        if (hashMap.get(str) == null) {
-            hashMap.put(str, new sd4(new ld4(str)));
-        }
-        return (sd4) hashMap.get(str);
-    }
-
-    public static String i(int i2) {
-        djc h2 = djc.h(i2);
-        if (!h2.o()) {
-            return null;
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(h2.e());
-        sb.append(ConnectionsManager.getInstance(i2).isTestBackend() ? "t" : "");
-        return sb.toString();
-    }
-
-    public static TLRPC.InputPeer j(int i2, long j2, long j3, long j4, int i3) {
-        TLRPC.Chat M0 = j3 != 0 ? null : li7.s1(i2).M0(Long.valueOf(-j2));
-        if (M0 != null && !M0.min) {
-            long j5 = M0.access_hash;
-            if (j5 != 0) {
-                j3 = j5;
-            }
-        }
-        if (j3 != 0) {
-            TLRPC.TL_inputPeerChannel tL_inputPeerChannel = new TLRPC.TL_inputPeerChannel();
-            tL_inputPeerChannel.channel_id = -j2;
-            tL_inputPeerChannel.access_hash = j3;
-            return tL_inputPeerChannel;
-        }
-        TLRPC.InputPeer j1 = j4 != 0 ? li7.s1(i2).j1(j4) : null;
-        if (j1 == null || (j1 instanceof TLRPC.TL_inputPeerEmpty)) {
-            return null;
-        }
-        TLRPC.TL_inputPeerChannelFromMessage tL_inputPeerChannelFromMessage = new TLRPC.TL_inputPeerChannelFromMessage();
-        tL_inputPeerChannelFromMessage.peer = j1;
-        tL_inputPeerChannelFromMessage.msg_id = i3;
-        tL_inputPeerChannelFromMessage.channel_id = -j2;
-        return tL_inputPeerChannelFromMessage;
-    }
-
-    public static int k(String str, int i2, TLMethod tLMethod, RequestDelegate requestDelegate, int i3) {
-        if (str == null || !str.equals(i(i2))) {
-            return 0;
-        }
-        int[] iArr = {0};
-        int sendRequestSync = ConnectionsManager.getInstance(i2).sendRequestSync(tLMethod, new wg7(i2, (Object) iArr, (Object) requestDelegate, (byte) 5), null, null, 2, ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
-        iArr[0] = sendRequestSync;
-        j.a.add(new int[]{i2, sendRequestSync, i3});
-        return iArr[0];
-    }
-
-    public static e l(e eVar) {
-        ActionBarLayout actionBarLayout;
-        LaunchActivity launchActivity = (eVar == null || !(eVar.getParentActivity() instanceof LaunchActivity)) ? null : (LaunchActivity) eVar.getParentActivity();
-        if (launchActivity != null) {
-            ArrayList arrayList = launchActivity.Q;
-            if (!arrayList.isEmpty()) {
-                return ((iq5) j10.g(1, arrayList)).getLastFragment();
-            }
-            actionBarLayout = launchActivity.q0;
+        if (!z2) {
+            this.f = z ? 1.0f : 0.0f;
+            b();
+            invalidate();
         } else {
-            actionBarLayout = null;
+            ValueAnimator ofFloat = ValueAnimator.ofFloat(this.f, z ? 1.0f : 0.0f);
+            this.e = ofFloat;
+            ofFloat.setDuration(280L);
+            this.e.setInterpolator(f73.h);
+            this.e.addUpdateListener(new kd4((Object) this, (byte) 2));
+            this.e.start();
         }
-        if (actionBarLayout != null && actionBarLayout.getLastFragment() != null) {
-            return actionBarLayout.getLastFragment();
+    }
+
+    public final void b() {
+        this.r = true;
+        int i = vxb.h6;
+        rxb rxbVar = this.w.a;
+        int f = hp2.f(this.f, vxb.u0(i, rxbVar), vxb.u0(vxb.Bi, rxbVar));
+        if (getCurrentTextColor() != f) {
+            setTextColor(f);
         }
-        if (eVar == null || eVar.getParentLayout() == null) {
-            return null;
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        om omVar = this.a;
+        if (omVar != null) {
+            omVar.a();
         }
-        return eVar.getParentLayout().getSafeLastFragment();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.f = isSelected() ? 1.0f : 0.0f;
+        b();
+        om omVar = this.a;
+        if (omVar != null) {
+            omVar.b();
+        }
+        super.onDetachedFromWindow();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        int i = vxb.h6;
+        rxb rxbVar = this.w.a;
+        int u0 = vxb.u0(i, rxbVar);
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.d;
+        rectF.set(0.0f, 0.0f, width, height);
+        this.c.rewind();
+        Path path = this.c;
+        float M = bm.M(14.0f);
+        float M2 = bm.M(14.0f);
+        Path.Direction direction = Path.Direction.CW;
+        path.addRoundRect(rectF, M, M2, direction);
+        canvas.save();
+        canvas.clipPath(this.c);
+        int p1 = vxb.p1(0.1f, u0);
+        Paint paint = this.b;
+        paint.setColor(p1);
+        canvas.drawRect(rectF, paint);
+        if (this.f > 0.0f) {
+            float f = this.h;
+            if (f < 0.0f) {
+                f = getWidth() / 2.0f;
+            }
+            float height2 = this.h < 0.0f ? getHeight() / 2.0f : this.n;
+            float hypot = (float) Math.hypot(Math.max(f, getWidth() - f), Math.max(height2, getHeight() - height2));
+            this.c.rewind();
+            this.c.addCircle(f, height2, hypot * this.f, direction);
+            canvas.clipPath(this.c);
+            paint.setColor(vxb.u0(vxb.xi, rxbVar));
+            canvas.drawRect(rectF, paint);
+        }
+        canvas.restore();
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.CheckBox");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(isSelected());
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getActionMasked() == 0) {
+            this.h = motionEvent.getX();
+            this.n = motionEvent.getY();
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        try {
+            if (this.r) {
+                b();
+            }
+            int p1 = vxb.p1(0.25f, vxb.u0(vxb.h6, this.w.a));
+            if (p1 != this.s) {
+                this.s = p1;
+                vxb.F1(getForeground(), p1, true);
+            }
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,77 +1,34 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class cw2 {
+    public String a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class cw2 extends d6 {
-    public final /* synthetic */ gw2 a;
-
-    public cw2(gw2 gw2Var) {
-        this.a = gw2Var;
-    }
-
-    @Override // d6
-    public final void b(int i) {
-        int i2;
-        int i3;
-        gw2 gw2Var = this.a;
-        if (i == -1) {
-            gw2Var.finishFragment();
-            return;
-        }
-        if (i != 1 || gw2Var.b.getText().length() == 0) {
-            return;
-        }
-        TLRPC.User X1 = gw2Var.getMessagesController().X1(Long.valueOf(gw2Var.I));
-        TLRPC.UserFull Y1 = gw2Var.getMessagesController().Y1(gw2Var.I);
-        X1.first_name = gw2Var.b.getText().toString();
-        X1.last_name = gw2Var.c.getText().toString();
-        X1.contact = true;
-        TLRPC.TL_textWithEntities textWithEntities = gw2Var.d.getTextWithEntities();
-        gw2Var.getMessagesController().j4(X1, false, false);
-        px2 contactsController = gw2Var.getContactsController();
-        boolean z = gw2Var.L && gw2Var.Y;
-        contactsController.getClass();
-        TLRPC.TL_contacts_addContact tL_contacts_addContact = new TLRPC.TL_contacts_addContact();
-        tL_contacts_addContact.id = contactsController.getMessagesController().q1(X1);
-        tL_contacts_addContact.first_name = X1.first_name;
-        tL_contacts_addContact.last_name = X1.last_name;
-        String str = X1.phone;
-        tL_contacts_addContact.phone = str;
-        tL_contacts_addContact.add_phone_privacy_exception = z;
-        if (str == null) {
-            tL_contacts_addContact.phone = "";
-        } else if (str.length() > 0 && !tL_contacts_addContact.phone.startsWith("+")) {
-            tL_contacts_addContact.phone = "+" + tL_contacts_addContact.phone;
-        }
-        if (textWithEntities != null) {
-            tL_contacts_addContact.flags |= 2;
-            tL_contacts_addContact.note = textWithEntities;
-        }
-        contactsController.getConnectionsManager().sendRequest(tL_contacts_addContact, new jm(contactsController, X1, (byte) 27), 6);
-        i2 = ((e) gw2Var).currentAccount;
-        li7.s1(i2).Z3.edit().putInt("dialog_bar_vis3" + gw2Var.I, 3).commit();
-        gw2Var.getNotificationCenter().k(2, 1);
-        gw2Var.getNotificationCenter().k(ru7.S0, Long.valueOf(gw2Var.I));
-        if (Y1 != null) {
-            if (textWithEntities == null || textWithEntities.text.length() <= 0) {
-                Y1.flags2 &= -4194305;
-                Y1.note = null;
-            } else {
-                Y1.flags2 |= TLObject.FLAG_22;
-                Y1.note = textWithEntities;
+    public static cw2 a(p68 p68Var) {
+        String str;
+        p68Var.O(2);
+        int A = p68Var.A();
+        int i = A >> 1;
+        int A2 = ((A & 1) << 5) | ((p68Var.A() >> 3) & 31);
+        if (i == 4 || i == 5 || i == 7 || i == 8) {
+            str = "dvhe";
+        } else if (i == 9) {
+            str = "dvav";
+        } else {
+            if (i != 10) {
+                return null;
             }
-            i3 = ((e) gw2Var).currentAccount;
-            zk7.a0(i3).m2(Y1, true);
-            gw2Var.getNotificationCenter().k(ru7.G0, Long.valueOf(Y1.id), Y1);
+            str = "dav1";
         }
-        gw2Var.finishFragment();
-        fw2 fw2Var = gw2Var.P;
-        if (fw2Var != null) {
-            fw2Var.a();
-        }
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(i < 10 ? ".0" : ".");
+        sb.append(i);
+        sb.append(A2 < 10 ? ".0" : ".");
+        sb.append(A2);
+        String sb2 = sb.toString();
+        cw2 cw2Var = new cw2();
+        cw2Var.a = sb2;
+        return cw2Var;
     }
 }

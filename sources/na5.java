@@ -1,48 +1,59 @@
 // default package
 
-import org.telegram.ui.Wallet.c;
+import android.graphics.Point;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class na5 implements nu7 {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class na5 implements ViewTreeObserver.OnGlobalLayoutListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
 
-    public /* synthetic */ na5(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+    public /* synthetic */ na5(Object obj, byte b) {
         this.a = b;
         this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
     }
 
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
+    @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
+    public final void onGlobalLayout() {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
-        Object obj3 = this.c;
-        Object obj4 = this.b;
+        Object obj = this.b;
         switch (b) {
             case 0:
-                c cVar = (c) obj3;
-                ka5 ka5Var = (ka5) obj2;
-                Runnable[] runnableArr = (Runnable[]) obj;
-                if (((int[]) obj4)[0] == 2 && cVar.A() >= ka5Var.c) {
-                    runnableArr[0].run();
-                    break;
+                ((mj4) obj).run();
+                break;
+            case 1:
+                ((b46) obj).d();
+                break;
+            case 2:
+                String str = LaunchActivity.D1;
+                int measuredHeight = ((View) obj).getMeasuredHeight();
+                StringBuilder l = ms9.l(measuredHeight, "height = ", " displayHeight = ");
+                Point point = bm.q;
+                o40.q(point.y, l);
+                int i = (measuredHeight - bm.n) - bm.m;
+                if (i > bm.M(100.0f) && i < point.y && bm.M(100.0f) + i > point.y) {
+                    point.y = i;
+                    if (o21.a) {
+                        o40.q(point.y, new StringBuilder("fix display size y to "));
+                        break;
+                    }
                 }
                 break;
+            case 3:
+                p0c p0cVar = (p0c) obj;
+                p0cVar.R = SystemClock.elapsedRealtime() + 1500;
+                p0cVar.m0.invalidate();
+                break;
             default:
-                ru7 ru7Var = (ru7) obj3;
-                nu7[] nu7VarArr = (nu7[]) obj2;
-                Runnable runnable = (Runnable) obj;
-                if (((s85) obj4).b() != null) {
-                    ru7Var.n(nu7VarArr[0], ru7.g4);
-                    runnable.run();
+                m5d m5dVar = (m5d) obj;
+                PopupWindow popupWindow = m5dVar.s;
+                if (popupWindow != null && popupWindow.isShowing()) {
+                    m5dVar.c();
                     break;
                 }
                 break;

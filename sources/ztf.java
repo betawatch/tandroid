@@ -1,72 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ztf implements guf {
-    public final wqf a;
-    public final quf b;
+public final class ztf implements jvf {
+    public static final ztf b = new ztf(0);
+    public final /* synthetic */ byte a;
 
-    public ztf(quf qufVar, bsf bsfVar, wqf wqfVar) {
-        this.b = qufVar;
-        this.a = wqfVar;
+    public /* synthetic */ ztf(byte b2) {
+        this.a = b2;
     }
 
-    @Override // guf
-    public final void a(Object obj) {
-        this.b.getClass();
-        puf pufVar = ((isf) obj).zzc;
-        if (pufVar.d) {
-            pufVar.d = false;
+    @Override // jvf
+    public final yvf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!buf.class.isAssignableFrom(cls)) {
+                    ei6.j("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (yvf) buf.k(cls.asSubclass(buf.class)).h(3, null);
+                } catch (Exception e) {
+                    gfc.h("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        obj.getClass();
-        throw new ClassCastException();
     }
 
-    @Override // guf
-    public final boolean b(isf isfVar, isf isfVar2) {
-        this.b.getClass();
-        return isfVar.zzc.equals(isfVar2.zzc);
-    }
-
-    @Override // guf
-    public final void c(Object obj, Object obj2) {
-        huf.o(this.b, obj, obj2);
-    }
-
-    @Override // guf
-    public final int d(isf isfVar) {
-        this.b.getClass();
-        puf pufVar = isfVar.zzc;
-        int i = pufVar.c;
-        if (i != -1) {
-            return i;
+    @Override // jvf
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return buf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        pufVar.c = 0;
-        return 0;
-    }
-
-    @Override // guf
-    public final int e(isf isfVar) {
-        this.b.getClass();
-        isfVar.zzc.getClass();
-        return 506991;
-    }
-
-    @Override // guf
-    public final boolean f(Object obj) {
-        ku2.t(obj);
-        throw null;
-    }
-
-    @Override // guf
-    public final void g(Object obj, r6d r6dVar) {
-        ku2.t(obj);
-        throw null;
-    }
-
-    @Override // guf
-    public final isf zzc() {
-        wqf wqfVar = this.a;
-        return wqfVar instanceof isf ? (isf) ((isf) wqfVar).h(4, null) : ((hsf) ((isf) wqfVar).h(5, null)).b();
     }
 }

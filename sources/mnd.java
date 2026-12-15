@@ -1,117 +1,20 @@
 // default package
 
-import android.os.Looper;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class mnd {
-    public static final Object i = new Object();
-    public final dk6 a;
-    public final int b;
-    public final String c;
-    public xmd g;
-    public osa h;
-    public long e = -1;
-    public long f = 0;
-    public final vg9 d = new vg9(Looper.getMainLooper(), (byte) 3);
+    public static final mnd a;
+    public static final /* synthetic */ mnd[] b;
 
-    public mnd(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new dk6("RequestTracker", str);
+    static {
+        mnd mndVar = new mnd("DEFAULT", 0);
+        a = mndVar;
+        b = new mnd[]{mndVar, new mnd("SIGNED", 1), new mnd("FIXED", 2)};
     }
 
-    public final void a(long j, xmd xmdVar) {
-        xmd xmdVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            xmdVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = xmdVar;
-            this.f = currentTimeMillis;
-        }
-        if (xmdVar2 != null) {
-            xmdVar2.l(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            osa osaVar = this.h;
-            if (osaVar != null) {
-                this.d.removeCallbacks(osaVar);
-            }
-            osa osaVar2 = new osa((Object) this, (byte) 27);
-            this.h = osaVar2;
-            this.d.postDelayed(osaVar2, this.b);
-        }
-    }
-
-    public final void b(long j, int i2, imd imdVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, imdVar, "request " + j + " completed");
-            }
-        }
-    }
-
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            z = this.e != -1;
-        }
-        return z;
-    }
-
-    public final void e(int i2, imd imdVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                xmd xmdVar = this.g;
-                f5f.h(xmdVar);
-                xmdVar.h(this.c, this.e, i2, imdVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                try {
-                    osa osaVar = this.h;
-                    if (osaVar != null) {
-                        this.d.removeCallbacks(osaVar);
-                        this.h = null;
-                    }
-                } finally {
-                }
-            }
-        }
-    }
-
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (!d()) {
-                return false;
-            }
-            Locale locale = Locale.ROOT;
-            e(i2, null, "clearing request " + this.e);
-            return true;
-        }
+    public static mnd[] values() {
+        return (mnd[]) b.clone();
     }
 }

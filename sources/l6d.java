@@ -1,44 +1,26 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import java.io.File;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class l6d implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n6d b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class l6d implements h6d {
+    public final /* synthetic */ WallpapersListActivity a;
 
-    public /* synthetic */ l6d(n6d n6dVar, byte b) {
-        this.a = b;
-        this.b = n6dVar;
+    public l6d(WallpapersListActivity wallpapersListActivity) {
+        this.a = wallpapersListActivity;
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        n6d n6dVar = this.b;
-        p6d p6dVar = (p6d) obj;
-        switch (b) {
-            case 0:
-                n6dVar.l = null;
-                n6dVar.i = true;
-                TLRPC.TL_webPage tL_webPage = n6dVar.j;
-                if (tL_webPage != null) {
-                    p6d.o(tL_webPage);
-                }
-                n6dVar.j = p6dVar.c;
-                n6dVar.c();
-                break;
-            default:
-                n6dVar.l = null;
-                n6dVar.i = true;
-                TLRPC.TL_webPage tL_webPage2 = n6dVar.j;
-                if (tL_webPage2 != null) {
-                    p6d.o(tL_webPage2);
-                }
-                n6dVar.j = p6dVar.c;
-                n6dVar.c();
-                break;
-        }
+    @Override // h6d
+    public final void b(File file, Bitmap bitmap, boolean z) {
+        p0c p0cVar = new p0c(new q6d(file, file, ""), bitmap, false);
+        p0cVar.i1(0L);
+        this.a.presentFragment(p0cVar, z);
+    }
+
+    @Override // h6d
+    public final void a() {
     }
 }

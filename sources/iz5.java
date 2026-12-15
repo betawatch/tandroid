@@ -1,37 +1,34 @@
 // default package
 
-import android.view.KeyEvent;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iz5 implements m8 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ uz5 b;
+public final class iz5 extends fvb {
+    public final /* synthetic */ jz5 E;
+    public final bx3 x;
+    public boolean y;
 
-    public /* synthetic */ iz5(uz5 uz5Var, byte b) {
-        this.a = b;
-        this.b = uz5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iz5(jz5 jz5Var, Context context) {
+        super(context);
+        this.E = jz5Var;
+        this.x = new bx3(this, (byte) 18);
     }
 
-    @Override // m8
-    public final void h(KeyEvent keyEvent) {
-        nz5 nz5Var;
-        nz5 nz5Var2;
-        byte b = this.a;
-        uz5 uz5Var = this.b;
-        switch (b) {
-            case 0:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (nz5Var = uz5Var.m) != null && nz5Var.isShowing()) {
-                    uz5Var.v();
-                    break;
-                }
-                break;
-            default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (nz5Var2 = uz5Var.m) != null && nz5Var2.isShowing()) {
-                    uz5Var.v();
-                    break;
-                }
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        bx3 bx3Var = this.x;
+        bm.r(bx3Var);
+        if (this.y) {
+            bm.g3(bx3Var, 500L);
         }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        bm.r(this.x);
     }
 }

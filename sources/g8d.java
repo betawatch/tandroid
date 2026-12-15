@@ -1,18 +1,8 @@
 // default package
 
-import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class g8d {
-    public final /* synthetic */ h8d a;
-
-    public g8d(h8d h8dVar) {
-        this.a = h8dVar;
-    }
-
-    @JavascriptInterface
-    public void postEvent(String str, String str2) {
-        am.f3(new m6d(this, str, (byte) 6));
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class g8d extends WebChromeClient {
 }

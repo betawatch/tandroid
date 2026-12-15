@@ -1,115 +1,195 @@
 // default package
 
-import android.graphics.PointF;
-import android.util.Log;
+import android.util.SparseIntArray;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class vf9 {
-    public int a = -1;
-    public RecyclerView b;
-    public kf9 c;
-    public boolean d;
-    public boolean e;
-    public View f;
-    public final uf9 g;
-    public boolean h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class vf9 extends if9 {
+    public SparseIntArray c;
+    public SparseIntArray d;
+    public SparseIntArray e;
+    public int f;
+    public int h;
+    public final ArrayList n = new ArrayList();
 
     public vf9() {
-        uf9 uf9Var = new uf9();
-        uf9Var.d = -1;
-        uf9Var.f = false;
-        uf9Var.g = 0;
-        uf9Var.a = 0;
-        uf9Var.b = 0;
-        uf9Var.c = TLObject.FLAG_31;
-        uf9Var.e = null;
-        this.g = uf9Var;
+        L();
     }
 
-    public static void b(PointF pointF) {
-        float f = pointF.x;
-        float f2 = pointF.y;
-        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
-        pointF.x /= sqrt;
-        pointF.y /= sqrt;
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        int b = bh9Var.b();
+        return V(S(b), Q(b), bh9Var);
     }
 
-    public PointF a(int i) {
-        kf9 kf9Var = this.c;
-        if (kf9Var instanceof pa6) {
-            return ((pa6) kf9Var).D0(i);
+    public final void L() {
+        SparseIntArray sparseIntArray = this.d;
+        if (sparseIntArray == null) {
+            this.d = new SparseIntArray();
+            this.c = new SparseIntArray();
+            this.e = new SparseIntArray();
+        } else {
+            sparseIntArray.clear();
+            this.c.clear();
+            this.e.clear();
         }
-        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + pa6.class.getCanonicalName());
+        this.h = -1;
+        this.f = -1;
+    }
+
+    public abstract int M(int i);
+
+    public int N(int i, int i2) {
+        return Objects.hash(Integer.valueOf((-49612) * i), O(i, i2));
+    }
+
+    public Object O(int i, int i2) {
         return null;
     }
 
-    public final void c(int i, int i2) {
-        PointF a;
-        RecyclerView recyclerView = this.b;
-        if (this.a == -1 || recyclerView == null) {
-            h();
+    public int P(int i, int i2) {
+        if (i == 0) {
+            return 1;
         }
-        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
-            float f = a.x;
-            if (f != 0.0f || a.y != 0.0f) {
-                recyclerView.y0((int) Math.signum(f), (int) Math.signum(a.y), null);
+        return i == 2 ? 2 : 0;
+    }
+
+    public final int Q(int i) {
+        int i2 = this.c.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                int i6 = i - i5;
+                this.c.put(i, i6);
+                return i6;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public int R() {
+        return 3;
+    }
+
+    public final int S(int i) {
+        int i2 = this.d.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        int i4 = 0;
+        int i5 = 0;
+        while (i4 < i3) {
+            int U = U(i4) + i5;
+            if (i >= i5 && i < U) {
+                this.d.put(i, i4);
+                return i4;
+            }
+            i4++;
+            i5 = U;
+        }
+        return -1;
+    }
+
+    public View T(int i, View view) {
+        return null;
+    }
+
+    public final int U(int i) {
+        int i2 = this.e.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID);
+        if (i2 != Integer.MAX_VALUE) {
+            return i2;
+        }
+        int M = M(i);
+        this.e.put(i, M);
+        return M;
+    }
+
+    public boolean V(int i, int i2, bh9 bh9Var) {
+        int i3 = bh9Var.f;
+        return i3 == 1 || i3 == 4;
+    }
+
+    public abstract void W(int i, int i2, bh9 bh9Var);
+
+    public final void X(boolean z) {
+        ArrayList arrayList = this.n;
+        ArrayList arrayList2 = new ArrayList(arrayList);
+        L();
+        arrayList.clear();
+        int i = this.f;
+        if (i < 0) {
+            i = R();
+            this.f = i;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            int U = U(i2);
+            for (int i3 = 0; i3 < U; i3++) {
+                arrayList.add(Integer.valueOf(N(i2, i3)));
             }
         }
-        this.d = false;
-        View view = this.f;
-        uf9 uf9Var = this.g;
-        if (view != null) {
-            this.b.getClass();
-            if (RecyclerView.T(view) == this.a) {
-                View view2 = this.f;
-                wf9 wf9Var = recyclerView.v0;
-                g(view2, uf9Var);
-                uf9Var.a(recyclerView);
-                h();
-            } else {
-                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
-                this.f = null;
-            }
-        }
-        if (this.e) {
-            wf9 wf9Var2 = recyclerView.v0;
-            d(i, i2, uf9Var);
-            boolean z = uf9Var.d >= 0;
-            uf9Var.a(recyclerView);
-            if (z && this.e) {
-                this.d = true;
-                recyclerView.s0.a();
-            }
+        if (z) {
+            n68.a(new z62(this, arrayList2, (byte) 5), true).c(this);
+        } else {
+            super.f();
         }
     }
 
-    public abstract void d(int i, int i2, uf9 uf9Var);
-
-    public abstract void f();
-
-    public abstract void g(View view, uf9 uf9Var);
-
-    public final void h() {
-        if (this.e) {
-            this.e = false;
-            f();
-            this.b.v0.a = -1;
-            this.f = null;
-            this.a = -1;
-            this.d = false;
-            kf9 kf9Var = this.c;
-            if (kf9Var.e == this) {
-                kf9Var.e = null;
+    @Override // fg9
+    public final int b() {
+        int i = this.h;
+        if (i >= 0) {
+            return i;
+        }
+        int i2 = 0;
+        this.h = 0;
+        int i3 = this.f;
+        if (i3 < 0) {
+            i3 = R();
+            this.f = i3;
+        }
+        while (true) {
+            int i4 = this.h;
+            if (i2 >= i3) {
+                return i4;
             }
-            this.c = null;
-            this.b = null;
+            this.h = U(i2) + i4;
+            i2++;
         }
     }
 
-    public void e() {
+    @Override // fg9
+    public final int d(int i) {
+        return P(S(i), Q(i));
+    }
+
+    @Override // fg9
+    public void f() {
+        X(false);
+    }
+
+    @Override // fg9
+    public final void t(bh9 bh9Var, int i) {
+        W(S(i), Q(i), bh9Var);
     }
 }

@@ -1,82 +1,35 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.webrtc.SurfaceTextureHelper;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class rpb implements Vector.TLDeserializer {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class rpb implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ SurfaceTextureHelper b;
 
-    public /* synthetic */ rpb(byte b) {
+    public /* synthetic */ rpb(SurfaceTextureHelper surfaceTextureHelper, byte b) {
         this.a = b;
+        this.b = surfaceTextureHelper;
     }
 
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SurfaceTextureHelper surfaceTextureHelper = this.b;
+        switch (b) {
             case 0:
-                return TLRPC.TL_premiumSubscriptionOption.TLdeserialize(inputSerializedData, i, z);
+                surfaceTextureHelper.lambda$stopListening$1();
+                break;
             case 1:
-                return TLRPC.RecentMeUrl.TLdeserialize(inputSerializedData, i, z);
+                surfaceTextureHelper.lambda$dispose$6();
+                break;
             case 2:
-                return TLRPC.TL_timezone.TLdeserialize(inputSerializedData, i, z);
-            case 3:
-                return TLRPC.InputMedia.TLdeserialize(inputSerializedData, i, z);
-            case 4:
-                return TLRPC.InputDocument.TLdeserialize(inputSerializedData, i, z);
-            case 5:
-                return TLRPC.InputUser.TLdeserialize(inputSerializedData, i, z);
-            case 6:
-                return TLRPC.InputSecureFile.TLdeserialize(inputSerializedData, i, z);
-            case 7:
-                return TLRPC.TL_labeledPrice.TLdeserialize(inputSerializedData, i, z);
-            case 8:
-                return TLRPC.JSONValue.TLdeserialize(inputSerializedData, i, z);
-            case 9:
-                return TLRPC.TL_jsonObjectValue.TLdeserialize(inputSerializedData, i, z);
-            case 10:
-                return TLRPC.LangPackString.TLdeserialize(inputSerializedData, i, z);
-            case 11:
-                return TLRPC.TL_langPackLanguage.TLdeserialize(inputSerializedData, i, z);
-            case 12:
-                return TLRPC.SecureValueType.TLdeserialize(inputSerializedData, i, z);
-            case 13:
-                return TLRPC.TodoItem.TLdeserialize(inputSerializedData, i, z);
-            case 14:
-                return TLRPC.MessageExtendedMedia.TLdeserialize(inputSerializedData, i, z);
-            case 15:
-                return TLRPC.TodoCompletion.TLdeserialize(inputSerializedData, i, z);
-            case 16:
-                return TLRPC.ReactionCount.TLdeserialize(inputSerializedData, i, z);
-            case 17:
-                return TLRPC.MessagePeerReaction.TLdeserialize(inputSerializedData, i, z);
-            case 18:
-                return TLRPC.MessageReactor.TLdeserialize(inputSerializedData, i, z);
-            case 19:
-                return TLRPC.StickerSet.TLdeserialize(inputSerializedData, i, z);
-            case 20:
-                return TLRPC.StickerSetCovered.TLdeserialize(inputSerializedData, i, z);
-            case 21:
-                return TLRPC.TL_availableEffect.TLdeserialize(inputSerializedData, i, z);
-            case 22:
-                return TLRPC.TL_availableReaction.TLdeserialize(inputSerializedData, i, z);
-            case 23:
-                return TLRPC.BotInlineResult.TLdeserialize(inputSerializedData, i, z);
-            case 24:
-                return TLRPC.Message.TLdeserialize(inputSerializedData, i, z);
-            case 25:
-                return TLRPC.TL_forumTopic.TLdeserialize(inputSerializedData, i, z);
-            case 26:
-                return TLRPC.TL_chatAdminWithInvites.TLdeserialize(inputSerializedData, i, z);
-            case 27:
-                return TLRPC.TL_chatInviteImporter.TLdeserialize(inputSerializedData, i, z);
-            case 28:
-                return TLRPC.DialogFilter.TLdeserialize(inputSerializedData, i, z);
+                surfaceTextureHelper.lambda$returnTextureFrame$5();
+                break;
             default:
-                return TLRPC.ForumTopic.TLdeserialize(inputSerializedData, i, z);
+                surfaceTextureHelper.lambda$forceFrame$3();
+                break;
         }
     }
 }

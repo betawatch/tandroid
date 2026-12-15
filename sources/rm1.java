@@ -1,83 +1,53 @@
 // default package
 
-import android.net.Uri;
-import android.text.TextUtils;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rm1 implements Runnable {
+public final /* synthetic */ class rm1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw1 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ gw1 b;
 
-    public /* synthetic */ rm1(hw1 hw1Var, String str, byte b) {
+    public /* synthetic */ rm1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.b = hw1Var;
-        this.c = str;
+        this.b = gw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        gw1 gw1Var = this.b;
+        switch (b) {
             case 0:
-                hw1 hw1Var = this.b;
-                String str = this.c;
-                hw1Var.getClass();
-                if (str != null && str.length() != 0) {
-                    hw1Var.getMessagesController().N4(str, hw1Var.f);
-                    break;
-                } else {
-                    hw1Var.getSendMessagesHelper().q0(gfa.b("/start", hw1Var.l6, null, null, null, false, null, null, null, true, 0, 0, null, false));
+                qs1 qs1Var = gw1Var.m2;
+                if (qs1Var != null) {
+                    qs1Var.c(false);
                     break;
                 }
                 break;
             case 1:
-                this.b.Ca(this.c);
+                gw1Var.A9();
                 break;
             case 2:
-                this.b.W8(this.c);
+                gw1Var.x6(false, true, 0.0f);
                 break;
             case 3:
-                this.b.ta(this.c, false);
+                gw1Var.x6(false, true, 0.0f);
                 break;
             case 4:
-                v11.u(this.b.getParentActivity(), "tel:".concat(this.c));
+                gw1Var.x6(false, true, 0.0f);
                 break;
             case 5:
-                hw1 hw1Var2 = this.b;
-                am.g(this.c);
-                m41.b0(hw1Var2).i(jh6.M0(2131746953, null)).j();
+                gw1Var.x6(false, true, 0.0f);
                 break;
             case 6:
-                this.b.X8(this.c);
+                gw1Var.x6(false, true, 0.0f);
                 break;
             case 7:
-                v11.u(this.b.getParentActivity(), "tel:".concat(this.c));
-                break;
-            case 8:
-                hw1 hw1Var3 = this.b;
-                am.g(this.c);
-                m41.b0(hw1Var3).i(jh6.M0(2131746953, null)).j();
-                break;
-            case 9:
-                hw1 hw1Var4 = this.b;
-                String str2 = this.c;
-                hw1Var4.getClass();
-                hw1Var4.presentFragment(new p2d(str2));
-                break;
-            case 10:
-                hw1 hw1Var5 = this.b;
-                String str3 = this.c;
-                String str4 = hw1Var5.getMessagesController().n4.Q1.f;
-                if (TextUtils.isEmpty(str4)) {
-                    str4 = "https://tonviewer.com/";
-                } else if (!str4.endsWith("/")) {
-                    str4 = str4.concat("/");
-                }
-                v11.w(hw1Var5.getParentActivity(), str4 + Uri.encode(str3), false);
+                gw1Var.Hc = null;
                 break;
             default:
-                v11.u(this.b.getParentActivity(), "https://fragment.com/username/".concat(this.c));
+                gw1Var.x6(false, true, 0.0f);
                 break;
         }
     }

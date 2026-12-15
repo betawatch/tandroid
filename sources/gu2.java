@@ -1,92 +1,32 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.function.IntSupplier;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.ConferenceCall;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class gu2 extends cu2 {
-    public final IntSupplier d;
-    public final int e;
-    public final int f;
-    public final Integer g;
-    public final int h;
-    public volatile boolean i;
-    public volatile int j;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class gu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
 
-    public gu2(String str, IntSupplier intSupplier, int i, int i2, Integer num, int i3) {
-        super(str);
-        this.d = intSupplier;
-        this.e = i;
-        this.f = i2;
-        this.g = num;
-        this.h = i3;
+    public /* synthetic */ gu2(ConferenceCall conferenceCall, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
     }
 
-    @Override // cu2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        double d;
-        if (jSONValue instanceof TLRPC.TL_jsonNumber) {
-            d = ((TLRPC.TL_jsonNumber) jSONValue).value;
-        } else {
-            if (this.g == null) {
-                return false;
-            }
-            if (!(jSONValue instanceof TLRPC.TL_jsonBool)) {
-                return c(editor);
-            }
-            d = ((TLRPC.TL_jsonBool) jSONValue).value ? r0.intValue() : 0.0d;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$checkParticipants$1();
+                break;
+            case 1:
+                conferenceCall.lambda$checkEmojiHash$0();
+                break;
+            default:
+                conferenceCall.poll();
+                break;
         }
-        if (d != Math.rint(d) || d < -2.147483648E9d || d > 2.147483647E9d) {
-            return false;
-        }
-        int max = Math.max(this.e, Math.min(this.f, (int) d));
-        if (max == f()) {
-            return false;
-        }
-        this.j = max;
-        this.i = true;
-        editor.putInt(e(), max);
-        return true;
-    }
-
-    @Override // cu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.h == 2 && this.i) {
-            int i = this.j;
-            this.i = false;
-            editor.remove(e());
-            if (i != f()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // cu2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            if (!sharedPreferences.contains(e())) {
-                this.i = false;
-                return;
-            }
-            this.j = Math.max(this.e, Math.min(this.f, sharedPreferences.getInt(e(), 0)));
-            this.i = true;
-        } catch (ClassCastException e) {
-            lf4.g(e, true);
-            this.i = false;
-        }
-    }
-
-    public final int f() {
-        if (this.i) {
-            return this.j;
-        }
-        return Math.max(this.e, Math.min(this.f, this.d.getAsInt()));
-    }
-
-    public final String toString() {
-        return this.a + "=" + f();
     }
 }

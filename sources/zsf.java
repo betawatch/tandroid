@@ -1,24 +1,26 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum zsf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(krf.class, krf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public final class zsf extends dtf {
+    @Override // dtf
+    public final byte h(int i) {
+        if (((47 - (i + 1)) | i) >= 0) {
+            return this.b[i];
+        }
+        if (i < 0) {
+            throw new ArrayIndexOutOfBoundsException(ms9.j(i, "Index < 0: "));
+        }
+        throw new ArrayIndexOutOfBoundsException(go4.n(i, "Index > length: ", ", 47"));
+    }
 
-    public final Class a;
+    @Override // dtf
+    public final byte i(int i) {
+        return this.b[i];
+    }
 
-    zsf(Class cls, Serializable serializable) {
-        this.a = cls;
+    @Override // dtf
+    public final int j() {
+        return 47;
     }
 }

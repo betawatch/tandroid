@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzfq extends hob implements rv4 {
+final class zzfq extends spb implements ew4 {
     Object zza;
     double zzb;
     int zzc;
@@ -15,8 +15,8 @@ final class zzfq extends hob implements rv4 {
     private /* synthetic */ Object zzh;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzfq(zzgb zzgbVar, long j, String str, RecaptchaAction recaptchaAction, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzd = zzgbVar;
         this.zze = j;
         this.zzf = str;
@@ -24,15 +24,15 @@ final class zzfq extends hob implements rv4 {
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzfq zzfqVar = new zzfq(this.zzd, this.zze, this.zzf, this.zzg, qz2Var);
         zzfqVar.zzh = obj;
         return zzfqVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfq) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzfq) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x011e, code lost:
@@ -67,11 +67,11 @@ final class zzfq extends hob implements rv4 {
         Object zzo;
         zzyg zzygVar2;
         int i = this.zzc;
-        zz2 zz2Var = zz2.a;
+        m03 m03Var = m03.a;
         try {
             switch (i) {
                 case 0:
-                    w6f.b(obj);
+                    q8f.b(obj);
                     zzhkVar = (zzhk) this.zzh;
                     zzgb zzgbVar = this.zzd;
                     long j = this.zze;
@@ -79,13 +79,13 @@ final class zzfq extends hob implements rv4 {
                     this.zza = zzhkVar;
                     this.zzc = 1;
                     obj = new zzhg(new zzfu(zzgbVar, j, null));
-                    if (obj != zz2Var) {
+                    if (obj != m03Var) {
                         zzhkVar2 = zzhkVar;
                         this.zzh = zzhkVar2;
                         this.zza = null;
                         this.zzc = 2;
                         obj = ((zzhg) obj).zza(zzhkVar, this);
-                        if (obj != zz2Var) {
+                        if (obj != m03Var) {
                             zzhkVar3 = zzhkVar2;
                             double longValue = ((Number) obj).longValue();
                             zzfpVar = this.zzd.zza;
@@ -97,14 +97,14 @@ final class zzfq extends hob implements rv4 {
                             this.zzb = d;
                             this.zzc = 3;
                             obj = zzfpVar.zzl(str, (long) d2, this);
-                            if (obj != zz2Var) {
+                            if (obj != m03Var) {
                                 zzhkVar4 = zzhkVar3;
                                 this.zzh = zzhkVar4;
                                 this.zza = null;
                                 this.zzb = d;
                                 this.zzc = 4;
                                 obj = ((zzhf) obj).zza(zzhkVar3, this);
-                                if (obj != zz2Var) {
+                                if (obj != m03Var) {
                                     zzhkVar5 = zzhkVar4;
                                     zzxx zzxxVar = (zzxx) obj;
                                     zzgb zzgbVar2 = this.zzd;
@@ -120,13 +120,13 @@ final class zzfq extends hob implements rv4 {
                                     this.zza = zzhkVar5;
                                     this.zzc = 5;
                                     obj = zzfpVar3.zzm(zzk, (long) d, this);
-                                    if (obj != zz2Var) {
+                                    if (obj != m03Var) {
                                         zzhkVar6 = zzhkVar5;
                                         this.zzh = zzhkVar6;
                                         this.zza = null;
                                         this.zzc = 6;
                                         obj = ((zzhf) obj).zza(zzhkVar5, this);
-                                        if (obj != zz2Var) {
+                                        if (obj != m03Var) {
                                             zzhkVar7 = zzhkVar6;
                                             zzygVar = (zzyg) obj;
                                             zzfpVar4 = this.zzd.zza;
@@ -141,21 +141,21 @@ final class zzfq extends hob implements rv4 {
                             }
                         }
                     }
-                    return zz2Var;
+                    return m03Var;
                 case 1:
                     zzhkVar = (zzhk) this.zza;
                     zzhkVar2 = (zzhk) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     this.zzh = zzhkVar2;
                     this.zza = null;
                     this.zzc = 2;
                     obj = ((zzhg) obj).zza(zzhkVar, this);
-                    if (obj != zz2Var) {
+                    if (obj != m03Var) {
                     }
-                    return zz2Var;
+                    return m03Var;
                 case 2:
                     zzhkVar3 = (zzhk) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     double longValue2 = ((Number) obj).longValue();
                     zzfpVar = this.zzd.zza;
                     String str2 = this.zzf;
@@ -166,26 +166,26 @@ final class zzfq extends hob implements rv4 {
                     this.zzb = d;
                     this.zzc = 3;
                     obj = zzfpVar.zzl(str2, (long) d22, this);
-                    if (obj != zz2Var) {
+                    if (obj != m03Var) {
                     }
-                    return zz2Var;
+                    return m03Var;
                 case 3:
                     d = this.zzb;
                     zzhkVar3 = (zzhk) this.zza;
                     zzhkVar4 = (zzhk) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     this.zzh = zzhkVar4;
                     this.zza = null;
                     this.zzb = d;
                     this.zzc = 4;
                     obj = ((zzhf) obj).zza(zzhkVar3, this);
-                    if (obj != zz2Var) {
+                    if (obj != m03Var) {
                     }
-                    return zz2Var;
+                    return m03Var;
                 case 4:
                     d = this.zzb;
                     zzhkVar5 = (zzhk) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     zzxx zzxxVar2 = (zzxx) obj;
                     zzgb zzgbVar22 = this.zzd;
                     zzfpVar2 = zzgbVar22.zza;
@@ -199,23 +199,23 @@ final class zzfq extends hob implements rv4 {
                     this.zza = zzhkVar5;
                     this.zzc = 5;
                     obj = zzfpVar3.zzm(zzk2, (long) d, this);
-                    if (obj != zz2Var) {
+                    if (obj != m03Var) {
                     }
-                    return zz2Var;
+                    return m03Var;
                 case 5:
                     zzhkVar5 = (zzhk) this.zza;
                     zzhkVar6 = (zzhk) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     this.zzh = zzhkVar6;
                     this.zza = null;
                     this.zzc = 6;
                     obj = ((zzhf) obj).zza(zzhkVar5, this);
-                    if (obj != zz2Var) {
+                    if (obj != m03Var) {
                     }
-                    return zz2Var;
+                    return m03Var;
                 case 6:
                     zzhkVar7 = (zzhk) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     zzygVar = (zzyg) obj;
                     zzfpVar4 = this.zzd.zza;
                     this.zzh = zzygVar;
@@ -226,20 +226,20 @@ final class zzfq extends hob implements rv4 {
                 case 7:
                     zzhkVar7 = (zzhk) this.zza;
                     zzyg zzygVar3 = (zzyg) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     zzo = obj;
                     zzygVar = zzygVar3;
                     this.zzh = zzygVar;
                     this.zza = null;
                     this.zzc = 8;
-                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != zz2Var) {
+                    if (zzhj.zzb(zzhkVar7, (zzhf) zzo, this) != m03Var) {
                         zzygVar2 = zzygVar;
                         return zzygVar2.zzj();
                     }
-                    return zz2Var;
+                    return m03Var;
                 default:
                     zzygVar2 = (zzyg) this.zzh;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     return zzygVar2.zzj();
             }
         } catch (zzcg e) {

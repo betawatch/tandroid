@@ -1,244 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.PackageManager;
-import android.content.res.AssetFileDescriptor;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.text.TextUtils;
-import java.io.EOFException;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.nio.channels.FileChannel;
-import java.util.List;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class va9 extends ah0 {
-    public final Context a;
-    public u93 b;
-    public AssetFileDescriptor c;
-    public FileInputStream d;
-    public long e;
-    public boolean f;
-
-    public va9(Context context) {
-        super(false);
-        this.a = context.getApplicationContext();
-    }
-
-    @Deprecated
-    public static Uri buildRawResourceUri(int i) {
-        return Uri.parse("rawresource:///" + i);
-    }
-
-    @Override // o93
-    public final void close() {
-        this.b = null;
-        try {
-            try {
-                FileInputStream fileInputStream = this.d;
-                if (fileInputStream != null) {
-                    fileInputStream.close();
-                }
-                this.d = null;
-                try {
-                    try {
-                        AssetFileDescriptor assetFileDescriptor = this.c;
-                        if (assetFileDescriptor != null) {
-                            assetFileDescriptor.close();
-                        }
-                    } catch (IOException e) {
-                        throw new ua9(null, e, 2000);
-                    }
-                } finally {
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                }
-            } catch (IOException e2) {
-                throw new ua9(null, e2, 2000);
-            }
-        } catch (Throwable th) {
-            this.d = null;
-            try {
-                try {
-                    AssetFileDescriptor assetFileDescriptor2 = this.c;
-                    if (assetFileDescriptor2 != null) {
-                        assetFileDescriptor2.close();
-                    }
-                    this.c = null;
-                    if (this.f) {
-                        this.f = false;
-                        transferEnded();
-                    }
-                    throw th;
-                } catch (IOException e3) {
-                    throw new ua9(null, e3, 2000);
-                }
-            } finally {
-                this.c = null;
-                if (this.f) {
-                    this.f = false;
-                    transferEnded();
-                }
-            }
-        }
-    }
-
-    @Override // o93
-    public final Uri getUri() {
-        u93 u93Var = this.b;
-        if (u93Var != null) {
-            return u93Var.a;
-        }
-        return null;
-    }
-
-    @Override // o93
-    public final long open(u93 u93Var) {
-        Resources resourcesForApplication;
-        int parseInt;
-        int i;
-        Resources resources;
-        long j;
-        this.b = u93Var;
-        transferInitializing(u93Var);
-        Uri uri = u93Var.a;
-        long j2 = u93Var.f;
-        long j3 = u93Var.e;
-        Uri normalizeScheme = uri.normalizeScheme();
-        boolean equals = TextUtils.equals("rawresource", normalizeScheme.getScheme());
-        Context context = this.a;
-        if (equals) {
-            resources = context.getResources();
-            List<String> pathSegments = normalizeScheme.getPathSegments();
-            if (pathSegments.size() != 1) {
-                throw new ua9("rawresource:// URI must have exactly one path element, found " + pathSegments.size(), null, 2000);
-            }
-            try {
-                i = Integer.parseInt(pathSegments.get(0));
-            } catch (NumberFormatException unused) {
-                throw new ua9("Resource identifier must be an integer.", null, 1004);
-            }
-        } else {
-            if (!TextUtils.equals("android.resource", normalizeScheme.getScheme())) {
-                throw new ua9("Unsupported URI scheme (" + normalizeScheme.getScheme() + "). Only android.resource is supported.", null, 1004);
-            }
-            String path = normalizeScheme.getPath();
-            path.getClass();
-            if (path.startsWith("/")) {
-                path = path.substring(1);
-            }
-            String packageName = TextUtils.isEmpty(normalizeScheme.getHost()) ? context.getPackageName() : normalizeScheme.getHost();
-            if (packageName.equals(context.getPackageName())) {
-                resourcesForApplication = context.getResources();
-            } else {
-                try {
-                    resourcesForApplication = context.getPackageManager().getResourcesForApplication(packageName);
-                } catch (PackageManager.NameNotFoundException e) {
-                    throw new ua9("Package in android.resource:// URI not found. Check http://g.co/dev/packagevisibility.", e, 2005);
-                }
-            }
-            if (path.matches("\\d+")) {
-                try {
-                    parseInt = Integer.parseInt(path);
-                } catch (NumberFormatException unused2) {
-                    throw new ua9("Resource identifier must be an integer.", null, 1004);
-                }
-            } else {
-                parseInt = resourcesForApplication.getIdentifier(ah4.y(packageName, ":", path), "raw", null);
-                if (parseInt == 0) {
-                    throw new ua9("Resource not found.", null, 2005);
-                }
-            }
-            i = parseInt;
-            resources = resourcesForApplication;
-        }
-        try {
-            AssetFileDescriptor openRawResourceFd = resources.openRawResourceFd(i);
-            if (openRawResourceFd == null) {
-                throw new ua9("Resource is compressed: " + normalizeScheme, null, 2000);
-            }
-            this.c = openRawResourceFd;
-            long length = openRawResourceFd.getLength();
-            FileInputStream fileInputStream = new FileInputStream(this.c.getFileDescriptor());
-            this.d = fileInputStream;
-            try {
-                if (length != -1 && j3 > length) {
-                    throw new ua9(null, null, 2008);
-                }
-                long startOffset = this.c.getStartOffset();
-                long skip = fileInputStream.skip(startOffset + j3) - startOffset;
-                if (skip != j3) {
-                    throw new ua9(null, null, 2008);
-                }
-                if (length == -1) {
-                    FileChannel channel = fileInputStream.getChannel();
-                    if (channel.size() == 0) {
-                        this.e = -1L;
-                        j = -1;
-                    } else {
-                        j = channel.size() - channel.position();
-                        this.e = j;
-                        if (j < 0) {
-                            throw new ua9(null, null, 2008);
-                        }
-                    }
-                } else {
-                    j = length - skip;
-                    this.e = j;
-                    if (j < 0) {
-                        throw new r93(2008);
-                    }
-                }
-                if (j2 != -1) {
-                    this.e = j == -1 ? j2 : Math.min(j, j2);
-                }
-                this.f = true;
-                transferStarted(u93Var);
-                return j2 != -1 ? j2 : this.e;
-            } catch (ua9 e2) {
-                throw e2;
-            } catch (IOException e3) {
-                throw new ua9(null, e3, 2000);
-            }
-        } catch (Resources.NotFoundException e4) {
-            throw new ua9(null, e4, 2005);
-        }
-    }
-
-    @Override // g93
-    public final int read(byte[] bArr, int i, int i2) {
-        if (i2 == 0) {
-            return 0;
-        }
-        long j = this.e;
-        if (j != 0) {
-            if (j != -1) {
-                try {
-                    i2 = (int) Math.min(j, i2);
-                } catch (IOException e) {
-                    throw new ua9(null, e, 2000);
-                }
-            }
-            FileInputStream fileInputStream = this.d;
-            String str = nkc.a;
-            int read = fileInputStream.read(bArr, i, i2);
-            long j2 = this.e;
-            if (read != -1) {
-                if (j2 != -1) {
-                    this.e = j2 - read;
-                }
-                bytesTransferred(read);
-                return read;
-            }
-            if (j2 != -1) {
-                throw new ua9("End of stream reached having not read sufficient data.", new EOFException(), 2000);
-            }
-        }
-        return -1;
-    }
+public abstract class va9 {
+    public static final int[] a = {R.attr.background, R.attr.backgroundSplit, R.attr.backgroundStacked, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.customNavigationLayout, R.attr.displayOptions, R.attr.divider, R.attr.elevation, R.attr.height, R.attr.hideOnContentScroll, R.attr.homeAsUpIndicator, R.attr.homeLayout, R.attr.icon, R.attr.indeterminateProgressStyle, R.attr.itemPadding, R.attr.logo, R.attr.navigationMode, R.attr.popupTheme, R.attr.progressBarPadding, R.attr.progressBarStyle, R.attr.subtitle, R.attr.subtitleTextStyle, R.attr.title, R.attr.titleTextStyle};
+    public static final int[] b = {android.R.attr.layout_gravity};
+    public static final int[] c = {android.R.attr.minWidth};
+    public static final int[] d = {R.attr.background, R.attr.backgroundSplit, R.attr.closeItemLayout, R.attr.height, R.attr.subtitleTextStyle, R.attr.titleTextStyle};
+    public static final int[] e = {android.R.attr.layout, R.attr.buttonIconDimen, R.attr.buttonPanelSideLayout, R.attr.listItemLayout, R.attr.listLayout, R.attr.multiChoiceItemLayout, R.attr.showTitle, R.attr.singleChoiceItemLayout};
+    public static final int[] f = {android.R.attr.src, R.attr.srcCompat, R.attr.tint, R.attr.tintMode};
+    public static final int[] g = {android.R.attr.thumb, R.attr.tickMark, R.attr.tickMarkTint, R.attr.tickMarkTintMode};
+    public static final int[] h = {android.R.attr.textAppearance, android.R.attr.drawableTop, android.R.attr.drawableBottom, android.R.attr.drawableLeft, android.R.attr.drawableRight, android.R.attr.drawableStart, android.R.attr.drawableEnd};
+    public static final int[] i = {android.R.attr.textAppearance, R.attr.autoSizeMaxTextSize, R.attr.autoSizeMinTextSize, R.attr.autoSizePresetSizes, R.attr.autoSizeStepGranularity, R.attr.autoSizeTextType, R.attr.drawableBottomCompat, R.attr.drawableEndCompat, R.attr.drawableLeftCompat, R.attr.drawableRightCompat, R.attr.drawableStartCompat, R.attr.drawableTint, R.attr.drawableTintMode, R.attr.drawableTopCompat, R.attr.emojiCompatEnabled, R.attr.firstBaselineToTopHeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.lastBaselineToBottomHeight, R.attr.lineHeight, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] j = {android.R.attr.windowIsFloating, android.R.attr.windowAnimationStyle, R.attr.actionBarDivider, R.attr.actionBarItemBackground, R.attr.actionBarPopupTheme, R.attr.actionBarSize, R.attr.actionBarSplitStyle, R.attr.actionBarStyle, R.attr.actionBarTabBarStyle, R.attr.actionBarTabStyle, R.attr.actionBarTabTextStyle, R.attr.actionBarTheme, R.attr.actionBarWidgetTheme, R.attr.actionButtonStyle, R.attr.actionDropDownStyle, R.attr.actionMenuTextAppearance, R.attr.actionMenuTextColor, R.attr.actionModeBackground, R.attr.actionModeCloseButtonStyle, R.attr.actionModeCloseContentDescription, R.attr.actionModeCloseDrawable, R.attr.actionModeCopyDrawable, R.attr.actionModeCutDrawable, R.attr.actionModeFindDrawable, R.attr.actionModePasteDrawable, R.attr.actionModePopupWindowStyle, R.attr.actionModeSelectAllDrawable, R.attr.actionModeShareDrawable, R.attr.actionModeSplitBackground, R.attr.actionModeStyle, R.attr.actionModeTheme, R.attr.actionModeWebSearchDrawable, R.attr.actionOverflowButtonStyle, R.attr.actionOverflowMenuStyle, R.attr.activityChooserViewStyle, R.attr.alertDialogButtonGroupStyle, R.attr.alertDialogCenterButtons, R.attr.alertDialogStyle, R.attr.alertDialogTheme, R.attr.autoCompleteTextViewStyle, R.attr.borderlessButtonStyle, R.attr.buttonBarButtonStyle, R.attr.buttonBarNegativeButtonStyle, R.attr.buttonBarNeutralButtonStyle, R.attr.buttonBarPositiveButtonStyle, R.attr.buttonBarStyle, R.attr.buttonStyle, R.attr.buttonStyleSmall, R.attr.checkboxStyle, R.attr.checkedTextViewStyle, R.attr.colorAccent, R.attr.colorBackgroundFloating, R.attr.colorButtonNormal, R.attr.colorControlActivated, R.attr.colorControlHighlight, R.attr.colorControlNormal, R.attr.colorError, R.attr.colorPrimary, R.attr.colorPrimaryDark, R.attr.colorSwitchThumbNormal, R.attr.controlBackground, R.attr.dialogCornerRadius, R.attr.dialogPreferredPadding, R.attr.dialogTheme, R.attr.dividerHorizontal, R.attr.dividerVertical, R.attr.dropDownListViewStyle, R.attr.dropdownListPreferredItemHeight, R.attr.editTextBackground, R.attr.editTextColor, R.attr.editTextStyle, R.attr.homeAsUpIndicator, R.attr.imageButtonStyle, R.attr.listChoiceBackgroundIndicator, R.attr.listChoiceIndicatorMultipleAnimated, R.attr.listChoiceIndicatorSingleAnimated, R.attr.listDividerAlertDialog, R.attr.listMenuViewStyle, R.attr.listPopupWindowStyle, R.attr.listPreferredItemHeight, R.attr.listPreferredItemHeightLarge, R.attr.listPreferredItemHeightSmall, R.attr.listPreferredItemPaddingEnd, R.attr.listPreferredItemPaddingLeft, R.attr.listPreferredItemPaddingRight, R.attr.listPreferredItemPaddingStart, R.attr.panelBackground, R.attr.panelMenuListTheme, R.attr.panelMenuListWidth, R.attr.popupMenuStyle, R.attr.popupWindowStyle, R.attr.radioButtonStyle, R.attr.ratingBarStyle, R.attr.ratingBarStyleIndicator, R.attr.ratingBarStyleSmall, R.attr.searchViewStyle, R.attr.seekBarStyle, R.attr.selectableItemBackground, R.attr.selectableItemBackgroundBorderless, R.attr.spinnerDropDownItemStyle, R.attr.spinnerStyle, R.attr.switchStyle, R.attr.textAppearanceLargePopupMenu, R.attr.textAppearanceListItem, R.attr.textAppearanceListItemSecondary, R.attr.textAppearanceListItemSmall, R.attr.textAppearancePopupMenuHeader, R.attr.textAppearanceSearchResultSubtitle, R.attr.textAppearanceSearchResultTitle, R.attr.textAppearanceSmallPopupMenu, R.attr.textColorAlertDialogListItem, R.attr.textColorSearchUrl, R.attr.toolbarNavigationButtonStyle, R.attr.toolbarStyle, R.attr.tooltipForegroundColor, R.attr.tooltipFrameBackground, R.attr.viewInflaterClass, R.attr.windowActionBar, R.attr.windowActionBarOverlay, R.attr.windowActionModeOverlay, R.attr.windowFixedHeightMajor, R.attr.windowFixedHeightMinor, R.attr.windowFixedWidthMajor, R.attr.windowFixedWidthMinor, R.attr.windowMinWidthMajor, R.attr.windowMinWidthMinor, R.attr.windowNoTitle};
+    public static final int[] k = {R.attr.allowStacking};
+    public static final int[] l = {android.R.attr.checkMark, R.attr.checkMarkCompat, R.attr.checkMarkTint, R.attr.checkMarkTintMode};
+    public static final int[] m = {android.R.attr.button, R.attr.buttonCompat, R.attr.buttonTint, R.attr.buttonTintMode};
+    public static final int[] n = {android.R.attr.gravity, android.R.attr.orientation, android.R.attr.baselineAligned, android.R.attr.baselineAlignedChildIndex, android.R.attr.weightSum, R.attr.divider, R.attr.dividerPadding, R.attr.measureWithLargestChild, R.attr.showDividers};
+    public static final int[] o = {android.R.attr.dropDownHorizontalOffset, android.R.attr.dropDownVerticalOffset};
+    public static final int[] p = {android.R.attr.enabled, android.R.attr.id, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.checkableBehavior};
+    public static final int[] q = {android.R.attr.icon, android.R.attr.enabled, android.R.attr.id, android.R.attr.checked, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.title, android.R.attr.titleCondensed, android.R.attr.alphabeticShortcut, android.R.attr.numericShortcut, android.R.attr.checkable, android.R.attr.onClick, R.attr.actionLayout, R.attr.actionProviderClass, R.attr.actionViewClass, R.attr.alphabeticModifiers, R.attr.contentDescription, R.attr.iconTint, R.attr.iconTintMode, R.attr.numericModifiers, R.attr.showAsAction, R.attr.tooltipText};
+    public static final int[] r = {android.R.attr.windowAnimationStyle, android.R.attr.itemTextAppearance, android.R.attr.horizontalDivider, android.R.attr.verticalDivider, android.R.attr.headerBackground, android.R.attr.itemBackground, android.R.attr.itemIconDisabledAlpha, R.attr.preserveIconSpacing, R.attr.subMenuArrow};
+    public static final int[] s = {android.R.attr.popupBackground, android.R.attr.popupAnimationStyle, R.attr.overlapAnchor};
+    public static final int[] t = {R.attr.paddingBottomNoButtons, R.attr.paddingTopNoTitle};
+    public static final int[] u = {android.R.attr.focusable, android.R.attr.maxWidth, android.R.attr.inputType, android.R.attr.imeOptions, R.attr.closeIcon, R.attr.commitIcon, R.attr.defaultQueryHint, R.attr.goIcon, R.attr.iconifiedByDefault, R.attr.layout, R.attr.queryBackground, R.attr.queryHint, R.attr.searchHintIcon, R.attr.searchIcon, R.attr.submitBackground, R.attr.suggestionRowLayout, R.attr.voiceIcon};
+    public static final int[] v = {android.R.attr.entries, android.R.attr.popupBackground, android.R.attr.prompt, android.R.attr.dropDownWidth, R.attr.popupTheme};
+    public static final int[] w = {android.R.attr.textSize, android.R.attr.typeface, android.R.attr.textStyle, android.R.attr.textColor, android.R.attr.textColorHint, android.R.attr.textColorLink, android.R.attr.shadowColor, android.R.attr.shadowDx, android.R.attr.shadowDy, android.R.attr.shadowRadius, android.R.attr.fontFamily, android.R.attr.textFontWeight, R.attr.fontFamily, R.attr.fontVariationSettings, R.attr.textAllCaps, R.attr.textLocale};
+    public static final int[] x = {android.R.attr.gravity, android.R.attr.minHeight, R.attr.buttonGravity, R.attr.collapseContentDescription, R.attr.collapseIcon, R.attr.contentInsetEnd, R.attr.contentInsetEndWithActions, R.attr.contentInsetLeft, R.attr.contentInsetRight, R.attr.contentInsetStart, R.attr.contentInsetStartWithNavigation, R.attr.logo, R.attr.logoDescription, R.attr.maxButtonHeight, R.attr.menu, R.attr.navigationContentDescription, R.attr.navigationIcon, R.attr.popupTheme, R.attr.subtitle, R.attr.subtitleTextAppearance, R.attr.subtitleTextColor, R.attr.title, R.attr.titleMargin, R.attr.titleMarginBottom, R.attr.titleMarginEnd, R.attr.titleMarginStart, R.attr.titleMarginTop, R.attr.titleMargins, R.attr.titleTextAppearance, R.attr.titleTextColor};
+    public static final int[] y = {android.R.attr.theme, android.R.attr.focusable, R.attr.paddingEnd, R.attr.paddingStart, R.attr.theme};
+    public static final int[] z = {android.R.attr.background, R.attr.backgroundTint, R.attr.backgroundTintMode};
+    public static final int[] A = {android.R.attr.id, android.R.attr.layout, android.R.attr.inflatedId};
 }

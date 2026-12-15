@@ -1,45 +1,28 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qg5 extends FrameLayout {
-    public final /* synthetic */ ud5 a;
+public final class qg5 implements RendererCommon.RendererEvents {
+    public final /* synthetic */ tg5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qg5(ud5 ud5Var, Context context) {
-        super(context);
-        this.a = ud5Var;
+    public qg5(tg5 tg5Var) {
+        this.a = tg5Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        ud5 ud5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ud5Var.i1.getLayoutParams();
-        if (z) {
-            int M = am.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = am.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
+        ArrayList arrayList = this.a.m0;
+        for (int i = 0; i < arrayList.size(); i++) {
+            bm.r((Runnable) arrayList.get(i));
+            ((Runnable) arrayList.get(i)).run();
         }
-        int E = zr8.E(200.0f, View.MeasureSpec.getSize(i), 2);
-        ud5Var.h1.setPadding(E, 0, E, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(370.0f), TLObject.FLAG_30));
-        measureChildWithMargins(ud5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(am.M(64.0f), TLObject.FLAG_30), 0);
+        arrayList.clear();
+    }
+
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
     }
 }

@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.concurrent.TimeoutException;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class o3e implements fy7 {
-    public static final o3e a = new o3e();
-
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+public final class o3e extends TimeoutException {
+    @Override // java.lang.Throwable
+    public final synchronized Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
     }
 }

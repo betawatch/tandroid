@@ -1,737 +1,1137 @@
 // default package
 
-import android.graphics.PointF;
-import android.text.SpannableString;
-import android.text.TextUtils;
-import java.io.File;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.util.Pair;
+import android.util.SparseArray;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
-import org.telegram.tgnet.NativeByteBuffer;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class it3 {
-    public final long A;
-    public final ArrayList B;
-    public final ArrayList C;
-    public final String D;
-    public final xt6 E;
-    public final int F;
-    public boolean G;
-    public int H;
-    public long I;
-    public long J;
-    public long K;
-    public long L;
-    public final boolean M;
-    public final TLRPC.TL_error N;
-    public final String O;
-    public final TLRPC.InputDocument P;
-    public final String Q;
-    public final String R;
-    public final long S;
-    public final long T;
-    public final float U;
-    public final float V;
-    public final float W;
-    public final String X;
-    public final String Y;
-    public final long Z;
-    public long a;
-    public final long a0;
-    public final long b;
-    public final float b0;
-    public final String c;
-    public final float c0;
-    public final String d;
-    public final float d0;
-    public final boolean e;
-    public final float e0;
-    public final String f;
-    public final TLRPC.InputPeer f0;
-    public final boolean g;
-    public final long g0;
-    public final boolean h;
-    public final String h0;
-    public final long i;
-    public final TLRPC.InputMedia i0;
-    public final long j;
-    public final an2 j0;
-    public final int k;
-    public final ArrayList k0;
-    public final int l;
-    public final int m;
-    public final int n;
-    public final nt6 o;
-    public final int p;
-    public final int q;
-    public final long r;
-    public final float[] s;
-    public final int t;
-    public final int u;
-    public final String v;
-    public final ArrayList w;
-    public final ArrayList x;
-    public final String y;
-    public final String z;
+public final class it3 extends zg0 implements kv7 {
+    public static volatile it3[] U = new it3[4];
+    public int E;
+    public boolean F;
+    public final ro6 G;
+    public final ArrayList H;
+    public final ArrayList I;
+    public final SparseArray J;
+    public final ht3 K;
+    public final ht3 L;
+    public final ht3 M;
+    public final ht3 N;
+    public final ht3 O;
+    public final ht3 P;
+    public int Q;
+    public int R;
+    public int S;
+    public final p1 T;
+    public int a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final ArrayList d;
+    public final ArrayList e;
+    public final HashMap f;
+    public final HashMap h;
+    public final HashMap n;
+    public final HashMap r;
+    public final SparseArray s;
+    public boolean w;
+    public final HashMap x;
+    public final ArrayList y;
 
-    public it3(NativeByteBuffer nativeByteBuffer) {
-        int readInt32;
-        this.s = new float[9];
-        this.x = new ArrayList();
-        this.V = 1.0f;
-        this.W = 1.0f;
-        this.d0 = 1.0f;
-        this.e0 = 1.0f;
-        if (nativeByteBuffer.readInt32(true) != -1318387531) {
-            ul4.i("StoryDraft parse error");
-            throw null;
-        }
-        this.b = nativeByteBuffer.readInt64(true);
-        String readString = nativeByteBuffer.readString(true);
-        this.c = readString;
-        if (readString != null && readString.length() == 0) {
-            this.c = null;
-        }
-        this.e = nativeByteBuffer.readBool(true);
-        String readString2 = nativeByteBuffer.readString(true);
-        this.f = readString2;
-        if (readString2 != null && readString2.length() == 0) {
-            this.f = null;
-        }
-        this.g = nativeByteBuffer.readBool(true);
-        this.h = nativeByteBuffer.readBool(true);
-        this.i = nativeByteBuffer.readInt64(true);
-        this.j = nativeByteBuffer.readInt64(true);
-        this.k = nativeByteBuffer.readInt32(true);
-        this.l = nativeByteBuffer.readInt32(true);
-        this.m = nativeByteBuffer.readInt32(true);
-        this.n = nativeByteBuffer.readInt32(true);
-        this.p = nativeByteBuffer.readInt32(true);
-        this.q = nativeByteBuffer.readInt32(true);
-        this.r = nativeByteBuffer.readInt64(true);
-        int i = 0;
-        while (true) {
-            float[] fArr = this.s;
-            if (i >= fArr.length) {
-                break;
-            }
-            fArr[i] = nativeByteBuffer.readFloat(true);
-            i++;
-        }
-        this.t = nativeByteBuffer.readInt32(true);
-        this.u = nativeByteBuffer.readInt32(true);
-        String readString3 = nativeByteBuffer.readString(true);
-        this.v = readString3;
-        if (readString3 != null && readString3.length() == 0) {
-            this.v = null;
-        }
-        if (nativeByteBuffer.readInt32(true) != 481674261) {
-            ul4.i("Vector magic in StoryDraft parse error (1)");
-            throw null;
-        }
-        int readInt322 = nativeByteBuffer.readInt32(true);
-        for (int i2 = 0; i2 < readInt322; i2++) {
-            if (this.w == null) {
-                this.w = new ArrayList();
-            }
-            this.w.add(TLRPC.MessageEntity.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true));
-        }
-        if (nativeByteBuffer.readInt32(true) != 481674261) {
-            ul4.i("Vector magic in StoryDraft parse error (2)");
-            throw null;
-        }
-        int readInt323 = nativeByteBuffer.readInt32(true);
-        this.x.clear();
-        for (int i3 = 0; i3 < readInt323; i3++) {
-            this.x.add(TLRPC.InputPrivacyRule.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true));
-        }
-        nativeByteBuffer.readBool(true);
-        String readString4 = nativeByteBuffer.readString(true);
-        this.y = readString4;
-        if (readString4 != null && readString4.length() == 0) {
-            this.y = null;
-        }
-        this.A = nativeByteBuffer.readInt64(true);
-        if (nativeByteBuffer.readInt32(true) != 481674261) {
-            ul4.i("Vector magic in StoryDraft parse error (3)");
-            throw null;
-        }
-        int readInt324 = nativeByteBuffer.readInt32(true);
-        for (int i4 = 0; i4 < readInt324; i4++) {
-            if (this.B == null) {
-                this.B = new ArrayList();
-            }
-            this.B.add(new umc(nativeByteBuffer, true, true));
-        }
-        if (nativeByteBuffer.readInt32(true) != 481674261) {
-            ul4.i("Vector magic in StoryDraft parse error (4)");
-            throw null;
-        }
-        int readInt325 = nativeByteBuffer.readInt32(true);
-        for (int i5 = 0; i5 < readInt325; i5++) {
-            if (this.C == null) {
-                this.C = new ArrayList();
-            }
-            this.C.add(TLRPC.InputDocument.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true));
-        }
-        String readString5 = nativeByteBuffer.readString(true);
-        this.D = readString5;
-        if (readString5 != null && readString5.length() == 0) {
-            this.D = null;
-        }
-        int readInt326 = nativeByteBuffer.readInt32(true);
-        if (readInt326 == 1450380236) {
-            this.E = null;
-        } else if (readInt326 == -1318387530) {
-            xt6 xt6Var = new xt6();
-            this.E = xt6Var;
-            xt6Var.a = nativeByteBuffer.readFloat(true);
-            xt6Var.b = nativeByteBuffer.readFloat(true);
-            xt6Var.c = nativeByteBuffer.readFloat(true);
-            xt6Var.d = nativeByteBuffer.readFloat(true);
-            xt6Var.e = nativeByteBuffer.readFloat(true);
-            xt6Var.f = nativeByteBuffer.readFloat(true);
-            xt6Var.g = nativeByteBuffer.readFloat(true);
-            xt6Var.h = nativeByteBuffer.readInt32(true);
-            xt6Var.i = nativeByteBuffer.readInt32(true);
-            xt6Var.j = nativeByteBuffer.readFloat(true);
-            xt6Var.k = nativeByteBuffer.readFloat(true);
-            xt6Var.l = nativeByteBuffer.readFloat(true);
-            xt6Var.m = nativeByteBuffer.readFloat(true);
-            xt6Var.n = nativeByteBuffer.readInt32(true);
-            xt6Var.o = nativeByteBuffer.readFloat(true);
-            ay4 ay4Var = xt6Var.p;
-            ((kg8) ay4Var.b).c(nativeByteBuffer);
-            ((kg8) ay4Var.c).c(nativeByteBuffer);
-            ((kg8) ay4Var.d).c(nativeByteBuffer);
-            ((kg8) ay4Var.e).c(nativeByteBuffer);
-            xt6Var.q = nativeByteBuffer.readFloat(true);
-            if (nativeByteBuffer.readInt32(true) == 1450380236) {
-                xt6Var.r = null;
-            } else {
-                PointF pointF = xt6Var.r;
-                if (pointF == null) {
-                    pointF = new PointF();
-                    xt6Var.r = pointF;
+    /* JADX WARN: Removed duplicated region for block: B:33:0x02bd  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x02d2  */
+    /* JADX WARN: Removed duplicated region for block: B:39:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x02c3  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public it3(int i) {
+        super(i);
+        byte b;
+        Object obj;
+        this.a = 0;
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new ArrayList();
+        this.e = new ArrayList();
+        this.f = new HashMap();
+        this.h = new HashMap();
+        this.n = new HashMap();
+        this.r = new HashMap();
+        this.s = new SparseArray();
+        this.w = false;
+        this.x = new HashMap();
+        this.y = new ArrayList();
+        this.E = 0;
+        this.G = new ro6();
+        this.H = new ArrayList();
+        this.I = new ArrayList();
+        this.J = new SparseArray();
+        this.T = new p1(this, (byte) 27);
+        SharedPreferences sharedPreferences = ij7.s1(this.currentAccount).a4;
+        ht3 ht3Var = new ht3(sharedPreferences.getString("preset0", "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0"), "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0");
+        this.K = ht3Var;
+        ht3Var.e = false;
+        this.L = new ht3(sharedPreferences.getString("preset1", "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1");
+        this.M = new ht3(sharedPreferences.getString("preset2", "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1");
+        boolean contains = sharedPreferences.contains("newConfig");
+        if (contains || !getUserConfig().o()) {
+            this.N = new ht3(sharedPreferences.getString("mobilePreset", "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_10485760_1048576_524288_1_1_1_0_100_1");
+            this.O = new ht3(sharedPreferences.getString("wifiPreset", "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1"), "13_13_13_13_1048576_15728640_3145728_524288_1_1_1_0_100_1");
+            this.P = new ht3(sharedPreferences.getString("roamingPreset", "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0"), "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0");
+            this.Q = sharedPreferences.getInt("currentMobilePreset", 3);
+            this.R = sharedPreferences.getInt("currentWifiPreset", 3);
+            this.S = sharedPreferences.getInt("currentRoamingPreset", 3);
+            if (!contains) {
+                b = 1;
+                sharedPreferences.edit().putBoolean("newConfig", true).commit();
+                bm.f3(new et3(this, b));
+                uk ukVar = new uk(this, (byte) 4);
+                IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+                if (Build.VERSION.SDK_INT < 33) {
+                    a.b.registerReceiver(ukVar, intentFilter, 4);
+                } else {
+                    a.b.registerReceiver(ukVar, intentFilter);
                 }
-                pointF.x = nativeByteBuffer.readFloat(true);
-                xt6Var.r.y = nativeByteBuffer.readFloat(true);
+                if (getUserConfig().o()) {
+                    return;
+                }
+                g();
+                return;
             }
-            xt6Var.s = nativeByteBuffer.readFloat(true);
-            xt6Var.t = nativeByteBuffer.readFloat(true);
-        }
-        if (nativeByteBuffer.remaining() >= 4) {
-            this.F = nativeByteBuffer.readInt32(true);
-        }
-        if (nativeByteBuffer.remaining() > 0) {
-            if (nativeByteBuffer.readInt32(true) != 481674261) {
-                ul4.i("Vector magic in StoryDraft parse error (5)");
-                throw null;
+        } else {
+            int[] iArr = new int[4];
+            int[] iArr2 = new int[4];
+            int[] iArr3 = new int[4];
+            long[] jArr = new long[7];
+            long[] jArr2 = new long[7];
+            long[] jArr3 = new long[7];
+            int i2 = 0;
+            for (int i3 = 4; i2 < i3; i3 = 4) {
+                int i4 = i2;
+                StringBuilder sb = new StringBuilder("mobileDataDownloadMask");
+                Object obj2 = "";
+                if (i4 == 0) {
+                    obj = "";
+                } else {
+                    obj = "";
+                    obj2 = Integer.valueOf(i4);
+                }
+                sb.append(obj2);
+                String sb2 = sb.toString();
+                if (i4 == 0 || sharedPreferences.contains(sb2)) {
+                    iArr[i4] = sharedPreferences.getInt(sb2, 13);
+                    StringBuilder sb3 = new StringBuilder("wifiDownloadMask");
+                    sb3.append(i4 == 0 ? obj : Integer.valueOf(i4));
+                    iArr2[i4] = sharedPreferences.getInt(sb3.toString(), 13);
+                    StringBuilder sb4 = new StringBuilder("roamingDownloadMask");
+                    sb4.append(i4 == 0 ? obj : Integer.valueOf(i4));
+                    iArr3[i4] = sharedPreferences.getInt(sb4.toString(), 1);
+                } else {
+                    iArr[i4] = iArr[0];
+                    iArr2[i4] = iArr2[0];
+                    iArr3[i4] = iArr3[0];
+                }
+                i2 = i4 + 1;
             }
-            nativeByteBuffer.readInt32(true);
+            jArr[2] = sharedPreferences.getLong("mobileMaxDownloadSize2", this.L.b[1]);
+            jArr[3] = sharedPreferences.getLong("mobileMaxDownloadSize3", this.L.b[2]);
+            jArr2[2] = sharedPreferences.getLong("wifiMaxDownloadSize2", this.M.b[1]);
+            jArr2[3] = sharedPreferences.getLong("wifiMaxDownloadSize3", this.M.b[2]);
+            jArr3[2] = sharedPreferences.getLong("roamingMaxDownloadSize2", this.K.b[1]);
+            jArr3[3] = sharedPreferences.getLong("roamingMaxDownloadSize3", this.K.b[2]);
+            boolean z = sharedPreferences.getBoolean("globalAutodownloadEnabled", true);
+            ht3 ht3Var2 = new ht3(iArr, this.L.b[0], jArr[2], jArr[3], true, true, z, false, 100, false);
+            this.N = ht3Var2;
+            ht3 ht3Var3 = new ht3(iArr2, this.M.b[0], jArr2[2], jArr2[3], true, true, z, false, 100, true);
+            this.O = ht3Var3;
+            ht3 ht3Var4 = new ht3(iArr3, this.K.b[0], jArr3[2], jArr3[3], false, false, z, true, 50, true);
+            this.P = ht3Var4;
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            edit.putBoolean("newConfig", true);
+            edit.putString("mobilePreset", ht3Var2.toString());
+            edit.putString("wifiPreset", ht3Var3.toString());
+            edit.putString("roamingPreset", ht3Var4.toString());
+            this.Q = 3;
+            edit.putInt("currentMobilePreset", 3);
+            this.R = 3;
+            edit.putInt("currentWifiPreset", 3);
+            this.S = 3;
+            edit.putInt("currentRoamingPreset", 3);
+            edit.commit();
         }
-        if (nativeByteBuffer.remaining() > 0) {
-            this.G = nativeByteBuffer.readBool(true);
-            this.H = nativeByteBuffer.readInt32(true);
-            this.I = nativeByteBuffer.readInt64(true);
-            this.L = nativeByteBuffer.readInt64(true);
-            this.K = nativeByteBuffer.readInt64(true);
-            this.J = nativeByteBuffer.readInt64(true);
+        b = 1;
+        bm.f3(new et3(this, b));
+        uk ukVar2 = new uk(this, (byte) 4);
+        IntentFilter intentFilter2 = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
+        if (Build.VERSION.SDK_INT < 33) {
         }
-        if (nativeByteBuffer.remaining() > 0) {
-            String readString6 = nativeByteBuffer.readString(true);
-            this.z = readString6;
-            if (readString6 != null && readString6.length() == 0) {
-                this.z = null;
+        if (getUserConfig().o()) {
+        }
+    }
+
+    public static it3 q(int i) {
+        it3 it3Var;
+        it3 it3Var2 = U[i];
+        if (it3Var2 != null) {
+            return it3Var2;
+        }
+        synchronized (it3.class) {
+            it3Var = U[i];
+            if (it3Var == null) {
+                it3[] it3VarArr = U;
+                it3 it3Var3 = new it3(i);
+                it3VarArr[i] = it3Var3;
+                it3Var = it3Var3;
             }
         }
-        if (nativeByteBuffer.remaining() > 0) {
-            this.M = nativeByteBuffer.readBool(true);
-            int readInt327 = nativeByteBuffer.readInt32(true);
-            if (readInt327 == 1450380236) {
-                this.N = null;
-            } else {
-                this.N = TLRPC.TL_error.TLdeserialize(nativeByteBuffer, readInt327, true);
-            }
-            this.d = nativeByteBuffer.readString(true);
+        return it3Var;
+    }
+
+    public static float r(long[] jArr) {
+        if (jArr.length < 2) {
+            return 0.0f;
         }
-        if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == -1739392570) {
-            this.O = nativeByteBuffer.readString(true);
-            if (nativeByteBuffer.readInt32(true) == -1222740358) {
-                this.Q = nativeByteBuffer.readString(true);
-            }
-            if (nativeByteBuffer.readInt32(true) == -1222740358) {
-                this.R = nativeByteBuffer.readString(true);
-            }
-            this.S = nativeByteBuffer.readInt64(true);
-            this.T = nativeByteBuffer.readInt64(true);
-            this.U = nativeByteBuffer.readFloat(true);
-            this.V = nativeByteBuffer.readFloat(true);
-            this.W = nativeByteBuffer.readFloat(true);
+        long j = jArr[1];
+        if (j != 0) {
+            return Math.min(1.0f, jArr[0] / j);
         }
-        if (nativeByteBuffer.remaining() > 0) {
-            this.f0 = TLRPC.InputPeer.TLdeserialize(nativeByteBuffer, nativeByteBuffer.readInt32(true), true);
+        return 0.0f;
+    }
+
+    public static int x(int i) {
+        if (i == 1) {
+            return 0;
         }
-        if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 1137015880) {
-            this.X = nativeByteBuffer.readString(true);
-            this.Z = nativeByteBuffer.readInt64(true);
-            this.a0 = nativeByteBuffer.readInt64(true);
-            this.b0 = nativeByteBuffer.readFloat(true);
-            this.c0 = nativeByteBuffer.readFloat(true);
-            this.d0 = nativeByteBuffer.readFloat(true);
+        if (i == 2) {
+            return 2;
         }
-        if (nativeByteBuffer.remaining() > 0) {
-            this.e0 = nativeByteBuffer.readFloat(true);
+        if (i == 4) {
+            return 1;
         }
-        if (nativeByteBuffer.remaining() > 0) {
-            this.g0 = nativeByteBuffer.readInt64(true);
-            this.h0 = nativeByteBuffer.readString(true);
-            int readInt328 = nativeByteBuffer.readInt32(true);
-            if (readInt328 != 1450380236) {
-                this.i0 = TLRPC.InputMedia.TLdeserialize(nativeByteBuffer, readInt328, true);
-            }
-        }
-        if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == -559038737) {
-            this.j0 = new an2(nativeByteBuffer.readString(true));
-            this.k0 = new ArrayList();
-            for (int i6 = 0; i6 < this.j0.e.size(); i6++) {
-                vmc vmcVar = new vmc();
-                vmcVar.readParams(nativeByteBuffer, true);
-                vmcVar.r = (zm2) this.j0.e.get(i6);
-                this.k0.add(vmcVar);
-            }
-        }
-        if (nativeByteBuffer.remaining() > 0 && nativeByteBuffer.readInt32(true) == 1151577037) {
-            nt6 nt6Var = new nt6();
-            this.o = nt6Var;
-            nt6Var.readParams(nativeByteBuffer, true);
-        }
-        if (nativeByteBuffer.remaining() <= 0 || (readInt32 = nativeByteBuffer.readInt32(true)) != 448771445) {
+        return i == 8 ? 2 : 0;
+    }
+
+    public final void a(String str, xa7 xa7Var, gt3 gt3Var) {
+        if (this.w) {
+            this.x.put(str, gt3Var);
             return;
         }
-        this.P = TLRPC.InputDocument.TLdeserialize(nativeByteBuffer, readInt32, true);
-    }
-
-    public final kgb a() {
-        kgb kgbVar = new kgb();
-        kgbVar.b = this.a;
-        kgbVar.c = true;
-        kgbVar.d = this.b;
-        String str = this.c;
-        if (!TextUtils.isEmpty(str)) {
-            kgbVar.O0 = new File(str);
-        }
-        String str2 = this.d;
-        if (!TextUtils.isEmpty(str2)) {
-            kgbVar.N0 = new File(str2);
-        }
-        kgbVar.K = this.e;
-        String str3 = this.f;
-        if (str3 != null) {
-            kgbVar.L = new File(str3);
-        }
-        kgbVar.M = this.g;
-        kgbVar.Y = this.h;
-        long j = this.r;
-        kgbVar.h0 = j;
-        if (j > 0) {
-            float f = j;
-            kgbVar.Z = this.i / f;
-            kgbVar.a0 = this.j / f;
-        } else {
-            kgbVar.Z = 0.0f;
-            kgbVar.a0 = 1.0f;
-        }
-        kgbVar.Q = this.k;
-        kgbVar.R = this.l;
-        kgbVar.k0 = this.m;
-        kgbVar.l0 = this.n;
-        kgbVar.m0 = this.o;
-        kgbVar.i0 = this.p;
-        kgbVar.j0 = this.q;
-        kgbVar.n0.setValues(this.s);
-        kgbVar.A0 = this.t;
-        kgbVar.B0 = this.u;
-        ArrayList arrayList = null;
-        String str4 = this.v;
-        int i = 0;
-        if (str4 != null) {
-            SpannableString spannableString = new SpannableString(str4);
-            if (jwb.o2 == null) {
-                jwb.P();
-            }
-            CharSequence m = ay3.m(spannableString, jwb.o2.getFontMetricsInt(), true, null, 0);
-            ca7.b(m, this.w, true, false, true, false, 0);
-            kgbVar.C0 = ca7.D5(m, this.w, jwb.o2.getFontMetricsInt(), false);
-        } else {
-            kgbVar.C0 = "";
-        }
-        ArrayList arrayList2 = kgbVar.F0;
-        arrayList2.clear();
-        arrayList2.addAll(this.x);
-        String str5 = this.y;
-        if (str5 != null) {
-            kgbVar.P0 = new File(str5);
-        }
-        String str6 = this.z;
-        if (str6 != null) {
-            kgbVar.R0 = new File(str6);
-        }
-        kgbVar.S0 = this.A;
-        kgbVar.T0 = this.B;
-        kgbVar.U0 = this.C;
-        String str7 = this.D;
-        if (str7 != null) {
-            kgbVar.Z0 = new File(str7);
-        }
-        kgbVar.a1 = this.E;
-        kgbVar.I0 = this.F;
-        kgbVar.g = this.G;
-        kgbVar.f = this.H;
-        kgbVar.e = this.I;
-        kgbVar.J = this.L;
-        kgbVar.I = this.K;
-        kgbVar.H = this.J;
-        kgbVar.w = this.M;
-        kgbVar.x = this.N;
-        kgbVar.y = this.O;
-        kgbVar.z = this.P;
-        kgbVar.A = this.Q;
-        kgbVar.B = this.R;
-        kgbVar.C = this.S;
-        kgbVar.D = this.T;
-        kgbVar.E = this.U;
-        kgbVar.F = this.V;
-        kgbVar.G = this.W;
-        String str8 = this.X;
-        if (str8 != null) {
-            kgbVar.o0 = new File(str8);
-        }
-        kgbVar.p0 = this.Y;
-        kgbVar.q0 = this.Z;
-        kgbVar.r0 = this.a0;
-        kgbVar.s0 = this.b0;
-        kgbVar.t0 = this.c0;
-        kgbVar.u0 = this.d0;
-        kgbVar.P = this.e0;
-        kgbVar.v0 = this.f0;
-        kgbVar.J0 = this.g0;
-        kgbVar.K0 = this.h0;
-        kgbVar.L0 = this.i0;
-        kgbVar.S = this.j0;
-        int i2 = vmc.C;
-        ArrayList arrayList3 = this.k0;
-        if (arrayList3 != null) {
+        v(gt3Var);
+        HashMap hashMap = this.n;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
             arrayList = new ArrayList();
-            int size = arrayList3.size();
-            while (i < size) {
-                Object obj = arrayList3.get(i);
-                i++;
-                vmc vmcVar = (vmc) obj;
-                kgb kgbVar2 = new kgb();
-                kgbVar2.K = vmcVar.b;
-                kgbVar2.Y = vmcVar.c;
-                kgbVar2.L = new File(vmcVar.d);
-                kgbVar2.P = vmcVar.e;
-                kgbVar2.U = vmcVar.i;
-                kgbVar2.X = vmcVar.f;
-                kgbVar2.V = vmcVar.j;
-                kgbVar2.W = vmcVar.k;
-                kgbVar2.k0 = vmcVar.l;
-                kgbVar2.l0 = vmcVar.m;
-                kgbVar2.h0 = vmcVar.o;
-                arrayList.add(kgbVar2);
-            }
+            hashMap.put(str, arrayList);
         }
-        kgbVar.T = arrayList;
-        return kgbVar;
+        arrayList.add(new WeakReference(gt3Var));
+        if (xa7Var != null) {
+            HashMap hashMap2 = this.r;
+            ArrayList arrayList2 = (ArrayList) hashMap2.get(str);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap2.put(str, arrayList2);
+            }
+            arrayList2.add(xa7Var);
+        }
+        this.s.put(gt3Var.getObserverTag(), str);
     }
 
-    public final void b(NativeByteBuffer nativeByteBuffer) {
-        ArrayList arrayList;
-        nativeByteBuffer.writeInt32(-1318387531);
-        nativeByteBuffer.writeInt64(this.b);
-        nativeByteBuffer.writeString(this.c);
-        nativeByteBuffer.writeBool(this.e);
-        nativeByteBuffer.writeString(this.f);
-        nativeByteBuffer.writeBool(this.g);
-        nativeByteBuffer.writeBool(this.h);
-        nativeByteBuffer.writeInt64(this.i);
-        nativeByteBuffer.writeInt64(this.j);
-        nativeByteBuffer.writeInt32(this.k);
-        nativeByteBuffer.writeInt32(this.l);
-        nativeByteBuffer.writeInt32(this.m);
-        nativeByteBuffer.writeInt32(this.n);
-        nativeByteBuffer.writeInt32(this.p);
-        nativeByteBuffer.writeInt32(this.q);
-        nativeByteBuffer.writeInt64(this.r);
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0067, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r5.user_id)) != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x0088, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r14.from_id.user_id)) != false) goto L54;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x00c5, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r14.from_id.user_id)) != false) goto L54;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00d4  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00fe  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x011d  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0132  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x010c  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x00df  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(TLRPC.Message message) {
+        int i;
+        char c;
+        int e;
+        ht3 n;
+        if (message == null || (message.media instanceof TLRPC.TL_messageMediaStory)) {
+            return f() ? 2 : 0;
+        }
+        boolean N4 = xa7.N4(message);
+        if (N4 || xa7.v3(message) || xa7.k4(message) || (xa7.o1(message) instanceof TLRPC.TL_messageMediaGame)) {
+            i = 4;
+        } else if (xa7.T4(message)) {
+            i = 2;
+        } else {
+            if (!xa7.T3(message) && !xa7.x4(message) && !xa7.N2(message)) {
+                if (xa7.G0(message) != null) {
+                    i = 8;
+                }
+            }
+            i = 1;
+        }
+        TLRPC.Peer peer = message.peer_id;
+        if (peer != null) {
+            if (peer.user_id == 0) {
+                if (peer.chat_id != 0) {
+                    if (message.from_id instanceof TLRPC.TL_peerUser) {
+                    }
+                    c = 2;
+                } else {
+                    TLRPC.Chat M0 = peer.channel_id != 0 ? getMessagesController().M0(Long.valueOf(message.peer_id.channel_id)) : null;
+                    if (bf2.T(M0) && M0.megagroup) {
+                        if (message.from_id instanceof TLRPC.TL_peerUser) {
+                        }
+                        c = 2;
+                    } else {
+                        c = 3;
+                    }
+                }
+                e = a.e();
+                if (e == 1) {
+                    if (this.O.g) {
+                        n = p();
+                        int i2 = n.a[c];
+                        long[] jArr = n.b;
+                        long max = i == 2 ? Math.max(524288L, jArr[x(i)]) : jArr[x(i)];
+                        long q1 = xa7.q1(xa7.o1(message));
+                        if (N4 || !n.c || q1 <= max || max <= 2097152) {
+                            if ((i != 1 || (q1 != 0 && q1 <= max)) && (i == 2 || (i2 & i) != 0)) {
+                                return 1;
+                            }
+                        } else if ((i2 & i) != 0) {
+                        }
+                    }
+                }
+                if (e == 2) {
+                    if (this.P.g) {
+                        n = o();
+                        int i22 = n.a[c];
+                        long[] jArr2 = n.b;
+                        if (i == 2) {
+                        }
+                        long q12 = xa7.q1(xa7.o1(message));
+                        if (N4) {
+                        }
+                        if (i != 1) {
+                        }
+                        return 1;
+                    }
+                }
+                if (this.N.g) {
+                    n = n();
+                    int i222 = n.a[c];
+                    long[] jArr22 = n.b;
+                    if (i == 2) {
+                    }
+                    long q122 = xa7.q1(xa7.o1(message));
+                    if (N4) {
+                    }
+                    if (i != 1) {
+                    }
+                    return 1;
+                }
+            }
+            c = 0;
+            e = a.e();
+            if (e == 1) {
+            }
+        }
+        c = 1;
+        e = a.e();
+        if (e == 1) {
+        }
+    }
+
+    public final boolean c(int i, long j) {
+        ht3 n;
+        int e = a.e();
+        if (e == 1) {
+            if (!this.O.g) {
+                return false;
+            }
+            n = p();
+        } else if (e == 2) {
+            if (!this.P.g) {
+                return false;
+            }
+            n = o();
+        } else {
+            if (!this.N.g) {
+                return false;
+            }
+            n = n();
+        }
+        int i2 = n.a[1];
+        long j2 = n.b[x(i)];
+        if (i == 1 || (j != 0 && j <= j2)) {
+            return i == 2 || (i2 & i) != 0;
+        }
+        return false;
+    }
+
+    public final boolean d(xa7 xa7Var) {
+        TL_stories.StoryItem storyItem;
+        TLRPC.MessageMedia messageMedia;
+        if (xa7Var.D == 23) {
+            boolean z = doa.a;
+            return (!we6.e(1024) || (storyItem = ((TLRPC.TL_messageMediaStory) xa7.n1(xa7Var)).storyItem) == null || (messageMedia = storyItem.media) == null || messageMedia.document == null || !storyItem.isPublic) ? false : true;
+        }
+        if (xa7Var.a1 != null) {
+            return true;
+        }
+        return !xa7Var.z3() && e(xa7Var) == 1;
+    }
+
+    @Override // kv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        ro6 ro6Var = this.G;
+        int i3 = ov7.b2;
+        SparseArray sparseArray = this.s;
+        HashMap hashMap = this.n;
+        if (i == i3 || i == ov7.U1) {
+            String str = (String) objArr[0];
+            Integer num = (Integer) objArr[1];
+            this.w = true;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList != null) {
+                int size = arrayList.size();
+                for (int i4 = 0; i4 < size; i4++) {
+                    WeakReference weakReference = (WeakReference) arrayList.get(i4);
+                    if (weakReference.get() != null) {
+                        ((gt3) weakReference.get()).C(num.intValue() == 1);
+                        if (num.intValue() != 1) {
+                            sparseArray.remove(((gt3) weakReference.get()).getObserverTag());
+                        }
+                    }
+                }
+                if (num.intValue() != 1) {
+                    hashMap.remove(str);
+                }
+            }
+            this.w = false;
+            u();
+            h(num.intValue(), str);
+            return;
+        }
+        if (i == ov7.a2 || i == ov7.T1) {
+            this.w = true;
+            String str2 = (String) objArr[0];
+            HashMap hashMap2 = this.r;
+            ArrayList arrayList2 = (ArrayList) hashMap2.get(str2);
+            if (arrayList2 != null) {
+                int size2 = arrayList2.size();
+                for (int i5 = 0; i5 < size2; i5++) {
+                    ((xa7) arrayList2.get(i5)).z0 = true;
+                }
+                hashMap2.remove(str2);
+            }
+            ArrayList arrayList3 = (ArrayList) hashMap.get(str2);
+            if (arrayList3 != null) {
+                int size3 = arrayList3.size();
+                for (int i6 = 0; i6 < size3; i6++) {
+                    WeakReference weakReference2 = (WeakReference) arrayList3.get(i6);
+                    if (weakReference2.get() != null) {
+                        ((gt3) weakReference2.get()).O(str2);
+                        sparseArray.remove(((gt3) weakReference2.get()).getObserverTag());
+                    }
+                }
+                hashMap.remove(str2);
+            }
+            this.w = false;
+            u();
+            h(0, str2);
+            return;
+        }
+        if (i == ov7.Z1) {
+            this.w = true;
+            ArrayList arrayList4 = (ArrayList) hashMap.get((String) objArr[0]);
+            if (arrayList4 != null) {
+                Long l = (Long) objArr[1];
+                Long l2 = (Long) objArr[2];
+                int size4 = arrayList4.size();
+                for (int i7 = 0; i7 < size4; i7++) {
+                    WeakReference weakReference3 = (WeakReference) arrayList4.get(i7);
+                    if (weakReference3.get() != null) {
+                        ((gt3) weakReference3.get()).i(l.longValue(), l2.longValue());
+                    }
+                }
+            }
+            this.w = false;
+            u();
+            return;
+        }
+        if (i == ov7.Y1) {
+            this.w = true;
+            String str3 = (String) objArr[0];
+            ArrayList arrayList5 = (ArrayList) hashMap.get(str3);
+            if (arrayList5 != null) {
+                Long l3 = (Long) objArr[1];
+                Long l4 = (Long) objArr[2];
+                Boolean bool = (Boolean) objArr[3];
+                int size5 = arrayList5.size();
+                for (int i8 = 0; i8 < size5; i8++) {
+                    WeakReference weakReference4 = (WeakReference) arrayList5.get(i8);
+                    if (weakReference4.get() != null) {
+                        gt3 gt3Var = (gt3) weakReference4.get();
+                        long longValue = l3.longValue();
+                        long longValue2 = l4.longValue();
+                        bool.getClass();
+                        gt3Var.m(longValue, longValue2);
+                    }
+                }
+            }
+            this.w = false;
+            u();
+            try {
+                ArrayList arrayList6 = (ArrayList) getSendMessagesHelper().a.get(str3);
+                if (arrayList6 != null) {
+                    for (int i9 = 0; i9 < arrayList6.size(); i9++) {
+                        zfa zfaVar = (zfa) arrayList6.get(i9);
+                        if (zfaVar.n == null) {
+                            long j = zfaVar.a;
+                            Long l5 = (Long) ro6Var.f(j);
+                            if (zfaVar.e != 4) {
+                                zfaVar.m.F0();
+                                if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
+                                    if (zfaVar.m.i4()) {
+                                        getMessagesController().Q4(8, 0, j, 0L, null);
+                                    } else if (xa7.N4(zfaVar.m.k)) {
+                                        getMessagesController().Q4(5, 0, j, 0L, null);
+                                    } else if (xa7.T4(zfaVar.m.k)) {
+                                        getMessagesController().Q4(9, 0, j, 0L, null);
+                                    } else if (zfaVar.m.F0() != null) {
+                                        getMessagesController().Q4(3, 0, j, 0L, null);
+                                    } else if (zfaVar.g != null) {
+                                        getMessagesController().Q4(4, 0, j, 0L, null);
+                                    }
+                                    ro6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                }
+                            } else if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
+                                xa7 xa7Var = (xa7) zfaVar.E.get(str3 + "_i");
+                                if (xa7Var != null) {
+                                    if (xa7.N4(xa7Var.k)) {
+                                        getMessagesController().Q4(5, 0, j, 0L, null);
+                                    } else if (xa7Var.F0() != null) {
+                                        getMessagesController().Q4(3, 0, j, 0L, null);
+                                    }
+                                    ro6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                }
+                                getMessagesController().Q4(4, 0, j, 0L, null);
+                                ro6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0073, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r6.user_id)) != false) goto L59;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:75:0x0094, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r1.from_id.user_id)) != false) goto L59;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:87:0x00d1, code lost:
+    
+        if (getContactsController().g0.containsKey(java.lang.Long.valueOf(r1.from_id.user_id)) != false) goto L59;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:31:0x00e0  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x010a  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0123  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x013b  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x0150  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0128  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x00eb  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int e(xa7 xa7Var) {
+        TLRPC.Message message;
+        int i;
+        char c;
+        int e;
+        ht3 n;
+        lpc lpcVar;
+        long q1;
+        if (xa7Var != null && (message = xa7Var.k) != null) {
+            if (!(message.media instanceof TLRPC.TL_messageMediaStory)) {
+                boolean N4 = xa7.N4(message);
+                if (N4 || xa7.v3(message) || xa7.k4(message) || (xa7.o1(message) instanceof TLRPC.TL_messageMediaGame)) {
+                    i = 4;
+                } else if (xa7.T4(message)) {
+                    i = 2;
+                } else if (xa7.T3(message) || xa7.x4(message) || xa7.N2(message)) {
+                    i = 1;
+                } else if (xa7.G0(message) != null) {
+                    i = 8;
+                }
+                TLRPC.Peer peer = message.peer_id;
+                if (peer != null) {
+                    if (peer.user_id == 0) {
+                        if (peer.chat_id != 0) {
+                            if (message.from_id instanceof TLRPC.TL_peerUser) {
+                            }
+                            c = 2;
+                        } else {
+                            TLRPC.Chat M0 = peer.channel_id != 0 ? getMessagesController().M0(Long.valueOf(message.peer_id.channel_id)) : null;
+                            if (bf2.T(M0) && M0.megagroup) {
+                                if (message.from_id instanceof TLRPC.TL_peerUser) {
+                                }
+                                c = 2;
+                            } else {
+                                c = 3;
+                            }
+                        }
+                        e = a.e();
+                        if (e == 1) {
+                            if (this.O.g) {
+                                n = p();
+                                int i2 = n.a[c];
+                                long[] jArr = n.b;
+                                long max = i == 2 ? Math.max(524288L, jArr[x(i)]) : jArr[x(i)];
+                                lpcVar = xa7Var.h3;
+                                if (lpcVar != null) {
+                                    q1 = lpcVar.g.size;
+                                } else {
+                                    lpc lpcVar2 = xa7Var.i3;
+                                    q1 = lpcVar2 != null ? lpcVar2.g.size : xa7.q1(xa7.o1(message));
+                                }
+                                if (N4 || !n.c || q1 <= max || max <= 2097152) {
+                                    if ((i != 1 || (q1 != 0 && q1 <= max)) && (i == 2 || (i2 & i) != 0)) {
+                                        return 1;
+                                    }
+                                } else if ((i2 & i) != 0) {
+                                }
+                            }
+                        } else if (e == 2) {
+                            if (this.P.g) {
+                                n = o();
+                                int i22 = n.a[c];
+                                long[] jArr2 = n.b;
+                                if (i == 2) {
+                                }
+                                lpcVar = xa7Var.h3;
+                                if (lpcVar != null) {
+                                }
+                                if (N4) {
+                                }
+                                if (i != 1) {
+                                }
+                                return 1;
+                            }
+                        } else if (this.N.g) {
+                            n = n();
+                            int i222 = n.a[c];
+                            long[] jArr22 = n.b;
+                            if (i == 2) {
+                            }
+                            lpcVar = xa7Var.h3;
+                            if (lpcVar != null) {
+                            }
+                            if (N4) {
+                            }
+                            if (i != 1) {
+                            }
+                            return 1;
+                        }
+                        return 2;
+                    }
+                    c = 0;
+                    e = a.e();
+                    if (e == 1) {
+                    }
+                    return 2;
+                }
+                c = 1;
+                e = a.e();
+                if (e == 1) {
+                }
+                return 2;
+            }
+            if (f()) {
+                return 2;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean f() {
+        ht3 n;
+        int e = a.e();
+        if (e == 1) {
+            if (!this.O.g) {
+                return false;
+            }
+            n = p();
+        } else if (e == 2) {
+            if (!this.P.g) {
+                return false;
+            }
+            n = o();
+        } else {
+            if (!this.N.g) {
+                return false;
+            }
+            n = n();
+        }
+        return n.e;
+    }
+
+    public final void g() {
+        int i;
+        int m = m();
+        if (m != this.a) {
+            this.a = m;
+            int i2 = m & 1;
+            ArrayList arrayList = this.b;
+            if (i2 == 0) {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    jt3 jt3Var = (jt3) arrayList.get(i3);
+                    TLObject tLObject = jt3Var.a;
+                    if (tLObject instanceof TLRPC.Photo) {
+                        getFileLoader().f(uf4.x(((TLRPC.Photo) tLObject).sizes, bm.a1(false), false, null, false));
+                    } else if (tLObject instanceof TLRPC.Document) {
+                        getFileLoader().g((TLRPC.Document) jt3Var.a);
+                    }
+                }
+                arrayList.clear();
+            } else if (arrayList.isEmpty()) {
+                t(1);
+            }
+            int i4 = m & 2;
+            ArrayList arrayList2 = this.c;
+            if (i4 == 0) {
+                for (int i5 = 0; i5 < arrayList2.size(); i5++) {
+                    getFileLoader().g((TLRPC.Document) ((jt3) arrayList2.get(i5)).a);
+                }
+                arrayList2.clear();
+            } else if (arrayList2.isEmpty()) {
+                t(2);
+            }
+            int i6 = m & 8;
+            ArrayList arrayList3 = this.d;
+            if (i6 == 0) {
+                for (int i7 = 0; i7 < arrayList3.size(); i7++) {
+                    getFileLoader().g((TLRPC.Document) ((jt3) arrayList3.get(i7)).a);
+                }
+                arrayList3.clear();
+            } else if (arrayList3.isEmpty()) {
+                t(8);
+            }
+            int i8 = m & 4;
+            ArrayList arrayList4 = this.e;
+            if (i8 == 0) {
+                for (int i9 = 0; i9 < arrayList4.size(); i9++) {
+                    getFileLoader().g((TLRPC.Document) ((jt3) arrayList4.get(i9)).a);
+                }
+                arrayList4.clear();
+            } else if (arrayList4.isEmpty()) {
+                t(4);
+            }
+            if (this.N.g || this.P.g || this.O.g) {
+                i = 0;
+                for (int i10 = 0; i10 < 4; i10++) {
+                    if ((n().a[i10] & 1) != 0 || (p().a[i10] & 1) != 0 || (o().a[i10] & 1) != 0) {
+                        i |= 1;
+                    }
+                    if ((n().a[i10] & 2) != 0 || (p().a[i10] & 2) != 0 || (o().a[i10] & 2) != 0) {
+                        i |= 2;
+                    }
+                    if ((n().a[i10] & 4) != 0 || (p().a[i10] & 4) != 0 || (o().a[i10] & 4) != 0) {
+                        i |= 4;
+                    }
+                    if ((n().a[i10] & 8) != 0 || (p().a[i10] & 8) != 0 || (o().a[i10] & 8) != 0) {
+                        i |= 8;
+                    }
+                }
+            } else {
+                i = 0;
+            }
+            if (i == 0) {
+                getMessagesStorage().s(0);
+                return;
+            }
+            if ((i & 1) == 0) {
+                getMessagesStorage().s(1);
+            }
+            if ((i & 2) == 0) {
+                getMessagesStorage().s(2);
+            }
+            if ((i & 4) == 0) {
+                getMessagesStorage().s(4);
+            }
+            if ((i & 8) == 0) {
+                getMessagesStorage().s(8);
+            }
+        }
+    }
+
+    public final void h(int i, String str) {
+        HashMap hashMap = this.f;
+        jt3 jt3Var = (jt3) hashMap.get(str);
+        if (jt3Var != null) {
+            hashMap.remove(str);
+            this.h.remove(new Pair(Long.valueOf(jt3Var.c), Integer.valueOf(jt3Var.b)));
+            if (i == 0 || i == 2) {
+                wl7 messagesStorage = getMessagesStorage();
+                long j = jt3Var.c;
+                messagesStorage.a.b(new bk7(messagesStorage, jt3Var.b, j, (byte) 6));
+            }
+            int i2 = jt3Var.b;
+            if (i2 == 1) {
+                ArrayList arrayList = this.b;
+                arrayList.remove(jt3Var);
+                if (arrayList.isEmpty()) {
+                    t(1);
+                    return;
+                }
+                return;
+            }
+            if (i2 == 2) {
+                ArrayList arrayList2 = this.c;
+                arrayList2.remove(jt3Var);
+                if (arrayList2.isEmpty()) {
+                    t(2);
+                    return;
+                }
+                return;
+            }
+            if (i2 == 4) {
+                ArrayList arrayList3 = this.e;
+                arrayList3.remove(jt3Var);
+                if (arrayList3.isEmpty()) {
+                    t(4);
+                    return;
+                }
+                return;
+            }
+            if (i2 == 8) {
+                ArrayList arrayList4 = this.d;
+                arrayList4.remove(jt3Var);
+                if (arrayList4.isEmpty()) {
+                    t(8);
+                }
+            }
+        }
+    }
+
+    public final void i(int i, long j) {
+        SparseArray sparseArray = this.J;
+        xa7 xa7Var = (xa7) sparseArray.get(i);
+        if (xa7Var == null || xa7.B0(xa7Var.k) != j) {
+            return;
+        }
+        sparseArray.remove(i);
+        if (sparseArray.size() == 0) {
+            getNotificationCenter().k(ov7.g5, new Object[0]);
+        }
+    }
+
+    public final void j(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            int i2 = 0;
+            while (true) {
+                ArrayList arrayList2 = this.I;
+                if (i2 >= arrayList2.size()) {
+                    int i3 = 0;
+                    while (true) {
+                        ArrayList arrayList3 = this.H;
+                        if (i3 >= arrayList3.size()) {
+                            break;
+                        }
+                        if (((xa7) arrayList.get(i)).f1() == ((xa7) arrayList3.get(i3)).f1() && xa7.B0(((xa7) arrayList3.get(i3)).k) == xa7.B0(((xa7) arrayList.get(i)).k)) {
+                            arrayList3.remove(i3);
+                            break;
+                        }
+                        i3++;
+                    }
+                } else {
+                    if (((xa7) arrayList.get(i)).f1() == ((xa7) arrayList2.get(i2)).f1() && xa7.B0(((xa7) arrayList2.get(i2)).k) == xa7.B0(((xa7) arrayList.get(i)).k)) {
+                        arrayList2.remove(i2);
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            ((xa7) arrayList.get(i)).P = false;
+            uf4.H(this.currentAccount).Z(((xa7) arrayList.get(i)).F0(), arrayList.get(i), 0, 0);
+            uf4.H(this.currentAccount).g(((xa7) arrayList.get(i)).F0());
+        }
+        getNotificationCenter().k(ov7.g5, new Object[0]);
+        getMessagesStorage().a.b(new ch2(this, arrayList, (byte) 3));
+    }
+
+    public final int k() {
+        int i = this.E;
+        this.E = i + 1;
+        return i;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int l() {
+        int[] iArr;
+        int i;
+        int e = a.e();
+        if (e != 1) {
+            if (e == 2) {
+                if (this.P.g) {
+                    iArr = o().a;
+                    int i2 = 0;
+                    while (i < iArr.length) {
+                    }
+                    return i2;
+                }
+                return 0;
+            }
+            if (this.N.g) {
+                iArr = n().a;
+                int i22 = 0;
+                while (i < iArr.length) {
+                }
+                return i22;
+            }
+            return 0;
+        }
+        if (this.O.g) {
+            iArr = p().a;
+            int i222 = 0;
+            for (i = 0; i < iArr.length; i++) {
+                int i3 = iArr[i];
+                int i4 = (i3 & 1) != 0 ? 1 : 0;
+                if ((i3 & 2) != 0) {
+                    i4 |= 2;
+                }
+                if ((i3 & 4) != 0) {
+                    i4 |= 4;
+                }
+                if ((i3 & 8) != 0) {
+                    i4 |= 8;
+                }
+                i222 |= i4 << (i << 3);
+            }
+            return i222;
+        }
+        return 0;
+    }
+
+    public final int m() {
+        int e = a.e();
         int i = 0;
+        if (e == 1) {
+            if (this.O.g) {
+                int i2 = 0;
+                while (i < 4) {
+                    i2 |= p().a[i];
+                    i++;
+                }
+                return i2;
+            }
+        } else if (e == 2) {
+            if (this.P.g) {
+                int i3 = 0;
+                while (i < 4) {
+                    i3 |= o().a[i];
+                    i++;
+                }
+                return i3;
+            }
+        } else if (this.N.g) {
+            int i4 = 0;
+            while (i < 4) {
+                i4 |= n().a[i];
+                i++;
+            }
+            return i4;
+        }
+        return 0;
+    }
+
+    public final ht3 n() {
+        int i = this.Q;
+        return i == 0 ? this.K : i == 1 ? this.L : i == 2 ? this.M : this.N;
+    }
+
+    public final ht3 o() {
+        int i = this.S;
+        return i == 0 ? this.K : i == 1 ? this.L : i == 2 ? this.M : this.P;
+    }
+
+    public final ht3 p() {
+        int i = this.R;
+        return i == 0 ? this.K : i == 1 ? this.L : i == 2 ? this.M : this.O;
+    }
+
+    public final void s(boolean z) {
+        if (this.F) {
+            return;
+        }
+        if (z || Math.abs(System.currentTimeMillis() - getUserConfig().b0) >= 86400000) {
+            this.F = true;
+            getConnectionsManager().sendRequest(new TL_account.getAutoDownloadSettings(), new tf(this, (byte) 21));
+        }
+    }
+
+    public final void t(int i) {
+        int m = m();
+        byte b = 1;
+        if ((m & 1) != 0 && (i & 1) != 0 && this.b.isEmpty()) {
+            wl7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.b(new jl7(messagesStorage, b, b));
+        }
+        if ((m & 2) != 0 && (i & 2) != 0 && this.c.isEmpty()) {
+            wl7 messagesStorage2 = getMessagesStorage();
+            messagesStorage2.a.b(new jl7(messagesStorage2, 2, b));
+        }
+        if ((m & 4) != 0 && (i & 4) != 0 && this.e.isEmpty()) {
+            wl7 messagesStorage3 = getMessagesStorage();
+            messagesStorage3.a.b(new jl7(messagesStorage3, 4, b));
+        }
+        int i2 = 8;
+        if ((m & 8) == 0 || (i & 8) == 0 || !this.d.isEmpty()) {
+            return;
+        }
+        wl7 messagesStorage4 = getMessagesStorage();
+        messagesStorage4.a.b(new jl7(messagesStorage4, i2, b));
+    }
+
+    public final void u() {
+        HashMap hashMap = this.x;
+        for (Map.Entry entry : hashMap.entrySet()) {
+            a((String) entry.getKey(), null, (gt3) entry.getValue());
+        }
+        hashMap.clear();
+        ArrayList arrayList = this.y;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            v((gt3) obj);
+        }
+        arrayList.clear();
+    }
+
+    public final void v(gt3 gt3Var) {
+        if (this.w) {
+            this.y.add(gt3Var);
+            return;
+        }
+        int observerTag = gt3Var.getObserverTag();
+        SparseArray sparseArray = this.s;
+        String str = (String) sparseArray.get(observerTag);
+        if (str != null) {
+            HashMap hashMap = this.n;
+            ArrayList arrayList = (ArrayList) hashMap.get(str);
+            if (arrayList != null) {
+                int i = 0;
+                while (i < arrayList.size()) {
+                    WeakReference weakReference = (WeakReference) arrayList.get(i);
+                    if (weakReference.get() == null || weakReference.get() == gt3Var) {
+                        arrayList.remove(i);
+                        i--;
+                    }
+                    i++;
+                }
+                if (arrayList.isEmpty()) {
+                    hashMap.remove(str);
+                }
+            }
+            sparseArray.remove(gt3Var.getObserverTag());
+        }
+    }
+
+    public final void w(int i) {
+        ht3 o;
+        boolean z;
+        TL_account.saveAutoDownloadSettings saveautodownloadsettings = new TL_account.saveAutoDownloadSettings();
+        if (i == 0) {
+            o = n();
+            z = this.N.g;
+        } else if (i == 1) {
+            o = p();
+            z = this.O.g;
+        } else {
+            o = o();
+            z = this.P.g;
+        }
+        TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings = new TLRPC.TL_autoDownloadSettings();
+        saveautodownloadsettings.settings = tL_autoDownloadSettings;
+        boolean z2 = o.d;
+        long[] jArr = o.b;
+        tL_autoDownloadSettings.audio_preload_next = z2;
+        tL_autoDownloadSettings.video_preload_large = o.c;
+        tL_autoDownloadSettings.phonecalls_less_data = o.f;
+        tL_autoDownloadSettings.video_upload_maxbitrate = o.h;
+        tL_autoDownloadSettings.disabled = !z;
+        byte b = 0;
         int i2 = 0;
+        boolean z3 = false;
+        boolean z4 = false;
+        boolean z5 = false;
         while (true) {
-            float[] fArr = this.s;
-            if (i2 >= fArr.length) {
+            int[] iArr = o.a;
+            if (i2 >= iArr.length) {
                 break;
             }
-            nativeByteBuffer.writeFloat(fArr[i2]);
-            i2++;
-        }
-        nativeByteBuffer.writeInt32(this.t);
-        nativeByteBuffer.writeInt32(this.u);
-        nativeByteBuffer.writeString(this.v);
-        nativeByteBuffer.writeInt32(Vector.constructor);
-        ArrayList arrayList2 = this.w;
-        nativeByteBuffer.writeInt32(arrayList2 == null ? 0 : arrayList2.size());
-        if (arrayList2 != null) {
-            for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                ((TLRPC.MessageEntity) arrayList2.get(i3)).serializeToStream(nativeByteBuffer);
+            int i3 = iArr[i2];
+            if ((i3 & 1) != 0) {
+                z3 = true;
             }
-        }
-        nativeByteBuffer.writeInt32(Vector.constructor);
-        ArrayList arrayList3 = this.x;
-        nativeByteBuffer.writeInt32(arrayList3 == null ? 0 : arrayList3.size());
-        if (arrayList3 != null) {
-            for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                ((TLRPC.InputPrivacyRule) arrayList3.get(i4)).serializeToStream(nativeByteBuffer);
+            if ((i3 & 4) != 0) {
+                z4 = true;
             }
-        }
-        nativeByteBuffer.writeBool(false);
-        nativeByteBuffer.writeString(this.y);
-        nativeByteBuffer.writeInt64(this.A);
-        nativeByteBuffer.writeInt32(Vector.constructor);
-        ArrayList arrayList4 = this.B;
-        nativeByteBuffer.writeInt32(arrayList4 == null ? 0 : arrayList4.size());
-        if (arrayList4 != null) {
-            for (int i5 = 0; i5 < arrayList4.size(); i5++) {
-                ((umc) arrayList4.get(i5)).b(nativeByteBuffer, true);
+            if ((i3 & 8) != 0) {
+                z5 = true;
             }
-        }
-        nativeByteBuffer.writeInt32(Vector.constructor);
-        ArrayList arrayList5 = this.C;
-        nativeByteBuffer.writeInt32(arrayList5 == null ? 0 : arrayList5.size());
-        if (arrayList5 != null) {
-            for (int i6 = 0; i6 < arrayList5.size(); i6++) {
-                ((TLRPC.InputDocument) arrayList5.get(i6)).serializeToStream(nativeByteBuffer);
-            }
-        }
-        String str = this.D;
-        if (str == null) {
-            str = "";
-        }
-        nativeByteBuffer.writeString(str);
-        xt6 xt6Var = this.E;
-        if (xt6Var == null) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            nativeByteBuffer.writeInt32(-1318387530);
-            nativeByteBuffer.writeFloat(xt6Var.a);
-            nativeByteBuffer.writeFloat(xt6Var.b);
-            nativeByteBuffer.writeFloat(xt6Var.c);
-            nativeByteBuffer.writeFloat(xt6Var.d);
-            nativeByteBuffer.writeFloat(xt6Var.e);
-            nativeByteBuffer.writeFloat(xt6Var.f);
-            nativeByteBuffer.writeFloat(xt6Var.g);
-            nativeByteBuffer.writeInt32(xt6Var.h);
-            nativeByteBuffer.writeInt32(xt6Var.i);
-            nativeByteBuffer.writeFloat(xt6Var.j);
-            nativeByteBuffer.writeFloat(xt6Var.k);
-            nativeByteBuffer.writeFloat(xt6Var.l);
-            nativeByteBuffer.writeFloat(xt6Var.m);
-            nativeByteBuffer.writeInt32(xt6Var.n);
-            nativeByteBuffer.writeFloat(xt6Var.o);
-            ay4 ay4Var = xt6Var.p;
-            ((kg8) ay4Var.b).d(nativeByteBuffer);
-            ((kg8) ay4Var.c).d(nativeByteBuffer);
-            ((kg8) ay4Var.d).d(nativeByteBuffer);
-            ((kg8) ay4Var.e).d(nativeByteBuffer);
-            nativeByteBuffer.writeFloat(xt6Var.q);
-            if (xt6Var.r == null) {
-                nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
+            if (z3 && z4 && z5) {
+                break;
             } else {
-                nativeByteBuffer.writeInt32(-559038737);
-                nativeByteBuffer.writeFloat(xt6Var.r.x);
-                nativeByteBuffer.writeFloat(xt6Var.r.y);
-            }
-            nativeByteBuffer.writeFloat(xt6Var.s);
-            nativeByteBuffer.writeFloat(xt6Var.t);
-        }
-        nativeByteBuffer.writeInt32(this.F);
-        nativeByteBuffer.writeInt32(Vector.constructor);
-        nativeByteBuffer.writeInt32(0);
-        nativeByteBuffer.writeBool(this.G);
-        nativeByteBuffer.writeInt32(this.H);
-        nativeByteBuffer.writeInt64(this.I);
-        nativeByteBuffer.writeInt64(this.L);
-        nativeByteBuffer.writeInt64(this.K);
-        nativeByteBuffer.writeInt64(this.J);
-        nativeByteBuffer.writeString(this.z);
-        nativeByteBuffer.writeBool(this.M);
-        TLRPC.TL_error tL_error = this.N;
-        if (tL_error == null) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            tL_error.serializeToStream(nativeByteBuffer);
-        }
-        nativeByteBuffer.writeString(this.d);
-        String str2 = this.O;
-        if (str2 == null) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            nativeByteBuffer.writeInt32(TLRPC.TL_documentAttributeAudio.constructor);
-            nativeByteBuffer.writeString(str2);
-            String str3 = this.Q;
-            if (str3 == null) {
-                nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-            } else {
-                nativeByteBuffer.writeInt32(TLRPC.TL_jsonString.constructor);
-                nativeByteBuffer.writeString(str3);
-            }
-            String str4 = this.R;
-            if (str4 == null) {
-                nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-            } else {
-                nativeByteBuffer.writeInt32(TLRPC.TL_jsonString.constructor);
-                nativeByteBuffer.writeString(str4);
-            }
-            nativeByteBuffer.writeInt64(this.S);
-            nativeByteBuffer.writeInt64(this.T);
-            nativeByteBuffer.writeFloat(this.U);
-            nativeByteBuffer.writeFloat(this.V);
-            nativeByteBuffer.writeFloat(this.W);
-        }
-        TLRPC.InputPeer inputPeer = this.f0;
-        if (inputPeer != null) {
-            inputPeer.serializeToStream(nativeByteBuffer);
-        } else {
-            new TLRPC.TL_inputPeerSelf().serializeToStream(nativeByteBuffer);
-        }
-        String str5 = this.X;
-        if (TextUtils.isEmpty(str5)) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            nativeByteBuffer.writeInt32(TLRPC.TL_documentAttributeVideo.constructor);
-            nativeByteBuffer.writeString(str5);
-            nativeByteBuffer.writeInt64(this.Z);
-            nativeByteBuffer.writeInt64(this.a0);
-            nativeByteBuffer.writeFloat(this.b0);
-            nativeByteBuffer.writeFloat(this.c0);
-            nativeByteBuffer.writeFloat(this.d0);
-        }
-        nativeByteBuffer.writeFloat(this.e0);
-        nativeByteBuffer.writeInt64(this.g0);
-        String str6 = this.h0;
-        nativeByteBuffer.writeString(str6 != null ? str6 : "");
-        TLRPC.InputMedia inputMedia = this.i0;
-        if (inputMedia == null) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            inputMedia.serializeToStream(nativeByteBuffer);
-        }
-        an2 an2Var = this.j0;
-        if (an2Var == null || an2Var.e.size() <= 1 || (arrayList = this.k0) == null || arrayList.size() <= 1) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            nativeByteBuffer.writeInt32(-559038737);
-            nativeByteBuffer.writeString(an2Var.a);
-            int size = arrayList.size();
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                ((vmc) obj).serializeToStream(nativeByteBuffer);
+                i2++;
             }
         }
-        nt6 nt6Var = this.o;
-        if (nt6Var == null) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            nt6Var.serializeToStream(nativeByteBuffer);
-        }
-        TLRPC.InputDocument inputDocument = this.P;
-        if (inputDocument == null) {
-            nativeByteBuffer.writeInt32(TLRPC.TL_null.constructor);
-        } else {
-            inputDocument.serializeToStream(nativeByteBuffer);
-        }
+        TLRPC.TL_autoDownloadSettings tL_autoDownloadSettings2 = saveautodownloadsettings.settings;
+        tL_autoDownloadSettings2.photo_size_max = z3 ? (int) jArr[0] : 0;
+        tL_autoDownloadSettings2.video_size_max = z4 ? jArr[1] : 0L;
+        tL_autoDownloadSettings2.file_size_max = z5 ? jArr[2] : 0L;
+        getConnectionsManager().sendRequest(saveautodownloadsettings, new eh2(b));
     }
 
-    public it3(kgb kgbVar) {
-        float[] fArr = new float[9];
-        this.s = fArr;
-        ArrayList arrayList = new ArrayList();
-        this.x = arrayList;
-        this.V = 1.0f;
-        this.W = 1.0f;
-        this.d0 = 1.0f;
-        this.e0 = 1.0f;
-        this.a = kgbVar.b;
-        this.b = kgbVar.d;
-        File file = kgbVar.O0;
-        this.c = file == null ? "" : file.toString();
-        File file2 = kgbVar.N0;
-        this.d = file2 == null ? "" : file2.toString();
-        this.e = kgbVar.K;
-        File file3 = kgbVar.L;
-        this.f = file3 == null ? "" : file3.toString();
-        this.g = kgbVar.M;
-        this.h = kgbVar.Y;
-        float f = kgbVar.Z;
-        long j = kgbVar.h0;
-        float f2 = j;
-        this.i = (long) (f * f2);
-        this.j = (long) (kgbVar.a0 * f2);
-        this.k = kgbVar.Q;
-        this.l = kgbVar.R;
-        this.m = kgbVar.k0;
-        this.n = kgbVar.l0;
-        this.o = kgbVar.m0;
-        this.p = kgbVar.i0;
-        this.q = kgbVar.j0;
-        this.r = j;
-        kgbVar.n0.getValues(fArr);
-        this.t = kgbVar.A0;
-        this.u = kgbVar.B0;
-        CharSequence[] charSequenceArr = {kgbVar.C0};
-        this.w = kgbVar.D0 ? rx6.d0(kgbVar.a).Y(charSequenceArr, true, true) : null;
-        CharSequence charSequence = charSequenceArr[0];
-        this.v = charSequence == null ? "" : charSequence.toString();
-        arrayList.addAll(kgbVar.F0);
-        File file4 = kgbVar.P0;
-        this.y = file4 == null ? "" : file4.toString();
-        File file5 = kgbVar.R0;
-        this.z = file5 == null ? "" : file5.toString();
-        this.A = kgbVar.S0;
-        this.B = kgbVar.T0;
-        this.C = kgbVar.U0;
-        File file6 = kgbVar.Z0;
-        this.D = file6 != null ? file6.toString() : "";
-        this.E = kgbVar.a1;
-        this.F = kgbVar.I0;
-        this.M = kgbVar.w;
-        this.N = kgbVar.x;
-        this.O = kgbVar.y;
-        this.P = kgbVar.z;
-        this.Q = kgbVar.A;
-        this.R = kgbVar.B;
-        this.S = kgbVar.C;
-        this.T = kgbVar.D;
-        this.U = kgbVar.E;
-        this.V = kgbVar.F;
-        this.W = kgbVar.G;
-        File file7 = kgbVar.o0;
-        this.X = file7 != null ? file7.getAbsolutePath() : null;
-        this.Y = kgbVar.p0;
-        this.Z = kgbVar.q0;
-        this.a0 = kgbVar.r0;
-        this.b0 = kgbVar.s0;
-        this.c0 = kgbVar.t0;
-        this.d0 = kgbVar.u0;
-        this.e0 = kgbVar.P;
-        this.f0 = kgbVar.v0;
-        this.g0 = kgbVar.J0;
-        this.h0 = kgbVar.K0;
-        this.i0 = kgbVar.L0;
-        this.j0 = kgbVar.S;
-        this.k0 = vmc.a(kgbVar);
+    public final void y() {
+        ArrayList arrayList = this.H;
+        for (int size = arrayList.size() - 1; size >= 0; size--) {
+            if (getFileLoader().U(((xa7) arrayList.get(size)).T0())) {
+                getFileLoader().Z(((xa7) arrayList.get(size)).F0(), arrayList.get(size), 2, 0);
+            }
+        }
     }
 }

@@ -1,100 +1,92 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ResolveInfo;
-import android.content.res.XmlResourceParser;
-import android.os.Bundle;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class pqd {
-    public static volatile ArrayList a;
-    public static final Object b = new Object();
+public enum pqd {
+    b(-999),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF18(-3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27(-2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF36(-1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF44(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF52(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF60(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF70(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF83(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF96(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF109(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF122(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF133(8),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF148(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF163(12);
 
-    public static String a(XmlResourceParser xmlResourceParser, String str) {
-        String attributeValue = xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        return attributeValue == null ? xmlResourceParser.getAttributeValue(null, str) : attributeValue;
-    }
+    public static final yxd c;
+    public final int a;
 
-    public static mma b(XmlResourceParser xmlResourceParser) {
-        String a2 = a(xmlResourceParser, "targetClass");
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        while (true) {
-            int next = xmlResourceParser.next();
-            if (next != 1) {
-                if (next != 2) {
-                    if (next == 3 && xmlResourceParser.getName().equals("share-target")) {
-                        break;
-                    }
-                } else {
-                    String name = xmlResourceParser.getName();
-                    name.getClass();
-                    if (name.equals("data")) {
-                        a(xmlResourceParser, "scheme");
-                        a(xmlResourceParser, "host");
-                        a(xmlResourceParser, "port");
-                        a(xmlResourceParser, "path");
-                        a(xmlResourceParser, "pathPattern");
-                        a(xmlResourceParser, "pathPrefix");
-                        arrayList.add(new lma(a(xmlResourceParser, "mimeType")));
-                    } else if (name.equals("category")) {
-                        arrayList2.add(a(xmlResourceParser, "name"));
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v4, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v8 */
+    /* JADX WARN: Type inference failed for: r2v9 */
+    static {
+        boolean z = false;
+        kq kqVar = new kq((byte) 19, z);
+        kqVar.c = new Object[8];
+        kqVar.b = 0;
+        pqd[] values = values();
+        int length = values.length;
+        for (?? r2 = z; r2 < length; r2++) {
+            pqd pqdVar = values[r2];
+            Integer valueOf = Integer.valueOf(pqdVar.a);
+            int i = kqVar.b + 1;
+            Object[] objArr = (Object[]) kqVar.c;
+            int length2 = objArr.length;
+            int i2 = i << 1;
+            if (i2 > length2) {
+                if (i2 > length2) {
+                    length2 = length2 + (length2 >> 1) + 1;
+                    length2 = length2 < i2 ? Integer.highestOneBit(i2 - 1) << 1 : length2;
+                    if (length2 < 0) {
+                        length2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                     }
                 }
-            } else {
-                break;
+                objArr = Arrays.copyOf(objArr, length2);
+                kqVar.c = objArr;
             }
+            int i3 = kqVar.b;
+            int i4 = i3 << 1;
+            objArr[i4] = valueOf;
+            objArr[i4 + 1] = pqdVar;
+            kqVar.b = i3 + 1;
         }
-        if (arrayList.isEmpty() || a2 == null || arrayList2.isEmpty()) {
-            return null;
+        qud qudVar = (qud) kqVar.d;
+        if (qudVar != null) {
+            throw qudVar.a();
         }
-        return new mma((lma[]) arrayList.toArray(new lma[arrayList.size()]), a2, (String[]) arrayList2.toArray(new String[arrayList2.size()]));
+        yxd c2 = yxd.c(kqVar.b, (Object[]) kqVar.c, kqVar);
+        qud qudVar2 = (qud) kqVar.d;
+        if (qudVar2 != null) {
+            throw qudVar2.a();
+        }
+        c = c2;
     }
 
-    public static ArrayList c(Context context) {
-        mma b2;
-        ArrayList arrayList = new ArrayList();
-        Intent intent = new Intent("android.intent.action.MAIN");
-        intent.addCategory("android.intent.category.LAUNCHER");
-        intent.setPackage(context.getPackageName());
-        List<ResolveInfo> queryIntentActivities = context.getPackageManager().queryIntentActivities(intent, 128);
-        if (queryIntentActivities != null) {
-            Iterator<ResolveInfo> it = queryIntentActivities.iterator();
-            while (it.hasNext()) {
-                ActivityInfo activityInfo = it.next().activityInfo;
-                Bundle bundle = activityInfo.metaData;
-                if (bundle != null && bundle.containsKey("android.app.shortcuts")) {
-                    ArrayList arrayList2 = new ArrayList();
-                    XmlResourceParser loadXmlMetaData = activityInfo.loadXmlMetaData(context.getPackageManager(), "android.app.shortcuts");
-                    if (loadXmlMetaData == null) {
-                        p32.c(activityInfo.name, "Failed to open android.app.shortcuts meta-data resource of ");
-                        return null;
-                    }
-                    while (true) {
-                        try {
-                            int next = loadXmlMetaData.next();
-                            if (next == 1) {
-                                break;
-                            }
-                            if (next == 2 && loadXmlMetaData.getName().equals("share-target") && (b2 = b(loadXmlMetaData)) != null) {
-                                arrayList2.add(b2);
-                            }
-                        } catch (Exception e) {
-                            Log.e("ShareTargetXmlParser", "Failed to parse the Xml resource: ", e);
-                        }
-                    }
-                    loadXmlMetaData.close();
-                    arrayList.addAll(arrayList2);
-                }
-            }
-        }
-        return arrayList;
+    pqd(int i) {
+        this.a = i;
     }
 }

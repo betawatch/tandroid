@@ -1,17 +1,19 @@
 // default package
 
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tpe {
-    public static final tpe d = new tpe(null, null);
-    public final Runnable a;
-    public final Executor b;
-    public tpe c;
+public final class tpe implements cz7 {
+    public static final tpe a = new tpe();
 
-    public tpe(Runnable runnable, Executor executor) {
-        this.a = runnable;
-        this.b = executor;
+    static {
+        c4c.y(c4c.q(szd.class, new kyd(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

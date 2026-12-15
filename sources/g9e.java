@@ -1,19 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.AbstractList;
+import java.util.ArrayList;
+
 /* loaded from: classes.dex */
-public final class g9e implements fy7 {
-    public static final g9e a = new g9e();
+public final class g9e extends npd {
+    public static final g9e c;
+    public final ArrayList b;
 
     static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
+        g9e g9eVar = new g9e(new ArrayList(10));
+        c = g9eVar;
+        g9eVar.a = false;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public g9e(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final void add(int i, Object obj) {
+        h();
+        this.b.add(i, obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // uzd
+    public final uzd f(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            fd8.h();
+            return null;
         }
-        throw null;
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new g9e(arrayList2);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        return this.b.get(i);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        return remove;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, obj);
+        ((AbstractList) this).modCount++;
+        return obj2;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
     }
 }

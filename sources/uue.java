@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class uue implements fy7 {
-    public static final uue a = new uue();
+import android.os.Build;
+import android.widget.EdgeEffect;
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class uue {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return dw3.b(edgeEffect);
+        }
+        return 0.0f;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return dw3.c(edgeEffect, f, f2);
         }
-        throw null;
+        cw3.a(edgeEffect, f, f2);
+        return f;
     }
 }

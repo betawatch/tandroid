@@ -2,9 +2,9 @@
 
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k12 implements ukc {
+public final /* synthetic */ class k12 implements nmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ KeyEvent.Callback b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class k12 implements ukc {
         this.b = callback;
     }
 
-    @Override // ukc
+    @Override // nmc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
         KeyEvent.Callback callback = this.b;
@@ -35,14 +35,14 @@ public final /* synthetic */ class k12 implements ukc {
                 b32Var2.H0();
                 break;
             default:
-                ed1 ed1Var = (ed1) callback;
-                uc1 uc1Var = ed1Var.f;
-                uc1Var.setText((CharSequence) obj);
-                uc1Var.l();
-                uc1Var.m(true);
-                sc1 sc1Var = ed1Var.d0;
-                am.r(sc1Var);
-                sc1Var.run();
+                hd1 hd1Var = (hd1) callback;
+                xc1 xc1Var = hd1Var.f;
+                xc1Var.setText((CharSequence) obj);
+                xc1Var.l();
+                xc1Var.m(true);
+                vc1 vc1Var = hd1Var.d0;
+                bm.r(vc1Var);
+                vc1Var.run();
                 break;
         }
     }

@@ -1,55 +1,33 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class j07 extends ci3 {
-    public boolean B0 = false;
-    public cq C0;
-    public j17 D0;
+public final class j07 extends b27 {
+    public final String a;
+    public final i07 b;
 
-    public j07() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
-        }
+    public j07(String str, i07 i07Var) {
+        this.a = str;
+        this.b = i07Var;
     }
 
-    @Override // ci3, os4
-    public final void I() {
-        super.I();
-        cq cqVar = this.C0;
-        if (cqVar == null || this.B0) {
+    @Override // b27
+    public final void f(int i) {
+        i07 i07Var;
+        String str = this.a;
+        if (str == null || (i07Var = this.b) == null) {
             return;
         }
-        ((i07) cqVar).i(false);
+        i07Var.q(i, str);
     }
 
-    @Override // ci3
-    public final Dialog P() {
-        if (this.B0) {
-            d17 d17Var = new d17(n());
-            this.C0 = d17Var;
-            d17Var.i(this.D0);
-        } else {
-            this.C0 = new i07(n());
+    @Override // b27
+    public final void i(int i) {
+        i07 i07Var;
+        String str = this.a;
+        if (str == null || (i07Var = this.b) == null) {
+            return;
         }
-        return this.C0;
-    }
-
-    @Override // os4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        cq cqVar = this.C0;
-        if (cqVar != null) {
-            if (this.B0) {
-                ((d17) cqVar).j();
-            } else {
-                ((i07) cqVar).s();
-            }
-        }
+        i07Var.r(i, str);
     }
 }

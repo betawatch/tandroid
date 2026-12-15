@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzee extends hob implements rv4 {
+final class zzee extends spb implements ew4 {
     int zza;
     final /* synthetic */ zzeh zzb;
     final /* synthetic */ long zzc;
@@ -12,8 +12,8 @@ final class zzee extends hob implements rv4 {
     private /* synthetic */ Object zzg;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzee(zzeh zzehVar, long j, zzdw zzdwVar, String str, zzhh zzhhVar, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzee(zzeh zzehVar, long j, zzdw zzdwVar, String str, zzhh zzhhVar, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzb = zzehVar;
         this.zzc = j;
         this.zzd = zzdwVar;
@@ -22,15 +22,15 @@ final class zzee extends hob implements rv4 {
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzee zzeeVar = new zzee(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzee zzeeVar = new zzee(this.zzb, this.zzc, this.zzd, this.zze, this.zzf, qz2Var);
         zzeeVar.zzg = obj;
         return zzeeVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzee) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzee) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x003c, code lost:
@@ -52,10 +52,10 @@ final class zzee extends hob implements rv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        zz2 zz2Var = zz2.a;
+        m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                w6f.b(obj);
+                q8f.b(obj);
                 zzhkVar = (zzhk) this.zzg;
                 zzeh zzehVar = this.zzb;
                 long j = this.zzc;
@@ -66,13 +66,13 @@ final class zzee extends hob implements rv4 {
                 obj = zzdwVar.zzb(j, this);
             } else {
                 if (i != 1) {
-                    w6f.b(obj);
+                    q8f.b(obj);
                     zzeq zzeqVar = new zzeq(this.zzd, this.zze, this.zzf);
                     this.zzb.zzc = zzeqVar;
                     return zzeqVar;
                 }
                 zzhkVar = (zzhk) this.zzg;
-                w6f.b(obj);
+                q8f.b(obj);
             }
             this.zzg = null;
             this.zza = 2;

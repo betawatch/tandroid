@@ -1,60 +1,38 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.RunnableFuture;
-import java.util.concurrent.locks.LockSupport;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class rqf extends ipf implements RunnableFuture {
-    public volatile oec n;
+public final class rqf extends buf {
+    private static final rqf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private long zzg;
 
-    public rqf(Callable callable) {
-        this.n = new oec(this, callable);
+    static {
+        rqf rqfVar = new rqf();
+        zzb = rqfVar;
+        buf.e(rqf.class, rqfVar);
     }
 
-    @Override // ipf
-    public final String a() {
-        oec oecVar = this.n;
-        return oecVar != null ? ah4.y("task=[", oecVar.toString(), "]") : super.a();
-    }
-
-    @Override // ipf
-    public final void d() {
-        oec oecVar;
-        Object obj = this.a;
-        if ((obj instanceof apf) && ((apf) obj).a && (oecVar = this.n) != null) {
-            ow owVar = oec.h;
-            ow owVar2 = oec.f;
-            Runnable runnable = (Runnable) oecVar.get();
-            if (runnable instanceof Thread) {
-                wpf wpfVar = new wpf(oecVar);
-                wpfVar.setExclusiveOwnerThread(Thread.currentThread());
-                if (oecVar.compareAndSet(runnable, wpfVar)) {
-                    try {
-                        Thread thread = (Thread) runnable;
-                        thread.interrupt();
-                        if (((Runnable) oecVar.getAndSet(owVar2)) == owVar) {
-                            LockSupport.unpark(thread);
-                        }
-                    } catch (Throwable th) {
-                        if (((Runnable) oecVar.getAndSet(owVar2)) == owVar) {
-                            LockSupport.unpark((Thread) runnable);
-                        }
-                        throw th;
-                    }
-                }
-            }
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        this.n = null;
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        oec oecVar = this.n;
-        if (oecVar != null) {
-            oecVar.run();
+        if (i2 == 2) {
+            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", ukf.E, "zzf", "zzg"});
         }
-        this.n = null;
+        if (i2 == 3) {
+            return new rqf();
+        }
+        if (i2 == 4) {
+            return new bof(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

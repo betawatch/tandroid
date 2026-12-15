@@ -1,63 +1,48 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ko7 extends p46 implements bv4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ no7 c;
+public final class ko7 implements fm7 {
+    public final long a;
+    public final long b;
+    public final long c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ko7(no7 no7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = no7Var;
+    public ko7(long j, long j2, long j3) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
     }
 
-    @Override // bv4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        no7 no7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(no7Var.b.getAbsolutePath() + no7Var.e);
-                no7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = vma.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        vma vmaVar = new vma(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return vmaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
-            default:
-                File file2 = new File(no7Var.b.getAbsolutePath() + no7Var.d);
-                no7.f(file2);
-                return file2;
+    @Override // fm7
+    public final fs4 a() {
+        return null;
+    }
+
+    @Override // fm7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof ko7)) {
+            return false;
+        }
+        ko7 ko7Var = (ko7) obj;
+        return this.a == ko7Var.a && this.b == ko7Var.b && this.c == ko7Var.c;
+    }
+
+    public final int hashCode() {
+        return t3f.b(this.c) + ((t3f.b(this.b) + ((t3f.b(this.a) + 527) * 31)) * 31);
+    }
+
+    public final String toString() {
+        return "Mp4Timestamp: creation time=" + this.a + ", modification time=" + this.b + ", timescale=" + this.c;
+    }
+
+    @Override // fm7
+    public final void b(nz6 nz6Var) {
     }
 }

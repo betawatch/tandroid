@@ -1,44 +1,55 @@
 // default package
 
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.view.View;
-import org.telegram.ui.WallpapersListActivity;
+import android.content.Intent;
+import android.net.Uri;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class p4d implements me9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class p4d implements jo3, vd {
+    public final /* synthetic */ r4d a;
 
-    public /* synthetic */ p4d(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public /* synthetic */ p4d(r4d r4dVar) {
+        this.a = r4dVar;
     }
 
-    @Override // me9
-    public final void d(int i, View view) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((WallpapersListActivity) obj).E0(i);
-                break;
-            default:
-                z4d z4dVar = (z4d) obj;
-                String M0 = jh6.M0(2131753724, null);
-                StringBuilder l = j10.l(M0, " ");
-                String[] strArr = WallpapersListActivity.k0;
-                l.append(jh6.M0(WallpapersListActivity.l0[i], strArr[i]));
-                SpannableString spannableString = new SpannableString(l.toString());
-                spannableString.setSpan(new ForegroundColorSpan(jwb.x0(null, jwb.B8, false)), M0.length(), spannableString.length(), 33);
-                WallpapersListActivity wallpapersListActivity = z4dVar.F;
-                wallpapersListActivity.K.setSearchFieldCaption(spannableString);
-                wallpapersListActivity.K.setSearchFieldHint(null);
-                wallpapersListActivity.K.P("", true);
-                z4dVar.n = strArr[i];
-                z4dVar.E("", true);
-                break;
+    @Override // jo3
+    public final void a(ro6 ro6Var, ArrayList arrayList) {
+        r4d r4dVar = this.a;
+        ArrayList arrayList2 = r4dVar.s;
+        if (r4dVar.r) {
+            return;
+        }
+        arrayList2.clear();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ko3 ko3Var = (ko3) obj;
+            TLObject tLObject = ko3Var.a;
+            if ((tLObject instanceof TLRPC.User) && r4d.f0((TLRPC.User) tLObject)) {
+                arrayList2.add((TLRPC.User) ko3Var.a);
+            }
+        }
+        za zaVar = r4dVar.a;
+        if (zaVar != null) {
+            zaVar.h3.O(true);
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        r4d r4dVar = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            r4dVar.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 }

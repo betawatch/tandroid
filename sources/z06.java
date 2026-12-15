@@ -1,38 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class z06 extends x06 {
-    public final h16 e;
-    public final a16 f;
-    public final wi2 h;
-    public final Object n;
+public final class z06 extends v2 {
+    public static final z06 e = new z06(new Object[0]);
+    public final Object[] d;
 
-    public z06(h16 h16Var, a16 a16Var, wi2 wi2Var, Object obj) {
-        this.e = h16Var;
-        this.f = a16Var;
-        this.h = wi2Var;
-        this.n = obj;
+    public z06(Object[] objArr) {
+        super(objArr.length, 0);
+        this.d = objArr;
     }
 
-    @Override // x06
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // x06
-    public final void l(Throwable th) {
-        wi2 wi2Var = this.h;
-        wi2 E = h16.E(wi2Var);
-        h16 h16Var = this.e;
-        a16 a16Var = this.f;
-        Object obj = this.n;
-        if (E == null || !h16Var.O(a16Var, E, obj)) {
-            a16Var.a.c(new yc6(2), 2);
-            wi2 E2 = h16.E(wi2Var);
-            if (E2 == null || !h16Var.O(a16Var, E2, obj)) {
-                h16Var.f(h16Var.p(a16Var, obj));
-            }
-        }
+    @Override // v2
+    public final Object a(int i) {
+        return this.d[i];
     }
 }

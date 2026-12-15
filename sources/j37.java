@@ -1,135 +1,29 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Bundle;
+import android.media.session.MediaSessionManager;
 import android.text.TextUtils;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j37 implements v37 {
-    public final /* synthetic */ w37 a;
-    public final /* synthetic */ ux6 b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ j37(w37 w37Var, ux6 ux6Var, int i) {
-        this.a = w37Var;
-        this.b = ux6Var;
-        this.c = i;
+public class j37 extends f37 {
+    @Override // f37
+    public final t47 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        t47 t47Var = new t47();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            oad.f("package shouldn't be null");
+            return null;
+        }
+        if (TextUtils.isEmpty(packageName)) {
+            ei6.j("packageName should be nonempty");
+            return null;
+        }
+        t47Var.a = new w47(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return t47Var;
     }
 
-    @Override // v37
-    public final void a(d27 d27Var) {
-        byte[] bArr;
-        ux6 ux6Var = this.b;
-        if (TextUtils.isEmpty(ux6Var.a)) {
-            hod.f("MediaSessionLegacyStub", "onAddQueueItem(): Media ID shouldn't be empty");
-            return;
-        }
-        int i = e86.a;
-        String str = ux6Var.a;
-        ay6 ay6Var = new ay6();
-        dy6 dy6Var = new dy6();
-        List list = Collections.EMPTY_LIST;
-        zt5 zt5Var = bu5.b;
-        dh9 dh9Var = dh9.e;
-        fy6 fy6Var = new fy6();
-        iy6 iy6Var = iy6.d;
-        if (str == null) {
-            str = "";
-        }
-        String str2 = str;
-        wo3 wo3Var = new wo3((byte) 17, false);
-        wo3Var.b = ux6Var.r;
-        iy6 iy6Var2 = new iy6(wo3Var);
-        CharSequence charSequence = ux6Var.b;
-        sy6 sy6Var = new sy6();
-        sy6Var.f = ux6Var.c;
-        sy6Var.g = ux6Var.d;
-        sy6Var.n = ux6Var.h;
-        sy6Var.i = e86.c(null);
-        Bitmap bitmap = ux6Var.e;
-        if (bitmap == null) {
-            bArr = null;
-        } else {
-            if (ux6Var.f == null) {
-                try {
-                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        bitmap.compress(Bitmap.CompressFormat.PNG, 0, byteArrayOutputStream);
-                        ux6Var.f = byteArrayOutputStream.toByteArray();
-                        byteArrayOutputStream.close();
-                    } finally {
-                    }
-                } catch (IOException e) {
-                    hod.g("MediaDescriptionCompat", "Failed to compress MediaDescriptionCompat artwork", e);
-                }
-            }
-            bArr = ux6Var.f;
-        }
-        int i2 = 3;
-        if (bArr != null) {
-            sy6Var.b(bArr, 3);
-        }
-        Bundle bundle = ux6Var.n;
-        Bundle bundle2 = bundle != null ? new Bundle(bundle) : null;
-        boolean z = true;
-        if (bundle2 != null && bundle2.containsKey("android.media.extra.BT_FOLDER_TYPE")) {
-            long j = bundle2.getLong("android.media.extra.BT_FOLDER_TYPE");
-            if (j != 0) {
-                if (j == 1) {
-                    i2 = 1;
-                } else if (j == 2) {
-                    i2 = 2;
-                } else if (j != 3) {
-                    if (j == 4) {
-                        i2 = 4;
-                    } else if (j == 5) {
-                        i2 = 5;
-                    } else if (j == 6) {
-                        i2 = 6;
-                    }
-                }
-                sy6Var.q = Integer.valueOf(i2);
-                bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
-            }
-            i2 = 0;
-            sy6Var.q = Integer.valueOf(i2);
-            bundle2.remove("android.media.extra.BT_FOLDER_TYPE");
-        }
-        sy6Var.r = Boolean.FALSE;
-        if (bundle2 != null && bundle2.containsKey("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT")) {
-            sy6Var.I = Integer.valueOf((int) bundle2.getLong("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT"));
-            bundle2.remove("androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
-        }
-        if (bundle2 != null && bundle2.containsKey("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST")) {
-            ArrayList<String> stringArrayList = bundle2.getStringArrayList("androidx.media.utils.extras.CUSTOM_BROWSER_ACTION_ID_LIST");
-            stringArrayList.getClass();
-            sy6Var.K = bu5.q(bu5.q(stringArrayList));
-        }
-        if (bundle2 == null || !bundle2.containsKey("androidx.media3.mediadescriptioncompat.title")) {
-            sy6Var.a = charSequence;
-        } else {
-            sy6Var.a = bundle2.getCharSequence("androidx.media3.mediadescriptioncompat.title");
-            sy6Var.e = charSequence;
-            bundle2.remove("androidx.media3.mediadescriptioncompat.title");
-        }
-        if (bundle2 != null && !bundle2.isEmpty()) {
-            sy6Var.J = bundle2;
-        }
-        sy6Var.s = Boolean.TRUE;
-        uy6 uy6Var = new uy6(sy6Var);
-        if (dy6Var.b != null && dy6Var.a == null) {
-            z = false;
-        }
-        g5f.p(z);
-        my6 my6Var = new my6(str2, new cy6(ay6Var), null, new gy6(fy6Var), uy6Var, iy6Var2);
-        w37 w37Var = this.a;
-        pd6 k = w37Var.j.k(d27Var, bu5.u(my6Var));
-        k.b(new gw4(k, new jq(w37Var, d27Var, this.c), (byte) 0), new ng2(w37Var, (byte) 4));
+    @Override // f37
+    public final void e(t47 t47Var) {
     }
 }

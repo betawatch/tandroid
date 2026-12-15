@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+@Retention(RetentionPolicy.RUNTIME)
 /* loaded from: classes.dex */
-public abstract class bc3 extends f21 {
-    public boolean shouldBeSkipped;
-    public int skippedOutputBufferCount;
-    public long timeUs;
+public @interface bc3 {
+    String c() default "";
 
-    @Override // f21
-    public void clear() {
-        super.clear();
-        this.timeUs = 0L;
-        this.skippedOutputBufferCount = 0;
-        this.shouldBeSkipped = false;
-    }
+    String f() default "";
 
-    public abstract void release();
+    int[] l() default {};
+
+    String m() default "";
+
+    int v() default 1;
 }

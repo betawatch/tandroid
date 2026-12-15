@@ -1,48 +1,40 @@
 // default package
 
-import java.util.Arrays;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class vwa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zwa b;
+    public final /* synthetic */ xwa b;
 
-    public /* synthetic */ vwa(zwa zwaVar, byte b) {
+    public /* synthetic */ vwa(xwa xwaVar, byte b) {
         this.a = b;
-        this.b = zwaVar;
+        this.b = xwaVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        ya yaVar;
-        rhc rhcVar;
         byte b = this.a;
-        zwa zwaVar = this.b;
+        xwa xwaVar = this.b;
         switch (b) {
             case 0:
-                if (!Arrays.equals(zwaVar.n, DictationAsr.P()) && zwaVar.getParentActivity() != null && zwaVar.a != null) {
-                    zwaVar.f0(zwaVar.getParentActivity());
-                    zwaVar.a.h3.O(true);
-                    zwaVar.g0();
-                    zwaVar.h0();
-                    break;
-                } else if (zwaVar.x != DictationAsr.m() && (yaVar = zwaVar.a) != null && (rhcVar = yaVar.h3) != null) {
-                    rhcVar.O(true);
-                    zwaVar.h0();
-                    break;
-                } else {
-                    zwaVar.j0();
+                xwaVar.W0 = false;
+                if (!xwaVar.Z0 && xwaVar.X0) {
+                    xwaVar.y(true);
                     break;
                 }
                 break;
             case 1:
-                zwaVar.showDialog(new os8((e) zwaVar, 8, true));
+                xwaVar.W0 = false;
+                break;
+            case 2:
+                xwaVar.Z0 = false;
+                if (!xwaVar.W0 && xwaVar.X0) {
+                    xwaVar.y(true);
+                    break;
+                }
                 break;
             default:
-                zwaVar.j0();
+                xwaVar.Z0 = false;
                 break;
         }
     }

@@ -1,14 +1,19 @@
 // default package
 
-import androidx.core.widget.NestedScrollView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class lq7 {
-    public static void a(NestedScrollView nestedScrollView, float f) {
-        try {
-            nestedScrollView.setFrameContentVelocity(f);
-        } catch (LinkageError unused) {
-        }
+public final class lq7 {
+    public final int a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+
+    public lq7(int i, int i2, int i3, int i4, int i5) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = i5;
     }
 }

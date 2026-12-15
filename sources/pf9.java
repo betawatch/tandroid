@@ -1,13 +1,13 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class pf9 {
-    public void a(RecyclerView recyclerView, int i) {
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface pf9 {
+    void g(float f, float f2, int i, View view);
 
-    public void b(RecyclerView recyclerView, int i, int i2) {
-    }
+    void l(View view, float f, float f2);
+
+    boolean z(View view);
 }

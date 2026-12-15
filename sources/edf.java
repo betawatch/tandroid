@@ -1,164 +1,145 @@
 // default package
 
-import java.util.Arrays;
+import android.net.Uri;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class edf {
-    public static final edf f = new edf(0, new int[0], new Object[0], false);
-    public int a;
-    public int[] b;
-    public Object[] c;
-    public int d = -1;
-    public boolean e;
-
-    public edf(int i, int[] iArr, Object[] objArr, boolean z) {
-        this.a = i;
-        this.b = iArr;
-        this.c = objArr;
-        this.e = z;
-    }
-
-    public static edf b() {
-        return new edf(0, new int[8], new Object[8], true);
-    }
-
-    public final void a(int i, Object obj) {
-        if (!this.e) {
-            t8d.b();
-            return;
+public abstract class edf {
+    public static int[] a(String str) {
+        int i;
+        int[] iArr = new int[4];
+        if (TextUtils.isEmpty(str)) {
+            iArr[0] = -1;
+            return iArr;
         }
-        int i2 = this.a;
-        int[] iArr = this.b;
-        if (i2 == iArr.length) {
-            int i3 = i2 + (i2 < 4 ? 8 : i2 >> 1);
-            this.b = Arrays.copyOf(iArr, i3);
-            this.c = Arrays.copyOf(this.c, i3);
+        int length = str.length();
+        int indexOf = str.indexOf(35);
+        if (indexOf != -1) {
+            length = indexOf;
         }
-        int[] iArr2 = this.b;
-        int i4 = this.a;
-        iArr2[i4] = i;
-        this.c[i4] = obj;
-        this.a = i4 + 1;
-    }
-
-    public final void c(uj9 uj9Var) {
-        if (this.a != 0) {
-            uj9Var.getClass();
-            ywe yweVar = (ywe) uj9Var.b;
-            for (int i = 0; i < this.a; i++) {
-                int i2 = this.b[i];
-                Object obj = this.c[i];
-                int i3 = i2 >>> 3;
-                int i4 = i2 & 7;
-                if (i4 == 0) {
-                    long longValue = ((Long) obj).longValue();
-                    yweVar.c(i3, 0);
-                    yweVar.d(longValue);
-                } else if (i4 == 1) {
-                    long longValue2 = ((Long) obj).longValue();
-                    yweVar.c(i3, 1);
-                    yweVar.j(longValue2);
-                } else if (i4 == 2) {
-                    uj9Var.t(i3, (fwe) obj);
-                } else if (i4 == 3) {
-                    yweVar.c(i3, 3);
-                    ((edf) obj).c(uj9Var);
-                    yweVar.c(i3, 4);
-                } else if (i4 != 5) {
-                    xpb.f(new i3f("Protocol message tag had invalid wire type."));
-                    return;
-                } else {
-                    int intValue = ((Integer) obj).intValue();
-                    yweVar.c(i3, 5);
-                    yweVar.l(intValue);
-                }
+        int indexOf2 = str.indexOf(63);
+        if (indexOf2 == -1 || indexOf2 > length) {
+            indexOf2 = length;
+        }
+        int indexOf3 = str.indexOf(47);
+        if (indexOf3 == -1 || indexOf3 > indexOf2) {
+            indexOf3 = indexOf2;
+        }
+        int indexOf4 = str.indexOf(58);
+        if (indexOf4 > indexOf3) {
+            indexOf4 = -1;
+        }
+        int i2 = indexOf4 + 2;
+        if (i2 < indexOf2 && str.charAt(indexOf4 + 1) == '/' && str.charAt(i2) == '/') {
+            i = str.indexOf(47, indexOf4 + 3);
+            if (i == -1 || i > indexOf2) {
+                i = indexOf2;
             }
+        } else {
+            i = indexOf4 + 1;
         }
+        iArr[0] = indexOf4;
+        iArr[1] = i;
+        iArr[2] = indexOf2;
+        iArr[3] = length;
+        return iArr;
     }
 
-    public final int d() {
-        int n;
-        int i = this.d;
-        if (i != -1) {
-            return i;
+    public static String b(StringBuilder sb, int i, int i2) {
+        int i3;
+        int i4;
+        if (i >= i2) {
+            return sb.toString();
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            int i4 = this.b[i3];
-            int i5 = i4 >>> 3;
-            int i6 = i4 & 7;
-            if (i6 == 0) {
-                n = ywe.n(i5, ((Long) this.c[i3]).longValue());
-            } else if (i6 == 1) {
-                ((Long) this.c[i3]).getClass();
-                n = ywe.r(i5);
-            } else if (i6 == 2) {
-                n = ywe.i(i5, (fwe) this.c[i3]);
-            } else if (i6 == 3) {
-                i2 = ((edf) this.c[i3]).d() + (ywe.m(i5) << 1) + i2;
+        if (sb.charAt(i) == '/') {
+            i++;
+        }
+        int i5 = i;
+        int i6 = i5;
+        while (i5 <= i2) {
+            if (i5 == i2) {
+                i3 = i5;
+            } else if (sb.charAt(i5) == '/') {
+                i3 = i5 + 1;
             } else {
-                if (i6 != 5) {
-                    sma.l(new i3f("Protocol message tag had invalid wire type."));
-                    return 0;
-                }
-                ((Integer) this.c[i3]).getClass();
-                n = ywe.v(i5);
+                i5++;
             }
-            i2 = n + i2;
+            int i7 = i6 + 1;
+            if (i5 == i7 && sb.charAt(i6) == '.') {
+                sb.delete(i6, i3);
+                i2 -= i3 - i6;
+            } else {
+                if (i5 == i6 + 2 && sb.charAt(i6) == '.' && sb.charAt(i7) == '.') {
+                    i4 = sb.lastIndexOf("/", i6 - 2) + 1;
+                    int i8 = i4 > i ? i4 : i;
+                    sb.delete(i8, i3);
+                    i2 -= i3 - i8;
+                } else {
+                    i4 = i5 + 1;
+                }
+                i6 = i4;
+            }
+            i5 = i6;
         }
-        this.d = i2;
-        return i2;
+        return sb.toString();
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public static String c(String str, String str2) {
+        StringBuilder sb = new StringBuilder();
+        if (str == null) {
+            str = "";
         }
-        if (obj == null || !(obj instanceof edf)) {
-            return false;
+        if (str2 == null) {
+            str2 = "";
         }
-        edf edfVar = (edf) obj;
-        int i = this.a;
-        if (i == edfVar.a) {
-            int[] iArr = this.b;
-            int[] iArr2 = edfVar.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= i) {
-                    Object[] objArr = this.c;
-                    Object[] objArr2 = edfVar.c;
-                    int i3 = this.a;
-                    for (int i4 = 0; i4 < i3; i4++) {
-                        if (objArr[i4].equals(objArr2[i4])) {
-                        }
-                    }
-                    return true;
-                }
-                if (iArr[i2] != iArr2[i2]) {
-                    break;
-                }
-                i2++;
-            }
+        int[] a = a(str2);
+        if (a[0] != -1) {
+            sb.append(str2);
+            b(sb, a[1], a[2]);
+            return sb.toString();
         }
-        return false;
+        int[] a2 = a(str);
+        if (a[3] == 0) {
+            sb.append((CharSequence) str, 0, a2[3]);
+            sb.append(str2);
+            return sb.toString();
+        }
+        if (a[2] == 0) {
+            sb.append((CharSequence) str, 0, a2[2]);
+            sb.append(str2);
+            return sb.toString();
+        }
+        int i = a[1];
+        if (i != 0) {
+            int i2 = a2[0] + 1;
+            sb.append((CharSequence) str, 0, i2);
+            sb.append(str2);
+            return b(sb, a[1] + i2, i2 + a[2]);
+        }
+        if (str2.charAt(i) == '/') {
+            sb.append((CharSequence) str, 0, a2[1]);
+            sb.append(str2);
+            int i3 = a2[1];
+            return b(sb, i3, a[2] + i3);
+        }
+        int i4 = a2[0] + 2;
+        int i5 = a2[1];
+        if (i4 >= i5 || i5 != a2[2]) {
+            int lastIndexOf = str.lastIndexOf(47, a2[2] - 1);
+            int i6 = lastIndexOf == -1 ? a2[1] : lastIndexOf + 1;
+            sb.append((CharSequence) str, 0, i6);
+            sb.append(str2);
+            return b(sb, a2[1], i6 + a[2]);
+        }
+        sb.append((CharSequence) str, 0, i5);
+        sb.append('/');
+        sb.append(str2);
+        int i7 = a2[1];
+        return b(sb, i7, a[2] + i7 + 1);
     }
 
-    public final int hashCode() {
-        int i = this.a;
-        int i2 = (i + 527) * 31;
-        int[] iArr = this.b;
-        int i3 = 17;
-        int i4 = 17;
-        for (int i5 = 0; i5 < i; i5++) {
-            i4 = (i4 * 31) + iArr[i5];
-        }
-        int i6 = (i2 + i4) * 31;
-        Object[] objArr = this.c;
-        int i7 = this.a;
-        for (int i8 = 0; i8 < i7; i8++) {
-            i3 = (i3 * 31) + objArr[i8].hashCode();
-        }
-        return i6 + i3;
+    public static Uri d(String str, String str2) {
+        return Uri.parse(c(str, str2));
     }
 }

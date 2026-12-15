@@ -1,30 +1,33 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qh2 implements yh5 {
-    public final /* synthetic */ ei5 a;
-    public final /* synthetic */ zh2 b;
+public final class qh2 implements uf2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ ji2 b;
 
-    public qh2(zh2 zh2Var, ei5 ei5Var) {
-        this.b = zh2Var;
-        this.a = ei5Var;
+    public qh2(ji2 ji2Var, TLObject tLObject) {
+        this.b = ji2Var;
+        this.a = tLObject;
     }
 
-    @Override // yh5
-    public final void g(TLRPC.User user) {
-        this.b.y0(user.id, null, null, null, "", true, 0, false);
+    @Override // uf2
+    public final void a(TLRPC.User user) {
+        this.b.x0(user);
     }
 
-    @Override // yh5
-    public final void h(int i, ArrayList arrayList) {
-        if (this.a.getParentActivity() == null) {
-            return;
+    @Override // uf2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-        zh2 zh2Var = this.b;
-        zh2Var.getMessagesController().l(zh2Var.n, zh2Var, arrayList, i, new cx(this, (byte) 6), new j62((byte) 1), null);
     }
 }

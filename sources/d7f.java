@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d7f implements fy7 {
-    public static final d7f a = new d7f();
-
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+public final class d7f extends f6f {
+    @Override // f6f
+    public final void a(t2f t2fVar, t2f t2fVar2, long j) {
+        q4f q4fVar = (q4f) pff.l(t2fVar, j);
+        q4f q4fVar2 = (q4f) pff.l(t2fVar2, j);
+        int size = q4fVar.size();
+        int size2 = q4fVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!q4fVar.zza()) {
+                q4fVar = q4fVar.zza(size2 + size);
+            }
+            q4fVar.addAll(q4fVar2);
+        }
+        if (size > 0) {
+            q4fVar2 = q4fVar;
+        }
+        pff.d(j, t2fVar, q4fVar2);
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // f6f
+    public final void b(long j, Object obj) {
+        ((q4f) pff.l(obj, j)).zzb();
     }
 }

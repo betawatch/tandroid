@@ -1,147 +1,149 @@
 // default package
 
-import java.io.Serializable;
 import java.util.Iterator;
-import java.util.Locale;
+import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class w61 implements Iterable, Serializable {
-    public static final w61 c = new w61(ax5.b);
-    public static final v61 d;
-    public int a = 0;
-    public final byte[] b;
+public final class w61 implements Iterator {
+    public final /* synthetic */ byte a = 5;
+    public int b = 0;
+    public final int c;
+    public final /* synthetic */ Object d;
 
-    static {
-        d = qk.a() ? new rrf((byte) 14) : new cjf((byte) 14);
+    public w61(msd msdVar) {
+        this.d = msdVar;
+        this.c = msdVar.size();
     }
 
-    public w61(byte[] bArr) {
-        bArr.getClass();
-        this.b = bArr;
-    }
-
-    public static int i(int i, int i2, int i3) {
-        int i4 = i2 - i;
-        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
-            return i4;
-        }
-        if (i < 0) {
-            fu3.g(ah4.n(i, "Beginning index: ", " < 0"));
-            return 0;
-        }
-        if (i2 < i) {
-            fu3.g(j10.h(i, i2, "Beginning index larger than ending index: ", ", "));
-            return 0;
-        }
-        fu3.g(j10.h(i2, i3, "End index: ", " >= "));
-        return 0;
-    }
-
-    public static w61 j(int i, int i2, byte[] bArr) {
-        i(i, i + i2, bArr.length);
-        return new w61(d.i(i, i2, bArr));
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof w61) && size() == ((w61) obj).size()) {
-            if (size() == 0) {
-                return true;
-            }
-            if (!(obj instanceof w61)) {
-                return obj.equals(this);
-            }
-            w61 w61Var = (w61) obj;
-            int i = this.a;
-            int i2 = w61Var.a;
-            if (i == 0 || i2 == 0 || i == i2) {
-                int size = size();
-                if (size > w61Var.size()) {
-                    t8d.c(size, size());
-                    return false;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        switch (this.a) {
+            case 0:
+                if (this.b < this.c) {
                 }
-                if (size > w61Var.size()) {
-                    t8d.h(w61Var.size(), gp9.m(size, "Ran off end of other: 0, ", ", "));
-                    return false;
+                break;
+            case 1:
+                if (this.b < this.c) {
                 }
-                byte[] bArr = w61Var.b;
-                int l = l() + size;
-                int l2 = l();
-                int l3 = w61Var.l();
-                while (l2 < l) {
-                    if (this.b[l2] == bArr[l3]) {
-                        l2++;
-                        l3++;
-                    }
+                break;
+            case 2:
+                if (this.b < this.c) {
                 }
-                return true;
-            }
+                break;
+            case 3:
+                if (this.b < this.c) {
+                }
+                break;
+            case 4:
+                if (this.b < this.c) {
+                }
+                break;
+            default:
+                if (this.b < this.c) {
+                }
+                break;
         }
         return false;
     }
 
-    public byte h(int i) {
-        return this.b[i];
-    }
-
-    public final int hashCode() {
-        int i = this.a;
-        if (i != 0) {
-            return i;
+    @Override // java.util.Iterator
+    public final Object next() {
+        byte b = this.a;
+        int i = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                int i2 = this.b;
+                if (i2 < i) {
+                    this.b = i2 + 1;
+                    return Byte.valueOf(((z61) obj).m(i2));
+                }
+                e95.p();
+                return null;
+            case 1:
+                try {
+                    int i3 = this.b;
+                    this.b = i3 + 1;
+                    return Byte.valueOf(((msd) obj).j(i3));
+                } catch (IndexOutOfBoundsException e) {
+                    throw new NoSuchElementException(e.getMessage());
+                }
+            case 2:
+                int i4 = this.b;
+                if (i4 < i) {
+                    this.b = i4 + 1;
+                    return Byte.valueOf(((gae) obj).i(i4));
+                }
+                e95.p();
+                return null;
+            case 3:
+                int i5 = this.b;
+                if (i5 < i) {
+                    this.b = i5 + 1;
+                    return Byte.valueOf(((wpe) obj).i(i5));
+                }
+                e95.p();
+                return null;
+            case 4:
+                int i6 = this.b;
+                if (i6 < i) {
+                    this.b = i6 + 1;
+                    return Byte.valueOf(((yxe) obj).k(i6));
+                }
+                e95.p();
+                return null;
+            default:
+                int i7 = this.b;
+                if (i7 < i) {
+                    this.b = i7 + 1;
+                    return Byte.valueOf(((dtf) obj).i(i7));
+                }
+                e95.p();
+                return null;
         }
-        int size = size();
-        int l = l();
-        int i2 = size;
-        for (int i3 = l; i3 < l + size; i3++) {
-            i2 = (i2 * 31) + this.b[i3];
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        if (i2 == 0) {
-            i2 = 1;
-        }
-        this.a = i2;
-        return i2;
     }
 
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new t61(this);
+    public w61(gae gaeVar) {
+        this.d = gaeVar;
+        this.c = gaeVar.j();
     }
 
-    public void k(int i, byte[] bArr) {
-        System.arraycopy(this.b, 0, bArr, 0, i);
+    public w61(wpe wpeVar) {
+        this.d = wpeVar;
+        this.c = wpeVar.k();
     }
 
-    public int l() {
-        return 0;
+    public w61(dtf dtfVar) {
+        this.d = dtfVar;
+        this.c = dtfVar.j();
     }
 
-    public byte m(int i) {
-        return this.b[i];
+    public w61(yxe yxeVar) {
+        this.d = yxeVar;
+        this.c = yxeVar.i();
     }
 
-    public int size() {
-        return this.b.length;
-    }
-
-    public final String toString() {
-        String concat;
-        Locale locale = Locale.ROOT;
-        String hexString = Integer.toHexString(System.identityHashCode(this));
-        int size = size();
-        if (size() <= 50) {
-            concat = d9f.a(this);
-        } else {
-            int i = i(0, 47, size());
-            concat = d9f.a(i == 0 ? c : new u61(this.b, l(), i)).concat("...");
-        }
-        StringBuilder sb = new StringBuilder("<ByteString@");
-        sb.append(hexString);
-        sb.append(" size=");
-        sb.append(size);
-        sb.append(" contents=\"");
-        return j10.k(sb, concat, "\">");
+    public w61(z61 z61Var) {
+        this.d = z61Var;
+        this.c = z61Var.size();
     }
 }

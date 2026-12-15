@@ -1,38 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class w2f extends rfe {
-    private static final w2f zzb;
-    private int zzd;
-    private int zzf;
-    private pge zze = coe.e;
-    private String zzg = "";
+public final class w2f implements k9f {
+    public static final w2f b = new w2f(0);
+    public final /* synthetic */ byte a;
 
-    static {
-        w2f w2fVar = new w2f();
-        zzb = w2fVar;
-        rfe.k(w2f.class, w2fVar);
+    public /* synthetic */ w2f(byte b2) {
+        this.a = b2;
     }
 
-    @Override // rfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // k9f
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return t2f.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        if (i2 == 2) {
-            return new ioe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001a\u0002င\u0000\u0003ဈ\u0001", new Object[]{"zzd", "zze", "zzf", "zzg"});
+    }
+
+    @Override // k9f
+    public final ybf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!t2f.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (ybf) t2f.f(cls.asSubclass(t2f.class)).d(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        if (i2 == 3) {
-            return new w2f();
-        }
-        if (i2 == 4) {
-            return new t2e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
     }
 }

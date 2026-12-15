@@ -1,22 +1,70 @@
 // default package
 
-import org.telegram.messenger.voip.OrientationHelper;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.style.ReplacementSpan;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class jvb extends OrientationHelper {
-    public final /* synthetic */ lvb a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class jvb extends ReplacementSpan {
+    public ImageReceiver a;
+    public int b;
+    public int c;
+    public final boolean d;
+    public final int e;
 
-    public jvb(lvb lvbVar) {
-        this.a = lvbVar;
+    public jvb(View view, Bitmap bitmap, int i, int i2, int i3, int i4) {
+        this.b = i;
+        this.c = i2;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.a = imageReceiver;
+        imageReceiver.K0 = true;
+        imageReceiver.f0(bitmap);
+        imageReceiver.p1 = new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN);
+        this.e = i4;
+        this.d = true;
     }
 
-    @Override // org.telegram.messenger.voip.OrientationHelper
-    public final void onOrientationUpdate(int i) {
-        lvb lvbVar = this.a;
-        if (lvbVar.x) {
-            return;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int i6 = this.b;
+        int i7 = this.c;
+        ImageReceiver imageReceiver = this.a;
+        canvas.save();
+        if (this.d) {
+            imageReceiver.i0((int) f, i4 - (i7 - this.e), i6, i7);
+        } else {
+            imageReceiver.i0((int) f, zs8.g(a37.x(4.0f, i5, i3), i7, 2, i3), i6, i7);
         }
-        lvbVar.f();
+        imageReceiver.h(canvas, null);
+        canvas.restore();
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        int i3 = this.c;
+        if (fontMetricsInt != null) {
+            if (this.d) {
+                int i4 = this.e;
+                int i5 = -(i3 - i4);
+                fontMetricsInt.ascent = i5;
+                fontMetricsInt.top = i5;
+                fontMetricsInt.descent = i4;
+                fontMetricsInt.bottom = i4;
+            } else {
+                int M = ((-i3) / 2) - bm.M(4.0f);
+                fontMetricsInt.ascent = M;
+                fontMetricsInt.top = M;
+                int M2 = (i3 - (i3 / 2)) - bm.M(4.0f);
+                fontMetricsInt.descent = M2;
+                fontMetricsInt.bottom = M2;
+            }
+        }
+        return this.b;
     }
 }

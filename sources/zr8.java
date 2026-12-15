@@ -1,195 +1,213 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewPropertyAnimator;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.Random;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract /* synthetic */ class zr8 {
-    public static final /* synthetic */ int[] a = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, ru7.m1, ru7.n1, ru7.o1, ru7.p1, ru7.q1, ru7.r1, ru7.s1, ru7.t1, ru7.u1, ru7.v1, ru7.w1, ru7.x1, ru7.y1, ru7.z1, ru7.A1, ru7.B1, ru7.C1, ru7.D1, ru7.E1, ru7.F1, ru7.G1, 123, ru7.H1, ru7.I1, ru7.J1, ru7.K1, 128, ru7.M1, ru7.N1, ru7.O1, ru7.P1, ru7.Q1, ru7.R1, ru7.S1, 136, 137, ru7.T1};
+public final class zr8 extends e {
+    public final long a;
+    public owa b;
+    public xb6 c;
+    public pjc d;
+    public bva e;
+    public final boolean f;
+    public final long h;
+    public boolean n;
+    public long r;
+    public ya2 s;
+    public boolean w;
 
-    public static /* synthetic */ boolean A(Object obj) {
-        return obj != null;
-    }
-
-    public static int B(float f, int i, int i2) {
-        return View.MeasureSpec.makeMeasureSpec(am.M(f) + i, i2);
-    }
-
-    public static int C(jo5 jo5Var, float f, int i) {
-        jo5Var.getClass();
-        return am.M(f) + i;
-    }
-
-    public static int D(float f, int i, int i2) {
-        return i2 - (am.M(f) + i);
-    }
-
-    public static int E(float f, int i, int i2) {
-        return (i - am.M(f)) / i2;
-    }
-
-    public static /* synthetic */ int F(int i) {
-        if (i != 0) {
-            return i - 1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zr8(long j) {
+        super(null);
+        TLRPC.Chat chat = null;
+        this.w = true;
+        this.a = j;
+        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
+        if (M0 != null && M0.linked_monoforum_id != 0) {
+            chat = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
         }
-        throw null;
+        long j2 = chat != null ? chat.send_paid_messages_stars : 0L;
+        boolean z = M0 != null && M0.broadcast_messages_allowed;
+        this.f = z;
+        long k = Utilities.k(z ? j2 : getMessagesController().n4.c.f(), getMessagesController().n4.Q1.f(), 0L);
+        this.h = k;
+        this.n = z;
+        this.r = k;
     }
 
-    public static /* synthetic */ int[] G(int i) {
-        int[] iArr = new int[i];
-        System.arraycopy(a, 0, iArr, 0, i);
-        return iArr;
-    }
-
-    public static int a(zw zwVar) {
-        int boundLeft = zwVar.getBoundLeft();
-        int boundRight = zwVar.getBoundRight();
-        if (boundLeft < 0 || boundRight < 0 || boundRight < boundLeft) {
-            return -1;
+    public final void a0(boolean z) {
+        boolean c0;
+        if (this.e == null || this.w == (c0 = c0())) {
+            return;
         }
-        return boundRight - boundLeft;
+        this.w = c0;
+        this.e.a(c0, z);
     }
 
-    public static /* synthetic */ Integer b(int i) {
-        if (i == 0) {
-            return null;
+    public final String b0() {
+        return fi6.a0(null, null, 2131746717, fc.K0(getMessagesController().n4.R1.f()), String.valueOf(((int) (((this.r * (r0 / 1000.0f)) / 1000.0d) * getMessagesController().n4.B3.i)) / 100.0d));
+    }
+
+    public final boolean c0() {
+        return (this.r == this.h && this.n == this.f) ? false : true;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setTitle(fi6.M0(2131746738, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new ly5(this, (byte) 25));
+        this.e = this.simpleActionBar.C(1, fi6.M0(2131745586, null), null, null);
+        a0(false);
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        xyb.h(vxb.U6, null, frameLayout);
+        FrameLayout frameLayout2 = (FrameLayout) this.fragmentView;
+        owa owaVar = new owa(context, this.resourceProvider);
+        this.b = owaVar;
+        int i = vxb.X5;
+        xyb.h(i, getResourceProvider(), owaVar);
+        xb6 xb6Var = new xb6(context, this, null, true, true);
+        this.c = xb6Var;
+        xb6Var.setPadding(bm.M(16.0f), bm.M(12.0f), bm.M(16.0f), 0);
+        xyb.h(i, getResourceProvider(), this.c);
+        this.c.b(true);
+        this.c.e(0, null, false);
+        byte b = 2;
+        pjc pjcVar = new pjc(context, this.currentAccount, this.classGuid, false, new cr8(this, b), new yr8(this, b), null, this.resourceProvider);
+        this.d = pjcVar;
+        pjcVar.y1();
+        frameLayout2.addView(this.d, x2f.e(-1, -1, 51));
+        return this.fragmentView;
+    }
+
+    public final /* synthetic */ void d0(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
+        if (tL_error != null) {
+            this.e.b(false);
+            m41.e0(tL_error);
+            return;
         }
-        return Integer.valueOf(i - 1);
-    }
-
-    public static /* synthetic */ boolean c(int i, int i2) {
-        if (i != 0) {
-            return i == i2;
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        getMessagesController().d4(updates.chats, false);
+        getMessagesController().Z3(updates, false);
+        if (this.isFinished || this.finishing) {
+            return;
         }
-        throw null;
+        ya2 ya2Var = this.s;
+        if (ya2Var != null) {
+            ya2Var.run(updatepaidmessagesprice.suggestions_allowed ? updatepaidmessagesprice.send_paid_messages_stars : -1L);
+        }
+        finishFragment();
     }
 
-    public static double d(double d, double d2, double d3) {
-        return (Math.cos(d) * d2) + d3;
+    public final void e0() {
+        if (this.e.y.f) {
+            return;
+        }
+        if (!c0()) {
+            finishFragment();
+            return;
+        }
+        this.e.b(true);
+        TL_stars.updatePaidMessagesPrice updatepaidmessagesprice = new TL_stars.updatePaidMessagesPrice();
+        ij7 messagesController = getMessagesController();
+        long j = this.a;
+        updatepaidmessagesprice.channel = messagesController.h1(j);
+        boolean z = this.n;
+        updatepaidmessagesprice.send_paid_messages_stars = z ? this.r : 0L;
+        updatepaidmessagesprice.suggestions_allowed = z;
+        getConnectionsManager().sendRequest(updatepaidmessagesprice, new zr7(this, updatepaidmessagesprice, (byte) 9));
+        TLRPC.Chat M0 = getMessagesController().M0(Long.valueOf(j));
+        if (M0 != null) {
+            boolean z2 = this.n;
+            int i = M0.flags2;
+            if (z2) {
+                M0.flags2 = i | 65536;
+                M0.broadcast_messages_allowed = true;
+            } else {
+                M0.flags2 = i & (-65537);
+                M0.broadcast_messages_allowed = false;
+            }
+            getMessagesController().b4(M0, true);
+            TLRPC.Chat M02 = getMessagesController().M0(Long.valueOf(M0.linked_monoforum_id));
+            if (M02 != null) {
+                boolean z3 = this.n;
+                int i2 = M02.flags2;
+                if (z3) {
+                    M02.flags2 = i2 | TLObject.FLAG_14;
+                    M02.send_paid_messages_stars = this.r;
+                } else {
+                    M02.flags2 = i2 & (-16385);
+                    M02.send_paid_messages_stars = 0L;
+                }
+                getMessagesController().b4(M02, true);
+            }
+        }
+        ya2 ya2Var = this.s;
+        if (ya2Var != null) {
+            ya2Var.run(this.n ? this.r : -1L);
+        }
     }
 
-    public static float e(Random random, float f, float f2) {
-        return (random.nextFloat() * f) + f2;
+    @Override // org.telegram.ui.ActionBar.e
+    public final ag9 getListViewForSimpleGlass() {
+        return this.d;
     }
 
-    public static int f(float f, int i, int i2) {
-        return View.MeasureSpec.makeMeasureSpec(i - am.M(f), i2);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    public static int g(int i, int i2, int i3, int i4) {
-        return ((i - i2) / i3) + i4;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSwipeBackEnabled(MotionEvent motionEvent) {
+        return !c0();
     }
 
-    public static int h(jo5 jo5Var, float f, int i) {
-        jo5Var.getClass();
-        return i - am.M(f);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onBackPressed(boolean z) {
+        if (!c0()) {
+            return super.onBackPressed(z);
+        }
+        byte b = 0;
+        if (z) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
+            String M0 = fi6.M0(2131743393, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.S = M0;
+            deVar.U = fi6.M0(2131748181, null);
+            alertDialog$Builder.j(fi6.M0(2131754201, null), new yr8(this, b));
+            alertDialog$Builder.g(fi6.M0(2131751365, null), new yr8(this, (byte) 1));
+            showDialog(deVar);
+        }
+        return false;
     }
 
-    public static vy0 i(Activity activity, boolean z, int i, ewb ewbVar) {
-        vy0 vy0Var = new vy0(i, ewbVar, activity, z);
-        vy0Var.F();
-        return vy0Var;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        kjc kjcVar;
+        super.onFragmentCreate();
+        pjc pjcVar = this.d;
+        if (pjcVar == null || (kjcVar = pjcVar.h3) == null) {
+            return true;
+        }
+        kjcVar.O(false);
+        return true;
     }
 
-    public static gu2 j(String str, int i, int i2, int i3, nu2 nu2Var) {
-        fu2 e = kq1.e();
-        e.b = str;
-        e.w(i);
-        e.x(i2, i3);
-        return e.v(nu2Var);
-    }
-
-    public static gu2 k(String str, String str2, int i, nu2 nu2Var) {
-        fu2 e = kq1.e();
-        e.b = str;
-        e.c = str2;
-        e.w(i);
-        return e.v(nu2Var);
-    }
-
-    public static TextView l(FrameLayout frameLayout, TextView textView, FrameLayout.LayoutParams layoutParams, Context context) {
-        frameLayout.addView(textView, layoutParams);
-        return new TextView(context);
-    }
-
-    public static TextView m(LinearLayout linearLayout, TextView textView, LinearLayout.LayoutParams layoutParams, Context context) {
-        linearLayout.addView(textView, layoutParams);
-        return new TextView(context);
-    }
-
-    public static String n(long j, String str, String str2) {
-        return str + j + str2;
-    }
-
-    public static StringBuilder o(long j, String str, String str2) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(j);
-        sb.append(str2);
-        return sb;
-    }
-
-    public static StringBuilder p(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(str2);
-        sb.append(str3);
-        return sb;
-    }
-
-    public static void q(long j, StringBuilder sb) {
-        sb.append(j);
-        lf4.b(sb.toString());
-    }
-
-    public static void r(rm0 rm0Var, float f, float f2) {
-        rm0Var.s(f);
-        rm0Var.r(am.M(f2));
-    }
-
-    public static void s(ViewPropertyAnimator viewPropertyAnimator, float f, long j) {
-        viewPropertyAnimator.alpha(f).setDuration(j).start();
-    }
-
-    public static void t(ViewPropertyAnimator viewPropertyAnimator, r63 r63Var, long j) {
-        viewPropertyAnimator.setInterpolator(r63Var).setDuration(j).start();
-    }
-
-    public static void u(FrameLayout frameLayout, ewb ewbVar, TLRPC.TL_error tL_error, boolean z) {
-        new m41(frameLayout, ewbVar).g0(tL_error, z);
-    }
-
-    public static void v(TextView textView, int i, float f) {
-        textView.setTypeface(am.o());
-        textView.setTextSize(i, f);
-    }
-
-    public static void w(TextView textView, int i, float f, int i2, int i3) {
-        textView.setTextSize(i, f);
-        textView.setLines(i2);
-        textView.setMaxLines(i3);
-    }
-
-    public static void x(TextView textView, int i, ewb ewbVar, String str, int i2) {
-        hxb.X(textView, i, ewbVar);
-        textView.setText(jh6.M0(i2, str));
-    }
-
-    public static void y(String str, int i, AlertDialog$Builder alertDialog$Builder, ud udVar) {
-        alertDialog$Builder.g(jh6.M0(i, str), udVar);
-        alertDialog$Builder.o();
-    }
-
-    public static void z(String str, String str2, String str3, StringBuilder sb) {
-        sb.append(str);
-        sb.append(str2);
-        sb.append(str3);
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

@@ -1,55 +1,77 @@
 // default package
 
-import android.view.View;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class qe9 implements Runnable {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ float d;
-    public final /* synthetic */ re9 e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qe9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ se9 b;
 
-    public qe9(re9 re9Var, View view, int i, float f, float f2) {
-        this.e = re9Var;
-        this.a = view;
-        this.b = i;
-        this.c = f;
-        this.d = f2;
+    public /* synthetic */ qe9(se9 se9Var, byte b) {
+        this.a = b;
+        this.b = se9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        vz5 vz5Var = this.e.b;
-        ye9 ye9Var = (ye9) vz5Var.b;
-        if (this == ye9Var.R1) {
-            ye9Var.R1 = null;
-        }
-        View view = this.a;
-        if (view != null) {
-            ye9Var.r1(view, 0.0f, 0.0f, false);
-            if (((ye9) vz5Var.b).Q1) {
-                return;
-            }
-            try {
-                view.playSoundEffect(0);
-            } catch (Exception unused) {
-            }
-            view.sendAccessibilityEvent(1);
-            int i = this.b;
-            if (i != -1) {
-                ye9 ye9Var2 = (ye9) vz5Var.b;
-                me9 me9Var = ye9Var2.U0;
-                if (me9Var != null) {
-                    me9Var.d(i, view);
-                    return;
+        byte b = this.a;
+        se9 se9Var = this.b;
+        switch (b) {
+            case 0:
+                se9Var.s0 = false;
+                se9Var.A0 = false;
+                se9Var.w0 = SystemClock.elapsedRealtime();
+                se9Var.v0 = true;
+                se9Var.x0 = false;
+                se9Var.K.c(false);
+                se9Var.L.c(false);
+                se9Var.M.c(false);
+                ((nkb) se9Var.a).e(true);
+                break;
+            case 1:
+                se9Var.R = System.currentTimeMillis();
+                se9Var.S = 0L;
+                se9Var.s0 = true;
+                ((nkb) se9Var.a).a.K0.a(0L, true);
+                break;
+            case 2:
+                if (!se9Var.s0 && !se9Var.b()) {
+                    if (!((nkb) se9Var.a).a.Z()) {
+                        se9Var.x0 = false;
+                        se9Var.K.c(false);
+                        se9Var.L.c(false);
+                        se9Var.M.c(false);
+                        break;
+                    } else {
+                        se9Var.A0 = true;
+                        se9Var.B0 = true;
+                        ((nkb) se9Var.a).f(new qe9(se9Var, (byte) 4), true);
+                        break;
+                    }
                 }
-                ne9 ne9Var = ye9Var2.V0;
-                if (ne9Var != null) {
-                    ne9Var.c(this.c - view.getX(), this.d - view.getY(), i, view);
+                break;
+            case 3:
+                if (!se9Var.s0 && !se9Var.b()) {
+                    skb skbVar = ((nkb) se9Var.a).a.C0;
+                    if (skbVar != null) {
+                        skbVar.toggleDual();
+                    }
+                    se9Var.d(360.0f);
+                    se9Var.x0 = false;
+                    se9Var.K.c(false);
+                    se9Var.L.c(false);
+                    se9Var.M.c(false);
+                    break;
                 }
-            }
+                break;
+            default:
+                se9Var.R = System.currentTimeMillis();
+                se9Var.s0 = true;
+                re9 re9Var = se9Var.a;
+                se9Var.S = 0L;
+                ((nkb) re9Var).a.K0.a(0L, true);
+                break;
         }
     }
 }

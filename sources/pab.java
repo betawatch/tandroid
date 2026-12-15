@@ -1,37 +1,26 @@
 // default package
 
-import android.net.Uri;
-import j$.util.Objects;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pab {
-    public final int a;
-    public final long b;
-    public final Uri c;
-    public final bu5 d;
-    public final bu5 e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pab extends ag9 {
+    public int g3;
+    public final /* synthetic */ pbb h3;
 
-    public pab(int i, long j, Uri uri, dh9 dh9Var, dh9 dh9Var2) {
-        this.a = i;
-        this.b = j;
-        this.c = uri;
-        this.d = bu5.q(dh9Var);
-        this.e = bu5.q(dh9Var2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pab(pbb pbbVar, Context context) {
+        super(context, null);
+        this.h3 = pbbVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        uab uabVar;
+        super.onMeasure(i, i2);
+        if (this.g3 != getMeasuredHeight() && (uabVar = this.h3.X) != null) {
+            uabVar.f();
         }
-        if (!(obj instanceof pab)) {
-            return false;
-        }
-        pab pabVar = (pab) obj;
-        return this.a == pabVar.a && this.b == pabVar.b && Objects.equals(this.c, pabVar.c) && Objects.equals(this.d, pabVar.d) && Objects.equals(this.e, pabVar.e);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
+        this.g3 = getMeasuredHeight();
     }
 }

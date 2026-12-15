@@ -1,303 +1,108 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
-import android.graphics.RecordingCanvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.RenderNode;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class m35 {
-    public static final ColorMatrixColorFilter v = new ColorMatrixColorFilter(new ColorMatrix());
-    public int b;
-    public ko5 c;
-    public FrameLayout d;
-    public boolean j;
-    public ColorMatrixColorFilter k;
-    public boolean l;
-    public int p;
-    public int q;
-    public int r;
-    public int s;
-    public int t;
-    public int u;
-    public final ArrayList a = new ArrayList();
-    public final RenderNode e = em1.m();
-    public final l35 f = new l35(this, 1);
-    public final l35 g = new l35(this, 2);
-    public final l35 h = new l35(this, 3);
-    public final l35 i = new l35(this, 4);
-    public byte m = 1;
-    public byte n = 1;
-    public int o = 1;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class m35 extends Drawable {
+    public final int a;
+    public final RectF b;
+    public final Path c;
+    public final Paint d;
+    public final r9b e;
+    public boolean f;
+    public il4 g;
+    public sm3 h;
+    public boolean i;
 
-    public static int a(int i, int i2) {
-        int i3 = i % i2;
-        return i3 > i2 / 2 ? i3 - i2 : i3 < (-i2) / 2 ? i3 + i2 : i3;
-    }
-
-    public final void b(int i, Canvas canvas, RectF rectF, int i2, float f, float f2) {
-        for (int i3 = 0; i3 < this.b; i3++) {
-            k35 k35Var = (k35) this.a.get(i3);
-            if (RectF.intersects(k35Var.a, rectF)) {
-                RectF rectF2 = ah4.c(i) ? k35Var.d : k35Var.c;
-                byte b = ah4.c(i) ? k35Var.p : k35Var.o;
-                canvas.save();
-                float f3 = i2 << 1;
-                RectF rectF3 = k35Var.a;
-                float f4 = i2;
-                canvas.clipRect(((rectF3.left - f3) - f) / f4, ((rectF3.top - f3) - f2) / f4, ((rectF3.right + f3) - f) / f4, ((rectF3.bottom + f3) - f2) / f4);
-                canvas.translate((rectF2.left - f) / f4, (rectF2.top - f2) / f4);
-                if (b != i2) {
-                    float f5 = b / f4;
-                    canvas.scale(f5, f5);
-                }
-                canvas.drawRenderNode(k35Var.a(i));
-                canvas.restore();
-            }
+    public m35(int i, int i2, boolean z) {
+        this.b = new RectF();
+        this.c = new Path();
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = i;
+        paint.setColor(i2);
+        if (!z || Build.VERSION.SDK_INT < 29) {
+            this.e = null;
+        } else {
+            this.e = new r9b(1, 25);
         }
     }
 
-    public final void c(Canvas canvas, int i, float f, float f2, float f3, float f4) {
-        for (int i2 = 0; i2 < this.b; i2++) {
-            k35 k35Var = (k35) this.a.get(i2);
-            if (k35Var.a.intersects(f, f2, f3, f4)) {
-                RectF rectF = ah4.c(i) ? k35Var.d : k35Var.c;
-                byte b = ah4.c(i) ? k35Var.p : k35Var.o;
-                RenderNode a = k35Var.a(i);
-                canvas.save();
-                canvas.clipRect(k35Var.a);
-                canvas.translate(rectF.left, rectF.top);
-                float f5 = b;
-                canvas.scale(f5, f5);
-                canvas.drawRenderNode(a);
-                canvas.restore();
-            }
-        }
-    }
-
-    public final l35 d(int i) {
-        int F = zr8.F(i);
-        if (F == 0) {
-            return this.f;
-        }
-        if (F == 1) {
-            return this.g;
-        }
-        if (F == 2) {
-            return this.h;
-        }
-        if (F == 3) {
-            this.j = true;
-            return this.i;
-        }
-        ih6.i("Unknown source index: ".concat(ah4.B(i)));
-        return null;
-    }
-
-    public final void e() {
-        int i;
-        int ceil;
-        k35 k35Var;
-        int i2 = 0;
-        while (true) {
-            int i3 = this.b;
-            ArrayList arrayList = this.a;
-            if (i2 >= i3) {
-                this.e.setPosition(0, 0, this.d.getWidth(), this.d.getHeight());
-                RecordingCanvas beginRecording = this.e.beginRecording();
-                for (int i4 = 0; i4 < this.b; i4++) {
-                    k35 k35Var2 = (k35) arrayList.get(i4);
-                    beginRecording.save();
-                    RectF rectF = k35Var2.a;
-                    RectF rectF2 = k35Var2.c;
-                    beginRecording.clipRect(rectF);
-                    beginRecording.translate(rectF2.left, rectF2.top);
-                    float f = k35Var2.o;
-                    beginRecording.scale(f, f);
-                    beginRecording.drawRenderNode(k35Var2.e);
-                    beginRecording.restore();
-                    beginRecording.drawRect(k35Var2.a, jwb.Hm);
-                    beginRecording.drawRect(rectF2, jwb.Gm);
-                }
-                this.e.endRecording();
-                return;
-            }
-            k35 k35Var3 = (k35) arrayList.get(i2);
-            ko5 ko5Var = this.c;
-            boolean z = this.j;
-            int width = this.d.getWidth();
-            int height = this.d.getHeight();
-            RectF rectF3 = k35Var3.c;
-            RectF rectF4 = k35Var3.d;
-            float f2 = k35Var3.s;
-            byte b = k35Var3.o;
-            if (f2 <= 0.0f) {
-                i = i2;
-                ceil = 0;
-            } else {
-                i = i2;
-                ceil = ((int) Math.ceil(gwb.z(f2, 0.57735f, 0.5f, 3.0f))) * b;
-            }
-            int ceil2 = (k35Var3.q / 2) + (k35Var3.t <= 0.0f ? 0 : ((int) Math.ceil(gwb.z(r2, 0.57735f, 0.5f, 3.0f))) * k35Var3.p) + ceil + 1;
-            RectF rectF5 = k35Var3.r;
-            rectF5.set(k35Var3.a);
-            float f3 = -ceil2;
-            rectF5.inset(f3, f3);
-            Rect rect = k35Var3.b;
-            int i5 = k35Var3.q;
-            if (i5 <= 0) {
-                ih6.i("n must be positive");
-                return;
-            }
-            float f4 = i5;
-            rect.left = ((int) Math.floor(rectF5.left / f4)) * i5;
-            rect.top = ((int) Math.floor(rectF5.top / f4)) * i5;
-            rect.right = ((int) Math.ceil(rectF5.right / f4)) * i5;
-            rect.bottom = ((int) Math.ceil(rectF5.bottom / f4)) * i5;
-            rectF3.set(rect);
-            rectF3.offset(k35Var3.u, k35Var3.v);
-            rectF4.set(rect);
-            rectF4.offset(k35Var3.w, k35Var3.x);
-            byte b2 = k35Var3.p;
-            float f5 = rectF4.left;
-            if (f5 < 0.0f) {
-                k35Var = k35Var3;
-                rectF4.left = (((float) Math.ceil((-f5) / r13)) * b2) + f5;
-            } else {
-                k35Var = k35Var3;
-            }
-            float f6 = rectF4.top;
-            if (f6 < 0.0f) {
-                rectF4.top = (((float) Math.ceil((-f6) / r11)) * b2) + f6;
-            }
-            if (width > 0) {
-                float f7 = rectF4.right;
-                if (f7 > width) {
-                    rectF4.right = f7 - (((float) Math.ceil((f7 - r3) / r6)) * b2);
-                }
-            }
-            if (height > 0) {
-                float f8 = rectF4.bottom;
-                if (f8 > height) {
-                    rectF4.bottom = f8 - (((float) Math.ceil((f8 - r3) / r6)) * b2);
-                }
-            }
-            k35Var.k = rect.width() / k35Var.o;
-            k35Var.l = rect.height() / k35Var.o;
-            k35Var.m = Math.max(1, Math.round(rectF4.width() / k35Var.p));
-            k35Var.n = Math.max(1, Math.round(rectF4.height() / k35Var.p));
-            k35Var.e.setPosition(0, 0, k35Var.k, k35Var.l);
-            RecordingCanvas beginRecording2 = k35Var.e.beginRecording();
-            beginRecording2.save();
-            float f9 = 1.0f / k35Var.o;
-            beginRecording2.scale(f9, f9, 0.0f, 0.0f);
-            beginRecording2.translate(-rectF3.left, -rectF3.top);
-            ko5Var.f(beginRecording2, rectF3);
-            beginRecording2.restore();
-            k35Var.e.endRecording();
-            k35Var.f.setPosition(0, 0, k35Var.k, k35Var.l);
-            k35Var.f.beginRecording().drawRenderNode(k35Var.e);
-            k35Var.f.endRecording();
-            k35Var.g.setPosition(0, 0, k35Var.m, k35Var.n);
-            RecordingCanvas beginRecording3 = k35Var.g.beginRecording();
-            float f10 = rectF3.left - rectF4.left;
-            float f11 = k35Var.p;
-            beginRecording3.translate(f10 / f11, (rectF3.top - rectF4.top) / f11);
-            byte b3 = k35Var.o;
-            byte b4 = k35Var.p;
-            if (b3 != b4) {
-                float f12 = b3 / b4;
-                beginRecording3.scale(f12, f12);
-            }
-            beginRecording3.drawRenderNode(k35Var.f);
-            k35Var.g.endRecording();
-            if (z) {
-                k35Var.h.setPosition(0, 0, k35Var.k, k35Var.l);
-                k35Var.h.beginRecording().drawRenderNode(k35Var.e);
-                k35Var.h.endRecording();
-                k35Var.i.setPosition(0, 0, k35Var.m, k35Var.n);
-                RecordingCanvas beginRecording4 = k35Var.i.beginRecording();
-                float f13 = rectF3.left - rectF4.left;
-                float f14 = k35Var.p;
-                beginRecording4.translate(f13 / f14, (rectF3.top - rectF4.top) / f14);
-                byte b5 = k35Var.o;
-                byte b6 = k35Var.p;
-                if (b5 != b6) {
-                    float f15 = b5 / b6;
-                    beginRecording4.scale(f15, f15);
-                }
-                beginRecording4.drawRenderNode(k35Var.h);
-                k35Var.i.endRecording();
-            }
-            i2 = i + 1;
-        }
-    }
-
-    public final void f(boolean z) {
-        if (this.l == z) {
+    public final void a() {
+        boolean z = this.e != null && this.i && we6.e(131072);
+        if (this.f == z) {
             return;
         }
-        this.l = z;
-        byte b = z ? (byte) 5 : (byte) 1;
-        this.m = b;
-        byte b2 = z ? (byte) 10 : (byte) 1;
-        this.n = b2;
-        this.o = Math.max((int) b, (int) b2);
-        for (int i = 0; i < this.b; i++) {
-            ((k35) this.a.get(i)).b(this.m, this.n, this.o);
+        this.f = z;
+        if (z) {
+            tj2 d = tj2.d();
+            il4 il4Var = new il4(this, (byte) 23);
+            this.g = il4Var;
+            d.a(15, il4Var);
+        } else {
+            tj2.d().g(this.g);
         }
-        h();
+        invalidateSelf();
     }
 
-    public final void g(i45 i45Var) {
-        ArrayList arrayList;
-        this.b = i45Var.b;
-        while (true) {
-            int i = this.b;
-            arrayList = this.a;
-            if (i <= arrayList.size()) {
-                break;
-            } else {
-                arrayList.add(new k35(arrayList.size()));
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.drawPath(this.c, this.d);
+        r9b r9bVar = this.e;
+        if (r9bVar != null) {
+            if (this.f || !this.i) {
+                canvas.save();
+                canvas.clipPath(this.c);
+                if (this.g == null) {
+                    r9bVar.d();
+                }
+                r9bVar.a(canvas, this.a);
+                canvas.restore();
+                if (this.g == null) {
+                    invalidateSelf();
+                }
             }
         }
-        for (int i2 = 0; i2 < this.b; i2++) {
-            k35 k35Var = (k35) arrayList.get(i2);
-            k35Var.a.set(i45Var.c(i2));
-            k35Var.b(this.m, this.n, this.o);
-            k35Var.c(this.k);
-            int i3 = this.p;
-            int i4 = this.q;
-            int i5 = this.r;
-            int i6 = this.s;
-            k35Var.u = i3;
-            k35Var.v = i4;
-            k35Var.w = i5;
-            k35Var.x = i6;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        float min = Math.min(rect.width(), rect.height()) / 2.0f;
+        RectF rectF = this.b;
+        rectF.set(rect);
+        this.c.rewind();
+        this.c.addRoundRect(rectF, min, min, Path.Direction.CW);
+        r9b r9bVar = this.e;
+        if (r9bVar != null) {
+            r9bVar.g(rectF);
         }
     }
 
-    public final void h() {
-        this.p = -a(this.t, this.m);
-        this.q = -a(this.u, this.m);
-        this.r = -a(this.t, this.n);
-        this.s = -a(this.u, this.n);
-        for (int i = 0; i < this.b; i++) {
-            k35 k35Var = (k35) this.a.get(i);
-            int i2 = this.p;
-            int i3 = this.q;
-            int i4 = this.r;
-            int i5 = this.s;
-            k35Var.u = i2;
-            k35Var.v = i3;
-            k35Var.w = i4;
-            k35Var.x = i5;
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.d.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.d.setColorFilter(colorFilter);
+    }
+
+    public m35(int i) {
+        this(hp2.o(i, 128), i, true);
     }
 }

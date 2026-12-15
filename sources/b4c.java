@@ -1,49 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum b4c extends a5c {
-    public b4c() {
-        super("CommentEnd", 48);
+public final class b4c extends c4 {
+    public static final Parcelable.Creator<b4c> CREATOR = new tod(9);
+    public final z3c a;
+    public final String b;
+
+    static {
+        new b4c("supported", null);
+        new b4c("not-supported", null);
     }
 
-    @Override // a5c
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        a2c a2cVar = k2cVar.n;
-        char d = rl1Var.d();
-        z3c z3cVar = a5c.k0;
-        if (d == 0) {
-            k2cVar.m(this);
-            StringBuilder sb = a2cVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            k2cVar.c = z3cVar;
-            return;
+    public b4c(String str, String str2) {
+        z6f.h(str);
+        try {
+            this.a = z3c.a(str);
+            this.b = str2;
+        } catch (a4c e) {
+            throw new IllegalArgumentException(e);
         }
-        if (d == '!') {
-            k2cVar.m(this);
-            k2cVar.c = a5c.n0;
-            return;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof b4c)) {
+            return false;
         }
-        if (d == '-') {
-            k2cVar.m(this);
-            a2cVar.e.append('-');
-            return;
-        }
-        v2c v2cVar = a5c.a;
-        if (d == '>') {
-            k2cVar.i();
-            k2cVar.c = v2cVar;
-        } else if (d == 65535) {
-            k2cVar.l(this);
-            k2cVar.i();
-            k2cVar.c = v2cVar;
-        } else {
-            k2cVar.m(this);
-            StringBuilder sb2 = a2cVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            k2cVar.c = z3cVar;
-        }
+        b4c b4cVar = (b4c) obj;
+        return yff.a(this.a, b4cVar.a) && yff.a(this.b, b4cVar.b);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.s(parcel, r);
     }
 }

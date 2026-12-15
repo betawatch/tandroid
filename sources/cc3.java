@@ -1,26 +1,35 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cc3 {
-    public final String a;
-    public final ArrayList b;
-    public final String c;
-    public Integer d;
-    public wcf e;
-    public final int f;
-    public final int g;
-    public final byte h;
+public final /* synthetic */ class cc3 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fc3 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public cc3(byte[] bArr, String str, ArrayList arrayList, String str2, int i, int i2, int i3) {
-        this.a = str;
-        this.b = arrayList;
-        this.c = str2;
-        this.f = i2;
-        this.g = i;
-        this.h = i3;
+    public /* synthetic */ cc3(fc3 fc3Var, byte b) {
+        this.a = b;
+        this.b = fc3Var;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        byte b2 = 1;
+        fc3 fc3Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_help_dismissSuggestion tL_help_dismissSuggestion = new TLRPC.TL_help_dismissSuggestion();
+                tL_help_dismissSuggestion.suggestion = "VALIDATE_PASSWORD";
+                tL_help_dismissSuggestion.peer = new TLRPC.TL_inputPeerEmpty();
+                fc3Var.getConnectionsManager().sendRequest(tL_help_dismissSuggestion, new cc3(fc3Var, b2));
+                break;
+            default:
+                fc3Var.getMessagesController().a3(true);
+                break;
+        }
     }
 }

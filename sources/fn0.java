@@ -12,7 +12,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class fn0 extends Drawable {
     public float a = 1.0f;
@@ -73,13 +73,13 @@ public final class fn0 extends Drawable {
                 canvas.drawRect(bounds, paint3);
                 return;
             }
-            RectF rectF = am.P;
+            RectF rectF = bm.P;
             rectF.set(bounds);
             canvas.drawRoundRect(rectF, f, f, paint3);
             return;
         }
         if (drawable != null) {
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ru7.d4, 31);
+            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ov7.d4, 31);
             drawable.setBounds(bounds);
             drawable.draw(canvas);
             Rect rect = this.c;
@@ -88,7 +88,7 @@ public final class fn0 extends Drawable {
             } else {
                 canvas.save();
                 getPadding(rect);
-                RectF rectF2 = am.P;
+                RectF rectF2 = bm.P;
                 rectF2.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
                 this.d.rewind();
                 this.d.addRoundRect(rectF2, f, f, Path.Direction.CW);
@@ -98,14 +98,14 @@ public final class fn0 extends Drawable {
             }
             canvas.restore();
             getPadding(rect);
-            RectF rectF3 = am.P;
+            RectF rectF3 = bm.P;
             rectF3.set(bounds.left + rect.left, bounds.top + rect.top, bounds.right - rect.right, bounds.bottom - rect.bottom);
             paint3.setColor(1711276032);
             canvas.drawRoundRect(rectF3, f, f, paint3);
             return;
         }
         if (f > 0.0f) {
-            RectF rectF4 = am.P;
+            RectF rectF4 = bm.P;
             rectF4.set(bounds);
             if (cn0Var == null || !cn0Var.c()) {
                 canvas.drawRoundRect(rectF4, f, f, paint2);
@@ -130,7 +130,7 @@ public final class fn0 extends Drawable {
             canvas.drawRect(bounds, paint3);
             return;
         }
-        RectF rectF5 = am.P;
+        RectF rectF5 = bm.P;
         rectF5.set(bounds);
         canvas.drawRoundRect(rectF5, f, f, paint3);
     }

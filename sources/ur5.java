@@ -1,63 +1,14 @@
 // default package
 
-import java.util.Arrays;
+import android.os.Build;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ur5 {
-    public final String a;
-    public final float b;
-    public final int c;
-    public final String d;
+public abstract class ur5 {
+    public static final iv5 a;
 
-    public ur5(float f, int i, String str, String str2) {
-        int i2 = rpe.a;
-        this.a = str == null ? "" : str;
-        this.b = f;
-        this.c = i;
-        this.d = str2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ur5)) {
-            return false;
-        }
-        ur5 ur5Var = (ur5) obj;
-        return d4f.a(this.a, ur5Var.a) && Float.compare(this.b, ur5Var.b) == 0 && this.c == ur5Var.c && d4f.a(this.d, ur5Var.d);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Float.valueOf(this.b), Integer.valueOf(this.c), this.d});
-    }
-
-    public final String toString() {
-        r0e r0eVar = new r0e(ur5.class.getSimpleName(), (byte) 1);
-        byte b = 28;
-        boolean z = false;
-        op9 op9Var = new op9(b, z);
-        ((op9) r0eVar.d).d = op9Var;
-        r0eVar.d = op9Var;
-        op9Var.c = this.a;
-        op9Var.b = "text";
-        String valueOf = String.valueOf(this.b);
-        wod wodVar = new wod(b, z);
-        ((op9) r0eVar.d).d = wodVar;
-        r0eVar.d = wodVar;
-        wodVar.c = valueOf;
-        wodVar.b = "confidence";
-        String valueOf2 = String.valueOf(this.c);
-        wod wodVar2 = new wod(b, z);
-        ((op9) r0eVar.d).d = wodVar2;
-        wodVar2.c = valueOf2;
-        wodVar2.b = "index";
-        op9 op9Var2 = new op9(b, z);
-        wodVar2.d = op9Var2;
-        r0eVar.d = op9Var2;
-        op9Var2.c = this.d;
-        op9Var2.b = "mid";
-        return r0eVar.toString();
+    static {
+        Integer valueOf = Integer.valueOf(ov7.a4);
+        a = Build.VERSION.SDK_INT < 32 ? iv5.p(4, 12, valueOf, 6396, 4) : iv5.s(12, valueOf, 6396, 4, 3145980, 82172, 737532, 9126140, 33904892, 202070268, 744444, 67108860, 743676, 3152124, 88316, 81980, 205215996, 3890172);
     }
 }

@@ -1,33 +1,25 @@
 // default package
 
-import java.util.Locale;
-import java.util.UUID;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class rha {
-    public final b0c a;
-    public final dlc b;
-
-    public rha(b0c b0cVar, dlc dlcVar) {
-        b0cVar.getClass();
-        dlcVar.getClass();
-        this.a = b0cVar;
-        this.b = dlcVar;
-    }
-
-    public final kha a(kha khaVar) {
-        String str;
-        this.b.getClass();
-        UUID randomUUID = UUID.randomUUID();
-        randomUUID.getClass();
-        String uuid = randomUUID.toString();
-        uuid.getClass();
-        String lowerCase = ulb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
-        lowerCase.getClass();
-        String str2 = (khaVar == null || (str = khaVar.b) == null) ? lowerCase : str;
-        int i = khaVar != null ? khaVar.c + 1 : 0;
-        this.a.getClass();
-        return new kha(lowerCase, str2, i, b0c.a().b);
-    }
+    public float[] a;
+    public Bitmap g;
+    public e55 h;
+    public Bitmap i;
+    public boolean j;
+    public int m;
+    public Bitmap n;
+    public Canvas o;
+    public final f55 b = new f55();
+    public final g55 c = new g55();
+    public final g55 d = new g55();
+    public final Paint e = new Paint(2);
+    public final Paint f = new Paint(5);
+    public float k = 1.0f;
+    public int l = -1;
 }

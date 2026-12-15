@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class f70 implements fy7 {
+public final class f70 implements cz7 {
     public static final f70 a = new f70();
-    public static final be4 b = be4.c("trigger");
+    public static final pe4 b = pe4.c("profilingTrigger");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        ((gy7) obj2).e(b, ((t90) ((k13) obj)).a);
+        ((dz7) obj2).a(b, ((t90) ((x13) obj)).a);
     }
 }

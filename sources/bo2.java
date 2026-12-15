@@ -1,150 +1,142 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class bo2 {
-    public static final bo2 h = new bo2(1, 2, 3, null, -1, -1);
-    public static final String i;
-    public static final String j;
-    public static final String k;
-    public static final String l;
-    public static final String m;
-    public static final String n;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final byte[] d;
-    public final int e;
-    public final int f;
-    public int g;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class bo2 extends FrameLayout implements oxb {
+    public final rxb a;
+    public final mf0 b;
+    public final TextView c;
+    public final TextView d;
+    public boolean e;
+    public boolean f;
+    public Drawable h;
+    public ShapeDrawable n;
+    public int r;
 
-    static {
-        String str = nkc.a;
-        i = "0";
-        j = "1";
-        k = "2";
-        l = "3";
-        m = "4";
-        n = "5";
+    public bo2(Context context, rxb rxbVar) {
+        super(context);
+        this.a = rxbVar;
+        setWillNotDraw(false);
+        mf0 mf0Var = new mf0(context);
+        this.b = mf0Var;
+        mf0Var.setRoundRadius(bm.M(8.0f));
+        addView(mf0Var, x2f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        linearLayout.setGravity(16);
+        addView(linearLayout, x2f.d(-1, -1.0f, ov7.D1, 71.0f, 0.0f, 20.0f, 0.0f));
+        TextView textView = new TextView(context);
+        this.c = textView;
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setIncludeFontPadding(false);
+        textView.setGravity(16);
+        textView.setTextSize(1, 16.0f);
+        textView.setTypeface(bm.q1("fonts/rmedium.ttf"));
+        linearLayout.addView(textView, x2f.o(-1, 20));
+        TextView textView2 = new TextView(context);
+        this.d = textView2;
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setIncludeFontPadding(false);
+        textView2.setGravity(16);
+        textView2.setTextSize(1, 14.0f);
+        linearLayout.addView(textView2, x2f.k(0.0f, 2.0f, 0.0f, 0.0f, -1, 18));
+        updateColors();
     }
 
-    public bo2(int i2, int i3, int i4, byte[] bArr, int i5, int i6) {
-        this.a = i2;
-        this.b = i3;
-        this.c = i4;
-        this.d = bArr;
-        this.e = i5;
-        this.f = i6;
-    }
-
-    public static String a(int i2) {
-        return i2 != -1 ? i2 != 1 ? i2 != 2 ? gp9.k(i2, "Undefined color range ") : "Limited range" : "Full range" : "Unset color range";
-    }
-
-    public static String b(int i2) {
-        return i2 != -1 ? i2 != 6 ? i2 != 1 ? i2 != 2 ? gp9.k(i2, "Undefined color space ") : "BT601" : "BT709" : "BT2020" : "Unset color space";
-    }
-
-    public static String c(int i2) {
-        return i2 != -1 ? i2 != 10 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 6 ? i2 != 7 ? gp9.k(i2, "Undefined color transfer ") : "HLG" : "ST2084 PQ" : "SDR SMPTE 170M" : "sRGB" : "Linear" : "Gamma 2.2" : "Unset color transfer";
-    }
-
-    public static boolean e(bo2 bo2Var) {
-        if (bo2Var == null) {
-            return true;
-        }
-        int i2 = bo2Var.a;
-        if (i2 != -1 && i2 != 1 && i2 != 2) {
-            return false;
-        }
-        int i3 = bo2Var.b;
-        if (i3 != -1 && i3 != 2) {
-            return false;
-        }
-        int i4 = bo2Var.c;
-        if ((i4 != -1 && i4 != 3) || bo2Var.d != null) {
-            return false;
-        }
-        int i5 = bo2Var.f;
-        if (i5 != -1 && i5 != 8) {
-            return false;
-        }
-        int i6 = bo2Var.e;
-        return i6 == -1 || i6 == 8;
-    }
-
-    public static int f(int i2) {
-        if (i2 == 1) {
-            return 1;
-        }
-        if (i2 != 9) {
-            return (i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) ? 2 : -1;
-        }
-        return 6;
-    }
-
-    public static int g(int i2) {
-        if (i2 == 1) {
-            return 3;
-        }
-        if (i2 == 4) {
-            return 10;
-        }
-        if (i2 == 13) {
-            return 2;
-        }
-        if (i2 == 16) {
-            return 6;
-        }
-        if (i2 != 18) {
-            return (i2 == 6 || i2 == 7) ? 3 : -1;
-        }
-        return 7;
-    }
-
-    public final boolean d() {
-        return (this.a == -1 || this.b == -1 || this.c == -1) ? false : true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && bo2.class == obj.getClass()) {
-            bo2 bo2Var = (bo2) obj;
-            if (this.a == bo2Var.a && this.b == bo2Var.b && this.c == bo2Var.c && Arrays.equals(this.d, bo2Var.d) && this.e == bo2Var.e && this.f == bo2Var.f) {
-                return true;
+    public static String b(TL_wallet.nftItem nftitem, String str) {
+        ArrayList<TL_wallet.nftAttribute> arrayList = nftitem.attributes;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_wallet.nftAttribute nftattribute = arrayList.get(i);
+            i++;
+            TL_wallet.nftAttribute nftattribute2 = nftattribute;
+            if (TextUtils.equals(nftattribute2.trait_type, str)) {
+                return nftattribute2.value;
             }
         }
-        return false;
+        return null;
     }
 
-    public final int hashCode() {
-        int i2 = this.g;
-        if (i2 != 0) {
-            return i2;
+    public static qt5 c(TL_wallet.nftItem nftitem, boolean z) {
+        TLRPC.WebDocument webDocument;
+        if ((!z || (webDocument = nftitem.image_small) == null) && (webDocument = nftitem.image) == null) {
+            webDocument = nftitem.image_small;
         }
-        int hashCode = ((((Arrays.hashCode(this.d) + ((((((527 + this.a) * 31) + this.b) * 31) + this.c) * 31)) * 31) + this.e) * 31) + this.f;
-        this.g = hashCode;
-        return hashCode;
+        if (webDocument == null) {
+            return null;
+        }
+        return qt5.p(b8d.c(webDocument));
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("ColorInfo(");
-        sb.append(b(this.a));
-        sb.append(", ");
-        sb.append(a(this.b));
-        sb.append(", ");
-        sb.append(c(this.c));
-        sb.append(", ");
-        sb.append(this.d != null);
-        sb.append(", ");
-        int i2 = this.e;
-        sb.append(i2 != -1 ? kq1.p(i2, "bit Luma") : "NA");
-        sb.append(", ");
-        int i3 = this.f;
-        return j10.k(sb, i3 != -1 ? kq1.p(i3, "bit Chroma") : "NA", ")");
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setGrid(boolean z) {
+        if (this.f == z) {
+            return;
+        }
+        this.f = z;
+        FrameLayout.LayoutParams d = z ? x2f.d(-1, -1.0f, ov7.D1, 3.33f, 4.0f, 3.33f, 4.0f) : x2f.d(46, 46.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f);
+        mf0 mf0Var = this.b;
+        mf0Var.setLayoutParams(d);
+        mf0Var.setRoundRadius(bm.M(z ? 11.0f : 8.0f));
+        ((View) this.c.getParent()).setVisibility(z ? 8 : 0);
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.A6));
+        hashSet.add(Integer.valueOf(vxb.t6));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int u0;
+        super.onDraw(canvas);
+        if (this.h != null && this.n != null && (u0 = vxb.u0(vxb.s6, this.a)) != this.r) {
+            this.r = u0;
+            this.h.setColorFilter(new PorterDuffColorFilter(u0, PorterDuff.Mode.SRC_IN));
+            vxb.A1(vxb.p1(0.1f, u0), this.n);
+            mf0 mf0Var = this.b;
+            if (mf0Var != null) {
+                mf0Var.invalidate();
+            }
+        }
+        if (this.e) {
+            canvas.drawRect(fi6.a0 ? 0.0f : bm.M(71.0f), getHeight() - 1, getWidth() - (fi6.a0 ? bm.M(71.0f) : 0), getHeight(), vxb.h0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.f ? 112.0f : 58.0f), TLObject.FLAG_30));
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        setBackgroundColor(0);
+        int i = vxb.A6;
+        rxb rxbVar = this.a;
+        this.c.setTextColor(vxb.u0(i, rxbVar));
+        this.d.setTextColor(vxb.u0(vxb.t6, rxbVar));
     }
 }

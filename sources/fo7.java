@@ -1,16 +1,12 @@
 // default package
 
-import android.text.Layout;
-import android.view.View;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class fo7 extends t06 {
+    public final p68 e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public interface fo7 {
-    Layout a();
-
-    boolean e();
-
-    View f();
-
-    String g();
+    public fo7(int i, p68 p68Var) {
+        super(i, (byte) 1);
+        this.e = p68Var;
+    }
 }

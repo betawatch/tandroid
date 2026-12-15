@@ -1,117 +1,140 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class p29 extends LinearLayout implements bwb {
-    public final ez8 a;
-    public final pg6 b;
-    public final ImageReceiver c;
-    public final TextView d;
-    public boolean e;
+public final class p29 extends nsc {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ rxb b;
+    public final /* synthetic */ ipa c;
 
-    public p29(Context context, ez8 ez8Var) {
-        super(context);
-        ImageReceiver imageReceiver = new ImageReceiver(this);
-        this.c = imageReceiver;
-        this.a = ez8Var;
-        setOrientation(1);
-        pg6 pg6Var = new pg6();
-        this.b = pg6Var;
-        int i = jwb.G6;
-        int w0 = jwb.w0(i, ez8Var);
-        pg6Var.g(jwb.r1(0.05f, w0), jwb.r1(0.15f, w0), jwb.r1(0.1f, w0), jwb.r1(0.3f, w0));
-        pg6Var.j(4.0f);
-        pg6Var.x.setStrokeWidth(am.M(1.0f));
-        imageReceiver.q0(am.M(4.0f));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setGravity(jh6.a0 ? 5 : 3);
-        hxb.X(textView, i, ez8Var);
-        textView.setTextSize(1, 16.0f);
-        boolean z = jh6.a0;
-        addView(textView, b1f.t(-1, -2, 55, z ? 70 : 18, 10, z ? 18 : 70, 4));
-        TextView textView2 = new TextView(context);
-        textView2.setGravity(jh6.a0 ? 5 : 3);
-        hxb.X(textView2, jwb.z6, ez8Var);
-        textView2.setText(jh6.M0(2131752664, null));
-        textView2.setTextSize(1, 13.0f);
-        boolean z2 = jh6.a0;
-        addView(textView2, b1f.t(-1, -2, 55, z2 ? 70 : 18, 0, z2 ? 18 : 70, 8));
-        setWillNotDraw(false);
+    public p29(ipa ipaVar, int i, rxb rxbVar) {
+        this.c = ipaVar;
+        this.a = i;
+        this.b = rxbVar;
     }
 
-    public final void a(TLRPC.TL_businessLocation tL_businessLocation, boolean z) {
-        if (tL_businessLocation != null) {
-            this.d.setText(tL_businessLocation.address);
-            TLRPC.GeoPoint geoPoint = tL_businessLocation.geo_point;
-            ImageReceiver imageReceiver = this.c;
-            if (geoPoint != null) {
-                imageReceiver.c0(vs5.p(g6d.b(tL_businessLocation.geo_point, am.M(44.0f), am.M(44.0f), 15, Math.min(2, (int) Math.ceil(am.p)))), "44_44", this.b, 0L, null, null, 0);
-            } else {
-                imageReceiver.g0(null);
+    @Override // nsc
+    public final void a(ArrayList arrayList) {
+        ipa ipaVar = this.c;
+        q6b q6bVar = ipaVar.e;
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            Integer num = (Integer) obj;
+            int intValue = num.intValue();
+            if (intValue != -1 && intValue != -2) {
+                arrayList2.add(num);
             }
         }
-        this.e = z;
-        setPadding(0, 0, 0, z ? 1 : 0);
-        invalidate();
-    }
-
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float M = jh6.a0 ? am.M(16.0f) : getWidth() - am.M(60.0f);
-        float M2 = am.M(8.0f);
-        float M3 = am.M(44.0f);
-        float M4 = am.M(44.0f);
-        ImageReceiver imageReceiver = this.c;
-        imageReceiver.i0(M, M2, M3, M4);
-        imageReceiver.h(canvas, null);
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint V0 = jwb.V0("paintDivider", this.a);
-            if (V0 == null) {
-                V0 = jwb.j0;
-            }
-            canvas.drawRect(am.M(jh6.a0 ? 0.0f : 21.33f), getMeasuredHeight() - 1, getWidth() - am.M(jh6.a0 ? 21.33f : 0.0f), getMeasuredHeight(), V0);
+        q6bVar.l(arrayList2);
+        c39 currentPage = ipaVar.getCurrentPage();
+        if (currentPage != null) {
+            int f = currentPage.d ? q6bVar.f(currentPage.e.d) + 1 : 0;
+            ipaVar.n.g(0.0f, f, f);
         }
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        pg6 pg6Var = this.b;
-        if (pg6Var != null) {
-            try {
-                int w0 = jwb.w0(jwb.G6, this.a);
-                pg6Var.g(jwb.r1(0.05f, w0), jwb.r1(0.15f, w0), jwb.r1(0.1f, w0), jwb.r1(0.3f, w0));
-                invalidate();
-            } catch (Exception e) {
-                lf4.g(e, true);
+    @Override // nsc
+    public final void b(View view, int i, int i2) {
+        r6b r6bVar;
+        boolean z;
+        c39 c39Var = (c39) view;
+        ipa ipaVar = this.c;
+        q6b q6bVar = ipaVar.e;
+        if (i2 == 0) {
+            r6bVar = ipaVar.d;
+            z = false;
+        } else {
+            int i3 = i - 1;
+            if (i3 < 0) {
+                q6bVar.getClass();
+            } else if (i3 < q6bVar.d().size()) {
+                r6bVar = q6bVar.e(((TL_stars.TL_starGiftCollection) q6bVar.d().get(i3)).collection_id);
+                z = true;
             }
+            r6bVar = null;
+            z = true;
         }
+        c39Var.d = z;
+        c39Var.e = r6bVar;
+        if (r6bVar != null) {
+            r6bVar.a();
+        }
+        c39Var.g(false);
+        LinearLayout linearLayout = c39Var.E;
+        if (linearLayout != null) {
+            linearLayout.setVisibility(c39Var.a.e.h() ? 0 : 8);
+        }
+        c39Var.setVisibleHeight(ipaVar.W);
+        c39Var.setHasTabs(!q6bVar.d().isEmpty());
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.b || super.verifyDrawable(drawable);
+    @Override // nsc
+    public final boolean c(int i) {
+        return i != 0;
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // nsc
+    public final View d(int i) {
+        if (i == -1) {
+            return null;
+        }
+        int i2 = this.a;
+        rxb rxbVar = this.b;
+        ipa ipaVar = this.c;
+        c39 c39Var = new c39(ipaVar, i2, rxbVar);
+        j45 j45Var = ipaVar.P;
+        if (j45Var != null) {
+            j45Var.b(c39Var.f);
+        }
+        return c39Var;
+    }
+
+    @Override // nsc
+    public final int e() {
+        return this.c.e.d().size() + 1;
+    }
+
+    @Override // nsc
+    public final int f(int i) {
+        if (i == 0) {
+            return -2;
+        }
+        return ((TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1)).collection_id;
+    }
+
+    @Override // nsc
+    public final CharSequence g(int i) {
+        if (i == 0) {
+            return fi6.M0(2131750197, null);
+        }
+        TL_stars.TL_starGiftCollection tL_starGiftCollection = (TL_stars.TL_starGiftCollection) this.c.e.d().get(i - 1);
+        if (tL_starGiftCollection == null) {
+            return null;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_starGiftCollection.title);
+        if (tL_starGiftCollection.icon != null) {
+            TextPaint textPaint = new TextPaint(1);
+            textPaint.setTextSize(bm.M(16.0f));
+            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("e ");
+            spannableStringBuilder2.setSpan(new bn(tL_starGiftCollection.icon, textPaint.getFontMetricsInt()), 0, 1, 33);
+            spannableStringBuilder.insert(0, (CharSequence) spannableStringBuilder2);
+        }
+        return spannableStringBuilder;
+    }
+
+    @Override // nsc
+    public final int h(int i) {
+        return i == 0 ? 0 : 1;
     }
 }

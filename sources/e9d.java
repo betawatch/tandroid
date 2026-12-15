@@ -1,101 +1,18 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class e9d implements u9d {
-    public final zy2 a;
-    public final String b;
-    public final q9d c;
-    public final ewb d;
-    public final Paint e = new Paint(1);
-    private final Path f = new Path();
-    public v9d h;
-    public int n;
-    public boolean r;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class e9d {
+    public final ff1 a;
+    public final l69 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    public e9d(zy2 zy2Var, int i, TLRPC.BotInlineResult botInlineResult, ewb ewbVar) {
-        this.a = zy2Var;
-        this.d = ewbVar;
-        String w = j9d.w(i, botInlineResult);
-        this.b = w;
-        this.c = j9d.h(w);
-    }
-
-    public final void a(Canvas canvas, float f, float f2) {
-        int i;
-        q9d q9dVar = this.c;
-        if (q9dVar == null || (i = this.n) <= 0) {
-            return;
-        }
-        int min = Math.min(j9d.c(this.b, q9dVar, i), am.M(320.0f));
-        float M = am.M(uma.T0);
-        canvas.save();
-        canvas.translate(f, f2);
-        this.f.rewind();
-        RectF rectF = am.P;
-        rectF.set(0.0f, 0.0f, this.n, min);
-        this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
-        canvas.clipPath(this.f);
-        int w0 = jwb.w0(jwb.rb, this.d) | (-16777216);
-        Paint paint = this.e;
-        paint.setColor(w0);
-        canvas.drawRect(rectF, paint);
-        v9d v9dVar = this.h;
-        if (v9dVar != null && v9dVar.c(canvas, this.n)) {
-            this.a.postInvalidateOnAnimation();
-        }
-        canvas.restore();
-    }
-
-    public final void c(int i) {
-        q9d q9dVar = this.c;
-        if (q9dVar == null || i <= 0) {
-            return;
-        }
-        this.n = i;
-        q9dVar.m(i);
-        if (this.r) {
-            return;
-        }
-        this.r = true;
-        q9dVar.k(bad.a(this.d, true));
-        v9d v9dVar = this.h;
-        if (v9dVar == null) {
-            v9dVar = new v9d(this, am.p);
-            this.h = v9dVar;
-        }
-        v9dVar.b(q9dVar);
-        this.h.q(true);
-        j9d.u(q9dVar);
-    }
-
-    @Override // u9d
-    public final void i() {
-        this.a.invalidate();
-    }
-
-    @Override // u9d
-    public final void j() {
-        zy2 zy2Var = this.a;
-        zy2Var.requestLayout();
-        zy2Var.invalidate();
-    }
-
-    @Override // u9d
-    public final void b(boolean z) {
-    }
-
-    @Override // u9d
-    public final void d() {
-    }
-
-    @Override // u9d
-    public final void setCursor(String str) {
+    public e9d(ff1 ff1Var, l69 l69Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = ff1Var;
+        this.b = l69Var;
+        this.c = requestTimeDelegate;
     }
 }

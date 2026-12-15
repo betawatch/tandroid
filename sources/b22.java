@@ -7,21 +7,21 @@ import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class b22 extends vw3 {
+public final class b22 extends jx3 {
     public final /* synthetic */ b32 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b22(b32 b32Var, Context context, k22 k22Var, ewb ewbVar) {
-        super(context, k22Var, null, 1, true, ewbVar);
+    public b22(b32 b32Var, Context context, k22 k22Var, rxb rxbVar) {
+        super(context, k22Var, null, 1, true, rxbVar);
         this.d0 = b32Var;
     }
 
-    @Override // vw3
+    @Override // jx3
     public final void g() {
         super.g();
-        y44 emojiView = getEmojiView();
+        m54 emojiView = getEmojiView();
         if (emojiView != null) {
             emojiView.x0 = false;
             emojiView.x2 = false;
@@ -30,11 +30,11 @@ public final class b22 extends vw3 {
         }
     }
 
-    @Override // vw3
+    @Override // jx3
     public final void j(ActionMode actionMode, Menu menu) {
         e eVar = this.d0.k1;
-        if (eVar instanceof hw1) {
-            hw1.F6(menu, ((hw1) eVar).h, true, true, true, true);
+        if (eVar instanceof gw1) {
+            gw1.D6(menu, ((gw1) eVar).h, true, true, true, true);
         }
     }
 
@@ -58,12 +58,12 @@ public final class b22 extends vw3 {
         this.d0.w1();
     }
 
-    @Override // vw3
+    @Override // jx3
     public final void r() {
         this.d0.i1();
     }
 
-    @Override // vw3
+    @Override // jx3
     public final void t(int i, int i2) {
         b32 b32Var = this.d0;
         b32Var.w1();
@@ -72,7 +72,7 @@ public final class b22 extends vw3 {
         }
     }
 
-    @Override // vw3
+    @Override // jx3
     public final void x() {
         this.d0.q3 = true;
     }

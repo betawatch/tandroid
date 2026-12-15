@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class uve {
-    public final o6f a;
-    public final wue b;
-    public final iue c;
-    public final u1f d;
+public final class uve implements cz7 {
+    public static final uve a = new uve();
 
-    public /* synthetic */ uve(k7d k7dVar) {
-        this.a = (o6f) k7dVar.a;
-        this.b = (wue) k7dVar.b;
-        this.c = (iue) k7dVar.c;
-        this.d = (u1f) k7dVar.d;
+    static {
+        c4c.y(c4c.q(szd.class, new kyd(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

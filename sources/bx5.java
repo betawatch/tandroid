@@ -1,36 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class bx5 extends jr5 {
-    public final String b;
-    public final String c;
-    public final String d;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.os.SystemClock;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.ui.Components.r;
 
-    public bx5(String str, String str2, String str3) {
-        super("----");
-        this.b = str;
-        this.c = str2;
-        this.d = str3;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class bx5 extends TextureView {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bx5(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.view.View
+    public final void invalidate() {
+        by9 by9Var;
+        switch (this.a) {
+            case 0:
+                r rVar = (r) this.b;
+                if (!rVar.K0 && (by9Var = rVar.S) != null && by9Var.a == 3) {
+                    rVar.K0 = true;
+                    try {
+                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
+                        rVar.B();
+                    } finally {
+                        rVar.K0 = false;
+                    }
+                }
+                super.invalidate();
+                return;
+            default:
+                super.invalidate();
+                return;
         }
-        if (obj == null || bx5.class != obj.getClass()) {
-            return false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                View.MeasureSpec.getSize(i);
+                super.onMeasure(i, i2);
+                break;
+            case 2:
+                yya yyaVar = (yya) this.b;
+                setMeasuredDimension(yyaVar.g, yyaVar.h);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        bx5 bx5Var = (bx5) obj;
-        return this.c.equals(bx5Var.c) && this.b.equals(bx5Var.b) && this.d.equals(bx5Var.d);
     }
 
-    public final int hashCode() {
-        return this.d.hashCode() + ku2.i(ku2.i(527, 31, this.b), 31, this.c);
-    }
-
-    @Override // jr5
-    public final String toString() {
-        return this.a + ": domain=" + this.b + ", description=" + this.c;
+    @Override // android.view.TextureView
+    public final void setTransform(Matrix matrix) {
+        switch (this.a) {
+            case 1:
+                super.setTransform(matrix);
+                pj4 pj4Var = ((oh8) this.b).m0;
+                if (pj4Var != null) {
+                    int width = getWidth();
+                    int height = getHeight();
+                    hn0 hn0Var = pj4Var.J;
+                    if (hn0Var != null) {
+                        Matrix matrix2 = hn0Var.v;
+                        matrix.invert(matrix2);
+                        float f = width;
+                        float f2 = height;
+                        matrix2.preScale(f, f2);
+                        matrix2.postScale(1.0f / f, 1.0f / f2);
+                        hn0Var.c(matrix2);
+                        pj4Var.b(false, false, false);
+                        break;
+                    }
+                }
+                break;
+            default:
+                super.setTransform(matrix);
+                break;
+        }
     }
 }

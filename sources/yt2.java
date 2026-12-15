@@ -1,63 +1,45 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.TLRPC;
+import android.util.SparseArray;
+import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class yt2 extends cu2 {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class yt2 {
+    public static final SparseArray e = new SparseArray();
+    public static final ArrayList f = new ArrayList();
+    public final int a;
+    public final boolean b;
+    public final int c;
     public final boolean d;
-    public final int e;
-    public volatile boolean f;
 
-    public yt2(int i, String str, boolean z) {
-        super(str);
-        this.d = z;
-        this.e = i;
-        this.f = z;
-    }
-
-    @Override // cu2
-    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
-        boolean z;
-        if (!(jSONValue instanceof TLRPC.TL_jsonBool) || (z = ((TLRPC.TL_jsonBool) jSONValue).value) == this.f) {
-            return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public yt2(int i, int i2) {
+        if (i == -2) {
+            this.d = true;
+            i = -1;
         }
-        this.f = z;
-        editor.putBoolean(e(), z);
-        return true;
+        this.a = i;
+        Integer valueOf = Integer.valueOf(i);
+        this.b = i2;
+        this.c = Objects.hash(0, valueOf, Integer.valueOf(i2));
     }
 
-    @Override // cu2
-    public final boolean c(SharedPreferences.Editor editor) {
-        if (this.e != 2) {
-            return false;
+    public final void a() {
+        if (e.indexOfKey(this.c) >= 0) {
+            return;
         }
-        boolean z = this.f;
-        boolean z2 = this.d;
-        if (z == z2) {
-            return false;
+        ArrayList arrayList = f;
+        if (arrayList.contains(Integer.valueOf(this.c))) {
+            return;
         }
-        this.f = z2;
-        editor.remove(e());
-        return true;
+        arrayList.add(Integer.valueOf(this.c));
+        Utilities.e.b(new pe2(this, (byte) 16));
     }
 
-    @Override // cu2
-    public final void d(SharedPreferences sharedPreferences) {
-        try {
-            this.f = sharedPreferences.getBoolean(e(), this.d);
-        } catch (ClassCastException e) {
-            lf4.g(e, true);
-            this.f = this.d;
-        }
-    }
-
-    public final boolean f() {
-        return this.f;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.f;
+    public final int hashCode() {
+        return this.c;
     }
 }

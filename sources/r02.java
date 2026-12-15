@@ -2,10 +2,10 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public interface r02 {
-    bva D();
+    jwa D();
 
     boolean L();
 
@@ -17,15 +17,15 @@ public interface r02 {
 
     TLRPC.Chat f();
 
-    te2 getGroupCall();
+    ze2 getGroupCall();
 
-    TLRPC.User i();
+    TLRPC.User h();
 
     void k(int i, int i2, boolean z, int i3, boolean z2, int i4);
 
     boolean o();
 
-    aa2 r();
+    aa2 q();
 
     void s();
 }

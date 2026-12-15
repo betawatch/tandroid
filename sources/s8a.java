@@ -1,26 +1,42 @@
 // default package
 
-import android.content.Context;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class s8a extends abb {
-    public final /* synthetic */ v7a I3;
+public final /* synthetic */ class s8a implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LinkedHashSet b;
+    public final /* synthetic */ Runnable c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public s8a(v7a v7aVar, Context context, int i, ewb ewbVar) {
-        super(i, ewbVar, context);
-        this.I3 = v7aVar;
+    public /* synthetic */ s8a(LinkedHashSet linkedHashSet, Runnable runnable, byte b) {
+        this.a = b;
+        this.b = linkedHashSet;
+        this.c = runnable;
     }
 
-    @Override // abb
-    public final boolean I1() {
-        return ae6.e(16388) || this.I3.G.a0 == 4;
-    }
-
-    @Override // abb
-    public final void O1(int i) {
-        super.O1(i);
-        this.I3.d(false);
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Runnable runnable = this.c;
+        LinkedHashSet linkedHashSet = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = (ArrayList) obj;
+                if (arrayList != null) {
+                    linkedHashSet.addAll(arrayList);
+                }
+                runnable.run();
+                break;
+            default:
+                TLRPC.TL_emojiList tL_emojiList = (TLRPC.TL_emojiList) obj;
+                if (tL_emojiList != null) {
+                    linkedHashSet.addAll(tL_emojiList.document_id);
+                }
+                runnable.run();
+                break;
+        }
     }
 }

@@ -1,239 +1,233 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
+import java.io.File;
+import java.io.RandomAccessFile;
+import java.lang.reflect.Array;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class tbb extends a41 {
-    /* JADX WARN: Removed duplicated region for block: B:110:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0078 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:124:0x0111  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0124  */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x0138  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x01d2  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x026e  */
-    /* JADX WARN: Removed duplicated region for block: B:62:0x0280  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0292  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x02a4  */
-    /* JADX WARN: Removed duplicated region for block: B:82:0x031d  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x0388  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public tbb(Context context, TLObject tLObject, int i, int i2, TLRPC.Document document, ewb ewbVar) {
-        super(context, ewbVar);
-        TLRPC.Document document2;
-        TLRPC.StickerSet stickerSet;
-        TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered;
-        ArrayList<TLRPC.Document> arrayList;
-        TLRPC.Document document3;
-        vs5 k;
-        TLRPC.TL_messages_stickerSet n0;
-        boolean z = tLObject instanceof TLRPC.TL_messages_stickerSet;
-        if (z) {
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
-            stickerSet = tL_messages_stickerSet.set;
-            ArrayList<TLRPC.Document> arrayList2 = tL_messages_stickerSet.documents;
-            if (arrayList2 != null && !arrayList2.isEmpty()) {
-                document3 = arrayList2.get(0);
-                document2 = document3;
-                if (stickerSet == null && document2 != null && (n0 = rx6.d0(djc.t0).n0(ca7.j1(document2), true)) != null) {
-                    stickerSet = n0.set;
-                }
-                TLRPC.StickerSet stickerSet2 = stickerSet;
-                if (document2 == null) {
-                    TLObject x = stickerSet2 == null ? null : gf4.x(stickerSet2.thumbs, 90, false, null, false);
-                    x = x == null ? document2 : x;
-                    boolean z2 = x instanceof TLRPC.Document;
-                    if (z2) {
-                        k = vs5.c(gf4.x(document2.thumbs, 90, false, null, false), document2);
-                    } else {
-                        k = vs5.k((TLRPC.PhotoSize) x, document2, tLObject instanceof TLRPC.StickerSetCovered ? ((TLRPC.StickerSetCovered) tLObject).set.thumb_version : z ? ((TLRPC.TL_messages_stickerSet) tLObject).set.thumb_version : 0);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class tbb extends zg0 {
+    public final byte[] a;
+    public long b;
+    public final long[][] c;
+    public final long[][] d;
+    public final int[][] e;
+    public final int[][] f;
+    public final long[] h;
+    public final int[] n;
+    public final RandomAccessFile r;
+    public final nu5 s;
+    public final xta w;
+    public static final qr3 x = new qr3("statsSaveQueue");
+    public static final qb4 y = new qb4((byte) 2);
+    public static volatile tbb[] E = new tbb[4];
+
+    public tbb(int i) {
+        super(i);
+        RandomAccessFile randomAccessFile;
+        byte[] bArr;
+        this.a = new byte[8];
+        Class cls = Long.TYPE;
+        this.c = (long[][]) Array.newInstance((Class<?>) cls, 3, 8);
+        this.d = (long[][]) Array.newInstance((Class<?>) cls, 3, 8);
+        Class cls2 = Integer.TYPE;
+        this.e = (int[][]) Array.newInstance((Class<?>) cls2, 3, 8);
+        this.f = (int[][]) Array.newInstance((Class<?>) cls2, 3, 8);
+        this.h = new long[3];
+        this.n = new int[3];
+        this.s = new nu5(32);
+        this.w = new xta((Object) this, (byte) 3);
+        File h = a.h();
+        if (i != 0) {
+            h = new File(a.h(), go4.n(i, "account", "/"));
+            h.mkdirs();
+        }
+        try {
+            RandomAccessFile randomAccessFile2 = new RandomAccessFile(new File(h, "stats2.dat"), "rw");
+            this.r = randomAccessFile2;
+            if (randomAccessFile2.length() > 0) {
+                boolean z = false;
+                for (int i2 = 0; i2 < 3; i2++) {
+                    int i3 = 0;
+                    while (true) {
+                        randomAccessFile = this.r;
+                        bArr = this.a;
+                        if (i3 >= 7) {
+                            break;
+                        }
+                        randomAccessFile.readFully(bArr, 0, 8);
+                        this.c[i2][i3] = b(this.a);
+                        this.r.readFully(this.a, 0, 8);
+                        this.d[i2][i3] = b(this.a);
+                        this.r.readFully(this.a, 0, 4);
+                        this.e[i2][i3] = a(this.a);
+                        this.r.readFully(this.a, 0, 4);
+                        this.f[i2][i3] = a(this.a);
+                        i3++;
                     }
-                    vs5 vs5Var = k;
-                    if (z2 && (ca7.L2(document2, true) || ca7.N4(document2) || ca7.t3(document2, false))) {
-                        this.a.j(vs5.b(document2), "50_50", vs5Var, null, 0, tLObject);
-                    } else if (vs5Var == null || vs5Var.p != 1) {
-                        this.a.o(vs5Var, "50_50", "webp", null, tLObject);
-                    } else {
-                        this.a.o(vs5Var, "50_50", "tgs", null, tLObject);
+                    randomAccessFile.readFully(bArr, 0, 4);
+                    this.n[i2] = a(this.a);
+                    this.r.readFully(this.a, 0, 8);
+                    this.h[i2] = b(this.a);
+                    long[] jArr = this.h;
+                    if (jArr[i2] == 0) {
+                        jArr[i2] = System.currentTimeMillis();
+                        z = true;
                     }
-                } else {
-                    this.a.o(null, null, "webp", null, tLObject);
                 }
-                if (ca7.C4(document2)) {
-                    this.a.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                for (int i4 = 0; i4 < 3; i4++) {
+                    this.r.readFully(this.a, 0, 8);
+                    this.c[i4][7] = b(this.a);
+                    this.r.readFully(this.a, 0, 8);
+                    this.d[i4][7] = b(this.a);
+                    this.r.readFully(this.a, 0, 4);
+                    this.e[i4][7] = a(this.a);
+                    this.r.readFully(this.a, 0, 4);
+                    this.f[i4][7] = a(this.a);
                 }
-                switch (i2) {
-                    case 0:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(jh6.M0(2131748399, null));
-                                this.c.setText(jh6.a0("MasksRemovedInfo", null, 2131748398, stickerSet2.title));
-                                return;
-                            }
-                            boolean z3 = stickerSet2.emojis;
-                            TextView textView = this.b;
-                            if (!z3) {
-                                textView.setText(jh6.M0(2131744429, null));
-                                this.c.setText(jh6.a0("StickersRemovedInfo", null, 2131744428, stickerSet2.title));
-                                return;
-                            }
-                            textView.setText(jh6.M0(2131751130, null));
-                            TextView textView2 = this.c;
-                            if (i > 1) {
-                                textView2.setText(jh6.G(i, "EmojiRemovedMultipleInfo", new Object[0]));
-                                return;
-                            } else {
-                                textView2.setText(jh6.a0("EmojiRemovedInfo", null, 2131751129, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 1:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(jh6.M0(2131748405, null));
-                                this.c.setText(jh6.a0("MasksArchivedInfo", null, 2131748404, stickerSet2.title));
-                                return;
-                            }
-                            boolean z4 = stickerSet2.emojis;
-                            TextView textView3 = this.b;
-                            if (z4) {
-                                textView3.setText(jh6.M0(2131751146, null));
-                                this.c.setText(jh6.a0("EmojiArchivedInfo", null, 2131751145, stickerSet2.title));
-                                return;
-                            } else {
-                                textView3.setText(jh6.M0(2131744444, null));
-                                this.c.setText(jh6.a0("StickersArchivedInfo", null, 2131744443, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 2:
-                        if (stickerSet2 != null) {
-                            if (stickerSet2.masks) {
-                                this.b.setText(jh6.M0(2131754396, null));
-                                this.c.setText(jh6.a0("AddMasksInstalledInfo", null, 2131754395, stickerSet2.title));
-                                return;
-                            }
-                            boolean z5 = stickerSet2.emojis;
-                            TextView textView4 = this.b;
-                            if (!z5) {
-                                textView4.setText(jh6.M0(2131754380, null));
-                                this.c.setText(jh6.a0("AddStickersInstalledInfo", null, 2131754379, stickerSet2.title));
-                                return;
-                            }
-                            textView4.setText(jh6.M0(2131754433, null));
-                            TextView textView5 = this.c;
-                            if (i > 1) {
-                                textView5.setText(jh6.G(i, "AddEmojiMultipleInstalledInfo", new Object[0]));
-                                return;
-                            } else {
-                                textView5.setText(jh6.a0("AddEmojiInstalledInfo", null, 2131754432, stickerSet2.title));
-                                return;
-                            }
-                        }
-                        return;
-                    case 3:
-                        this.b.setText(jh6.M0(2131745940, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 4:
-                        this.b.setText(jh6.M0(2131745941, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 5:
-                        this.b.setText(jh6.M0(2131754347, null));
-                        this.c.setVisibility(8);
-                        return;
-                    case 6:
-                        if (djc.h(djc.t0).p() || li7.s1(djc.t0).N3()) {
-                            this.b.setText(jh6.a0("LimitReachedFavoriteStickers", null, 2131748693, Integer.valueOf(li7.s1(djc.t0).n4.g1.f())));
-                            this.c.setText(jh6.a0("LimitReachedFavoriteStickersSubtitlePremium", null, 2131748691, new Object[0]));
-                            return;
-                        } else {
-                            this.b.setText(jh6.a0("LimitReachedFavoriteStickers", null, 2131748693, Integer.valueOf(li7.s1(djc.t0).n4.f1.f())));
-                            this.c.setText(am.Q2(jh6.a0("LimitReachedFavoriteStickersSubtitle", null, 2131748692, Integer.valueOf(li7.s1(djc.t0).n4.g1.f())), -1, 2, new gh1(context, (byte) 22), null));
-                            return;
-                        }
-                    case 7:
-                        boolean p = djc.h(djc.t0).p();
-                        if (!li7.s1(djc.t0).N3() && !p) {
-                            this.b.setText(jh6.a0(null, null, 2131748696, Integer.valueOf(li7.s1(djc.t0).n4.d1.f())));
-                            this.c.setText(am.Q2(jh6.a0(null, null, 2131748695, Integer.valueOf(li7.s1(djc.t0).n4.e1.f())), -1, 2, new gh1(context, (byte) 23), null));
-                            return;
-                        } else {
-                            TextView textView6 = this.b;
-                            fs fsVar = li7.s1(djc.t0).n4;
-                            textView6.setText(jh6.a0(null, null, 2131748696, Integer.valueOf((p ? fsVar.e1 : fsVar.d1).f())));
-                            this.c.setText(jh6.M0(2131748694, null));
-                            return;
-                        }
-                    default:
-                        return;
+                if (z) {
+                    m();
+                    return;
                 }
+                return;
             }
-            document3 = document;
-            document2 = document3;
-            if (stickerSet == null) {
-                stickerSet = n0.set;
+        } catch (Exception unused) {
+        }
+        SharedPreferences sharedPreferences = i == 0 ? a.b.getSharedPreferences("stats", 0) : a.b.getSharedPreferences("stats" + i, 0);
+        boolean z2 = false;
+        for (int i5 = 0; i5 < 3; i5++) {
+            this.n[i5] = sharedPreferences.getInt("callsTotalTime" + i5, 0);
+            this.h[i5] = sharedPreferences.getLong("resetStatsDate" + i5, 0L);
+            for (int i6 = 0; i6 < 8; i6++) {
+                this.c[i5][i6] = sharedPreferences.getLong(o40.i(i5, i6, "sentBytes", "_"), 0L);
+                this.d[i5][i6] = sharedPreferences.getLong(o40.i(i5, i6, "receivedBytes", "_"), 0L);
+                this.e[i5][i6] = sharedPreferences.getInt(o40.i(i5, i6, "sentItems", "_"), 0);
+                this.f[i5][i6] = sharedPreferences.getInt(o40.i(i5, i6, "receivedItems", "_"), 0);
             }
-            TLRPC.StickerSet stickerSet22 = stickerSet;
-            if (document2 == null) {
+            long[] jArr2 = this.h;
+            if (jArr2[i5] == 0) {
+                jArr2[i5] = System.currentTimeMillis();
+                z2 = true;
             }
-            if (ca7.C4(document2)) {
+        }
+        if (z2) {
+            m();
+        }
+    }
+
+    public static int a(byte[] bArr) {
+        return (bArr[0] << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255);
+    }
+
+    public static long b(byte[] bArr) {
+        return ((bArr[0] & 255) << 56) | ((bArr[1] & 255) << 48) | ((bArr[2] & 255) << 40) | ((bArr[3] & 255) << 32) | ((bArr[4] & 255) << 24) | ((bArr[5] & 255) << 16) | ((bArr[6] & 255) << 8) | (bArr[7] & 255);
+    }
+
+    public static tbb c(int i) {
+        tbb tbbVar;
+        tbb tbbVar2 = E[i];
+        if (tbbVar2 != null) {
+            return tbbVar2;
+        }
+        synchronized (tbb.class) {
+            tbbVar = E[i];
+            if (tbbVar == null) {
+                tbb[] tbbVarArr = E;
+                tbb tbbVar3 = new tbb(i);
+                tbbVarArr[i] = tbbVar3;
+                tbbVar = tbbVar3;
             }
-            switch (i2) {
-            }
-        } else if (tLObject instanceof TLRPC.StickerSetCovered) {
-            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) tLObject;
-            stickerSet = stickerSetCovered.set;
-            TLRPC.Document document4 = stickerSetCovered.cover;
-            if (document4 != null) {
-                document3 = document4;
-            } else if (stickerSetCovered.covers.isEmpty()) {
-                if ((stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) && (arrayList = (tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents) != null && !arrayList.isEmpty()) {
-                    document3 = tL_stickerSetFullCovered.documents.get(0);
-                }
-                document3 = document;
-            } else {
-                document3 = stickerSetCovered.covers.get(0);
-            }
-            document2 = document3;
-            if (stickerSet == null) {
-            }
-            TLRPC.StickerSet stickerSet222 = stickerSet;
-            if (document2 == null) {
-            }
-            if (ca7.C4(document2)) {
-            }
-            switch (i2) {
-            }
-        } else {
-            if (document == null && tLObject != null) {
-                boolean z6 = o21.a;
-                p32.c(tLObject.getClass(), "Invalid type of the given setObject: ");
-                throw null;
-            }
-            document2 = document;
-            stickerSet = null;
-            if (stickerSet == null) {
-            }
-            TLRPC.StickerSet stickerSet2222 = stickerSet;
-            if (document2 == null) {
-            }
-            if (ca7.C4(document2)) {
-            }
-            switch (i2) {
-            }
+        }
+        return tbbVar;
+    }
+
+    public final long d(int i, int i2) {
+        long[][] jArr = this.d;
+        if (i2 != 1) {
+            return jArr[i][i2];
+        }
+        long[] jArr2 = jArr[i];
+        return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    }
+
+    public final long e(int i, int i2) {
+        long[][] jArr = this.c;
+        if (i2 != 1) {
+            return jArr[i][i2];
+        }
+        long[] jArr2 = jArr[i];
+        return ((((jArr2[6] - jArr2[5]) - jArr2[3]) - jArr2[2]) - jArr2[4]) - jArr2[7];
+    }
+
+    public final void f(int i, int i2, long j) {
+        long[] jArr = this.d[i];
+        jArr[i2] = jArr[i2] + j;
+        m();
+    }
+
+    public final void g(int i, int i2, int i3) {
+        int[] iArr = this.f[i];
+        iArr[i2] = iArr[i2] + i3;
+        m();
+    }
+
+    public final void h(int i, int i2, long j) {
+        long[] jArr = this.c[i];
+        jArr[i2] = jArr[i2] + j;
+        m();
+    }
+
+    public final void i(int i, int i2, int i3) {
+        int[] iArr = this.e[i];
+        iArr[i2] = iArr[i2] + i3;
+        m();
+    }
+
+    public final byte[] j(int i) {
+        byte[] bArr = this.a;
+        bArr[0] = (byte) (i >>> 24);
+        bArr[1] = (byte) (i >>> 16);
+        bArr[2] = (byte) (i >>> 8);
+        bArr[3] = (byte) i;
+        return bArr;
+    }
+
+    public final byte[] k(long j) {
+        byte[] bArr = this.a;
+        bArr[0] = (byte) (j >>> 56);
+        bArr[1] = (byte) (j >>> 48);
+        bArr[2] = (byte) (j >>> 40);
+        bArr[3] = (byte) (j >>> 32);
+        bArr[4] = (byte) (j >>> 24);
+        bArr[5] = (byte) (j >>> 16);
+        bArr[6] = (byte) (j >>> 8);
+        bArr[7] = (byte) j;
+        return bArr;
+    }
+
+    public final void l(int i) {
+        this.h[i] = System.currentTimeMillis();
+        for (int i2 = 0; i2 < 8; i2++) {
+            this.c[i][i2] = 0;
+            this.d[i][i2] = 0;
+            this.e[i][i2] = 0;
+            this.f[i][i2] = 0;
+        }
+        this.n[i] = 0;
+        m();
+    }
+
+    public final void m() {
+        long currentTimeMillis = System.currentTimeMillis();
+        qb4 qb4Var = y;
+        if (Math.abs(currentTimeMillis - ((Long) qb4Var.get()).longValue()) >= 2000) {
+            qb4Var.set(Long.valueOf(currentTimeMillis));
+            qr3 qr3Var = x;
+            xta xtaVar = this.w;
+            qr3Var.a(xtaVar);
+            qr3Var.b(xtaVar);
         }
     }
 }

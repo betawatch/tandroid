@@ -1,137 +1,54 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tdf extends iic {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ tdf(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+public abstract class tdf {
+    public static int a(int i) {
+        int i2 = 0;
+        while (i > 0) {
+            i2++;
+            i >>>= 1;
+        }
+        return i2;
     }
 
-    @Override // iic
-    public final byte j(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (!xdf.g) {
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                if (!xdf.g) {
-                    break;
-                } else {
-                    break;
-                }
+    public static o89 b(p68 p68Var, boolean z, boolean z2) {
+        if (z) {
+            c(3, p68Var, false);
         }
-        return xdf.o(j, obj);
+        p68Var.y((int) p68Var.r(), StandardCharsets.UTF_8);
+        long r = p68Var.r();
+        String[] strArr = new String[(int) r];
+        for (int i = 0; i < r; i++) {
+            strArr[i] = p68Var.y((int) p68Var.r(), StandardCharsets.UTF_8);
+        }
+        if (z2 && (p68Var.A() & 1) == 0) {
+            throw s68.a("framing bit expected to be set", null);
+        }
+        return new o89(strArr, (byte) 20);
     }
 
-    @Override // iic
-    public final void l(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!xdf.g) {
-                    xdf.j(obj, j, b);
-                    break;
-                } else {
-                    xdf.h(j, obj, b);
-                    break;
-                }
-            default:
-                if (!xdf.g) {
-                    xdf.j(obj, j, b);
-                    break;
-                } else {
-                    xdf.h(j, obj, b);
-                    break;
-                }
+    public static boolean c(int i, p68 p68Var, boolean z) {
+        if (p68Var.a() < 7) {
+            if (z) {
+                return false;
+            }
+            throw s68.a("too short header: " + p68Var.a(), null);
         }
-    }
-
-    @Override // iic
-    public final void m(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
+        if (p68Var.A() != i) {
+            if (z) {
+                return false;
+            }
+            throw s68.a("expected header type " + Integer.toHexString(i), null);
         }
-    }
-
-    @Override // iic
-    public final void n(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
+        if (p68Var.A() == 118 && p68Var.A() == 111 && p68Var.A() == 114 && p68Var.A() == 98 && p68Var.A() == 105 && p68Var.A() == 115) {
+            return true;
         }
-    }
-
-    @Override // iic
-    public final void o(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!xdf.g) {
-                    xdf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    xdf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!xdf.g) {
-                    xdf.j(obj, j, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    xdf.h(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+        if (z) {
+            return false;
         }
-    }
-
-    @Override // iic
-    public final boolean q(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (xdf.g) {
-                    if (xdf.n(j, obj) == 0) {
-                    }
-                } else if (xdf.o(j, obj) == 0) {
-                }
-                break;
-            default:
-                if (xdf.g) {
-                    if (xdf.n(j, obj) == 0) {
-                    }
-                } else if (xdf.o(j, obj) == 0) {
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // iic
-    public final float r(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // iic
-    public final double t(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
+        throw s68.a("expected characters 'vorbis'", null);
     }
 }

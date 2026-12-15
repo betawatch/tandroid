@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class qw1 {
-    public fs1 a;
+    public es1 a;
     public int b;
     public long c;
     public int d;
     public boolean e;
 
-    public final boolean a(ca7 ca7Var) {
-        if (ca7Var == null) {
+    public final boolean a(xa7 xa7Var) {
+        if (xa7Var == null) {
             return false;
         }
-        if (ca7Var.f1() != this.b) {
-            return this.c != 0 && ca7Var.d1() == this.c;
+        if (xa7Var.f1() != this.b) {
+            return this.c != 0 && xa7Var.d1() == this.c;
         }
         return true;
     }

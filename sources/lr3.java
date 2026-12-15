@@ -1,31 +1,36 @@
 // default package
 
-import android.view.DisplayCutout;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lr3 {
-    public final DisplayCutout a;
+public final class lr3 implements Executor {
+    public static final lr3 a;
+    public static final /* synthetic */ lr3[] b;
 
-    public lr3(DisplayCutout displayCutout) {
-        this.a = displayCutout;
+    static {
+        lr3 lr3Var = new lr3("INSTANCE", 0);
+        a = lr3Var;
+        b = new lr3[]{lr3Var};
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || lr3.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((lr3) obj).a);
+    public static lr3 valueOf(String str) {
+        return (lr3) Enum.valueOf(lr3.class, str);
     }
 
-    public final int hashCode() {
-        return this.a.hashCode();
+    public static lr3[] values() {
+        return (lr3[]) b.clone();
     }
 
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+
+    @Override // java.lang.Enum
     public final String toString() {
-        return "DisplayCutoutCompat{" + this.a + "}";
+        return "DirectExecutor";
     }
 }

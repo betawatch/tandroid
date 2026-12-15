@@ -1,58 +1,34 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.NotificationsSettingsActivity;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class bx7 implements Runnable {
-    public final /* synthetic */ NotificationsSettingsActivity a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ cw7 d;
-    public final /* synthetic */ int e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mx7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ bx7(NotificationsSettingsActivity notificationsSettingsActivity, int i, boolean z, cw7 cw7Var, int i2) {
-        this.a = notificationsSettingsActivity;
-        this.b = i;
-        this.c = z;
-        this.d = cw7Var;
-        this.e = i2;
+    public /* synthetic */ bx7(mx7 mx7Var, long j, long j2, byte b) {
+        this.a = b;
+        this.b = mx7Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        NotificationsSettingsActivity notificationsSettingsActivity = this.a;
-        notificationsSettingsActivity.getClass();
-        byte b = this.b;
-        boolean z = this.c;
-        if (b == 3) {
-            SharedPreferences.Editor edit = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit.remove("EnableAllStories");
-            } else {
-                edit.putBoolean("EnableAllStories", true);
-            }
-            edit.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-        } else if (b == 4 || b == 5) {
-            SharedPreferences.Editor edit2 = notificationsSettingsActivity.getNotificationsSettings().edit();
-            if (z) {
-                edit2.putBoolean("EnableReactionsMessages", false);
-                edit2.putBoolean("EnableReactionsStories", false);
-            } else {
-                edit2.putBoolean("EnableReactionsMessages", true);
-                edit2.putBoolean("EnableReactionsStories", true);
-            }
-            edit2.apply();
-            notificationsSettingsActivity.getNotificationsController().b0(b);
-            notificationsSettingsActivity.getNotificationsController().g(b);
-        } else {
-            notificationsSettingsActivity.getNotificationsController().U(b, !z ? 0 : ConnectionsManager.DEFAULT_DATACENTER_ID);
+        byte b = this.a;
+        long j = this.d;
+        long j2 = this.c;
+        mx7 mx7Var = this.b;
+        switch (b) {
+            case 0:
+                mx7Var.G = j2;
+                mx7Var.H = j;
+                break;
+            default:
+                mx7Var.i(j2, j);
+                break;
         }
-        this.d.e.b(0, !z, true);
-        notificationsSettingsActivity.c.g(this.e);
     }
 }

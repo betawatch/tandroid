@@ -1,85 +1,73 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n56 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ b76 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+public final class n56 extends FrameLayout {
+    public final RadioButton a;
+    public final TextView b;
+    public final TextView c;
+    public boolean d;
+    public ci6 e;
+    public final byte f;
 
-    public /* synthetic */ n56(LaunchActivity launchActivity, b76 b76Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
-        this.a = (byte) 0;
-        this.b = launchActivity;
-        this.d = b76Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = getauthorizationform;
-        this.f = str;
-        this.g = str2;
-        this.h = str3;
+    public n56(Context context) {
+        super(context);
+        this.f = (byte) 62;
+        if (vxb.h0 == null) {
+            vxb.N(context);
+        }
+        setWillNotDraw(false);
+        RadioButton radioButton = new RadioButton(context);
+        this.a = radioButton;
+        radioButton.setSize(bm.M(20.0f));
+        xyb.O(radioButton, vxb.x5, vxb.y5, null);
+        boolean z = fi6.a0;
+        addView(radioButton, x2f.d(22, 22.0f, (z ? 5 : 3) | 16, z ? 0 : 20, 0.0f, z ? 20 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        xyb.X(textView, vxb.d5, null);
+        textView.setTextSize(1, 16.0f);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((fi6.a0 ? 5 : 3) | 16);
+        boolean z2 = fi6.a0;
+        addView(textView, x2f.d(-1, -1.0f, (z2 ? 5 : 3) | 48, z2 ? 23.0f : 62.0f, 0.0f, z2 ? 62.0f : 23.0f, 17.0f));
+        TextView textView2 = new TextView(context);
+        this.c = textView2;
+        xyb.X(textView2, vxb.l5, null);
+        textView2.setTextSize(1, 13.0f);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((fi6.a0 ? 5 : 3) | 16);
+        boolean z3 = fi6.a0;
+        addView(textView2, x2f.d(-1, -1.0f, (z3 ? 5 : 3) | 48, z3 ? 23.0f : 62.0f, 20.0f, z3 ? 62.0f : 23.0f, 0.0f));
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
-        switch (b) {
-            case 0:
-                String str = LaunchActivity.D1;
-                am.f3(new hz1(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 2));
-                break;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.D1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                b76 b76Var = this.d;
-                if (authorizationform == null) {
-                    am.f3(new ty5(launchActivity, b76Var, tL_error, (byte) 3));
-                    break;
-                } else {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new n56(launchActivity, b76Var, i, authorizationform, getauthorizationform, str2, str3, str4));
-                    break;
-                }
-            default:
-                String str6 = LaunchActivity.D1;
-                am.f3(new hz1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 3));
-                break;
+    public ci6 getCurrentLocale() {
+        return this.e;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.d) {
+            boolean z = fi6.a0;
+            byte b = this.f;
+            canvas.drawLine(z ? 0.0f : bm.M(b - 3), getMeasuredHeight() - 1, getMeasuredWidth() - (fi6.a0 ? bm.M(b - 3) : 0), getMeasuredHeight() - 1, vxb.h0);
         }
     }
 
-    public /* synthetic */ n56(LaunchActivity launchActivity, int[] iArr, int i, b76 b76Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
-        this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = b76Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(60.0f) + (this.d ? 1 : 0), TLObject.FLAG_30));
     }
 }

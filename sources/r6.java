@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class r6 {
     public s6 a;
@@ -13,7 +13,7 @@ public final class r6 {
     public int e;
     public Drawable f;
     public int g;
-    public ewb h;
+    public rxb h;
     public float i;
     public Boolean j;
     public Boolean k;
@@ -66,17 +66,17 @@ public final class r6 {
                 while (i < size) {
                     Object obj = arrayList2.get(i);
                     i++;
-                    ((xkc) obj).a(this.m);
+                    ((qmc) obj).a(this.m);
                 }
                 this.n = null;
             }
         }
     }
 
-    public final void b(qm1 qm1Var) {
+    public final void b(pm1 pm1Var) {
         t7 t7Var = this.m;
         if (t7Var != null) {
-            qm1Var.a(t7Var);
+            pm1Var.a(t7Var);
             return;
         }
         ArrayList arrayList = this.n;
@@ -84,7 +84,7 @@ public final class r6 {
             arrayList = new ArrayList();
             this.n = arrayList;
         }
-        arrayList.add(qm1Var);
+        arrayList.add(pm1Var);
     }
 
     public final void c() {

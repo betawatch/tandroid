@@ -1,599 +1,260 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.SystemClock;
-import android.view.animation.OvershootInterpolator;
-import org.telegram.ui.Components.RadialProgressView;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.media.projection.MediaProjectionManager;
+import android.text.Editable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.messenger.voip.VoipAudioManager;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class gc5 extends ze5 {
-    public final OvershootInterpolator d;
-    public int e;
-    public final /* synthetic */ xe5 f;
+public final /* synthetic */ class gc5 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sf5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gc5(xe5 xe5Var, LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.f = xe5Var;
-        this.d = new OvershootInterpolator(1.5f);
+    public /* synthetic */ gc5(sf5 sf5Var, byte b) {
+        this.a = b;
+        this.b = sf5Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:107:0x06c9 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x06ca  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x040a  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x048d  */
-    /* JADX WARN: Removed duplicated region for block: B:147:0x05c3  */
-    /* JADX WARN: Removed duplicated region for block: B:165:0x05d8  */
-    /* JADX WARN: Removed duplicated region for block: B:169:0x04da  */
-    /* JADX WARN: Removed duplicated region for block: B:208:0x02a2  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0108  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x02d6  */
-    @Override // android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        float f2;
-        float f3;
-        boolean z;
-        Paint paint;
-        Matrix matrix;
-        RadialProgressView radialProgressView;
-        we5 we5Var;
-        Canvas canvas2;
-        Paint paint2;
-        int i;
-        int i2;
-        float f4;
-        RadialProgressView radialProgressView2;
-        ql0 ql0Var;
-        ql0 ql0Var2;
-        RectF rectF;
-        float f5;
-        int M;
-        float f6;
-        float f7;
-        RadialProgressView radialProgressView3;
-        ql0 ql0Var3;
-        ql0 ql0Var4;
-        float measuredWidth;
-        float y;
-        ql0 ql0Var5;
-        we5 we5Var2;
-        Paint paint3;
-        float f8;
-        byte b;
-        byte b2;
-        boolean z2;
-        boolean z3;
-        we5 we5Var3;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        float f9;
-        xe5 xe5Var = this.f;
-        Paint paint4 = xe5Var.y3;
-        suc sucVar = xe5Var.o1;
-        suc sucVar2 = xe5Var.q1;
-        Matrix matrix2 = xe5Var.I2;
-        RadialProgressView radialProgressView4 = xe5Var.T1;
-        ql0 ql0Var6 = xe5Var.D2;
-        ql0 ql0Var7 = xe5Var.C2;
-        RectF rectF2 = xe5Var.l2;
-        Paint paint5 = xe5Var.J2;
-        kd5 kd5Var = xe5Var.I1;
-        int[] iArr = xe5Var.M3;
-        suc sucVar3 = xe5Var.r1;
-        Paint paint6 = xe5Var.x3;
-        if (xe5Var.Z3 && xe5Var.V3) {
-            return;
-        }
-        int measuredWidth2 = (getMeasuredWidth() - getMeasuredHeight()) / 2;
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        long j = elapsedRealtime - xe5Var.D3;
-        xe5Var.D3 = elapsedRealtime;
-        if (j > 20) {
-            j = 17;
-        }
-        long j2 = j;
-        we5 we5Var4 = xe5Var.C3;
-        if (we5Var4 != null) {
-            we5Var4.b(0, measuredWidth2, getMeasuredHeight(), j2, xe5Var.E2);
-        }
-        ql0Var7.a = am.M(62.0f) * 0.46296296f;
-        RectF rectF3 = rectF2;
-        ql0Var7.b = gwb.z(am.M(20.0f), 0.6f, am.M(62.0f), 0.48076922f);
-        ql0Var6.a = am.M(65.0f) * 0.46296296f;
-        ql0Var6.b = gwb.z(am.M(20.0f), 0.6f, am.M(65.0f), 0.48076922f);
-        float f10 = xe5Var.F2;
-        float f11 = xe5Var.E2;
-        if (f10 != f11) {
-            float f12 = xe5Var.G2;
-            f = 0.0f;
-            float f13 = (j2 * f12) + f11;
-            xe5Var.E2 = f13;
-            if (f12 > 0.0f) {
-                if (f13 > f10) {
-                    xe5Var.E2 = f10;
-                }
-            } else if (f13 < f10) {
-                xe5Var.E2 = f10;
-            }
-        } else {
-            f = 0.0f;
-        }
-        we5 we5Var5 = xe5Var.B3;
-        if (we5Var5 != null) {
-            if (we5Var5.i == 3) {
-                radialProgressView4.I = true;
-                if (Math.abs(radialProgressView4.n) < 360.0f) {
-                    f3 = 1.0f;
-                    z = false;
-                    if (z) {
-                        float f14 = xe5Var.A3;
-                        if (f14 != f3) {
-                            we5 we5Var6 = xe5Var.B3;
-                            if (we5Var6 == null || we5Var6.i != 3) {
-                                f9 = (j2 / 180.0f) + f14;
-                                xe5Var.A3 = f9;
-                            } else {
-                                f9 = (j2 / 100.0f) + f14;
-                                xe5Var.A3 = f9;
-                            }
-                            if (f9 >= 1.0f) {
-                                xe5Var.A3 = 1.0f;
-                                xe5Var.B3 = null;
-                                we5 we5Var7 = xe5Var.C3;
-                                if (we5Var7 != null && we5Var7.i == 3) {
-                                    radialProgressView4.I = false;
-                                }
-                            }
-                            xe5Var.L3 = true;
-                        }
-                        if (!xe5Var.L3 || (we5Var3 = xe5Var.C3) == null) {
-                            paint = paint4;
-                            matrix = matrix2;
-                            radialProgressView = radialProgressView4;
-                            b = 3;
-                        } else {
-                            xe5Var.L3 = false;
-                            we5 we5Var8 = xe5Var.B3;
-                            if (we5Var8 != null) {
-                                xe5Var.P0(iArr, we5Var8.i);
-                                int i7 = iArr[0];
-                                b = 3;
-                                int i8 = iArr[1];
-                                int i9 = iArr[2];
-                                radialProgressView = radialProgressView4;
-                                int i10 = iArr[3];
-                                matrix = matrix2;
-                                xe5Var.P0(iArr, xe5Var.C3.i);
-                                paint = paint4;
-                                i3 = vo2.f(xe5Var.A3, i7, iArr[0]);
-                                i4 = vo2.f(xe5Var.A3, i8, iArr[1]);
-                                i5 = vo2.f(xe5Var.A3, i9, iArr[2]);
-                                i6 = vo2.f(xe5Var.A3, i10, iArr[3]);
-                            } else {
-                                paint = paint4;
-                                matrix = matrix2;
-                                radialProgressView = radialProgressView4;
-                                b = 3;
-                                xe5Var.P0(iArr, we5Var3.i);
-                                i3 = iArr[0];
-                                i4 = iArr[1];
-                                i5 = iArr[2];
-                                i6 = iArr[3];
-                            }
-                            if (this.e != i3) {
-                                RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, am.M(45.454548f), new int[]{vo2.o(i3, 60), vo2.o(i3, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-                                xe5Var.H2 = radialGradient;
-                                paint5.setShader(radialGradient);
-                                this.e = i3;
-                            }
-                            sucVar2.a(i5, i4);
-                            sucVar.a(i5, i4);
-                            xe5Var.n1.a(i5, i4);
-                            xe5Var.l1.a(i5, i4);
-                            suc sucVar4 = xe5Var.p1;
-                            int i11 = jwb.sh;
-                            sucVar4.a(jwb.x0(null, i11, false), jwb.x0(null, i11, false));
-                            xe5Var.m1.a(i4, i6);
-                        }
-                        we5 we5Var9 = xe5Var.C3;
-                        if (we5Var9 != null) {
-                            byte b3 = we5Var9.i;
-                            boolean z4 = b3 == 1 || b3 == 0 || xe5.c1(b3);
-                            we5 we5Var10 = xe5Var.C3;
-                            b2 = b;
-                            z3 = we5Var10.i != b2;
-                            z2 = z4;
-                            we5Var9 = we5Var10;
-                        } else {
-                            b2 = b;
-                            z2 = false;
-                            z3 = false;
-                        }
-                        if (xe5Var.B3 == null || we5Var9 == null || we5Var9.i != b2) {
-                            float f15 = xe5Var.E3;
-                            if (z2) {
-                                if (f15 != 1.0f) {
-                                    float f16 = (j2 / 350.0f) + f15;
-                                    xe5Var.E3 = f16;
-                                    if (f16 > 1.0f) {
-                                        xe5Var.E3 = 1.0f;
-                                    }
-                                }
-                            } else if (f15 != 0.0f) {
-                                float f17 = f15 - (j2 / 350.0f);
-                                xe5Var.E3 = f17;
-                                if (f17 < 0.0f) {
-                                    xe5Var.E3 = 0.0f;
-                                }
-                            }
-                        } else {
-                            float f18 = xe5Var.E3 - (j2 / 180.0f);
-                            xe5Var.E3 = f18;
-                            if (f18 < f) {
-                                xe5Var.E3 = f;
-                            }
-                        }
-                        float f19 = xe5Var.F3;
-                        if (z3) {
-                            if (f19 != 1.0f) {
-                                float f20 = (j2 / 350.0f) + f19;
-                                xe5Var.F3 = f20;
-                                if (f20 > 1.0f) {
-                                    xe5Var.F3 = 1.0f;
-                                }
-                            }
-                        } else if (f19 != 0.0f) {
-                            float f21 = f19 - (j2 / 350.0f);
-                            xe5Var.F3 = f21;
-                            if (f21 < 0.0f) {
-                                xe5Var.F3 = 0.0f;
-                            }
-                        }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        int i = 2;
+        byte b2 = 1;
+        sf5 sf5Var = this.b;
+        switch (b) {
+            case 0:
+                VoIPService sharedInstance = VoIPService.getSharedInstance();
+                if (sharedInstance != null) {
+                    if (sharedInstance.getVideoState(true) == 2) {
+                        sharedInstance.stopScreenCapture();
+                        break;
                     } else {
-                        paint = paint4;
-                        matrix = matrix2;
-                        radialProgressView = radialProgressView4;
+                        LaunchActivity launchActivity = sf5Var.X1;
+                        if (launchActivity != null) {
+                            sf5Var.X1.startActivityForResult(((MediaProjectionManager) launchActivity.getSystemService("media_projection")).createScreenCaptureIntent(), 520);
+                            break;
+                        }
                     }
-                    float interpolation = (this.d.getInterpolation(xe5Var.E3) * 0.6f) + 0.4f;
-                    ql0Var6.e(xe5Var.E2, 1.0f);
-                    ql0Var7.e(xe5Var.E2, 1.0f);
-                    we5Var = xe5Var.B3;
-                    if (we5Var == null && (we5Var2 = xe5Var.C3) != null) {
-                        if (we5Var2.i == 3) {
-                            paint3 = paint6;
-                            float f22 = xe5Var.A3;
-                            paint3.setShader(we5Var.g);
-                            f8 = f22;
-                        } else if (we5Var.i == 3) {
-                            f8 = 1.0f - xe5Var.A3;
-                            Shader shader = we5Var2.g;
-                            paint3 = paint6;
-                            paint3.setShader(shader);
-                        } else {
-                            paint2 = paint6;
-                            canvas2 = canvas;
-                        }
-                        Paint paint7 = paint;
-                        paint7.setColor(am.T0(xe5Var.J3, 1.0f, jwb.x0(null, jwb.Zg, false), jwb.x0(null, jwb.zh, false)));
-                        float measuredWidth3 = (int) ((sucVar3.getMeasuredWidth() / 2.0f) + sucVar3.getX());
-                        float y2 = (int) (sucVar3.getY() + am.M(25.0f));
-                        Matrix matrix3 = matrix;
-                        matrix3.setTranslate(measuredWidth3, y2);
-                        xe5Var.H2.setLocalMatrix(matrix3);
-                        paint3.setAlpha(76);
-                        canvas.save();
-                        canvas.scale(sucVar3.getScaleX() * 1.0f, sucVar3.getScaleY() * 1.0f, measuredWidth3, y2);
-                        canvas.save();
-                        float x = j10.x(0.807f, xe5Var.E2, 0.5f, 0.878f) * xe5Var.F3;
-                        canvas.scale(x, x, measuredWidth3, y2);
-                        canvas.save();
-                        canvas.scale(1.2f, 1.2f, measuredWidth3, y2);
-                        canvas.drawCircle(measuredWidth3, y2, am.M(160.0f), paint5);
-                        canvas.restore();
-                        canvas.restore();
-                        if (xe5Var.P2 != null) {
-                            canvas.save();
-                            float z5 = gwb.z(0.807f, xe5Var.E2, 0.878f, interpolation);
-                            canvas.scale(z5, z5, measuredWidth3, y2);
-                            ql0Var6.a(measuredWidth3, y2, canvas, paint3);
-                            canvas.restore();
-                            canvas.save();
-                            float z6 = gwb.z(0.704f, xe5Var.E2, 0.926f, interpolation);
-                            canvas.scale(z6, z6, measuredWidth3, y2);
-                            ql0Var7.a(measuredWidth3, y2, canvas, paint3);
-                            canvas.restore();
-                        }
-                        paint3.setAlpha(ru7.d4);
-                        if (z) {
-                            canvas.drawCircle(measuredWidth3, y2, am.M(25.909092f), paint3);
-                            paint3.setColor(jwb.x0(null, jwb.Dh, false));
-                            if (f8 != 0.0f) {
-                                paint3.setAlpha((int) (f8 * 255.0f));
-                                paint3.setShader(null);
-                                canvas.drawCircle(measuredWidth3, y2, am.M(25.909092f), paint3);
-                            }
-                        }
-                        canvas.drawCircle(measuredWidth3, y2, am.M(25.0f) * f8, paint7);
-                        if (!z) {
-                            radialProgressView.a(canvas, measuredWidth3, y2);
-                        }
-                        canvas.restore();
-                        super.dispatchDraw(canvas);
-                        if (xe5Var.P3.r == null) {
-                            return;
-                        }
-                        invalidate();
-                        return;
+                }
+                break;
+            case 1:
+                sf5Var.X2.p();
+                sf5Var.X1.t0(new iya());
+                sf5Var.dismiss();
+                break;
+            case 2:
+                ze2 ze2Var = sf5Var.P2;
+                if (ze2Var != null && ze2Var.w) {
+                    sf5Var.w1(sf5Var.D1.getTitleTextView());
+                    break;
+                }
+                break;
+            case 3:
+                yd5 yd5Var = sf5Var.w1;
+                if (yd5Var.o()) {
+                    yd5Var.k();
+                    break;
+                } else {
+                    yd5Var.l();
+                    break;
+                }
+            case 4:
+                Editable text = sf5Var.w1.getText();
+                TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+                tL_textWithEntities.text = text.toString();
+                tL_textWithEntities.entities = my6.d0(sf5Var.a).Y(new CharSequence[]{text}, true, true);
+                sf5Var.o1(tL_textWithEntities);
+                break;
+            case 5:
+                int A0 = sf5Var.A0();
+                if (A0 > 0 && A0 != Integer.MAX_VALUE) {
+                    sf5Var.F1.B0(0, A0, null);
+                }
+                yd5 yd5Var2 = sf5Var.w1;
+                cx3 cx3Var = yd5Var2.a;
+                cx3Var.requestFocus();
+                ix3 ix3Var = yd5Var2.Q;
+                if (ix3Var != null) {
+                    ((b32) ((rjd) ix3Var).a).v(cx3Var);
+                    break;
+                } else {
+                    bm.H3(cx3Var);
+                    break;
+                }
+                break;
+            case 6:
+                ze2 ze2Var2 = sf5Var.P2;
+                if (ze2Var2 != null && !ze2Var2.k()) {
+                    if (VoIPService.getSharedInstance() != null) {
+                        VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(sf5Var.getContext(), false);
+                        break;
                     }
-                    canvas2 = canvas;
-                    paint2 = paint6;
-                    RadialProgressView radialProgressView5 = radialProgressView;
-                    Matrix matrix4 = matrix;
-                    i2 = 0;
-                    for (i = 2; i2 < i; i = 2) {
-                        float M2 = am.M(25.909092f);
-                        if (i2 == 0 && xe5Var.B3 != null) {
-                            if (!xe5Var.d1()) {
-                                paint2.setShader(xe5Var.B3.g);
-                            }
-                            f5 = 1.0f - xe5Var.A3;
-                            if (xe5Var.B3.i == 3) {
-                                M = am.M(2.0f);
-                                M2 -= M * f5;
-                            }
-                            if (paint2.getShader() == null) {
-                            }
-                            f6 = M2;
-                            f7 = f5;
-                            if (xe5Var.d1()) {
-                            }
-                            measuredWidth = (int) ((sucVar3.getMeasuredWidth() / 2.0f) + sucVar3.getX());
-                            y = (int) (sucVar3.getY() + am.M(25.0f));
-                            matrix4.setTranslate(measuredWidth, y);
-                            xe5Var.H2.setLocalMatrix(matrix4);
-                            paint2.setAlpha((int) (f7 * 76.0f * xe5Var.K2));
-                            canvas2.save();
-                            canvas2.scale(sucVar3.getScaleX() * 1.0f, sucVar3.getScaleX() * 1.0f, measuredWidth, y);
-                            canvas2.save();
-                            float x2 = j10.x(0.807f, xe5Var.E2, 0.5f, 0.878f) * xe5Var.F3;
-                            canvas2.scale(x2, x2, measuredWidth, y);
-                            if (i2 == 1) {
-                                canvas2.save();
-                                canvas2.scale(1.2f, 1.2f, measuredWidth, y);
-                                int alpha = paint5.getAlpha();
-                                paint5.setAlpha((int) ((1.0f - xe5Var.k5.e) * alpha * xe5Var.K2));
-                                canvas2.drawCircle(measuredWidth, y, am.M(160.0f), paint5);
-                                paint5.setAlpha(alpha);
-                                canvas2.restore();
-                            }
-                            canvas2.restore();
-                            if (xe5Var.d1()) {
-                            }
-                            ql0Var2 = ql0Var4;
-                            ql0Var5 = ql0Var3;
-                            if (xe5.q5) {
-                            }
-                            float measuredWidth4 = (getMeasuredWidth() / 2.0f) - am.M(21.0f);
-                            float M3 = am.M(24.0f);
-                            float f23 = (f6 - measuredWidth4) + measuredWidth4;
-                            float f24 = xe5Var.K2;
-                            float f25 = f23 * f24;
-                            float f26 = ((f6 - M3) + M3) * f24;
-                            float f27 = measuredWidth + f25;
-                            f4 = interpolation;
-                            ql0Var = ql0Var5;
-                            rectF = rectF3;
-                            rectF.set(measuredWidth - f25, y - f26, f27, y + f26);
-                            float M4 = (f6 - am.M(4.0f)) + am.M(4.0f);
-                            paint2.setAlpha((int) (paint2.getAlpha() * xe5Var.K2));
-                            canvas2.drawRoundRect(rectF, M4, M4, paint2);
-                            if (i2 == 1) {
-                            }
-                            radialProgressView2 = radialProgressView3;
-                            canvas2.restore();
-                            if (kd5Var != null) {
-                                paint2.setAlpha((int) (kd5Var.getAlpha() * 255.0f));
-                                float x3 = kd5Var.getX() - getX();
-                                float y3 = kd5Var.getY() - getY();
-                                rectF.set(x3, y3, kd5Var.getMeasuredWidth() + x3, kd5Var.getMeasuredHeight() + y3);
-                                canvas2.save();
-                                canvas2.scale(kd5Var.getScaleX(), kd5Var.getScaleY(), rectF.centerX(), rectF.centerY());
-                                canvas2.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint2);
-                                canvas2.restore();
-                            }
-                        } else if (i2 != 1 || xe5Var.C3 == null) {
-                            f4 = interpolation;
-                            radialProgressView2 = radialProgressView5;
-                            ql0Var = ql0Var6;
-                            ql0Var2 = ql0Var7;
-                            rectF = rectF3;
-                        } else {
-                            if (!xe5Var.d1()) {
-                                paint2.setShader(xe5Var.C3.g);
-                            }
-                            f5 = xe5Var.A3;
-                            if (xe5Var.C3.i == 3) {
-                                M = am.M(2.0f);
-                                M2 -= M * f5;
-                            }
-                            if (paint2.getShader() == null || xe5Var.d1()) {
-                                f6 = M2;
-                                f7 = f5;
-                            } else {
-                                f6 = M2;
-                                f7 = f5;
-                                paint2.setColor(am.T0(xe5Var.J3, 1.0f, jwb.x0(null, jwb.Zg, false), jwb.x0(null, jwb.zh, false)));
-                            }
-                            if (xe5Var.d1()) {
-                                radialProgressView3 = radialProgressView5;
-                                ql0Var3 = ql0Var6;
-                                ql0Var4 = ql0Var7;
-                            } else {
-                                int x0 = jwb.x0(null, jwb.Ah, false);
-                                int i12 = jwb.zh;
-                                radialProgressView3 = radialProgressView5;
-                                int T0 = am.T0(xe5Var.J3, 1.0f, x0, jwb.x0(null, i12, false));
-                                paint2.setColor(T0);
-                                paint2.setShader(null);
-                                int i13 = jwb.Zg;
-                                ql0Var4 = ql0Var7;
-                                ql0Var3 = ql0Var6;
-                                sucVar.a(am.T0(xe5Var.J3, 1.0f, jwb.x0(null, i13, false), jwb.x0(null, i12, false)), T0);
-                                sucVar2.a(am.T0(xe5Var.J3, 1.0f, jwb.x0(null, i13, false), jwb.x0(null, i12, false)), T0);
-                            }
-                            measuredWidth = (int) ((sucVar3.getMeasuredWidth() / 2.0f) + sucVar3.getX());
-                            y = (int) (sucVar3.getY() + am.M(25.0f));
-                            matrix4.setTranslate(measuredWidth, y);
-                            xe5Var.H2.setLocalMatrix(matrix4);
-                            paint2.setAlpha((int) (f7 * 76.0f * xe5Var.K2));
-                            canvas2.save();
-                            canvas2.scale(sucVar3.getScaleX() * 1.0f, sucVar3.getScaleX() * 1.0f, measuredWidth, y);
-                            canvas2.save();
-                            float x22 = j10.x(0.807f, xe5Var.E2, 0.5f, 0.878f) * xe5Var.F3;
-                            canvas2.scale(x22, x22, measuredWidth, y);
-                            if (i2 == 1 && !xe5Var.d1() && ae6.e(512)) {
-                                canvas2.save();
-                                canvas2.scale(1.2f, 1.2f, measuredWidth, y);
-                                int alpha2 = paint5.getAlpha();
-                                paint5.setAlpha((int) ((1.0f - xe5Var.k5.e) * alpha2 * xe5Var.K2));
-                                canvas2.drawCircle(measuredWidth, y, am.M(160.0f), paint5);
-                                paint5.setAlpha(alpha2);
-                                canvas2.restore();
-                            }
-                            canvas2.restore();
-                            if (!xe5Var.d1() || xe5Var.K2 <= 0.0f) {
-                                ql0Var2 = ql0Var4;
-                                ql0Var5 = ql0Var3;
-                            } else {
-                                canvas2.save();
-                                float x4 = j10.x(0.807f, xe5Var.E2, interpolation, 0.878f);
-                                canvas2.scale(x4, x4, measuredWidth, y);
-                                ql0Var5 = ql0Var3;
-                                ql0Var5.a(measuredWidth, y, canvas2, paint2);
-                                canvas2.restore();
-                                canvas2.save();
-                                float x5 = j10.x(0.704f, xe5Var.E2, interpolation, 0.926f);
-                                canvas2.scale(x5, x5, measuredWidth, y);
-                                ql0Var2 = ql0Var4;
-                                ql0Var2.a(measuredWidth, y, canvas2, paint2);
-                                canvas2.restore();
-                            }
-                            if (xe5.q5) {
-                                if (i2 == 0) {
-                                    paint2.setAlpha(ru7.d4);
+                } else {
+                    sf5Var.V0(false);
+                    break;
+                }
+                break;
+            case 7:
+                ze2 ze2Var3 = sf5Var.P2;
+                if (ze2Var3 != null && ze2Var3.w) {
+                    sf5Var.w1(sf5Var.D1.getTitleTextView());
+                    break;
+                }
+                break;
+            case 8:
+                ze2 ze2Var4 = sf5Var.P2;
+                if (ze2Var4 != null && ze2Var4.w) {
+                    sf5Var.w1(sf5Var.D1.getTitleTextView());
+                    break;
+                }
+                break;
+            case 9:
+                ArrayList arrayList = sf5Var.N3;
+                ab9 ab9Var = sf5Var.s4;
+                od5 od5Var = sf5Var.P3;
+                bx3 bx3Var = od5Var.i0;
+                if (od5Var.h0) {
+                    bm.r(bx3Var);
+                }
+                bm.g3(bx3Var, 3000L);
+                od5Var.h0 = true;
+                VoIPService sharedInstance2 = VoIPService.getSharedInstance();
+                if (sharedInstance2 != null && sharedInstance2.getVideoState(false) == 2) {
+                    sharedInstance2.switchCamera();
+                    if (sf5Var.t4 == 18) {
+                        sf5Var.t4 = (byte) 39;
+                        ab9Var.L(39);
+                        ab9Var.start();
+                    } else {
+                        ab9Var.J(0, false, false);
+                        sf5Var.t4 = (byte) 18;
+                        ab9Var.L(18);
+                        ab9Var.start();
+                    }
+                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                        tg5 tg5Var = (tg5) arrayList.get(i2);
+                        af2 af2Var = tg5Var.x;
+                        if (af2Var.a.self && !af2Var.b) {
+                            pg5 pg5Var = tg5Var.a;
+                            if (tg5Var.H0 == null) {
+                                tg5Var.I0 = false;
+                                ImageView imageView = tg5Var.x0;
+                                if (imageView == null) {
+                                    tg5Var.x0 = new ImageView(tg5Var.getContext());
                                 } else {
-                                    paint2.setAlpha((int) (f7 * 255.0f));
+                                    imageView.animate().cancel();
                                 }
-                            } else if (i2 == 0) {
-                                paint2.setAlpha((int) (xe5Var.L2 * 255.0f));
-                            } else {
-                                paint2.setAlpha((int) (f7 * 255.0f * xe5Var.L2));
-                            }
-                            float measuredWidth42 = (getMeasuredWidth() / 2.0f) - am.M(21.0f);
-                            float M32 = am.M(24.0f);
-                            float f232 = (f6 - measuredWidth42) + measuredWidth42;
-                            float f242 = xe5Var.K2;
-                            float f252 = f232 * f242;
-                            float f262 = ((f6 - M32) + M32) * f242;
-                            float f272 = measuredWidth + f252;
-                            f4 = interpolation;
-                            ql0Var = ql0Var5;
-                            rectF = rectF3;
-                            rectF.set(measuredWidth - f252, y - f262, f272, y + f262);
-                            float M42 = (f6 - am.M(4.0f)) + am.M(4.0f);
-                            paint2.setAlpha((int) (paint2.getAlpha() * xe5Var.K2));
-                            canvas2.drawRoundRect(rectF, M42, M42, paint2);
-                            if (i2 == 1 || xe5Var.C3.i != 3) {
-                                radialProgressView2 = radialProgressView3;
-                            } else {
-                                radialProgressView2 = radialProgressView3;
-                                radialProgressView2.a(canvas2, measuredWidth, y);
-                            }
-                            canvas2.restore();
-                            if (kd5Var != null && kd5Var.getVisibility() == 0) {
-                                paint2.setAlpha((int) (kd5Var.getAlpha() * 255.0f));
-                                float x32 = kd5Var.getX() - getX();
-                                float y32 = kd5Var.getY() - getY();
-                                rectF.set(x32, y32, kd5Var.getMeasuredWidth() + x32, kd5Var.getMeasuredHeight() + y32);
-                                canvas2.save();
-                                canvas2.scale(kd5Var.getScaleX(), kd5Var.getScaleY(), rectF.centerX(), rectF.centerY());
-                                canvas2.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint2);
-                                canvas2.restore();
+                                if (pg5Var.d.c.P) {
+                                    Bitmap bitmap = pg5Var.e.getBitmap(100, 100);
+                                    if (bitmap != null) {
+                                        Utilities.blurBitmap(bitmap, 3);
+                                        tg5Var.x0.setBackground(new BitmapDrawable(bitmap));
+                                    }
+                                    tg5Var.x0.setAlpha(0.0f);
+                                } else {
+                                    tg5Var.x0.setAlpha(1.0f);
+                                }
+                                if (tg5Var.x0.getParent() == null) {
+                                    pg5Var.addView(tg5Var.x0);
+                                }
+                                ((FrameLayout.LayoutParams) tg5Var.x0.getLayoutParams()).gravity = 17;
+                                ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                                tg5Var.H0 = ofFloat;
+                                ofFloat.addUpdateListener(new ng5(tg5Var, (byte) 1));
+                                tg5Var.H0.addListener(new rg5(tg5Var, (byte) 2));
+                                tg5Var.H0.setDuration(400L);
+                                tg5Var.H0.setInterpolator(f73.f);
+                                tg5Var.H0.start();
                             }
                         }
-                        i2++;
-                        rectF3 = rectF;
-                        ql0Var7 = ql0Var2;
-                        radialProgressView5 = radialProgressView2;
-                        interpolation = f4;
-                        ql0Var6 = ql0Var;
                     }
-                    super.dispatchDraw(canvas);
-                    if (xe5Var.P3.r == null) {
+                    break;
+                }
+                break;
+            case 10:
+                if (sf5Var.T0() != 1) {
+                    i = 1;
+                } else {
+                    VoIPService sharedInstance3 = VoIPService.getSharedInstance();
+                    if (sharedInstance3 == null || !sharedInstance3.isBluetoothHeadsetConnected()) {
+                        i = 0;
                     }
                 }
-            } else {
-                we5 we5Var11 = xe5Var.C3;
-                if (we5Var11 != null && we5Var11.i == 3) {
-                    radialProgressView4.I = true;
-                    f2 = 1.0f;
-                    radialProgressView4.J = 1.0f;
-                    f3 = f2;
-                    z = true;
-                    if (z) {
+                sf5Var.j5 = Integer.valueOf(i);
+                sf5Var.G1(true, true);
+                sf5Var.j5 = null;
+                bm.f3(new nx1(sf5Var, i, b2));
+                break;
+            case 11:
+                t7 t7Var = sf5Var.X2;
+                c8 c8Var = sf5Var.l3;
+                c8 c8Var2 = sf5Var.m3;
+                c8 c8Var3 = sf5Var.c3;
+                ze2 ze2Var5 = sf5Var.P2;
+                if (ze2Var5 != null && !sf5Var.P3.b) {
+                    if (ze2Var5.b.join_muted) {
+                        int i3 = vxb.Qg;
+                        c8Var.d(vxb.v0(null, i3, false), vxb.v0(null, i3, false));
+                        c8Var.setChecked(false);
+                        int i4 = vxb.fh;
+                        c8Var2.d(vxb.v0(null, i4, false), vxb.v0(null, i4, false));
+                        c8Var2.setChecked(true);
+                    } else {
+                        int i5 = vxb.fh;
+                        c8Var.d(vxb.v0(null, i5, false), vxb.v0(null, i5, false));
+                        c8Var.setChecked(true);
+                        int i6 = vxb.Qg;
+                        c8Var2.d(vxb.v0(null, i6, false), vxb.v0(null, i6, false));
+                        c8Var2.setChecked(false);
                     }
-                    float interpolation2 = (this.d.getInterpolation(xe5Var.E3) * 0.6f) + 0.4f;
-                    ql0Var6.e(xe5Var.E2, 1.0f);
-                    ql0Var7.e(xe5Var.E2, 1.0f);
-                    we5Var = xe5Var.B3;
-                    if (we5Var == null) {
+                    sf5Var.a2 = false;
+                    t7Var.u(1);
+                    t7Var.u(2);
+                    if (VoIPService.getSharedInstance() != null && (VoIPService.getSharedInstance().hasEarpiece() || VoIPService.getSharedInstance().isBluetoothHeadsetConnected())) {
+                        int currentAudioRoute = VoIPService.getSharedInstance().getCurrentAudioRoute();
+                        if (currentAudioRoute == 2) {
+                            c8Var3.setIcon(R.drawable.msg_voice_bluetooth);
+                            c8Var3.setSubtext(VoIPService.getSharedInstance().currentBluetoothDeviceName != null ? VoIPService.getSharedInstance().currentBluetoothDeviceName : fi6.M0(2131743057, null));
+                        } else {
+                            int i7 = R.drawable.msg_voice_phone;
+                            if (currentAudioRoute == 0) {
+                                if (VoIPService.getSharedInstance().isHeadsetPlugged()) {
+                                    i7 = R.drawable.msg_voice_headphones;
+                                }
+                                c8Var3.setIcon(i7);
+                                c8Var3.setSubtext(fi6.M0(VoIPService.getSharedInstance().isHeadsetPlugged() ? 2131743055 : 2131743054, null));
+                            } else if (currentAudioRoute == 1) {
+                                if (VoipAudioManager.get().isSpeakerphoneOn()) {
+                                    c8Var3.setIcon(R.drawable.msg_voice_speaker);
+                                    c8Var3.setSubtext(fi6.M0(2131743053, null));
+                                } else {
+                                    c8Var3.setIcon(R.drawable.msg_voice_phone);
+                                    c8Var3.setSubtext(fi6.M0(2131743054, null));
+                                }
+                            }
+                        }
                     }
-                    canvas2 = canvas;
-                    paint2 = paint6;
-                    RadialProgressView radialProgressView52 = radialProgressView;
-                    Matrix matrix42 = matrix;
-                    i2 = 0;
-                    while (i2 < i) {
-                    }
-                    super.dispatchDraw(canvas);
-                    if (xe5Var.P3.r == null) {
-                    }
+                    sf5Var.z1();
+                    t7Var.U(null, null);
+                    break;
                 }
-            }
-        }
-        f2 = 1.0f;
-        f3 = f2;
-        z = true;
-        if (z) {
-        }
-        float interpolation22 = (this.d.getInterpolation(xe5Var.E3) * 0.6f) + 0.4f;
-        ql0Var6.e(xe5Var.E2, 1.0f);
-        ql0Var7.e(xe5Var.E2, 1.0f);
-        we5Var = xe5Var.B3;
-        if (we5Var == null) {
-        }
-        canvas2 = canvas;
-        paint2 = paint6;
-        RadialProgressView radialProgressView522 = radialProgressView;
-        Matrix matrix422 = matrix;
-        i2 = 0;
-        while (i2 < i) {
-        }
-        super.dispatchDraw(canvas);
-        if (xe5Var.P3.r == null) {
+                break;
+            default:
+                ah5.g0 = false;
+                sf5Var.dismiss();
+                break;
         }
     }
 }

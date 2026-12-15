@@ -1,57 +1,29 @@
 // default package
 
-import android.net.Uri;
-import org.telegram.messenger.beta.R;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ks3 implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ os3 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ks3 extends ReplacementSpan {
+    public int b;
+    public final Paint a = new Paint(1);
+    public float c = 3.0f;
+    public float d = 3.0f;
 
-    public /* synthetic */ ks3(os3 os3Var, byte b) {
-        this.a = b;
-        this.b = os3Var;
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        if (color != 0) {
+            paint2.setColor(paint.getColor());
+        }
+        canvas.drawCircle(f + (bm.O(this.c) / 2.0f), ((i5 - i3) / 2) + this.b, bm.O(this.d) / 2.0f, paint2);
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        os3 os3Var = this.b;
-        switch (b) {
-            case 0:
-                Float f = (Float) obj;
-                ns3 ns3Var = os3Var.n;
-                if (ns3Var != null) {
-                    ns3Var.setProgress(f.floatValue());
-                    break;
-                }
-                break;
-            case 1:
-                Uri uri = (Uri) obj;
-                if (os3Var.c && os3Var.r != null) {
-                    os3Var.n.b(R.raw.ic_save_to_gallery, 3500, jh6.N0("VideoSavedHint"));
-                    os3Var.c = false;
-                    os3Var.d();
-                    os3Var.w = uri;
-                    break;
-                }
-                break;
-            default:
-                Uri uri2 = (Uri) obj;
-                os3Var.c = false;
-                os3Var.d();
-                ns3 ns3Var2 = os3Var.n;
-                if (ns3Var2 != null) {
-                    ns3Var2.a();
-                    os3Var.n = null;
-                }
-                ns3 ns3Var3 = new ns3(os3Var.getContext());
-                os3Var.n = ns3Var3;
-                ns3Var3.b(R.raw.ic_save_to_gallery, 2500, jh6.N0("PhotoSavedHint"));
-                os3Var.b.addView(os3Var.n);
-                os3Var.w = uri2;
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.c);
     }
 }

@@ -1,42 +1,45 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class m61 extends l18 implements Serializable {
-    public final nv4 a;
-    public final l18 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m61 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o61 b;
 
-    public m61(nv4 nv4Var, l18 l18Var) {
-        this.a = nv4Var;
-        this.b = l18Var;
+    public /* synthetic */ m61(o61 o61Var, byte b) {
+        this.a = b;
+        this.b = o61Var;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        nv4 nv4Var = this.a;
-        return this.b.compare(nv4Var.apply(obj), nv4Var.apply(obj2));
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        o61 o61Var = this.b;
+        switch (b) {
+            case 0:
+                o61Var.U = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                o61Var.invalidate();
+                break;
+            case 1:
+                o61Var.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o61Var.invalidate();
+                break;
+            case 2:
+                o61Var.Q = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o61Var.invalidate();
+                break;
+            case 3:
+                o61Var.getClass();
+                o61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o61Var.invalidate();
+                break;
+            default:
+                o61Var.getClass();
+                o61Var.L = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o61Var.invalidate();
+                break;
         }
-        if (!(obj instanceof m61)) {
-            return false;
-        }
-        m61 m61Var = (m61) obj;
-        return this.a.equals(m61Var.a) && this.b.equals(m61Var.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

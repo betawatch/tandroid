@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public class e61 {
     public View a;
@@ -18,17 +18,17 @@ public class e61 {
     public boolean i;
     public float j;
 
-    public e61(l48 l48Var) {
+    public e61(n58 n58Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = l48Var;
+        this.a = n58Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return ah4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return go4.z(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {
@@ -57,7 +57,7 @@ public class e61 {
             boolean z2 = this.i;
             ValueAnimator valueAnimator2 = this.g;
             if (z2) {
-                valueAnimator2.setInterpolator(r63.f);
+                valueAnimator2.setInterpolator(f73.f);
                 this.g.setDuration((long) (this.b * 60.0f));
                 this.g.setStartDelay(0L);
             } else {

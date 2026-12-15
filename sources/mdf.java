@@ -1,13 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class mdf {
-    public static final mdf c = new mdf();
-    public volatile Thread a;
-    public volatile mdf b;
+import android.view.View;
 
-    public mdf() {
-        mif.f.b(this, Thread.currentThread());
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class mdf {
+    public static void a(View view, float f, float f2, float f3, float f4) {
+        view.setPadding(bm.M(f), bm.M(f2), bm.M(f3), bm.M(f4));
     }
 }

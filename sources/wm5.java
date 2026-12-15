@@ -1,18 +1,42 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class wm5 implements sj4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
+public final class wm5 extends bk2 {
+    public byte[] s;
+    public volatile boolean w;
+    public byte[] x;
 
-    public wm5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
+    @Override // eh6
+    public final void a() {
+        try {
+            this.r.open(this.b);
+            int i = 0;
+            int i2 = 0;
+            while (i != -1 && !this.w) {
+                byte[] bArr = this.s;
+                if (bArr.length < i2 + TLObject.FLAG_14) {
+                    bArr = Arrays.copyOf(bArr, bArr.length + TLObject.FLAG_14);
+                    this.s = bArr;
+                }
+                i = this.r.read(bArr, i2, TLObject.FLAG_14);
+                if (i != -1) {
+                    i2 += i;
+                }
+            }
+            if (!this.w) {
+                this.x = Arrays.copyOf(this.s, i2);
+            }
+        } finally {
+            gse.a(this.r);
+        }
+    }
+
+    @Override // eh6
+    public final void c() {
+        this.w = true;
     }
 }

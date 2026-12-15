@@ -1,44 +1,13 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wnb implements vnb, Serializable {
-    public final transient Object a = new Object();
-    public final vnb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class wnb {
+    public final ArrayList a;
 
-    public wnb(vnb vnbVar) {
-        this.b = vnbVar;
-    }
-
-    @Override // vnb
-    public final Object get() {
-        if (!this.c) {
-            synchronized (this.a) {
-                if (!this.c) {
-                    Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
-                    return obj;
-                }
-            }
-        }
-        return this.d;
-    }
-
-    public final String toString() {
-        Object obj;
-        StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
-        }
-        sb.append(obj);
-        sb.append(")");
-        return sb.toString();
+    public wnb(ArrayList arrayList) {
+        this.a = arrayList;
     }
 }

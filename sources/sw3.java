@@ -1,201 +1,218 @@
 // default package
 
-import android.text.SpannableString;
-import android.view.KeyEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class sw3 implements z34 {
-    public final /* synthetic */ vw3 a;
+public final class sw3 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final /* synthetic */ Object c;
 
-    public sw3(vw3 vw3Var) {
-        this.a = vw3Var;
+    public sw3(kwb kwbVar) {
+        this.a = (byte) 1;
+        this.c = kwbVar;
+        this.b = null;
     }
 
-    @Override // z34
-    public final boolean A() {
-        return false;
+    public final void b(Menu menu) {
+        fi6.D0().y.getLanguage();
+        MenuItem findItem = menu.findItem(3);
+        if (findItem == null) {
+            return;
+        }
+        findItem.setVisible((((kwb) this.c).k0 == null || ((String) this.b) == null || vm9.d0().contains((String) this.b)) ? false : true);
     }
 
-    @Override // z34
-    public final long a() {
-        return 0L;
-    }
-
-    @Override // z34
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // z34
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // z34
-    public final int f() {
-        return 0;
-    }
-
-    @Override // z34
-    public final boolean h() {
-        return false;
-    }
-
-    @Override // z34
-    public final void j(int i) {
-        vw3 vw3Var = this.a;
-        if (vw3Var.b()) {
-            vw3Var.y = i != 0;
-            vw3Var.C();
-            bva bvaVar = vw3Var.f;
-            if (bvaVar != null) {
-                bvaVar.K();
-            }
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        CharSequence r;
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                if (((vw3) obj).I(menuItem.getItemId())) {
+                    actionMode.finish();
+                    return true;
+                }
+                try {
+                    return ((ActionMode.Callback) this.b).onActionItemClicked(actionMode, menuItem);
+                } catch (Exception unused) {
+                    return true;
+                }
+            default:
+                kwb kwbVar = (kwb) obj;
+                vtb vtbVar = kwbVar.m0;
+                if (kwbVar.w()) {
+                    int itemId = menuItem.getItemId();
+                    if (itemId == 16908321) {
+                        if (kwbVar.w() && kwbVar.a()) {
+                            if (!kwbVar.B()) {
+                                CharSequence q = kwbVar.q();
+                                if (q != null) {
+                                    bm.g(q);
+                                }
+                            }
+                            kwbVar.t();
+                            kwbVar.e(true);
+                            bbf bbfVar = kwbVar.D;
+                            if (bbfVar != null) {
+                                bbfVar.b();
+                            }
+                        }
+                    } else if (itemId == 16908319) {
+                        if (!kwbVar.I() && (r = kwbVar.r(kwbVar.W, false)) != null) {
+                            kwbVar.u = 0;
+                            kwbVar.v = r.length();
+                            kwbVar.t();
+                            kwbVar.v();
+                            bm.r(vtbVar);
+                            bm.f3(vtbVar);
+                        }
+                    } else if (itemId == 3) {
+                        if (kwbVar.k0 != null) {
+                            String language = fi6.D0().y.getLanguage();
+                            wt wtVar = kwbVar.k0;
+                            CharSequence q2 = kwbVar.q();
+                            String str = (String) this.b;
+                            vtb vtbVar2 = new vtb(this, (byte) 4);
+                            o oVar = wtVar.a;
+                            qdc.M0(oVar.M, oVar.N, str, language, q2, null, vtbVar2);
+                        }
+                        kwbVar.t();
+                    } else if (itemId == R.id.menu_quote) {
+                        if (kwbVar.w()) {
+                            fwb fwbVar = kwbVar.W;
+                            xa7 messageObject = fwbVar instanceof yd2 ? ((yd2) fwbVar).getMessageObject() : null;
+                            if (messageObject != null && kwbVar.q() != null) {
+                                kwbVar.H(kwbVar.u, kwbVar.v, messageObject);
+                                kwbVar.e(true);
+                            }
+                        }
+                        kwbVar.t();
+                    } else if (itemId == 16908320) {
+                        kwbVar.C();
+                        kwbVar.t();
+                    } else if (itemId == 16908322) {
+                        kwbVar.G();
+                        kwbVar.t();
+                    } else {
+                        kwbVar.e(false);
+                    }
+                }
+                return true;
         }
     }
 
-    @Override // z34
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // z34
-    public final boolean l() {
-        pw3 pw3Var = this.a.a;
-        if (pw3Var.length() == 0) {
-            return false;
-        }
-        pw3Var.dispatchKeyEvent(new KeyEvent(0, 67));
-        return true;
-    }
-
-    @Override // z34
-    public final void m(String str) {
-        pw3 pw3Var = this.a.a;
-        int selectionEnd = pw3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            CharSequence m = ay3.m(str, pw3Var.getPaint().getFontMetricsInt(), false, null, 0);
-            pw3Var.setText(pw3Var.getText().insert(selectionEnd, m));
-            int length = selectionEnd + m.length();
-            pw3Var.setSelection(length, length);
-        } catch (Exception e) {
-            lf4.g(e, true);
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                ((vw3) this.c).G();
+                return ((ActionMode.Callback) this.b).onCreateActionMode(actionMode, menu);
+            default:
+                menu.add(0, android.R.id.copy, 0, android.R.string.copy);
+                menu.add(0, R.id.menu_quote, 1, fi6.M0(2131746082, null));
+                menu.add(0, 3, 2, fi6.M0(2131743514, null));
+                menu.add(0, android.R.id.cut, 3, android.R.string.cut);
+                menu.add(0, android.R.id.paste, 4, android.R.string.paste);
+                menu.add(0, android.R.id.selectAll, 5, android.R.string.selectAll);
+                return true;
         }
     }
 
-    @Override // z34
-    public final void n() {
-        vw3 vw3Var = this.a;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, vw3Var.M, vw3Var.getContext());
-        String M0 = jh6.M0(2131752027, null);
-        ce ceVar = alertDialog$Builder.a;
-        ceVar.S = M0;
-        ceVar.U = jh6.M0(2131752028, null);
-        alertDialog$Builder.j(jh6.M0(2131752058, null), new lw3(this, (byte) 1));
-        alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-        e eVar = vw3Var.h;
-        if (eVar != null) {
-            eVar.showDialog(ceVar);
-        } else {
-            alertDialog$Builder.o();
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        switch (this.a) {
+            case 0:
+                ((vw3) this.c).F();
+                ((ActionMode.Callback) this.b).onDestroyActionMode(actionMode);
+                break;
         }
     }
 
-    @Override // z34
-    public final float o() {
-        return 0.0f;
-    }
-
-    @Override // z34
-    public final void p() {
-        e eVar = this.a.h;
-        if (eVar == null) {
-            new os8((e) new zv0(this, (byte) 2), 11, false).show();
-        } else {
-            eVar.showDialog(new os8(eVar, 11, false));
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        Context context;
+        ClipboardManager clipboardManager;
+        boolean z;
+        kwb kwbVar;
+        fwb fwbVar;
+        switch (this.a) {
+            case 0:
+                return ((ActionMode.Callback) this.b).onPrepareActionMode(actionMode, menu);
+            default:
+                MenuItem findItem = menu.findItem(R.id.menu_quote);
+                if (findItem != null) {
+                    findItem.setVisible(((kwb) this.c).d());
+                }
+                MenuItem findItem2 = menu.findItem(android.R.id.copy);
+                if (findItem2 != null) {
+                    findItem2.setVisible(((kwb) this.c).a());
+                }
+                MenuItem findItem3 = menu.findItem(android.R.id.selectAll);
+                if (findItem3 != null && (fwbVar = (kwbVar = (kwb) this.c).W) != null) {
+                    CharSequence r = kwbVar.r(fwbVar, false);
+                    if (!((kwb) this.c).a()) {
+                        findItem3.setVisible(false);
+                    } else if (((kwb) this.c).i()) {
+                        findItem3.setVisible(true);
+                    } else {
+                        kwb kwbVar2 = (kwb) this.c;
+                        if (kwbVar2.Z || (kwbVar2.u <= 0 && kwbVar2.v >= r.length() - 1)) {
+                            findItem3.setVisible(false);
+                        } else {
+                            findItem3.setVisible(true);
+                        }
+                    }
+                }
+                MenuItem findItem4 = menu.findItem(android.R.id.cut);
+                if (findItem4 != null) {
+                    findItem4.setVisible(((kwb) this.c) instanceof uq9);
+                }
+                MenuItem findItem5 = menu.findItem(android.R.id.paste);
+                if (findItem5 != null) {
+                    kwb kwbVar3 = (kwb) this.c;
+                    if (kwbVar3 instanceof uq9) {
+                        try {
+                            jwb jwbVar = kwbVar3.C;
+                            context = jwbVar != null ? jwbVar.getContext() : a.b;
+                        } catch (Exception unused) {
+                        }
+                        if (context != null && (clipboardManager = (ClipboardManager) context.getSystemService("clipboard")) != null) {
+                            if (clipboardManager.hasPrimaryClip()) {
+                                z = true;
+                                findItem5.setVisible(z);
+                            }
+                        }
+                    }
+                    z = false;
+                    findItem5.setVisible(z);
+                }
+                kwb kwbVar4 = (kwb) this.c;
+                if (kwbVar4.k0 == null || kwbVar4.q() == null) {
+                    this.b = null;
+                    b(menu);
+                } else {
+                    q2f.b(((kwb) this.c).q().toString(), new wvb(this, menu), new wvb(this, menu), false);
+                }
+                return true;
         }
     }
 
-    @Override // z34
-    public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        vw3 vw3Var = this.a;
-        pw3 pw3Var = vw3Var.a;
-        int selectionEnd = pw3Var.getSelectionEnd();
-        if (selectionEnd < 0) {
-            selectionEnd = 0;
-        }
-        try {
-            SpannableString spannableString = new SpannableString(str);
-            an anVar = document != null ? new an(document, pw3Var.getPaint().getFontMetricsInt()) : new an(j, pw3Var.getPaint().getFontMetricsInt());
-            anVar.cacheType = vw3Var.d.c;
-            spannableString.setSpan(anVar, 0, spannableString.length(), 33);
-            pw3Var.setText(pw3Var.getText().insert(selectionEnd, spannableString));
-            int length = selectionEnd + spannableString.length();
-            pw3Var.setSelection(length, length);
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
+    public sw3(vw3 vw3Var, ActionMode.Callback callback) {
+        this.a = (byte) 0;
+        this.c = vw3Var;
+        this.b = callback;
     }
 
-    @Override // z34
-    public final boolean z() {
-        return this.a.y;
-    }
-
-    @Override // z34
-    public final void g(kec kecVar) {
-    }
-
-    @Override // z34
-    public final void i(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // z34
-    public final void q(TLRPC.StickerSetCovered stickerSetCovered) {
-    }
-
-    @Override // z34
-    public final void r(int i) {
-    }
-
-    @Override // z34
-    public final void s(ArrayList arrayList) {
-    }
-
-    @Override // z34
-    public final void t() {
-    }
-
-    @Override // z34
-    public final void v() {
-    }
-
-    @Override // z34
-    public final void y(long j) {
-    }
-
-    @Override // z34
-    public final void e(Object obj, Object obj2) {
-    }
-
-    @Override // z34
-    public final void d(TLRPC.StickerSet stickerSet, TLRPC.InputStickerSet inputStickerSet, boolean z) {
-    }
-
-    @Override // z34
-    public final void u(View view, Object obj, String str, Object obj2, boolean z, int i, int i2) {
-    }
-
-    @Override // z34
-    public final void x(View view, TLRPC.Document document, String str, Object obj, y97 y97Var, boolean z, int i) {
+    private final void a(ActionMode actionMode) {
     }
 }

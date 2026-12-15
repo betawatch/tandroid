@@ -1,23 +1,18 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.File;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yx9 implements az9 {
-    public final /* synthetic */ ay9 a;
+public final class yx9 {
+    public final long a;
+    public final File b;
+    public volatile long c;
+    public volatile boolean d;
+    public volatile boolean e;
 
-    public yx9(ay9 ay9Var) {
-        this.a = ay9Var;
-    }
-
-    @Override // az9
-    public final void onRejoinRequested() {
-        am.f3(new mw9(this, (byte) 3));
-    }
-
-    @Override // az9
-    public final void onStreamChannels(ArrayList arrayList) {
-        am.f3(new nx9(this, arrayList, (byte) 3));
+    public yx9(long j, File file) {
+        this.a = j;
+        this.b = file;
     }
 }

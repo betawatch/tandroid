@@ -1,55 +1,44 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PasskeysActivity;
+import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qb6 implements qkc {
+public final /* synthetic */ class qb6 implements m8, vd {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wb6 b;
-    public final /* synthetic */ String c;
+    public final /* synthetic */ xb6 b;
 
-    public /* synthetic */ qb6(wb6 wb6Var, String str, byte b) {
+    public /* synthetic */ qb6(xb6 xb6Var, byte b) {
         this.a = b;
-        this.b = wb6Var;
-        this.c = str;
+        this.b = xb6Var;
     }
 
-    @Override // qkc
-    public final void a(Object obj, Object obj2) {
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+            xb6 xb6Var = this.b;
+            if (xb6Var.s.isShowing()) {
+                xb6Var.s.d(true);
+            }
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        String str = this.c;
-        wb6 wb6Var = this.b;
+        xb6 xb6Var = this.b;
         switch (b) {
-            case 0:
-                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
-                wb6Var.c();
-                if (passkeys != null) {
-                    wb6Var.v(new PasskeysActivity(passkeys.passkeys), false);
-                    if ("create".equalsIgnoreCase(str)) {
-                        wb6Var.y("addPasskeyRow");
-                        break;
-                    }
+            case 1:
+                wb6 wb6Var = xb6Var.r;
+                if (wb6Var != null) {
+                    wb6Var.e();
+                    break;
                 }
                 break;
             default:
-                ga5 ga5Var = (ga5) obj;
-                String str2 = (String) obj2;
-                wb6Var.c();
-                if (ga5Var != null) {
-                    e S = LaunchActivity.S();
-                    if (S != null && S.getContext() != null) {
-                        la5.D(S.getContext(), wb6Var.b, ga5Var, null, S.getResourceProvider(), null, new pb6(wb6Var, str, (byte) 3));
-                        break;
-                    }
-                } else {
-                    if (str2 == null) {
-                        str2 = jh6.M0(2131742482, null);
-                    }
-                    m41.c0(str2);
+                wb6 wb6Var2 = xb6Var.r;
+                if (wb6Var2 != null) {
+                    wb6Var2.h();
                     break;
                 }
                 break;

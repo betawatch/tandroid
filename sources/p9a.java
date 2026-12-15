@@ -1,22 +1,39 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class p9a extends pf9 {
-    public final /* synthetic */ s9a a;
+public final class p9a extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r9a b;
 
-    public p9a(s9a s9aVar) {
-        this.a = s9aVar;
+    public /* synthetic */ p9a(r9a r9aVar, byte b) {
+        this.a = b;
+        this.b = r9aVar;
     }
 
-    @Override // pf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        s9a s9aVar = this.a;
-        if (s9aVar.j1.J1) {
-            am.w1(s9aVar.T1);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        r9a r9aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                r9aVar.J = null;
+                break;
+            case 1:
+                super.onAnimationEnd(animator);
+                r9aVar.J = null;
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                r9aVar.O = 0.0f;
+                r9aVar.J = null;
+                r9aVar.N = false;
+                r9aVar.d(true, false);
+                break;
         }
-        s9aVar.V0();
     }
 }

@@ -1,19 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.List;
+import java.util.RandomAccess;
+
 /* loaded from: classes.dex */
-public final class uzd implements fy7 {
-    public static final uzd a = new uzd();
-
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
-    }
+public interface uzd extends List, RandomAccess {
+    uzd f(int i);
 }

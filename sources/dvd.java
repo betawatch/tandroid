@@ -1,57 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dvd extends vsd {
-    public static final dvd e = new dvd(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class dvd extends ksd {
+    public final transient nvd h;
+    public final transient hvd n;
 
-    public dvd(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public dvd(nvd nvdVar, hvd hvdVar) {
+        super((byte) 1);
+        this.h = nvdVar;
+        this.n = hvdVar;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        bef.a(i, this.d);
-        Object obj = this.c[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
     }
 
-    @Override // vsd, esd
+    @Override // hod
     public final int h(Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i = this.d;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
+        return this.n.h(objArr);
     }
 
-    @Override // esd
-    public final int i() {
-        return this.d;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
     }
 
-    @Override // esd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // esd
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // esd
-    public final Object[] m() {
-        return this.c;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.d;
+        this.h.getClass();
+        return 1;
     }
 }

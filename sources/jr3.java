@@ -1,86 +1,36 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class jr3 extends dsb {
-    public int c;
+public final class jr3 implements Executor {
+    public static final jr3 a;
+    public static final /* synthetic */ jr3[] b;
 
-    public jr3(int i) {
-        super(0L, false);
-        this.c = i;
+    static {
+        jr3 jr3Var = new jr3("INSTANCE", 0);
+        a = jr3Var;
+        b = new jr3[]{jr3Var};
     }
 
-    public abstract dz2 d();
-
-    public Throwable f(Object obj) {
-        xr2 xr2Var = obj instanceof xr2 ? (xr2) obj : null;
-        if (xr2Var != null) {
-            return xr2Var.a;
-        }
-        return null;
+    public static jr3 valueOf(String str) {
+        return (jr3) Enum.valueOf(jr3.class, str);
     }
 
-    public final void h(Throwable th) {
-        fne.a(d().getContext(), new c03("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
+    public static jr3[] values() {
+        return (jr3[]) b.clone();
     }
 
-    public abstract Object i();
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        try {
-            dz2 d = d();
-            d.getClass();
-            hr3 hr3Var = (hr3) d;
-            ez2 ez2Var = hr3Var.e;
-            Object obj = hr3Var.h;
-            qz2 context = ez2Var.getContext();
-            Object c = crd.c(context, obj);
-            t06 t06Var = null;
-            dhc c2 = c != crd.a ? ume.c(ez2Var, context, c) : null;
-            try {
-                qz2 context2 = ez2Var.getContext();
-                Object i = i();
-                Throwable f = f(i);
-                if (f == null) {
-                    int i2 = this.c;
-                    boolean z = true;
-                    if (i2 != 1 && i2 != 2) {
-                        z = false;
-                    }
-                    if (z) {
-                        t06Var = (t06) context2.get(cl5.c);
-                    }
-                }
-                if (t06Var != null && !t06Var.isActive()) {
-                    CancellationException cancellationException = t06Var.getCancellationException();
-                    c(cancellationException);
-                    ez2Var.resumeWith(w6f.a(cancellationException));
-                } else if (f != null) {
-                    ez2Var.resumeWith(new ul9(f));
-                } else {
-                    ez2Var.resumeWith(g(i));
-                }
-                if (c2 == null || c2.S()) {
-                    crd.a(context, c);
-                }
-            } catch (Throwable th) {
-                if (c2 == null || c2.S()) {
-                    crd.a(context, c);
-                }
-                throw th;
-            }
-        } catch (Throwable th2) {
-            h(th2);
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
-    public void c(CancellationException cancellationException) {
-    }
-
-    public Object g(Object obj) {
-        return obj;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

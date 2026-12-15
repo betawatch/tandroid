@@ -1,34 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bg2 implements yyb {
+public final /* synthetic */ class bg2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ b32 b;
-    public final /* synthetic */ ji1 c;
+    public final /* synthetic */ dg2 b;
 
-    public /* synthetic */ bg2(b32 b32Var, ji1 ji1Var, byte b) {
+    public /* synthetic */ bg2(dg2 dg2Var, byte b) {
         this.a = b;
-        this.b = b32Var;
-        this.c = ji1Var;
+        this.b = dg2Var;
     }
 
-    @Override // yyb
-    public final void a(TLRPC.WallPaper wallPaper) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ji1 ji1Var = this.c;
-        b32 b32Var = this.b;
+        dg2 dg2Var = this.b;
         switch (b) {
             case 0:
-                b32Var.d();
-                ji1Var.a(wallPaper);
+                dg2Var.c(true);
                 break;
             default:
-                b32Var.d();
-                ji1Var.a(wallPaper);
-                break;
+                dg2Var.e = dg2Var.b();
+                byte b2 = dg2Var.f;
+                byte b3 = dg2Var.h;
+                gw1 gw1Var = dg2Var.a;
+                if (dg2Var.b == null) {
+                    cg2 cg2Var = new cg2((gw1Var.getUserConfig().e() > gw1Var.a() ? 1 : (gw1Var.getUserConfig().e() == gw1Var.a() ? 0 : -1)) == 0 ? 3 : 0, gw1Var.getCurrentAccount(), gw1Var.getResourceProvider(), dg2Var.getContext(), dg2Var.a);
+                    cg2Var.n1 = 1.0f;
+                    cg2Var.setWillNotDraw(false);
+                    dg2Var.b = cg2Var;
+                    int M = bm.M(4.0f) + (fi6.a0 ? (byte) 0 : b3);
+                    int M2 = bm.M(4.0f);
+                    int M3 = bm.M(4.0f);
+                    if (!fi6.a0) {
+                        b3 = 0;
+                    }
+                    cg2Var.setPadding(M, M2, M3 + b3, bm.M(b2));
+                    dg2Var.b.setDelegate(new pv2(dg2Var));
+                    dg2Var.b.setClipChildren(false);
+                    dg2Var.b.setClipToPadding(false);
+                    dg2Var.addView(dg2Var.b, x2f.e(-2, b2 + 70, 5));
+                }
+                dg2Var.c(false);
+                if (!dg2Var.b.isEnabled()) {
+                    dg2Var.y = false;
+                    dg2Var.b.setTransitionProgress(1.0f);
+                    break;
+                } else {
+                    dg2Var.y = true;
+                    dg2Var.b.m(dg2Var.e, gw1Var.s8, true);
+                    dg2Var.b.p(false);
+                    break;
+                }
         }
     }
 }

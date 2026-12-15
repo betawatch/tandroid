@@ -2,7 +2,7 @@
 
 import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class k5 {
     public static volatile k5[] b = new k5[4];
@@ -27,19 +27,19 @@ public final class k5 {
         return k5Var;
     }
 
-    public final li7 b() {
-        return li7.s1(this.a);
+    public final ij7 b() {
+        return ij7.s1(this.a);
     }
 
-    public final ru7 c() {
-        return ru7.f(this.a);
+    public final ov7 c() {
+        return ov7.f(this.a);
     }
 
     public final SharedPreferences d() {
-        return li7.s1(this.a).Z3;
+        return ij7.s1(this.a).Z3;
     }
 
-    public final djc e() {
-        return djc.h(this.a);
+    public final wkc e() {
+        return wkc.h(this.a);
     }
 }

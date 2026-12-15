@@ -1,17 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class h8f implements fy7 {
-    public static final h8f a = new h8f();
-    public static final be4 b = new be4("errorCode", j10.n(gwb.p(wvd.class, new rtd(1))));
-    public static final be4 c = new be4("subjectSegmenterOptions", j10.n(gwb.p(wvd.class, new rtd(2))));
+public final class h8f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final ywf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    @Override // v54
-    public final void a(Object obj, Object obj2) {
-        lof lofVar = (lof) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, lofVar.a);
-        gy7Var.a(c, lofVar.b);
+    public /* synthetic */ h8f(v7f v7fVar) {
+        this.a = v7fVar.a;
+        this.b = v7fVar.b;
+        this.c = v7fVar.c;
+        this.d = v7fVar.d;
+        this.e = (ywf) v7fVar.k;
+        this.f = v7fVar.e;
+        this.g = v7fVar.f;
+        this.h = v7fVar.g;
+        this.i = v7fVar.h;
+        this.j = v7fVar.i;
+        this.k = v7fVar.j;
     }
 }

@@ -2,7 +2,7 @@
 
 import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class f12 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -23,12 +23,12 @@ public final /* synthetic */ class f12 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 1:
                 ((Float) valueAnimator.getAnimatedValue()).getClass();
-                b32Var.G();
+                b32Var.H();
                 b32Var.b.invalidate();
                 break;
             case 2:
                 b32Var.z3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                b32Var.F(b32Var.o3.a);
+                b32Var.G(b32Var.o3.a);
                 break;
             case 3:
                 b32Var.w1();

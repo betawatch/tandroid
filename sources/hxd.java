@@ -1,13 +1,20 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class hxd extends vef {
-    public static final AtomicReferenceFieldUpdater a = AtomicReferenceFieldUpdater.newUpdater(kxd.class, Thread.class, "a");
-    public static final AtomicReferenceFieldUpdater b = AtomicReferenceFieldUpdater.newUpdater(kxd.class, kxd.class, "b");
-    public static final AtomicReferenceFieldUpdater c = AtomicReferenceFieldUpdater.newUpdater(qxd.class, kxd.class, "c");
-    public static final AtomicReferenceFieldUpdater d = AtomicReferenceFieldUpdater.newUpdater(qxd.class, cxd.class, "b");
-    public static final AtomicReferenceFieldUpdater e = AtomicReferenceFieldUpdater.newUpdater(qxd.class, Object.class, "a");
+public final class hxd {
+    public static final hxd a;
+    public static final /* synthetic */ hxd[] b;
+
+    static {
+        hxd hxdVar = new hxd("DEFAULT", 0);
+        a = hxdVar;
+        b = new hxd[]{hxdVar, new hxd("SIGNED", 1), new hxd("FIXED", 2)};
+    }
+
+    public static hxd[] values() {
+        return (hxd[]) b.clone();
+    }
 }

@@ -1,40 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class o86 {
-    public static final /* synthetic */ int[] a;
+import android.window.OnBackInvokedCallback;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        int[] iArr = new int[p86.values().length];
-        try {
-            iArr[p86.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class o86 implements OnBackInvokedCallback {
+    public final /* synthetic */ LaunchActivity a;
+
+    public o86(LaunchActivity launchActivity) {
+        this.a = launchActivity;
+    }
+
+    public final void onBackInvoked() {
+        boolean R1 = bm.R1();
+        LaunchActivity launchActivity = this.a;
+        if (R1) {
+            launchActivity.onBackPressed();
+            return;
         }
-        try {
-            iArr[p86.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        if (launchActivity.d0(true)) {
+            ActionBarLayout actionBarLayout = launchActivity.p0;
+            if (actionBarLayout == null) {
+                launchActivity.onBackPressed();
+            } else if (!actionBarLayout.j1) {
+                actionBarLayout.F();
+            } else {
+                actionBarLayout.j1 = false;
+                actionBarLayout.d(false);
+            }
         }
-        try {
-            iArr[p86.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[p86.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[p86.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[p86.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[p86.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

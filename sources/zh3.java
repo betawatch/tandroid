@@ -1,23 +1,35 @@
 // default package
 
-import android.app.Dialog;
-import android.content.DialogInterface;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class zh3 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ ci3 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zh3 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ji3 b;
 
-    public zh3(ci3 ci3Var) {
-        this.a = ci3Var;
+    public /* synthetic */ zh3(ji3 ji3Var, byte b) {
+        this.a = b;
+        this.b = ji3Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        ci3 ci3Var = this.a;
-        Dialog dialog = ci3Var.w0;
-        if (dialog != null) {
-            ci3Var.onCancel(dialog);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ji3 ji3Var = this.b;
+        switch (b) {
+            case 0:
+                ji3Var.V3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ji3Var.invalidate();
+                break;
+            case 1:
+                ji3Var.W3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ji3Var.invalidate();
+                break;
+            default:
+                ji3Var.y4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ji3Var.invalidate();
+                break;
         }
     }
 }

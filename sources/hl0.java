@@ -6,50 +6,50 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class hl0 extends eua {
+public final class hl0 extends mva {
     public final Context r;
     public final int s;
 
     public hl0(Context context) {
-        super(new zb3[1], new fl0[1]);
+        super(new nc3[1], new fl0[1]);
         this.r = context;
         this.s = -1;
     }
 
-    @Override // eua
-    public final bc3 g() {
+    @Override // mva
+    public final pc3 g() {
         return new fl0(this);
     }
 
-    @Override // ub3
+    @Override // ic3
     public final String getName() {
         return "BitmapFactoryImageDecoder";
     }
 
-    @Override // eua
-    public final xb3 i(zb3 zb3Var, bc3 bc3Var, boolean z) {
-        fl0 fl0Var = (fl0) bc3Var;
-        ByteBuffer byteBuffer = zb3Var.c;
+    @Override // mva
+    public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
+        fl0 fl0Var = (fl0) pc3Var;
+        ByteBuffer byteBuffer = nc3Var.c;
         byteBuffer.getClass();
-        g5f.p(byteBuffer.hasArray());
-        g5f.f(byteBuffer.arrayOffset() == 0);
+        a7f.p(byteBuffer.hasArray());
+        a7f.f(byteBuffer.arrayOffset() == 0);
         try {
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;
                 if (context != null) {
-                    Point y = nkc.y(context);
+                    Point y = gmc.y(context);
                     int i2 = y.x;
                     int i3 = y.y;
-                    sr4 sr4Var = zb3Var.a;
-                    if (sr4Var != null) {
-                        int i4 = sr4Var.V;
+                    fs4 fs4Var = nc3Var.a;
+                    if (fs4Var != null) {
+                        int i4 = fs4Var.V;
                         if (i4 != -1) {
                             i2 *= i4;
                         }
-                        int i5 = sr4Var.W;
+                        int i5 = fs4Var.W;
                         if (i5 != -1) {
                             i3 *= i5;
                         }
@@ -59,13 +59,13 @@ public final class hl0 extends eua {
                     i = TLObject.FLAG_12;
                 }
             }
-            fl0Var.a = ez.h(byteBuffer.remaining(), i, byteBuffer.array());
-            fl0Var.timeUs = zb3Var.e;
+            fl0Var.a = fz.h(byteBuffer.remaining(), i, byteBuffer.array());
+            fl0Var.timeUs = nc3Var.e;
             return null;
-        } catch (r58 e) {
-            return new rr5("Could not decode image data with BitmapFactory.", e);
+        } catch (s68 e) {
+            return new ms5("Could not decode image data with BitmapFactory.", e);
         } catch (IOException e2) {
-            return new rr5(e2);
+            return new ms5(e2);
         }
     }
 }

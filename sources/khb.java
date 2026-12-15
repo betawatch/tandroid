@@ -1,85 +1,70 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import org.telegram.tgnet.TLRPC;
+import android.media.MediaDataSource;
+import android.net.Uri;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class khb extends xe9 {
-    public final /* synthetic */ lhb c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class khb extends MediaDataSource {
+    public final Uri a;
+    public final long b;
+    public volatile fh4 c;
+    public long d = -1;
+    public volatile boolean e;
 
-    public khb(lhb lhbVar) {
-        this.c = lhbVar;
+    public khb(long j, Uri uri) {
+        this.a = uri;
+        this.b = j;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        return zf9Var.f == 2;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.e = true;
+        fh4 fh4Var = this.c;
+        if (fh4Var != null) {
+            try {
+                fh4Var.close();
+            } catch (Throwable unused) {
+            }
+        }
     }
 
-    @Override // df9
-    public final int b() {
-        return this.c.i1.size() + 2;
+    @Override // android.media.MediaDataSource
+    public final long getSize() {
+        return this.b;
     }
 
-    @Override // df9
-    public final int d(int i) {
-        if (i == 0) {
+    @Override // android.media.MediaDataSource
+    public final synchronized int readAt(long j, byte[] bArr, int i, int i2) {
+        if (this.e) {
+            throw new IOException("closed");
+        }
+        if (j >= this.b) {
+            return -1;
+        }
+        if (i2 == 0) {
             return 0;
         }
-        return i == 1 ? 1 : 2;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
-    @Override // df9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(zf9 zf9Var, int i) {
-        boolean z;
-        lhb lhbVar = this.c;
-        int i2 = lhbVar.h1;
-        if (zf9Var.f == 2) {
-            dib dibVar = (dib) zf9Var.a;
-            dibVar.d(true, true);
-            TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) lhbVar.i1.get(i - 2);
-            boolean z2 = inputPeer instanceof TLRPC.TL_inputPeerSelf;
-            if (z2) {
-                dibVar.setUser(djc.h(i2).f());
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerUser) {
-                dibVar.setUser(li7.s1(i2).X1(Long.valueOf(inputPeer.user_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                dibVar.a(0, li7.s1(i2).M0(Long.valueOf(inputPeer.chat_id)));
-            } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                dibVar.a(0, li7.s1(i2).M0(Long.valueOf(inputPeer.channel_id)));
+        if (this.c == null || j != this.d) {
+            fh4 fh4Var = this.c;
+            this.c = null;
+            if (fh4Var != null) {
+                fh4Var.close();
             }
-            dibVar.f.setVisibility(8);
-            dibVar.h.setVisibility(0);
-            TLRPC.InputPeer inputPeer2 = lhbVar.j1;
-            if (inputPeer2 != null || i != 2) {
-                if ((inputPeer2 instanceof TLRPC.TL_inputPeerSelf ? djc.h(lhbVar.h1).e() : fi3.m(inputPeer2)) != (z2 ? djc.h(lhbVar.h1).e() : fi3.m(inputPeer))) {
-                    z = false;
-                    dibVar.c(z, false);
-                    dibVar.setDivider(i != b() - 1);
-                }
-            }
-            z = true;
-            dibVar.c(z, false);
-            dibVar.setDivider(i != b() - 1);
+            fh4 fh4Var2 = new fh4();
+            fh4Var2.open(new ia3(j, this.a));
+            this.c = fh4Var2;
+            this.d = j;
         }
-    }
-
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View view;
-        lhb lhbVar = this.c;
-        if (i == 0 || i == 1) {
-            view = new View(lhbVar.getContext());
-            view.setLayoutParams(new lf9(-1, i == 0 ? (am.q.y + am.m) - am.M(306.0f) : am.M(54.0f)));
-        } else {
-            view = new dib(lhbVar.getContext(), lhbVar.H0);
+        int read = this.c.read(bArr, i, i2);
+        if (this.e) {
+            throw new IOException("closed");
         }
-        return new ie9(view);
+        if (read <= 0) {
+            return read == 0 ? 0 : -1;
+        }
+        this.d += read;
+        return read;
     }
 }

@@ -1,228 +1,276 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import java.math.BigInteger;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class w28 extends LinearLayout {
-    public final ca9[] a;
-    public v28 b;
-    public final Paint c;
-    public final int d;
-    public boolean e;
-    public int f;
-    public int h;
-    public float n;
-    public ValueAnimator r;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class w28 {
+    public static final byte[] c;
+    public static final byte[] a = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 38, 13, 9, 44, 58, 35, 45, 46, 36, 47, 43, 37, 42, 61, 94, 0, 32, 0, 0, 0};
+    public static final byte[] b = {59, 60, 62, 64, 91, 92, 93, 95, 96, 126, 33, 13, 9, 44, 58, 10, 45, 46, 36, 47, 34, 124, 42, 40, 41, 63, 123, 125, 39, 0};
+    public static final byte[] d = new byte[128];
+    public static final Charset e = StandardCharsets.ISO_8859_1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public w28(Context context, boolean z) {
-        super(context);
-        List list = e21.a;
-        this.a = new ca9[list.size() + 2];
-        final byte b = 1;
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.f = 1;
-        this.h = -1;
-        this.n = 0.0f;
-        final byte b2 = 0;
-        setOrientation(0);
-        setGravity(16);
-        setWillNotDraw(false);
-        setClipToPadding(false);
-        paint.setColor(822083583);
-        this.d = list.size() - (!z ? 1 : 0);
+    static {
+        byte[] bArr = new byte[128];
+        c = bArr;
+        Arrays.fill(bArr, (byte) -1);
         int i = 0;
         int i2 = 0;
         while (true) {
-            List list2 = e21.a;
-            if (i >= list2.size() + 2) {
+            byte[] bArr2 = a;
+            if (i2 >= 30) {
+                break;
+            }
+            byte b2 = bArr2[i2];
+            if (b2 > 0) {
+                c[b2] = (byte) i2;
+            }
+            i2++;
+        }
+        Arrays.fill(d, (byte) -1);
+        while (true) {
+            byte[] bArr3 = b;
+            if (i >= 30) {
                 return;
             }
-            ca9[] ca9VarArr = this.a;
-            Object[] objArr = i == 0;
-            Object[] objArr2 = i == list2.size() + 1;
-            ca9 ca9Var = new ca9(getContext());
-            ca9Var.setPadding(am.M(objArr != false ? 0.0f : 8.0f), am.M(8.0f), am.M(objArr2 != false ? 0.0f : 8.0f), am.M(8.0f));
-            ca9Var.setLayoutParams(b1f.l(1.0f, 0, 40));
-            ca9Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-            ca9VarArr[i2] = ca9Var;
-            if (i == 0) {
-                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: u28
-                    public final /* synthetic */ w28 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b2;
-                        w28 w28Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                w28Var.b.a();
-                                break;
-                            default:
-                                w28Var.b.z();
-                                break;
-                        }
-                    }
-                });
-            } else if (i > 0 && i <= list2.size()) {
-                e21 e21Var = (e21) list2.get(i - 1);
-                if (z || !(e21Var instanceof y11)) {
-                    this.a[i2].f(e21Var.d(), 28, 28, null);
-                    this.a[i2].setOnClickListener(new te((Object) this, i2, (Object) e21Var, (byte) 11));
-                } else {
-                    i++;
-                }
-            } else if (i == list2.size() + 1) {
-                this.a[i2].setImageResource(R.drawable.msg_add);
-                this.a[i2].setOnClickListener(new View.OnClickListener(this) { // from class: u28
-                    public final /* synthetic */ w28 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        byte b3 = b;
-                        w28 w28Var = this.b;
-                        switch (b3) {
-                            case 0:
-                                w28Var.b.a();
-                                break;
-                            default:
-                                w28Var.b.z();
-                                break;
-                        }
-                    }
-                });
+            byte b3 = bArr3[i];
+            if (b3 > 0) {
+                d[b3] = (byte) i;
             }
-            addView(this.a[i2]);
-            i2++;
             i++;
         }
     }
 
-    public final void a(int i) {
-        if (i >= 0) {
-            ca9[] ca9VarArr = this.a;
-            if (i < ca9VarArr.length) {
-                if (this.r == null || this.h != i) {
-                    ca9 ca9Var = ca9VarArr[i];
-                    if (ca9Var != null) {
-                        Drawable drawable = ca9Var.getDrawable();
-                        if (drawable instanceof z99) {
-                            z99 z99Var = (z99) drawable;
-                            z99Var.I(0);
-                            z99Var.start();
-                        }
-                    }
-                    ValueAnimator valueAnimator = this.r;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    if (this.f != i) {
-                        if (this.e) {
-                            this.e = false;
-                            am.O3(ca9VarArr[this.d + 1], R.drawable.msg_add);
-                        }
-                        this.h = i;
-                        this.n = 0.0f;
-                        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(250L);
-                        this.r = duration;
-                        duration.setInterpolator(r63.f);
-                        this.r.addUpdateListener(new ue6(this, (byte) 8));
-                        this.r.addListener(new ax4((Object) this, (byte) 29));
-                        this.r.start();
-                    }
-                }
+    public static void a(int i, String str, String str2) {
+        for (int i2 = 0; i2 < str.length(); i2++) {
+            if (str.charAt(i2) > i) {
+                throw new e50("Non-encodable character detected: " + str.charAt(i2) + " (Unicode: " + ((int) str.charAt(i2)) + ") at position #" + i2 + " - " + str2);
             }
         }
     }
 
-    public final void b(int i) {
-        a(i);
-        this.b.w().i(i - 1, true);
+    public static void b(int i, int i2, StringBuilder sb, byte[] bArr) {
+        if (i == 1 && i2 == 0) {
+            sb.append((char) 913);
+        } else if (i % 6 == 0) {
+            sb.append((char) 924);
+        } else {
+            sb.append((char) 901);
+        }
+        int i3 = 0;
+        if (i >= 6) {
+            char[] cArr = new char[5];
+            int i4 = 0;
+            while (i - i4 >= 6) {
+                long j = 0;
+                for (int i5 = 0; i5 < 6; i5++) {
+                    j = (j << 8) + (bArr[i4 + i5] & 255);
+                }
+                for (int i6 = 0; i6 < 5; i6++) {
+                    cArr[i6] = (char) (j % 900);
+                    j /= 900;
+                }
+                for (int i7 = 4; i7 >= 0; i7--) {
+                    sb.append(cArr[i7]);
+                }
+                i4 += 6;
+            }
+            i3 = i4;
+        }
+        while (i3 < i) {
+            sb.append((char) (bArr[i3] & 255));
+            i3++;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2 || motionEvent.getAction() == 1) {
-            float x = motionEvent.getX();
-            motionEvent.getY();
-            for (int i = 1; i < getChildCount() - 1; i++) {
-                View childAt = getChildAt(i);
-                if (x >= childAt.getLeft() && x <= childAt.getRight()) {
-                    if (this.r != null) {
-                        if (this.h != i) {
-                            a(i);
-                            post(new fd(childAt, (byte) 3));
-                            return true;
+    public static void c(int i, int i2, int i3, wv3 wv3Var, StringBuilder sb) {
+        int min = Math.min(i2 + i, wv3Var.length());
+        int i4 = i;
+        while (true) {
+            if (i4 >= min || !wv3Var.b(i4)) {
+                int i5 = i4;
+                while (i5 < min && !wv3Var.b(i5)) {
+                    i5++;
+                }
+                int i6 = i5 - i4;
+                if (i6 <= 0) {
+                    return;
+                }
+                byte[] bArr = new byte[i6];
+                for (int i7 = i4; i7 < i5; i7++) {
+                    bArr[i7 - i4] = (byte) (wv3Var.charAt(i7) & 255);
+                }
+                b(i6, i4 == i ? i3 : 1, sb, bArr);
+                i4 = i5;
+            } else {
+                f(wv3Var.a(i4), sb);
+                i4++;
+            }
+        }
+    }
+
+    public static void d(wv3 wv3Var, int i, int i2, StringBuilder sb) {
+        StringBuilder sb2 = new StringBuilder((i2 / 3) + 1);
+        BigInteger valueOf = BigInteger.valueOf(900L);
+        BigInteger valueOf2 = BigInteger.valueOf(0L);
+        int i3 = 0;
+        while (i3 < i2) {
+            sb2.setLength(0);
+            int min = Math.min(44, i2 - i3);
+            StringBuilder sb3 = new StringBuilder("1");
+            int i4 = i + i3;
+            sb3.append((Object) wv3Var.subSequence(i4, i4 + min));
+            BigInteger bigInteger = new BigInteger(sb3.toString());
+            do {
+                sb2.append((char) bigInteger.mod(valueOf).intValue());
+                bigInteger = bigInteger.divide(valueOf);
+            } while (!bigInteger.equals(valueOf2));
+            for (int length = sb2.length() - 1; length >= 0; length--) {
+                sb.append(sb2.charAt(length));
+            }
+            i3 += min;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00fd A[EDGE_INSN: B:24:0x00fd->B:25:0x00fd BREAK  A[LOOP:0: B:2:0x000e->B:19:0x000e], SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x000e A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int e(int i, int i2, int i3, wv3 wv3Var, StringBuilder sb) {
+        char charAt;
+        StringBuilder sb2 = new StringBuilder(i2);
+        int i4 = i3;
+        int i5 = 0;
+        while (true) {
+            int i6 = i + i5;
+            if (wv3Var.b(i6)) {
+                f(wv3Var.a(i6), sb);
+                i5++;
+            } else {
+                char charAt2 = wv3Var.charAt(i6);
+                byte[] bArr = c;
+                byte[] bArr2 = d;
+                if (i4 != 0) {
+                    if (i4 != 1) {
+                        if (i4 == 2) {
+                            byte b2 = bArr[charAt2];
+                            if (b2 != -1) {
+                                sb2.append((char) b2);
+                            } else if (h(charAt2)) {
+                                sb2.append((char) 28);
+                                i4 = 0;
+                            } else if (g(charAt2)) {
+                                sb2.append((char) 27);
+                                i4 = 1;
+                            } else {
+                                int i7 = i6 + 1;
+                                if (i7 >= i2 || wv3Var.b(i7) || bArr2[wv3Var.charAt(i7)] == -1) {
+                                    sb2.append((char) 29);
+                                    sb2.append((char) bArr2[charAt2]);
+                                } else {
+                                    sb2.append((char) 25);
+                                    i4 = 3;
+                                }
+                            }
+                        } else if (bArr2[charAt2] != -1) {
+                            sb2.append((char) bArr2[charAt2]);
+                        } else {
+                            sb2.append((char) 29);
+                            i4 = 0;
                         }
-                    } else if (this.f != i) {
-                        a(i);
-                        post(new fd(childAt, (byte) 3));
-                        return true;
+                    } else if (g(charAt2)) {
+                        if (charAt2 == ' ') {
+                            sb2.append((char) 26);
+                        } else {
+                            sb2.append((char) (charAt2 - 'a'));
+                        }
+                    } else if (h(charAt2)) {
+                        sb2.append((char) 27);
+                        sb2.append((char) (charAt2 - 'A'));
+                    } else if (bArr[charAt2] != -1) {
+                        sb2.append((char) 28);
+                        i4 = 2;
+                    } else {
+                        sb2.append((char) 29);
+                        sb2.append((char) bArr2[charAt2]);
+                    }
+                    i5++;
+                    if (i5 < i2) {
+                        break;
+                    }
+                } else {
+                    if (h(charAt2)) {
+                        if (charAt2 == ' ') {
+                            sb2.append((char) 26);
+                        } else {
+                            sb2.append((char) (charAt2 - 'A'));
+                        }
+                    } else if (g(charAt2)) {
+                        sb2.append((char) 27);
+                        i4 = 1;
+                    } else if (bArr[charAt2] != -1) {
+                        sb2.append((char) 28);
+                        i4 = 2;
+                    } else {
+                        sb2.append((char) 29);
+                        sb2.append((char) bArr2[charAt2]);
+                    }
+                    i5++;
+                    if (i5 < i2) {
                     }
                 }
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        int length = sb2.length();
+        char c2 = 0;
+        for (int i8 = 0; i8 < length; i8++) {
+            if (i8 % 2 != 0) {
+                charAt = (char) (sb2.charAt(i8) + (c2 * 30));
+                sb.append(charAt);
+            } else {
+                charAt = sb2.charAt(i8);
+            }
+            c2 = charAt;
+        }
+        if (length % 2 != 0) {
+            sb.append((char) ((c2 * 30) + 29));
+        }
+        return i4;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = this.f;
-        ca9[] ca9VarArr = this.a;
-        ca9 ca9Var = ca9VarArr[i];
-        int i2 = this.h;
-        ca9 ca9Var2 = i2 != -1 ? ca9VarArr[i2] : null;
-        float f = 0.0f;
-        float f2 = ca9Var2 != null ? this.n : 0.0f;
-        float f3 = 1.0f;
-        if (f2 > 0.25f && f2 < 0.75f) {
-            f3 = (f2 <= 0.25f || f2 >= 0.5f) ? ah4.x(0.75f, f2, 0.25f, 1.0f) : (0.5f - f2) / 0.25f;
+    public static void f(int i, StringBuilder sb) {
+        if (i >= 0 && i < 900) {
+            sb.append((char) 927);
+            sb.append((char) i);
+        } else if (i < 810900) {
+            sb.append((char) 926);
+            sb.append((char) ((i / 900) - 1));
+            sb.append((char) (i % 900));
+        } else {
+            if (i >= 811800) {
+                throw new e50(ms9.j(i, "ECI number not in valid range from 0..811799, but was "));
+            }
+            sb.append((char) 925);
+            sb.append((char) (810900 - i));
         }
-        float M = (am.M(3.0f) * f3) + (Math.min((ca9Var.getWidth() - ca9Var.getPaddingLeft()) - ca9Var.getPaddingRight(), (ca9Var.getHeight() - ca9Var.getPaddingTop()) - ca9Var.getPaddingBottom()) / 2.0f) + am.M(3.0f);
-        float width = (ca9Var.getWidth() / 2.0f) + ca9Var.getX();
-        int i3 = this.f;
-        int i4 = this.d;
-        float M2 = (i3 == i4 + 1 ? am.M(4.0f) : 0.0f) + width;
-        float width2 = ca9Var2 != null ? (ca9Var2.getWidth() / 2.0f) + ca9Var2.getX() : 0.0f;
-        int i5 = this.h;
-        if (i5 != -1 && i5 == i4 + 1) {
-            f = am.M(4.0f);
-        }
-        canvas.drawCircle(am.U1(M2, width2 + f, f2), (ca9Var.getHeight() / 2.0f) + ca9Var.getY(), M, this.c);
     }
 
-    public void setDelegate(v28 v28Var) {
-        this.b = v28Var;
+    public static boolean g(char c2) {
+        if (c2 != ' ') {
+            return c2 >= 'a' && c2 <= 'z';
+        }
+        return true;
     }
 
-    public void setSelectedIndex(int i) {
-        this.f = i;
-        if (this.e) {
-            this.e = false;
-            am.O3(this.a[this.d + 1], R.drawable.msg_add);
+    public static boolean h(char c2) {
+        if (c2 != ' ') {
+            return c2 >= 'A' && c2 <= 'Z';
         }
-        invalidate();
+        return true;
     }
 }

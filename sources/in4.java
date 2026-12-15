@@ -1,29 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class in4 extends hr {
-    public static final in4 e;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import org.telegram.tgnet.TLObject;
 
-    static {
-        int[] iArr = new int[ru7.K4];
-        int i = 0;
-        while (i < 144) {
-            iArr[i] = 8;
-            i++;
-        }
-        while (i < 256) {
-            iArr[i] = 9;
-            i++;
-        }
-        while (i < 280) {
-            iArr[i] = 7;
-            i++;
-        }
-        while (i < 288) {
-            iArr[i] = 8;
-            i++;
-        }
-        e = new in4(iArr);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class in4 extends rz2 {
+    public LinkedHashMap a;
+    public Iterator b;
+    public lja c;
+    public LinkedHashMap d;
+    public Object e;
+    public /* synthetic */ Object f;
+    public final /* synthetic */ jn4 h;
+    public int n;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public in4(jn4 jn4Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.h = jn4Var;
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.f = obj;
+        this.n |= TLObject.FLAG_31;
+        return this.h.b(this);
     }
 }

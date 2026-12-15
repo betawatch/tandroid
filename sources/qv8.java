@@ -1,54 +1,182 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class qv8 implements kqc {
-    public int a = 0;
-    public byte b;
-    public final /* synthetic */ sv8 c;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-    public qv8(sv8 sv8Var) {
-        this.c = sv8Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class qv8 implements AutoCloseable {
+    public long e;
+    public boolean f;
+    public om2 h;
+    public Throwable n;
+    public volatile Set r;
+    public final Object a = new Object();
+    public final LinkedHashMap c = new LinkedHashMap(16, 0.75f, true);
+    public final HashMap d = new HashMap();
+    public final ExecutorService b = Executors.newSingleThreadExecutor(new g40((byte) 4));
+
+    public qv8(p32 p32Var, p32 p32Var2) {
     }
 
-    /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
-    @Override // kqc
-    public final void a(int i) {
-        int i2 = this.a;
-        sv8 sv8Var = this.c;
-        ?? r2 = sv8Var.E;
-        if (i2 == 0) {
-            if (i <= r2) {
-                sv8Var.n = (byte) 1;
-            } else {
-                sv8Var.n = (byte) 2;
+    public static String b(String str) {
+        String lowerCase;
+        if (str == null) {
+            return "";
+        }
+        lowerCase = str.trim().toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        switch (lowerCase) {
+            case "c#":
+                return "csharp";
+            case "fc":
+                return "func";
+            case "c++":
+                return "cpp";
+            case "fif":
+                return "fift";
+            case "tl-b":
+                return "tlb";
+            default:
+                return lowerCase;
+        }
+    }
+
+    public final boolean a() {
+        synchronized (this.a) {
+            if (this.f) {
+                return false;
             }
-            sv8Var.b();
+            if (this.h != null) {
+                return true;
+            }
+            if (this.n == null) {
+                try {
+                    try {
+                        om2 a = p32.a();
+                        try {
+                            LinkedHashSet linkedHashSet = new LinkedHashSet();
+                            Collections.addAll(linkedHashSet, a.a.a());
+                            if (linkedHashSet.contains("func")) {
+                                linkedHashSet.add("fc");
+                            }
+                            if (linkedHashSet.contains("fift")) {
+                                linkedHashSet.add("fif");
+                            }
+                            if (linkedHashSet.contains("tlb")) {
+                                linkedHashSet.add("tl-b");
+                            }
+                            this.r = DesugarCollections.unmodifiableSet(linkedHashSet);
+                            this.h = a;
+                            return true;
+                        } catch (Error | RuntimeException e) {
+                            a.close();
+                            throw e;
+                        }
+                    } catch (Exception e2) {
+                        e = e2;
+                        this.n = e;
+                        try {
+                            zf4.g(e, true);
+                        } catch (LinkageError | RuntimeException unused) {
+                        }
+                        return false;
+                    }
+                } catch (LinkageError e3) {
+                    e = e3;
+                    this.n = e;
+                    zf4.g(e, true);
+                    return false;
+                } catch (OutOfMemoryError e4) {
+                    e = e4;
+                    this.n = e;
+                    zf4.g(e, true);
+                    return false;
+                }
+            }
+            return false;
+        }
+    }
+
+    public final void c(ov8 ov8Var, vt4 vt4Var) {
+        mv8 mv8Var = new mv8(ov8Var, vt4Var);
+        long j = mv8Var.b;
+        if (j > 8388608) {
             return;
         }
-        if (i <= r2) {
-            this.b = (byte) 1;
-        } else {
-            this.b = (byte) 2;
+        LinkedHashMap linkedHashMap = this.c;
+        linkedHashMap.put(ov8Var, mv8Var);
+        this.e += j;
+        while (true) {
+            if (linkedHashMap.size() <= 256 && this.e <= 8388608) {
+                return;
+            }
+            Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
+            this.e -= ((mv8) entry.getValue()).b;
+            linkedHashMap.remove(entry.getKey());
         }
     }
 
-    @Override // kqc
-    public final void b(float f, int i, int i2) {
-        sv8 sv8Var = this.c;
-        sv8Var.y = i;
-        sv8Var.x = f;
-        sv8Var.d();
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        synchronized (this.a) {
+            if (this.f) {
+                return;
+            }
+            this.f = true;
+            Iterator it = this.d.values().iterator();
+            while (true) {
+                int i = 0;
+                if (!it.hasNext()) {
+                    this.d.clear();
+                    this.c.clear();
+                    this.e = 0L;
+                    this.b.execute(new lv8(this, (byte) 0));
+                    this.b.shutdown();
+                    return;
+                }
+                ArrayList arrayList = (ArrayList) it.next();
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((pv8) obj).a = null;
+                }
+            }
+        }
     }
 
-    @Override // kqc
-    public final void c(int i) {
-        this.a = i;
-        if (i == 0) {
-            byte b = this.b;
-            sv8 sv8Var = this.c;
-            sv8Var.n = b;
-            sv8Var.b();
+    public final pv8 d(String str, String str2, nv8 nv8Var) {
+        if (str == null) {
+            throw null;
+        }
+        ov8 ov8Var = new ov8(str, b(str2));
+        pv8 pv8Var = new pv8();
+        pv8Var.a = nv8Var;
+        synchronized (this.a) {
+            if (this.f) {
+                throw new IllegalStateException("Service is closed");
+            }
+            ArrayList arrayList = (ArrayList) this.d.get(ov8Var);
+            if (arrayList != null) {
+                arrayList.add(pv8Var);
+                return pv8Var;
+            }
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(pv8Var);
+            this.d.put(ov8Var, arrayList2);
+            this.b.execute(new bl8(this, ov8Var, (byte) 11));
+            return pv8Var;
         }
     }
 }

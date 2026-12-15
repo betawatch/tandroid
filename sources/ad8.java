@@ -1,79 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnection;
+import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class ad8 extends FrameLayout {
+public final /* synthetic */ class ad8 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zd8 b;
+    public final /* synthetic */ PeerConnection b;
+    public final /* synthetic */ SdpObserver c;
+    public final /* synthetic */ SessionDescription d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ad8(zd8 zd8Var, Context context, byte b) {
-        super(context);
+    public /* synthetic */ ad8(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
-        this.b = zd8Var;
+        this.b = peerConnection;
+        this.c = sdpObserver;
+        this.d = sessionDescription;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int x;
+    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
+    public final void run() {
         byte b = this.a;
-        zd8 zd8Var = this.b;
+        SessionDescription sessionDescription = this.d;
+        SdpObserver sdpObserver = this.c;
+        PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                if (zd8Var.f2.getVisibility() == 0 && zd8Var.f2.getLayoutParams().width != (x = (int) (((zd8Var.a2.getX() + zd8Var.a2.getMeasuredWidth()) - zd8Var.f2.getX()) + am.M(10.0f)))) {
-                    zd8Var.f2.getLayoutParams().width = x;
-                    zd8Var.f2.invalidate();
-                    zd8Var.f2.requestLayout();
-                }
-                super.dispatchDraw(canvas);
-                break;
-            case 1:
-                super.dispatchDraw(canvas);
-                if (zd8Var.d1 && zd8Var.r0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - zd8Var.r0.c()) - am.M(6.0f), 0.0f);
-                    float e = zd8Var.t0.e(false, zd8Var.v0 ? 1.0f : 0.0f);
-                    canvas.scale(e, e, zd8Var.r0.c() / 2.0f, am.M(20.0f));
-                    ho hoVar = zd8Var.r0;
-                    hoVar.C = ru7.d4;
-                    hoVar.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
                 break;
             default:
-                super.dispatchDraw(canvas);
-                if (zd8Var.d1 && zd8Var.q0 != null) {
-                    canvas.save();
-                    canvas.translate((getMeasuredWidth() - zd8Var.q0.c()) - am.M(6.0f), 0.0f);
-                    float e2 = zd8Var.s0.e(false, zd8Var.u0 ? 1.0f : 0.0f);
-                    canvas.scale(e2, e2, zd8Var.q0.c() / 2.0f, am.M(20.0f));
-                    ho hoVar2 = zd8Var.q0;
-                    hoVar2.C = ru7.d4;
-                    hoVar2.draw(canvas);
-                    canvas.restore();
-                    break;
-                }
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
                 break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        byte b = this.a;
-        zd8 zd8Var = this.b;
-        switch (b) {
-            case 1:
-                return drawable == zd8Var.r0 || super.verifyDrawable(drawable);
-            case 2:
-                return drawable == zd8Var.q0 || super.verifyDrawable(drawable);
-            default:
-                return super.verifyDrawable(drawable);
         }
     }
 }

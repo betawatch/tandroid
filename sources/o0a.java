@@ -1,15 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface o0a {
-    int a();
+import java.util.List;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtcError;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-    void f();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class o0a implements NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ List a;
 
-    boolean j();
+    public /* synthetic */ o0a(List list) {
+        this.a = list;
+    }
 
-    int n(long j);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtcError lambda$setCodecPreferences$7;
+        lambda$setCodecPreferences$7 = RtpTransceiver.lambda$setCodecPreferences$7(this.a, j);
+        return lambda$setCodecPreferences$7;
+    }
 
-    int r(bq4 bq4Var, zb3 zb3Var, int i);
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        RtpSender.lambda$setStreams$2(this.a, j);
+    }
 }

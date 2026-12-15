@@ -1,33 +1,70 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.util.ArrayList;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
+import android.widget.ProgressBar;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class j4f {
-    public static ArrayList a(byte[] bArr) {
-        ArrayList arrayList = new ArrayList(3);
-        arrayList.add(bArr);
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(((((bArr[11] & 255) << 8) | (bArr[10] & 255)) * 1000000000) / 48000).array());
-        arrayList.add(ByteBuffer.allocate(8).order(ByteOrder.nativeOrder()).putLong(80000000L).array());
-        return arrayList;
+    public static ContextThemeWrapper a(Context context, boolean z) {
+        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
+        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
     }
 
-    public static long b(byte b, byte b2) {
-        int i;
-        int i2 = b & 255;
-        int i3 = b & 3;
-        if (i3 != 0) {
-            i = 2;
-            if (i3 != 1 && i3 != 2) {
-                i = b2 & 63;
-            }
-        } else {
-            i = 1;
+    public static int b(Context context) {
+        return hp2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
+    }
+
+    public static float c(Context context) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
+            return typedValue.getFloat();
         }
-        int i4 = i2 >> 3;
-        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
+        return 0.5f;
+    }
+
+    public static Drawable d(Context context, int i) {
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
+        Drawable a = u1e.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        if (h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+        }
+        obtainStyledAttributes.recycle();
+        return a;
+    }
+
+    public static int e(Context context) {
+        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
+    }
+
+    public static int f(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        context.getTheme().resolveAttribute(i, typedValue, true);
+        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
+    }
+
+    public static int g(Context context, int i) {
+        TypedValue typedValue = new TypedValue();
+        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
+            return typedValue.resourceId;
+        }
+        return 0;
+    }
+
+    public static boolean h(Context context) {
+        TypedValue typedValue = new TypedValue();
+        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
+    }
+
+    public static void i(Context context, ProgressBar progressBar) {
+        if (progressBar.isIndeterminate()) {
+            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
+        }
     }
 }

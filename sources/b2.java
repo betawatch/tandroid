@@ -4,7 +4,7 @@ import java.nio.ByteBuffer;
 import java.nio.channels.WritableByteChannel;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class b2 extends ii0 implements zz0 {
     public ii0 d;
@@ -45,7 +45,7 @@ public abstract class b2 extends ii0 implements zz0 {
     }
 
     @Override // zz0
-    public final ux2 getParent() {
+    public final gy2 getParent() {
         return this.d;
     }
 
@@ -61,7 +61,7 @@ public abstract class b2 extends ii0 implements zz0 {
     }
 
     @Override // zz0
-    public final void setParent(ux2 ux2Var) {
-        this.d = (ii0) ux2Var;
+    public final void setParent(gy2 gy2Var) {
+        this.d = (ii0) gy2Var;
     }
 }

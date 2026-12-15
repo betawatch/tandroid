@@ -1,40 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ibc extends ye9 {
-    public final /* synthetic */ xbc g3;
+public final class ibc extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ibc(xbc xbcVar, Context context) {
-        super(context, null);
-        this.g3 = xbcVar;
+    static {
+        yhc.h(new ibc());
     }
 
-    @Override // ye9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            float y = motionEvent.getY();
-            xbc xbcVar = this.g3;
-            if (y < xbcVar.B0(true) - getTop()) {
-                xbcVar.dismiss();
-                return true;
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        jbc jbcVar = (jbc) view;
+        boolean z2 = false;
+        if (zhcVar.s) {
+            jbcVar.e();
+        } else {
+            Object obj = zhcVar.H;
+            if (obj == null) {
+                if (zhcVar.C == -2) {
+                    jbcVar.b(zhcVar.r, zhcVar.e);
+                } else {
+                    jbcVar.c((zhcVar.z & 1) != 0, zhcVar.r, zhcVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (zhcVar.J) {
+                    jbcVar.a(zhcVar.y, (TLRPC.TL_forumTopic) obj, zhcVar.e);
+                } else {
+                    jbcVar.f((TLRPC.TL_forumTopic) obj, zhcVar.e);
+                }
             }
         }
-        return super.dispatchTouchEvent(motionEvent);
+        if (pjcVar != null && pjcVar.l3 && jbcVar.F) {
+            z2 = true;
+        }
+        jbcVar.setReorder(z2);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onRequestFocusInDescendants(int i, Rect rect) {
-        return true;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final void requestChildFocus(View view, View view2) {
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new jbc(i, rxbVar, context);
     }
 }

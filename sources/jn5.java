@@ -1,59 +1,22 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jn5 implements il7 {
-    public final String a;
-    public final String b;
-    public final List c;
+public final class jn5 extends kn5 {
+    public final String x;
+    public final wu5 y;
 
-    public jn5(String str, String str2, List list) {
-        this.a = str;
-        this.b = str2;
-        this.c = DesugarCollections.unmodifiableList(new ArrayList(list));
+    public jn5(String str, jn5 jn5Var, String str2, long j, int i, long j2, eu3 eu3Var, String str3, String str4, long j3, long j4, boolean z, List list) {
+        super(str, jn5Var, j, i, j2, eu3Var, str3, str4, j3, j4, z);
+        this.x = str2;
+        this.y = wu5.q(list);
     }
 
-    @Override // il7
-    public final sr4 a() {
-        return null;
-    }
-
-    @Override // il7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && jn5.class == obj.getClass()) {
-            jn5 jn5Var = (jn5) obj;
-            if (TextUtils.equals(this.a, jn5Var.a) && TextUtils.equals(this.b, jn5Var.b) && this.c.equals(jn5Var.c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.b;
-        return this.c.hashCode() + ((hashCode + (str2 != null ? str2.hashCode() : 0)) * 31);
-    }
-
-    public final String toString() {
-        String str = this.a;
-        return "HlsTrackMetadataEntry".concat(str != null ? j10.k(zr8.p(" [", str, ", "), this.b, "]") : "");
-    }
-
-    @Override // il7
-    public final void b(sy6 sy6Var) {
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public jn5(String str, long j, long j2, String str2, String str3) {
+        this(str, null, "", 0L, -1, -9223372036854775807L, null, str2, str3, j, j2, false, fi9.e);
+        uu5 uu5Var = wu5.b;
     }
 }

@@ -1,34 +1,46 @@
 // default package
 
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vp3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CountDownLatch b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class vp3 extends ReplacementSpan {
+    public final Paint a;
+    private final Path b;
+    public final float c;
 
-    public /* synthetic */ vp3(CountDownLatch countDownLatch, byte b) {
-        this.a = b;
-        this.b = countDownLatch;
+    public vp3() {
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Path();
+        this.c = 3.25f;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.O(1.25f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CountDownLatch countDownLatch = this.b;
-        switch (b) {
-            case 0:
-                try {
-                    countDownLatch.await(20000L, TimeUnit.MILLISECONDS);
-                    break;
-                } catch (InterruptedException unused) {
-                    return;
-                }
-            default:
-                countDownLatch.countDown();
-                break;
-        }
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        float M = f + bm.M(3.0f);
+        float textSize = i4 - (paint.getTextSize() * 0.36f);
+        int color = paint.getColor();
+        Paint paint2 = this.a;
+        paint2.setColor(color);
+        this.b.rewind();
+        Path path = this.b;
+        float f2 = this.c;
+        path.moveTo(M, textSize - bm.M(f2));
+        this.b.lineTo(bm.M(f2) + M, textSize);
+        this.b.lineTo(M, textSize + bm.M(f2));
+        canvas.drawPath(this.b, paint2);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return bm.M(this.c + 3.0f + 1.0f);
     }
 }

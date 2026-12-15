@@ -1,23 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class lne {
-    public static uke a(int i) {
-        if (i == 0) {
-            return uke.b;
+public final class lne implements cz7 {
+    public static final lne a = new lne();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 1) {
-            return uke.c;
-        }
-        if (i == 2) {
-            return uke.d;
-        }
-        if (i == 3) {
-            return uke.e;
-        }
-        if (i != 4) {
-            return null;
-        }
-        return uke.f;
+        throw null;
     }
 }

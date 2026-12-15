@@ -1,110 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class hl2 implements lwa {
+    public final /* synthetic */ fl2 a;
+    public final /* synthetic */ jl2 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class hl2 extends Drawable {
-    public final Drawable a;
-    private Path b;
-    public final RectF c;
-    public final RectF d;
-    public boolean e;
-    public final float[] f;
-
-    public hl2(Drawable drawable) {
-        jo joVar = new jo(this, (byte) 3);
-        this.c = new RectF();
-        this.d = new RectF();
-        this.e = false;
-        this.f = new float[8];
-        Drawable drawable2 = this.a;
-        if (drawable2 != null) {
-            drawable2.setCallback(null);
-        }
-        this.a = drawable;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.setCallback(joVar);
-        }
+    public hl2(jl2 jl2Var, fl2 fl2Var) {
+        this.b = jl2Var;
+        this.a = fl2Var;
     }
 
-    public final void a() {
-        if (this.e) {
-            Path path = this.b;
-            if (path == null) {
-                this.b = new Path();
-            } else {
-                path.rewind();
-            }
-            Rect bounds = getBounds();
-            RectF rectF = this.c;
-            rectF.set(bounds);
-            float f = rectF.left;
-            RectF rectF2 = this.d;
-            rectF.left = f + rectF2.left;
-            rectF.top += rectF2.top;
-            rectF.right -= rectF2.right;
-            rectF.bottom -= rectF2.bottom;
-            this.b.addRoundRect(rectF, this.f, Path.Direction.CW);
-        }
+    @Override // lwa
+    public final void k(int i) {
+        jl2 jl2Var = this.b;
+        jl2Var.p1 = i;
+        jl2Var.z0(true);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            if (!this.e) {
-                canvas.save();
-                canvas.clipRect(getBounds());
-                drawable.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            canvas.save();
-            a();
-            canvas.clipPath(this.b);
-            drawable.draw(canvas);
-            canvas.restore();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        Drawable drawable = this.a;
-        return drawable != null ? drawable.getIntrinsicHeight() : super.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        Drawable drawable = this.a;
-        return drawable != null ? drawable.getIntrinsicWidth() : super.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setAlpha(i);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setColorFilter(colorFilter);
-        }
+    @Override // lwa
+    public final void p() {
+        int measuredHeight = this.b.j1.getMeasuredHeight();
+        fl2 fl2Var = this.a;
+        fl2Var.z(0 - fl2Var.getScrollX(), measuredHeight - fl2Var.getScrollY(), false);
     }
 }

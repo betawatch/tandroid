@@ -2,23 +2,23 @@
 
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class v52 {
-    public static final on i = new on("headerAlpha", (byte) 9);
+    public static final pn i = new pn("headerAlpha", (byte) 9);
     public final a a;
-    public final qta b;
-    public final ou9 c;
+    public final yua b;
+    public final vv9 c;
     public float d;
     public float e;
     public boolean f;
     public boolean g = true;
     public boolean h = true;
 
-    public v52(a aVar, qta qtaVar, ou9 ou9Var) {
+    public v52(a aVar, yua yuaVar, vv9 vv9Var) {
         this.a = aVar;
-        this.b = qtaVar;
-        this.c = ou9Var;
+        this.b = yuaVar;
+        this.c = vv9Var;
         a();
     }
 
@@ -29,9 +29,9 @@ public final class v52 {
         a aVar = this.a;
         aVar.setAlpha(f);
         aVar.setVisibility(f > 0.0f ? 0 : 4);
-        qta qtaVar = this.b;
-        qtaVar.setAlpha(max);
-        qtaVar.setVisibility(max > 0.0f ? 0 : 4);
+        yua yuaVar = this.b;
+        yuaVar.setAlpha(max);
+        yuaVar.setVisibility(max > 0.0f ? 0 : 4);
     }
 
     public final void b(float f) {
@@ -60,11 +60,11 @@ public final class v52 {
                 Object tag = v12Var.getTag();
                 p22 p22Var2 = b32Var.H1;
                 if (tag == null) {
-                    if (p22Var2 == null || p22Var2.X()) {
+                    if (p22Var2 == null || p22Var2.Y()) {
                         v12Var2.setAlpha(1.0f - f);
-                        v12Var2.setTranslationY(am.M(44.0f) * f);
+                        v12Var2.setTranslationY(bm.M(44.0f) * f);
                     }
-                    v12Var.setTranslationY(am.M(48.0f) * f);
+                    v12Var.setTranslationY(bm.M(48.0f) * f);
                 } else if (p22Var2 == null) {
                     float f3 = f == 0.0f ? 1.0f : 0.0f;
                     if (v12Var2.getAlpha() != f3) {

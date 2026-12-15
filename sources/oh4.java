@@ -1,43 +1,67 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.TextView;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.os.Environment;
+import android.text.TextUtils;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.FilesMigrationService;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class oh4 implements TextView.OnEditorActionListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ AlertDialog$Builder b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class oh4 extends Thread {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ oh4(AlertDialog$Builder alertDialog$Builder, byte b) {
-        this.a = b;
-        this.b = alertDialog$Builder;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oh4(mva mvaVar) {
+        super("ExoPlayer:SimpleDecoder");
+        this.b = mvaVar;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
-        byte b = this.a;
-        AlertDialog$Builder alertDialog$Builder = this.b;
-        switch (b) {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                am.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            case 1:
-                am.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            case 2:
-                am.w1(textView);
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return false;
-            default:
-                if (i != 5) {
-                    return false;
+                FilesMigrationService filesMigrationService = (FilesMigrationService) this.b;
+                File externalStorageDirectory = Environment.getExternalStorageDirectory();
+                if (!TextUtils.isEmpty(doa.d0)) {
+                    ArrayList f1 = bm.f1();
+                    int size = f1.size();
+                    int i = 0;
+                    while (true) {
+                        if (i < size) {
+                            File file = (File) f1.get(i);
+                            if (file.getAbsolutePath().startsWith(doa.d0)) {
+                                externalStorageDirectory = file;
+                            } else {
+                                i++;
+                            }
+                        }
+                    }
                 }
-                alertDialog$Builder.a.d(-1).callOnClick();
-                return true;
+                File file2 = new File(a.b.getExternalFilesDir(null), "Telegram");
+                File file3 = new File(externalStorageDirectory, "Telegram");
+                filesMigrationService.a = FilesMigrationService.b(file3);
+                long currentTimeMillis = System.currentTimeMillis();
+                if (file3.canRead() && file3.canWrite()) {
+                    filesMigrationService.c(file3, file2);
+                }
+                zf4.b("move time = " + (System.currentTimeMillis() - currentTimeMillis));
+                a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("migration_to_scoped_storage_finished", true).apply();
+                bm.f3(new ty3((Object) this, (byte) 22));
+                break;
+            default:
+                do {
+                    try {
+                    } catch (InterruptedException e) {
+                        gja.l(e);
+                    }
+                } while (((mva) this.b).j());
         }
+    }
+
+    public oh4(FilesMigrationService filesMigrationService) {
+        this.b = filesMigrationService;
     }
 }

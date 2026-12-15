@@ -1,68 +1,48 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class av1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rv1 b;
+    public final /* synthetic */ qv1 b;
+    public final /* synthetic */ xa7 c;
 
-    public /* synthetic */ av1(rv1 rv1Var, byte b) {
+    public /* synthetic */ av1(qv1 qv1Var, xa7 xa7Var, byte b) {
         this.a = b;
-        this.b = rv1Var;
+        this.b = qv1Var;
+        this.c = xa7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        rv1 rv1Var = this.b;
+        xa7 xa7Var = this.c;
+        qv1 qv1Var = this.b;
         switch (b) {
             case 0:
-                hw1 hw1Var = rv1Var.a;
-                hw1Var.v5 = null;
-                hw1Var.w5 = null;
+                gw1 gw1Var = qv1Var.a;
+                gw1Var.h6();
+                UndoView undoView = gw1Var.N3;
+                if (undoView != null) {
+                    undoView.k(0L, (gw1Var.a0.getVisibility() != 0 || gw1Var.T.getVisibility() == 0) ? 17 : 16, xa7Var.C0(), null, null, new av1(qv1Var, xa7Var, (byte) 2));
+                    break;
+                }
                 break;
             case 1:
-                hw1 hw1Var2 = rv1Var.a;
-                new os8((e) hw1Var2, 8, true).show();
-                hw1Var2.getMessagesController().P3();
-                break;
-            case 2:
-                hw1 hw1Var3 = rv1Var.a;
-                new os8((e) hw1Var3, 8, true).show();
-                hw1Var3.getMessagesController().P3();
-                break;
-            case 3:
-                hw1 hw1Var4 = rv1Var.a;
-                new os8((e) hw1Var4, 8, true).show();
-                hw1Var4.getMessagesController().P3();
-                break;
-            case 4:
-                rv1Var.a.presentFragment(new PremiumPreviewFragment(0, "similar_channels"));
-                break;
-            case 5:
-                hw1 hw1Var5 = rv1Var.a;
-                hw1Var5.v5 = null;
-                hw1Var5.w5 = null;
-                break;
-            case 6:
-                rv1Var.a.a0.n1();
-                break;
-            case 7:
-                rv1Var.a.a0.n1();
-                break;
-            case 8:
-                hw1 hw1Var6 = rv1Var.a;
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.U0 = true;
-                hw1Var6.presentFragment(themeActivity);
+                gw1 gw1Var2 = qv1Var.a;
+                gw1Var2.xc = xa7Var.f1();
+                gw1Var2.yc = 0;
                 break;
             default:
-                hw1 hw1Var7 = rv1Var.a;
-                hw1Var7.showDialog(new os8((e) hw1Var7, 39, false));
+                gw1 gw1Var3 = qv1Var.a;
+                if (gw1Var3.q5()) {
+                    lga b2 = lga.b(xa7Var.C0(), gw1Var3.l6, gw1Var3.F5, gw1Var3.m4, null, false, null, null, null, true, 0, 0, null, false);
+                    b2.K = gw1Var3.W6();
+                    gw1Var3.getSendMessagesHelper().q0(b2);
+                    break;
+                }
                 break;
         }
     }

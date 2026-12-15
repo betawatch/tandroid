@@ -1,19 +1,20 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ld5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ xe5 a;
+public final class ld5 extends ve3 {
+    public final /* synthetic */ sf5 F;
 
-    public ld5(xe5 xe5Var) {
-        this.a = xe5Var;
+    public ld5(sf5 sf5Var) {
+        this.F = sf5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        this.a.M2 = null;
+    @Override // ve3
+    public final void P(bh9 bh9Var) {
+        sf5 sf5Var = this.F;
+        sf5Var.F1.invalidate();
+        sf5Var.P3.invalidate();
+        sf5Var.b.invalidate();
+        sf5Var.A1();
     }
 }

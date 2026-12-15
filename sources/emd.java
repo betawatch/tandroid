@@ -1,36 +1,51 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class emd extends ild {
-    public final transient mmd r;
-    public final transient jmd s;
+public final class emd extends kmd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ kmd w;
 
-    public emd(mmd mmdVar, jmd jmdVar) {
-        super((byte) 2);
-        this.r = mmdVar;
-        this.s = jmdVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public emd(kmd kmdVar, int i, int i2) {
+        super((byte) 3);
+        this.w = kmdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.r.get(obj) != null;
+    @Override // java.util.List
+    public final Object get(int i) {
+        xjf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.s.listIterator(0);
+    @Override // red
+    public final Object[] r() {
+        return this.w.r();
     }
 
-    @Override // zcd
-    public final int p(Object[] objArr) {
-        return this.s.p(objArr);
+    @Override // red
+    public final int s() {
+        return this.w.s() + this.r;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.r.h;
+        return this.s;
+    }
+
+    @Override // red
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // kmd, java.util.List
+    /* renamed from: z */
+    public final kmd subList(int i, int i2) {
+        xjf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

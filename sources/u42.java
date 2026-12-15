@@ -4,31 +4,31 @@ import android.content.Context;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class u42 extends gbb {
+public final class u42 extends tcb {
     public final /* synthetic */ byte L = 1;
     public final /* synthetic */ Object M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u42(z7c z7cVar, Context context, ao4 ao4Var) {
-        super(context, ao4Var, 0, null);
-        this.M = z7cVar;
+    public u42(s9c s9cVar, Context context, oo4 oo4Var) {
+        super(context, oo4Var, 0, null);
+        this.M = s9cVar;
     }
 
-    @Override // gbb
+    @Override // tcb
     public final void e(boolean z, boolean z2) {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                z7c z7cVar = (z7c) this.M;
-                d6c d6cVar = z7cVar.n;
+                s9c s9cVar = (s9c) this.M;
+                w7c w7cVar = s9cVar.n;
                 if (!z2) {
-                    ((TextView) d6cVar.d).animate().cancel();
-                    ((TextView) z7cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
+                    ((TextView) w7cVar.d).animate().cancel();
+                    ((TextView) s9cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
                     break;
                 } else {
-                    ((TextView) d6cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
+                    ((TextView) w7cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
             default:
@@ -51,8 +51,8 @@ public final class u42 extends gbb {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                qba qbaVar = ((mba) this.M).d;
-                super.onMeasure(i, zr8.f(qbaVar.e, qbaVar.n - qbaVar.r.getPaddingTop(), TLObject.FLAG_30));
+                uca ucaVar = ((qca) this.M).d;
+                super.onMeasure(i, zs8.f(ucaVar.e, ucaVar.n - ucaVar.r.getPaddingTop(), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -73,14 +73,14 @@ public final class u42 extends gbb {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u42(int i, e83 e83Var, mba mbaVar, Context context) {
-        super(context, null, i, e83Var);
-        this.M = mbaVar;
+    public u42(int i, s83 s83Var, qca qcaVar, Context context) {
+        super(context, null, i, s83Var);
+        this.M = qcaVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u42(h52 h52Var, Context context, ao4 ao4Var, ewb ewbVar) {
-        super(context, ao4Var, 1, ewbVar);
+    public u42(h52 h52Var, Context context, oo4 oo4Var, rxb rxbVar) {
+        super(context, oo4Var, 1, rxbVar);
         this.M = h52Var;
     }
 }

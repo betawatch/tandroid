@@ -1,43 +1,6 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.ImageView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ua8 extends wa8 {
-    public int H;
-    public final /* synthetic */ sb8 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ua8(sb8 sb8Var, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.I = sb8Var;
-        this.H = 0;
-    }
-
-    @Override // wa8
-    public final void a() {
-        sb8 sb8Var = this.I;
-        if (sb8Var.getParentActivity() != null) {
-            am.n3(sb8Var.getParentActivity(), sb8Var.isLightStatusBar());
-        }
-        int actionBarButtonColor = getActionBarButtonColor();
-        if (this.H != actionBarButtonColor) {
-            ImageView imageView = sb8Var.K;
-            if (imageView != null) {
-                this.H = actionBarButtonColor;
-                imageView.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-            ImageView imageView2 = sb8Var.L;
-            if (imageView2 != null) {
-                this.H = actionBarButtonColor;
-                imageView2.setColorFilter(new PorterDuffColorFilter(actionBarButtonColor, PorterDuff.Mode.SRC_IN));
-            }
-        }
-        sb8Var.L0();
-        sb8Var.E0();
-    }
+public final class ua8 extends avb {
 }

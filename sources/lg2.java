@@ -1,24 +1,21 @@
 // default package
 
-import android.graphics.drawable.Drawable;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class lg2 {
-    public final p14 a;
-    public Drawable b;
-    public int c;
-    public boolean d;
+public final class lg2 extends p0c {
+    public final /* synthetic */ byte m2;
 
-    public lg2(p14 p14Var) {
-        this.a = p14Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lg2(Object obj, Bitmap bitmap, boolean z, byte b) {
+        super(obj, bitmap, z);
+        this.m2 = b;
     }
 
-    public final String a() {
-        p14 p14Var = this.a;
-        if (p14Var == null || p14Var.a) {
-            return null;
-        }
-        return p14Var.e;
+    @Override // p0c
+    public final boolean X0() {
+        byte b = this.m2;
+        return true;
     }
 }

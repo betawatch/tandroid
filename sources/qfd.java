@@ -1,17 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qfd {
-    public final rl7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public qfd(rl7 rl7Var, int i, long j, int i2) {
-        this.a = rl7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class qfd extends c4 {
+    public static final Parcelable.Creator<qfd> CREATOR = new n37((byte) 25);
+    public final String a;
+
+    public qfd(String str) {
+        str.getClass();
+        this.a = str;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

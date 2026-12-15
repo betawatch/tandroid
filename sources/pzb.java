@@ -1,76 +1,54 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pzb extends x06 {
-    public static final /* synthetic */ long h = ay.a.objectFieldOffset(pzb.class.getDeclaredField("_state$volatile"));
-    private volatile /* synthetic */ int _state$volatile;
-    public final Thread e = Thread.currentThread();
-    public nr3 f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pzb extends FrameLayout {
+    public final /* synthetic */ byte a;
+    public final RectF b;
+    public final uha c;
+    public final /* synthetic */ p0c d;
 
-    public static void n(int i) {
-        throw new IllegalStateException(("Illegal state " + i).toString());
-    }
-
-    @Override // x06
-    public final boolean k() {
-        return true;
-    }
-
-    @Override // x06
-    public final void l(Throwable th) {
-        while (true) {
-            Unsafe unsafe = ay.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile != 0) {
-                if (intVolatile == 1 || intVolatile == 2 || intVolatile == 3) {
-                    return;
-                }
-                n(intVolatile);
-                throw null;
-            }
-            pzb pzbVar = this;
-            if (unsafe.compareAndSwapInt(pzbVar, h, intVolatile, 2)) {
-                pzbVar.e.interrupt();
-                unsafe.putIntVolatile(pzbVar, j, 3);
-                return;
-            }
-            this = pzbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pzb(p0c p0cVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.d = p0cVar;
+                super(context);
+                this.b = new RectF();
+                this.c = new uha(p0cVar.a);
+                break;
+            default:
+                this.d = p0cVar;
+                this.b = new RectF();
+                this.c = new uha(p0cVar.a);
+                break;
         }
     }
 
-    public final void m() {
-        pzb pzbVar;
-        while (true) {
-            Unsafe unsafe = ay.a;
-            long j = h;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == 0) {
-                pzbVar = this;
-                if (unsafe.compareAndSwapInt(pzbVar, j, intVolatile, 1)) {
-                    nr3 nr3Var = pzbVar.f;
-                    if (nr3Var != null) {
-                        nr3Var.dispose();
-                        return;
-                    }
-                    return;
-                }
-            } else {
-                if (intVolatile != 2) {
-                    if (intVolatile == 3) {
-                        Thread.interrupted();
-                        return;
-                    } else {
-                        n(intVolatile);
-                        throw null;
-                    }
-                }
-                pzbVar = this;
-            }
-            this = pzbVar;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.a;
+        uha uhaVar = this.c;
+        p0c p0cVar = this.d;
+        RectF rectF = this.b;
+        switch (b) {
+            case 0:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                vxb.G1(p0cVar.F0, p0cVar.z0, uhaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, uhaVar.b(1.0f, 1));
+                break;
+            default:
+                rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+                vxb.G1(p0cVar.G0, p0cVar.z0, uhaVar);
+                canvas.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, uhaVar.b(1.0f, 1));
+                break;
         }
     }
 }

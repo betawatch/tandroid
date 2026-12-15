@@ -1,61 +1,99 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class p86 {
-    private static final /* synthetic */ p86[] $VALUES;
-    public static final n86 Companion;
-    public static final p86 ON_ANY;
-    public static final p86 ON_CREATE;
-    public static final p86 ON_DESTROY;
-    public static final p86 ON_PAUSE;
-    public static final p86 ON_RESUME;
-    public static final p86 ON_START;
-    public static final p86 ON_STOP;
+import android.graphics.Canvas;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.LaunchActivity;
 
-    static {
-        p86 p86Var = new p86("ON_CREATE", 0);
-        ON_CREATE = p86Var;
-        p86 p86Var2 = new p86("ON_START", 1);
-        ON_START = p86Var2;
-        p86 p86Var3 = new p86("ON_RESUME", 2);
-        ON_RESUME = p86Var3;
-        p86 p86Var4 = new p86("ON_PAUSE", 3);
-        ON_PAUSE = p86Var4;
-        p86 p86Var5 = new p86("ON_STOP", 4);
-        ON_STOP = p86Var5;
-        p86 p86Var6 = new p86("ON_DESTROY", 5);
-        ON_DESTROY = p86Var6;
-        p86 p86Var7 = new p86("ON_ANY", 6);
-        ON_ANY = p86Var7;
-        $VALUES = new p86[]{p86Var, p86Var2, p86Var3, p86Var4, p86Var5, p86Var6, p86Var7};
-        Companion = new n86();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class p86 extends RelativeLayout {
+    public sw5 a;
+    public boolean b;
+    public final /* synthetic */ LaunchActivity c;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public p86(LaunchActivity launchActivity, LaunchActivity launchActivity2) {
+        super(launchActivity2);
+        this.c = launchActivity;
+        this.a = sw5.e;
+        x55 x55Var = new x55((Object) this, (byte) 24);
+        WeakHashMap weakHashMap = jrc.a;
+        brc.i(this, x55Var);
     }
 
-    public static p86 valueOf(String str) {
-        return (p86) Enum.valueOf(p86.class, str);
-    }
-
-    public static p86[] values() {
-        return (p86[]) $VALUES.clone();
-    }
-
-    public final q86 a() {
-        switch (o86.a[ordinal()]) {
-            case 1:
-            case 2:
-                return q86.c;
-            case 3:
-            case 4:
-                return q86.d;
-            case 5:
-                return q86.e;
-            case 6:
-                return q86.a;
-            default:
-                throw new IllegalArgumentException(this + " has no target state");
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        ActionBarLayout actionBarLayout = this.c.q0;
+        if (actionBarLayout != null) {
+            actionBarLayout.O(canvas, this);
         }
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredWidth = getMeasuredWidth();
+        getMeasuredHeight();
+        LaunchActivity launchActivity = this.c;
+        if (launchActivity.N0) {
+            launchActivity.p0.getView().layout(0, 0, launchActivity.p0.getView().getMeasuredWidth(), launchActivity.p0.getView().getMeasuredHeight());
+        } else {
+            sw5 sw5Var = this.a;
+            int n1 = bm.n1(measuredWidth, sw5Var.a, sw5Var.c);
+            launchActivity.p0.getView().layout(0, 0, launchActivity.p0.getView().getMeasuredWidth(), launchActivity.p0.getView().getMeasuredHeight());
+            launchActivity.r0.getView().layout(n1, 0, launchActivity.r0.getView().getMeasuredWidth() + n1, launchActivity.r0.getView().getMeasuredHeight());
+        }
+        int measuredWidth2 = (measuredWidth - launchActivity.q0.getView().getMeasuredWidth()) / 2;
+        int M = bm.M(8.0f) + this.a.b;
+        launchActivity.q0.getView().layout(measuredWidth2, M, launchActivity.q0.getView().getMeasuredWidth() + measuredWidth2, launchActivity.q0.getView().getMeasuredHeight() + M);
+        ka1 ka1Var = launchActivity.u0;
+        ka1Var.layout(0, 0, ka1Var.getMeasuredWidth(), launchActivity.u0.getMeasuredHeight());
+        FrameLayout frameLayout = launchActivity.t0;
+        frameLayout.layout(0, 0, frameLayout.getMeasuredWidth(), launchActivity.t0.getMeasuredHeight());
+    }
+
+    @Override // android.widget.RelativeLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = 1;
+        this.b = true;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        String str = LaunchActivity.D1;
+        boolean z = bm.E;
+        LaunchActivity launchActivity = this.c;
+        if ((!z && (!bm.Q1() || launchActivity.getResources().getConfiguration().orientation == 2)) == launchActivity.N0 && !launchActivity.O0) {
+            launchActivity.O0 = true;
+            bm.f3(new d86(this, b));
+        }
+        if (launchActivity.N0) {
+            launchActivity.p0.getView().measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        } else {
+            sw5 sw5Var = this.a;
+            int n1 = bm.n1(size, sw5Var.a, sw5Var.c);
+            launchActivity.p0.getView().measure(View.MeasureSpec.makeMeasureSpec(n1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+            launchActivity.r0.getView().measure(View.MeasureSpec.makeMeasureSpec(size - n1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        }
+        launchActivity.u0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        launchActivity.t0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        ViewGroup view = launchActivity.q0.getView();
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.min(bm.M(500.0f), size - bm.M(16.0f)), TLObject.FLAG_30);
+        sw5 sw5Var2 = this.a;
+        view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(((size2 - sw5Var2.b) - sw5Var2.d) - bm.M(16.0f), TLObject.FLAG_30));
+        this.b = false;
+    }
+
+    @Override // android.widget.RelativeLayout, android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.b) {
+            return;
+        }
+        super.requestLayout();
     }
 }

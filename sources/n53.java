@@ -1,6 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public interface n53 {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n53 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p53 b;
+
+    public /* synthetic */ n53(p53 p53Var, byte b) {
+        this.a = b;
+        this.b = p53Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        p53 p53Var = this.b;
+        switch (b) {
+            case 0:
+                a53 a53Var = p53Var.f;
+                if (a53Var != null) {
+                    a53Var.M(new n33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                    return;
+                } else {
+                    by5.e("callback");
+                    throw null;
+                }
+            default:
+                a53 a53Var2 = p53Var.f;
+                if (a53Var2 != null) {
+                    a53Var2.M(new l43(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
+                    return;
+                } else {
+                    by5.e("callback");
+                    throw null;
+                }
+        }
+    }
 }

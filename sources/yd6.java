@@ -1,56 +1,49 @@
 // default package
 
-import java.io.Serializable;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yd6 extends AbstractList implements RandomAccess, Serializable {
-    public final List a;
-    public final nv4 b;
+public final class yd6 extends y1 {
+    public final xd6 a = new xd6();
+    public final int b;
+    public boolean c;
 
-    public yd6(List list, nv4 nv4Var) {
-        list.getClass();
-        this.a = list;
-        this.b = nv4Var;
+    public yd6(int i) {
+        this.b = i;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.apply(this.a.get(i));
+    @Override // y1
+    public final boolean b(rl0 rl0Var) {
+        if (!this.c) {
+            return true;
+        }
+        return true;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean isEmpty() {
-        return this.a.isEmpty();
+    @Override // y1
+    public final rl0 e() {
+        return this.a;
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return listIterator();
+    @Override // y1
+    public final boolean f() {
+        return true;
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new xd6(this, this.a.listIterator(i), (byte) 0);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        return this.b.apply(this.a.remove(i));
-    }
-
-    @Override // java.util.AbstractList
-    public final void removeRange(int i, int i2) {
-        this.a.subList(i, i2).clear();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.size();
+    @Override // y1
+    public final cn2 h(js3 js3Var) {
+        if (js3Var.h) {
+            if (((pp6) this.a.c) == null) {
+                return null;
+            }
+            rl0 e = js3Var.h().e();
+            this.c = (e instanceof l68) || (e instanceof xd6);
+            return cn2.a(js3Var.e);
+        }
+        int i = js3Var.g;
+        int i2 = this.b;
+        if (i >= i2) {
+            return new cn2(-1, js3Var.c + i2, false);
+        }
+        return null;
     }
 }

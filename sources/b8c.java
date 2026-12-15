@@ -1,27 +1,96 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class b8c implements y29 {
-    public final /* synthetic */ TLRPC.TL_forumTopic a;
-    public final /* synthetic */ c8c b;
+public final class b8c extends FrameLayout implements oxb {
+    public final mf0 a;
+    public final TextView b;
+    public TLRPC.TL_forumTopic c;
+    public boolean d;
 
-    public b8c(c8c c8cVar, TLRPC.TL_forumTopic tL_forumTopic) {
-        this.b = c8cVar;
-        this.a = tL_forumTopic;
+    public b8c(Context context) {
+        super(context);
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        TextView textView = new TextView(context);
+        this.b = textView;
+        zu2.s(textView, vxb.A6, null, 1, 16.0f);
+        if (fi6.a0) {
+            addView(mf0Var, x2f.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, x2f.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
+        } else {
+            addView(mf0Var, x2f.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
+            addView(textView, x2f.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
+        }
     }
 
-    @Override // y29
-    public final void e() {
-        f8c f8cVar = this.b.a;
-        TLRPC.TL_forumTopic tL_forumTopic = this.a;
-        f8cVar.a0(tL_forumTopic.id);
-        am.g3(new nqb((Object) this, (Object) tL_forumTopic, (byte) 14), 300L);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        if (this.d) {
+            int M = bm.M(56.0f);
+            if (fi6.a0) {
+                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, vxb.h0);
+            } else {
+                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, vxb.h0);
+            }
+        }
     }
 
-    @Override // y29
-    public final void b(cx7 cx7Var) {
+    public TLRPC.TL_forumTopic getTopic() {
+        return this.c;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(48.0f), TLObject.FLAG_30));
+    }
+
+    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
+        this.c = tL_forumTopic;
+        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
+        String str = tL_forumTopic.title;
+        TextView textView = this.b;
+        if (isEmpty) {
+            textView.setText(bm.D2(str));
+        } else {
+            textView.setText(bm.x1(bm.D2(str), tL_forumTopic.searchQuery, null));
+        }
+        mf0 mf0Var = this.a;
+        ms4.p(mf0Var, tL_forumTopic, false, false, null);
+        if (mf0Var == null || mf0Var.getImageReceiver() == null || !(mf0Var.getImageReceiver().t() instanceof ls4)) {
+            return;
+        }
+        ((ls4) mf0Var.getImageReceiver().t()).a(vxb.v0(null, vxb.W8, false));
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        mf0 mf0Var = this.a;
+        if (mf0Var != null) {
+            try {
+                if (mf0Var.getImageReceiver() == null || !(mf0Var.getImageReceiver().t() instanceof ls4)) {
+                    return;
+                }
+                ((ls4) mf0Var.getImageReceiver().t()).a(vxb.v0(null, vxb.W8, false));
+                mf0Var.invalidate();
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
+        }
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

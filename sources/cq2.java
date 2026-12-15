@@ -1,17 +1,30 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cq2 {
-    public final long a;
-    public final TLRPC.User b;
-    public final boolean c;
+public final /* synthetic */ class cq2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iq2 b;
+    public final /* synthetic */ long c;
 
-    public cq2(long j, TLRPC.User user, boolean z) {
-        this.a = j;
-        this.b = user;
-        this.c = z;
+    public /* synthetic */ cq2(iq2 iq2Var, long j, byte b) {
+        this.a = b;
+        this.b = iq2Var;
+        this.c = j;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        long j = this.c;
+        iq2 iq2Var = this.b;
+        switch (b) {
+            case 0:
+                iq2Var.b0(j);
+                break;
+            default:
+                iq2Var.presentFragment(gw1.da(j));
+                break;
+        }
     }
 }

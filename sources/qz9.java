@@ -1,13 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class qz9 {
-    public final String a;
-    public final String b;
+import android.graphics.SurfaceTexture;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.voip.VoIPService;
 
-    public qz9(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qz9 implements TextureView.SurfaceTextureListener {
+    public final /* synthetic */ zz9 a;
+
+    public qz9(zz9 zz9Var) {
+        this.a = zz9Var;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        Surface surface = new Surface(surfaceTexture);
+        zz9 zz9Var = this.a;
+        zz9Var.r0 = surface;
+        zz9Var.v();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        zz9 zz9Var = this.a;
+        Surface surface = zz9Var.r0;
+        zz9Var.r0 = null;
+        sg6 sg6Var = new sg6(surface, surfaceTexture, (byte) 3);
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (!zz9Var.s0 || sharedInstance == null) {
+            zz9Var.s0 = false;
+            sg6Var.run();
+        } else {
+            zz9Var.s0 = false;
+            sharedInstance.setRtmpStreamVideoOutput(null, sg6Var);
+        }
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        zz9 zz9Var = this.a;
+        if (zz9Var.u0) {
+            return;
+        }
+        zz9Var.u0 = true;
+        bm.r(zz9Var.M0);
+        zz9Var.w.setVisibility(8);
+        zz9Var.x.setVisibility(8);
+        zz9Var.p();
+        zz9Var.j();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

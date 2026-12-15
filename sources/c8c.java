@@ -1,57 +1,70 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class c8c implements me9 {
-    public final /* synthetic */ f8c a;
+public abstract class c8c extends View {
+    public final d8c a;
+    public qmc b;
+    public final uha c;
+    public int d;
 
-    public c8c(f8c f8cVar) {
-        this.a = f8cVar;
+    public c8c(int i, rxb rxbVar, Context context) {
+        super(context);
+        uha uhaVar = new uha(rxbVar);
+        this.c = uhaVar;
+        d8c d8cVar = new d8c(i, this, rxbVar, uhaVar, false);
+        this.a = d8cVar;
+        d8cVar.t = new vtb(this, (byte) 15);
     }
 
-    @Override // me9
-    public final void d(int i, View view) {
-        f8c f8cVar = this.a;
-        ArrayList arrayList = f8cVar.d;
-        if (((e8c) arrayList.get(i)).a == 1) {
-            Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -f8cVar.c);
-            bundle.putBoolean("for_select", true);
-            z7c z7cVar = new z7c(bundle);
-            z7cVar.B0 = f8cVar.e;
-            z7cVar.w = new a8c(this);
-            f8cVar.presentFragment(z7cVar);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        this.c.c(getMeasuredWidth(), this.d, 0.0f, 0.0f);
+        this.a.c(canvas, getWidth(), 0.0f, 0.0f, 0.75f, 1.0f, true);
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.a();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a.b();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(33.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.a.d(motionEvent, false) || super.onTouchEvent(motionEvent);
+    }
+
+    public void set(xa7 xa7Var) {
+        d8c d8cVar = this.a;
+        d8cVar.e(xa7Var);
+        if (isAttachedToWindow()) {
+            d8cVar.a();
         }
-        if (((e8c) arrayList.get(i)).a == 2) {
-            TLRPC.TL_forumTopic tL_forumTopic = ((e8c) arrayList.get(i)).c;
-            Bundle bundle2 = new Bundle();
-            bundle2.putLong("dialog_id", f8cVar.c);
-            bundle2.putLong("topic_id", tL_forumTopic.id);
-            bundle2.putBoolean("exception", false);
-            z29 z29Var = new z29(bundle2, null);
-            z29Var.s = new b8c(this, tL_forumTopic);
-            f8cVar.presentFragment(z29Var);
-        }
-        if (((e8c) arrayList.get(i)).a == 4) {
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(f8cVar.getParentActivity());
-            String M0 = jh6.M0(2131747571, null);
-            ce ceVar = alertDialog$Builder.a;
-            ceVar.S = M0;
-            ceVar.U = jh6.M0(2131747572, null);
-            alertDialog$Builder.j(jh6.M0(2131751557, null), new a8c(this));
-            alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-            f8cVar.showDialog(ceVar);
-            TextView textView = (TextView) ceVar.d(-1);
-            if (textView != null) {
-                hxb.X(textView, jwb.q7, null);
-            }
-        }
+    }
+
+    public void setBackgroundHeight(int i) {
+        this.d = i;
+    }
+
+    public void setOnTopicClickListener(qmc qmcVar) {
+        this.b = qmcVar;
     }
 }

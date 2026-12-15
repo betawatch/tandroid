@@ -1,7 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+import android.content.SharedPreferences;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class h8c implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ s8c b;
@@ -13,29 +15,34 @@ public final /* synthetic */ class h8c implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        pa6 pa6Var;
         byte b = this.a;
         s8c s8cVar = this.b;
         switch (b) {
             case 0:
-                s8cVar.P = null;
-                s8cVar.j();
+                ov7 f = ov7.f(s8cVar.currentAccount);
+                int i = ij7.w5;
+                f.k(2, 512);
                 break;
             default:
-                long j = s8cVar.b;
-                if (!s8cVar.d && s8cVar.y > 0.0f && (pa6Var = (pa6) s8cVar.r.getLayoutManager()) != null && pa6Var.M0() >= s8cVar.s.c.size() - 3) {
-                    if (!s8cVar.i()) {
-                        z6c z6cVar = li7.s1(s8cVar.a).j4;
-                        long j2 = -j;
-                        if (!z6cVar.e(j2)) {
-                            z6cVar.o(j2);
-                            break;
-                        }
-                    } else {
-                        s8cVar.j();
-                        break;
+                s8cVar.a.b();
+                s8cVar.b.b();
+                s8cVar.d.clear();
+                SharedPreferences.Editor edit = s8cVar.getUserConfig().j().edit();
+                for (String str : s8cVar.getUserConfig().j().getAll().keySet()) {
+                    if (str.startsWith("topics_load_offset_message_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_date_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_load_offset_topic_id_")) {
+                        edit.remove(str);
+                    }
+                    if (str.startsWith("topics_end_reached_")) {
+                        edit.remove(str);
                     }
                 }
+                edit.apply();
                 break;
         }
     }

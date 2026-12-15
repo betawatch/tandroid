@@ -1,58 +1,49 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class hi6 implements spa {
-    public final /* synthetic */ pi6 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class hi6 {
+    public static final hi6 b = a(new Locale[0]);
+    public final ji6 a;
 
-    public hi6(pi6 pi6Var) {
-        this.a = pi6Var;
+    public hi6(ji6 ji6Var) {
+        this.a = ji6Var;
     }
 
-    @Override // spa
-    public final void W() {
-        pi6 pi6Var = this.a;
-        ii6 ii6Var = pi6Var.R0;
-        int Y = ii6Var == null ? 0 : ii6Var.Y(8);
-        pi6Var.S0.setText(jh6.G(Y, "LocationStories", new Object[0]));
-        fi6 fi6Var = pi6Var.Q;
-        boolean z = Y > 0;
-        if (fi6Var.a0 != z) {
-            fi6Var.a0 = z;
-            fi6Var.f();
-            pi6Var.R.A0(0, am.M(200.0f), null);
+    public static hi6 a(Locale... localeArr) {
+        return Build.VERSION.SDK_INT >= 24 ? new hi6(new ki6(ui0.e(localeArr))) : new hi6(new ii6(localeArr));
+    }
+
+    public static hi6 b(String str) {
+        if (str == null || str.isEmpty()) {
+            return b;
         }
+        String[] split = str.split(",", -1);
+        int length = split.length;
+        Locale[] localeArr = new Locale[length];
+        for (int i = 0; i < length; i++) {
+            String str2 = split[i];
+            int i2 = gi6.a;
+            localeArr[i] = Locale.forLanguageTag(str2);
+        }
+        return a(localeArr);
     }
 
-    @Override // spa
-    public final boolean Y() {
+    public final boolean equals(Object obj) {
+        if (obj instanceof hi6) {
+            return this.a.equals(((hi6) obj).a);
+        }
         return false;
     }
 
-    @Override // spa
-    public final ye9 d() {
-        return this.a.R;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // spa
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override // spa
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // spa
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // spa
-    public final void K() {
+    public final String toString() {
+        return this.a.toString();
     }
 }

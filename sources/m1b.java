@@ -1,48 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class m1b extends LinearLayout {
+public final /* synthetic */ class m1b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d3b b;
+    public final /* synthetic */ s6b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m1b(d3b d3bVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ m1b(s6b s6bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = d3bVar;
+        this.b = s6bVar;
+        this.c = tL_starGiftUnique;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        d3b d3bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        s6b s6bVar = this.b;
         switch (b) {
             case 0:
-                if (d3bVar.W2.c(0)) {
-                    break;
-                }
-                break;
-            case 1:
-                if (d3bVar.W2.c(1)) {
-                    break;
-                }
-                break;
-            case 2:
-                if (d3bVar.W2.c(2)) {
+                if (s6bVar instanceof ul9) {
+                    ((ul9) s6bVar).s(tL_starGiftUnique);
                     break;
                 }
                 break;
             default:
-                if (d3bVar.W2.c(3)) {
+                if (s6bVar instanceof ul9) {
+                    ((ul9) s6bVar).s(tL_starGiftUnique);
                     break;
                 }
                 break;
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

@@ -1,66 +1,33 @@
 // default package
 
-import android.os.DeadObjectException;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.common.api.Status;
-import java.util.Map;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dgd extends mgd {
-    public final th0 b;
+public final class dgd extends zfd {
+    public final /* synthetic */ TaskCompletionSource h;
+    public final /* synthetic */ zfd n;
+    public final /* synthetic */ oed r;
 
-    public dgd(int i, th0 th0Var) {
-        super(i);
-        this.b = th0Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dgd(oed oedVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, zfd zfdVar) {
+        super(taskCompletionSource);
+        this.h = taskCompletionSource2;
+        this.n = zfdVar;
+        this.r = oedVar;
     }
 
-    @Override // mgd
-    public final void a(Status status) {
-        try {
-            this.b.o(status);
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
-
-    @Override // mgd
-    public final void b(RuntimeException runtimeException) {
-        String simpleName = runtimeException.getClass().getSimpleName();
-        String localizedMessage = runtimeException.getLocalizedMessage();
-        try {
-            this.b.o(new Status(10, xz6.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
-        } catch (IllegalStateException e) {
-            Log.w("ApiCallRunner", "Exception reporting failure", e);
-        }
-    }
-
-    @Override // mgd
-    public final void c(qec qecVar, boolean z) {
-        Boolean valueOf = Boolean.valueOf(z);
-        Map map = (Map) qecVar.b;
-        th0 th0Var = this.b;
-        map.put(th0Var, valueOf);
-        th0Var.b(new bhd(qecVar, th0Var));
-    }
-
-    @Override // mgd
-    public final void d(jfd jfdVar) {
-        try {
-            th0 th0Var = this.b;
-            try {
-                try {
-                    th0Var.n(jfdVar.b);
-                } catch (DeadObjectException e) {
-                    th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
-                    throw e;
-                }
-            } catch (RemoteException e2) {
-                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+    @Override // zfd
+    public final void b() {
+        synchronized (this.r.f) {
+            oed oedVar = this.r;
+            TaskCompletionSource taskCompletionSource = this.h;
+            oedVar.e.add(taskCompletionSource);
+            taskCompletionSource.getTask().addOnCompleteListener(new jgc(oedVar, taskCompletionSource, (byte) 7));
+            if (this.r.l.getAndIncrement() > 0) {
+                this.r.b.b("Already connected to the service.", new Object[0]);
             }
-        } catch (RuntimeException e3) {
-            b(e3);
+            oed.b(this.r, this.n);
         }
     }
 }

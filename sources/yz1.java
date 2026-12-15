@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class yz1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -36,22 +36,22 @@ public final class yz1 extends AnimatorListenerAdapter {
                 chatActivityEnterView.z4.e();
                 e02 e02Var = chatActivityEnterView.O3;
                 if (e02Var != null) {
-                    e02Var.m(0.0f);
+                    e02Var.j(0.0f);
                 }
                 chatActivityEnterView.requestLayout();
                 break;
             case 1:
-                q34 q34Var = (q34) frameLayout;
-                q34Var.r.setVisibility(b2 == 1 ? 0 : 8);
-                q34Var.h.setVisibility(b2 == 2 ? 0 : 8);
-                q34Var.n.setVisibility(b2 != 3 ? 8 : 0);
+                e44 e44Var = (e44) frameLayout;
+                e44Var.r.setVisibility(b2 == 1 ? 0 : 8);
+                e44Var.h.setVisibility(b2 == 2 ? 0 : 8);
+                e44Var.n.setVisibility(b2 != 3 ? 8 : 0);
                 break;
             default:
-                mh5 mh5Var = (mh5) frameLayout;
-                if (!mh5Var.c()) {
-                    mh5Var.b(b2);
+                hi5 hi5Var = (hi5) frameLayout;
+                if (!hi5Var.c()) {
+                    hi5Var.b(b2);
                 }
-                mh5Var.e0 = null;
+                hi5Var.e0 = null;
                 break;
         }
     }
@@ -60,10 +60,10 @@ public final class yz1 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 1:
-                q34 q34Var = (q34) this.c;
-                q34Var.r.setVisibility(0);
-                q34Var.h.setVisibility(0);
-                q34Var.n.setVisibility(0);
+                e44 e44Var = (e44) this.c;
+                e44Var.r.setVisibility(0);
+                e44Var.h.setVisibility(0);
+                e44Var.n.setVisibility(0);
                 break;
             default:
                 super.onAnimationStart(animator);

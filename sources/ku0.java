@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ku0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class ku0 implements RequestDelegate {
                 final byte b = 1;
                 final tu0 tu0Var = this.b;
                 final long j = this.c;
-                am.f3(new Runnable() { // from class: mu0
+                bm.f3(new Runnable() { // from class: mu0
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b2 = b;
@@ -42,7 +42,7 @@ public final /* synthetic */ class ku0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j2), null);
                                 }
                                 tu0Var2.d.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var2.a).k(ru7.F3, Long.valueOf(j2));
+                                ov7.f(tu0Var2.a).k(ov7.F3, Long.valueOf(j2));
                                 break;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -53,7 +53,7 @@ public final /* synthetic */ class ku0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j2), null);
                                 }
                                 tu0Var2.b.put(Long.valueOf(j2), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var2.a).k(ru7.F3, Long.valueOf(j2));
+                                ov7.f(tu0Var2.a).k(ov7.F3, Long.valueOf(j2));
                                 break;
                         }
                     }
@@ -63,7 +63,7 @@ public final /* synthetic */ class ku0 implements RequestDelegate {
                 final byte b2 = 0;
                 final tu0 tu0Var2 = this.b;
                 final long j2 = this.c;
-                am.f3(new Runnable() { // from class: mu0
+                bm.f3(new Runnable() { // from class: mu0
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b22 = b2;
@@ -80,7 +80,7 @@ public final /* synthetic */ class ku0 implements RequestDelegate {
                                     hashMap.put(Long.valueOf(j22), null);
                                 }
                                 tu0Var22.d.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var22.a).k(ru7.F3, Long.valueOf(j22));
+                                ov7.f(tu0Var22.a).k(ov7.F3, Long.valueOf(j22));
                                 break;
                             default:
                                 boolean z2 = tLObject2 instanceof TLRPC.TL_payments_starsRevenueStats;
@@ -91,7 +91,7 @@ public final /* synthetic */ class ku0 implements RequestDelegate {
                                     hashMap2.put(Long.valueOf(j22), null);
                                 }
                                 tu0Var22.b.put(Long.valueOf(j22), Long.valueOf(System.currentTimeMillis()));
-                                ru7.f(tu0Var22.a).k(ru7.F3, Long.valueOf(j22));
+                                ov7.f(tu0Var22.a).k(ov7.F3, Long.valueOf(j22));
                                 break;
                         }
                     }

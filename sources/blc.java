@@ -1,25 +1,17 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class blc {
-    public static final Pattern b = Pattern.compile("\\AA[\\w-]{38}\\z");
-    public static blc c;
-    public final rje a;
+    public final int a;
+    public boolean b;
+    public boolean c;
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
 
-    public blc(rje rjeVar) {
-        this.a = rjeVar;
-    }
-
-    public final boolean a(qb0 qb0Var) {
-        if (TextUtils.isEmpty(qb0Var.c)) {
-            return true;
-        }
-        long j = qb0Var.f + qb0Var.e;
-        this.a.getClass();
-        return j < (System.currentTimeMillis() / 1000) + 3600;
+    public blc(int i) {
+        this.a = i;
     }
 }

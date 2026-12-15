@@ -1,61 +1,89 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ye7 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ye7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ij7 b;
+    public final /* synthetic */ TLObject c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ ye7(Object obj, int i, int i2, Object obj2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = i;
-        this.c = i2;
-        this.e = obj2;
+    public /* synthetic */ ye7(ij7 ij7Var, long j, TLObject tLObject) {
+        this.b = ij7Var;
+        this.d = j;
+        this.c = tLObject;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.e;
-        Object obj2 = this.d;
+        long j = this.d;
+        TLObject tLObject = this.c;
+        ij7 ij7Var = this.b;
         switch (b) {
             case 0:
-                li7 li7Var = (li7) obj2;
-                nd7 nd7Var = (nd7) obj;
-                if (tL_error == null) {
-                    TLRPC.messages_Dialogs messages_dialogs = (TLRPC.messages_Dialogs) tLObject;
-                    li7Var.U3(messages_dialogs, null, null, this.b, 0, this.c, 0, false, false, false);
-                    if (nd7Var != null && messages_dialogs.dialogs.isEmpty()) {
-                        am.f3(nd7Var);
-                        break;
-                    }
+                ij7Var.m0.l(j);
+                if (tLObject != null) {
+                    TLRPC.TL_messages_peerSettings tL_messages_peerSettings = (TLRPC.TL_messages_peerSettings) tLObject;
+                    TLRPC.PeerSettings peerSettings = tL_messages_peerSettings.settings;
+                    ij7Var.k4(tL_messages_peerSettings.users, false);
+                    ij7Var.d4(tL_messages_peerSettings.chats, false);
+                    ij7Var.G4(j, peerSettings);
+                    break;
                 }
                 break;
             default:
-                aqa aqaVar = (aqa) obj2;
-                String str = (String) obj;
-                ArrayList arrayList = new ArrayList();
-                if (tL_error == null) {
-                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
-                    for (int i = 0; i < messages_messages.messages.size(); i++) {
-                        TLRPC.Message message = messages_messages.messages.get(i);
-                        int i2 = this.b;
-                        if (i2 == 0 || message.id <= i2) {
-                            arrayList.add(new ca7(aqaVar.w.y1.getCurrentAccount(), message, false, true));
-                        }
-                    }
+                TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+                TLRPC.User X1 = ij7Var.X1(Long.valueOf(ij7Var.getUserConfig().e()));
+                if (X1 == null) {
+                    X1 = ij7Var.getUserConfig().f();
+                    ij7Var.j4(X1, false, false);
+                } else {
+                    ij7Var.getUserConfig().v(X1);
                 }
-                am.f3(new cka(aqaVar, this.c, arrayList, str, (byte) 6));
+                if (X1 != null) {
+                    ArrayList arrayList = new ArrayList();
+                    arrayList.add(X1);
+                    ij7Var.getMessagesStorage().p1(arrayList, null, false, true);
+                    if (tL_photos_photo.photo instanceof TLRPC.TL_photo) {
+                        TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+                        X1.photo = tL_userProfilePhoto;
+                        tL_userProfilePhoto.has_video = !tL_photos_photo.photo.video_sizes.isEmpty();
+                        TLRPC.UserProfilePhoto userProfilePhoto = X1.photo;
+                        TLRPC.Photo photo = tL_photos_photo.photo;
+                        userProfilePhoto.photo_id = photo.id;
+                        userProfilePhoto.photo_small = uf4.x(photo.sizes, ov7.f2, false, null, false).location;
+                        X1.photo.photo_big = uf4.x(tL_photos_photo.photo.sizes, 800, false, null, false).location;
+                        X1.photo.dc_id = tL_photos_photo.photo.dc_id;
+                    } else {
+                        X1.photo = new TLRPC.TL_userProfilePhotoEmpty();
+                    }
+                    TLRPC.UserFull Y1 = ij7Var.Y1(j);
+                    if (Y1 != null) {
+                        Y1.profile_photo = tL_photos_photo.photo;
+                        ij7Var.getMessagesStorage().o2(Y1, false);
+                    }
+                    ij7Var.getUserConfig().f().photo = X1.photo;
+                    ij7Var.j4(X1, false, false);
+                    ij7Var.getNotificationCenter().k(49, new Object[0]);
+                    ov7 notificationCenter = ij7Var.getNotificationCenter();
+                    int i = ij7.w5;
+                    notificationCenter.k(2, Integer.valueOf(ij7.w5));
+                    ij7Var.getNotificationCenter().k(2, 2);
+                    ij7Var.getUserConfig().u(true);
+                    break;
+                }
                 break;
         }
+    }
+
+    public /* synthetic */ ye7(ij7 ij7Var, TLObject tLObject, long j) {
+        this.b = ij7Var;
+        this.c = tLObject;
+        this.d = j;
     }
 }

@@ -1,95 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class b6a implements uec {
-    public final a6a a;
-    public final o58 b = new o58(32);
-    public int c;
-    public int d;
-    public boolean e;
-    public boolean f;
+import android.app.Activity;
+import android.text.TextUtils;
+import java.util.ArrayList;
 
-    public b6a(a6a a6aVar) {
-        this.a = a6aVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class b6a extends hn3 {
+    public final /* synthetic */ nm3 g0;
+    public final /* synthetic */ ul3 h0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b6a(ul3 ul3Var, ag9 ag9Var, Activity activity, int i, int i2, nm3 nm3Var) {
+        super(ag9Var, activity, i, i2);
+        this.h0 = ul3Var;
+        this.g0 = nm3Var;
     }
 
-    @Override // uec
-    public final void a(int i, o58 o58Var) {
-        boolean z = (i & 1) != 0;
-        int A = z ? o58Var.b + o58Var.A() : -1;
-        if (this.f) {
-            if (!z) {
-                return;
-            }
-            this.f = false;
-            o58Var.N(A);
-            this.d = 0;
+    @Override // kjc
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        ArrayList arrayList3;
+        ArrayList arrayList4;
+        super.O(z);
+        t5a t5aVar = this.h0.j0;
+        t5aVar.e(this.Z || this.a0 || (arrayList = this.S) == null || !arrayList.isEmpty() || (arrayList2 = this.T) == null || !arrayList2.isEmpty() || (arrayList3 = this.V) == null || !arrayList3.isEmpty() || (arrayList4 = this.U) == null || !arrayList4.isEmpty(), z);
+        if (!TextUtils.isEmpty(this.e0)) {
+            t5aVar.d.setText(fi6.M0(2131747813, null));
+            t5aVar.e.setVisibility(8);
+        } else {
+            t5aVar.d.setText(fi6.M0(2131747877, null));
+            t5aVar.e.setVisibility(0);
+            t5aVar.e.setText(fi6.M0(2131747878, null));
         }
-        while (o58Var.a() > 0) {
-            int i2 = this.d;
-            o58 o58Var2 = this.b;
-            if (i2 < 3) {
-                if (i2 == 0) {
-                    int A2 = o58Var.A();
-                    o58Var.N(o58Var.b - 1);
-                    if (A2 == 255) {
-                        this.f = true;
-                        return;
-                    }
-                }
-                int min = Math.min(o58Var.a(), 3 - this.d);
-                o58Var.k(this.d, min, o58Var2.a);
-                int i3 = this.d + min;
-                this.d = i3;
-                if (i3 == 3) {
-                    o58Var2.N(0);
-                    o58Var2.M(3);
-                    o58Var2.O(1);
-                    int A3 = o58Var2.A();
-                    int A4 = o58Var2.A();
-                    this.e = (A3 & 128) != 0;
-                    int i4 = (((A3 & 15) << 8) | A4) + 3;
-                    this.c = i4;
-                    byte[] bArr = o58Var2.a;
-                    if (bArr.length < i4) {
-                        o58Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
-                    }
-                }
-            } else {
-                int min2 = Math.min(o58Var.a(), this.c - this.d);
-                o58Var.k(this.d, min2, o58Var2.a);
-                int i5 = this.d + min2;
-                this.d = i5;
-                int i6 = this.c;
-                if (i5 != i6) {
-                    continue;
-                } else {
-                    if (!this.e) {
-                        o58Var2.M(i6);
-                    } else {
-                        if (nkc.p(0, i6, -1, o58Var2.a) != 0) {
-                            this.f = true;
-                            return;
-                        }
-                        o58Var2.M(this.c - 4);
-                    }
-                    o58Var2.N(0);
-                    this.a.b(o58Var2);
-                    this.d = 0;
-                }
-            }
-        }
-    }
-
-    @Override // uec
-    public final void c(d1c d1cVar, na4 na4Var, tec tecVar) {
-        this.a.c(d1cVar, na4Var, tecVar);
-        this.f = true;
-    }
-
-    @Override // uec
-    public final void d() {
-        this.f = true;
     }
 }

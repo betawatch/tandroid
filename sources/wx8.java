@@ -1,54 +1,51 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.graphics.RectF;
 import android.view.View;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wx8 extends pa6 {
-    public final /* synthetic */ ProfileActivity I;
+public final /* synthetic */ class wx8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
 
-    public wx8(ProfileActivity profileActivity) {
-        this.I = profileActivity;
+    public /* synthetic */ wx8(ProfileActivity profileActivity, byte b) {
+        this.a = b;
+        this.b = profileActivity;
     }
 
-    @Override // pa6, kf9
-    public final int n0(int i, mj2 mj2Var, wf9 wf9Var) {
-        ProfileActivity profileActivity = this.I;
-        View m = profileActivity.c.m(0);
-        if (m != null && !profileActivity.G0) {
-            int top = m.getTop() - profileActivity.o2();
-            if (profileActivity.p2) {
-                if (i >= top) {
-                    profileActivity.p2 = false;
-                    i = top;
-                } else if (profileActivity.a.getScrollState() == 1 && !profileActivity.q2) {
-                    i /= 2;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ProfileActivity profileActivity = this.b;
+        switch (b) {
+            case 0:
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.z3(valueAnimator.getAnimatedFraction());
+                break;
+            case 1:
+                RectF rectF2 = ProfileActivity.s7;
+                View view = profileActivity.fragmentView;
+                if (view != null) {
+                    view.invalidate();
                 }
-            } else if (top > i) {
-                if (!profileActivity.o0.Y0.isEmpty() && profileActivity.f0.getImageReceiver().E() && !am.D1() && ((!profileActivity.o2 && !am.R1()) || profileActivity.J0)) {
-                    profileActivity.p2 = profileActivity.K2 == null;
-                }
-                i = top;
-            }
+                profileActivity.t4(true);
+                break;
+            case 2:
+                RectF rectF3 = ProfileActivity.s7;
+                profileActivity.t4(true);
+                break;
+            case 3:
+                RectF rectF4 = ProfileActivity.s7;
+                profileActivity.K5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                profileActivity.E1();
+                break;
+            default:
+                RectF rectF5 = ProfileActivity.s7;
+                profileActivity.y0.setAlpha((int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f));
+                break;
         }
-        if (!profileActivity.O1 || profileActivity.a.Q0) {
-            return super.n0(i, mj2Var, wf9Var);
-        }
-        return 0;
-    }
-
-    @Override // pa6, kf9
-    public final boolean x0() {
-        return this.I.r0 != null;
-    }
-
-    @Override // pa6
-    public final void y0(wf9 wf9Var, int[] iArr) {
-        super.y0(wf9Var, iArr);
-        int i = iArr[0];
-        RectF rectF = ProfileActivity.s7;
-        iArr[0] = Math.max(i, this.I.m2());
     }
 }

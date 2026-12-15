@@ -1,20 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class y60 implements fy7 {
+public final class y60 implements cz7 {
     public static final y60 a = new y60();
-    public static final be4 b = be4.c("arch");
-    public static final be4 c = be4.c("libraryName");
-    public static final be4 d = be4.c("buildId");
+    public static final pe4 b = pe4.c("networkType");
+    public static final pe4 c = pe4.c("mobileSubtype");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        f13 f13Var = (f13) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((o90) f13Var).a);
-        o90 o90Var = (o90) f13Var;
-        gy7Var.a(c, o90Var.b);
-        gy7Var.a(d, o90Var.c);
+        rr7 rr7Var = (rr7) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((ob0) rr7Var).a);
+        dz7Var.a(c, ((ob0) rr7Var).b);
     }
 }

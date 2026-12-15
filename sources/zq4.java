@@ -1,12 +1,19 @@
 // default package
 
-import android.database.Cursor;
-import android.net.Uri;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface zq4 {
-    Cursor H(Uri uri, String[] strArr, String[] strArr2);
+public final class zq4 extends rz2 {
+    public lh9 a;
+    public xq4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    void close();
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return uxe.b(null, this);
+    }
 }

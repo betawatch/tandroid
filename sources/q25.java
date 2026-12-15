@@ -1,25 +1,35 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.view.ViewGroup;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class q25 extends nm {
-    public final /* synthetic */ r25 N;
+public final class q25 extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q25(r25 r25Var, ViewGroup viewGroup, int i) {
-        super(i, viewGroup);
-        this.N = r25Var;
+    static {
+        yhc.h(new q25());
     }
 
-    @Override // nm, xm
-    public final void invalidate() {
-        super.invalidate();
-        Drawable drawable = this.N;
-        if (drawable.getCallback() != null) {
-            drawable.getCallback().invalidateDrawable(drawable);
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        zba zbaVar = (zba) view;
+        zbaVar.setUser((TLRPC.User) zhcVar.H);
+        CharSequence charSequence = zhcVar.n;
+        if (charSequence != null) {
+            zbaVar.setSubtitle(charSequence);
+            zbaVar.setSubtitleColorKey(vxb.l5);
         }
+        zbaVar.setOptions(zhcVar.E);
+        zbaVar.setDivider(z);
+    }
+
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        zba zbaVar = new zba(context, false, false, rxbVar, false);
+        zbaVar.setCellBackgroundVisible(false);
+        return zbaVar;
     }
 }

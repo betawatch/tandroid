@@ -13,9 +13,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class o30 extends xe9 {
+public final class o30 extends zf9 {
     public final Activity c;
     public ArrayList d = new ArrayList();
     public String e;
@@ -28,9 +28,9 @@ public final class o30 extends xe9 {
         this.c = activity;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        return (this.n.k2 && zf9Var.b() == 0) ? false : true;
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        return (this.n.k2 && bh9Var.b() == 0) ? false : true;
     }
 
     public final void E(String str) {
@@ -43,14 +43,14 @@ public final class o30 extends xe9 {
             this.d.clear();
             f();
         } else {
-            cr3 cr3Var = Utilities.g;
+            qr3 qr3Var = Utilities.g;
             m30 m30Var = new m30(this, str, (byte) 0);
             this.f = m30Var;
-            cr3Var.c(m30Var, 300L);
+            qr3Var.c(m30Var, 300L);
         }
     }
 
-    @Override // df9
+    @Override // fg9
     public final int b() {
         int size;
         p30 p30Var = this.n;
@@ -66,12 +66,12 @@ public final class o30 extends xe9 {
         return size + (z ? 1 : 0);
     }
 
-    @Override // df9
+    @Override // fg9
     public final int d(int i) {
         return (this.n.k2 && i == 0) ? 1 : 0;
     }
 
-    @Override // df9
+    @Override // fg9
     public final void f() {
         super.f();
         p30 p30Var = this.n;
@@ -83,7 +83,7 @@ public final class o30 extends xe9 {
             this.h = z;
             if (z) {
                 x20Var.setVisibility(0);
-                x20Var.setTranslationY(am.q.y);
+                x20Var.setTranslationY(bm.q.y);
                 x20Var.animate().translationY(0.0f).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l30
                     public final /* synthetic */ o30 b;
 
@@ -104,9 +104,9 @@ public final class o30 extends xe9 {
                                 break;
                         }
                     }
-                }).setDuration(420L).setInterpolator(r63.h).start();
+                }).setDuration(420L).setInterpolator(f73.h).start();
             } else {
-                x20Var.animate().translationY(am.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l30
+                x20Var.animate().translationY(bm.q.y).setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: l30
                     public final /* synthetic */ o30 b;
 
                     {
@@ -126,17 +126,17 @@ public final class o30 extends xe9 {
                                 break;
                         }
                     }
-                }).setDuration(420L).setInterpolator(r63.h).withEndAction(new tz(this, (byte) 5)).start();
+                }).setDuration(420L).setInterpolator(f73.h).withEndAction(new uz(this, (byte) 5)).start();
             }
         }
         int size = p30Var.m2.size();
         s20 s20Var = p30Var.t1;
         if (size > 1) {
-            hxb.h(jwb.Gj, p30Var.H0, s20Var);
+            xyb.h(vxb.Aj, p30Var.H0, s20Var);
             view.setVisibility(0);
-            x20Var.setPadding(0, x20Var.getPaddingTop(), 0, am.M(231.0f));
+            x20Var.setPadding(0, x20Var.getPaddingTop(), 0, bm.M(231.0f));
         } else {
-            hxb.h(jwb.Gj, p30Var.H0, s20Var);
+            xyb.h(vxb.Aj, p30Var.H0, s20Var);
             view.setVisibility(0);
             x20Var.setPadding(0, x20Var.getPaddingTop(), 0, 0);
         }
@@ -164,12 +164,12 @@ public final class o30 extends xe9 {
     
         if ((r11 + 1) < r0.m2.size()) goto L24;
      */
-    @Override // df9
+    @Override // fg9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(zf9 zf9Var, int i) {
-        ca7 ca7Var;
+    public final void t(bh9 bh9Var, int i) {
+        xa7 xa7Var;
         boolean z;
         p30 p30Var = this.n;
         if (p30Var.k2) {
@@ -179,26 +179,26 @@ public final class o30 extends xe9 {
                 i--;
             }
         }
-        q30 q30Var = (q30) zf9Var.a;
+        q30 q30Var = (q30) bh9Var.a;
         byte b = 1;
         if (p30Var.l1) {
-            ca7Var = (ca7) this.d.get(i);
-        } else if (p30Var.l2 == null ? !uma.J0 : uma.J0) {
+            xa7Var = (xa7) this.d.get(i);
+        } else if (p30Var.l2 == null ? !doa.K0 : doa.K0) {
             ArrayList arrayList = p30Var.m2;
-            ca7Var = (ca7) arrayList.get((arrayList.size() - i) - 1);
+            xa7Var = (xa7) arrayList.get((arrayList.size() - i) - 1);
         } else {
-            ca7Var = (ca7) p30Var.m2.get(i);
+            xa7Var = (xa7) p30Var.m2.get(i);
         }
-        if (ca7Var != null) {
-            ca7Var.M5(this.e, true);
+        if (xa7Var != null) {
+            xa7Var.O5(this.e, true);
         }
         h8 h8Var = p30Var.D0() ? new h8(this, q30Var, b) : null;
-        hxb.h(jwb.h5, p30Var.H0, q30Var);
+        xyb.h(vxb.b5, p30Var.H0, q30Var);
         boolean D0 = p30Var.D0();
-        c0 c0Var = (p30Var.D0() || p30Var.o2 || ca7Var.f1() <= 0) ? null : new c0(this, q30Var, ca7Var, (byte) 10);
+        c0 c0Var = (p30Var.D0() || p30Var.o2 || xa7Var.f1() <= 0) ? null : new c0(this, q30Var, xa7Var, (byte) 10);
         RadialProgress2 radialProgress2 = q30Var.I;
         ImageView imageView = q30Var.w;
-        q30Var.x = ca7Var;
+        q30Var.x = xa7Var;
         if (q30Var.y != z) {
             q30Var.invalidate();
         }
@@ -207,30 +207,30 @@ public final class o30 extends xe9 {
         imageView.setVisibility((D0 || c0Var != null) ? 0 : 8);
         imageView.setOnClickListener(c0Var);
         imageView.setOnTouchListener(h8Var);
-        TLRPC.Document F0 = ca7Var.F0();
-        TLRPC.PhotoSize x = F0 != null ? gf4.x(F0.thumbs, 90, false, null, false) : null;
+        TLRPC.Document F0 = xa7Var.F0();
+        TLRPC.PhotoSize x = F0 != null ? uf4.x(F0.thumbs, 90, false, null, false) : null;
         if ((x instanceof TLRPC.TL_photoSize) || (x instanceof TLRPC.TL_photoSizeProgressive)) {
-            radialProgress2.i(x, F0, ca7Var);
+            radialProgress2.h(x, F0, xa7Var);
         } else {
-            String u0 = ca7Var.u0(true);
+            String u0 = xa7Var.u0(true);
             if (TextUtils.isEmpty(u0)) {
-                radialProgress2.i(null, null, null);
+                radialProgress2.h(null, null, null);
             } else {
-                radialProgress2.h(u0);
+                radialProgress2.g(u0);
             }
         }
         q30Var.requestLayout();
         q30Var.b(false, false);
     }
 
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
         Activity activity = this.c;
         if (i != 1) {
-            return new ie9(new q30(MediaController.y().D0 == null ? 0 : 1, this.n.H0, activity));
+            return new kf9(new q30(MediaController.y().D0 == null ? 0 : 1, this.n.H0, activity));
         }
         n82 n82Var = new n82(activity, (byte) 3);
         n82Var.setTag(-33024);
-        return new ie9(n82Var);
+        return new kf9(n82Var);
     }
 }

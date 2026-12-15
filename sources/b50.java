@@ -1,22 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class b50 extends Exception {
-    public final boolean a;
-    public final sr4 b;
+    public final fs4 a;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public b50(int i, int i2, int i3, int i4, sr4 sr4Var, boolean z, x10 x10Var) {
-        super(r3.toString(), x10Var);
-        StringBuilder o = ku2.o("AudioTrack init failed 0 Config(", i, ", ", i2, ", ");
-        ku2.v(o, i3, ", ", i4, ") ");
-        o.append(sr4Var);
-        o.append(z ? " (recoverable)" : "");
-        this.a = z;
-        this.b = sr4Var;
+    public b50(Exception exc, fs4 fs4Var) {
+        super(exc);
+        this.a = fs4Var;
+    }
+
+    public b50(String str, fs4 fs4Var) {
+        super(str);
+        this.a = fs4Var;
     }
 }

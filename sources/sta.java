@@ -1,27 +1,40 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class sta {
-    public static final sta a;
-    public static final sta b;
-    public static final /* synthetic */ sta[] c;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.concurrent.Callable;
 
-    static {
-        sta staVar = new sta("GLASS", 0);
-        a = staVar;
-        sta staVar2 = new sta("ACCENT", 1);
-        b = staVar2;
-        c = new sta[]{staVar, staVar2};
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class sta implements Callable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+
+    public /* synthetic */ sta(bn7 bn7Var, qw5 qw5Var) {
+        this.b = bn7Var;
+        this.c = qw5Var;
     }
 
-    public static sta valueOf(String str) {
-        return (sta) Enum.valueOf(sta.class, str);
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                return (uta) ((ShortcutInfoCompatSaverImpl) obj).b.get((String) obj2);
+            default:
+                int i = pef.a;
+                ohf.M3();
+                int i2 = khf.a;
+                ohf.M3();
+                int i3 = pef.a;
+                return ((bn7) obj2).b.h((qw5) obj);
+        }
     }
 
-    public static sta[] values() {
-        return (sta[]) c.clone();
+    public sta(ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl, String str) {
+        this.c = shortcutInfoCompatSaverImpl;
+        this.b = str;
     }
 }

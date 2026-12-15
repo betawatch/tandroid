@@ -1,32 +1,13 @@
 // default package
 
-import java.util.Map;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vd3 implements gr8 {
-    public final /* synthetic */ byte a;
-
-    @Override // gr8
-    public final boolean apply(Object obj) {
-        switch (this.a) {
-            case 0:
-                if (((Map.Entry) obj).getKey() != null) {
-                    break;
-                }
-                break;
-            case 1:
-                if (((String) obj) != null) {
-                    break;
-                }
-                break;
-            default:
-                bx5 bx5Var = (bx5) obj;
-                if (bx5Var.b.equals("com.apple.iTunes") && bx5Var.c.equals("iTunSMPB")) {
-                    break;
-                }
-                break;
-        }
-        return true;
+public final class vd3 extends kle {
+    @Override // kle
+    public final Signature[] j(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
     }
 }

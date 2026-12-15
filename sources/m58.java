@@ -1,350 +1,117 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcelable;
-import androidx.versionedparcelable.ParcelImpl;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.view.MotionEvent;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class m58 {
-    public static final uz6 a = new uz6((byte) 5);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class m58 extends LinearLayout {
+    public final TextView a;
+    public final l58 b;
+    public ImageView c;
+    public ImageView d;
+    public float e;
+    public boolean f;
+    public ValueAnimator h;
+    public final ImageView n;
+    public final /* synthetic */ o58 r;
 
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x016c, code lost:
-    
-        r14 = new uq3();
-        r14.a = r10;
-        r14.b = r10 - r5;
-        r14.c = r0 - r10;
-        r14.d = r11;
-        r14.e = r18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:102:0x0181, code lost:
-    
-        r0 = r26 + 2;
-        r18 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:107:0x015c, code lost:
-    
-        r26 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0138, code lost:
-    
-        r10 = r23[(r19 + r5) - 1];
-        r11 = false;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:111:0x0186, code lost:
-    
-        r8 = r8 + 1;
-        r0 = r20;
-        r10 = r21;
-        r5 = r22;
-        r2 = r23;
-        r11 = r25;
-        r18 = true;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0094, code lost:
-    
-        if (r5[r21 - 1] < r22[r21 + 1]) goto L24;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x010b, code lost:
-    
-        r23 = r2;
-        r22 = r5;
-        r21 = r10;
-        r25 = r11;
-        r0 = r6;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:78:0x0115, code lost:
-    
-        if (r0 > r8) goto L114;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:79:0x0117, code lost:
-    
-        r5 = r0 + r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:80:0x011b, code lost:
-    
-        if (r5 == (r8 + r15)) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x011f, code lost:
-    
-        if (r5 == (r6 + r15)) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:83:0x0121, code lost:
-    
-        r10 = r19 + r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:84:0x012b, code lost:
-    
-        if (r23[r10 - 1] < r23[r10 + 1]) goto L52;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:85:0x012d, code lost:
-    
-        r10 = r23[(r19 + r5) + 1] - 1;
-        r11 = r18;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:86:0x013f, code lost:
-    
-        r16 = r10 - r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:87:0x0141, code lost:
-    
-        if (r10 <= 0) goto L119;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:88:0x0143, code lost:
-    
-        if (r16 <= 0) goto L121;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:89:0x0145, code lost:
-    
-        r26 = r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x0153, code lost:
-    
-        if (r28.b((r21 + r10) - 1, (r12 + r16) - 1) == false) goto L120;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:91:0x0155, code lost:
-    
-        r10 = r10 - 1;
-        r16 = r16 - 1;
-        r0 = r26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:93:0x015e, code lost:
-    
-        r0 = r19 + r5;
-        r23[r0] = r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:94:0x0162, code lost:
-    
-        if (r20 != 0) goto L115;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x0164, code lost:
-    
-        if (r5 < r6) goto L116;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x0166, code lost:
-    
-        if (r5 > r8) goto L117;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0168, code lost:
-    
-        r0 = r22[r0];
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x016a, code lost:
-    
-        if (r0 < r10) goto L118;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00cb A[LOOP:3: B:20:0x00b9->B:24:0x00cb, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00d4 A[EDGE_INSN: B:25:0x00d4->B:26:0x00d4 BREAK  A[LOOP:3: B:20:0x00b9->B:24:0x00cb], SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x0208  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0225  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static ap2 a(xre xreVar, boolean z) {
-        int i;
-        int[] iArr;
-        int[] iArr2;
-        uq3 uq3Var;
-        int i2;
-        boolean z2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int d = xreVar.d();
-        int c = xreVar.c();
-        ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = new ArrayList();
-        tq3 tq3Var = new tq3();
-        int i8 = 0;
-        tq3Var.a = 0;
-        tq3Var.b = d;
-        tq3Var.c = 0;
-        tq3Var.d = c;
-        arrayList2.add(tq3Var);
-        int abs = Math.abs(d - c) + d + c;
-        int i9 = abs << 1;
-        int[] iArr3 = new int[i9];
-        int[] iArr4 = new int[i9];
-        ArrayList arrayList3 = new ArrayList();
-        while (!arrayList2.isEmpty()) {
-            tq3 tq3Var2 = (tq3) ah4.l(1, arrayList2);
-            int i10 = tq3Var2.a;
-            int i11 = tq3Var2.b;
-            int i12 = tq3Var2.c;
-            int i13 = i11 - i10;
-            int i14 = tq3Var2.d - i12;
-            if (i13 >= 1 && i14 >= 1) {
-                int i15 = i13 - i14;
-                int i16 = ((i13 + i14) + 1) / 2;
-                boolean z3 = true;
-                int i17 = (abs - i16) - 1;
-                i = abs;
-                int i18 = abs + i16 + 1;
-                Arrays.fill(iArr3, i17, i18, i8);
-                Arrays.fill(iArr4, i17 + i15, i18 + i15, i13);
-                int i19 = i15 % 2 != 0 ? 1 : i8;
-                int i20 = i8;
-                while (i20 <= i16) {
-                    int i21 = -i20;
-                    int i22 = i19;
-                    int i23 = i21;
-                    while (true) {
-                        if (i23 > i20) {
-                            break;
-                        }
-                        if (i23 != i21) {
-                            if (i23 != i20) {
-                                int i24 = i + i23;
-                                iArr = iArr4;
-                                iArr2 = iArr3;
-                            } else {
-                                iArr = iArr4;
-                                iArr2 = iArr3;
-                            }
-                            i2 = iArr2[(i + i23) - 1] + 1;
-                            z2 = z3;
-                            i3 = i10;
-                            i4 = i2 - i23;
-                            while (i2 < i13 && i4 < i14) {
-                                i7 = i4;
-                                i5 = i13;
-                                if (xreVar.b(i3 + i2, i12 + i7)) {
-                                    break;
-                                }
-                                i2++;
-                                i4 = i7 + 1;
-                                i13 = i5;
-                            }
-                            i5 = i13;
-                            int i25 = i + i23;
-                            iArr2[i25] = i2;
-                            if (i22 == 0 && i23 >= (i15 - i20) + 1 && i23 <= (i15 + i20) - 1 && i2 >= (i6 = iArr[i25])) {
-                                uq3Var = new uq3();
-                                uq3Var.a = i6;
-                                uq3Var.b = i6 - i23;
-                                uq3Var.c = i2 - i6;
-                                uq3Var.d = z2;
-                                uq3Var.e = false;
-                                break;
-                            }
-                            i23 += 2;
-                            i10 = i3;
-                            iArr3 = iArr2;
-                            iArr4 = iArr;
-                            i13 = i5;
-                        } else {
-                            iArr = iArr4;
-                            iArr2 = iArr3;
-                        }
-                        i2 = iArr2[i + i23 + 1];
-                        z2 = false;
-                        i3 = i10;
-                        i4 = i2 - i23;
-                        while (i2 < i13) {
-                            i7 = i4;
-                            i5 = i13;
-                            if (xreVar.b(i3 + i2, i12 + i7)) {
-                            }
-                        }
-                        i5 = i13;
-                        int i252 = i + i23;
-                        iArr2[i252] = i2;
-                        if (i22 == 0) {
-                        }
-                        i23 += 2;
-                        i10 = i3;
-                        iArr3 = iArr2;
-                        iArr4 = iArr;
-                        i13 = i5;
-                    }
-                }
-                xpb.d("DiffUtil hit an unexpected case while trying to calculate the optimal path. Please make sure your data is not changing during the diff calculation.");
-                return null;
-            }
-            i = abs;
-            iArr = iArr4;
-            iArr2 = iArr3;
-            uq3Var = null;
-            if (uq3Var != null) {
-                if (uq3Var.c > 0) {
-                    arrayList.add(uq3Var);
-                }
-                uq3Var.a += tq3Var2.a;
-                uq3Var.b += tq3Var2.c;
-                tq3 tq3Var3 = arrayList3.isEmpty() ? new tq3() : (tq3) ah4.l(1, arrayList3);
-                tq3Var3.a = tq3Var2.a;
-                tq3Var3.c = tq3Var2.c;
-                if (uq3Var.e) {
-                    tq3Var3.b = uq3Var.a;
-                    tq3Var3.d = uq3Var.b;
-                } else {
-                    boolean z4 = uq3Var.d;
-                    int i26 = uq3Var.a;
-                    if (z4) {
-                        tq3Var3.b = i26 - 1;
-                        tq3Var3.d = uq3Var.b;
-                    } else {
-                        tq3Var3.b = i26;
-                        tq3Var3.d = uq3Var.b - 1;
-                        arrayList2.add(tq3Var3);
-                        if (uq3Var.e) {
-                            int i27 = uq3Var.a;
-                            int i28 = uq3Var.c;
-                            tq3Var2.a = i27 + i28;
-                            tq3Var2.c = uq3Var.b + i28;
-                        } else {
-                            boolean z5 = uq3Var.d;
-                            int i29 = uq3Var.a;
-                            int i30 = uq3Var.c;
-                            int i31 = i29 + i30;
-                            if (z5) {
-                                tq3Var2.a = i31 + 1;
-                                tq3Var2.c = uq3Var.b + i30;
-                            } else {
-                                tq3Var2.a = i31;
-                                tq3Var2.c = uq3Var.b + i30 + 1;
-                            }
-                        }
-                        arrayList2.add(tq3Var2);
-                    }
-                }
-                arrayList2.add(tq3Var3);
-                if (uq3Var.e) {
-                }
-                arrayList2.add(tq3Var2);
-            } else {
-                arrayList3.add(tq3Var2);
-            }
-            abs = i;
-            iArr3 = iArr2;
-            iArr4 = iArr;
-            i8 = 0;
-        }
-        int[] iArr5 = iArr3;
-        Collections.sort(arrayList, a);
-        return new ap2(xreVar, arrayList, iArr5, iArr4, z);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m58(o58 o58Var, Context context) {
+        super(context);
+        this.r = o58Var;
+        setOrientation(0);
+        int i = vxb.c6;
+        br5 br5Var = o58Var.h1;
+        setBackground(vxb.c0(vxb.u0(i, br5Var), 2, -1));
+        l58 l58Var = new l58(this, context);
+        this.b = l58Var;
+        addView(l58Var, x2f.t(-2, -2, 19, 16, 0, 16, 0));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        ImageView imageView2 = this.c;
+        int i2 = vxb.y8;
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_ATOP;
+        xyb.s(imageView2, i2, br5Var, mode);
+        l58Var.addView(this.c, x2f.e(-2, -2, 17));
+        ImageView imageView3 = new ImageView(context);
+        this.d = imageView3;
+        imageView3.setScaleType(scaleType);
+        xyb.s(this.d, i2, br5Var, mode);
+        this.d.setVisibility(8);
+        l58Var.addView(this.d, x2f.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        xyb.X(textView, i2, br5Var);
+        textView.setTextSize(1, 16.0f);
+        addView(textView, x2f.t(-2, -2, 19, 0, 0, 16, 0));
+        ImageView imageView4 = new ImageView(context);
+        this.n = imageView4;
+        imageView4.setImageResource(R.drawable.msg_text_check);
+        imageView4.setScaleType(scaleType);
+        xyb.s(imageView4, vxb.b7, br5Var, PorterDuff.Mode.MULTIPLY);
+        imageView4.setVisibility(8);
+        addView(imageView4, x2f.o(50, -1));
     }
 
-    public static imc b(Bundle bundle) {
-        try {
-            Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
-            if (bundle2 == null) {
-                return null;
-            }
-            bundle2.setClassLoader(m58.class.getClassLoader());
-            Parcelable parcelable = bundle2.getParcelable("a");
-            if (parcelable instanceof ParcelImpl) {
-                return ((ParcelImpl) parcelable).a;
-            }
-            throw new IllegalArgumentException("Invalid parcel");
-        } catch (RuntimeException unused) {
-            return null;
+    public final void a(int i, boolean z, boolean z2) {
+        if (!z2) {
+            this.c.setImageResource(i);
+            return;
         }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.h = null;
+            a(i, false, false);
+            return;
+        }
+        this.f = z;
+        this.d.setImageResource(i);
+        this.d.setVisibility(0);
+        this.d.setAlpha(1.0f);
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new k30((byte) 7, this, z));
+        this.h.addListener(new x38(this, (byte) 1));
+        this.h.setInterpolator(f73.h);
+        this.h.setDuration(420L);
+        this.h.start();
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    @Override // android.view.View
+    public final boolean performClick() {
+        o58 o58Var = this.r;
+        o8 o8Var = o58Var.i1;
+        if (o8Var != null && o8Var.isShowing()) {
+            o58Var.i1.d(true);
+        }
+        return super.performClick();
+    }
+
+    public void setIcon(int i) {
+        a(i, true, false);
+    }
+
+    @Override // android.view.View
+    public void setSelected(boolean z) {
+        this.n.setVisibility(z ? 0 : 8);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

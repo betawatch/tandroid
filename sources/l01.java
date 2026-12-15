@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class l01 extends FrameLayout {
     public final byte a;
@@ -22,16 +22,16 @@ public abstract class l01 extends FrameLayout {
         super(context);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, b1f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, x2f.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
         k01 k01Var = new k01(context, true, null, (byte) 0);
         this.d = k01Var;
         k01Var.setReportChanges(true);
-        k01Var.setDelegate(new no6(this));
+        k01Var.setDelegate(new ui9(this));
         k01Var.setImportantForAccessibility(2);
-        addView(k01Var, b1f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        addView(k01Var, x2f.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
-        addView(imageView2, b1f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        addView(imageView2, x2f.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
         imageView.setImageResource(R.drawable.msg_brightness_low);
         imageView2.setImageResource(R.drawable.msg_brightness_high);
         this.a = (byte) 48;
@@ -40,10 +40,10 @@ public abstract class l01 extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = jwb.m6;
+        int i = vxb.g6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        hxb.s(this.b, i, null, mode);
-        hxb.s(this.c, i, null, mode);
+        xyb.s(this.b, i, null, mode);
+        xyb.s(this.c, i, null, mode);
     }
 
     @Override // android.view.View
@@ -54,7 +54,7 @@ public abstract class l01 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(this.a), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(this.a), TLObject.FLAG_30));
     }
 
     @Override // android.view.View

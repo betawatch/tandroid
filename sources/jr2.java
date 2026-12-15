@@ -1,72 +1,38 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Map;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class jr2 extends n3 {
-    public final Object b;
-    public int c;
-    public final /* synthetic */ kr2 d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class jr2 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-    public jr2(kr2 kr2Var, int i) {
-        super((byte) 0, false);
-        this.d = kr2Var;
-        Object obj = kr2.w;
-        this.b = kr2Var.g(i);
-        this.c = i;
+    public /* synthetic */ jr2(int i, int i2, Object obj, byte b) {
+        this.a = b;
+        this.b = i;
+        this.c = i2;
+        this.d = obj;
     }
 
-    public final void a() {
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        byte b = this.a;
+        Object obj = this.d;
         int i = this.c;
-        Object obj = this.b;
-        kr2 kr2Var = this.d;
-        if (i == -1 || i >= kr2Var.size() || !z3f.a(obj, kr2Var.g(this.c))) {
-            Object obj2 = kr2.w;
-            this.c = kr2Var.f(obj);
+        int i2 = this.b;
+        switch (b) {
+            case 0:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((de[]) obj)[0] = null;
+                break;
+            default:
+                ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                ((jmc) obj).a(null, "CANCELLED");
+                break;
         }
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        kr2 kr2Var = this.d;
-        Map d = kr2Var.d();
-        if (d != null) {
-            return d.get(this.b);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            return null;
-        }
-        return kr2Var.l(i);
-    }
-
-    @Override // n3, java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        kr2 kr2Var = this.d;
-        Map d = kr2Var.d();
-        Object obj2 = this.b;
-        if (d != null) {
-            return d.put(obj2, obj);
-        }
-        a();
-        int i = this.c;
-        if (i == -1) {
-            kr2Var.put(obj2, obj);
-            return null;
-        }
-        Object l = kr2Var.l(i);
-        int i2 = this.c;
-        Object[] objArr = kr2Var.e;
-        Objects.requireNonNull(objArr);
-        objArr[i2] = obj;
-        return l;
     }
 }

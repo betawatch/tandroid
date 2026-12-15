@@ -1,25 +1,19 @@
 // default package
 
-import java.util.concurrent.CancellationException;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class w6e {
-    public static final w6e b;
-    public static final w6e c;
-    public final CancellationException a;
+public final class w6e implements cz7 {
+    public static final w6e a = new w6e();
 
     static {
-        if (mif.d) {
-            c = null;
-            b = null;
-        } else {
-            c = new w6e(null);
-            b = new w6e(null);
-        }
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
-    public w6e(CancellationException cancellationException) {
-        this.a = cancellationException;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

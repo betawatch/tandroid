@@ -1,163 +1,127 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import android.text.Editable;
+import android.text.TextWatcher;
 import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class a98 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+public final class a98 implements TextWatcher {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o98 b;
 
-    public final void a(String str, float f) {
-        try {
-            x88 x88Var = new x88();
-            x88Var.a = new ArrayList();
-            x88Var.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt == 'C') {
-                    w88 w88Var = new w88();
-                    w88Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    w88Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    w88Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    w88Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    w88Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    w88Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    x88Var.a.add(w88Var);
-                } else if (charAt == 'L') {
-                    y88 y88Var = new y88();
-                    y88Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    y88Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    x88Var.a.add(y88Var);
-                } else if (charAt == 'M') {
-                    z88 z88Var = new z88();
-                    z88Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    z88Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    x88Var.a.add(z88Var);
+    public /* synthetic */ a98(o98 o98Var, byte b) {
+        this.a = b;
+        this.b = o98Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        boolean z;
+        String str;
+        int indexOf;
+        byte b = this.a;
+        o98 o98Var = this.b;
+        switch (b) {
+            case 0:
+                if (!o98Var.a1 && o98Var.U0 != 0 && o98Var.Z[0].length() == o98Var.U0) {
+                    o98Var.M.callOnClick();
+                    break;
                 }
-                i++;
-            }
-            this.c.add(x88Var);
-        } catch (Exception e) {
-            lf4.g(e, true);
+                break;
+            default:
+                ArrayList arrayList = o98Var.V0;
+                HashMap hashMap = o98Var.X0;
+                if (!o98Var.a1) {
+                    o98Var.a1 = true;
+                    String i = sf8.i(o98Var.Z[1].getText().toString(), false);
+                    o98Var.Z[1].setText(i);
+                    nm5 nm5Var = (nm5) o98Var.Z[2];
+                    if (i.length() == 0) {
+                        nm5Var.setHintText((String) null);
+                        nm5Var.setHint(fi6.M0(2131747014, null));
+                        o98Var.Z[0].setText(fi6.M0(2131752093, null));
+                    } else {
+                        int i2 = 4;
+                        if (i.length() > 4) {
+                            while (true) {
+                                if (i2 >= 1) {
+                                    String substring = i.substring(0, i2);
+                                    if (((String) hashMap.get(substring)) != null) {
+                                        String str2 = i.substring(i2) + o98Var.Z[2].getText().toString();
+                                        o98Var.Z[1].setText(substring);
+                                        str = str2;
+                                        i = substring;
+                                        z = true;
+                                    } else {
+                                        i2--;
+                                    }
+                                } else {
+                                    z = false;
+                                    str = null;
+                                }
+                            }
+                            if (!z) {
+                                str = i.substring(1) + o98Var.Z[2].getText().toString();
+                                EditTextBoldCursor editTextBoldCursor = o98Var.Z[1];
+                                i = i.substring(0, 1);
+                                editTextBoldCursor.setText(i);
+                            }
+                        } else {
+                            z = false;
+                            str = null;
+                        }
+                        String str3 = (String) hashMap.get(i);
+                        if (str3 == null || (indexOf = arrayList.indexOf(str3)) == -1) {
+                            nm5Var.setHintText((String) null);
+                            nm5Var.setHint(fi6.M0(2131747014, null));
+                            o98Var.Z[0].setText(fi6.M0(2131742316, null));
+                        } else {
+                            o98Var.Z[0].setText((CharSequence) arrayList.get(indexOf));
+                            String str4 = (String) o98Var.Y0.get(i);
+                            if (str4 != null) {
+                                nm5Var.setHintText(str4.replace('X', (char) 8211));
+                                nm5Var.setHint((CharSequence) null);
+                            }
+                        }
+                        if (!z) {
+                            EditTextBoldCursor editTextBoldCursor2 = o98Var.Z[1];
+                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                        }
+                        if (str != null) {
+                            nm5Var.requestFocus();
+                            nm5Var.setText(str);
+                            nm5Var.setSelection(nm5Var.length());
+                        }
+                    }
+                    o98Var.a1 = false;
+                    break;
+                }
+                break;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r10 < r11) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas, Paint paint, float f) {
-        float f2;
-        float f3;
-        if (this.b != f) {
-            this.b = f;
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            x88 x88Var = null;
-            x88 x88Var2 = null;
-            for (int i = 0; i < size; i++) {
-                x88 x88Var3 = (x88) arrayList.get(i);
-                if (x88Var2 != null) {
-                    float f4 = x88Var2.b;
-                    f3 = x88Var3.b;
-                }
-                f3 = x88Var3.b;
-                if (f3 <= f) {
-                    x88Var2 = x88Var3;
-                }
-                if ((x88Var == null || x88Var.b > f3) && f3 >= f) {
-                    x88Var = x88Var3;
-                }
-            }
-            if (x88Var == x88Var2) {
-                x88Var2 = null;
-            }
-            if (x88Var2 != null && x88Var == null) {
-                x88Var = x88Var2;
-                x88Var2 = null;
-            }
-            if (x88Var == null) {
-                return;
-            }
-            ArrayList arrayList2 = x88Var.a;
-            if (x88Var2 != null && x88Var2.a.size() != arrayList2.size()) {
-                return;
-            }
-            this.a.reset();
-            int size2 = arrayList2.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                Object obj = x88Var2 != null ? x88Var2.a.get(i2) : null;
-                Object obj2 = arrayList2.get(i2);
-                if (obj != null && obj.getClass() != obj2.getClass()) {
-                    return;
-                }
-                if (x88Var2 != null) {
-                    float f5 = x88Var2.b;
-                    f2 = (f - f5) / (x88Var.b - f5);
-                } else {
-                    f2 = 1.0f;
-                }
-                if (obj2 instanceof z88) {
-                    z88 z88Var = (z88) obj2;
-                    z88 z88Var2 = (z88) obj;
-                    Path path = this.a;
-                    if (z88Var2 != null) {
-                        float f6 = z88Var2.a;
-                        float O = am.O(((z88Var.a - f6) * f2) + f6);
-                        float f7 = z88Var2.b;
-                        path.moveTo(O, am.O(((z88Var.b - f7) * f2) + f7));
-                    } else {
-                        path.moveTo(am.O(z88Var.a), am.O(z88Var.b));
-                    }
-                } else if (obj2 instanceof y88) {
-                    y88 y88Var = (y88) obj2;
-                    y88 y88Var2 = (y88) obj;
-                    Path path2 = this.a;
-                    if (y88Var2 != null) {
-                        float f8 = y88Var2.a;
-                        float O2 = am.O(((y88Var.a - f8) * f2) + f8);
-                        float f9 = y88Var2.b;
-                        path2.lineTo(O2, am.O(((y88Var.b - f9) * f2) + f9));
-                    } else {
-                        path2.lineTo(am.O(y88Var.a), am.O(y88Var.b));
-                    }
-                } else if (obj2 instanceof w88) {
-                    w88 w88Var = (w88) obj2;
-                    w88 w88Var2 = (w88) obj;
-                    Path path3 = this.a;
-                    if (w88Var2 != null) {
-                        float f10 = w88Var2.c;
-                        float O3 = am.O(((w88Var.c - f10) * f2) + f10);
-                        float f11 = w88Var2.d;
-                        float O4 = am.O(((w88Var.d - f11) * f2) + f11);
-                        float f12 = w88Var2.e;
-                        float O5 = am.O(((w88Var.e - f12) * f2) + f12);
-                        float f13 = w88Var2.f;
-                        float O6 = am.O(((w88Var.f - f13) * f2) + f13);
-                        float f14 = w88Var2.a;
-                        float O7 = am.O(((w88Var.a - f14) * f2) + f14);
-                        float f15 = w88Var2.b;
-                        path3.cubicTo(O3, O4, O5, O6, O7, am.O(((w88Var.b - f15) * f2) + f15));
-                    } else {
-                        path3.cubicTo(am.O(w88Var.c), am.O(w88Var.d), am.O(w88Var.e), am.O(w88Var.f), am.O(w88Var.a), am.O(w88Var.b));
-                    }
-                }
-            }
-            this.a.close();
-        }
-        canvas.drawPath(this.a, paint);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,92 +1,30 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.UUID;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class z5f {
-    public static byte[] a(UUID uuid, UUID[] uuidArr, byte[] bArr) {
-        int length = (bArr != null ? bArr.length : 0) + 32;
-        if (uuidArr != null) {
-            length += (uuidArr.length << 4) + 4;
-        }
-        ByteBuffer allocate = ByteBuffer.allocate(length);
-        allocate.putInt(length);
-        allocate.putInt(1886614376);
-        allocate.putInt(uuidArr != null ? 16777216 : 0);
-        allocate.putLong(uuid.getMostSignificantBits());
-        allocate.putLong(uuid.getLeastSignificantBits());
-        if (uuidArr != null) {
-            allocate.putInt(uuidArr.length);
-            for (UUID uuid2 : uuidArr) {
-                allocate.putLong(uuid2.getMostSignificantBits());
-                allocate.putLong(uuid2.getLeastSignificantBits());
-            }
-        }
-        if (bArr == null || bArr.length == 0) {
-            allocate.putInt(0);
-        } else {
-            allocate.putInt(bArr.length);
-            allocate.put(bArr);
-        }
-        return allocate.array();
+public final class z5f {
+    public final p5f a;
+    public final Integer b;
+
+    public /* synthetic */ z5f(jgc jgcVar) {
+        this.a = (p5f) jgcVar.b;
+        this.b = (Integer) jgcVar.c;
     }
 
-    public static t59 b(byte[] bArr) {
-        UUID[] uuidArr;
-        o58 o58Var = new o58(bArr);
-        if (o58Var.c < 32) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        o58Var.N(0);
-        int a = o58Var.a();
-        int m = o58Var.m();
-        if (m != a) {
-            hod.f("PsshAtomUtil", "Advertised atom size (" + m + ") does not match buffer size: " + a);
-            return null;
+        if (!(obj instanceof z5f)) {
+            return false;
         }
-        int m2 = o58Var.m();
-        if (m2 != 1886614376) {
-            j10.p(m2, "Atom type is not pssh: ", "PsshAtomUtil");
-            return null;
-        }
-        int e = i01.e(o58Var.m());
-        if (e > 1) {
-            j10.p(e, "Unsupported pssh version: ", "PsshAtomUtil");
-            return null;
-        }
-        UUID uuid = new UUID(o58Var.u(), o58Var.u());
-        if (e == 1) {
-            int E = o58Var.E();
-            uuidArr = new UUID[E];
-            for (int i = 0; i < E; i++) {
-                uuidArr[i] = new UUID(o58Var.u(), o58Var.u());
-            }
-        } else {
-            uuidArr = null;
-        }
-        int E2 = o58Var.E();
-        int a2 = o58Var.a();
-        if (E2 == a2) {
-            byte[] bArr2 = new byte[E2];
-            o58Var.k(0, E2, bArr2);
-            return new t59(uuid, e, bArr2, uuidArr);
-        }
-        hod.f("PsshAtomUtil", "Atom data size (" + E2 + ") does not match the bytes left: " + a2);
-        return null;
+        z5f z5fVar = (z5f) obj;
+        return x5f.a(this.a, z5fVar.a) && x5f.a(this.b, z5fVar.b) && x5f.a(null, null) && x5f.a(null, null);
     }
 
-    public static byte[] c(UUID uuid, byte[] bArr) {
-        t59 b = b(bArr);
-        if (b == null) {
-            return null;
-        }
-        UUID uuid2 = (UUID) b.c;
-        if (uuid.equals(uuid2)) {
-            return b.b;
-        }
-        hod.f("PsshAtomUtil", "UUID mismatch. Expected: " + uuid + ", got: " + uuid2 + ".");
-        return null;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

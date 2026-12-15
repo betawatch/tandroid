@@ -1,169 +1,121 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class zo2 extends Drawable implements Drawable.Callback {
-    public Drawable a;
-    public final Drawable b;
-    public final int c;
-    public final int d;
-    public int e;
-    public int f;
-    public int h;
-    public int n;
-    public boolean r;
-    public int s;
-    public int w;
-    public boolean x;
-    public float y;
+public final class zo2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public byte c;
+    public int d;
+    public final /* synthetic */ fp2 e;
 
-    public zo2(Drawable drawable, Drawable drawable2, int i, int i2) {
-        this.a = drawable;
-        this.b = drawable2;
-        this.c = i;
-        this.d = i2;
-        if (drawable2 != null) {
-            drawable2.setCallback(this);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zo2(fp2 fp2Var, Context context) {
+        super(context);
+        this.e = fp2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(this.y, 0.0f);
-        if (this.r) {
-            Rect bounds = getBounds();
-            setBounds(bounds.centerX() - (getIntrinsicWidth() / 2), bounds.centerY() - (getIntrinsicHeight() / 2), (getIntrinsicWidth() / 2) + bounds.centerX(), (getIntrinsicHeight() / 2) + bounds.centerY());
-        }
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            drawable.setBounds(getBounds());
-            this.a.draw(canvas);
-        }
-        Drawable drawable2 = this.b;
-        if (drawable2 != null) {
-            boolean z = this.x;
-            int i = this.d;
-            int i2 = this.c;
-            if (z) {
-                Rect bounds2 = getBounds();
-                if (i2 != 0) {
-                    drawable2.setBounds(bounds2.left + i2, bounds2.top + i, bounds2.right - i2, bounds2.bottom - i);
-                } else {
-                    drawable2.setBounds(bounds2);
-                }
-            } else if (this.e != 0) {
-                int centerX = (getBounds().centerX() - (this.e / 2)) + i2 + this.s;
-                int centerY = getBounds().centerY();
-                int i3 = this.f;
-                int i4 = (centerY - (i3 / 2)) + i + this.w;
-                drawable2.setBounds(centerX, i4, this.e + centerX, i3 + i4);
+    public final void a() {
+        int argb;
+        int argb2;
+        byte b = this.c;
+        fp2 fp2Var = this.e;
+        if (b != 1) {
+            int i = fp2Var.l1;
+            if (b != 2) {
+                argb = Color.argb(ov7.d4, 0, Color.green(i), Color.blue(fp2Var.l1));
+                argb2 = Color.argb(ov7.d4, ov7.d4, Color.green(fp2Var.l1), Color.blue(fp2Var.l1));
             } else {
-                int centerX2 = (getBounds().centerX() - (drawable2.getIntrinsicWidth() / 2)) + i2;
-                int centerY2 = (getBounds().centerY() - (drawable2.getIntrinsicHeight() / 2)) + i;
-                drawable2.setBounds(centerX2, centerY2, drawable2.getIntrinsicWidth() + centerX2, drawable2.getIntrinsicHeight() + centerY2);
+                argb = Color.argb(ov7.d4, Color.red(i), Color.green(fp2Var.l1), 0);
+                argb2 = Color.argb(ov7.d4, Color.red(fp2Var.l1), Color.green(fp2Var.l1), ov7.d4);
             }
-            drawable2.draw(canvas);
+        } else {
+            argb = Color.argb(ov7.d4, Color.red(fp2Var.l1), 0, Color.blue(fp2Var.l1));
+            argb2 = Color.argb(ov7.d4, Color.red(fp2Var.l1), ov7.d4, Color.blue(fp2Var.l1));
         }
-        canvas.restore();
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{argb, argb2}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final Drawable.ConstantState getConstantState() {
-        return this.b.getConstantState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        int i = this.n;
-        return i != 0 ? i : this.a.getIntrinsicHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        int i = this.h;
-        return i != 0 ? i : this.a.getIntrinsicWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumHeight() {
-        int i = this.n;
-        return i != 0 ? i : this.a.getMinimumHeight();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getMinimumWidth() {
-        int i = this.h;
-        return i != 0 ? i : this.a.getMinimumWidth();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return this.b.getOpacity();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int[] getState() {
-        return this.b.getState();
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void invalidateDrawable(Drawable drawable) {
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean isStateful() {
-        return this.b.isStateful();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void jumpToCurrentState() {
-        this.b.jumpToCurrentState();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean onStateChange(int[] iArr) {
-        return true;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
-        scheduleSelf(runnable, j);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.b.setAlpha(i);
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean setState(int[] iArr) {
-        this.b.setState(iArr);
-        return true;
-    }
-
-    @Override // android.graphics.drawable.Drawable.Callback
-    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
-        unscheduleSelf(runnable);
-    }
-
-    public zo2(Drawable drawable, Drawable drawable2) {
-        this.a = drawable;
-        this.b = drawable2;
-        if (drawable2 != null) {
-            drawable2.setCallback(this);
+    public final void b(float f) {
+        int argb;
+        float M = bm.M(6.0f);
+        float a = c4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        byte b = this.c;
+        fp2 fp2Var = this.e;
+        if (b != 1) {
+            int i = fp2Var.l1;
+            argb = b != 2 ? Color.argb(ov7.d4, (int) (a * 255.0f), Color.green(i), Color.blue(fp2Var.l1)) : Color.argb(ov7.d4, Color.red(i), Color.green(fp2Var.l1), (int) (a * 255.0f));
+        } else {
+            argb = Color.argb(ov7.d4, Color.red(fp2Var.l1), (int) (a * 255.0f), Color.blue(fp2Var.l1));
         }
+        fp2Var.z0(hp2.o(argb, Color.alpha(fp2Var.l1)), 4);
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int green;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = bm.M(6.0f);
+        RectF rectF = bm.P;
+        rectF.set(M, height - M, getWidth() - M, height + M);
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
+        byte b = this.c;
+        fp2 fp2Var = this.e;
+        if (b != 1) {
+            int i = fp2Var.l1;
+            green = b != 2 ? Color.red(i) : Color.blue(i);
+        } else {
+            green = Color.green(fp2Var.l1);
+        }
+        float f = green / 255.0f;
+        float M2 = bm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * f) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        o38.H1(max, height, strokeWidth, this.d, canvas);
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked == 1) {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+            }
+            return true;
+        }
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

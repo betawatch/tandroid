@@ -1,39 +1,96 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class ns5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ps5 b;
-    public final /* synthetic */ Boolean c;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import java.io.Closeable;
+import java.io.InputStream;
+import java.net.URL;
+import java.net.URLConnection;
+import java.util.ArrayDeque;
+import java.util.concurrent.Future;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-    public /* synthetic */ ns5(ps5 ps5Var, Boolean bool, byte b) {
-        this.a = b;
-        this.b = ps5Var;
-        this.c = bool;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ns5 implements Closeable {
+    public final URL a;
+    public volatile Future b;
+    public Task c;
+
+    public ns5(URL url) {
+        this.a = url;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        ps5 ps5Var = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                ps5Var.h.u.remove(ps5Var.a.e);
-                am.f3(new ns5(ps5Var, bool, b2));
-                break;
-            default:
-                boolean booleanValue = bool.booleanValue();
-                is5 is5Var = ps5Var.a;
-                if (!booleanValue) {
-                    ru7.f(is5Var.o).k(ru7.b2, is5Var.e, 2);
-                    break;
-                } else {
-                    ru7.f(is5Var.o).k(ru7.a2, is5Var.e, is5Var.p);
-                    break;
-                }
+    public final Bitmap a() {
+        byte[] a;
+        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
+        URL url = this.a;
+        if (isLoggable) {
+            Log.i("FirebaseMessaging", "Starting download of: " + url);
         }
+        URLConnection openConnection = url.openConnection();
+        if (openConnection.getContentLength() > 1048576) {
+            tu3.d("Content-Length exceeds max size of 1048576");
+            return null;
+        }
+        InputStream inputStream = openConnection.getInputStream();
+        try {
+            u61 u61Var = new u61(inputStream);
+            ArrayDeque arrayDeque = new ArrayDeque(20);
+            int i = 128;
+            int i2 = 0;
+            loop0: while (true) {
+                if (i2 < 2147483639) {
+                    int min = Math.min(i, 2147483639 - i2);
+                    byte[] bArr = new byte[min];
+                    arrayDeque.add(bArr);
+                    int i3 = 0;
+                    while (i3 < min) {
+                        int read = u61Var.read(bArr, i3, min - i3);
+                        if (read == -1) {
+                            a = p5e.a(arrayDeque, i2);
+                            break loop0;
+                        }
+                        i3 += read;
+                        i2 += read;
+                    }
+                    long j = i * (i < 4096 ? 4 : 2);
+                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
+                } else {
+                    if (u61Var.read() != -1) {
+                        throw new OutOfMemoryError("input is too large to fit in a byte array");
+                    }
+                    a = p5e.a(arrayDeque, 2147483639);
+                }
+            }
+            if (inputStream != null) {
+                inputStream.close();
+            }
+            if (Log.isLoggable("FirebaseMessaging", 2)) {
+                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
+            }
+            if (a.length > 1048576) {
+                tu3.d("Image exceeds max size of 1048576");
+                return null;
+            }
+            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
+            if (decodeByteArray == null) {
+                vg.f(url, "Failed to decode image: ");
+                return null;
+            }
+            if (Log.isLoggable("FirebaseMessaging", 3)) {
+                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
+            }
+            return decodeByteArray;
+        } finally {
+        }
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        this.b.cancel(true);
     }
 }

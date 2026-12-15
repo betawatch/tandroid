@@ -1,23 +1,44 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class hq6 extends c4 {
-    public static final Parcelable.Creator<hq6> CREATOR = new fce(22);
-    public final String a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hq6 implements qf9, vd {
+    public final /* synthetic */ tq6 a;
 
-    public hq6(String str) {
-        f5f.i(str, "json must not be null");
-        this.a = str;
+    public /* synthetic */ hq6(tq6 tq6Var) {
+        this.a = tq6Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.s(parcel, r);
+    @Override // qf9
+    public final boolean c(int i, View view) {
+        tq6 tq6Var = this.a;
+        if ((i < tq6Var.E || i >= tq6Var.F) && (i < tq6Var.I || i >= tq6Var.J)) {
+            return false;
+        }
+        ((qq6) view).y.callOnClick();
+        try {
+            view.performHapticFeedback(0, 2);
+            return true;
+        } catch (Exception unused) {
+            return true;
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
+        tq6 tq6Var = this.a;
+        tL_messages_deleteRevokedExportedChatInvites.peer = tq6Var.getMessagesController().j1(-tq6Var.n);
+        long j = tq6Var.f;
+        if (j == tq6Var.getUserConfig().e()) {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = tq6Var.getMessagesController().q1(tq6Var.getUserConfig().f());
+        } else {
+            tL_messages_deleteRevokedExportedChatInvites.admin_id = tq6Var.getMessagesController().o1(j);
+        }
+        tq6Var.d0 = true;
+        tq6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new eq6(tq6Var, (byte) 0));
     }
 }

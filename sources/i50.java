@@ -1,20 +1,10 @@
 // default package
 
-import android.media.AudioTimestamp;
-import android.media.AudioTrack;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class i50 {
-    public final AudioTrack a;
-    public final AudioTimestamp b = new AudioTimestamp();
-    public long c;
-    public long d;
-    public long e;
-    public boolean f;
-    public long g;
-
-    public i50(AudioTrack audioTrack) {
-        this.a = audioTrack;
-    }
+public final class i50 extends x43 {
+    public static final int[] e = {5512, 11025, 22050, 44100};
+    public boolean b;
+    public boolean c;
+    public int d;
 }

@@ -1,41 +1,33 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tnd extends c4 {
-    public static final Parcelable.Creator<tnd> CREATOR = new bnd(6);
-    public final end a;
-    public final end b;
+public final class tnd extends ur2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wr2 h;
 
-    public tnd(end endVar, end endVar2) {
-        this.a = endVar;
-        this.b = endVar2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tnd(wr2 wr2Var, byte b) {
+        super(wr2Var, (char) 0);
+        this.f = b;
+        this.h = wr2Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // ur2
+    public final Object b(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                Object[] objArr = wr2Var.d;
+                objArr.getClass();
+                return objArr[i];
+            case 1:
+                return new sod(wr2Var, i);
+            default:
+                Object[] objArr2 = wr2Var.e;
+                objArr2.getClass();
+                return objArr2[i];
         }
-        if (!(obj instanceof tnd)) {
-            return false;
-        }
-        tnd tndVar = (tnd) obj;
-        return af1.d(this.a, tndVar.a) && af1.d(this.b, tndVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.k(parcel, 2, this.a, i);
-        i7f.k(parcel, 3, this.b, i);
-        i7f.s(parcel, r);
     }
 }

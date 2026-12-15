@@ -1,23 +1,43 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class n6a {
-    public final mw9 a;
-    public final ArrayList b = new ArrayList(50);
-    public final ArrayList c = new ArrayList(50);
-    public final Paint d;
-    public RectF e;
-    public long f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class n6a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p6a b;
+    public final /* synthetic */ ArrayList c;
 
-    public n6a(mw9 mw9Var) {
-        Paint paint = new Paint(1);
-        this.d = paint;
-        this.a = mw9Var;
-        paint.setStrokeWidth(am.M(1.33f));
+    public /* synthetic */ n6a(p6a p6aVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = p6aVar;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        p6a p6aVar = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    xa7 xa7Var = new xa7(p6aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
+                    xa7Var.C0 = true;
+                    p6aVar.getSendMessagesHelper().j0(0L, xa7Var, true);
+                }
+                break;
+            default:
+                p6aVar.getClass();
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    xa7 xa7Var2 = (xa7) p6aVar.getMessagesController().V.f(((Long) arrayList.get(i2)).longValue());
+                    if (xa7Var2 != null) {
+                        xa7Var2.Z = true;
+                    }
+                }
+                break;
+        }
     }
 }

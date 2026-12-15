@@ -1,26 +1,22 @@
 // default package
 
-import android.media.AudioTrack;
-import android.media.AudioTrack$StreamEventCallback;
+import android.os.Handler;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class q50 extends AudioTrack$StreamEventCallback {
-    public final /* synthetic */ r50 a;
+public final /* synthetic */ class q50 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Handler b;
 
-    public q50(r50 r50Var) {
-        this.a = r50Var;
+    public /* synthetic */ q50(Handler handler, byte b) {
+        this.a = b;
+        this.b = handler;
     }
 
-    public final void onDataRequest(AudioTrack audioTrack, int i) {
-        this.a.c.i.e(-1, new f10((byte) 4));
-    }
-
-    public final void onPresentationEnded(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new f10((byte) 5));
-    }
-
-    public final void onTearDown(AudioTrack audioTrack) {
-        this.a.c.i.e(-1, new f10((byte) 4));
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        this.b.post(runnable);
     }
 }

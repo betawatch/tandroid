@@ -1,126 +1,34 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.c;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class qvc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uvc b;
+    public final /* synthetic */ TLObject b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ Runnable e;
 
-    public /* synthetic */ qvc(uvc uvcVar, byte b) {
+    public /* synthetic */ qvc(TLObject tLObject, ArrayList arrayList, ArrayList arrayList2, Runnable runnable, byte b) {
         this.a = b;
-        this.b = uvcVar;
+        this.b = tLObject;
+        this.c = arrayList;
+        this.d = arrayList2;
+        this.e = runnable;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        uvc uvcVar;
-        byte b = this.a;
-        uvc uvcVar2 = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if (!uvcVar2.R && uvcVar2.W <= 0.0f && (uvcVar = ((dwc) uvcVar2.a.e).L) != null) {
-                    am.E2(uvcVar);
-                    break;
-                }
+                VoIPService.lambda$startConferenceGroupCall$51(this.b, this.c, this.d, this.e);
                 break;
             default:
-                if (uvcVar2.f0 == 0) {
-                    uvcVar2.f0 = -1;
-                    uvcVar2.invalidate();
-                    byte b2 = 3;
-                    try {
-                        uvcVar2.performHapticFeedback(3, 2);
-                    } catch (Exception unused) {
-                    }
-                    dwc dwcVar = (dwc) uvcVar2.a.e;
-                    String trim = dwcVar.n.trim();
-                    if (!trim.isEmpty() && dwcVar.c == 4) {
-                        c cVar = dwcVar.b;
-                        vvc vvcVar = new vvc(dwcVar, b2);
-                        uvc uvcVar3 = dwcVar.L;
-                        ChatActivityEnterView chatActivityEnterView = cVar.a;
-                        int i = ChatActivityEnterView.W7;
-                        ewb ewbVar = chatActivityEnterView.K4;
-                        hw1 hw1Var = chatActivityEnterView.E3;
-                        jy1 jy1Var = chatActivityEnterView.K0;
-                        if (jy1Var != null && jy1Var.getWidth() > 0) {
-                            dc7 dc7Var = chatActivityEnterView.M0;
-                            if (dc7Var != null) {
-                                dc7Var.f(false);
-                            }
-                            am.r(chatActivityEnterView.o6);
-                            fz1 fz1Var = new fz1(chatActivityEnterView, chatActivityEnterView.getContext(), ewbVar, uvcVar3);
-                            chatActivityEnterView.M0 = fz1Var;
-                            fz1Var.setOnDismissListener(new hx1(chatActivityEnterView, (byte) 0));
-                            ny nyVar = uvcVar3 != null ? new ny(uvcVar3) : null;
-                            boolean[] zArr = new boolean[1];
-                            if (nyVar != null) {
-                                dc7 dc7Var2 = chatActivityEnterView.M0;
-                                hl4 hl4Var = new hl4();
-                                hl4Var.c = zArr;
-                                hl4Var.d = nyVar;
-                                hl4Var.b = new float[4];
-                                dc7Var2.m0 = hl4Var;
-                                dc7Var2.n0 = nyVar;
-                            }
-                            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-                            tL_message.out = true;
-                            tL_message.peer_id = li7.s1(chatActivityEnterView.R).y1(chatActivityEnterView.F3);
-                            tL_message.from_id = li7.s1(chatActivityEnterView.R).y1(djc.h(chatActivityEnterView.R).e());
-                            CharSequence[] charSequenceArr = {new SpannableStringBuilder(trim)};
-                            ca7.d(charSequenceArr[0], true);
-                            tL_message.entities.addAll(rx6.d0(chatActivityEnterView.R).Y(charSequenceArr, true, true));
-                            tL_message.message = charSequenceArr[0].toString();
-                            ca7 ca7Var = chatActivityEnterView.I3;
-                            if (ca7Var != null && !ca7Var.p) {
-                                TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
-                                ca7 ca7Var2 = chatActivityEnterView.J3;
-                                if (ca7Var2 != null) {
-                                    tL_messageReplyHeader.flags |= 2;
-                                    tL_messageReplyHeader.reply_to_top_id = ca7Var2.f1();
-                                }
-                                tL_messageReplyHeader.flags |= 16;
-                                tL_messageReplyHeader.reply_to_msg_id = chatActivityEnterView.I3.f1();
-                                tL_message.reply_to = tL_messageReplyHeader;
-                            }
-                            ca7 ca7Var3 = new ca7(chatActivityEnterView.R, tL_message, false, false);
-                            ca7 ca7Var4 = chatActivityEnterView.I3;
-                            if (ca7Var4 != null && !ca7Var4.p) {
-                                ca7Var3.C = ca7Var4;
-                            }
-                            ca7Var3.B0 = true;
-                            ca7Var3.W2 = Boolean.TRUE;
-                            ca7Var3.D = 0;
-                            ca7Var3.n0(null);
-                            ca7Var3.w1 = true;
-                            chatActivityEnterView.M0.r(ah4.t(ca7Var3));
-                            ix1 ix1Var = new ix1(chatActivityEnterView, zArr, vvcVar, trim, (byte) 0);
-                            chatActivityEnterView.M0.s(jy1Var, true, new u81(ix1Var, (byte) 11));
-                            if (chatActivityEnterView.F3 >= 0) {
-                                chatActivityEnterView.M0.a(hw1Var);
-                                chatActivityEnterView.M0.p(chatActivityEnterView.n7);
-                            }
-                            uz5 I = uz5.I(chatActivityEnterView, ewbVar, jy1Var);
-                            boolean z = hw1Var != null && rjc.D(hw1Var.i());
-                            if (hw1Var != null && hw1Var.N4()) {
-                                I.b(R.drawable.msg_calendar2, jh6.M0(z ? 2131745164 : 2131745515, null), new ek1(chatActivityEnterView, ix1Var, (byte) 27), false);
-                            }
-                            if (!z && (chatActivityEnterView.H0 <= 0 || chatActivityEnterView.c())) {
-                                I.b(R.drawable.input_notify_off, jh6.M0(2131745233, null), new jp1(ix1Var, (byte) 13), false);
-                            }
-                            I.b0();
-                            chatActivityEnterView.M0.q(I);
-                            chatActivityEnterView.M0.show();
-                            break;
-                        }
-                    }
-                }
+                VoIPService.lambda$startConferenceGroupCall$43(this.b, this.c, this.d, this.e);
                 break;
         }
     }

@@ -1,30 +1,27 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Message;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class qqb {
-    public static final qqb a;
-    public static final qqb b;
-    public static final qqb c;
-    public static final /* synthetic */ qqb[] d;
+    public Message a;
 
-    static {
-        qqb qqbVar = new qqb("LEFT", 0);
-        a = qqbVar;
-        qqb qqbVar2 = new qqb("CENTER", 1);
-        b = qqbVar2;
-        qqb qqbVar3 = new qqb("RIGHT", 2);
-        c = qqbVar3;
-        d = new qqb[]{qqbVar, qqbVar2, qqbVar3};
+    public final void a() {
+        this.a = null;
+        ArrayList arrayList = rqb.b;
+        synchronized (arrayList) {
+            if (arrayList.size() < 50) {
+                arrayList.add(this);
+            }
+        }
     }
 
-    public static qqb valueOf(String str) {
-        return (qqb) Enum.valueOf(qqb.class, str);
-    }
-
-    public static qqb[] values() {
-        return (qqb[]) d.clone();
+    public final void b() {
+        Message message = this.a;
+        message.getClass();
+        message.sendToTarget();
+        a();
     }
 }

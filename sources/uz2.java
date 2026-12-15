@@ -1,23 +1,31 @@
 // default package
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.ServiceConfigurationError;
+import androidx.car.app.messaging.model.ConversationItem;
+import androidx.car.app.model.CarIcon;
+import androidx.car.app.model.CarText;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class uz2 {
-    public static final Collection a;
+public final class uz2 {
+    public final String a;
+    public final CarText b;
+    public final of8 c;
+    public final CarIcon d;
+    public final boolean e;
+    public List f;
+    public final tz2 g;
+    public final ArrayList h;
 
-    static {
-        try {
-            byte b = 1;
-            Iterator it = Arrays.asList(new xk()).iterator();
-            it.getClass();
-            a = cga.a(new pv2(new dga(it, b)));
-        } catch (Throwable th) {
-            throw new ServiceConfigurationError(th.getMessage(), th);
-        }
+    public uz2(ConversationItem conversationItem) {
+        this.a = conversationItem.getId();
+        this.b = conversationItem.getTitle();
+        this.c = conversationItem.getSelf();
+        this.d = conversationItem.getIcon();
+        this.e = conversationItem.isGroupConversation();
+        this.g = conversationItem.getConversationCallbackDelegate();
+        this.f = conversationItem.getMessages();
+        this.h = new ArrayList(conversationItem.getActions());
     }
 }

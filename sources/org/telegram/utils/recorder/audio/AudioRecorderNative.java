@@ -4,7 +4,7 @@ import java.io.File;
 import java.nio.ByteBuffer;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 final class AudioRecorderNative {
     public long a;
@@ -57,7 +57,7 @@ final class AudioRecorderNative {
         if (!this.b.get()) {
             return nFlush(this.a);
         }
-        xpb.d("Native audio recorder is already released");
+        irb.b("Native audio recorder is already released");
         return 0L;
     }
 
@@ -83,7 +83,7 @@ final class AudioRecorderNative {
         if (!this.b.get()) {
             return nWriteFrame(this.a, byteBuffer, i);
         }
-        xpb.d("Native audio recorder is already released");
+        irb.b("Native audio recorder is already released");
         return 0;
     }
 }

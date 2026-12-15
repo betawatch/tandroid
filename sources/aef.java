@@ -1,24 +1,21 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Build;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class aef {
-    public static final void a(StringBuilder sb, Iterator it, zpd zpdVar) {
-        if (it.hasNext()) {
-            Map.Entry entry = (Map.Entry) it.next();
-            sb.append(zpd.a(entry.getKey()));
-            sb.append(" : ");
-            sb.append(zpd.a(entry.getValue()));
-            while (it.hasNext()) {
-                sb.append(",\n  ");
-                Map.Entry entry2 = (Map.Entry) it.next();
-                sb.append(zpd.a(entry2.getKey()));
-                sb.append(" : ");
-                sb.append(zpd.a(entry2.getValue()));
-            }
+    public static void a(Window window) {
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 35) {
+            tta.u(window);
+        } else if (i >= 30) {
+            tta.t(window);
+        } else {
+            View decorView = window.getDecorView();
+            decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | 1792);
         }
     }
 }

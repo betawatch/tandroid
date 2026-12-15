@@ -1,77 +1,80 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.text.TextUtils;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kjd extends h55 {
-    public final Context F;
-    public final byte G;
-    public final String H;
-    public final boolean I;
-    public final boolean J;
+public final class kjd extends ujc implements ListIterator {
+    public final int b;
+    public int c;
+    public final njd d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public kjd(int i, qg4 qg4Var, n55 n55Var, o55 o55Var, Context context, Looper looper) {
-        super(4, qg4Var, n55Var, o55Var, context, looper);
-        this.F = context;
-        this.G = i;
-        this.H = null;
-        this.I = true;
-        this.J = true;
-    }
-
-    public final Bundle B() {
-        String packageName = this.F.getPackageName();
-        Bundle bundle = new Bundle();
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_ENVIRONMENT", this.G);
-        bundle.putBoolean("com.google.android.gms.wallet.EXTRA_USING_ANDROID_PAY_BRAND", this.J);
-        bundle.putString("androidPackageName", packageName);
-        String str = this.H;
-        if (!TextUtils.isEmpty(str)) {
-            bundle.putParcelable("com.google.android.gms.wallet.EXTRA_BUYER_ACCOUNT", new Account(str, "com.google"));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kjd(njd njdVar, int i) {
+        super((byte) 2);
+        int size = njdVar.size();
+        if (i < 0 || i > size) {
+            tu3.g(tef.c(i, size, "index"));
+            throw null;
         }
-        bundle.putInt("com.google.android.gms.wallet.EXTRA_THEME", this.I ? 1 : 0);
-        return bundle;
+        this.b = size;
+        this.c = i;
+        this.d = njdVar;
     }
 
-    @Override // rh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            e95.p();
             return null;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wallet.internal.IOwService");
-        return queryLocalInterface instanceof jqf ? (jqf) queryLocalInterface : new jqf(iBinder);
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
     }
 
-    @Override // rh0
-    public final hb4[] f() {
-        return byd.b;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
     }
 
-    @Override // rh0
-    public final int i() {
-        return 12600000;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            e95.p();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
     }
 
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.wallet.internal.IOwService";
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
     }
 
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.wallet.service.BIND";
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

@@ -1,34 +1,38 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f38 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m48 b;
+public final class f38 extends TextView {
+    public final /* synthetic */ g38 a;
 
-    public /* synthetic */ f38(m48 m48Var, byte b) {
-        this.a = b;
-        this.b = m48Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f38(g38 g38Var, Context context, int i) {
+        super(context);
+        this.a = g38Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        m48 m48Var = this.b;
-        switch (b) {
-            case 0:
-                m48Var.T1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                m48Var.T1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                m48Var.B1 = floatValue;
-                m48Var.z1.setTransitionProgress(floatValue);
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        g38 g38Var = this.a;
+        if (g38Var.e.getAdapter() instanceof g44) {
+            ((g44) g38Var.e.getAdapter()).getClass();
         }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void setSelected(boolean z) {
+        super.setSelected(z);
+        Drawable background = getBackground();
+        g38 g38Var = this.a;
+        if (background != null) {
+            vxb.F1(background, g38Var.b(z ? 0.1f : 0.05f), true);
+        }
+        setTextColor(g38Var.b(z ? 0.8f : 0.6f));
     }
 }

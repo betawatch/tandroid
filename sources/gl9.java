@@ -1,39 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class gl9 extends b4 {
-    public final boolean m(pd6 pd6Var) {
-        v3 v3Var;
-        Object obj = this.a;
-        if (obj == null) {
-            if (pd6Var.isDone()) {
-                if (b4.f.b(this, null, b4.h(pd6Var))) {
-                    b4.e(this);
-                    return true;
-                }
-                return false;
-            }
-            y3 y3Var = new y3(this, pd6Var);
-            if (b4.f.b(this, null, y3Var)) {
-                try {
-                    pd6Var.b(y3Var, xq3.a);
-                    return true;
-                } catch (Throwable th) {
-                    try {
-                        v3Var = new v3(th);
-                    } catch (Throwable unused) {
-                        v3Var = v3.b;
-                    }
-                    b4.f.b(this, y3Var, v3Var);
-                    return true;
-                }
-            }
-            obj = this.a;
+import android.os.Bundle;
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class gl9 extends gw1 {
+    public boolean Yd;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique Zd;
+    public final /* synthetic */ long ae;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gl9(Bundle bundle, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j) {
+        super(bundle);
+        this.Zd = tL_starGiftUnique;
+        this.ae = j;
+        this.Yd = false;
+    }
+
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        if (this.Yd) {
+            return;
         }
-        if (obj instanceof u3) {
-            pd6Var.cancel(((u3) obj).a);
+        this.Yd = true;
+        e41 O = m41.b0(this).O(this.Zd.getDocument(), fi6.M0(2131752860, null), fi6.a0(null, null, 2131752861, ri3.r(this.currentAccount, this.ae)));
+        O.s = false;
+        O.j();
+        on4 on4Var = this.L9;
+        if (on4Var != null) {
+            on4Var.c(true);
         }
-        return false;
     }
 }

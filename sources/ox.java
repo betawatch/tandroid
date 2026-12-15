@@ -1,460 +1,288 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Dialog;
-import android.graphics.Bitmap;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
 import android.view.View;
-import android.widget.FrameLayout;
 import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.b;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.m;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ox implements jh0, mz0 {
-    public ValueAnimator E;
-    public ValueAnimator F;
-    public boolean G;
-    public boolean H;
-    public boolean I;
-    public float J;
-    public boolean K;
-    public final /* synthetic */ o L;
-    public final po a = new po((int[]) null);
-    public e b;
-    public final nx c;
-    public View d;
-    public bz0 e;
-    public boolean f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public id8 w;
-    public float x;
-    public float y;
+public final class ox extends jwa implements nz0 {
+    public final Paint U;
+    public final Paint V;
+    public final Paint W;
+    public final Paint a0;
+    public final gn b0;
+    public boolean c0;
+    private final Path d0;
+    public final RectF e0;
+    public final RectF f0;
+    private Path g0;
+    public boolean h0;
+    public final /* synthetic */ px i0;
 
-    public ox(o oVar, e eVar) {
-        this.L = oVar;
-        this.b = eVar;
-        eVar.getResourceProvider();
-        nx nxVar = new nx(this, eVar.getContext());
-        this.c = nxVar;
-        new f36(nxVar, true, new rg2(this, (byte) 4));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ox(px pxVar, Context context) {
+        super(context, null);
+        this.i0 = pxVar;
+        this.U = new Paint(1);
+        this.V = new Paint(1);
+        this.W = new Paint(1);
+        this.a0 = new Paint(1);
+        new Paint(1);
+        this.b0 = new gn(this, 0L, 420L, f73.h);
+        this.d0 = new Path();
+        this.e0 = new RectF();
+        this.f0 = new RectF();
+        this.g0 = new Path();
     }
 
-    public final void A() {
-        View view = this.d;
-        if (view == null) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r20v0 */
+    /* JADX WARN: Type inference failed for: r20v1 */
+    /* JADX WARN: Type inference failed for: r20v3 */
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z;
+        int i;
+        float f;
+        px pxVar = this.i0;
+        o oVar = pxVar.L;
+        if (this.c0) {
             return;
         }
-        view.setTranslationY(Math.max(1.0f - this.x, this.n ? 0.0f : this.y) * w());
-        this.c.invalidate();
-    }
-
-    @Override // jh0, mz0
-    public final void a(boolean z) {
-        if (this.h) {
-            return;
+        float min = Math.min(pxVar.x, 1.0f - pxVar.y);
+        Paint paint = this.U;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) ((1.0f - pxVar.J) * 96.0f * min));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        int y = pxVar.y() - bm.M(20.0f);
+        boolean z2 = y < a.getCurrentActionBarHeight() + bm.m && min > 0.95f;
+        if (pxVar.G != z2) {
+            pxVar.G = z2;
+            pxVar.u();
         }
-        this.h = true;
-        this.n = z;
-        if (z) {
-            LaunchActivity.I1.x0.b(this);
+        float d = this.b0.d(z2);
+        if (pxVar.H != (d >= 0.999f)) {
+            pxVar.H = d >= 0.999f;
+            pxVar.r();
+        }
+        int X1 = bm.X1(Utilities.l(d), y, 0);
+        float max = Math.max(1.0f - pxVar.x, pxVar.y) * pxVar.w();
+        canvas.save();
+        canvas.translate(getWidth() * pxVar.J, max);
+        float f2 = X1;
+        float width = getWidth();
+        float M = bm.M(16.0f) + getHeight();
+        RectF rectF = this.e0;
+        rectF.set(0.0f, f2, width, M);
+        float f3 = 1.0f - d;
+        float M2 = bm.M(24.0f) * f3;
+        if (d < 1.0f) {
+            Paint paint2 = this.V;
+            paint2.setColor(0);
+            i = 0;
+            z = z2;
+            f = 0.0f;
+            paint2.setShadowLayer(bm.M(18.0f), 0.0f, -bm.M(3.0f), vxb.p1(min * 0.26f, -16777216));
+            canvas.drawRoundRect(rectF, M2, M2, paint2);
         } else {
-            m(true, new c1(this, (byte) 25));
+            z = z2;
+            i = 0;
+            f = 0.0f;
         }
-        s();
-        r();
-    }
-
-    @Override // jh0, mz0
-    public final void b(boolean z) {
-        this.K = z;
-        o oVar = this.L;
-        oVar.v0[0].setLastVisible(z);
-        oVar.v0[1].setLastVisible(false);
-    }
-
-    @Override // mz0
-    public final gz0 c() {
-        gz0 gz0Var = new gz0();
-        o oVar = this.L;
-        gz0Var.E = oVar.i0.getTitle();
-        gz0Var.J = oVar;
-        m mVar = oVar.v0[0];
-        Bitmap bitmap = null;
-        gz0Var.q = (mVar == null || !uma.r0) ? jwb.x0(null, jwb.El, false) : mVar.getActionBarColor();
-        m mVar2 = oVar.v0[0];
-        gz0Var.r = (mVar2 == null || !uma.r0) ? jwb.x0(null, jwb.El, false) : mVar2.getBackgroundColor();
-        gz0Var.n = true;
-        gz0Var.I = !this.G ? 0.0f : oVar.v0[0].getProgress();
-        m mVar3 = oVar.v0[0];
-        gz0Var.c = mVar3;
-        if (mVar3 != null && mVar3.getWebView() != null) {
-            bitmap = oVar.v0[0].getWebView().getFavicon();
+        if (M2 <= f) {
+            canvas.clipRect(rectF);
+        } else {
+            this.d0.rewind();
+            this.d0.addRoundRect(rectF, M2, M2, Path.Direction.CW);
+            canvas.clipPath(this.d0);
         }
-        gz0Var.F = bitmap;
-        m mVar4 = gz0Var.c;
-        if (mVar4 != null) {
-            gz0Var.g = mVar4.getWidth();
-            gz0Var.h = gz0Var.c.getHeight();
+        int backgroundColor = oVar.v0[1].getBackgroundColor();
+        Paint paint3 = this.W;
+        paint3.setColor(backgroundColor);
+        canvas.drawRect(rectF, paint3);
+        paint3.setColor(oVar.v0[i].getBackgroundColor());
+        RectF rectF2 = bm.P;
+        rectF2.set(rectF);
+        rectF2.left = oVar.v0[i].getX();
+        canvas.drawRect(rectF2, paint3);
+        oVar.i0.t0 = (!z || bm.M(20.0f) + y > bm.m + oVar.K0) ? i : true;
+        if (d > 0.0f) {
+            canvas.save();
+            float X12 = bm.X1(d, bm.M(20.0f) + y + 1, i);
+            canvas.translate(0.0f, X12);
+            oVar.i0.a(ms9.v(20.0f, y, 1) - X12, d, canvas, true);
+            canvas.restore();
         }
-        gz0Var.i = y();
-        gz0Var.D = jwb.I.o();
-        return gz0Var;
-    }
-
-    @Override // mz0
-    public final nz0 d() {
-        return this.c;
-    }
-
-    @Override // jh0, android.content.DialogInterface
-    public final void dismiss() {
-        a(true);
-    }
-
-    @Override // jh0, mz0
-    public final int e(int i) {
-        float min = this.n ? 0.0f : Math.min(this.x, 1.0f - this.y) * (1.0f - this.J);
-        int v = v();
-        su suVar = this.L.i0;
-        if (suVar != null) {
-            v = vo2.f(suVar.b0, v, suVar.y);
+        canvas.translate(0.0f, -max);
+        if (!bm.n0 && (!oVar.v0[0].e() || canvas.isHardwareAccelerated())) {
+            super.dispatchDraw(canvas);
         }
-        return vo2.f(min, i, v);
+        canvas.translate(0.0f, max);
+        if (d < 1.0f) {
+            int f4 = hp2.f(d, vxb.p1(0.15f, bm.B(pxVar.v()) < 0.721f ? -1 : -16777216), -16777216);
+            Paint paint4 = this.a0;
+            paint4.setColor(f4);
+            paint4.setAlpha((int) (paint4.getAlpha() * f3));
+            float width2 = getWidth() / 2.0f;
+            float M3 = ((bm.M(20.0f) / 2.0f) + f2) - (bm.M(8.0f) * d);
+            float X13 = bm.X1(d, bm.M(32.0f), bm.M(48.0f)) / 2.0f;
+            rectF.set(width2 - X13, M3 - bm.M(2.0f), width2 + X13, M3 + bm.M(2.0f));
+            canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint4);
+        }
+        canvas.restore();
     }
 
-    @Override // jh0
-    public final boolean f() {
-        int f;
-        float min = this.n ? 0.0f : (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
-        if (this.G && min > 0.25f) {
-            if (uma.r0) {
-                o oVar = this.L;
-                f = vo2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (motionEvent.getAction() == 0) {
+            float y = motionEvent.getY();
+            px pxVar = this.i0;
+            if (y < (pxVar.G ? 0 : pxVar.y())) {
+                pxVar.a(true);
+                return true;
+            }
+        }
+        return super.dispatchTouchEvent(motionEvent);
+    }
+
+    @Override // nz0
+    public RectF getRect() {
+        px pxVar = this.i0;
+        float max = (Math.max(1.0f - pxVar.x, pxVar.y) * pxVar.w()) + (pxVar.G ? 0 : pxVar.y() - bm.M(20.0f));
+        float width = getWidth();
+        float height = getHeight();
+        RectF rectF = this.f0;
+        rectF.set(0.0f, max, width, height);
+        return rectF;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.i0.A();
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onNestedPreFling(View view, float f, float f2) {
+        boolean onNestedPreFling = super.onNestedPreFling(view, f, f2);
+        px pxVar = this.i0;
+        o oVar = pxVar.L;
+        if (!oVar.Q0.w()) {
+            if (!(oVar.v0[0].b() ? !r2.b.canScrollVertically(-1) : false) || f2 >= -1000.0f) {
+                pxVar.m(false, null);
             } else {
-                f = jwb.x0(null, jwb.El, false);
-            }
-            if (am.B(f) >= 0.721f) {
-                return true;
+                pxVar.a(true);
             }
         }
-        return false;
-    }
-
-    @Override // mz0
-    public final boolean h() {
-        return this.f;
-    }
-
-    @Override // jh0
-    public final boolean i() {
-        return this.H && this.y <= 0.0f && this.x >= 1.0f && this.J <= 0.0f && !this.n && !this.h;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0025, code lost:
-    
-        if (r0 == null) goto L9;
-     */
-    @Override // jh0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final m41 j() {
-        FrameLayout frameLayout;
-        o oVar = this.L;
-        boolean e = oVar.v0[0].e();
-        m[] mVarArr = oVar.v0;
-        if (e) {
-            if (mVarArr[0].getWebView() != null) {
-                frameLayout = oVar.v0[0].f;
-                return new m41(frameLayout, null);
-            }
-            return null;
+        if (f != 0.0f || f2 != 0.0f) {
+            yvb yvbVar = oVar.Q0;
+            bm.r(yvbVar.f0);
+            yvbVar.z = false;
         }
-        m mVar = mVarArr[0];
-        TLRPC.WebPage webPage = mVar.c.F;
-        frameLayout = mVar;
+        this.h0 = true;
+        return onNestedPreFling;
     }
 
-    @Override // mz0
-    public final boolean k(bz0 bz0Var) {
-        this.e = bz0Var;
-        if (bz0Var != null) {
-            this.f = true;
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedPreScroll(View view, int i, int i2, int[] iArr) {
+        px pxVar = this.i0;
+        o oVar = pxVar.L;
+        if (!pxVar.I) {
+            pxVar.I = i2 != 0;
         }
-        return true;
-    }
-
-    public final ValueAnimator l(float f) {
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.J, f);
-        ofFloat.addUpdateListener(new lx(this, (byte) 0));
-        return ofFloat;
-    }
-
-    public final void m(boolean z, c1 c1Var) {
-        ValueAnimator valueAnimator = this.F;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
+        if ((oVar.v0[0].b() ? !r0.b.canScrollVertically(-1) : false) && !oVar.Q0.w()) {
+            iArr[1] = Math.min((int) (pxVar.w() * pxVar.y), i2);
+            pxVar.y = Utilities.i(pxVar.y - (i2 / pxVar.w()), 1.0f, 0.0f);
+            pxVar.A();
+            pxVar.r();
         }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.y, z ? 1.0f : 0.0f);
-        this.F = ofFloat;
-        ofFloat.addUpdateListener(new lx(this, (byte) 2));
-        this.F.addListener(new mx((Object) this, z, (Object) c1Var, (byte) 0));
-        this.F.setInterpolator(r63.h);
-        this.F.setDuration(250L);
-        this.F.start();
-    }
-
-    @Override // jh0
-    public final void n(Runnable runnable) {
-        this.w = (id8) runnable;
-    }
-
-    public final void o() {
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, 1.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new lx(this, (byte) 1));
-        this.E.addListener(new h0(this, (byte) 13));
-        this.E.setInterpolator(r63.h);
-        this.E.setDuration(320L);
-        this.E.start();
-    }
-
-    @Override // jh0
-    public final void p() {
-        o oVar = this.L;
-        if (oVar.p0) {
-            am.w1(this.c);
+        if (i == 0 && i2 == 0) {
             return;
         }
-        su suVar = oVar.i0;
-        if (suVar.U) {
-            suVar.h(false);
-            return;
-        }
-        if (suVar.a0) {
-            suVar.k(false);
-            return;
-        }
-        if (oVar.G()) {
-            m mVar = oVar.v0[0];
-            if (mVar.s) {
-                if (!mVar.e() || mVar.getWebView() == null) {
-                    return;
-                }
-                mVar.getWebView().goBack();
-                return;
+        yvb yvbVar = oVar.Q0;
+        bm.r(yvbVar.f0);
+        yvbVar.z = false;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final boolean onStartNestedScroll(View view, View view2, int i) {
+        this.h0 = false;
+        return i == 2;
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public final void onStopNestedScroll(View view) {
+        px pxVar = this.i0;
+        pxVar.I = false;
+        if (!this.h0 && !pxVar.L.Q0.w()) {
+            if (pxVar.y > 0.25f) {
+                pxVar.a(true);
+            } else {
+                pxVar.m(false, null);
             }
         }
-        if (oVar.e0.size() > 1) {
-            oVar.D();
-        } else {
-            a(false);
+        super.onStopNestedScroll(view);
+    }
+
+    @Override // nz0
+    public void setDrawingFromOverlay(boolean z) {
+        if (this.c0 != z) {
+            this.c0 = z;
+            invalidate();
         }
     }
 
-    public final void q(e eVar) {
-        hw1 hw1Var;
-        ws1 ws1Var;
-        this.r = false;
-        this.b = eVar;
-        eVar.getResourceProvider();
-        if ((eVar instanceof hw1) && (ws1Var = (hw1Var = (hw1) eVar).a0) != null) {
-            ws1Var.V();
-            hw1Var.a0.N0(true, false, true);
-        }
-        bz0 bz0Var = this.e;
-        if (bz0Var == null) {
-            nx nxVar = this.c;
-            am.E2(nxVar);
-            if (eVar.getLayoutContainer() != null) {
-                eVar.getLayoutContainer().addView(nxVar);
+    @Override // nz0
+    public final float y(Canvas canvas, RectF rectF, float f, RectF rectF2, float f2) {
+        rectF2.set(getRect());
+        bm.Y1(f, rectF2, rectF, rectF2);
+        px pxVar = this.i0;
+        o oVar = pxVar.L;
+        float min = Math.min(pxVar.x, 1.0f - pxVar.y);
+        float f3 = 1.0f - f;
+        Paint paint = this.U;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) ((1.0f - pxVar.J) * min * f3 * 96.0f));
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        float X1 = bm.X1(f, bm.M(16.0f), bm.M(18.0f));
+        int v0 = vxb.v0(null, vxb.X5, false);
+        Paint paint2 = this.W;
+        paint2.setColor(v0);
+        this.g0.rewind();
+        this.g0.addRoundRect(rectF2, X1, X1, Path.Direction.CW);
+        canvas.drawPath(this.g0, paint2);
+        if (getChildCount() == 1) {
+            if (pxVar.G) {
+                canvas.save();
+                canvas.clipPath(this.g0);
+                canvas.translate(0.0f, rectF2.top);
+                oVar.i0.draw(canvas);
+                canvas.restore();
             }
-        } else if (!bz0Var.e) {
-            bz0Var.e = true;
-            try {
-                bz0Var.show();
-            } catch (Exception e) {
-                lf4.g(e, true);
+            View childAt = getChildAt(0);
+            canvas.save();
+            float U1 = bm.U1(1.0f, 0.99f, f);
+            float f4 = U1 - 1.0f;
+            if (Math.abs(f4) > 0.01f) {
+                canvas.scale(U1, U1, rectF2.centerX(), rectF2.centerY());
             }
-        }
-        o oVar = this.L;
-        m mVar = oVar.v0[0];
-        if (mVar != null && mVar.G) {
-            if (mVar.getWebView() != null) {
-                mVar.getWebView().onResume();
+            canvas.clipPath(this.g0);
+            if (Math.abs(f4) > 0.01f) {
+                float f5 = 1.0f / U1;
+                canvas.scale(f5, f5, rectF2.centerX(), rectF2.centerY());
             }
-            mVar.G = false;
+            canvas.translate(0.0f, ((pxVar.G ? oVar.i0.getMeasuredHeight() : 0) * f3) + (-pxVar.y()) + rectF2.top);
+            childAt.draw(canvas);
+            canvas.restore();
         }
-        m mVar2 = oVar.v0[1];
-        if (mVar2 != null && mVar2.G) {
-            if (mVar2.getWebView() != null) {
-                mVar2.getWebView().onResume();
-            }
-            mVar2.G = false;
-        }
-        o.d1.add(oVar);
-    }
-
-    public final void r() {
-        if (this.s != i()) {
-            this.s = i();
-            if (!(this.b.getParentLayout() instanceof ActionBarLayout)) {
-                nx nxVar = this.c;
-                if (nxVar.getParent() instanceof View) {
-                    ((View) nxVar.getParent()).invalidate();
-                    return;
-                }
-                return;
-            }
-            ActionBarLayout actionBarLayout = (ActionBarLayout) this.b.getParentLayout();
-            b bVar = actionBarLayout.s;
-            if (bVar != null) {
-                bVar.invalidate();
-            }
-            b bVar2 = actionBarLayout.x;
-            if (bVar2 != null) {
-                bVar2.invalidate();
-            }
-        }
-    }
-
-    @Override // mz0
-    public final void release() {
-        this.r = true;
-        o oVar = this.L;
-        m[] mVarArr = oVar.v0;
-        m mVar = mVarArr[0];
-        if (mVar != null && mVar.h) {
-            ex exVar = mVar.e;
-            exVar.setSwipeOffsetY((-exVar.f) + exVar.e);
-            mVarArr = oVar.v0;
-            mVarArr[0].h = false;
-        }
-        m mVar2 = mVarArr[0];
-        if (mVar2 != null && !mVar2.G) {
-            if (mVar2.getWebView() != null) {
-                mVar2.getWebView().onPause();
-            }
-            mVar2.G = true;
-        }
-        m mVar3 = oVar.v0[1];
-        if (mVar3 != null && !mVar3.G) {
-            if (mVar3.getWebView() != null) {
-                mVar3.getWebView().onPause();
-            }
-            mVar3.G = true;
-        }
-        bz0 bz0Var = this.e;
-        if (bz0Var != null) {
-            bz0Var.b();
-        }
-        this.b.removeSheet(this);
-        if (this.e == null) {
-            am.E2(this.c);
-        }
-        id8 id8Var = this.w;
-        if (id8Var != null) {
-            id8Var.run();
-            this.w = null;
-        }
-        o.d1.remove(oVar);
-    }
-
-    public final void s() {
-        bz0 bz0Var = this.e;
-        nx nxVar = this.c;
-        am.p3(bz0Var != null ? bz0Var.b : nxVar, f());
-        bz0 bz0Var2 = this.e;
-        if (bz0Var2 == null) {
-            LaunchActivity.I1.H(true, true, true);
-            am.m3(nxVar, am.B(e(jwb.x0(null, jwb.a7, false))) >= 0.721f);
-            return;
-        }
-        int e = bz0Var2.a.e(jwb.x0(null, jwb.a7, false));
-        bz0Var2.d.setColor(e);
-        bz0Var2.c.invalidate();
-        am.r3(bz0Var2, e, true, null);
-        am.l3(bz0Var2, am.B(e) >= 0.721f);
-        LaunchActivity.I1.H(true, true, true);
-    }
-
-    @Override // jh0
-    public final boolean t() {
-        nx nxVar;
-        if (!this.h && !this.r && this.x > 0.5f && (nxVar = this.c) != null && nxVar.isAttachedToWindow()) {
-            if (am.X1(Utilities.l(nxVar.a0.c), nxVar.h0.y() - am.M(20.0f), 0) < nxVar.getHeight() && this.J < 1.0f) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // jh0
-    public final boolean u(Dialog dialog) {
-        return false;
-    }
-
-    public final int v() {
-        if (!uma.r0) {
-            return jwb.x0(null, jwb.Hl, false);
-        }
-        o oVar = this.L;
-        return vo2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
-    }
-
-    public final int w() {
-        int M = am.M(16.0f);
-        View view = this.d;
-        return gp9.f(20.0f, y(), M + (view == null ? am.q.y : view.getHeight()));
-    }
-
-    @Override // jh0
-    public final boolean x() {
-        return this.c.isAttachedToWindow();
-    }
-
-    public final int y() {
-        o oVar = this.L;
-        int i = 0;
-        m mVar = oVar.v0[0];
-        float translationX = (mVar == null || mVar.getVisibility() != 0) ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth());
-        float f = 1.0f - translationX;
-        m mVar2 = oVar.v0[0];
-        if (mVar2 != null && mVar2.getVisibility() == 0) {
-            i = (int) (oVar.v0[0].getAlpha() * oVar.v0[0].getListTop() * translationX);
-        }
-        m mVar3 = oVar.v0[1];
-        if (mVar3 == null || mVar3.getVisibility() != 0) {
-            return i;
-        }
-        return i + ((int) (oVar.v0[1].getAlpha() * oVar.v0[1].getListTop() * f));
-    }
-
-    public final void z() {
-        o oVar = this.L;
-        oVar.v0[0].setLastVisible(this.K);
-        oVar.v0[1].setLastVisible(false);
-    }
-
-    @Override // jh0
-    public final View d() {
-        return this.c;
-    }
-
-    @Override // jh0
-    public final void g(int i) {
+        return X1;
     }
 }

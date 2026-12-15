@@ -1,39 +1,160 @@
 // default package
 
-import android.os.SystemClock;
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dm5 extends fi0 {
-    public int h;
+public final class dm5 implements za4 {
+    public bb4 b;
+    public yd3 c;
+    public jj2 d;
+    public io7 e;
+    public int g;
+    public long h;
+    public int i;
+    public final p68 a = new p68(16);
+    public long j = -1;
+    public byte f = 0;
 
-    @Override // m94
-    public final void b(long j, long j2, long j3, List list, bs6[] bs6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
+    @Override // za4
+    public final int b(ab4 ab4Var, e31 e31Var) {
+        while (true) {
+            byte b = this.f;
+            if (b == 0) {
+                int i = this.i;
+                p68 p68Var = this.a;
+                if (i == 0) {
+                    if (!((yd3) ab4Var).d(p68Var.a, 0, 8, true)) {
+                        bb4 bb4Var = this.b;
+                        bb4Var.getClass();
+                        bb4Var.C();
+                        this.b.w0(new zd0(-9223372036854775807L));
+                        this.f = (byte) 4;
+                        return -1;
+                    }
+                    this.i = 8;
+                    p68Var.N(0);
+                    this.h = p68Var.C();
+                    this.g = p68Var.m();
+                }
+                long j = this.h;
+                if (j == 1) {
+                    ((yd3) ab4Var).d(p68Var.a, 8, 8, false);
+                    this.i += 8;
+                    j = p68Var.G();
+                    this.h = j;
+                }
+                if (this.g == 1836086884) {
+                    long j2 = ((yd3) ab4Var).d;
+                    this.j = j2;
+                    long j3 = this.i;
+                    xn7 xn7Var = new xn7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
+                    bb4 bb4Var2 = this.b;
+                    bb4Var2.getClass();
+                    wbc m0 = bb4Var2.m0(1024, 4);
+                    es4 es4Var = new es4();
+                    es4Var.r = qm7.n("image/heic");
+                    es4Var.l = new hm7(xn7Var);
+                    c4c.v(es4Var, m0);
+                    this.f = (byte) 2;
+                } else {
+                    this.f = (byte) 1;
+                }
+            } else if (b == 1) {
+                ((yd3) ab4Var).l((int) (this.h - this.i), false);
+                this.i = 0;
+                this.f = (byte) 0;
+            } else {
+                if (b != 2) {
+                    if (b != 3) {
+                        if (b == 4) {
+                            return -1;
+                        }
+                        irb.a();
+                        return 0;
+                    }
+                    if (this.d == null || ab4Var != this.c) {
+                        yd3 yd3Var = (yd3) ab4Var;
+                        this.c = yd3Var;
+                        this.d = new jj2(yd3Var, this.j);
+                    }
+                    io7 io7Var = this.e;
+                    io7Var.getClass();
+                    int b2 = io7Var.b(this.d, e31Var);
+                    if (b2 == 1) {
+                        e31Var.a += this.j;
+                    }
+                    return b2;
+                }
+                if (this.e == null) {
+                    this.e = new io7(kob.B, 8);
+                }
+                jj2 jj2Var = new jj2((yd3) ab4Var, this.j);
+                this.d = jj2Var;
+                if (this.e.c(jj2Var)) {
+                    io7 io7Var2 = this.e;
+                    long j4 = this.j;
+                    bb4 bb4Var3 = this.b;
+                    bb4Var3.getClass();
+                    io7Var2.f(new jj2(j4, bb4Var3, (byte) 9));
+                    this.f = (byte) 3;
+                } else {
+                    bb4 bb4Var4 = this.b;
+                    bb4Var4.getClass();
+                    bb4Var4.C();
+                    this.b.w0(new zd0(-9223372036854775807L));
+                    this.f = (byte) 4;
                 }
             }
-            xpb.b();
         }
     }
 
-    @Override // m94
-    public final int d() {
-        return this.h;
+    @Override // za4
+    public final boolean c(ab4 ab4Var) {
+        return fze.a((yd3) ab4Var, true);
     }
 
-    @Override // m94
-    public final int o() {
-        return 0;
+    @Override // za4
+    public final void d(long j, long j2) {
+        if (j != 0) {
+            if (this.f == 3) {
+                io7 io7Var = this.e;
+                io7Var.getClass();
+                io7Var.d(j, j2);
+                return;
+            }
+            return;
+        }
+        this.f = (byte) 0;
+        this.i = 0;
+        this.j = -1L;
+        if (this.e != null) {
+            this.e = null;
+        }
     }
 
-    @Override // m94
-    public final Object r() {
-        return null;
+    @Override // za4
+    public final List e() {
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
+    }
+
+    @Override // za4
+    public final void f(bb4 bb4Var) {
+        this.b = bb4Var;
+    }
+
+    @Override // za4
+    public final void release() {
+        io7 io7Var = this.e;
+        if (io7Var != null) {
+            io7Var.getClass();
+            this.e = null;
+        }
+    }
+
+    @Override // za4
+    public final za4 a() {
+        return this;
     }
 }

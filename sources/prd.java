@@ -1,90 +1,72 @@
 // default package
 
-import android.os.Looper;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.RemoteException;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class prd {
-    public static final dk6 i = new dk6("SessionTransController", null);
-    public final ve1 a;
-    public tha f;
-    public eb1 g;
-    public zha h;
-    public final Set b = DesugarCollections.synchronizedSet(new HashSet());
-    public byte e = 0;
-    public final vg9 c = new vg9(Looper.getMainLooper(), (byte) 3);
-    public final ard d = new ard(this, 0);
+public final /* synthetic */ class prd implements oi9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iud b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ String d;
 
-    public prd(ve1 ve1Var) {
-        this.a = ve1Var;
+    public /* synthetic */ prd(iud iudVar, String str, String str2, byte b) {
+        this.a = b;
+        this.b = iudVar;
+        this.c = str;
+        this.d = str2;
     }
 
-    public final ph9 a() {
-        tha thaVar = this.f;
-        dk6 dk6Var = i;
-        if (thaVar == null) {
-            dk6Var.b("skip transferring as SessionManager is null", new Object[0]);
-            return null;
+    @Override // oi9
+    public final void accept(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                iud iudVar = this.b;
+                String str = this.c;
+                String str2 = this.d;
+                rwf rwfVar = (rwf) obj;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
+                z6f.j("Not connected to device", iudVar.G == 2);
+                hmd hmdVar = (hmd) rwfVar.k();
+                Parcel R = hmdVar.R();
+                R.writeString(str);
+                R.writeString(str2);
+                int i = qvd.a;
+                R.writeInt(0);
+                hmdVar.W(R, 14);
+                synchronized (iudVar.s) {
+                    if (iudVar.p != null) {
+                        iudVar.i(2477);
+                    }
+                    iudVar.p = taskCompletionSource;
+                }
+                return;
+            default:
+                iud iudVar2 = this.b;
+                String str3 = this.c;
+                String str4 = this.d;
+                rwf rwfVar2 = (rwf) obj;
+                TaskCompletionSource taskCompletionSource2 = (TaskCompletionSource) obj2;
+                HashMap hashMap = iudVar2.C;
+                long incrementAndGet = iudVar2.r.incrementAndGet();
+                z6f.j("Not connected to device", iudVar2.G == 2);
+                try {
+                    hashMap.put(Long.valueOf(incrementAndGet), taskCompletionSource2);
+                    hmd hmdVar2 = (hmd) rwfVar2.k();
+                    Parcel R2 = hmdVar2.R();
+                    R2.writeString(str3);
+                    R2.writeString(str4);
+                    R2.writeLong(incrementAndGet);
+                    hmdVar2.W(R2, 9);
+                    return;
+                } catch (RemoteException e) {
+                    hashMap.remove(Long.valueOf(incrementAndGet));
+                    taskCompletionSource2.setException(e);
+                    return;
+                }
         }
-        we1 c = thaVar.c();
-        if (c == null) {
-            dk6Var.b("skip transferring as CastSession is null", new Object[0]);
-            return null;
-        }
-        f5f.e("Must be called from the main thread.");
-        return c.j;
-    }
-
-    public final void b(int i2) {
-        eb1 eb1Var = this.g;
-        if (eb1Var != null) {
-            eb1Var.d = true;
-            gb1 gb1Var = eb1Var.b;
-            if (gb1Var != null && gb1Var.b.cancel(true)) {
-                eb1Var.a = null;
-                eb1Var.b = null;
-                eb1Var.c = null;
-            }
-        }
-        i.b("notify failed transfer with type = %d, reason = %d", Integer.valueOf(this.e), Integer.valueOf(i2));
-        Iterator it = new HashSet(this.b).iterator();
-        while (it.hasNext()) {
-            l0f l0fVar = (l0f) it.next();
-            byte b = this.e;
-            switch (l0fVar.a) {
-                case 0:
-                    r5f.j.b("onTransferFailed with type = %d and reason = %d", Integer.valueOf(b), Integer.valueOf(i2));
-                    r5f r5fVar = (r5f) l0fVar.b;
-                    r5fVar.c();
-                    lhf b2 = r5fVar.c.b(r5fVar.g);
-                    zgf m = ahf.m(b2.d());
-                    m.c();
-                    ahf.v((ahf) m.b, b);
-                    m.c();
-                    ahf.w((ahf) m.b, i2);
-                    b2.e((ahf) m.a());
-                    r5fVar.a.a((nhf) b2.a(), ru7.H3);
-                    r5fVar.i = false;
-                    break;
-                default:
-                    gm8 gm8Var = new gm8(11);
-                    gm8Var.b = Integer.valueOf(i2);
-                    ao2 ao2Var = (ao2) l0fVar.b;
-                    gm8Var.c = Boolean.valueOf(((fkd) ao2Var.c).c == 2);
-                    ao2.L(ao2Var, new lvf(gm8Var));
-                    break;
-            }
-        }
-        c();
-    }
-
-    public final void c() {
-        this.c.removeCallbacks(this.d);
-        this.e = (byte) 0;
-        this.h = null;
     }
 }

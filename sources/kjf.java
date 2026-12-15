@@ -1,44 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class kjf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = sjf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ih6.i(gp9.k(i2, "negative size: "));
-                    return;
-                }
-                a = sjf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class kjf extends buf {
+    private static final kjf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private int zzi;
+
+    static {
+        kjf kjfVar = new kjf();
+        zzb = kjfVar;
+        buf.e(kjf.class, kjfVar);
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            fu3.g(d(i, i2, "index"));
-        }
+    public static ijf l() {
+        return (ijf) zzb.j();
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : sjf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static /* synthetic */ void m(kjf kjfVar, int i) {
+        kjfVar.zzd |= 2;
+        kjfVar.zzf = i;
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return sjf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static /* synthetic */ void n(kjf kjfVar, int i) {
+        kjfVar.zzd |= 4;
+        kjfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(kjf kjfVar, int i) {
+        kjfVar.zzd |= 8;
+        kjfVar.zzh = i;
+    }
+
+    public static /* synthetic */ void p(kjf kjfVar, int i) {
+        kjfVar.zzd |= 16;
+        kjfVar.zzi = i;
+    }
+
+    public static /* synthetic */ void q(kjf kjfVar, int i) {
+        kjfVar.zze = i - 1;
+        kjfVar.zzd |= 1;
+    }
+
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return sjf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new yvf(zzb, "\u0001\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003\u0005င\u0004", new Object[]{"zzd", "zze", iuf.y, "zzf", "zzg", "zzh", "zzi"});
         }
-        ih6.i(gp9.k(i2, "negative size: "));
-        return null;
+        if (i2 == 3) {
+            return new kjf();
+        }
+        if (i2 == 4) {
+            return new ijf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

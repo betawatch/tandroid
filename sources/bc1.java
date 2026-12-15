@@ -1,45 +1,44 @@
 // default package
 
-import java.util.concurrent.ScheduledFuture;
+import org.telegram.messenger.camera.CameraView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class bc1 implements cc1 {
+public final /* synthetic */ class bc1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ CameraView b;
 
-    public /* synthetic */ bc1(Object obj, byte b) {
+    public /* synthetic */ bc1(CameraView cameraView, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = cameraView;
     }
 
-    @Override // cc1
-    public final void a(Throwable th) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.b;
+        CameraView cameraView = this.b;
         switch (b) {
             case 0:
-                ((ScheduledFuture) obj).cancel(false);
+                cameraView.lambda$resetCamera$4();
                 break;
             case 1:
-                ((dv4) obj).invoke(th);
+                cameraView.lambda$new$7();
+                break;
+            case 2:
+                cameraView.lambda$toggleDual$2();
+                break;
+            case 3:
+                cameraView.lambda$switchCamera$3();
+                break;
+            case 4:
+                cameraView.lambda$onSurfaceTextureDestroyed$5();
+                break;
+            case 5:
+                cameraView.onSurfaceTextureUpdatedInternal();
                 break;
             default:
-                ((nr3) obj).dispose();
+                cameraView.lambda$enableDualInternal$0();
                 break;
-        }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
-            case 1:
-                return "CancelHandler.UserSupplied[" + ((dv4) obj).getClass().getSimpleName() + '@' + sb3.a(this) + ']';
-            default:
-                return "DisposeOnCancel[" + ((nr3) obj) + ']';
         }
     }
 }

@@ -3,27 +3,27 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class po0 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ TLRPC.Chat b;
     public final /* synthetic */ int c;
     public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ xkc e;
+    public final /* synthetic */ qmc e;
 
-    public /* synthetic */ po0(TLRPC.Chat chat, int i, ArrayList arrayList, xkc xkcVar, byte b) {
+    public /* synthetic */ po0(TLRPC.Chat chat, int i, ArrayList arrayList, qmc qmcVar, byte b) {
         this.a = b;
         this.b = chat;
         this.c = i;
         this.d = arrayList;
-        this.e = xkcVar;
+        this.e = qmcVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        xkc xkcVar = this.e;
+        qmc qmcVar = this.e;
         ArrayList arrayList = this.d;
         int i = this.c;
         TLRPC.Chat chat = this.b;
@@ -32,13 +32,13 @@ public final /* synthetic */ class po0 implements Runnable {
                 if (chat == null) {
                     xo0.o(i, arrayList);
                 }
-                xkcVar.a(arrayList);
+                qmcVar.a(arrayList);
                 break;
             default:
                 if (chat == null) {
                     xo0.o(i, arrayList);
                 }
-                xkcVar.a(arrayList);
+                qmcVar.a(arrayList);
                 break;
         }
     }

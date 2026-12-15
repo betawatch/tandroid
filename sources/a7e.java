@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class a7e extends k43 {
-    public final zl7 b;
+public final class a7e extends u6e {
+    public static final a7e e = new a7e(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public a7e(zl7 zl7Var) {
-        super((byte) 4);
-        this.b = zl7Var;
+    public a7e(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // k43
-    public final Object a(Object obj) {
-        fsf b = nsf.b();
-        zl7 zl7Var = this.b;
-        return new i0f(zl7Var, (mmb) obj, b, new qec(zl7Var.b()));
+    @Override // java.util.List
+    public final Object get(int i) {
+        xgf.a(i, this.d);
+        Object obj = this.c[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // u6e, h6e
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // h6e
+    public final int i() {
+        return this.d;
+    }
+
+    @Override // h6e
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // h6e
+    public final Object[] l() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

@@ -1,131 +1,201 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_update;
+import android.animation.ValueAnimator;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.widget.TextView;
+import org.telegram.ui.PasscodeActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.v;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qf6 implements RequestDelegate {
+public final /* synthetic */ class qf6 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rf6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ qf6(rf6 rf6Var, int i, byte b) {
+    public /* synthetic */ qf6(Object obj, byte b) {
         this.a = b;
-        this.b = rf6Var;
-        this.c = i;
+        this.b = obj;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00cd A[LOOP:3: B:35:0x00cb->B:36:0x00cd, LOOP_END] */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        int size;
-        int i;
-        TLRPC.GroupCall groupCall;
-        switch (this.a) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                rf6 rf6Var = this.b;
-                int i2 = this.c;
-                rf6Var.getClass();
-                am.f3(new p96((Object) rf6Var, i2, (Object) tLObject, (Object) tL_error, (byte) 1));
+                ((fg6) obj).invalidate();
+                break;
+            case 1:
+                yf6 yf6Var = (yf6) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                Drawable drawable = yf6Var.e;
+                if (drawable != null) {
+                    drawable.setAlpha((int) (bm.U1(yf6Var.f, 1.0f, floatValue) * 255.0f));
+                    yf6Var.h.invalidate();
+                    break;
+                }
+                break;
+            case 2:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                yf6 yf6Var2 = (yf6) ((nx4) obj).b;
+                Drawable drawable2 = yf6Var2.e;
+                if (drawable2 != null) {
+                    drawable2.setAlpha((int) (bm.U1(1.0f, yf6Var2.f, floatValue2) * 255.0f));
+                    yf6Var2.h.invalidate();
+                    break;
+                }
+                break;
+            case 3:
+                ((lj6) obj).w0();
+                break;
+            case 4:
+                ((uk8) obj).L.f0.invalidate();
+                break;
+            case 5:
+                kd7 kd7Var = (kd7) obj;
+                kd7Var.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                kd7Var.invalidate();
+                break;
+            case 6:
+                ((vp7) obj).invalidate();
+                break;
+            case 7:
+                ww7 ww7Var = (ww7) obj;
+                ww7Var.f = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+                ww7Var.invalidate();
+                break;
+            case 8:
+                j38 j38Var = (j38) obj;
+                j38Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                j38Var.invalidate();
+                break;
+            case 9:
+                z38 z38Var = (z38) obj;
+                z38Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                z38Var.invalidate();
+                break;
+            case 10:
+                PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                passcodeActivity.w.setAlpha(floatValue3);
+                passcodeActivity.w.setTranslationY((1.0f - floatValue3) * bm.M(230.0f) * 0.75f);
+                passcodeActivity.fragmentView.requestLayout();
+                break;
+            case 11:
+                q78 q78Var = ((j78) obj).d;
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                q78Var.b0 = floatValue4;
+                q78Var.h(floatValue4);
+                break;
+            case 12:
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                TextView[] textViewArr = ((ye8) obj).c;
+                textViewArr[0].setAlpha(floatValue5);
+                float f = 1.0f - floatValue5;
+                textViewArr[0].setTranslationY((-bm.M(4.0f)) * f);
+                textViewArr[1].setAlpha(f);
+                textViewArr[1].setTranslationY(floatValue5 * bm.M(4.0f));
+                break;
+            case 13:
+                ((qg8) obj).b();
+                break;
+            case 14:
+                PhotoViewer photoViewer = ((xk8) obj).d;
+                photoViewer.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer.U1.invalidate();
+                break;
+            case 15:
+                PhotoViewer photoViewer2 = ((xk8) obj).d;
+                photoViewer2.U1.k0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer2.U1.invalidate();
+                break;
+            case 16:
+                ((PhotoViewer) ((zk8) obj).b).U1.scrollTo(0, ((Integer) valueAnimator.getAnimatedValue()).intValue());
+                break;
+            case 17:
+                PhotoViewer photoViewer3 = ((v) obj).r;
+                photoViewer3.l6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                photoViewer3.H0();
+                break;
+            case 18:
+                ((pl8) obj).setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 19:
+                um8 um8Var = (um8) obj;
+                um8Var.A = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                um8Var.f();
+                break;
+            case 20:
+                fn8 fn8Var = (fn8) obj;
+                fn8Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fn8Var.invalidate();
+                break;
+            case 21:
+                uo2 uo2Var = (uo2) obj;
+                uo2Var.y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                uo2Var.invalidate();
+                break;
+            case 22:
+                ft8 ft8Var = (ft8) obj;
+                ft8Var.P = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ft8Var.f.invalidate();
+                dt8 dt8Var = ft8Var.h;
+                if (dt8Var != null) {
+                    dt8Var.invalidate();
+                    break;
+                }
+                break;
+            case 23:
+                bv8 bv8Var = (bv8) obj;
+                bv8Var.getClass();
+                bv8Var.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bv8Var.e();
+                break;
+            case 24:
+                av8 av8Var = (av8) obj;
+                av8Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                av8Var.invalidate();
+                break;
+            case 25:
+                iuc iucVar = (iuc) obj;
+                iucVar.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                int M = (bm.q.x - bm.M(36.0f)) - bm.M(52.0f);
+                vw8 vw8Var = iucVar.c;
+                vw8Var.getLayoutParams().width = bm.M(52.0f) + ((int) (M * iucVar.F));
+                vw8Var.requestLayout();
+                break;
+            case 26:
+                ProfileActivity profileActivity = ((sy8) obj).D2;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.U3();
+                break;
+            case 27:
+                ((vy8) obj).G.a.invalidate();
+                break;
+            case 28:
+                x09 x09Var = (x09) obj;
+                float[] fArr = x09Var.n;
+                float animatedFraction = valueAnimator.getAnimatedFraction();
+                x09Var.G = animatedFraction;
+                x09Var.e(true, bm.V1(animatedFraction, fArr));
                 break;
             default:
-                rf6 rf6Var2 = this.b;
-                int i3 = this.c;
-                byte b = 0;
-                rf6Var2.F = false;
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    if (tL_error != null) {
-                        if (!"GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
-                            rf6Var2.w(tL_error);
-                            break;
-                        } else {
-                            am.f3(new pf6(rf6Var2, (byte) 4));
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    li7.s1(rf6Var2.e).k4(updates.users, false);
-                    li7.s1(rf6Var2.e).d4(updates.chats, false);
-                    ArrayList y0 = li7.y0(updates, TL_update.TL_updateGroupCall.class);
-                    int size2 = y0.size();
-                    int i4 = 0;
-                    while (i4 < size2) {
-                        Object obj = y0.get(i4);
-                        i4++;
-                        rf6Var2.s = ((TL_update.TL_updateGroupCall) obj).call;
-                    }
-                    am.f3(new b76(rf6Var2, li7.z0(updates, TL_update.TL_updateGroupCallMessage.class), (byte) 14));
-                    li7.s1(rf6Var2.e).Z3(updates, false);
-                    boolean z = rf6Var2.q() || ((groupCall = rf6Var2.s) != null && groupCall.rtmp_stream);
-                    ArrayList y02 = li7.y0(updates, TL_update.TL_updateGroupCallParticipants.class);
-                    int size3 = y02.size();
-                    int i5 = 0;
-                    while (i5 < size3) {
-                        Object obj2 = y02.get(i5);
-                        i5++;
-                        TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants = (TL_update.TL_updateGroupCallParticipants) obj2;
-                        if (tL_updateGroupCallParticipants.call.id == rf6Var2.j() && !z) {
-                            int i6 = 0;
-                            while (true) {
-                                if (i6 < tL_updateGroupCallParticipants.participants.size()) {
-                                    if (fi3.n(tL_updateGroupCallParticipants.participants.get(i6).peer) == rf6Var2.b) {
-                                        rf6Var2.y = tL_updateGroupCallParticipants.participants.get(i6);
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                            }
-                            if (rf6Var2.y != null) {
-                                ArrayList y03 = li7.y0(updates, TL_update.TL_updateGroupCallConnection.class);
-                                size = y03.size();
-                                TLRPC.TL_dataJSON tL_dataJSON = null;
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = y03.get(i);
-                                    i++;
-                                    tL_dataJSON = ((TL_update.TL_updateGroupCallConnection) obj3).params;
-                                }
-                                zr8.q(rf6Var2.f.id, new StringBuilder("[LivePlayer] joined call "));
-                                rf6Var2.x = true;
-                                if (!rf6Var2.w || !rf6Var2.c()) {
-                                    TL_phone.leaveGroupCall leavegroupcall = new TL_phone.leaveGroupCall();
-                                    leavegroupcall.call = rf6Var2.f;
-                                    leavegroupcall.source = i3;
-                                    ConnectionsManager.getInstance(rf6Var2.e).sendRequest(leavegroupcall, new of6(rf6Var2, b));
-                                    break;
-                                } else {
-                                    rf6Var2.y(tL_dataJSON, z);
-                                    am.f3(new pf6(rf6Var2, (byte) 0));
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    ArrayList y032 = li7.y0(updates, TL_update.TL_updateGroupCallConnection.class);
-                    size = y032.size();
-                    TLRPC.TL_dataJSON tL_dataJSON2 = null;
-                    i = 0;
-                    while (i < size) {
-                    }
-                    zr8.q(rf6Var2.f.id, new StringBuilder("[LivePlayer] joined call "));
-                    rf6Var2.x = true;
-                    if (!rf6Var2.w) {
-                    }
-                    TL_phone.leaveGroupCall leavegroupcall2 = new TL_phone.leaveGroupCall();
-                    leavegroupcall2.call = rf6Var2.f;
-                    leavegroupcall2.source = i3;
-                    ConnectionsManager.getInstance(rf6Var2.e).sendRequest(leavegroupcall2, new of6(rf6Var2, b));
+                y09 y09Var = (y09) obj;
+                float V1 = bm.V1(valueAnimator.getAnimatedFraction(), y09Var.e);
+                ProfileActivity profileActivity2 = y09Var.n;
+                fva fvaVar = profileActivity2.U0;
+                if (fvaVar != null && !profileActivity2.q2) {
+                    float f2 = 1.0f - V1;
+                    fvaVar.setScaleX(f2);
+                    profileActivity2.U0.setScaleY(f2);
+                    profileActivity2.U0.setAlpha(f2);
                 }
+                y09Var.setScaleX(V1);
+                y09Var.setScaleY(V1);
+                y09Var.setAlpha(V1);
                 break;
         }
     }

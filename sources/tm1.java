@@ -1,89 +1,42 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.PremiumPreviewFragment;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tm1 implements Runnable {
+public final /* synthetic */ class tm1 implements imc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw1 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ gw1 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ tm1(hw1 hw1Var, int i) {
-        this.a = (byte) 4;
-        this.b = hw1Var;
-        this.c = i;
+    public /* synthetic */ tm1(gw1 gw1Var, byte b) {
+        this.a = b;
+        this.b = gw1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        td2 td2Var;
-        ca7 messageObject;
+    @Override // imc
+    public final Object run() {
         byte b = this.a;
-        boolean z = this.c;
-        hw1 hw1Var = this.b;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                hw1Var.e = hw1Var.getMessagesController().M0(Long.valueOf(hw1Var.e.id));
-                if (hw1Var.Z7()) {
-                    TLRPC.Chat chat = hw1Var.e;
-                    if (chat.in_news || !ve2.r0(chat)) {
-                        hw1Var.yb = false;
-                        if (z && !hw1Var.e.in_news) {
-                            hw1Var.Q4(true, false, true);
-                            break;
-                        } else {
-                            hw1Var.ac(hw1Var.e.in_news ? 2131752490 : 2131752492);
-                            if (z && hw1Var.e.in_news) {
-                                pn1 pn1Var = hw1Var.Db;
-                                if (hw1Var.Z7() && !hw1Var.isFinishing()) {
-                                    hw1Var.zb = true;
-                                    am.r(pn1Var);
-                                    am.g3(pn1Var, 3000L);
-                                }
-                            }
-                        }
-                    }
-                }
-                hw1Var.Rc(hw1Var.zb);
-                break;
-            case 1:
-                hw1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
-                break;
-            case 2:
-                hw1Var.getNotificationsController().G(hw1Var.l6, 0L, !z);
-                hw1Var.Rc(false);
-                hw1Var.ac(z ? 2131752304 : 2131752382);
-                break;
-            case 3:
-                hw1Var.getMessagesController().b(!z ? 1 : 0, 0, hw1Var.l6);
-                hw1Var.ac(z ? 2131752234 : 2131752427);
-                break;
-            case 4:
-                fs1 fs1Var = hw1Var.A0;
-                if (fs1Var != null) {
-                    int childCount = fs1Var.getChildCount();
-                    for (int i = 0; i < childCount; i++) {
-                        View childAt = hw1Var.A0.getChildAt(i);
-                        if ((childAt instanceof td2) && (messageObject = (td2Var = (td2) childAt).getMessageObject()) != null && messageObject.T(hw1Var.V3)) {
-                            td2Var.L3(z ? 1 : 0, true, true);
-                        }
-                    }
-                }
-                hw1Var.V3 = null;
-                break;
+                return gw1Var.getSimpleMenuOverlay();
             default:
-                hw1Var.jd(0, z);
-                break;
+                if (we6.e(65536) && exb.c()) {
+                    exb exbVar = gw1Var.y0;
+                    if (exbVar == null || exbVar.e) {
+                        if (gw1Var.getParentActivity() != null && exb.c() && gw1Var.A0 != null && gw1Var.m1 != null) {
+                            exb exbVar2 = gw1Var.y0;
+                            if (exbVar2 != null) {
+                                bm.E2(exbVar2);
+                            }
+                            exb exbVar3 = new exb(gw1Var.getParentActivity(), new hk1(gw1Var, r1, (byte) 3));
+                            gw1Var.y0 = exbVar3;
+                            exb[] exbVarArr = {exbVar3};
+                            uu1 uu1Var = gw1Var.m1;
+                            uu1Var.addView(exbVar3, uu1Var.indexOfChild(gw1Var.A0) + 1, x2f.c(-1.0f, -1));
+                        }
+                    }
+                    return gw1Var.y0;
+                }
+                return null;
         }
-    }
-
-    public /* synthetic */ tm1(hw1 hw1Var, boolean z, byte b) {
-        this.a = b;
-        this.b = hw1Var;
-        this.c = z;
     }
 }

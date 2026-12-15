@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 final class zzul implements Iterator {
     final /* synthetic */ zzuo zza;
@@ -57,7 +57,7 @@ final class zzul implements Iterator {
     public final void remove() {
         int i;
         if (!this.zzc) {
-            xpb.d("remove() was called before next()");
+            irb.b("remove() was called before next()");
             return;
         }
         this.zzc = false;

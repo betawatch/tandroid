@@ -1,30 +1,34 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class w24 extends qa6 {
-    public final /* synthetic */ int r;
+public final class w24 extends yp {
+    public final /* synthetic */ m54 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w24(Context context, int i) {
-        super(context);
-        this.r = i;
+    public w24(m54 m54Var) {
+        this.c = m54Var;
     }
 
-    @Override // qa6
-    public final int i(int i, int i2, int i3, int i4, int i5) {
-        return super.i(i, i2, i3, i4, i5) + this.r;
-    }
-
-    @Override // qa6
-    public final int m(int i) {
-        return super.m(i) << 4;
-    }
-
-    @Override // qa6
-    public final int p() {
-        return -1;
+    @Override // yp
+    public final int i(int i) {
+        m54 m54Var = this.c;
+        h54 h54Var = m54Var.A0;
+        fg9 adapter = m54Var.E0.getAdapter();
+        e54 e54Var = m54Var.z0;
+        if (adapter != e54Var) {
+            if (i == h54Var.y || !(h54Var.r.get(i) == null || (h54Var.r.get(i) instanceof TLRPC.Document))) {
+                return e54Var.d;
+            }
+            return 1;
+        }
+        if (i == 0) {
+            return e54Var.d;
+        }
+        if (i == e54Var.s || !(e54Var.h.get(i) == null || (e54Var.h.get(i) instanceof TLRPC.Document))) {
+            return e54Var.d;
+        }
+        return 1;
     }
 }

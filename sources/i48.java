@@ -1,51 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class i48 extends FrameLayout {
-    Path a;
-    public final /* synthetic */ k48 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i48 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o58 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i48(k48 k48Var, Context context) {
-        super(context);
-        this.b = k48Var;
-        this.a = new Path();
+    public /* synthetic */ i48(o58 o58Var, byte b) {
+        this.a = b;
+        this.b = o58Var;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        float f;
-        k48 k48Var = this.b;
-        if (k48Var.h != null) {
-            if (k48Var.f) {
-                if (view == k48Var.d) {
-                    f = k48Var.e;
-                    canvas.save();
-                    this.a.rewind();
-                    this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.a);
-                    boolean drawChild = super.drawChild(canvas, view, j);
-                    canvas.restore();
-                    return drawChild;
-                }
-            } else if (view == k48Var.c) {
-                f = 1.0f - k48Var.e;
-                canvas.save();
-                this.a.rewind();
-                this.a.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (f * getMeasuredWidth()) / 2.0f, Path.Direction.CW);
-                canvas.clipPath(this.a);
-                boolean drawChild2 = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild2;
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        o58 o58Var = this.b;
+        switch (b) {
+            case 0:
+                o58Var.U1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                o58Var.U1.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o58Var.C1 = floatValue;
+                o58Var.A1.setTransitionProgress(floatValue);
+                break;
         }
-        return super.drawChild(canvas, view, j);
     }
 }

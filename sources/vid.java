@@ -1,36 +1,24 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vid implements IInterface {
-    public final IBinder a;
+public final class vid implements ef8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ bza b;
 
-    public vid(IBinder iBinder) {
-        this.a = iBinder;
+    public vid(bza bzaVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(bzaVar);
+        this.b = bzaVar;
     }
 
-    public final void a(d1e d1eVar, gz4 gz4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(d1eVar);
-            obtain.writeInt(1);
-            qdf.a(gz4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
-        }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // ef8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

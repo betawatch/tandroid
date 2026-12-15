@@ -1,145 +1,38 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class c5e extends p4e implements List, RandomAccess {
-    public static final u4e b = new u4e(i5e.e, 0);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public abstract class c5e {
+    public static RectF a;
 
-    @Override // java.util.List
-    public final void add(int i, Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return indexOf(obj) >= 0;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static void a(Path path, RectF rectF, float f) {
+        if (path == null) {
+            return;
         }
-        if (obj instanceof List) {
-            List list = (List) obj;
-            int size = size();
-            if (size == list.size()) {
-                if (list instanceof RandomAccess) {
-                    for (int i = 0; i < size; i++) {
-                        if (dff.a(get(i), list.get(i))) {
-                        }
-                    }
-                    return true;
-                }
-                u4e listIterator = listIterator(0);
-                Iterator it = list.iterator();
-                while (true) {
-                    if (listIterator.hasNext()) {
-                        if (!it.hasNext() || !dff.a(listIterator.next(), it.next())) {
-                            break;
-                        }
-                    } else if (!it.hasNext()) {
-                        return true;
-                    }
-                }
-            }
+        if (a == null) {
+            a = new RectF();
         }
-        return false;
-    }
-
-    @Override // p4e
-    public int h(Object[] objArr) {
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            objArr[i] = get(i);
-        }
-        return size;
-    }
-
-    @Override // java.util.Collection, java.util.List
-    public final int hashCode() {
-        int size = size();
-        int i = 1;
-        for (int i2 = 0; i2 < size; i2++) {
-            i = (i * 31) + get(i2).hashCode();
-        }
-        return i;
-    }
-
-    @Override // java.util.List
-    public final int indexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        int size = size();
-        for (int i = 0; i < size; i++) {
-            if (obj.equals(get(i))) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final /* synthetic */ Iterator iterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    public final int lastIndexOf(Object obj) {
-        if (obj == null) {
-            return -1;
-        }
-        for (int size = size() - 1; size >= 0; size--) {
-            if (obj.equals(get(size))) {
-                return size;
-            }
-        }
-        return -1;
-    }
-
-    @Override // java.util.List
-    public final /* synthetic */ ListIterator listIterator() {
-        return listIterator(0);
-    }
-
-    @Override // java.util.List
-    /* renamed from: m */
-    public c5e subList(int i, int i2) {
-        eff.b(i, i2, size());
-        int i3 = i2 - i;
-        return i3 == size() ? this : i3 == 0 ? i5e.e : new v4e(this, i, i3);
-    }
-
-    @Override // java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final u4e listIterator(int i) {
-        int size = size();
-        if (i >= 0 && i <= size) {
-            return isEmpty() ? b : new u4e(this, i);
-        }
-        fu3.g(eff.c(i, size, "index"));
-        return null;
-    }
-
-    @Override // java.util.List
-    public final Object remove(int i) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.List
-    public final Object set(int i, Object obj) {
-        throw new UnsupportedOperationException();
+        float f2 = 2.0f * f;
+        path.rewind();
+        a.set(0.0f, -rectF.height(), f2, (-rectF.height()) + f2);
+        path.arcTo(a, 180.0f, 90.0f);
+        a.set(rectF.width() - f2, -rectF.height(), rectF.width(), (-rectF.height()) + f2);
+        path.arcTo(a, 270.0f, 90.0f);
+        a.set(rectF.width() - f2, -f2, rectF.width(), 0.0f);
+        path.arcTo(a, 0.0f, 90.0f);
+        path.quadTo(f, 0.0f, f, 0.0f);
+        path.cubicTo(bm.M(7.62f), bm.M(-0.5f), bm.M(5.807f), bm.M(-1.502f), bm.M(6.02f), bm.M(-1.386f));
+        path.cubicTo(bm.M(4.814f), bm.M(-0.81f), bm.M(2.706f), bm.M(-0.133f), bm.M(3.6f), bm.M(-0.44f));
+        path.cubicTo(bm.M(1.004f), bm.M(-0.206f), bm.M(-0.047f), bm.M(-0.32f), bm.M(0.247f), bm.M(-0.29f));
+        path.cubicTo(bm.M(-0.334f), bm.M(-1.571f), 0.0f, bm.M(-1.155f), bm.M(-0.06f), bm.M(-1.154f));
+        path.cubicTo(bm.M(1.083f), bm.M(-2.123f), bm.M(1.667f), bm.M(-3.667f), bm.M(1.453f), bm.M(-3.12f));
+        path.cubicTo(bm.M(2.1f), bm.M(-4.793f), bm.M(1.24f), bm.M(-6.267f), bm.M(1.67f), bm.M(-5.53f));
+        float f3 = -f;
+        path.quadTo(0.0f, bm.M(2.187f) + f3, 0.0f, f3);
+        path.close();
+        path.offset(rectF.left, rectF.bottom);
     }
 }

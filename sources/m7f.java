@@ -1,41 +1,11 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class m7f {
-    public static c1a a(Bundle bundle, Bundle bundle2) {
-        if (bundle == null) {
-            if (bundle2 == null) {
-                return new c1a();
-            }
-            HashMap hashMap = new HashMap();
-            for (String str : bundle2.keySet()) {
-                str.getClass();
-                hashMap.put(str, bundle2.get(str));
-            }
-            return new c1a(hashMap);
-        }
-        ClassLoader classLoader = c1a.class.getClassLoader();
-        classLoader.getClass();
-        bundle.setClassLoader(classLoader);
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("keys");
-        ArrayList parcelableArrayList2 = bundle.getParcelableArrayList("values");
-        if (parcelableArrayList == null || parcelableArrayList2 == null || parcelableArrayList.size() != parcelableArrayList2.size()) {
-            xpb.d("Invalid bundle passed as restored state");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = parcelableArrayList.size();
-        for (int i = 0; i < size; i++) {
-            Object obj = parcelableArrayList.get(i);
-            obj.getClass();
-            linkedHashMap.put((String) obj, parcelableArrayList2.get(i));
-        }
-        return new c1a(linkedHashMap);
-    }
+public interface m7f extends IInterface {
+    void t(dle dleVar);
+
+    void zze();
 }

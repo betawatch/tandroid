@@ -1,78 +1,38 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class si2 extends ReplacementSpan {
+public final /* synthetic */ class si2 implements vd, omc {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final /* synthetic */ wi2 b;
 
-    public si2(z99 z99Var) {
-        this.a = (byte) 0;
-        this.b = z99Var;
+    public /* synthetic */ si2(wi2 wi2Var, byte b) {
+        this.a = b;
+        this.b = wi2Var;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        switch (this.a) {
-            case 0:
-                Paint.FontMetricsInt fontMetricsInt = paint.getFontMetricsInt();
-                int i6 = ((fontMetricsInt.ascent + fontMetricsInt.descent) / 2) + i4;
-                z99 z99Var = (z99) this.b;
-                int i7 = (int) f;
-                z99Var.setBounds(i7, i6 - am.M(12.0f), am.M(24.0f) + i7, am.M(12.0f) + i6);
-                z99Var.setAlpha(paint.getAlpha());
-                z99Var.draw(canvas);
-                break;
-        }
+    @Override // omc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.b.f0((zhc) obj, (View) obj2);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+    @Override // vd
+    public final void o(de deVar, int i) {
         byte b = this.a;
-        Object obj = this.b;
+        wi2 wi2Var = this.b;
         switch (b) {
             case 0:
-                if (fontMetricsInt != null) {
-                    Paint.FontMetricsInt fontMetricsInt2 = paint.getFontMetricsInt();
-                    int i3 = fontMetricsInt2.ascent;
-                    int i4 = (fontMetricsInt2.descent + i3) / 2;
-                    int y = j10.y(12.0f, i4, i3);
-                    fontMetricsInt.top = y;
-                    fontMetricsInt.ascent = y;
-                    int e = xz6.e(12.0f, i4, fontMetricsInt2.descent);
-                    fontMetricsInt.bottom = e;
-                    fontMetricsInt.descent = e;
-                }
-                return am.M(32.0f);
+                wi2Var.g0();
+                break;
             case 1:
-                return ((x87) obj).y;
-            case 2:
-                return (int) ((co7) obj).e2;
-            case 3:
-                return ((xx3) obj).getSize(paint, charSequence, i, i2, fontMetricsInt);
+                wi2Var.finishFragment();
+                break;
             default:
-                return (int) ((yjc) obj).j2;
+                wi2Var.g0();
+                break;
         }
-    }
-
-    public /* synthetic */ si2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
     }
 }

@@ -1,46 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.tgnet.ConnectionsManager;
+import android.view.View;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yq1 extends s87 {
-    public final /* synthetic */ hw1 f;
+public final class yq1 implements rf9 {
+    public final /* synthetic */ gw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yq1(hw1 hw1Var, Context context, int i, ca7 ca7Var) {
-        super(context);
-        this.f = hw1Var;
-        this.a = null;
-        if (!ca7Var.h4()) {
-            ca7Var.P4();
+    public yq1(gw1 gw1Var) {
+        this.a = gw1Var;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
+    @Override // rf9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean g(float f, float f2, int i, View view) {
+        boolean z;
+        boolean z2;
+        a aVar;
+        View view2;
+        boolean z3;
+        gw1 gw1Var = this.a;
+        vu1 vu1Var = gw1Var.w9;
+        if ((vu1Var == null || !vu1Var.z) && !gw1Var.x7()) {
+            z = ((e) gw1Var).inPreviewMode;
+            if (!z && !gw1Var.rb) {
+                gw1Var.R4 = true;
+                if (view instanceof lm1) {
+                    lm1 lm1Var = (lm1) view;
+                    xa7 messageObject = lm1Var.getMessageObject();
+                    if (messageObject != null) {
+                        if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && lm1Var.getMessageObject().D != 21 && !lm1Var.getMessageObject().Z4() && lm1Var.getMessageObject().D != 30) {
+                            z2 = false;
+                            aVar = ((e) gw1Var).actionBar;
+                            if (!aVar.C() || (gw1Var.Y7() && !z2)) {
+                                view2 = view;
+                                gw1Var.Oa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).D2(f) : false);
+                                z3 = true;
+                            } else {
+                                z3 = gw1Var.X5(view, false, true, f, f2, true, true, false);
+                                view2 = view;
+                            }
+                            if (view2 instanceof yd2) {
+                                yd2 yd2Var = (yd2) view2;
+                                if (yd2Var.getMessageObject() != null && yd2Var.getMessageObject().D != 27) {
+                                    gw1Var.Ec(i);
+                                    return true;
+                                }
+                            }
+                            return z3;
+                        }
+                    }
+                }
+                z2 = true;
+                aVar = ((e) gw1Var).actionBar;
+                if (aVar.C()) {
+                }
+                view2 = view;
+                gw1Var.Oa(view2, f, f2, view2 instanceof yd2 ? !((yd2) view2).D2(f) : false);
+                z3 = true;
+                if (view2 instanceof yd2) {
+                }
+                return z3;
+            }
         }
-        ao4 ao4Var = new ao4(context, null);
-        this.c = ao4Var;
-        ao4Var.e(jwb.G8, jwb.i6, -1);
-        ao4Var.setViewType(13);
-        ao4Var.setIsSingleCell(false);
-        addView(ao4Var, b1f.c(-1.0f, -2));
-        hc6 hc6Var = new hc6(context, null);
-        this.b = hc6Var;
-        hc6Var.setTextSize(1, 14.0f);
-        hc6Var.setGravity(19);
-        hxb.X(hc6Var, jwb.E8, null);
-        hxb.G(hc6Var, jwb.Xc, null);
-        hc6Var.setEllipsize(TextUtils.TruncateAt.END);
-        hc6Var.setSingleLine();
-        hc6Var.setLines(1);
-        hc6Var.setMaxLines(1);
-        addView(hc6Var, b1f.d(-1, -2.0f, 19, 12.0f, 0.0f, 12.0f, 0.0f));
-        TLRPC.TL_channels_getMessageAuthor tL_channels_getMessageAuthor = new TLRPC.TL_channels_getMessageAuthor();
-        tL_channels_getMessageAuthor.channel = li7.s1(i).h1(-ca7.B0(ca7Var.k));
-        tL_channels_getMessageAuthor.id = ca7Var.f1();
-        hc6Var.setAlpha(0.0f);
-        ConnectionsManager.getInstance(i).sendRequest(tL_channels_getMessageAuthor, new o32(this, i, (byte) 3));
-        setBackground(jwb.Y(jwb.x0(null, jwb.I5, false), 6, 0));
-        setEnabled(false);
+        return false;
+    }
+
+    @Override // rf9
+    public final void e() {
+    }
+
+    @Override // rf9
+    public final void h(float f) {
     }
 }

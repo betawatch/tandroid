@@ -1,23 +1,48 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ng5 implements RendererCommon.RendererEvents {
-    public final /* synthetic */ og5 a;
+public final /* synthetic */ class ng5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tg5 b;
 
-    public ng5(og5 og5Var) {
-        this.a = og5Var;
+    public /* synthetic */ ng5(tg5 tg5Var, byte b) {
+        this.a = b;
+        this.b = tg5Var;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        am.f3(new cb5(this.a, (byte) 7));
-    }
-
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        am.f3(new cb5(this.a, (byte) 7));
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        boolean z;
+        byte b = this.a;
+        tg5 tg5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tg5Var.a0 = floatValue;
+                tg5Var.b0.setAlpha(floatValue);
+                tg5Var.a.invalidate();
+                break;
+            default:
+                pg5 pg5Var = tg5Var.a;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                if (floatValue2 < 0.5f) {
+                    z = false;
+                } else {
+                    floatValue2 -= 1.0f;
+                    z = true;
+                }
+                if (z && !tg5Var.I0) {
+                    tg5Var.x0.setAlpha(1.0f);
+                    tg5Var.I0 = true;
+                    pg5Var.d.a();
+                }
+                float f = floatValue2 * 180.0f;
+                tg5Var.x0.setRotationY(f);
+                pg5Var.d.setRotationY(f);
+                break;
+        }
     }
 }

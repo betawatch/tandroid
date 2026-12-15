@@ -1,80 +1,27 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ttd extends bic implements ListIterator {
-    public final int b;
-    public int c;
-    public final nvd d;
+public abstract class ttd {
+    public static final vb4 a;
+    public static final vb4 b;
+    public static final vb4 c;
+    public static final vb4 d;
+    public static final vb4[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ttd(nvd nvdVar, int i) {
-        super((byte) 10);
-        int size = nvdVar.size();
-        if (i < 0 || i > size) {
-            fu3.g(hef.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = nvdVar;
-    }
-
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            pb5.n();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            pb5.n();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    static {
+        vb4 vb4Var = new vb4("client_side_logging", 1L);
+        vb4 vb4Var2 = new vb4("cxless_client_minimal", 1L);
+        a = vb4Var2;
+        vb4 vb4Var3 = new vb4("cxless_caf_control", 1L);
+        vb4 vb4Var4 = new vb4("module_flag_control", 1L);
+        b = vb4Var4;
+        vb4 vb4Var5 = new vb4("discovery_hint_supply", 1L);
+        vb4 vb4Var6 = new vb4("relay_casting_set_active_account", 1L);
+        vb4 vb4Var7 = new vb4("analytics_proto_enum_translation", 1L);
+        c = vb4Var7;
+        vb4 vb4Var8 = new vb4("integer_to_integer_map", 1L);
+        d = vb4Var8;
+        e = new vb4[]{vb4Var, vb4Var2, vb4Var3, vb4Var4, vb4Var5, vb4Var6, vb4Var7, vb4Var8, new vb4("relay_casting_set_remote_casting_mode", 1L), new vb4("get_relay_access_token", 1L), new vb4("get_cast_settings", 1L), new vb4("set_bundle_setting", 1L), new vb4("get_client_updated_info", 1L)};
     }
 }

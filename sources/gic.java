@@ -1,122 +1,37 @@
 // default package
 
-import sun.misc.Unsafe;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class gic extends iic {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class gic extends dic {
+    public final int e;
+    public final owb f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gic(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
+    public gic(String str, int i, owb owbVar) {
+        super(str, (owb) null);
+        this.e = i;
+        this.f = owbVar;
     }
 
-    @Override // iic
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (jic.g) {
-                    break;
-                } else if (((byte) ((jic.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & ru7.d4)) != 0) {
-                }
-                break;
-            default:
-                if (jic.g) {
-                    break;
-                } else if (((byte) ((jic.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & ru7.d4)) != 0) {
-                }
-                break;
+    @Override // dic, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 3) {
+            textPaint.setColor(vxb.v0(null, vxb.D6, false));
+        } else if (i == 2) {
+            textPaint.setColor(-1);
+        } else if (i == 1) {
+            textPaint.setColor(vxb.v0(null, vxb.Sc, false));
+        } else {
+            textPaint.setColor(vxb.v0(null, vxb.Rc, false));
         }
-        return jic.e(j, obj);
-    }
-
-    @Override // iic
-    public final double b(long j, Object obj) {
-        switch (this.b) {
+        owb owbVar = this.f;
+        if (owbVar != null) {
+            owbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
         }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // iic
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // iic
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!jic.g) {
-                    jic.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    jic.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!jic.g) {
-                    jic.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    jic.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-        }
-    }
-
-    @Override // iic
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!jic.g) {
-                    jic.l(j, obj, b);
-                    break;
-                } else {
-                    jic.k(j, obj, b);
-                    break;
-                }
-            default:
-                if (!jic.g) {
-                    jic.l(j, obj, b);
-                    break;
-                } else {
-                    jic.k(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // iic
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // iic
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // iic
-    public final boolean i() {
-        byte b = this.b;
-        return false;
     }
 }

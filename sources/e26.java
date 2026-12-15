@@ -1,62 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class e26 {
-    public static final e26 d = new e26();
-    public final wo3 a = new wo3((byte) 14);
-    public final psf b = oqd.a;
-    public final no6 c = new no6((byte) 23);
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-    public final Object a(v26 v26Var, String str) {
-        byte b;
-        v26Var.getClass();
-        jac jacVar = new jac(str);
-        Object l = new vtf(this, icd.c, jacVar, v26Var.d()).l(v26Var);
-        String str2 = (String) jacVar.f;
-        int i = jacVar.b;
-        while (i != -1 && i < str2.length()) {
-            int i2 = i + 1;
-            char charAt = str2.charAt(i);
-            if (charAt != ' ' && charAt != '\n' && charAt != '\r' && charAt != '\t') {
-                jacVar.b = i2;
-                b = vyd.a(charAt);
-                break;
-            }
-            i = i2;
-        }
-        jacVar.b = str2.length();
-        b = 10;
-        if (b == 10) {
-            return l;
-        }
-        jac.m(jacVar, "Expected EOF after parsing, but had " + str.charAt(jacVar.b - 1) + " instead", 0, 6);
-        throw null;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e26 implements DialogInterface.OnCancelListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k5 b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ e26(k5 k5Var, int i, byte b) {
+        this.a = b;
+        this.b = k5Var;
+        this.c = i;
     }
 
-    public final String b(v26 v26Var, Object obj) {
-        char[] cArr;
-        v26Var.getClass();
-        fl1 fl1Var = new fl1((byte) 1);
-        el1 el1Var = el1.c;
-        synchronized (el1Var) {
-            jt jtVar = el1Var.a;
-            cArr = null;
-            char[] cArr2 = (char[]) (jtVar.isEmpty() ? null : jtVar.removeLast());
-            if (cArr2 != null) {
-                el1Var.b -= cArr2.length;
-                cArr = cArr2;
-            }
-        }
-        if (cArr == null) {
-            cArr = new char[128];
-        }
-        fl1Var.b = cArr;
-        try {
-            new k40(new w41(fl1Var, (byte) 3), this, icd.c, new k40[icd.n.h()]).j(v26Var, obj);
-            return fl1Var.toString();
-        } finally {
-            fl1Var.b();
+    @Override // android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        switch (this.a) {
+            case 0:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
+            default:
+                ConnectionsManager.getInstance(this.b.a).cancelRequest(this.c, true);
+                break;
         }
     }
 }

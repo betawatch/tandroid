@@ -1,45 +1,47 @@
 // default package
 
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLRPC;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class wg2 implements ResultCallback {
-    public final /* synthetic */ mxb a;
-    public final /* synthetic */ pm1 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wg2 implements Executor {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public wg2(mxb mxbVar, pm1 pm1Var) {
-        this.a = mxbVar;
-        this.b = pm1Var;
+    public /* synthetic */ wg2(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onComplete(Object obj) {
-        pm1 pm1Var;
-        p14 p14Var;
-        Iterator it = ((List) obj).iterator();
-        do {
-            boolean hasNext = it.hasNext();
-            pm1Var = this.b;
-            if (!hasNext) {
-                pm1Var.onComplete(null);
-                return;
-            }
-            p14Var = (p14) it.next();
-        } while (!this.a.equals(p14Var.c));
-        p14Var.k();
-        pm1Var.onComplete(p14Var);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(TLRPC.TL_error tL_error) {
-        this.b.onComplete(null);
-    }
-
-    @Override // org.telegram.tgnet.ResultCallback
-    public final void onError(Throwable th) {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((qr3) obj).b(runnable);
+                break;
+            case 1:
+                ((rqb) obj).e(runnable);
+                break;
+            case 2:
+                ((q55) obj).post(runnable);
+                break;
+            case 3:
+                gmc.X(((a47) obj).l, runnable);
+                break;
+            case 4:
+                ((r47) obj).m0(runnable);
+                break;
+            case 5:
+                ((t57) obj).R(runnable);
+                break;
+            case 6:
+                ((l0a) obj).b.post(runnable);
+                break;
+            default:
+                ((rr3) obj).postRunnable(runnable);
+                break;
+        }
     }
 }

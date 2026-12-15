@@ -1,143 +1,271 @@
 // default package
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class qi7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zk7 b;
-    public final /* synthetic */ int c;
+public final class qi7 {
+    public final long a;
+    public boolean e;
+    public final /* synthetic */ ij7 h;
+    public final ArrayList b = new ArrayList();
+    public boolean c = true;
+    public boolean d = false;
+    public int f = -1;
+    public int g = -1;
 
-    public /* synthetic */ qi7(zk7 zk7Var, int i, byte b) {
-        this.a = b;
-        this.b = zk7Var;
-        this.c = i;
+    public qi7(ij7 ij7Var, long j) {
+        this.h = ij7Var;
+        this.a = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 3;
-        int i = this.c;
-        zk7 zk7Var = this.b;
-        switch (b) {
-            case 0:
-                zk7Var.getDownloadController().t(i);
-                return;
-            case 1:
-                zk7Var.m(i);
-                return;
-            case 2:
-                try {
-                    zk7Var.b.executeFast("DELETE FROM shortcut_widget WHERE id = " + i).stepThis().dispose();
-                    return;
-                } catch (Exception e) {
-                    zk7Var.p(e, true);
-                    return;
-                }
-            case 3:
-                zk7 zk7Var2 = this.b;
-                SQLiteCursor sQLiteCursor = null;
-                try {
-                    try {
-                        ArrayList arrayList = new ArrayList();
-                        ArrayList arrayList2 = new ArrayList();
-                        ArrayList arrayList3 = new ArrayList();
-                        vn6 vn6Var = new vn6();
-                        SQLiteDatabase sQLiteDatabase = zk7Var2.b;
-                        SQLiteCursor queryFinalized = i >= 0 ? sQLiteDatabase.queryFinalized(String.format(Locale.US, "SELECT did, last_mid, unread_count, date FROM dialogs WHERE unread_count > 0 AND folder_id = %1$d", Integer.valueOf(i)), new Object[0]) : sQLiteDatabase.queryFinalized("SELECT did, last_mid, unread_count, date FROM dialogs WHERE unread_count > 0", new Object[0]);
-                        while (queryFinalized.next()) {
-                            try {
-                                long longValue = queryFinalized.longValue(0);
-                                if (!fi3.C(longValue)) {
-                                    vk7 vk7Var = new vk7();
-                                    vk7Var.a = queryFinalized.intValue(1);
-                                    vk7Var.c = queryFinalized.intValue(2);
-                                    vk7Var.b = queryFinalized.intValue(3);
-                                    vn6Var.k(longValue, vk7Var);
-                                    if (fi3.B(longValue)) {
-                                        int i2 = (int) (longValue & 4294967295L);
-                                        if (!arrayList3.contains(Integer.valueOf(i2))) {
-                                            arrayList3.add(Integer.valueOf(i2));
-                                        }
-                                    } else if (fi3.y(longValue)) {
-                                        long j = -longValue;
-                                        if (!arrayList2.contains(Long.valueOf(j))) {
-                                            arrayList2.add(Long.valueOf(j));
-                                        }
-                                    } else if (!arrayList.contains(Long.valueOf(longValue))) {
-                                        arrayList.add(Long.valueOf(longValue));
-                                    }
-                                }
-                            } catch (Exception e2) {
-                                e = e2;
-                                sQLiteCursor = queryFinalized;
-                                zk7Var2.p(e, true);
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                    return;
-                                }
-                                return;
-                            } catch (Throwable th) {
-                                th = th;
-                                sQLiteCursor = queryFinalized;
-                                if (sQLiteCursor != null) {
-                                    sQLiteCursor.dispose();
-                                }
-                                throw th;
-                            }
-                        }
-                        queryFinalized.dispose();
-                        ArrayList arrayList4 = new ArrayList();
-                        ArrayList arrayList5 = new ArrayList();
-                        ArrayList arrayList6 = new ArrayList();
-                        if (!arrayList3.isEmpty()) {
-                            zk7Var2.V(TextUtils.join(",", arrayList3), arrayList6, arrayList);
-                        }
-                        if (!arrayList.isEmpty()) {
-                            zk7Var2.m0(arrayList, arrayList4, false);
-                        }
-                        if (!arrayList2.isEmpty()) {
-                            zk7Var2.R(TextUtils.join(",", arrayList2), arrayList5);
-                        }
-                        am.f3(new v15((Object) zk7Var2, (Object) arrayList4, (Object) arrayList5, (Object) arrayList6, (Object) vn6Var, (byte) 26));
-                        return;
-                    } catch (Throwable th2) {
-                        th = th2;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                }
-            case 4:
-                li7 messagesController = zk7Var.getMessagesController();
-                djc userConfig = messagesController.getUserConfig();
-                int i3 = this.c;
-                if (userConfig.g(i3)[0] != 2147483647L) {
-                    messagesController.d3(i3, 0, 10, false, new nd7(messagesController, i3, b2));
-                    return;
-                } else if (i3 != 1) {
-                    messagesController.u4(i3);
-                    return;
-                } else {
-                    messagesController.j0 = false;
-                    messagesController.B();
-                    return;
-                }
-            default:
-                try {
-                    SQLiteDatabase sQLiteDatabase2 = zk7Var.b;
-                    sQLiteDatabase2.executeFast("DELETE FROM business_replies WHERE topic_id = " + i).stepThis().dispose();
-                    sQLiteDatabase2.executeFast("DELETE FROM quick_replies_messages WHERE topic_id = " + i).stepThis().dispose();
-                    return;
-                } catch (Exception e4) {
-                    lf4.g(e4, true);
-                    return;
-                }
+    public final void a(final int i, final int i2) {
+        if (this.e || i2 <= 0 || i < 0) {
+            return;
         }
+        if (i2 == this.g && i == this.f) {
+            return;
+        }
+        final byte b = 1;
+        this.e = true;
+        this.f = i;
+        this.g = i2;
+        long j = this.a;
+        final byte b2 = 0;
+        ij7 ij7Var = this.h;
+        if (j < 0) {
+            TLRPC.TL_messages_search tL_messages_search = new TLRPC.TL_messages_search();
+            tL_messages_search.filter = new TLRPC.TL_inputMessagesFilterChatPhotos();
+            tL_messages_search.add_offset = i;
+            tL_messages_search.limit = i2;
+            tL_messages_search.offset_id = 0;
+            tL_messages_search.q = "";
+            tL_messages_search.peer = ij7Var.j1(j);
+            ij7Var.getConnectionsManager().sendRequest(tL_messages_search, new RequestDelegate(this) { // from class: pi7
+                public final /* synthetic */ qi7 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                    switch (b) {
+                        case 0:
+                            if (tL_error == null) {
+                                TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                                qi7 qi7Var = this.b;
+                                qi7Var.h.getMessagesStorage().p1(photos_photos.users, null, true, true);
+                                bm.f3(new ir1(qi7Var, photos_photos, i, i2, (byte) 8));
+                                break;
+                            }
+                            break;
+                        default:
+                            if (tL_error == null) {
+                                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                                qi7 qi7Var2 = this.b;
+                                qi7Var2.h.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
+                                bm.f3(new ir1(qi7Var2, messages_messages, i, i2, (byte) 9));
+                                break;
+                            }
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        TLRPC.User X1 = ij7Var.X1(Long.valueOf(j));
+        if (X1 == null) {
+            this.e = false;
+            return;
+        }
+        TLRPC.TL_photos_getUserPhotos tL_photos_getUserPhotos = new TLRPC.TL_photos_getUserPhotos();
+        tL_photos_getUserPhotos.offset = i;
+        tL_photos_getUserPhotos.limit = i2;
+        tL_photos_getUserPhotos.max_id = 0L;
+        tL_photos_getUserPhotos.user_id = ij7Var.q1(X1);
+        ij7Var.getConnectionsManager().sendRequest(tL_photos_getUserPhotos, new RequestDelegate(this) { // from class: pi7
+            public final /* synthetic */ qi7 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+                switch (b2) {
+                    case 0:
+                        if (tL_error == null) {
+                            TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) tLObject;
+                            qi7 qi7Var = this.b;
+                            qi7Var.h.getMessagesStorage().p1(photos_photos.users, null, true, true);
+                            bm.f3(new ir1(qi7Var, photos_photos, i, i2, (byte) 8));
+                            break;
+                        }
+                        break;
+                    default:
+                        if (tL_error == null) {
+                            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                            qi7 qi7Var2 = this.b;
+                            qi7Var2.h.getMessagesStorage().p1(messages_messages.users, messages_messages.chats, true, true);
+                            bm.f3(new ir1(qi7Var2, messages_messages, i, i2, (byte) 9));
+                            break;
+                        }
+                        break;
+                }
+            }
+        });
+    }
+
+    public final void b(int i, boolean z) {
+        ArrayList arrayList = this.b;
+        int i2 = 0;
+        if (arrayList.isEmpty()) {
+            a(0, 80);
+            return;
+        }
+        if (i < 0) {
+            i += arrayList.size();
+        }
+        if (i >= arrayList.size()) {
+            i -= arrayList.size();
+        }
+        if (i < 0 || i >= arrayList.size()) {
+            return;
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            if (arrayList.get(i3) == null) {
+                if (z) {
+                    while (arrayList.get(i) != null) {
+                        i++;
+                        if (i >= arrayList.size()) {
+                            i = 0;
+                        }
+                    }
+                    while (i2 <= 80) {
+                        int i4 = i + i2;
+                        if (i4 >= arrayList.size() || arrayList.get(i4) != null) {
+                            break;
+                        } else {
+                            i2++;
+                        }
+                    }
+                    if (i2 > 0) {
+                        a(i, i2);
+                        return;
+                    }
+                    return;
+                }
+                while (arrayList.get(i) != null) {
+                    i--;
+                    if (i < 0) {
+                        i = arrayList.size() - 1;
+                    }
+                }
+                while (i2 <= 80) {
+                    int i5 = i - i2;
+                    if (i5 < 0 || arrayList.get(i5) != null) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (i2 > 0) {
+                    a(i - i2, i2);
+                    return;
+                }
+                return;
+            }
+        }
+    }
+
+    public final void c(int i) {
+        if (i >= 0) {
+            ArrayList arrayList = this.b;
+            if (i < arrayList.size()) {
+                arrayList.add(0, (TLRPC.Photo) arrayList.remove(i));
+                g();
+                this.h.getNotificationCenter().k(ov7.h3, this);
+            }
+        }
+    }
+
+    public final void d(int i, int i2, TLRPC.photos_Photos photos_photos) {
+        boolean z = this.d;
+        this.e = false;
+        this.d = true;
+        this.c = false;
+        int max = Math.max(photos_photos.count, photos_photos.photos.size());
+        photos_photos.count = max;
+        ArrayList arrayList = this.b;
+        boolean z2 = max != arrayList.size() || i + i2 > arrayList.size();
+        if (!z2) {
+            int i3 = 0;
+            while (true) {
+                if (i3 >= photos_photos.photos.size()) {
+                    break;
+                }
+                int i4 = i + i3;
+                if (arrayList.get(i4) != null && ((TLRPC.Photo) arrayList.get(i4)).id != photos_photos.photos.get(i3).id) {
+                    z2 = true;
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (z2) {
+            arrayList.clear();
+            for (int i5 = 0; i5 < photos_photos.count; i5++) {
+                int i6 = i5 - i;
+                arrayList.add((i6 < 0 || i6 >= photos_photos.photos.size()) ? null : photos_photos.photos.get(i6));
+            }
+        } else {
+            for (int i7 = 0; i7 < photos_photos.photos.size(); i7++) {
+                arrayList.set(i + i7, photos_photos.photos.get(i7));
+            }
+        }
+        g();
+        this.h.getNotificationCenter().k(ov7.h3, this);
+        if (z || i != 0 || i2 >= arrayList.size() || arrayList.size() - i2 <= 80) {
+            return;
+        }
+        a(arrayList.size() - 80, 80);
+    }
+
+    public final void e(long j) {
+        int i = 0;
+        boolean z = false;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            TLRPC.Photo photo = (TLRPC.Photo) arrayList.get(i);
+            if (photo != null && photo.id == j) {
+                arrayList.remove(i);
+                i--;
+                z = true;
+            }
+            i++;
+        }
+        if (z) {
+            g();
+            this.h.getNotificationCenter().k(ov7.h3, this);
+        }
+    }
+
+    public final void f() {
+        this.b.clear();
+        this.f = -1;
+        this.g = -1;
+        this.c = true;
+        g();
+    }
+
+    public final void g() {
+        this.h.getMessagesStorage().a.b(new oi7(this, (byte) 1));
     }
 }

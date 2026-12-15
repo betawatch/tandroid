@@ -1,144 +1,145 @@
 // default package
 
-import android.view.ViewTreeObserver;
-import org.telegram.ui.Components.Crop.CropAreaView;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class e63 implements ViewTreeObserver.OnPreDrawListener {
+public final class e63 implements n63 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nt6 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ i63 e;
+    public final /* synthetic */ FrameLayout b;
 
-    public /* synthetic */ e63(i63 i63Var, nt6 nt6Var, int i, int i2, byte b) {
+    public /* synthetic */ e63(FrameLayout frameLayout, byte b) {
         this.a = b;
-        this.e = i63Var;
-        this.b = nt6Var;
-        this.c = i;
-        this.d = i2;
+        this.b = frameLayout;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
-        float f;
-        float f2;
-        float f3;
-        float f4;
+    @Override // n63
+    public final boolean a() {
         byte b = this.a;
-        nt6 nt6Var = this.b;
-        i63 i63Var = this.e;
-        int i = this.d;
-        int i2 = this.c;
+        FrameLayout frameLayout = this.b;
         switch (b) {
             case 0:
-                i63Var.l(false);
-                CropAreaView cropAreaView = i63Var.a;
-                if (nt6Var != null) {
-                    float f5 = nt6Var.v;
-                    if (f5 > 1.0E-4f) {
-                        cropAreaView.setLockedAspectRatio(f5);
-                        h63 h63Var = i63Var.N;
-                        if (h63Var != null) {
-                            h63Var.i0(true);
-                        }
-                    }
-                    i63Var.setFreeform(nt6Var.u);
-                    float aspectRatio = cropAreaView.getAspectRatio();
-                    int i3 = nt6Var.k;
-                    if (i3 == 90 || i3 == 270) {
-                        aspectRatio = 1.0f / aspectRatio;
-                        g63 g63Var = i63Var.M;
-                        f = g63Var.b;
-                        f2 = g63Var.a;
-                        i2 = i;
-                        i = i2;
-                    } else {
-                        g63 g63Var2 = i63Var.M;
-                        f = g63Var2.a;
-                        f2 = g63Var2.b;
-                    }
-                    if (!i63Var.y || cropAreaView.getLockAspectRatio() <= 0.0f) {
-                        cropAreaView.e(i63Var.getCurrentWidth(), i63Var.getCurrentHeight(), (((float) i3) + i63Var.M.g) % 180.0f != 0.0f, i63Var.y);
-                    } else {
-                        cropAreaView.setLockedAspectRatio(1.0f / cropAreaView.getLockAspectRatio());
-                        cropAreaView.setActualRect(cropAreaView.getLockAspectRatio());
-                    }
-                    i63Var.M.d(i3);
-                    cropAreaView.setActualRect((aspectRatio * nt6Var.e) / nt6Var.f);
-                    g63 g63Var3 = i63Var.M;
-                    g63Var3.j = nt6Var.l;
-                    g63Var3.e(nt6Var.d);
-                    g63 g63Var4 = i63Var.M;
-                    float f6 = nt6Var.a * i;
-                    float f7 = g63Var4.f;
-                    g63Var4.g(f6 * f7, nt6Var.b * i2 * f7);
-                    float max = Math.max(cropAreaView.getCropWidth() / f, cropAreaView.getCropHeight() / f2);
-                    g63 g63Var5 = i63Var.M;
-                    g63Var5.f(nt6Var.c * (max / g63Var5.f), 0.0f, 0.0f);
-                    i63Var.r(false);
-                    h63 h63Var2 = i63Var.N;
-                    if (h63Var2 != null) {
-                        h63Var2.z0(false);
-                    }
+                g63 g63Var = (g63) frameLayout;
+                g63Var.d.invalidate();
+                return g63Var.f.j();
+            case 1:
+                l63 l63Var = (l63) frameLayout;
+                l63Var.e.invalidate();
+                return l63Var.h.j();
+            default:
+                wg8 wg8Var = ((xg8) frameLayout).a;
+                if (wg8Var == null) {
+                    return false;
                 }
-                cropAreaView.getViewTreeObserver().removeOnPreDrawListener(this);
+                PhotoViewer photoViewer = ((hj8) wg8Var).a;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return photoViewer.K();
+        }
+    }
+
+    @Override // n63
+    public final void b() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((g63) frameLayout).f.o();
+                break;
+            case 1:
+                ((l63) frameLayout).h.o();
                 break;
             default:
-                i63Var.l(false);
-                CropAreaView cropAreaView2 = i63Var.a;
-                if (nt6Var != null) {
-                    float f8 = nt6Var.v;
-                    if (f8 > 1.0E-4f) {
-                        cropAreaView2.setLockedAspectRatio(f8);
-                        h63 h63Var3 = i63Var.N;
-                        if (h63Var3 != null) {
-                            h63Var3.i0(true);
-                        }
-                    }
-                    i63Var.setFreeform(nt6Var.u);
-                    float aspectRatio2 = cropAreaView2.getAspectRatio();
-                    int i4 = nt6Var.k;
-                    if (i4 == 90 || i4 == 270) {
-                        aspectRatio2 = 1.0f / aspectRatio2;
-                        g63 g63Var6 = i63Var.M;
-                        f3 = g63Var6.b;
-                        f4 = g63Var6.a;
-                        i2 = i;
-                        i = i2;
-                    } else {
-                        g63 g63Var7 = i63Var.M;
-                        f3 = g63Var7.a;
-                        f4 = g63Var7.b;
-                    }
-                    if (!i63Var.y || cropAreaView2.getLockAspectRatio() <= 0.0f) {
-                        cropAreaView2.e(i63Var.getCurrentWidth(), i63Var.getCurrentHeight(), (((float) i4) + i63Var.M.g) % 180.0f != 0.0f, i63Var.y);
-                    } else {
-                        cropAreaView2.setLockedAspectRatio(1.0f / cropAreaView2.getLockAspectRatio());
-                        cropAreaView2.setActualRect(cropAreaView2.getLockAspectRatio());
-                    }
-                    i63Var.M.d(i4);
-                    cropAreaView2.setActualRect((aspectRatio2 * nt6Var.e) / nt6Var.f);
-                    g63 g63Var8 = i63Var.M;
-                    g63Var8.j = nt6Var.l;
-                    g63Var8.e(nt6Var.d);
-                    g63 g63Var9 = i63Var.M;
-                    float f9 = nt6Var.a * i;
-                    float f10 = g63Var9.f;
-                    g63Var9.g(f9 * f10, nt6Var.b * i2 * f10);
-                    float max2 = Math.max(cropAreaView2.getCropWidth() / f3, cropAreaView2.getCropHeight() / f4);
-                    g63 g63Var10 = i63Var.M;
-                    g63Var10.f(nt6Var.c * (max2 / g63Var10.f), 0.0f, 0.0f);
-                    i63Var.r(false);
-                    h63 h63Var4 = i63Var.N;
-                    if (h63Var4 != null) {
-                        h63Var4.z0(false);
-                    }
-                }
-                cropAreaView2.getViewTreeObserver().removeOnPreDrawListener(this);
+                ((xg8) frameLayout).b.o();
                 break;
         }
-        return false;
+    }
+
+    @Override // n63
+    public final void c() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((g63) frameLayout).f.a.g(1, true);
+                break;
+            case 1:
+                ((l63) frameLayout).h.a.g(1, true);
+                break;
+            default:
+                ((xg8) frameLayout).b.a.g(1, true);
+                break;
+        }
+    }
+
+    @Override // n63
+    public final boolean d() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                g63 g63Var = (g63) frameLayout;
+                d63 d63Var = g63Var.f;
+                boolean m = d63Var.m(-90.0f);
+                d63Var.i();
+                g63Var.d.invalidate();
+                return m;
+            case 1:
+                l63 l63Var = (l63) frameLayout;
+                d63 d63Var2 = l63Var.h;
+                boolean m2 = d63Var2.m(-90.0f);
+                d63Var2.i();
+                l63Var.e.invalidate();
+                return m2;
+            default:
+                wg8 wg8Var = ((xg8) frameLayout).a;
+                if (wg8Var == null) {
+                    return false;
+                }
+                PhotoViewer photoViewer = ((hj8) wg8Var).a;
+                Drawable[] drawableArr = PhotoViewer.f9;
+                return photoViewer.L(-90.0f, false, null);
+        }
+    }
+
+    @Override // n63
+    public final void e() {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((g63) frameLayout).f.k();
+                break;
+            case 1:
+                ((l63) frameLayout).h.k();
+                break;
+            default:
+                ((xg8) frameLayout).b.k();
+                break;
+        }
+    }
+
+    @Override // n63
+    public final void f(float f) {
+        byte b = this.a;
+        FrameLayout frameLayout = this.b;
+        switch (b) {
+            case 0:
+                ((g63) frameLayout).f.setRotation(f);
+                break;
+            case 1:
+                ((l63) frameLayout).h.setRotation(f);
+                break;
+            default:
+                xg8 xg8Var = (xg8) frameLayout;
+                xg8Var.b.setRotation(f);
+                wg8 wg8Var = xg8Var.a;
+                if (wg8Var != null) {
+                    ((hj8) wg8Var).b(false);
+                    break;
+                }
+                break;
+        }
     }
 }

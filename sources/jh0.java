@@ -3,7 +3,7 @@
 import android.app.Dialog;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public interface jh0 {
     void a(boolean z);
@@ -20,7 +20,7 @@ public interface jh0 {
 
     void g(int i);
 
-    boolean i();
+    boolean h();
 
     m41 j();
 
@@ -28,9 +28,9 @@ public interface jh0 {
 
     void p();
 
-    boolean t();
+    boolean s();
 
-    boolean u(Dialog dialog);
+    boolean t(Dialog dialog);
 
     boolean x();
 }

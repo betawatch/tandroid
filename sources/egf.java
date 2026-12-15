@@ -1,74 +1,32 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class egf extends isf {
-    private static final msf zzb = new zpd();
-    private static final egf zzd;
-    private int zze;
-    private xgf zzf;
-    private slf zzg;
-    private qsf zzh = euf.d;
-    private lsf zzi = jsf.d;
-
-    static {
-        egf egfVar = new egf();
-        zzd = egfVar;
-        isf.e(egf.class, egfVar);
-    }
-
-    public static bgf l() {
-        return (bgf) zzd.j();
-    }
-
-    public static /* synthetic */ void m(egf egfVar, xgf xgfVar) {
-        egfVar.zzf = xgfVar;
-        egfVar.zze |= 1;
-    }
-
-    public static void n(egf egfVar, ArrayList arrayList) {
-        List list = egfVar.zzi;
-        if (!((yqf) list).a) {
-            int size = list.size();
-            int i = size == 0 ? 10 : size << 1;
-            jsf jsfVar = (jsf) list;
-            if (i < jsfVar.c) {
-                dc8.i();
-                return;
+public abstract class egf {
+    public static boolean a(ika ikaVar, Collection collection) {
+        collection.getClass();
+        if (collection instanceof vsd) {
+            collection = ((vsd) collection).zza();
+        }
+        boolean z = false;
+        if (!(collection instanceof Set) || collection.size() <= ikaVar.size()) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                z |= ikaVar.remove(it.next());
             }
-            egfVar.zzi = new jsf(Arrays.copyOf(jsfVar.b, i), jsfVar.c, true);
+            return z;
         }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((jsf) egfVar.zzi).zzh(((yef) obj).a);
+        Iterator<E> it2 = ikaVar.iterator();
+        while (it2.hasNext()) {
+            if (collection.contains(it2.next())) {
+                it2.remove();
+                z = true;
+            }
         }
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new fuf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", mlf.class, "zzi", wcf.E});
-        }
-        if (i2 == 3) {
-            return new egf();
-        }
-        if (i2 == 4) {
-            return new bgf(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return z;
     }
 }

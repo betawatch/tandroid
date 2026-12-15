@@ -1,96 +1,37 @@
 // default package
 
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g76 implements xkc {
+public final /* synthetic */ class g76 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ b76 c;
-    public final /* synthetic */ Long d;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLRPC.Chat d;
 
-    public /* synthetic */ g76(LaunchActivity launchActivity, b76 b76Var, Long l, byte b) {
+    public /* synthetic */ g76(gw1 gw1Var, long j, TLRPC.Chat chat, byte b) {
         this.a = b;
-        this.b = launchActivity;
-        this.c = b76Var;
-        this.d = l;
+        this.b = gw1Var;
+        this.c = j;
+        this.d = chat;
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Long l = this.d;
-        b76 b76Var = this.c;
-        LaunchActivity launchActivity = this.b;
-        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        TLRPC.Chat chat = this.d;
+        long j = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
                 String str = LaunchActivity.D1;
-                try {
-                    b76Var.run();
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                }
-                e Q = LaunchActivity.Q();
-                if (storyItem != null) {
-                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                        if (Q != null) {
-                            storyItem.dialogId = l.longValue();
-                            ukb createOverlayStoryViewer = Q.createOverlayStoryViewer();
-                            createOverlayStoryViewer.z();
-                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
-                            break;
-                        }
-                    } else {
-                        m41 Y = m41.Y();
-                        if (Y != null) {
-                            ku2.u(null, 2131744179, Y, R.raw.story_bomb1, 36);
-                            break;
-                        }
-                    }
-                } else {
-                    m41 Y2 = m41.Y();
-                    if (Y2 != null) {
-                        ku2.u(null, 2131744179, Y2, R.raw.story_bomb2, 36);
-                        break;
-                    }
-                }
+                m41.b0(gw1Var).I(R.raw.stars_send, fi6.M0(2131744554, null), bm.V2(fi6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 break;
             default:
-                String str2 = LaunchActivity.D1;
-                try {
-                    b76Var.run();
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                }
-                e Q2 = LaunchActivity.Q();
-                if (storyItem != null) {
-                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
-                        if (Q2 != null) {
-                            storyItem.dialogId = l.longValue();
-                            ukb createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
-                            createOverlayStoryViewer2.z();
-                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
-                            break;
-                        }
-                    } else {
-                        m41 Y3 = m41.Y();
-                        if (Y3 != null) {
-                            ku2.u(null, 2131744179, Y3, R.raw.story_bomb1, 36);
-                            break;
-                        }
-                    }
-                } else {
-                    m41 Y4 = m41.Y();
-                    if (Y4 != null) {
-                        ku2.u(null, 2131744179, Y4, R.raw.story_bomb2, 36);
-                        break;
-                    }
-                }
+                m41.b0(gw1Var).I(R.raw.stars_send, fi6.M0(2131744554, null), bm.V2(fi6.G((int) j, "StarsSubscriptionCompletedText", chat.title))).k(true);
                 break;
         }
     }

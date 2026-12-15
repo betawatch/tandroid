@@ -1,27 +1,24 @@
 // default package
 
-import j$.util.Objects;
+import android.os.Build;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class kn7 {
-    public final v9c a;
-    public final eac b;
-    public final dac c;
-    public final nec d;
-    public final boolean e;
-    public final boolean f;
-    public int g;
-    public sr4 h;
+    public Method a;
+    public Method b;
+    public Method c;
 
-    public kn7(v9c v9cVar, eac eacVar, dac dacVar) {
-        this.a = v9cVar;
-        this.b = eacVar;
-        this.c = dacVar;
-        int i = v9cVar.b;
-        sr4 sr4Var = v9cVar.g;
-        this.e = i == 2;
-        this.f = Objects.equals(sr4Var.t, "application/x-itut-t35");
-        this.d = "audio/true-hd".equals(sr4Var.t) ? new nec() : null;
+    public kn7(Method method, Method method2, Method method3) {
+        this.a = method;
+        this.b = method2;
+        this.c = method3;
+    }
+
+    public static void a() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+        }
     }
 }

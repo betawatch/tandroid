@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class fm0 implements Runnable {
     public boolean a;
@@ -43,16 +43,16 @@ public final class fm0 implements Runnable {
                     gm0Var.i[i2] = new Canvas(gm0Var.f[i2]);
                     gm0Var.i[i2].scale(i / gm0Var.e[i2].getWidth(), i3 / gm0Var.e[i2].getHeight());
                 } catch (Throwable th) {
-                    lf4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
             Bitmap[] bitmapArr2 = gm0Var.f;
             if (i2 == 1) {
-                bitmapArr2[i2].eraseColor(jwb.w0(jwb.d6, gm0Var.y));
+                bitmapArr2[i2].eraseColor(vxb.u0(vxb.X5, gm0Var.y));
             } else {
                 bitmapArr2[i2].eraseColor(0);
             }
-            paint.setAlpha(ru7.d4);
+            paint.setAlpha(ov7.d4);
             Utilities.stackBlurBitmap(gm0Var.e[i2], 15);
             Canvas canvas = gm0Var.i[i2];
             if (canvas != null) {
@@ -64,6 +64,6 @@ public final class fm0 implements Runnable {
                 i2++;
             }
         }
-        am.f3(new tz(this, (byte) 13));
+        bm.f3(new uz(this, (byte) 13));
     }
 }

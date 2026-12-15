@@ -8,9 +8,9 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class k02 extends xl5 {
+public final class k02 extends sm5 {
     public final RectF l1;
     private final Path m1;
     private final Path n1;
@@ -31,10 +31,10 @@ public final class k02 extends xl5 {
         this.p1 = -1.0f;
         this.q1 = -1.0f;
         this.s1 = -1;
-        this.t1 = am.O(7.0f);
+        this.t1 = bm.O(7.0f);
         this.u1 = new Paint(1);
-        this.E = am.O(8.0f);
-        this.F = am.O(7.0f);
+        this.E = bm.O(8.0f);
+        this.F = bm.O(7.0f);
     }
 
     public static void A(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7) {
@@ -49,7 +49,7 @@ public final class k02 extends xl5 {
         path.cubicTo((f3 * tan2) + f8, (f4 * tan2) + f9, f10 - (f5 * tan2), f11 - (f6 * tan2), f10, f11);
     }
 
-    @Override // xl5
+    @Override // sm5
     public final void c(Canvas canvas, float f) {
         if (-1 != this.s1) {
             this.s1 = -1;
@@ -60,32 +60,32 @@ public final class k02 extends xl5 {
         RectF rectF = this.l1;
         path.computeBounds(rectF, true);
         rectF.right -= this.t1;
-        float round = rectF.height() < am.O(44.0f) ? Math.round(rectF.height() * 0.36f) : am.O(7.0f);
+        float round = rectF.height() < bm.O(44.0f) ? Math.round(rectF.height() * 0.36f) : bm.O(7.0f);
         if (Math.abs(round - this.t1) > 0.5f) {
             this.t1 = round;
-            float f2 = round / am.p;
-            this.E = am.O(8.0f);
-            this.F = am.O(f2);
+            float f2 = round / bm.p;
+            this.E = bm.O(8.0f);
+            this.F = bm.O(f2);
             p(0.0f, this.r1 + 0.01f);
             this.o1 = -1.0f;
             invalidate();
             return;
         }
-        float i = Utilities.i(this.r1, rectF.bottom - am.O(8.0f), am.O(8.0f) + rectF.top) - rectF.top;
+        float i = Utilities.i(this.r1, rectF.bottom - bm.O(8.0f), bm.O(8.0f) + rectF.top) - rectF.top;
         if (Math.abs(rectF.width() - this.o1) > 0.5f || Math.abs(rectF.height() - this.p1) > 0.5f || Math.abs(i - this.q1) > 0.5f) {
             float width = rectF.width();
             float height = rectF.height();
             this.o1 = width;
             this.p1 = height;
             this.q1 = i;
-            if (height < am.O(44.0f)) {
+            if (height < bm.O(44.0f)) {
                 float f3 = height / 2.0f;
                 float f4 = this.t1;
-                float O = am.O(7.0f);
-                float O2 = am.O(4.0f);
+                float O = bm.O(7.0f);
+                float O2 = bm.O(4.0f);
                 double d = f3;
                 double d2 = O2;
-                float O3 = ((f4 + width) - am.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
+                float O3 = ((f4 + width) - bm.O(2.0f)) + ((float) ((d2 / Math.sin(Math.atan2(f4, d))) - d2));
                 float f5 = O3 - width;
                 float hypot = (float) Math.hypot(f5, d);
                 float f6 = f5 / hypot;
@@ -101,11 +101,11 @@ public final class k02 extends xl5 {
                 path2.arcTo(0.0f, 0.0f, f3 * 2.0f, height, 90.0f, 180.0f, false);
                 path2.close();
             } else {
-                float O4 = am.O(8.0f);
-                float O5 = am.O(7.0f);
-                float min = Math.min(height / 2.0f, am.O(18.0f));
+                float O4 = bm.O(8.0f);
+                float O5 = bm.O(7.0f);
+                float min = Math.min(height / 2.0f, bm.O(18.0f));
                 float f9 = i - O4;
-                float max = Math.max(am.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O4)));
+                float max = Math.max(bm.O(4.0f), Math.min(min, Math.min(f9, (height - i) - O4)));
                 Path path3 = this.m1;
                 path3.rewind();
                 path3.moveTo(min, 0.0f);
@@ -116,10 +116,10 @@ public final class k02 extends xl5 {
                 float f11 = height - max;
                 float min2 = Math.min(f11, i + O4);
                 path3.lineTo(width, max2);
-                float O6 = am.O(2.0f);
-                float O7 = am.O(1.5f);
+                float O6 = bm.O(2.0f);
+                float O7 = bm.O(1.5f);
                 double d3 = O6;
-                float O8 = ((O5 + width) - am.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O4, O5))) - d3));
+                float O8 = ((O5 + width) - bm.O(2.0f)) + ((float) ((d3 / Math.sin(Math.atan2(O4, O5))) - d3));
                 float f12 = O8 - width;
                 double d4 = f12;
                 float f13 = i - max2;
@@ -151,7 +151,7 @@ public final class k02 extends xl5 {
         canvas.drawPath(this.n1, paint);
     }
 
-    @Override // xl5
+    @Override // sm5
     public final void p(float f, float f2) {
         this.r1 = f2;
         super.p(f, f2);

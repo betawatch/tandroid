@@ -1,19 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gr3 implements Runnable {
-    public final boolean a;
-    public final js5 b;
+public final class gr3 {
+    public final int a;
+    public int b;
+    public final boolean c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public gr3(int i, js5 js5Var) {
+    public gr3(int i, int i2, boolean z) {
         this.a = i;
-        this.b = js5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.b.run();
+        this.b = i2;
+        this.c = z;
     }
 }

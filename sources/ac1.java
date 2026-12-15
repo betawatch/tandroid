@@ -1,41 +1,13 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import org.telegram.messenger.camera.CameraView;
-import org.webrtc.SurfaceTextureHelper;
+import android.hardware.Camera;
+import org.telegram.messenger.camera.CameraSession;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ac1 implements SurfaceTexture.OnFrameAvailableListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ ac1(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
-    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
-                return;
-            case 1:
-                ((cj4) obj).b(false, true, true);
-                return;
-            case 2:
-                cx9 cx9Var = (cx9) obj;
-                synchronized (cx9Var.b) {
-                    cx9Var.m = true;
-                    cx9Var.b.notifyAll();
-                }
-                return;
-            default:
-                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
-                return;
-        }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class ac1 implements Camera.AutoFocusCallback {
+    @Override // android.hardware.Camera.AutoFocusCallback
+    public final void onAutoFocus(boolean z, Camera camera) {
+        CameraSession.lambda$new$0(z, camera);
     }
 }

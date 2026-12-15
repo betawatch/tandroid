@@ -1,28 +1,28 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzlu extends hob implements rv4 {
+final class zzlu extends spb implements ew4 {
     int zza;
     final /* synthetic */ zzly zzb;
     private /* synthetic */ Object zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzlu(zzly zzlyVar, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzlu(zzly zzlyVar, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzb = zzlyVar;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzlu zzluVar = new zzlu(this.zzb, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzlu zzluVar = new zzlu(this.zzb, qz2Var);
         zzluVar.zzc = obj;
         return zzluVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlu) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzlu) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:10:0x0056, code lost:
@@ -32,9 +32,9 @@ final class zzlu extends hob implements rv4 {
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0058, code lost:
     
         r8 = r8.zzb;
-        r8.zza = m7e.a();
+        r8.zza = k9e.a();
         r9 = r8.zzD();
-        q3e.b(r9.zza(), new com.google.android.recaptcha.internal.zzlt(r5, r8, null));
+        i5e.b(r9.zza(), new com.google.android.recaptcha.internal.zzlt(r5, r8, null));
      */
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0071, code lost:
     
@@ -51,26 +51,26 @@ final class zzlu extends hob implements rv4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         int i = this.zza;
-        mhc mhcVar = mhc.a;
-        zz2 zz2Var = zz2.a;
+        fjc fjcVar = fjc.a;
+        m03 m03Var = m03.a;
         if (i == 0) {
-            w6f.b(obj);
+            q8f.b(obj);
             zzhk zzhkVar2 = (zzhk) this.zzc;
             zzdj zzn = this.zzb.zzn();
             zzmc[] zzmcVarArr = {zzmc.zzd, zzmc.zzc, zzmc.zzb};
             this.zzc = zzhkVar2;
             this.zza = 1;
             Object zzb = zzn.zzb(zzmcVarArr, this);
-            if (zzb != zz2Var) {
+            if (zzb != m03Var) {
                 zzhkVar = zzhkVar2;
                 obj = zzb;
             }
-            return zz2Var;
+            return m03Var;
         }
         zzhkVar = (zzhk) this.zzc;
-        w6f.b(obj);
+        q8f.b(obj);
         if (((Boolean) obj).booleanValue()) {
-            return mhcVar;
+            return fjcVar;
         }
         zzdj zzn2 = this.zzb.zzn();
         zzmc zzmcVar = zzmc.zzb;

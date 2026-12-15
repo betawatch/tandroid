@@ -1,41 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gsf implements qtf {
-    public static final gsf b = new gsf(0);
-    public final /* synthetic */ byte a;
+public final class gsf extends trf implements ScheduledExecutorService {
+    public final ScheduledExecutorService b;
 
-    public /* synthetic */ gsf(byte b2) {
-        this.a = b2;
+    public gsf(ScheduledExecutorService scheduledExecutorService) {
+        super(scheduledExecutorService);
+        this.b = scheduledExecutorService;
     }
 
-    @Override // qtf
-    public final fuf zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!isf.class.isAssignableFrom(cls)) {
-                    ih6.i("Unsupported message type: ".concat(cls.getName()));
-                    return null;
-                }
-                try {
-                    return (fuf) isf.k(cls.asSubclass(isf.class)).h(3, null);
-                } catch (Exception e) {
-                    odc.g("Unable to get message info for ".concat(cls.getName()), e);
-                    return null;
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
-        }
+    @Override // trf, java.lang.AutoCloseable
+    public final /* synthetic */ void close() {
+        a3.j(this);
     }
 
-    @Override // qtf
-    public final boolean zzc(Class cls) {
-        switch (this.a) {
-            case 0:
-                return isf.class.isAssignableFrom(cls);
-            default:
-                return false;
-        }
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
+        ksf ksfVar = new ksf(Executors.callable(runnable, null));
+        return new vrf(ksfVar, this.b.schedule(ksfVar, j, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        fsf fsfVar = new fsf(runnable);
+        return new vrf(fsfVar, this.b.scheduleAtFixedRate(fsfVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
+        fsf fsfVar = new fsf(runnable);
+        return new vrf(fsfVar, this.b.scheduleWithFixedDelay(fsfVar, j, j2, timeUnit));
+    }
+
+    @Override // java.util.concurrent.ScheduledExecutorService
+    public final /* bridge */ /* synthetic */ ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
+        ksf ksfVar = new ksf(callable);
+        return new vrf(ksfVar, this.b.schedule(ksfVar, j, timeUnit));
     }
 }

@@ -1,118 +1,281 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.text.Editable;
-import java.io.File;
-import java.io.FileOutputStream;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.Utilities;
+import java.util.Collections;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class dg2 implements v22 {
-    public final /* synthetic */ b32 a;
-    public final /* synthetic */ TL_stories.TL_premium_boostsStatus b;
-    public final /* synthetic */ ewb c;
-    public final /* synthetic */ a55 d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ ji1 f;
-    public final /* synthetic */ fj1 h;
+public final class dg2 extends FrameLayout {
+    public final int[] E;
+    public final gw1 a;
+    public cg2 b;
+    public List c;
+    public boolean d;
+    public xa7 e;
+    public final byte f;
+    public final byte h;
+    public float n;
+    public float r;
+    public float s;
+    public long w;
+    public boolean x;
+    public boolean y;
 
-    public dg2(b32 b32Var, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus, ewb ewbVar, a55 a55Var, long j, ji1 ji1Var, fj1 fj1Var) {
-        this.a = b32Var;
-        this.b = tL_premium_boostsStatus;
-        this.c = ewbVar;
-        this.d = a55Var;
-        this.e = j;
-        this.f = ji1Var;
-        this.h = fj1Var;
+    public dg2(gw1 gw1Var, Context context) {
+        super(context);
+        this.c = Collections.EMPTY_LIST;
+        this.f = (byte) 22;
+        this.h = (byte) 24;
+        this.E = new int[2];
+        setVisibility(8);
+        this.a = gw1Var;
+        setClipToPadding(false);
+        setClipChildren(false);
+        gw1Var.A0.k(new y(this, (byte) 26));
     }
 
-    @Override // v22
-    public final void D0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2) {
-        b32 b32Var = this.a;
-        try {
-            HashMap<Object, Object> selectedPhotos = b32Var.p1.getSelectedPhotos();
-            if (selectedPhotos.isEmpty()) {
-                return;
+    public final void a(boolean z) {
+        if (z) {
+            setVisibility(0);
+            post(new bg2(this, (byte) 1));
+            return;
+        }
+        this.y = false;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+        duration.addUpdateListener(new h02(this, (byte) 11));
+        duration.addListener(new o91((Object) this, (byte) 25));
+        duration.start();
+    }
+
+    public final xa7 b() {
+        sa7 S6;
+        TLRPC.TL_messageReactions tL_messageReactions;
+        ArrayList<TLRPC.ReactionCount> arrayList;
+        if (!this.d || this.c.isEmpty()) {
+            return null;
+        }
+        int i = 0;
+        xa7 xa7Var = (xa7) this.c.get(0);
+        if (xa7Var.d1() != 0 && (S6 = this.a.S6(xa7Var.d1())) != null) {
+            ArrayList arrayList2 = S6.d;
+            int size = arrayList2.size();
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                xa7 xa7Var2 = (xa7) obj;
+                TLRPC.Message message = xa7Var2.k;
+                if (message != null && (tL_messageReactions = message.reactions) != null && (arrayList = tL_messageReactions.results) != null && !arrayList.isEmpty()) {
+                    return xa7Var2;
+                }
             }
-            vt6 vt6Var = (vt6) selectedPhotos.values().iterator().next();
-            String str = vt6Var.h;
-            if (str == null) {
-                str = vt6Var.I;
+        }
+        return xa7Var;
+    }
+
+    public final void c(boolean z) {
+        int height;
+        boolean z2;
+        boolean z3;
+        if (!this.d || this.e == null || this.b == null) {
+            return;
+        }
+        long min = Math.min(16L, System.currentTimeMillis() - this.w);
+        this.w = System.currentTimeMillis();
+        float f = this.n;
+        float f2 = this.r;
+        byte b = 0;
+        if (f != f2) {
+            float f3 = min / 220.0f;
+            if (f2 > f) {
+                this.n = Math.min(f + f3, f2);
+            } else if (f2 < f) {
+                this.n = Math.max(f - f3, f2);
             }
-            if (str != null) {
-                File file = new File(gf4.A(4), Utilities.b.nextInt() + ".jpg");
-                Point e1 = am.e1();
-                Bitmap H = us5.H(str, null, (float) e1.x, (float) e1.y, true);
-                H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                cg2 cg2Var = new cg2(new x4d(file, file, ""), H, false, (byte) 0);
-                cg2Var.X1 = this.b;
-                cg2Var.a.a = this.c;
-                cg2Var.r1 = this.d;
-                cg2Var.H1 = false;
-                cg2Var.G1 = false;
-                cg2Var.p1 = 0.2f;
-                cg2Var.i1(this.e);
-                cg2Var.K1 = new bg2(b32Var, this.f, (byte) 0);
-                kh0 kh0Var = new kh0();
-                kh0Var.a = true;
-                kh0Var.e = true;
-                this.h.showAsSheet(cg2Var, kh0Var);
-                b32Var.dismiss();
+            bm.f3(new bg2(this, b));
+        }
+        gw1 gw1Var = this.a;
+        es1 es1Var = gw1Var.A0;
+        int[] iArr = this.E;
+        es1Var.getLocationInWindow(iArr);
+        byte b2 = 1;
+        float f4 = iArr[1];
+        getLocationInWindow(iArr);
+        float f5 = (f4 - iArr[1]) - gw1Var.pa;
+        for (int i = 0; i < es1Var.getChildCount(); i++) {
+            View childAt = es1Var.getChildAt(i);
+            if (childAt instanceof yd2) {
+                yd2 yd2Var = (yd2) childAt;
+                xa7 messageObject = yd2Var.getMessageObject();
+                if (messageObject.f1() == this.e.f1()) {
+                    boolean Q3 = messageObject.Q3();
+                    cg2 cg2Var = this.b;
+                    if (cg2Var != null) {
+                        cg2Var.setMirrorX(Q3);
+                        cg2 cg2Var2 = this.b;
+                        int M = bm.M(4.0f);
+                        boolean z4 = fi6.a0;
+                        byte b3 = this.h;
+                        int i2 = M + ((z4 || Q3) ? (byte) 0 : b3);
+                        float f6 = this.f;
+                        int M2 = bm.M(f6);
+                        int M3 = bm.M(4.0f);
+                        if (!fi6.a0 && !Q3) {
+                            b3 = 0;
+                        }
+                        cg2Var2.setPadding(i2, M2, M3 + b3, bm.M(f6));
+                    }
+                    int height2 = getHeight() != 0 ? getHeight() : es1Var.getHeight();
+                    if (yd2Var.getCurrentMessagesGroup() != null) {
+                        ra7 ra7Var = yd2Var.getCurrentMessagesGroup().m;
+                        height = ra7Var.d - ra7Var.b;
+                    } else {
+                        height = yd2Var.getHeight();
+                    }
+                    float y = (yd2Var.getY() + f5) - bm.M(74.0f);
+                    float M4 = bm.M(14.0f);
+                    float M5 = height2 - bm.M(218.0f);
+                    qs1 qs1Var = gw1Var.m2;
+                    if (qs1Var != null && qs1Var.getVisibility() == 0) {
+                        M4 += qs1Var.getHeight();
+                    }
+                    float f7 = height;
+                    if (y <= M4 - (f7 / 2.0f) || y >= M5) {
+                        if (y < (M4 - f7) - bm.M(92.0f) || y > M5) {
+                            z2 = false;
+                        } else {
+                            this.s = bm.M(56.0f) + height;
+                            this.r = 1.0f;
+                            z2 = true;
+                        }
+                        z3 = z2;
+                    } else {
+                        this.r = 0.0f;
+                        z3 = true;
+                        z2 = false;
+                    }
+                    if (!z) {
+                        this.n = this.r;
+                    }
+                    float interpolation = (f73.f.getInterpolation(this.n) * this.s) + y;
+                    cg2 cg2Var3 = this.b;
+                    if (cg2Var3 != null) {
+                        if (z2 != cg2Var3.O) {
+                            cg2Var3.setFlippedVertically(z2);
+                            bm.f3(new bg2(this, b));
+                        }
+                        if (z3 != this.b.isEnabled()) {
+                            this.b.setEnabled(z3);
+                            this.b.invalidate();
+                            if (z3) {
+                                this.b.setVisibility(0);
+                                if (!this.y) {
+                                    this.y = true;
+                                    this.b.m(this.e, gw1Var.s8, true);
+                                }
+                            }
+                        }
+                        this.b.setTranslationY(c4f.a(interpolation, M4, M5));
+                        this.b.setTranslationX(yd2Var.T1(true));
+                        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
+                        int d = o40.d(32.0f, yd2Var.getBackgroundDrawableLeft(), 0);
+                        int d2 = o40.d(32.0f, yd2Var.getWidth() - yd2Var.getBackgroundDrawableRight(), (int) yd2Var.T1(true));
+                        int M6 = bm.M(40.0f) << 3;
+                        if ((getWidth() - d2) - d < M6) {
+                            if (Q3) {
+                                d = Math.min(d, getWidth() - M6);
+                                d2 = 0;
+                            } else {
+                                d2 = Math.min(d2, getWidth() - M6);
+                                d = 0;
+                            }
+                        }
+                        int i3 = Q3 ? 5 : 3;
+                        if (i3 != layoutParams.gravity) {
+                            layoutParams.gravity = i3;
+                            b = 1;
+                        }
+                        if (d != layoutParams.leftMargin) {
+                            layoutParams.leftMargin = d;
+                            b = 1;
+                        }
+                        if (d2 != layoutParams.rightMargin) {
+                            layoutParams.rightMargin = d2;
+                        } else {
+                            b2 = b;
+                        }
+                        if (b2 != 0) {
+                            this.b.requestLayout();
+                            return;
+                        }
+                        return;
+                    }
+                    return;
+                }
             }
-        } catch (Throwable th) {
-            lf4.g(th, true);
+        }
+        cg2 cg2Var4 = this.b;
+        if (cg2Var4 == null || !cg2Var4.isEnabled()) {
+            return;
+        }
+        this.b.setEnabled(false);
+    }
+
+    public final boolean d() {
+        return this.d && !this.x;
+    }
+
+    public void setHiddenByScroll(boolean z) {
+        this.x = z;
+        if (z) {
+            a(false);
         }
     }
 
-    @Override // v22
-    public final boolean E0() {
-        System.currentTimeMillis();
-        return true;
-    }
-
-    @Override // v22
-    public final void m(p1 p1Var) {
-        p1Var.run();
-    }
-
-    @Override // v22
-    public final void o0(Object obj) {
-        cg2 cg2Var = new cg2(obj, null, true, (byte) 1);
-        cg2Var.X1 = this.b;
-        cg2Var.a.a = this.c;
-        cg2Var.r1 = this.d;
-        cg2Var.i1(this.e);
-        cg2Var.K1 = new bg2(this.a, this.f, (byte) 1);
-        kh0 kh0Var = new kh0();
-        kh0Var.a = true;
-        kh0Var.e = true;
-        this.h.showAsSheet(cg2Var, kh0Var);
-    }
-
-    @Override // v22
-    public final boolean w() {
-        return false;
-    }
-
-    @Override // v22
-    public final void a0() {
-    }
-
-    @Override // v22
-    public final void h0() {
-    }
-
-    @Override // v22
-    public final void z0(TLRPC.User user) {
-    }
-
-    @Override // v22
-    public final void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2) {
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0097  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x009f  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setSelectedMessages(List<xa7> list) {
+        TLRPC.ChatFull chatFull;
+        TLRPC.Message message;
+        this.c = list;
+        gw1 gw1Var = this.a;
+        int i = gw1Var.g4;
+        boolean z = true;
+        if (i != 1 && i != 5 && i != 6 && !gw1Var.Y7() && !gw1Var.z() && (((chatFull = gw1Var.s8) == null || !(chatFull.available_reactions instanceof TLRPC.TL_chatReactionsNone)) && !list.isEmpty())) {
+            long j = 0;
+            boolean z2 = false;
+            for (xa7 xa7Var : list) {
+                if ((xa7Var != null && (message = xa7Var.k) != null && message.rich_message != null) || (xa7Var != null && !xa7Var.q5() && ((xa7.T3(xa7Var.k) && xa7.o1(xa7Var.k).webpage == null) || (xa7Var.F0() != null && (xa7.M4(xa7Var.F0()) || xa7.u3(xa7Var.F0(), false)))))) {
+                    if (!z2) {
+                        j = xa7Var.d1();
+                        z2 = true;
+                    } else if (j == xa7Var.d1() && j != 0) {
+                    }
+                }
+            }
+            if (z == this.d) {
+                this.d = z;
+                this.x = false;
+                a(z);
+                return;
+            } else {
+                if (z) {
+                    this.e = b();
+                    return;
+                }
+                return;
+            }
+        }
+        z = false;
+        if (z == this.d) {
+        }
     }
 }

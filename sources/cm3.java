@@ -1,44 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.view.View;
+import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cm3 extends View {
-    public final Paint a;
-    public final Matrix b;
-    public LinearGradient c;
-    public int d;
-    public float e;
-    public float f;
+public final /* synthetic */ class cm3 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ em3 b;
+    public final /* synthetic */ ni7 c;
+    public final /* synthetic */ boolean d;
 
-    public cm3(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Matrix();
+    public /* synthetic */ cm3(em3 em3Var, ni7 ni7Var, boolean z) {
+        this.b = em3Var;
+        this.c = ni7Var;
+        this.d = z;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), this.e + this.f, this.a);
-    }
-
-    public void setColor(int i) {
-        if (this.d != i) {
-            this.d = i;
-            int alpha = Color.alpha(i);
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{vo2.o(i, (alpha * ru7.H3) / ru7.d4), vo2.o(i, (alpha * ru7.V2) / ru7.d4), vo2.o(i, (alpha * ru7.Z1) / ru7.d4), vo2.o(i, 0)}, (float[]) null, Shader.TileMode.CLAMP);
-            this.c = linearGradient;
-            this.a.setShader(linearGradient);
-            this.c.setLocalMatrix(this.b);
-            invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        ni7 ni7Var = this.c;
+        em3 em3Var = this.b;
+        switch (b) {
+            case 0:
+                em3Var.b.presentFragment(z ? new FiltersSetupActivity() : new kj4(ni7Var, null));
+                break;
+            default:
+                em3Var.b.getMessagesController().X4(ni7Var, !z);
+                break;
         }
+    }
+
+    public /* synthetic */ cm3(em3 em3Var, boolean z, ni7 ni7Var) {
+        this.b = em3Var;
+        this.d = z;
+        this.c = ni7Var;
     }
 }

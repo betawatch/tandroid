@@ -1,42 +1,19 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Iterator;
-import java.util.List;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class eze {
-    public static Object a(AbstractCollection abstractCollection, String str) {
-        Iterator it = abstractCollection.iterator();
-        return it.hasNext() ? it.next() : str;
+public final class eze implements cz7 {
+    public static final eze a = new eze();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
     }
 
-    public static Object b(Iterable iterable) {
-        Object next;
-        if (!(iterable instanceof List)) {
-            Iterator it = iterable.iterator();
-            do {
-                next = it.next();
-            } while (it.hasNext());
-            return next;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        List list = (List) iterable;
-        if (!list.isEmpty()) {
-            return kq1.o(1, list);
-        }
-        pb5.n();
-        return null;
-    }
-
-    public static void c(List list, gr8 gr8Var, int i, int i2) {
-        for (int size = list.size() - 1; size > i2; size--) {
-            if (gr8Var.apply(list.get(size))) {
-                list.remove(size);
-            }
-        }
-        for (int i3 = i2 - 1; i3 >= i; i3--) {
-            list.remove(i3);
-        }
+        throw null;
     }
 }

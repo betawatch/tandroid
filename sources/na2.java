@@ -1,38 +1,45 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class na2 extends an {
-    public final Bitmap a;
+public final class na2 extends kb {
+    public final /* synthetic */ j7a x;
 
-    public na2(oa2 oa2Var) {
-        super(-1L, (Paint.FontMetricsInt) null);
-        Bitmap createBitmap = Bitmap.createBitmap(am.M(24.0f), am.M(24.0f), Bitmap.Config.ARGB_8888);
-        this.a = createBitmap;
-        Drawable mutate = oa2Var.getParentActivity().getResources().getDrawable(R.drawable.star_small_inner).mutate();
-        mutate.setBounds(0, 0, am.M(24.0f), am.M(24.0f));
-        mutate.draw(new Canvas(createBitmap));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public na2(j7a j7aVar, j7a j7aVar2) {
+        super(j7aVar2);
+        this.x = j7aVar;
     }
 
-    @Override // an, android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
-        canvas.save();
-        canvas.translate(f, ((i3 + i5) / 2.0f) - am.M(12.0f));
-        float f2 = this.extraScale;
-        canvas.scale(f2, f2, f + am.M(12.0f), am.M(12.0f));
-        canvas.drawBitmap(this.a, 0.0f, 0.0f, (Paint) null);
-        canvas.restore();
+    @Override // kb
+    public final boolean b() {
+        boolean z;
+        boolean z2;
+        ra2 ra2Var = (ra2) this.x.c;
+        dr5 parentLayout = ra2Var.getParentLayout();
+        z = ((e) ra2Var).inPreviewMode;
+        if (z || bm.R1()) {
+            return false;
+        }
+        z2 = ((e) ra2Var).inBubbleMode;
+        return (z2 || bm.E || parentLayout == null) ? false : true;
     }
 
-    @Override // an, android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return am.M(5.0f) + super.getSize(paint, charSequence, i, i2, fontMetricsInt);
+    @Override // kb
+    public final void e(float f, float f2, boolean z) {
+        ra2 ra2Var = (ra2) this.x.c;
+        if (ra2Var.getParentLayout() != null) {
+            boolean z2 = ((ActionBarLayout) ra2Var.getParentLayout()).n;
+        }
+    }
+
+    @Override // kb
+    public final void g(boolean z) {
+        ra2 ra2Var = (ra2) this.x.c;
+        ra2Var.w.setVisibility(0);
+        ra2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new vkc((byte) 10, this, z)).start();
     }
 }

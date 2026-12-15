@@ -1,15 +1,23 @@
 // default package
 
-import android.graphics.Paint;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class oya implements fm7 {
+    @Override // fm7
+    public final fs4 a() {
+        return null;
+    }
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public class oya extends ga6 {
-    public oya(wl1 wl1Var) {
-        super(wl1Var, false, null);
-        this.c.setStyle(Paint.Style.FILL);
-        if (xg0.B1) {
-            this.c.setAntiAlias(false);
-        }
+    @Override // fm7
+    public final byte[] c() {
+        return null;
+    }
+
+    public String toString() {
+        return "SCTE-35 splice command: type=".concat(getClass().getSimpleName());
+    }
+
+    @Override // fm7
+    public final void b(nz6 nz6Var) {
     }
 }

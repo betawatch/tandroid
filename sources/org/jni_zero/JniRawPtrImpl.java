@@ -3,7 +3,7 @@ package org.jni_zero;
 import org.jni_zero.JniPtrImplBase;
 import org.jni_zero.JniTypeToken;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 class JniRawPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> implements JniRawPtr<T> {
     static final /* synthetic */ boolean $assertionsDisabled = false;
@@ -21,7 +21,7 @@ class JniRawPtrImpl<T extends JniTypeToken> extends JniPtrImplBase<T> implements
         if (j != 0) {
             return j;
         }
-        xpb.d("Safe JNI Pointer violation: Attempted to use a JniRawPtr after it has already been released.");
+        irb.b("Safe JNI Pointer violation: Attempted to use a JniRawPtr after it has already been released.");
         return 0L;
     }
 

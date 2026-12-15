@@ -1,77 +1,24 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import android.content.IntentFilter;
-import android.net.Uri;
-import android.os.Build;
-import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
+import android.R;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zob extends BroadcastReceiver {
-    public final /* synthetic */ byte a = 0;
-    public Context b;
-    public Object c;
+public final class zob {
+    public final TextView a;
+    public final TextView b;
+    public final ImageView c;
+    public final ImageView d;
+    public final ImageView e;
 
-    public zob(ucf ucfVar) {
-        this.c = ucfVar;
-    }
-
-    public final void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-            Log.d("FirebaseMessaging", "Connectivity change received registered");
-        }
-        IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
-        xs0 xs0Var = (xs0) this.c;
-        if (xs0Var != null) {
-            Context context = ((FirebaseMessaging) xs0Var.d).b;
-            this.b = context;
-            context.registerReceiver(this, intentFilter);
-        }
-    }
-
-    public final synchronized void b() {
-        Context context = this.b;
-        if (context != null) {
-            context.unregisterReceiver(this);
-        }
-        this.b = null;
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        switch (this.a) {
-            case 0:
-                xs0 xs0Var = (xs0) this.c;
-                if (xs0Var != null && xs0Var.a()) {
-                    if (Log.isLoggable("FirebaseMessaging", 3) || (Build.VERSION.SDK_INT == 23 && Log.isLoggable("FirebaseMessaging", 3))) {
-                        Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
-                    }
-                    xs0 xs0Var2 = (xs0) this.c;
-                    Object obj = xs0Var2.d;
-                    FirebaseMessaging.b(xs0Var2, 0L);
-                    Context context2 = this.b;
-                    if (context2 != null) {
-                        context2.unregisterReceiver(this);
-                    }
-                    this.c = null;
-                    break;
-                }
-                break;
-            default:
-                Uri data = intent.getData();
-                if ("com.google.android.gms".equals(data != null ? data.getSchemeSpecificPart() : null)) {
-                    ((ucf) this.c).a();
-                    b();
-                    break;
-                }
-                break;
-        }
-    }
-
-    public /* synthetic */ zob() {
+    public zob(View view) {
+        this.a = (TextView) view.findViewById(R.id.text1);
+        this.b = (TextView) view.findViewById(R.id.text2);
+        this.c = (ImageView) view.findViewById(R.id.icon1);
+        this.d = (ImageView) view.findViewById(R.id.icon2);
+        this.e = (ImageView) view.findViewById(org.telegram.messenger.beta.R.id.edit_query);
     }
 }

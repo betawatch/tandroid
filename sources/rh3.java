@@ -1,34 +1,35 @@
 // default package
 
-import android.view.animation.Interpolator;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class rh3 {
+    public static final rh3 c = new rh3(new en7(18));
+    public static final String d;
+    public static final String e;
+    public final int a = 0;
+    public final int b = 0;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class rh3 implements Interpolator {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ rh3(byte b) {
-        this.a = b;
+    static {
+        String str = gmc.a;
+        d = "1";
+        e = "2";
     }
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                if (f < 0.33f) {
-                    return (f / 0.33f) * 0.1f;
-                }
-                float f2 = f - 0.33f;
-                return f2 < 0.33f ? gp9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
-            case 1:
-                return f * f * f * f * f;
-            case 2:
-            case 3:
-            default:
-                float f3 = f - 1.0f;
-                return (f3 * f3 * f3 * f3 * f3) + 1.0f;
-            case 4:
-                return (float) Math.pow(f, 2.0d);
+    public rh3(en7 en7Var) {
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof rh3)) {
+            return false;
+        }
+        rh3 rh3Var = (rh3) obj;
+        return this.a == rh3Var.a && this.b == rh3Var.b;
+    }
+
+    public final int hashCode() {
+        return (((16337 + this.a) * 31) + this.b) * 31;
     }
 }

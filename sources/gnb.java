@@ -1,43 +1,39 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class gnb extends ye9 {
-    public boolean g3;
-    public boolean h3;
-    public final /* synthetic */ jnb i3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gnb(jnb jnbVar, Context context) {
-        super(context, null);
-        this.i3 = jnbVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class gnb extends fnb {
+    public static String c(String str, String str2, String str3) {
+        str.getClass();
+        str3.getClass();
+        int e = ymb.e(0, str, str2, false);
+        if (e < 0) {
+            return str;
+        }
+        int length = str2.length();
+        int i = length >= 1 ? length : 1;
+        int length2 = str3.length() + (str.length() - length);
+        if (length2 < 0) {
+            throw new OutOfMemoryError();
+        }
+        StringBuilder sb = new StringBuilder(length2);
+        int i2 = 0;
+        do {
+            sb.append((CharSequence) str, i2, e);
+            sb.append(str3);
+            i2 = e + length;
+            if (e >= str.length()) {
+                break;
+            }
+            e = ymb.e(e + i, str, str2, false);
+        } while (e > 0);
+        sb.append((CharSequence) str, i2, str.length());
+        return sb.toString();
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        boolean canScrollHorizontally = canScrollHorizontally(-1);
-        boolean canScrollHorizontally2 = canScrollHorizontally(1);
-        if (this.g3 == canScrollHorizontally && this.h3 == canScrollHorizontally2) {
-            return;
-        }
-        pgb pgbVar = this.i3.d;
-        if (pgbVar != null) {
-            pgbVar.invalidate();
-        }
-        this.g3 = canScrollHorizontally;
-        this.h3 = canScrollHorizontally2;
-    }
-
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        ty2 previewDelegate;
-        vy2 e = vy2.e();
-        jnb jnbVar = this.i3;
-        gnb gnbVar = jnbVar.e;
-        previewDelegate = jnbVar.getPreviewDelegate();
-        return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, gnbVar, previewDelegate, this.o2);
+    public static boolean d(String str, String str2) {
+        str.getClass();
+        str2.getClass();
+        return str.startsWith(str2);
     }
 }

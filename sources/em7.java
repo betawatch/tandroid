@@ -1,47 +1,6 @@
 // default package
 
-import com.google.android.gms.tasks.CancellationTokenSource;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
-import java.io.Closeable;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class em7 implements Closeable, y86 {
-    public static final f33 e = new f33("MobileVisionBase", "", (byte) 1);
-    public final AtomicBoolean a = new AtomicBoolean(false);
-    public final mo6 b;
-    public final CancellationTokenSource c;
-    public final Executor d;
-
-    public em7(mo6 mo6Var, Executor executor) {
-        this.b = mo6Var;
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        this.c = cancellationTokenSource;
-        this.d = executor;
-        ((AtomicInteger) mo6Var.b).incrementAndGet();
-        mo6Var.a(executor, epd.a, cancellationTokenSource.getToken()).addOnFailureListener(wff.f);
-    }
-
-    public final synchronized Task c(vv5 vv5Var) {
-        if (this.a.get()) {
-            return Tasks.forException(new am7("This detector is already closed!", 14));
-        }
-        if (vv5Var.b < 32 || vv5Var.c < 32) {
-            return Tasks.forException(new am7("InputImage width and height should be at least 32!", 3));
-        }
-        return this.b.a(this.d, new jsa(this, vv5Var), this.c.getToken());
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    @kz7(p86.ON_DESTROY)
-    public synchronized void close() {
-        if (!this.a.getAndSet(true)) {
-            this.c.cancel();
-            this.b.g(this.d);
-        }
-    }
+public final class em7 {
 }

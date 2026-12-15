@@ -1,84 +1,67 @@
 // default package
 
-import android.view.View;
-import java.util.HashMap;
+import android.graphics.Paint;
+import android.util.Pair;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public abstract class zt2 {
-    public int a = 1;
-    public Object b;
-    public Object c;
+    public static final List a = Arrays.asList("🏻", "🏼", "🏽", "🏾", "🏿");
+    public static final Paint b = new Paint(2);
 
-    public abstract int a(View view);
-
-    public abstract int b(View view);
-
-    public abstract int c(View view);
-
-    public abstract int d(View view);
-
-    public abstract int e();
-
-    public abstract int f();
-
-    public abstract int g();
-
-    public abstract int h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract int k();
-
-    public abstract int l(View view);
-
-    public abstract int m(View view);
-
-    public final void n() {
-        this.a = 2;
-    }
-
-    public final void o(String str) {
-        this.b = str;
-    }
-
-    public abstract void p(int i);
-
-    public final void q(nu2 nu2Var, cu2 cu2Var) {
-        String str = (String) this.c;
-        if (str != null && !str.isEmpty()) {
-            cu2Var.b = (String) this.c;
+    public static xt2 a(String str, Integer num, Integer num2) {
+        Pair c;
+        if (str == null || (c = c(str)) == null) {
+            return null;
         }
-        HashMap hashMap = nu2Var.a;
-        String str2 = cu2Var.a;
-        if (hashMap.containsKey(str2)) {
-            xpb.d(j10.i("Config key registered twice: ", str2));
-        } else if (nu2Var.b.add(cu2Var.e())) {
-            hashMap.put(str2, cu2Var);
-        } else {
-            pb5.o(cu2Var.e(), "Config storage key used twice: ");
+        if (num == null) {
+            num = (Integer) c.first;
         }
+        yt2 yt2Var = new yt2(num.intValue(), 0);
+        if (num2 == null) {
+            num2 = (Integer) c.second;
+        }
+        yt2 yt2Var2 = new yt2(num2.intValue(), 1);
+        xt2 xt2Var = new xt2();
+        xt2Var.c = yt2Var;
+        xt2Var.d = yt2Var2;
+        return xt2Var;
     }
 
-    public final void r(boolean z, Number number) {
-        if (z) {
-            return;
+    public static int b(String str) {
+        if (str == null) {
+            return -1;
         }
-        throw new IllegalStateException("Config key " + s() + ": default " + number + " is outside its range");
+        return a.indexOf(str.substring(str.length() - 2));
     }
 
-    public final String s() {
-        String str = (String) this.b;
-        if (str != null && !str.isEmpty()) {
-            return (String) this.b;
+    public static Pair c(String str) {
+        int i;
+        String[] split;
+        if (str.startsWith("🤝")) {
+            if (str.length() != 2) {
+                if (str.length() == 4) {
+                    i = b(str);
+                    r3 = i >= 0 ? i : -1;
+                    split = str.split("\u200d");
+                    if (split.length == 2 || !split[0].startsWith("🫱") || !split[1].startsWith("🫲")) {
+                        return null;
+                    }
+                    if (split[0].length() != 2 && (split[0].length() != 4 || (i = b(split[0])) < 0)) {
+                        return null;
+                    }
+                    if (split[1].length() == 2 || (split[1].length() == 4 && (r3 = b(split[1])) >= 0)) {
+                        return new Pair(Integer.valueOf(i), Integer.valueOf(r3));
+                    }
+                    return null;
+                }
+            }
+            return new Pair(Integer.valueOf(r3), Integer.valueOf(r3));
         }
-        xpb.d("Config key without a name");
-        return null;
-    }
-
-    public final void t(String str) {
-        this.c = str;
+        i = -1;
+        split = str.split("\u200d");
+        return split.length == 2 ? null : null;
     }
 }

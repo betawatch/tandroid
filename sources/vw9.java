@@ -1,24 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final class vw9 {
-    public final int a;
-    public final long b;
-    public final long c;
-    public final char d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
+    public long a = Long.MIN_VALUE;
+    public long b = Long.MIN_VALUE;
+    public long c = Long.MIN_VALUE;
+    public long d;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [char, int] */
-    public vw9(int i, long j, long j2, long j3, boolean z, boolean z2, boolean z3) {
-        this.a = i;
-        this.b = j;
-        this.c = j2;
-        this.d = (int) j3;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
+    public vw9(long j) {
+        this.d = j;
+    }
+
+    public final long a() {
+        long j = this.c;
+        if (j == Long.MIN_VALUE) {
+            return 0L;
+        }
+        return Math.max(1L, this.d) + j;
     }
 }

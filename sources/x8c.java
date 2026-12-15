@@ -1,136 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.os.PowerManager;
-import android.util.Log;
-import java.io.IOException;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class x8c implements Runnable {
-    public static final Object f = new Object();
-    public static Boolean h;
-    public static Boolean n;
-    public final Context a;
-    public final jl7 b;
-    public final PowerManager.WakeLock c;
-    public final v8c d;
-    public final long e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class x8c extends rg9 {
+    public int a;
+    public int b;
+    public final /* synthetic */ s9c c;
 
-    public x8c(v8c v8cVar, Context context, jl7 jl7Var, long j) {
-        this.d = v8cVar;
-        this.a = context;
-        this.e = j;
-        this.b = jl7Var;
-        this.c = ((PowerManager) context.getSystemService("power")).newWakeLock(1, "wake:com.google.firebase.messaging");
+    public x8c(s9c s9cVar) {
+        this.c = s9cVar;
     }
 
-    public static boolean a(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = n;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.ACCESS_NETWORK_STATE", bool) : bool.booleanValue());
-            n = valueOf;
-            booleanValue = valueOf.booleanValue();
-        }
-        return booleanValue;
-    }
-
-    public static boolean b(Context context, String str, Boolean bool) {
-        if (bool != null) {
-            return bool.booleanValue();
-        }
-        boolean z = context.checkCallingOrSelfPermission(str) == 0;
-        if (!z && Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "Missing Permission: " + str + ". This permission should normally be included by the manifest merger, but may needed to be manually added to your manifest");
-        }
-        return z;
-    }
-
-    public static boolean c(Context context) {
-        boolean booleanValue;
-        synchronized (f) {
-            Boolean bool = h;
-            Boolean valueOf = Boolean.valueOf(bool == null ? b(context, "android.permission.WAKE_LOCK", bool) : bool.booleanValue());
-            h = valueOf;
-            booleanValue = valueOf.booleanValue();
-        }
-        return booleanValue;
-    }
-
-    public final synchronized boolean d() {
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0038  */
+    @Override // rg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(RecyclerView recyclerView, int i, int i2) {
         boolean z;
-        ConnectivityManager connectivityManager = (ConnectivityManager) this.a.getSystemService("connectivity");
-        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
-        if (activeNetworkInfo != null) {
-            z = activeNetworkInfo.isConnected();
-        }
-        return z;
-    }
-
-    /* JADX WARN: Finally extract failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        v8c v8cVar = this.d;
-        Context context = this.a;
-        boolean c = c(context);
-        PowerManager.WakeLock wakeLock = this.c;
-        if (c) {
-            wakeLock.acquire(180000L);
-        }
-        try {
-            try {
-                try {
-                    v8cVar.c(true);
-                    if (!this.b.e()) {
-                        v8cVar.c(false);
-                        if (!c(context)) {
-                            return;
-                        }
-                    } else {
-                        if (!a(context) || d()) {
-                            if (v8cVar.d()) {
-                                v8cVar.c(false);
-                            } else {
-                                v8cVar.e(this.e);
-                            }
-                            if (c(context)) {
-                                wakeLock.release();
-                                return;
-                            }
-                            return;
-                        }
-                        new w8c(this, this).a();
-                        if (!c(context)) {
-                            return;
-                        }
+        boolean z2;
+        s9c s9cVar = this.c;
+        int K0 = s9cVar.G.K0();
+        if (K0 != -1) {
+            bh9 M = recyclerView.M(K0);
+            int top = M != null ? M.a.getTop() : 0;
+            int i3 = this.a;
+            if (i3 == K0) {
+                int i4 = this.b;
+                int i5 = i4 - top;
+                z = top < i4;
+                if (Math.abs(i5) <= 1) {
+                    z2 = false;
+                    if (z2) {
+                        s9cVar.I0(z || !s9cVar.L, true);
                     }
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                } catch (IOException e) {
-                    Log.e("FirebaseMessaging", "Failed to sync topics. Won't retry sync. " + e.getMessage());
-                    v8cVar.c(false);
-                    if (c(context)) {
-                        wakeLock.release();
-                    }
+                    this.a = K0;
+                    this.b = top;
                 }
-            } catch (Throwable th) {
-                if (c(context)) {
-                    try {
-                        wakeLock.release();
-                    } catch (RuntimeException unused2) {
-                        Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
-                    }
-                }
-                throw th;
+            } else {
+                z = K0 > i3;
             }
-        } catch (RuntimeException unused3) {
-            Log.i("FirebaseMessaging", "TopicsSyncTask's wakelock was already released due to timeout.");
+            z2 = true;
+            if (z2) {
+            }
+            this.a = K0;
+            this.b = top;
         }
     }
 }

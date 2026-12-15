@@ -1,44 +1,76 @@
 // default package
 
-import android.view.View;
-import java.io.Serializable;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yq8 implements ud, vkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zq8 b;
+public final class yq8 extends yd2 {
+    private final Path je;
+    public final Paint ke;
+    public final /* synthetic */ byte[] le;
+    public final /* synthetic */ int me;
+    public final /* synthetic */ int ne;
+    public final /* synthetic */ ar8 oe;
 
-    public /* synthetic */ yq8(zq8 zq8Var, byte b) {
-        this.a = b;
-        this.b = zq8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yq8(ar8 ar8Var, Context context, int i, rxb rxbVar, byte[] bArr, int i2, int i3) {
+        super(context, i, false, null, rxbVar);
+        this.oe = ar8Var;
+        this.le = bArr;
+        this.me = i2;
+        this.ne = i3;
+        this.je = new Path();
+        this.ke = new Paint(1);
     }
 
-    @Override // vkc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        View view = (View) obj2;
-        if (((ggc) obj).d == 1) {
-            ftb ftbVar = (ftb) view;
-            boolean z = !ftbVar.e.h;
-            zq8 zq8Var = this.b;
-            zq8Var.n = z;
-            ftbVar.setChecked(z);
-            zq8Var.d.h3.O(true);
-            zq8Var.a0(true);
-        }
+    @Override // yd2
+    public final void i1(Canvas canvas) {
+        this.V4 = 0;
+        this.W4 = this.T4.size() - 1;
+        this.X4 = (-bm.M(7.0f)) * this.oe.E;
+        super.i1(canvas);
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        zq8 zq8Var = this.b;
-        switch (b) {
-            case 0:
-                zq8Var.e0();
-                break;
-            default:
-                zq8Var.finishFragment();
-                break;
+    @Override // yd2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.save();
+        int X1 = X1(this.le);
+        float W1 = W1(X1);
+        float V1 = V1(X1);
+        RectF rectF = bm.P;
+        rectF.set(getPollButtonsLeft(), W1, getPollButtonsRight(), V1);
+        float f = rectF.top;
+        float M = bm.M(3.0f);
+        ar8 ar8Var = this.oe;
+        rectF.top = bm.U1(M, ar8Var.W ? -bm.M(3.0f) : 0.0f, ar8Var.E) + f;
+        float f2 = rectF.bottom;
+        boolean z = ar8Var.W;
+        float M2 = bm.M(3.0f);
+        if (!z) {
+            M2 = bm.U1(M2, 0.0f, ar8Var.E);
         }
+        rectF.bottom = f2 + M2;
+        this.je.rewind();
+        this.je.addRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), Path.Direction.CW);
+        Paint paint = this.ke;
+        paint.setColor(0);
+        paint.setShadowLayer(bm.M(2.0f), 0.0f, bm.M(0.66f), vxb.p1(ar8Var.E * 0.2f, -16777216));
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.clipPath(this.je);
+        c1(canvas);
+        canvas.restore();
+    }
+
+    @Override // yd2, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(this.me, this.ne);
+    }
+
+    @Override // yd2, android.view.View
+    public final void setPressed(boolean z) {
     }
 }

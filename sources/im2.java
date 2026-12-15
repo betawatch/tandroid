@@ -1,33 +1,20 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class im2 extends pp6 {
+    public final /* synthetic */ byte g;
+    public String h;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class im2 extends CharacterStyle {
-    public final String a;
-    public final String b;
-    public final float c;
-    public final boolean d;
-
-    public im2(String str, String str2, boolean z) {
-        this.d = z;
-        this.a = str;
-        this.b = str2;
-        int length = str2 == null ? 0 : str2.length();
-        qu8 qu8Var = lm2.a;
-        this.c = length > 120 ? 5 : length > 50 ? 3 : 2;
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        if (this.d) {
-            textPaint.setTextSize(am.M(uma.R0 - this.c));
+    @Override // pp6
+    public final void a(z0e z0eVar) {
+        switch (this.g) {
+            case 0:
+                z0eVar.c(this);
+                break;
+            default:
+                z0eVar.q(this);
+                break;
         }
-        textPaint.setColor(jwb.x0(null, jwb.Vc, false));
-        textPaint.setTypeface(Typeface.MONOSPACE);
-        textPaint.setUnderlineText(false);
     }
 }

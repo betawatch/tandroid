@@ -1,29 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class nd8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ eib b;
+    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ nd8(eib eibVar, byte b) {
+    public /* synthetic */ nd8(Runnable runnable, long j, byte b) {
         this.a = b;
-        this.b = eibVar;
+        this.b = runnable;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        eib eibVar = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                eibVar.dismiss();
+                Runnable runnable = this.b;
+                bm.r(runnable);
+                bm.g3(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
                 break;
             case 1:
-                eibVar.dismiss();
+                Runnable runnable2 = this.b;
+                bm.r(runnable2);
+                bm.g3(runnable2, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
                 break;
             default:
-                eibVar.onBackPressed();
+                Runnable runnable3 = this.b;
+                bm.r(runnable3);
+                bm.g3(runnable3, Math.max(0L, 32 - (System.currentTimeMillis() - this.c)));
                 break;
         }
     }

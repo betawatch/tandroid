@@ -1,35 +1,16 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class q0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ qkc c;
+public final class q0d extends CharacterStyle implements UpdateAppearance {
+    public int a;
 
-    public /* synthetic */ q0d(WalletEngine2 walletEngine2, qkc qkcVar, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = qkcVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        qkc qkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$33(qkcVar);
-                break;
-            case 1:
-                walletEngine2.lambda$prepareSendNFT$27(qkcVar);
-                break;
-            default:
-                walletEngine2.lambda$balance$17(qkcVar);
-                break;
-        }
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(this.a);
     }
 }

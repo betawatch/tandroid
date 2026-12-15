@@ -1,59 +1,46 @@
 // default package
 
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k19 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ FrameLayout d;
+public final class k19 {
+    public Bitmap a;
+    public Bitmap b;
+    public int k;
+    public int l;
+    public int m;
+    public int n;
+    public boolean o;
+    public float p;
+    public final Paint c = new Paint(2);
+    public final Paint d = new Paint(2);
+    public final RectF e = new RectF();
+    public final Matrix f = new Matrix();
+    public final Matrix g = new Matrix();
+    public final f55 h = new f55();
+    public final float[] i = new float[7];
+    public final int[] j = new int[3];
+    public final RectF q = new RectF();
+    public final hx8 r = new hx8(this, (byte) 2);
 
-    public /* synthetic */ k19(FrameLayout frameLayout, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = frameLayout;
-        this.b = z;
-        this.c = i;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        boolean z = this.b;
-        FrameLayout frameLayout = this.d;
-        switch (b) {
-            case 0:
-                aoa aoaVar = (aoa) frameLayout;
-                if (aoaVar.e.h() && aoaVar.h.getCurrentPosition() != 0) {
-                    aoaVar.a();
-                    break;
-                } else {
-                    int i = this.c;
-                    if (!z) {
-                        d25.a1(false, zk0.a(i).b());
-                        break;
-                    } else {
-                        a35 a35Var = new a35(aoaVar.getContext(), i, aoaVar.c, null, null);
-                        a35Var.V0(zk0.a(i).c(aoaVar.c));
-                        a35Var.show();
-                        break;
-                    }
-                }
-                break;
-            default:
-                era eraVar = (era) frameLayout;
-                e eVar = eraVar.y1;
-                if (!z) {
-                    eVar.getMessagesController().a4.edit().putBoolean("story_keep", true).apply();
-                    bkb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
-                    break;
-                } else {
-                    eraVar.Y0(this.c, eraVar.m1, eVar);
-                    break;
-                }
+    public final void a(Canvas canvas, float f) {
+        if (this.a == null || f <= 0.0f) {
+            return;
         }
+        float f2 = (-this.p) / 2.0f;
+        float width = (r0.getWidth() - 0.5f) * this.p;
+        float height = (this.a.getHeight() - 0.5f) * this.p;
+        RectF rectF = this.e;
+        rectF.set(f2, f2, width, height);
+        int round = Math.round(Math.min(1.0f, f) * 255.0f);
+        Paint paint = this.c;
+        paint.setAlpha(round);
+        canvas.drawBitmap(this.a, (Rect) null, rectF, paint);
     }
 }

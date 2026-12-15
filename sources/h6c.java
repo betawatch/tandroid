@@ -1,43 +1,39 @@
 // default package
 
-import android.util.Log;
-import j$.util.Objects;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class h6c {
-    public static final Pattern d = Pattern.compile("[a-zA-Z0-9-_.~%]{1,900}");
-    public final String a;
-    public final String b;
-    public final String c;
+public enum h6c extends t6c {
+    public h6c() {
+        super("BetweenDoctypePublicAndSystemIdentifiers", 59);
+    }
 
-    public h6c(String str, String str2) {
-        String str3;
-        if (str2 == null || !str2.startsWith("/topics/")) {
-            str3 = str2;
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            return;
+        }
+        if (d == '\"') {
+            d4cVar.m(this);
+            d4cVar.c = t6c.A0;
+            return;
+        }
+        if (d == '\'') {
+            d4cVar.m(this);
+            d4cVar.c = t6c.B0;
+            return;
+        }
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+        } else if (d != 65535) {
+            d4cVar.m(this);
+            d4cVar.c = t6c.D0;
         } else {
-            Log.w("FirebaseMessaging", "Format /topics/topic-name is deprecated. Only 'topic-name' should be used in " + str + ".");
-            str3 = str2.substring(8);
+            d4cVar.l(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
         }
-        if (str3 == null || !d.matcher(str3).matches()) {
-            ih6.i(ah4.y("Invalid topic name: ", str3, " does not match the allowed format [a-zA-Z0-9-_.~%]{1,900}."));
-            throw null;
-        }
-        this.a = str3;
-        this.b = str;
-        this.c = ah4.p(str, "!", str2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof h6c)) {
-            return false;
-        }
-        h6c h6cVar = (h6c) obj;
-        return this.a.equals(h6cVar.a) && this.b.equals(h6cVar.b);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.b, this.a);
     }
 }

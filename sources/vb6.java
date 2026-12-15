@@ -1,32 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class vb6 extends hw1 {
-    public boolean Zd;
-    public final /* synthetic */ TLRPC.User ae;
-    public final /* synthetic */ TLRPC.User[] be;
-    public final /* synthetic */ long ce;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class vb6 extends sd0 {
+    public final /* synthetic */ p91 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vb6(Bundle bundle, TLRPC.User user, TLRPC.User[] userArr, long j) {
-        super(bundle);
-        this.ae = user;
-        this.be = userArr;
-        this.ce = j;
+    public vb6(p91 p91Var, Context context) {
+        super(context, false);
+        this.e = p91Var;
     }
 
-    @Override // hw1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Zd) {
-            return;
-        }
-        this.Zd = true;
-        m41.b0(this).I(R.raw.contact_check, jh6.a0(null, null, 2131751698, rjc.r(this.ae)), am.Q2(jh6.a0(null, null, 2131751699, rjc.r(this.be[0])), -1, 0, new gu((Object) this, this.ce, (byte) 18), null)).j();
+    @Override // sd0, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(Math.min(3, ((xb6) this.e.d).x) == 0 ? 0 : ds1.l(r4, 1, 20, 32)), TLObject.FLAG_30), i2);
     }
 }

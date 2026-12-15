@@ -1,39 +1,29 @@
 // default package
 
-import android.util.Pair;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i57 implements Runnable {
+public final /* synthetic */ class i57 implements q57 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l57 b;
-    public final /* synthetic */ Pair c;
-    public final /* synthetic */ qy6 d;
+    public final /* synthetic */ q57 b;
 
-    public /* synthetic */ i57(l57 l57Var, Pair pair, qy6 qy6Var, byte b) {
+    public /* synthetic */ i57(q57 q57Var, byte b) {
         this.a = b;
-        this.b = l57Var;
-        this.c = pair;
-        this.d = qy6Var;
+        this.b = q57Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // q57
+    public final Object k(a47 a47Var, x27 x27Var, int i) {
         byte b = this.a;
-        qy6 qy6Var = this.d;
-        Pair pair = this.c;
-        l57 l57Var = this.b;
+        q57 q57Var = this.b;
         switch (b) {
             case 0:
-                lc3 lc3Var = l57Var.b.i;
-                int intValue = ((Integer) pair.first).intValue();
-                b57 b57Var = (b57) pair.second;
-                b57Var.getClass();
-                lc3Var.k(intValue, b57Var, qy6Var);
-                break;
+                if (a47Var != null) {
+                    throw new ClassCastException();
+                }
+                t57.e(null, x27Var, i, q57Var, new qh((Object) x27Var, i, (byte) 13));
+                throw null;
             default:
-                l57Var.b.i.j(((Integer) pair.first).intValue(), (b57) pair.second, qy6Var);
-                break;
+                return t57.e(a47Var, x27Var, i, q57Var, new wf(a47Var, x27Var, i, (byte) 9));
         }
     }
 }

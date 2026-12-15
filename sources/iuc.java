@@ -1,32 +1,23 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class iuc implements NativeInstance.AudioLevelsCallback, NativeInstance.VideoSourcesCallback, Instance.OnStateUpdatedListener {
-    public final /* synthetic */ VoIPService a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class iuc extends xw8 {
+    public final /* synthetic */ ouc W;
 
-    public /* synthetic */ iuc(VoIPService voIPService, int i) {
-        this.a = voIPService;
-        this.b = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iuc(ouc oucVar, Context context, float f, float f2) {
+        super(context, f, f2);
+        this.W = oucVar;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        this.a.lambda$createGroupInstance$75(this.b, i, z);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        this.a.lambda$createGroupInstance$74(this.b, j, iArr);
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
-    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
-        this.a.lambda$createGroupInstance$72(this.b, iArr, fArr, zArr);
+    @Override // xw8
+    public final int[] getFloatingViewLocation() {
+        int[] iArr = new int[2];
+        ouc oucVar = this.W;
+        oucVar.Z.getLocationOnScreen(iArr);
+        return new int[]{iArr[0], iArr[1], oucVar.Z.getMeasuredWidth()};
     }
 }

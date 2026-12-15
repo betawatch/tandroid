@@ -1,36 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zu5 extends bu5 {
-    public final /* synthetic */ ku5 c;
+public final class zu5 {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public zu5(ku5 ku5Var) {
-        this.c = ku5Var;
+    public zu5(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ku5 ku5Var = this.c;
-        switch (ku5Var.d) {
-            case 0:
-                cy7 cy7Var = ((jh9) ku5Var.e).e;
-                g5f.j(i, cy7Var.c);
-                return new by7(cy7Var, i);
-            default:
-                cy7 cy7Var2 = ((jh9) ku5Var.e).e;
-                g5f.j(i, cy7Var2.c);
-                return cy7Var2.a[i];
-        }
-    }
-
-    @Override // vt5
-    public final boolean m() {
-        return this.c.m();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.c.size();
+    public final IllegalArgumentException a() {
+        StringBuilder sb = new StringBuilder("Multiple entries with same key: ");
+        Object obj = this.a;
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.b);
+        sb.append(" and ");
+        sb.append(obj);
+        sb.append("=");
+        sb.append(this.c);
+        return new IllegalArgumentException(sb.toString());
     }
 }

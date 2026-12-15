@@ -1,63 +1,38 @@
 // default package
 
-import java.util.concurrent.Delayed;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class cqf extends qff implements ScheduledFuture, pd6, Future {
-    public final ipf b;
-    public final ScheduledFuture c;
+public final class cqf extends buf {
+    private static final cqf zzb;
+    private int zzd;
+    private int zze;
+    private long zzf;
+    private long zzg;
 
-    public cqf(ipf ipfVar, ScheduledFuture scheduledFuture) {
-        this.b = ipfVar;
-        this.c = scheduledFuture;
+    static {
+        cqf cqfVar = new cqf();
+        zzb = cqfVar;
+        buf.e(cqf.class, cqfVar);
     }
 
-    @Override // pd6
-    public final void b(Runnable runnable, Executor executor) {
-        this.b.b(runnable, executor);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z) {
-        boolean cancel = this.b.cancel(z);
-        if (cancel) {
-            this.c.cancel(z);
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return cancel;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
-        return this.c.compareTo(delayed);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get() {
-        return this.b.get();
-    }
-
-    @Override // java.util.concurrent.Delayed
-    public final long getDelay(TimeUnit timeUnit) {
-        return this.c.getDelay(timeUnit);
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.b.a instanceof apf;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.b.isDone();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final Object get(long j, TimeUnit timeUnit) {
-        return this.b.get(j, timeUnit);
+        if (i2 == 2) {
+            return new yvf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", kle.x, "zzf", "zzg"});
+        }
+        if (i2 == 3) {
+            return new cqf();
+        }
+        if (i2 == 4) {
+            return new bof(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

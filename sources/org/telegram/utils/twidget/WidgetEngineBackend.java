@@ -11,16 +11,16 @@ import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 final class WidgetEngineBackend {
     private static final int MAX_CACHED_TEXT = 1024;
     private static final int MAX_CACHED_WIDTHS = 8192;
     private static final int PART = 262144;
     private static final int TEXT_PIECE = 65536;
-    private static final LinkedHashMap<String, Float> WIDTHS = new zu4(TLObject.FLAG_12, 0.75f, true, 5);
+    private static final LinkedHashMap<String, Float> WIDTHS = new nv4(TLObject.FLAG_12, 0.75f, true, (byte) 5);
     private static volatile boolean localFonts = true;
-    private final yq5 client;
+    private final tr5 client;
     private final float density;
     private long imageBytes;
     private int nextFont;
@@ -28,16 +28,16 @@ final class WidgetEngineBackend {
     private final ConcurrentHashMap<Integer, String> fontKeys = new ConcurrentHashMap<>();
     private final Object largeLock = new Object();
 
-    public WidgetEngineBackend(yq5 yq5Var, float f) {
-        this.client = yq5Var;
+    public WidgetEngineBackend(tr5 tr5Var, float f) {
+        this.client = tr5Var;
         this.density = f;
     }
 
-    private static void call(y8d y8dVar) {
+    private static void call(tad tadVar) {
         try {
-            y8dVar.run();
+            tadVar.run();
         } catch (RemoteException e) {
-            ul4.h(e, "Widget client: ");
+            im4.i(e, "Widget client: ");
         }
     }
 
@@ -108,8 +108,8 @@ final class WidgetEngineBackend {
 
     private float remoteWidth(final int i, final byte[] bArr) {
         final float[] fArr = new float[1];
-        call(new y8d() { // from class: org.telegram.utils.twidget.j
-            @Override // y8d
+        call(new tad() { // from class: org.telegram.utils.twidget.j
+            @Override // tad
             public final void run() {
                 WidgetEngineBackend.this.lambda$remoteWidth$1(fArr, i, bArr);
             }
@@ -117,10 +117,10 @@ final class WidgetEngineBackend {
         return fArr[0];
     }
 
-    private void send(byte[] bArr, z8d z8dVar) {
+    private void send(byte[] bArr, uad uadVar) {
         byte b = 0;
         if (bArr == null || bArr.length <= 262144) {
-            call(new l(z8dVar, bArr, b));
+            call(new l(uadVar, bArr, b));
             return;
         }
         synchronized (this.largeLock) {
@@ -130,7 +130,7 @@ final class WidgetEngineBackend {
                 System.arraycopy(bArr, i, bArr2, 0, min);
                 call(new l(this, bArr2, (byte) 1));
             }
-            call(new g(z8dVar));
+            call(new g(uadVar));
         }
     }
 
@@ -154,8 +154,8 @@ final class WidgetEngineBackend {
 
     public byte[] canvasRead(final int i, final int i2, final int i3, final int i4, final int i5) {
         final byte[][] bArr = new byte[1][];
-        call(new y8d() { // from class: org.telegram.utils.twidget.e
-            @Override // y8d
+        call(new tad() { // from class: org.telegram.utils.twidget.e
+            @Override // tad
             public final void run() {
                 WidgetEngineBackend.this.lambda$canvasRead$9(bArr, i, i2, i3, i4, i5);
             }
@@ -178,15 +178,15 @@ final class WidgetEngineBackend {
         final int i2 = this.nextFont + 1;
         this.nextFont = i2;
         final float[][] fArr = new float[1][];
-        call(new y8d() { // from class: org.telegram.utils.twidget.d
-            @Override // y8d
+        call(new tad() { // from class: org.telegram.utils.twidget.d
+            @Override // tad
             public final void run() {
                 WidgetEngineBackend.this.lambda$createFont$0(fArr, i2, bArr, f, i, z, bArr2);
             }
         });
         float[] fArr2 = fArr[0];
         if (fArr2 == null || fArr2.length != 6) {
-            xpb.d("Widget client: font");
+            irb.b("Widget client: font");
             return null;
         }
         Paint localFont = localFonts ? localFont(bArr, f, i, z, bArr2) : null;
@@ -229,8 +229,8 @@ final class WidgetEngineBackend {
         decodeImage.copyPixelsToBuffer(allocate);
         final int width = decodeImage.getWidth();
         final int height = decodeImage.getHeight();
-        send(allocate.array(), new z8d() { // from class: org.telegram.utils.twidget.c
-            @Override // z8d
+        send(allocate.array(), new uad() { // from class: org.telegram.utils.twidget.c
+            @Override // uad
             public final void a(byte[] bArr2) {
                 WidgetEngineBackend.this.lambda$loadImage$2(i, width, height, bArr2);
             }
@@ -239,8 +239,8 @@ final class WidgetEngineBackend {
     }
 
     public void record(byte[] bArr, final byte[] bArr2, final double d, final int i, final int i2, final float f, final float f2, final int i3, final int i4) {
-        send(bArr, new z8d() { // from class: org.telegram.utils.twidget.k
-            @Override // z8d
+        send(bArr, new uad() { // from class: org.telegram.utils.twidget.k
+            @Override // uad
             public final void a(byte[] bArr3) {
                 WidgetEngineBackend.this.lambda$record$7(bArr2, d, i, i2, f, f2, i3, i4, bArr3);
             }
@@ -248,8 +248,8 @@ final class WidgetEngineBackend {
     }
 
     public void recordLayer(final int i, final int i2, byte[] bArr) {
-        send(bArr, new z8d() { // from class: org.telegram.utils.twidget.f
-            @Override // z8d
+        send(bArr, new uad() { // from class: org.telegram.utils.twidget.f
+            @Override // uad
             public final void a(byte[] bArr2) {
                 WidgetEngineBackend.this.lambda$recordLayer$6(i, i2, bArr2);
             }
@@ -265,8 +265,8 @@ final class WidgetEngineBackend {
     }
 
     public void state(final int i, final float f) {
-        call(new y8d() { // from class: org.telegram.utils.twidget.h
-            @Override // y8d
+        call(new tad() { // from class: org.telegram.utils.twidget.h
+            @Override // tad
             public final void run() {
                 WidgetEngineBackend.this.lambda$state$4(i, f);
             }

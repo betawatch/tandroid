@@ -1,51 +1,54 @@
 // default package
 
-import android.text.TextUtils;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class khc {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final int d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class khc extends d6 {
+    public final /* synthetic */ mhc a;
 
-    public khc(String str) {
-        this.a = str;
-        JSONObject jSONObject = new JSONObject(str);
-        this.b = jSONObject.optString("productId");
-        String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-        this.c = optString;
-        this.d = jSONObject.has("statusCode") ? jSONObject.optInt("statusCode") : 0;
-        if (TextUtils.isEmpty(optString)) {
-            ih6.i("Product type cannot be empty.");
-            throw null;
-        }
-        jSONObject.optString("serializedDocid");
+    public khc(mhc mhcVar) {
+        this.a = mhcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // d6
+    public final void b(int i) {
+        dr5 dr5Var;
+        mhc mhcVar = this.a;
+        if (i == -1) {
+            if (mhcVar.J >= 0) {
+                dr5Var = ((e) mhcVar).parentLayout;
+                if (dr5Var.getFragmentStack().size() == 1) {
+                    mhcVar.I0();
+                    return;
+                }
+            }
+            mhcVar.finishFragment();
+            return;
         }
-        if (obj instanceof khc) {
-            return TextUtils.equals(this.a, ((khc) obj).a);
+        if (i == 2) {
+            mhcVar.D0();
+            return;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("UnfetchedProduct{productId='");
-        sb.append(this.b);
-        sb.append("', productType='");
-        sb.append(this.c);
-        sb.append("', statusCode=");
-        return gp9.l(sb, this.d, "}");
+        if (i == 1) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(mhcVar.getParentActivity());
+            TL_account.Password password = mhcVar.U;
+            String M0 = (password == null || !password.has_password) ? fi6.M0(2131752553, null) : fi6.M0(2131752561, null);
+            String M02 = fi6.M0(2131752560, null);
+            String M03 = fi6.M0(2131754946, null);
+            de deVar = alertDialog$Builder.a;
+            deVar.U = M0;
+            deVar.S = M02;
+            alertDialog$Builder.j(M03, new v2c(this, (byte) 4));
+            alertDialog$Builder.g(fi6.M0(2131752564, null), null);
+            mhcVar.showDialog(deVar);
+            TextView textView = (TextView) deVar.d(-1);
+            if (textView != null) {
+                xyb.X(textView, vxb.k7, null);
+            }
+        }
     }
 }

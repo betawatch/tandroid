@@ -3,7 +3,7 @@ package org.telegram.messenger.voip;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class GroupCallEngine {
     public static final String DEBUG_OVERRIDE_KEY = "dbg_group_call_engine";
@@ -14,12 +14,12 @@ public final class GroupCallEngine {
     }
 
     public static String getDebugOverride() {
-        return li7.e1().getString(DEBUG_OVERRIDE_KEY, "");
+        return ij7.e1().getString(DEBUG_OVERRIDE_KEY, "");
     }
 
     public static String getName(int i) {
         String debugOverride = getDebugOverride();
-        return !TextUtils.isEmpty(debugOverride) ? debugOverride : li7.s1(i).n4.K.f;
+        return !TextUtils.isEmpty(debugOverride) ? debugOverride : ij7.s1(i).n4.K.f;
     }
 
     public static boolean isReference(int i) {
@@ -27,7 +27,7 @@ public final class GroupCallEngine {
     }
 
     public static void setDebugOverride(String str) {
-        SharedPreferences.Editor edit = li7.e1().edit();
+        SharedPreferences.Editor edit = ij7.e1().edit();
         if (TextUtils.isEmpty(str)) {
             edit.remove(DEBUG_OVERRIDE_KEY);
         } else {

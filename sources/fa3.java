@@ -1,24 +1,28 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class fa3 extends ez2 {
-    public /* synthetic */ Object a;
-    public int b;
-    public final /* synthetic */ ga3 c;
+public class fa3 extends IOException {
+    public final int a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fa3(ga3 ga3Var, dz2 dz2Var) {
-        super(dz2Var);
-        this.c = ga3Var;
+    public fa3(int i) {
+        this.a = i;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.b |= TLObject.FLAG_31;
-        return this.c.c(null, this);
+    public fa3(Exception exc, int i) {
+        super(exc);
+        this.a = i;
+    }
+
+    public fa3(String str, int i) {
+        super(str);
+        this.a = i;
+    }
+
+    public fa3(String str, Exception exc, int i) {
+        super(str, exc);
+        this.a = i;
     }
 }

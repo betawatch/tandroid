@@ -1,27 +1,13 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class hcf implements dbf {
-    public final z76 a;
-    public final u9f b;
+public final class hcf {
+    public final qcf a;
+    public final pud b;
 
-    public hcf(Context context, u9f u9fVar) {
-        this.b = u9fVar;
-        z61 z61Var = z61.e;
-        pdc.b(context);
-        mdc c = pdc.a().c(z61Var);
-        if (z61.d.contains(new x54("json"))) {
-            new z76(new xbf(c, (byte) 0));
-        }
-        this.a = new z76(new xbf(c, (byte) 1));
-    }
-
-    @Override // dbf
-    public final void a(ny nyVar) {
-        this.b.getClass();
-        ((ndc) this.a.get()).a(nyVar.b ? xa0.a(nyVar.k()) : new xa0(null, nyVar.k(), ju8.b, null), new xpb((byte) 27));
+    public /* synthetic */ hcf(bza bzaVar) {
+        this.a = (qcf) bzaVar.b;
+        this.b = (pud) bzaVar.c;
     }
 }

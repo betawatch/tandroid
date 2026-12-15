@@ -1,15 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class daf {
-    public final y4f a;
-    public final yaf b;
-    public final g4f c;
-
-    public /* synthetic */ daf(r0e r0eVar) {
-        this.a = (y4f) r0eVar.b;
-        this.b = (yaf) r0eVar.c;
-        this.c = (g4f) r0eVar.d;
+public abstract class daf {
+    public static String a(String str, String str2) {
+        int length = str.length() - str2.length();
+        if (length < 0 || length > 1) {
+            ei6.j("Invalid input received");
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(str2.length() + str.length());
+        for (int i = 0; i < str.length(); i++) {
+            sb.append(str.charAt(i));
+            if (str2.length() > i) {
+                sb.append(str2.charAt(i));
+            }
+        }
+        return sb.toString();
     }
 }

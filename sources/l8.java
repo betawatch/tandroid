@@ -6,18 +6,18 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class l8 extends FrameLayout {
     public final Drawable a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l8(int i, ewb ewbVar, Context context) {
+    public l8(int i, rxb rxbVar, Context context) {
         super(context);
-        int w0 = jwb.w0(i, ewbVar);
-        int w02 = jwb.w0(jwb.b7, ewbVar);
-        this.a = jwb.W0(getContext(), R.drawable.greydivider, w02);
-        setBackgroundColor(w0);
+        int u0 = vxb.u0(i, rxbVar);
+        int u02 = vxb.u0(vxb.V6, rxbVar);
+        this.a = vxb.V0(getContext(), R.drawable.greydivider, u02);
+        setBackgroundColor(u0);
     }
 
     @Override // android.view.View
@@ -34,7 +34,7 @@ public final class l8 extends FrameLayout {
         setBackgroundColor(i);
     }
 
-    public l8(Context context, ewb ewbVar) {
-        this(jwb.H8, ewbVar, context);
+    public l8(Context context, rxb rxbVar) {
+        this(vxb.B8, rxbVar, context);
     }
 }

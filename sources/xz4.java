@@ -1,42 +1,43 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class xz4 extends he3 {
-    public final ColorDrawable F;
-    public final /* synthetic */ g05 G;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class xz4 implements jmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qmc b;
 
-    public xz4(g05 g05Var) {
-        this.G = g05Var;
-        this.F = new ColorDrawable(g05Var.z1);
+    public /* synthetic */ xz4(qmc qmcVar, byte b) {
+        this.a = b;
+        this.b = qmcVar;
     }
 
-    @Override // he3, if9
-    public final void m() {
-        this.G.m1 = false;
-        super.m();
-    }
-
-    @Override // he3, iua
-    public final boolean r(zf9 zf9Var, k89 k89Var, int i, int i2, int i3, int i4) {
-        if (this.G.m1) {
-            v(zf9Var);
-            return false;
+    @Override // jmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        qmc qmcVar = this.b;
+        switch (b) {
+            case 0:
+                TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes = (TL_stars.starGiftUpgradeAttributes) obj;
+                if (stargiftupgradeattributes == null) {
+                    qmcVar.a(null);
+                    break;
+                } else {
+                    qmcVar.a(stargiftupgradeattributes.attributes);
+                    break;
+                }
+            default:
+                TLRPC.messages_FoundStickerSets messages_foundstickersets = (TLRPC.messages_FoundStickerSets) obj;
+                if (!(messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets)) {
+                    qmcVar.a(new ArrayList());
+                    break;
+                } else {
+                    qmcVar.a(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
+                    break;
+                }
         }
-        View view = zf9Var.a;
-        if (view instanceof d05) {
-            view.setBackground(this.F);
-            view.setTranslationZ(Math.abs(i4 - i2) / am.M(44.0f));
-        }
-        return super.r(zf9Var, k89Var, i, i2, i3, i4);
-    }
-
-    @Override // iua
-    public final void x(zf9 zf9Var) {
-        zf9Var.a.setTranslationZ(0.0f);
-        zf9Var.a.setBackground(null);
     }
 }

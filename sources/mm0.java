@@ -9,9 +9,9 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mm0 extends l2e {
+public final class mm0 extends d4e {
     public final Paint a;
     public final Paint b;
     public final Matrix c;
@@ -29,13 +29,13 @@ public final class mm0 extends l2e {
         paint.setFilterBitmap(true);
     }
 
-    @Override // l2e
-    public final void b(Canvas canvas, q45 q45Var) {
-        r45 r45Var = (r45) rm0.w(q45Var);
+    @Override // d4e
+    public final void b(Canvas canvas, b55 b55Var) {
+        f55 f55Var = (f55) rm0.w(b55Var);
         rm0 rm0Var = this.f;
         qm0 qm0Var = rm0Var.T;
         int i = rm0Var.c;
-        Bitmap bitmap = r45Var.d;
+        Bitmap bitmap = f55Var.f;
         Object obj = this.d.get();
         Paint paint = this.a;
         if (bitmap != obj) {
@@ -54,18 +54,18 @@ public final class mm0 extends l2e {
             rm0Var.g0.c(canvas, 0);
         }
         if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix matrix = r45Var.b;
-            Matrix matrix2 = this.c;
-            matrix2.set(matrix);
-            matrix2.postTranslate(-rm0Var.d, -rm0Var.e);
-            this.e.setLocalMatrix(matrix2);
+            Matrix b = f55Var.b();
+            Matrix matrix = this.c;
+            matrix.set(b);
+            matrix.postTranslate(-rm0Var.d, -rm0Var.e);
+            this.e.setLocalMatrix(matrix);
             paint.setAlpha(i);
             qm0Var.c(canvas, paint);
         }
-        int r1 = jwb.r1(i / 255.0f, rm0Var.y);
-        if (Color.alpha(r1) > 0) {
+        int p1 = vxb.p1(i / 255.0f, rm0Var.y);
+        if (Color.alpha(p1) > 0) {
             Paint paint2 = this.b;
-            paint2.setColor(r1);
+            paint2.setColor(p1);
             qm0Var.c(canvas, paint2);
         }
     }

@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class t3e {
-    public static final n3e a;
-    public static final n3e b;
+public final class t3e implements cz7 {
+    public static final t3e a = new t3e();
 
     static {
-        n3e n3eVar = null;
-        try {
-            n3eVar = (n3e) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = n3eVar;
-        b = new n3e();
+        throw null;
     }
 }

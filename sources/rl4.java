@@ -1,29 +1,14 @@
 // default package
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class rl4 extends BroadcastReceiver {
-    public static final AtomicReference b = new AtomicReference();
-    public final Context a;
+public final class rl4 extends cn9 {
+    public final float c;
+    public final int d;
 
-    public rl4(Context context) {
-        this.a = context;
-    }
-
-    @Override // android.content.BroadcastReceiver
-    public final void onReceive(Context context, Intent intent) {
-        synchronized (sl4.k) {
-            Iterator it = ((ht) sl4.l.values()).iterator();
-            while (it.hasNext()) {
-                ((sl4) it.next()).e();
-            }
-        }
-        this.a.unregisterReceiver(this);
+    public rl4(float f, float f2, float f3, int i) {
+        super(f, f2);
+        this.c = f3;
+        this.d = i;
     }
 }

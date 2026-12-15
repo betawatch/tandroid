@@ -1,76 +1,101 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.util.Log;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d1e extends scd {
-    public rh0 b;
-    public final int c;
+public final class d1e extends uxd {
+    public static final Object[] F;
+    public static final d1e G;
+    public final transient int E;
+    public final transient Object[] s;
+    public final transient int w;
+    public final transient Object[] x;
+    public final transient int y;
 
-    public d1e(rh0 rh0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = rh0Var;
-        this.c = i;
+    static {
+        Object[] objArr = new Object[0];
+        F = objArr;
+        G = new d1e(0, 0, 0, objArr, objArr);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
-    
-        if (r5.a >= r9.a) goto L24;
-     */
-    @Override // scd
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            int readInt = parcel.readInt();
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            Bundle bundle = (Bundle) cud.a(parcel, Bundle.CREATOR);
-            cud.c(parcel);
-            f5f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt, readStrongBinder, bundle, this.c);
-            this.b = null;
-        } else if (i == 2) {
-            parcel.readInt();
-            cud.c(parcel);
-            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
-        } else {
-            if (i != 3) {
+    public d1e(int i, int i2, int i3, Object[] objArr, Object[] objArr2) {
+        super((byte) 4);
+        this.s = objArr;
+        this.w = i;
+        this.x = objArr2;
+        this.y = i2;
+        this.E = i3;
+    }
+
+    @Override // uxd
+    public final exd B() {
+        return exd.A(this.E, this.s);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj == null) {
+            return false;
+        }
+        Object[] objArr = this.x;
+        if (objArr.length == 0) {
+            return false;
+        }
+        int rotateLeft = (int) (Integer.rotateLeft((int) (obj.hashCode() * (-862048943)), 15) * 461845907);
+        while (true) {
+            int i = rotateLeft & this.y;
+            Object obj2 = objArr[i];
+            if (obj2 == null) {
                 return false;
             }
-            int readInt2 = parcel.readInt();
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            k0f k0fVar = (k0f) cud.a(parcel, k0f.CREATOR);
-            cud.c(parcel);
-            rh0 rh0Var = this.b;
-            f5f.i(rh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            f5f.h(k0fVar);
-            rh0Var.B = k0fVar;
-            if (rh0Var.x()) {
-                cv2 cv2Var = k0fVar.d;
-                ou9 B = ou9.B();
-                pu9 pu9Var = cv2Var == null ? null : cv2Var.a;
-                synchronized (B) {
-                    if (pu9Var == null) {
-                        pu9Var = ou9.d;
-                    } else {
-                        pu9 pu9Var2 = (pu9) B.b;
-                        if (pu9Var2 != null) {
-                        }
-                    }
-                    B.b = pu9Var;
-                }
+            if (obj2.equals(obj)) {
+                return true;
             }
-            Bundle bundle2 = k0fVar.a;
-            f5f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
-            this.b = null;
+            rotateLeft = i + 1;
         }
-        parcel2.writeNoException();
-        return true;
+    }
+
+    @Override // uxd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.w;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override // red
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.s;
+        int i = this.E;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // red
+    public final int q() {
+        return this.E;
+    }
+
+    @Override // red
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.E;
+    }
+
+    @Override // red
+    public final ujc u() {
+        return A().listIterator(0);
+    }
+
+    @Override // red
+    public final Object[] v() {
+        return this.s;
     }
 }

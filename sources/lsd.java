@@ -1,16 +1,42 @@
 // default package
 
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class lsd {
-    public static final Class a;
+public abstract /* synthetic */ class lsd {
+    public static final /* synthetic */ int[] a;
 
     static {
-        Class<?> cls;
+        int[] iArr = new int[TimeUnit.values().length];
+        a = iArr;
         try {
-            cls = Class.forName("com.google.protobuf.ExtensionRegistry");
-        } catch (ClassNotFoundException unused) {
-            cls = null;
+            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        a = cls;
+        try {
+            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[TimeUnit.SECONDS.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[TimeUnit.MINUTES.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[TimeUnit.HOURS.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[TimeUnit.DAYS.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

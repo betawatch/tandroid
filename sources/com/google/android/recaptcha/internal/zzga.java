@@ -1,29 +1,29 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzga extends hob implements rv4 {
+final class zzga extends spb implements ew4 {
     final /* synthetic */ zzgb zza;
     final /* synthetic */ long zzb;
     private /* synthetic */ Object zzc;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzga(zzgb zzgbVar, long j, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzga(zzgb zzgbVar, long j, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zza = zzgbVar;
         this.zzb = j;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzga zzgaVar = new zzga(this.zza, this.zzb, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzga zzgaVar = new zzga(this.zza, this.zzb, qz2Var);
         zzgaVar.zzc = obj;
         return zzgaVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzga) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzga) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:8:0x003e, code lost:
@@ -40,29 +40,29 @@ final class zzga extends hob implements rv4 {
         zzdr zzdrVar;
         zzdt zzdtVar2;
         zzcg zzcgVar;
-        w6f.b(obj);
+        q8f.b(obj);
         zzhk zzhkVar = (zzhk) this.zzc;
         zzgb zzgbVar = this.zza;
         zzdv zze = zzgbVar.zze();
         zzdsVar = zzdv.zzb;
-        boolean a = fx5.a(zze, zzdsVar);
-        mhc mhcVar = mhc.a;
+        boolean a = by5.a(zze, zzdsVar);
+        fjc fjcVar = fjc.a;
         if (!a) {
             zzdv zze2 = zzgbVar.zze();
             zzdtVar = zzdv.zzc;
-            if (!fx5.a(zze2, zzdtVar)) {
+            if (!by5.a(zze2, zzdtVar)) {
                 zzdv zze3 = zzgbVar.zze();
                 zzdrVar = zzdv.zzd;
-                if (fx5.a(zze3, zzdrVar)) {
+                if (by5.a(zze3, zzdrVar)) {
                     zzcgVar = zzgbVar.zzd;
                 }
                 zzdtVar2 = zzdv.zzc;
                 zzgbVar.zzf = zzdtVar2;
-                ur2 a2 = m7e.a();
+                gs2 a2 = k9e.a();
                 zzgbVar.zzb = a2;
-                q3e.b(zzgb.zzd(zzgbVar).zza(), new zzfz(zzgbVar, a2, zzhkVar, this.zzb, null));
+                i5e.b(zzgb.zzd(zzgbVar).zza(), new zzfz(zzgbVar, a2, zzhkVar, this.zzb, null));
             }
         }
-        return mhcVar;
+        return fjcVar;
     }
 }

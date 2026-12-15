@@ -1,102 +1,53 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class ga9 extends FrameLayout {
-    public final TextView a;
-    public final RadioButton b;
-    public boolean c;
+public abstract class ga9 {
+    public static final DecelerateInterpolator a = new DecelerateInterpolator();
+    public static final LinearInterpolator b;
+    public static final fa9 c;
+    public static final fa9 d;
+    public static final fa9 e;
+    public static final fa9 f;
+    public static final fa9 g;
+    public static final fa9 h;
+    public static final fa9 i;
+    public static final fa9 j;
+    public static final fa9 k;
+    public static final fa9 l;
+    public static final fa9 m;
+    public static final fa9 n;
+    public static final fa9 o;
+    public static final fa9 p;
+    public static final fa9 q;
+    public static final fa9 r;
+    public static final fa9 s;
+    public static final fa9 t;
 
-    public ga9(Context context, ewb ewbVar) {
-        super(context);
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hxb.X(textView, jwb.G6, ewbVar);
-        zr8.w(textView, 1, 16.0f, 1, 1);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity((jh6.a0 ? 5 : 3) | 16);
-        addView(textView, b1f.d(-1, -1.0f, (jh6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.b = radioButton;
-        radioButton.setSize(am.M(20.0f));
-        hxb.O(radioButton, jwb.g7, jwb.h7, ewbVar);
-        boolean z = jh6.a0;
-        addView(radioButton, b1f.d(22, 22.0f, (z ? 3 : 5) | 48, z ? 22 : 0, 14.0f, z ? 0 : 22, 0.0f));
-    }
-
-    public final void a(boolean z, boolean z2) {
-        this.b.a(z, z2);
-    }
-
-    public final void b(ArrayList arrayList, boolean z) {
-        super.setEnabled(z);
-        RadioButton radioButton = this.b;
-        TextView textView = this.a;
-        if (arrayList == null) {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            radioButton.setAlpha(z ? 1.0f : 0.5f);
-        } else {
-            float[] fArr = {z ? 1.0f : 0.5f};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
-            arrayList.add(ObjectAnimator.ofFloat(radioButton, (Property<RadioButton, Float>) property, z ? 1.0f : 0.5f));
-        }
-    }
-
-    public final void c(String str, boolean z, boolean z2) {
-        this.a.setText(str);
-        this.b.a(z, false);
-        this.c = z2;
-        setWillNotDraw(!z2);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c) {
-            canvas.drawLine(jh6.a0 ? 0.0f : am.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (jh6.a0 ? am.M(20.0f) : 0), getMeasuredHeight() - 1, jwb.j0);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
-        accessibilityNodeInfo.setCheckable(true);
-        accessibilityNodeInfo.setChecked(this.b.f);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(50.0f) + (this.c ? 1 : 0));
-        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - am.M(34.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(am.M(22.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(am.M(22.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
-    }
-
-    public void setRadioIcon(Drawable drawable) {
-        this.b.setIcon(drawable);
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public ga9(Context context) {
-        this(context, null);
+    static {
+        LinearInterpolator linearInterpolator = new LinearInterpolator();
+        b = linearInterpolator;
+        c = ha9.j(new DecelerateInterpolator(), 0, ov7.O3, ov7.O3, false);
+        d = ha9.j(linearInterpolator, 0, ov7.O3, ov7.O3, false);
+        e = ha9.j(new DecelerateInterpolator(), ov7.w3, ov7.O3, ov7.O3, false);
+        f = ha9.j(new f73(0.7f, -0.6f, 0.4f, 1.0f), 0, ov7.d3, 560, false);
+        g = ha9.j(new f73(0.7f, -0.6f, 0.4f, 1.0f), ov7.d3, 400, 560, true);
+        h = ha9.j(new DecelerateInterpolator(), 0, ov7.f2, 560, false);
+        i = ha9.j(new DecelerateInterpolator(), ov7.n3, 425, 560, false);
+        f73 f73Var = f73.h;
+        j = ha9.j(f73Var, 0, ov7.q5, 560, false);
+        k = ha9.j(f73Var, 40, ov7.q5, 560, false);
+        l = ha9.j(new DecelerateInterpolator(), 0, ov7.Y3, 560, false);
+        m = ha9.j(f73Var, 0, 460, 560, false);
+        n = ha9.j(f73Var, 0, ov7.v5, 560, false);
+        o = ha9.j(new DecelerateInterpolator(), ov7.f2, ov7.Y3, 560, false);
+        p = ha9.j(new DecelerateInterpolator(), ov7.d3, 480, 560, false);
+        q = ha9.j(f73Var, 60, ov7.q5, 560, false);
+        r = ha9.j(f73Var, 90, 380, 560, false);
+        s = ha9.j(f73Var, ov7.u1, 440, 560, false);
+        t = ha9.j(new DecelerateInterpolator(), ov7.d3, 460, 560, false);
     }
 }

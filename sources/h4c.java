@@ -1,36 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum h4c extends a5c {
+public enum h4c extends t6c {
     public h4c() {
-        super("AfterDoctypeName", 53);
+        super("RCDATAEndTagName", 12);
     }
 
-    @Override // a5c
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        boolean j = rl1Var.j();
-        v2c v2cVar = a5c.a;
-        if (j) {
-            k2cVar.l(this);
-            k2cVar.j();
-            k2cVar.c = v2cVar;
+    public static void e(d4c d4cVar, ul1 ul1Var) {
+        d4cVar.h("</".concat(d4cVar.h.toString()));
+        ul1Var.q();
+        d4cVar.c = t6c.c;
+    }
+
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        if (ul1Var.o()) {
+            String e = ul1Var.e();
+            d4cVar.i.y(e);
+            d4cVar.h.append(e);
             return;
         }
-        if (rl1Var.n('\t', '\n', '\r', '\f', ' ')) {
-            rl1Var.a();
-            return;
+        char d = ul1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            if (d4cVar.n()) {
+                d4cVar.c = t6c.X;
+                return;
+            } else {
+                e(d4cVar, ul1Var);
+                return;
+            }
         }
-        if (rl1Var.m('>')) {
-            k2cVar.j();
-            k2cVar.a(v2cVar);
-        } else if (rl1Var.l("PUBLIC")) {
-            k2cVar.c = a5c.s0;
-        } else if (rl1Var.l("SYSTEM")) {
-            k2cVar.c = a5c.y0;
+        if (d == '/') {
+            if (d4cVar.n()) {
+                d4cVar.c = t6c.f0;
+                return;
+            } else {
+                e(d4cVar, ul1Var);
+                return;
+            }
+        }
+        if (d != '>') {
+            e(d4cVar, ul1Var);
+        } else if (!d4cVar.n()) {
+            e(d4cVar, ul1Var);
         } else {
-            k2cVar.m(this);
-            k2cVar.a(a5c.D0);
+            d4cVar.k();
+            d4cVar.c = t6c.a;
         }
     }
 }

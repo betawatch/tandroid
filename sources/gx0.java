@@ -2,9 +2,9 @@
 
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gx0 implements ava {
+public final /* synthetic */ class gx0 implements iwa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,46 +13,46 @@ public final /* synthetic */ class gx0 implements ava {
         this.b = obj;
     }
 
-    @Override // ava
+    @Override // iwa
     public final void M(int i, boolean z) {
-        cn6 cn6Var;
-        w58 w58Var;
+        yn6 yn6Var;
+        x68 x68Var;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 wx0 wx0Var = ((fy0) obj).x;
-                if (i > am.M(20.0f)) {
+                if (i > bm.M(20.0f)) {
                     wx0Var.d(wx0Var.getTopActionBarOffsetY() + (-wx0Var.getOffsetY()));
                     break;
                 }
                 break;
             case 1:
-                nn6 nn6Var = (nn6) obj;
-                if (i > am.M(20.0f) && nn6Var.t1()) {
-                    am.w1(nn6Var.fragmentView);
+                io6 io6Var = (io6) obj;
+                if (i > bm.M(20.0f) && io6Var.t1()) {
+                    bm.w1(io6Var.fragmentView);
                 }
-                if (i <= am.M(20.0f) && (cn6Var = nn6Var.U) != null) {
-                    cn6Var.run();
-                    nn6Var.U = null;
+                if (i <= bm.M(20.0f) && (yn6Var = io6Var.U) != null) {
+                    yn6Var.run();
+                    io6Var.U = null;
                     break;
                 }
                 break;
             case 2:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;
-                if (i >= am.M(20.0f) && (w58Var = passcodeActivity.U) != null) {
-                    w58Var.run();
+                if (i >= bm.M(20.0f) && (x68Var = passcodeActivity.U) != null) {
+                    x68Var.run();
                     passcodeActivity.U = null;
                     break;
                 }
                 break;
             default:
-                m3d m3dVar = (m3d) obj;
-                if (i <= am.M(20.0f)) {
+                f5d f5dVar = (f5d) obj;
+                if (i <= bm.M(20.0f)) {
                     i = 0;
                 }
-                m3dVar.n = i;
-                m3dVar.onInsets(m3dVar.r, m3dVar.s, m3dVar.w, m3dVar.x);
+                f5dVar.n = i;
+                f5dVar.onInsets(f5dVar.r, f5dVar.s, f5dVar.w, f5dVar.x);
                 break;
         }
     }

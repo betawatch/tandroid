@@ -1,68 +1,19 @@
 // default package
 
-import android.text.TextUtils;
-import androidx.recyclerview.widget.RecyclerView;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class ds7 {
+    public static final cs7 a;
+    public static final cs7 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ds7 extends pf9 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ hs7 b;
-    public final /* synthetic */ is7 c;
-    public final /* synthetic */ ms7 d;
-
-    public ds7(ms7 ms7Var, int i, hs7 hs7Var, is7 is7Var) {
-        this.d = ms7Var;
-        this.a = i;
-        this.b = hs7Var;
-        this.c = is7Var;
-    }
-
-    @Override // pf9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ms7 ms7Var = this.d;
-            es7[] es7VarArr = ms7Var.Y;
-            int i2 = this.a;
-            es7VarArr[i2] = null;
-            if (i2 == 2) {
-                if (ms7Var.getParentActivity() != null) {
-                    am.w1(ms7Var.getParentActivity().getCurrentFocus());
-                }
-            } else if (ms7Var.N && TextUtils.isEmpty(ms7Var.R)) {
-                ms7Var.y0();
-            }
+    static {
+        q59 q59Var = q59.c;
+        cs7 cs7Var = null;
+        try {
+            cs7Var = (cs7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-    }
-
-    @Override // pf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ms7 ms7Var = this.d;
-        xl5 xl5Var = ms7Var.z0;
-        if (xl5Var != null) {
-            xl5Var.invalidate();
-        }
-        int i3 = this.a;
-        if (i3 != 2) {
-            ms7Var.g2();
-            ms7Var.X1(i3);
-            ms7Var.d2(i3, true);
-        }
-        is7 is7Var = this.c;
-        if (i2 >= 0) {
-            if (this.b.g3.M0() >= r2.h3.E.size() - 5 && !is7Var.v) {
-                ms7Var.u1(i3, false);
-            }
-        }
-        if (i3 == 1) {
-            ms7Var.w1(is7Var);
-        }
-        if (ms7Var.Y0()) {
-            return;
-        }
-        ms7Var.Y1(i3);
-        ms7Var.f2(i3);
-        ms7Var.F1(i3);
-        ms7Var.D1(i3);
+        a = cs7Var;
+        b = new cs7();
     }
 }

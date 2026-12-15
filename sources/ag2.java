@@ -1,35 +1,62 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ag2 implements ValueAnimator.AnimatorUpdateListener {
-    public boolean a = false;
-    public final /* synthetic */ dzb b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ mg2 e;
+public abstract class ag2 extends FrameLayout {
+    public usc a;
+    public float b;
+    public boolean c;
+    public float d;
+    public ValueAnimator e;
 
-    public ag2(mg2 mg2Var, dzb dzbVar, float f, boolean z) {
-        this.e = mg2Var;
-        this.b = dzbVar;
-        this.c = f;
-        this.d = z;
+    public abstract void a(boolean z);
+
+    public final void b(boolean z) {
+        this.c = z;
+        ValueAnimator valueAnimator = this.e;
+        if (valueAnimator != null) {
+            this.e = null;
+            valueAnimator.cancel();
+        }
+        if (z) {
+            setVisibility(0);
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
+        this.e = ofFloat;
+        ofFloat.addUpdateListener(new h02(this, (byte) 10));
+        this.e.setInterpolator(f73.h);
+        this.e.setDuration(320L);
+        this.e.addListener(new a8((byte) 19, (Object) this, z));
+        this.e.start();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-        mg2 mg2Var = this.e;
-        mg2Var.H1 = floatValue;
-        if (!this.d) {
-            floatValue = 1.0f - floatValue;
+    public int getCurrentHeight() {
+        return (int) (getMeasuredHeight() * this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean isShown() {
+        return this.c;
+    }
+
+    public void setShown(float f) {
+        this.b = f;
+        usc uscVar = this.a;
+        if (uscVar != null) {
+            uscVar.setPivotX(uscVar.getWidth() / 2.0f);
+            this.a.setPivotY(0.0f);
+            this.a.setScaleX(bm.U1(0.8f, 1.0f, f));
+            this.a.setScaleY(bm.U1(0.8f, 1.0f, f));
         }
-        this.b.setRadius(this.c * floatValue);
-        if (this.a || mg2Var.H1 <= 0.5f) {
-            return;
-        }
-        this.a = true;
+        setAlpha(f);
+        invalidate();
+    }
+
+    public void setTabs(usc uscVar) {
+        this.a = uscVar;
+        addView(uscVar, x2f.c(-1.0f, -1));
     }
 }

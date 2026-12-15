@@ -1,56 +1,44 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.List;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class ka5 {
-    public final long a;
-    public final List b;
-    public final long c;
+public final /* synthetic */ class ka5 implements qmc {
+    public final /* synthetic */ ya5 a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ o61 c;
+    public final /* synthetic */ o61 d;
+    public final /* synthetic */ cb5 e;
+    public final /* synthetic */ dr7 f;
+    public final /* synthetic */ boolean[] g;
+    public final /* synthetic */ rxb h;
 
-    public ka5(JSONObject jSONObject) {
-        long optLong = jSONObject.optLong("valid_until", 0L);
-        this.a = optLong;
-        JSONArray jSONArray = jSONObject.getJSONArray("messages");
-        if (jSONArray.length() == 0 || jSONArray.length() > 255 || optLong < 0) {
-            throw new JSONException("Invalid transaction");
-        }
-        ArrayList arrayList = new ArrayList();
-        long j = 0;
-        int i = 0;
-        while (i < jSONArray.length()) {
-            ja5 ja5Var = new ja5(jSONArray.getJSONObject(i));
-            long j2 = ja5Var.e;
-            long j3 = j + j2;
-            if (!((j2 ^ j) < 0) && !((j ^ j3) >= 0)) {
-                throw new ArithmeticException();
-            }
-            arrayList.add(ja5Var);
-            i++;
-            j = j3;
-        }
-        this.c = j;
-        this.b = DesugarCollections.unmodifiableList(arrayList);
+    public /* synthetic */ ka5(ya5 ya5Var, boolean[] zArr, o61 o61Var, o61 o61Var2, cb5 cb5Var, dr7 dr7Var, boolean[] zArr2, rxb rxbVar) {
+        this.a = ya5Var;
+        this.b = zArr;
+        this.c = o61Var;
+        this.d = o61Var2;
+        this.e = cb5Var;
+        this.f = dr7Var;
+        this.g = zArr2;
+        this.h = rxbVar;
     }
 
-    public final String[] a() {
-        List list = this.b;
-        String[] strArr = new String[list.size() * 5];
-        for (int i = 0; i < list.size(); i++) {
-            ja5 ja5Var = (ja5) list.get(i);
-            int i2 = i * 5;
-            strArr[i2] = ja5Var.a;
-            strArr[i2 + 1] = Long.toString(ja5Var.e);
-            strArr[i2 + 2] = ja5Var.b;
-            strArr[i2 + 3] = ja5Var.c;
-            strArr[i2 + 4] = ja5Var.f ? "1" : "0";
+    @Override // qmc
+    public final void a(Object obj) {
+        Boolean bool = (Boolean) obj;
+        ya5 ya5Var = this.a;
+        if (ya5Var.m || ya5Var.n) {
+            return;
         }
-        return strArr;
+        boolean booleanValue = bool.booleanValue();
+        boolean[] zArr = this.b;
+        if (booleanValue || zArr[0]) {
+            o61 o61Var = this.c;
+            o61Var.setEnabled(false);
+            o61 o61Var2 = this.d;
+            o61Var2.setEnabled(false);
+            (bool.booleanValue() ? o61Var2 : o61Var).setLoading(true);
+            this.e.e(ya5Var, bool.booleanValue(), new oa5(o61Var, o61Var2, this.f, this.g, this.h, ya5Var, zArr));
+        }
     }
 }

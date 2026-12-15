@@ -1,39 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.animation.ValueAnimator;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class rc0 {
-    public int a;
-    public boolean b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
+public final class rc0 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ xc0 d;
 
-    public final rc0 a() {
-        rc0 rc0Var = new rc0();
-        rc0Var.c = this.c;
-        rc0Var.d = this.d;
-        rc0Var.e = this.e;
-        rc0Var.f = this.f;
-        rc0Var.b = this.b;
-        return rc0Var;
+    public rc0(xc0 xc0Var, float f, float f2, boolean z) {
+        this.d = xc0Var;
+        this.a = f;
+        this.b = f2;
+        this.c = z;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        yua yuaVar;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        xc0 xc0Var = this.d;
+        xc0Var.N = floatValue;
+        float U1 = bm.U1(this.a, this.b, floatValue);
+        yuaVar = ((e) xc0Var).simpleActionBar;
+        yuaVar.setTitlesAlpha(xc0Var.N);
+        if (xc0Var.G && !this.c) {
+            xc0Var.q0(false, 1.0f - xc0Var.N);
         }
-        if (!(obj instanceof rc0)) {
-            return false;
-        }
-        rc0 rc0Var = (rc0) obj;
-        return this.c == rc0Var.c && this.d == rc0Var.d && this.e == rc0Var.e && this.f == rc0Var.f;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), Integer.valueOf(this.c), Integer.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f));
+        xc0Var.r.setTranslationY(U1);
+        xc0Var.y.setTranslationY(U1);
+        xc0Var.fragmentView.invalidate();
     }
 }

@@ -5,19 +5,19 @@ import android.view.MotionEvent;
 import android.view.WindowManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class m31 extends ec9 {
-    public final /* synthetic */ byte n1 = 0;
+public final class m31 extends gd9 {
+    public final /* synthetic */ byte n1 = 1;
     public final /* synthetic */ Object o1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(vy2 vy2Var, Context context, int i, ewb ewbVar) {
-        super(4, i, ewbVar, context, null);
-        this.o1 = vy2Var;
+    public m31(iz2 iz2Var, Context context, int i, rxb rxbVar) {
+        super(4, i, rxbVar, context, null);
+        this.o1 = iz2Var;
     }
 
-    @Override // ec9, android.view.ViewGroup, android.view.View
+    @Override // gd9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         e41 e41Var;
         switch (this.n1) {
@@ -36,14 +36,14 @@ public final class m31 extends ec9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // ec9
+    @Override // gd9
     public final void g() {
         switch (this.n1) {
             case 1:
                 super.g();
-                vy2 vy2Var = (vy2) this.o1;
+                iz2 iz2Var = (iz2) this.o1;
                 boolean z = getReactionsWindow() != null;
-                WindowManager.LayoutParams layoutParams = vy2Var.x;
+                WindowManager.LayoutParams layoutParams = iz2Var.x;
                 if (z) {
                     layoutParams.flags &= -131073;
                     layoutParams.softInputMode = 16;
@@ -51,10 +51,10 @@ public final class m31 extends ec9 {
                     layoutParams.flags |= 131072;
                 }
                 try {
-                    ((WindowManager) vy2Var.w.getSystemService("window")).updateViewLayout(vy2Var.y, vy2Var.x);
+                    ((WindowManager) iz2Var.w.getSystemService("window")).updateViewLayout(iz2Var.y, iz2Var.x);
                     break;
                 } catch (Exception e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                     return;
                 }
             default:
@@ -63,7 +63,7 @@ public final class m31 extends ec9 {
         }
     }
 
-    @Override // ec9
+    @Override // gd9
     public final void j() {
         switch (this.n1) {
             case 0:
@@ -77,8 +77,8 @@ public final class m31 extends ec9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m31(p31 p31Var, e eVar, Context context, int i, ewb ewbVar) {
-        super(3, i, ewbVar, context, eVar);
+    public m31(p31 p31Var, e eVar, Context context, int i, rxb rxbVar) {
+        super(3, i, rxbVar, context, eVar);
         this.o1 = p31Var;
     }
 }

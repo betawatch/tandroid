@@ -1,34 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class f98 extends c4 {
-    public static final Parcelable.Creator<f98> CREATOR = new jid(4);
-    public String a;
-    public le1 b;
-    public UserAddress c;
-    public na8 d;
-    public String e;
-    public Bundle f;
-    public String h;
-    public Bundle n;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class f98 extends ClickableSpan {
+    public final /* synthetic */ o98 a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.k(parcel, 2, this.b, i);
-        i7f.k(parcel, 3, this.c, i);
-        i7f.k(parcel, 4, this.d, i);
-        i7f.l(parcel, 5, this.e);
-        i7f.b(parcel, 6, this.f);
-        i7f.l(parcel, 7, this.h);
-        i7f.b(parcel, 8, this.n);
-        i7f.s(parcel, r);
+    public f98(o98 o98Var) {
+        this.a = o98Var;
+    }
+
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        o98 o98Var = this.a;
+        v11.u(o98Var.getParentActivity(), o98Var.E.privacy_policy_url);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        textPaint.setUnderlineText(true);
+        textPaint.setTypeface(bm.o());
     }
 }

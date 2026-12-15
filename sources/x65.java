@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x65 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b75 b;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ x65(b75 b75Var, byte b) {
-        this.a = b;
-        this.b = b75Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class x65 extends c4 {
+    public static final Parcelable.Creator<x65> CREATOR = new n37((byte) 27);
+    public final int a;
+    public final int b;
+    public final Bundle c;
+
+    public x65(int i, int i2, Bundle bundle) {
+        this.a = i;
+        this.b = i2;
+        this.c = bundle;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b75 b75Var = this.b;
-        switch (b) {
-            case 0:
-                c75.d(b75Var);
-                break;
-            default:
-                c75.d(b75Var);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9f.b(parcel, 3, this.c);
+        c9f.s(parcel, r);
     }
 }

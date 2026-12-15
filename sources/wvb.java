@@ -1,84 +1,31 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wvb extends b97 {
-    public final /* synthetic */ byte U;
-    public final /* synthetic */ Object V;
+public final /* synthetic */ class wvb implements p56, o56 {
+    public final /* synthetic */ sw3 a;
+    public final /* synthetic */ Menu b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ wvb(boolean z, SparseIntArray sparseIntArray, byte b) {
-        super(2, z, false, null);
-        this.U = b;
-        this.V = sparseIntArray;
+    public /* synthetic */ wvb(sw3 sw3Var, Menu menu) {
+        this.a = sw3Var;
+        this.b = menu;
     }
 
-    @Override // b97
-    public final int g(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                SparseIntArray sparseIntArray = (SparseIntArray) obj;
-                int indexOfKey = sparseIntArray.indexOfKey(i);
-                return indexOfKey > 0 ? sparseIntArray.valueAt(indexOfKey) : jwb.fm[i];
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.g(i);
-        }
+    @Override // p56
+    public final void a(String str) {
+        sw3 sw3Var = this.a;
+        sw3Var.b = str;
+        sw3Var.b(this.b);
     }
 
-    @Override // b97
-    public final int i(int i) {
-        byte b = this.U;
-        Object obj = this.V;
-        switch (b) {
-            case 0:
-                return ((SparseIntArray) obj).get(i);
-            case 1:
-                return ((SparseIntArray) obj).get(i);
-            default:
-                return super.i(i);
-        }
-    }
-
-    @Override // b97
-    public final void o(int i, int i2, int i3) {
-        switch (this.U) {
-            case 2:
-                if (!((zyb) this.V).f2) {
-                    super.o(i, i2, i3);
-                    break;
-                }
-                break;
-            default:
-                super.o(i, i2, i3);
-                break;
-        }
-    }
-
-    @Override // b97
-    public final void p(int i, int i2, int i3, int i4, int i5, int i6, boolean z, boolean z2) {
-        switch (this.U) {
-            case 2:
-                if (!((zyb) this.V).f2) {
-                    super.p(i, i2, i3, i4, i5, i6, z, z2);
-                    break;
-                }
-                break;
-            default:
-                super.p(i, i2, i3, i4, i5, i6, z, z2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wvb(zyb zybVar, int i, boolean z) {
-        super(i, true, z, null);
-        this.U = (byte) 2;
-        this.V = zybVar;
+    @Override // o56
+    public final void k(Exception exc) {
+        zf4.d("mlkit: failed to detect language in selection");
+        zf4.g(exc, true);
+        sw3 sw3Var = this.a;
+        sw3Var.b = null;
+        sw3Var.b(this.b);
     }
 }

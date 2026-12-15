@@ -1,15 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class wec {
-    public final float a;
-    public final int b;
-    public final int c;
-
-    public wec(float f, int i, int i2) {
-        this.a = f;
-        this.b = i;
-        this.c = i2;
-    }
+    public du0 a;
+    public String e;
+    public int g;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

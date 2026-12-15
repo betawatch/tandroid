@@ -1,40 +1,57 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.drawable.GradientDrawable;
+import android.view.GestureDetector;
+import android.view.animation.OvershootInterpolator;
+import android.widget.Scroller;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ifa b;
-    public final /* synthetic */ TLRPC.Updates c;
-    public final /* synthetic */ TLRPC.Message d;
-    public final /* synthetic */ boolean e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class vca extends cca {
+    public final /* synthetic */ gmb O;
+    public final /* synthetic */ bda P;
 
-    public /* synthetic */ vca(ifa ifaVar, TLRPC.Updates updates, TLRPC.Message message, boolean z, byte b) {
-        this.a = b;
-        this.b = ifaVar;
-        this.c = updates;
-        this.d = message;
-        this.e = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vca(bda bdaVar, gmb gmbVar, Context context) {
+        super(context);
+        this.P = bdaVar;
+        this.O = gmbVar;
+        this.x = -1;
+        this.F = new ArrayList();
+        this.G = new ArrayList();
+        this.H = new ArrayList();
+        this.J = new GestureDetector(new aca(this));
+        this.d = new Scroller(context, new OvershootInterpolator());
+        this.I = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0, hp2.o(-16777216, ov7.p2)});
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.e;
-        TLRPC.Message message = this.d;
-        TLRPC.Updates updates = this.c;
-        ifa ifaVar = this.b;
-        switch (b) {
-            case 0:
-                ifaVar.getMessagesController().Z3(updates, false);
-                am.f3(new jda(ifaVar, message, z, (byte) 1));
-                break;
-            default:
-                ifaVar.getMessagesController().Z3(updates, false);
-                am.f3(new jda(ifaVar, message, z, (byte) 0));
-                break;
+    @Override // cca
+    public final void b(int i) {
+        cmb cmbVar;
+        bda bdaVar = this.P;
+        wca wcaVar = bdaVar.F;
+        if (bdaVar.x) {
+            return;
+        }
+        if (wcaVar.getCurrentItem() != i) {
+            try {
+                wcaVar.x(i, false);
+            } catch (Throwable th) {
+                zf4.g(th, true);
+                wcaVar.getAdapter().g();
+                wcaVar.x(i, false);
+            }
+        }
+        gmb gmbVar = this.O;
+        if (gmbVar.O0 == null || (cmbVar = gmbVar.u0) == null) {
+            return;
+        }
+        if (i < 10) {
+            cmbVar.i(false);
+        } else if (i >= this.F.size() - 10) {
+            gmbVar.u0.i(true);
         }
     }
 }

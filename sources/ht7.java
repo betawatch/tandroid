@@ -1,47 +1,31 @@
 // default package
 
-import java.util.HashSet;
+import android.content.Context;
+import android.graphics.Matrix;
+import android.graphics.Path;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ht7 implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ lt7 b;
+public final class ht7 extends e09 implements n06 {
+    private final Path b;
+    public final Matrix c;
 
-    public /* synthetic */ ht7(lt7 lt7Var, byte b) {
-        this.a = b;
-        this.b = lt7Var;
+    public ht7(Context context) {
+        super(context);
+        this.b = new Path();
+        this.c = new Matrix();
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        lt7 lt7Var = this.b;
-        switch (b) {
-            case 0:
-                lt7Var.g0((HashSet) obj);
-                break;
-            case 1:
-                lt7Var.m0((String) obj);
-                break;
-            case 2:
-                int parseInt = Integer.parseInt((String) obj);
-                HashSet hashSet = lt7Var.s;
-                if (!hashSet.remove(Integer.valueOf(parseInt))) {
-                    hashSet.add(Integer.valueOf(parseInt));
-                }
-                lt7Var.e0();
-                break;
-            case 3:
-                lt7Var.h0((String) obj);
-                break;
-            case 4:
-                lt7Var.i0((String) obj);
-                break;
-            default:
-                lt7Var.f = true;
-                lt7Var.I = ((Integer) obj).intValue();
-                break;
+    @Override // n06
+    public final void d(l06 l06Var) {
+        if (getAlpha() <= 0.0f || !(getBackground() instanceof rm0)) {
+            return;
         }
+        float scaleX = getScaleX();
+        float scaleY = getScaleY();
+        Matrix matrix = this.c;
+        matrix.setScale(scaleX, scaleY);
+        ((rm0) getBackground()).m().transform(matrix, this.b);
+        l06Var.a(this.b);
     }
 }

@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class oje {
-    public final Throwable a;
+public final class oje implements cz7 {
+    public static final oje a = new oje();
 
     static {
-        new oje(new j2("Failure occurred while trying to finish a future.", (byte) 3));
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(3)), 4)), 5)));
     }
 
-    public oje(Throwable th) {
-        boolean z = mif.d;
-        this.a = th;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

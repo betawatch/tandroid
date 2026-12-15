@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class or0 {
     public final ArrayList a = new ArrayList();
@@ -12,9 +12,9 @@ public final class or0 {
         this.a.add(new pr0[]{new rr0(4, 2131753052, 0)});
     }
 
-    public final void b(pd pdVar) {
-        if (pdVar != null) {
-            pr0[][] pr0VarArr = (pr0[][]) pdVar.c;
+    public final void b(qd qdVar) {
+        if (qdVar != null) {
+            pr0[][] pr0VarArr = (pr0[][]) qdVar.c;
             int length = pr0VarArr.length;
             for (int i = 0; i < length; i++) {
                 int length2 = pr0VarArr[i].length;
@@ -24,15 +24,15 @@ public final class or0 {
                 }
                 ArrayList arrayList = this.a;
                 arrayList.add(pr0VarArr2);
-                if ((pdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
+                if ((qdVar.b & (1 << i)) != 0 && !arrayList.isEmpty()) {
                     this.b |= 1 << (arrayList.size() - 1);
                 }
             }
         }
     }
 
-    public final pd c() {
+    public final qd c() {
         ArrayList arrayList = this.a;
-        return new pd((pr0[][]) arrayList.toArray(new pr0[arrayList.size()][]), this.b, (byte) 2);
+        return new qd((pr0[][]) arrayList.toArray(new pr0[arrayList.size()][]), this.b, (byte) 2);
     }
 }

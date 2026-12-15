@@ -1,435 +1,248 @@
 // default package
 
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.Set;
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vl2 implements jcd {
-    static {
-        Pattern.compile("[0-9]+");
+public final class vl2 implements zz6, yz6 {
+    public final zz6 a;
+    public yz6 b;
+    public ul2[] c = new ul2[0];
+    public long d;
+    public boolean e;
+    public boolean f;
+    public long h;
+    public long n;
+    public long r;
+    public xl2 s;
+
+    public vl2(zz6 zz6Var, boolean z, long j, long j2, int i) {
+        this.a = zz6Var;
+        this.d = z ? j : -9223372036854775807L;
+        this.h = -9223372036854775807L;
+        this.n = j;
+        this.r = j2;
     }
 
-    public static int a(int i, CharSequence charSequence) {
-        char charAt;
-        int length = charSequence.length();
-        if (i < length) {
-            char charAt2 = charSequence.charAt(i);
-            if (charAt2 == 241) {
-                return 4;
-            }
-            if (charAt2 >= '0' && charAt2 <= '9') {
-                int i2 = i + 1;
-                return (i2 >= length || (charAt = charSequence.charAt(i2)) < '0' || charAt > '9') ? 2 : 3;
-            }
+    @Override // yz6
+    public final void a(zz6 zz6Var) {
+        if (this.s != null) {
+            return;
         }
-        return 1;
+        yz6 yz6Var = this.b;
+        yz6Var.getClass();
+        yz6Var.a(this);
     }
 
-    public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % ru7.n1;
-        if (i2 < 0) {
-            ih6.i("Unable to compute a valid input checksum");
-            return null;
-        }
-        int[][] iArr = y83.a;
-        arrayList.add(iArr[i2]);
-        arrayList.add(iArr[106]);
-        int size = arrayList.size();
-        int i3 = 0;
-        int i4 = 0;
-        while (i4 < size) {
-            Object obj = arrayList.get(i4);
-            i4++;
-            for (int i5 : (int[]) obj) {
-                i3 += i5;
-            }
-        }
-        boolean[] zArr = new boolean[i3];
-        int size2 = arrayList.size();
-        int i6 = 0;
-        int i7 = 0;
-        while (i7 < size2) {
-            Object obj2 = arrayList.get(i7);
-            i7++;
-            boolean z = true;
-            int i8 = 0;
-            int i9 = i6;
-            for (int i10 : (int[]) obj2) {
-                int i11 = 0;
-                while (i11 < i10) {
-                    zArr[i9] = z;
-                    i11++;
-                    i9++;
-                }
-                i8 += i10;
-                z = !z;
-            }
-            i6 += i8;
-        }
-        return zArr;
+    public final boolean b() {
+        return (this.d == -9223372036854775807L || this.e) ? false : true;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:198:0x0248, code lost:
+    @Override // eha
+    public final void c(fha fhaVar) {
+        yz6 yz6Var = this.b;
+        yz6Var.getClass();
+        yz6Var.c(this);
+    }
+
+    @Override // fha
+    public final boolean d() {
+        return this.a.d();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x007c, code lost:
     
-        if (r6 > 244) goto L171;
+        if (r4 == false) goto L34;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:217:0x027a, code lost:
-    
-        if (a(r5 + 3, r28) == 3) goto L170;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:218:0x0298, code lost:
-    
-        r6 = 99;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:224:0x028a, code lost:
-    
-        if (r14 == r9) goto L171;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:228:0x0296, code lost:
-    
-        if (r6 == 3) goto L170;
-     */
-    @Override // jcd
+    @Override // zz6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final bl0 m(String str, jg0 jg0Var, EnumMap enumMap) {
-        int i;
-        int i2;
-        boolean[] b;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int a;
-        int i7;
-        int i8;
+    public final long e(aa4[] aa4VarArr, boolean[] zArr, u1a[] u1aVarArr, boolean[] zArr2, long j) {
         boolean z;
-        Object obj = null;
-        if (str.isEmpty()) {
-            ih6.i("Found empty contents");
-            return null;
+        aa4 aa4Var;
+        this.c = new ul2[u1aVarArr.length];
+        u1a[] u1aVarArr2 = new u1a[u1aVarArr.length];
+        int i = 0;
+        while (true) {
+            u1a u1aVar = null;
+            if (i >= u1aVarArr.length) {
+                break;
+            }
+            ul2[] ul2VarArr = this.c;
+            ul2 ul2Var = (ul2) u1aVarArr[i];
+            ul2VarArr[i] = ul2Var;
+            if (ul2Var != null) {
+                u1aVar = ul2Var.a;
+            }
+            u1aVarArr2[i] = u1aVar;
+            i++;
         }
-        Set singleton = Collections.singleton(jg0.b);
-        if (singleton != null && !singleton.contains(jg0Var)) {
-            p32.f("Can only encode ", singleton, ", but got ", jg0Var);
-            return null;
+        long e = this.a.e(aa4VarArr, zArr, u1aVarArr2, zArr2, j);
+        long j2 = this.r;
+        long max = Math.max(e, j);
+        if (j2 != Long.MIN_VALUE) {
+            max = Math.min(max, j2);
         }
-        s54 s54Var = s54.c;
-        int parseInt = enumMap.containsKey(s54Var) ? Integer.parseInt(enumMap.get(s54Var).toString()) : 10;
-        s54 s54Var2 = s54.y;
-        int i9 = -1;
-        int i10 = 0;
-        int i11 = 2;
-        if (enumMap.containsKey(s54Var2)) {
-            String obj2 = enumMap.get(s54Var2).toString();
-            obj2.getClass();
-            switch (obj2.hashCode()) {
-                case 65:
-                    if (obj2.equals("A")) {
-                        z = false;
-                        break;
-                    }
-                    z = -1;
-                    break;
-                case ru7.C0 /* 66 */:
-                    if (obj2.equals("B")) {
-                        z = true;
-                        break;
-                    }
-                    z = -1;
-                    break;
-                case ru7.D0 /* 67 */:
-                    if (obj2.equals("C")) {
-                        z = 2;
-                        break;
-                    }
-                    z = -1;
-                    break;
-                default:
-                    z = -1;
-                    break;
+        int i2 = 0;
+        boolean z2 = false;
+        while (true) {
+            boolean z3 = true;
+            if (i2 >= u1aVarArr.length) {
+                break;
             }
-            switch (z) {
-                case false:
-                    i = 101;
-                    break;
-                case true:
-                    i = 100;
-                    break;
-                case true:
-                    i = 99;
-                    break;
-                default:
-                    ih6.i("Unsupported code set hint: ".concat(obj2));
-                    return null;
-            }
-        } else {
-            i = -1;
-        }
-        int length = str.length();
-        for (int i12 = 0; i12 < length; i12++) {
-            char charAt = str.charAt(i12);
-            switch (charAt) {
-                case ru7.P3 /* 241 */:
-                case ru7.Q3 /* 242 */:
-                case ru7.R3 /* 243 */:
-                case ru7.S3 /* 244 */:
-                    break;
-                default:
-                    if (charAt > 127) {
-                        ih6.i(gp9.k(charAt, "Bad character in input: ASCII value="));
-                        return null;
-                    }
-                    break;
-            }
-            switch (i) {
-                case ru7.j1 /* 99 */:
-                    if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        ih6.i(gp9.k(charAt, "Bad character in input for forced code set C: ASCII value="));
-                        return null;
-                    }
-                    break;
-                    break;
-                case ru7.k1 /* 100 */:
-                    if (charAt < ' ') {
-                        ih6.i(gp9.k(charAt, "Bad character in input for forced code set B: ASCII value="));
-                        return null;
-                    }
-                    break;
-                case 101:
-                    if (charAt > '_' && charAt <= 127) {
-                        ih6.i(gp9.k(charAt, "Bad character in input for forced code set A: ASCII value="));
-                        return null;
-                    }
-                    break;
-            }
-        }
-        s54 s54Var3 = s54.E;
-        char c = 241;
-        char c2 = ' ';
-        if (enumMap.containsKey(s54Var3) && Boolean.parseBoolean(enumMap.get(s54Var3).toString())) {
-            jj2 jj2Var = new jj2((byte) 15, false);
-            int[] iArr = {4, str.length()};
-            Class cls = Integer.TYPE;
-            jj2Var.b = (int[][]) Array.newInstance((Class<?>) cls, iArr);
-            jj2Var.c = (int[][]) Array.newInstance((Class<?>) cls, 4, str.length());
-            jj2Var.t(4, 0, str);
-            ArrayList arrayList = new ArrayList();
-            int[] iArr2 = {0};
-            int[] iArr3 = {1};
-            int length2 = str.length();
-            i2 = 0;
-            int i13 = 4;
-            while (i10 < length2) {
-                int i14 = ((int[][]) jj2Var.c)[zr8.F(i13)][i10];
-                int F = zr8.F(i14);
-                if (F == 0) {
-                    jj2.p(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
-                    i7 = 1;
-                } else if (F == 1) {
-                    jj2.p(arrayList, i10 == 0 ? 104 : 100, iArr2, iArr3, i10);
-                    i7 = 2;
-                } else if (F != 2) {
-                    if (F == 3) {
-                        jj2.p(arrayList, 98, iArr2, iArr3, i10);
-                    }
-                    i7 = i13;
-                } else {
-                    jj2.p(arrayList, i10 == 0 ? 105 : 99, iArr2, iArr3, i10);
-                    i7 = 3;
-                }
-                if (i7 != 3) {
-                    switch (str.charAt(i10)) {
-                        case ru7.P3 /* 241 */:
-                            i8 = 102;
-                            break;
-                        case ru7.Q3 /* 242 */:
-                            i8 = 97;
-                            break;
-                        case ru7.R3 /* 243 */:
-                            i8 = 96;
-                            break;
-                        case ru7.S3 /* 244 */:
-                            if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
-                                i8 = 100;
-                                break;
-                            } else {
-                                i8 = 101;
-                                break;
-                            }
-                        default:
-                            i8 = str.charAt(i10) - ' ';
-                            break;
-                    }
-                    if (((i7 == 1 && i14 != 4) || (i7 == 2 && i14 == 4)) && i8 < 0) {
-                        i8 += 96;
-                    }
-                    jj2.p(arrayList, i8, iArr2, iArr3, i10);
-                } else if (str.charAt(i10) == 241) {
-                    jj2.p(arrayList, ru7.m1, iArr2, iArr3, i10);
-                } else {
-                    jj2.p(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
-                    int i15 = i10 + 1;
-                    if (i15 < length2) {
-                        i10 = i15;
-                    }
-                }
-                i10++;
-                i13 = i7;
-                obj = null;
-            }
-            jj2Var.b = obj;
-            jj2Var.c = obj;
-            b = b(iArr2[0], arrayList);
-        } else {
-            i2 = 0;
-            int length3 = str.length();
-            ArrayList arrayList2 = new ArrayList();
-            int i16 = 1;
-            int i17 = 0;
-            int i18 = 0;
-            int i19 = 0;
-            while (i17 < length3) {
-                if (i == i9) {
-                    int a2 = a(i17, str);
-                    if (a2 == i11) {
-                        i4 = i19 == 101 ? 101 : 100;
-                        i3 = 96;
-                    } else if (a2 == 1) {
-                        if (i17 < str.length()) {
-                            char charAt2 = str.charAt(i17);
-                            if (charAt2 < c2) {
-                                i3 = 96;
-                            } else if (i19 == 101) {
-                                i3 = 96;
-                                if (charAt2 >= '`') {
-                                    if (charAt2 >= c) {
-                                    }
-                                    i4 = 100;
-                                }
-                            }
-                            i4 = 101;
+            u1a u1aVar2 = u1aVarArr2[i2];
+            ul2[] ul2VarArr2 = this.c;
+            if (u1aVar2 == null) {
+                ul2VarArr2[i2] = null;
+            } else {
+                ul2 ul2Var2 = ul2VarArr2[i2];
+                if (ul2Var2 == null || ul2Var2.a != u1aVar2) {
+                    if (b()) {
+                        if (e < j) {
+                            z = true;
+                        } else if (e == 0 || (aa4Var = aa4VarArr[i2]) == null) {
+                            z = false;
+                        } else {
+                            fs4 n = aa4Var.n();
+                            z = !qm7.a(n.t, n.l);
                         }
-                        i3 = 96;
-                        i4 = 100;
-                    } else {
-                        i3 = 96;
-                        if (i19 != 101 || a2 != 4) {
-                            if (i19 == 99) {
-                                i4 = 99;
-                            } else if (i19 == 100) {
-                                if (a2 != 4 && (a = a(i17 + 2, str)) != 1 && a != i11) {
-                                    if (a != 4) {
-                                        int i20 = 3;
-                                        int i21 = i17 + 4;
-                                        while (true) {
-                                            int a3 = a(i21, str);
-                                            if (a3 == i20) {
-                                                i21 += 2;
-                                                i20 = 3;
-                                            }
-                                        }
-                                    }
-                                }
-                                i4 = 100;
-                            } else if (a2 == 4) {
-                                a2 = a(i17 + 1, str);
-                            }
-                        }
-                        i4 = 101;
                     }
-                } else {
-                    i3 = 96;
-                    i4 = i;
+                    z3 = false;
+                    ul2[] ul2VarArr3 = this.c;
+                    u1a u1aVar3 = u1aVarArr2[i2];
+                    u1aVar3.getClass();
+                    ul2VarArr3[i2] = new ul2(this, u1aVar3, z3);
+                    z2 |= z3;
                 }
-                if (i4 == i19) {
-                    switch (str.charAt(i17)) {
-                        case ru7.P3 /* 241 */:
-                            c2 = ' ';
-                            i6 = ru7.m1;
-                            break;
-                        case ru7.Q3 /* 242 */:
-                            c2 = ' ';
-                            i6 = 97;
-                            break;
-                        case ru7.R3 /* 243 */:
-                            c2 = ' ';
-                            i6 = i3;
-                            break;
-                        case ru7.S3 /* 244 */:
-                            c2 = ' ';
-                            if (i19 == 101) {
-                                i6 = 101;
-                                break;
-                            } else {
-                                i6 = 100;
-                                break;
-                            }
-                        default:
-                            if (i19 != 100) {
-                                if (i19 != 101) {
-                                    int i22 = i17 + 1;
-                                    if (i22 == length3) {
-                                        ih6.i("Bad number of characters for digit only encoding.");
-                                        return null;
-                                    }
-                                    i6 = Integer.parseInt(str.substring(i17, i17 + 2));
-                                    i17 = i22;
-                                } else {
-                                    char charAt3 = str.charAt(i17);
-                                    int i23 = charAt3 - ' ';
-                                    i6 = i23 < 0 ? charAt3 + '@' : i23;
-                                }
-                                c2 = ' ';
-                                break;
-                            } else {
-                                c2 = ' ';
-                                i6 = str.charAt(i17) - ' ';
-                                break;
-                            }
-                    }
-                    i17++;
-                    i5 = i19;
-                } else {
-                    c2 = ' ';
-                    i5 = i4;
-                    i6 = i19 == 0 ? i4 != 100 ? i4 != 101 ? 105 : 103 : 104 : i4;
-                }
-                int i24 = i11;
-                arrayList2.add(y83.a[i6]);
-                i18 += i6 * i16;
-                if (i17 != 0) {
-                    i16++;
-                }
-                i19 = i5;
-                i9 = -1;
-                c = 241;
-                i11 = i24;
             }
-            b = b(i18, arrayList2);
+            u1aVarArr[i2] = this.c[i2];
+            i2++;
         }
-        int length4 = b.length;
-        int i25 = parseInt + length4;
-        int i26 = i2;
-        int max = Math.max(i26, i25);
-        int i27 = max / i25;
-        int i28 = (max - (length4 * i27)) / 2;
-        bl0 bl0Var = new bl0(max, 1);
-        int i29 = i26;
-        while (i29 < length4) {
-            if (b[i29]) {
-                bl0Var.d(i28, i26, i27, 1);
+        this.d = z2 ? max : -9223372036854775807L;
+        if (this.f) {
+            this.e = true;
+        }
+        return max;
+    }
+
+    @Override // zz6
+    public final void f() {
+        this.f = true;
+        this.a.f();
+    }
+
+    @Override // fha
+    public final long g() {
+        long g = this.a.g();
+        if (g != Long.MIN_VALUE) {
+            long j = this.r;
+            if (j == Long.MIN_VALUE || g < j) {
+                return g;
             }
-            i29++;
-            i28 += i27;
         }
-        return bl0Var;
+        return Long.MIN_VALUE;
+    }
+
+    @Override // zz6
+    public final long h(long j, v7a v7aVar) {
+        long j2 = this.n;
+        if (j == j2) {
+            return j2;
+        }
+        long j3 = gmc.j(v7aVar.a, 0L, j - j2);
+        long j4 = v7aVar.b;
+        long j5 = this.r;
+        long j6 = gmc.j(j4, 0L, j5 == Long.MIN_VALUE ? Long.MAX_VALUE : j5 - j);
+        if (j3 != v7aVar.a || j6 != v7aVar.b) {
+            v7aVar = new v7a(j3, j6);
+        }
+        return this.a.h(j, v7aVar);
+    }
+
+    @Override // zz6
+    public final void k() {
+        xl2 xl2Var = this.s;
+        if (xl2Var != null) {
+            throw xl2Var;
+        }
+        this.a.k();
+    }
+
+    @Override // zz6
+    public final long m(long j) {
+        this.d = -9223372036854775807L;
+        for (ul2 ul2Var : this.c) {
+            if (ul2Var != null) {
+                ul2Var.c = false;
+            }
+        }
+        long m = this.a.m(j);
+        long j2 = this.n;
+        long j3 = this.r;
+        long max = Math.max(m, j2);
+        return j3 != Long.MIN_VALUE ? Math.min(max, j3) : max;
+    }
+
+    @Override // zz6
+    public final void n(long j) {
+        this.a.n(j);
+    }
+
+    @Override // zz6
+    public final long p() {
+        if (b()) {
+            this.e = true;
+            long j = this.d;
+            this.d = -9223372036854775807L;
+            this.h = j;
+            long p = p();
+            return p != -9223372036854775807L ? p : j;
+        }
+        long p2 = this.a.p();
+        if (p2 != -9223372036854775807L) {
+            long j2 = this.n;
+            long j3 = this.r;
+            long max = Math.max(p2, j2);
+            if (j3 != Long.MIN_VALUE) {
+                max = Math.min(max, j3);
+            }
+            if (max != this.h) {
+                this.h = max;
+                return max;
+            }
+        }
+        return -9223372036854775807L;
+    }
+
+    @Override // zz6
+    public final void q(yz6 yz6Var, long j) {
+        this.b = yz6Var;
+        this.a.q(this, j);
+    }
+
+    @Override // zz6
+    public final tbc s() {
+        return this.a.s();
+    }
+
+    @Override // fha
+    public final boolean u(nh6 nh6Var) {
+        return this.a.u(nh6Var);
+    }
+
+    @Override // fha
+    public final long v() {
+        long v = this.a.v();
+        if (v != Long.MIN_VALUE) {
+            long j = this.r;
+            if (j == Long.MIN_VALUE || v < j) {
+                return v;
+            }
+        }
+        return Long.MIN_VALUE;
+    }
+
+    @Override // fha
+    public final void w(long j) {
+        this.a.w(j);
     }
 }

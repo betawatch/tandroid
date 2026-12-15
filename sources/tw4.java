@@ -1,218 +1,484 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
+import android.app.Application;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.RemoteException;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.messenger.WearAuthListenerService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tw4 {
-    public int a;
-    public int b;
-    public int c;
-    public int d = 0;
-    public Serializable e;
+public final class tw4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public final Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tw4(byte[] bArr, int i, int i2) {
-        this.e = bArr;
-        this.b = i;
-        this.c = i;
-        this.a = i2;
-        b();
+    public /* synthetic */ tw4(ej0 ej0Var, dw2 dw2Var, cw2 cw2Var) {
+        this.a = (byte) 17;
+        this.b = ej0Var;
+        this.c = dw2Var;
     }
 
-    /* JADX WARN: Type inference failed for: r3v3, types: [int[], java.io.Serializable] */
-    public final void a(int i, int i2, int i3) {
-        if (i == 0) {
-            this.b += i3;
-        } else if (i == 1) {
-            this.c += i3;
-        } else if (i == 2) {
-            this.d += i3;
+    private final void a() {
+        IBinder iBinder = (IBinder) this.c;
+        rmf rmfVar = (rmf) this.b;
+        synchronized (rmfVar) {
+            if (iBinder == null) {
+                rmfVar.b("Null service connection");
+                return;
+            }
+            try {
+                rmfVar.c = new bza(iBinder);
+                rmfVar.a = (byte) 2;
+                ((ScheduledExecutorService) rmfVar.f.c).execute(new z1f(rmfVar, (byte) 1));
+            } catch (RemoteException e) {
+                rmfVar.b(e.getMessage());
+            }
         }
-        int i4 = this.a;
-        if (i4 > 0) {
-            int i5 = (i4 - 1) * 3;
-            int[] iArr = (int[]) this.e;
-            if (iArr[i5] == i) {
-                int i6 = i5 + 1;
-                if (i != 0) {
-                    int i7 = iArr[i6];
-                    int i8 = i5 + 2;
-                    int i9 = iArr[i8];
-                    if (i7 + i9 == i2) {
-                        iArr[i8] = i9 + i3;
-                        return;
+    }
+
+    private final void b() {
+        kqf kqfVar = (kqf) this.c;
+        rmf rmfVar = (rmf) this.b;
+        int i = kqfVar.a;
+        synchronized (rmfVar) {
+            SparseArray sparseArray = rmfVar.e;
+            kqf kqfVar2 = (kqf) sparseArray.get(i);
+            if (kqfVar2 != null) {
+                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
+                sb.append("Timing out request: ");
+                sb.append(i);
+                Log.w("MessengerIpcClient", sb.toString());
+                sparseArray.remove(i);
+                kqfVar2.c(new e50("Timed out waiting for response", null));
+                rmfVar.d();
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0049, code lost:
+    
+        r1 = r1 | java.lang.Thread.interrupted();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:13:0x004b, code lost:
+    
+        ((java.lang.Runnable) r10.b).run();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
+    
+        r0 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0074, code lost:
+    
+        r10.b = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x0076, code lost:
+    
+        throw r0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0053, code lost:
+    
+        r3 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0054, code lost:
+    
+        kha.f.log(java.util.logging.Level.SEVERE, "Exception while executing runnable " + ((java.lang.Runnable) r10.b), (java.lang.Throwable) r3);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:?, code lost:
+    
+        return;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c() {
+        boolean z = false;
+        boolean z2 = false;
+        while (true) {
+            try {
+                synchronized (((kha) this.c).b) {
+                    if (!z) {
+                        kha khaVar = (kha) this.c;
+                        if (khaVar.c != 4) {
+                            khaVar.d++;
+                            khaVar.c = 4;
+                            z = true;
+                        }
                     }
-                } else if (iArr[i6] == i2) {
-                    int i10 = i5 + 2;
-                    iArr[i10] = iArr[i10] + i3;
+                    Runnable runnable = (Runnable) ((kha) this.c).b.poll();
+                    this.b = runnable;
+                    if (runnable == null) {
+                        ((kha) this.c).c = 1;
+                    }
+                }
+                if (!z2) {
                     return;
+                }
+                this.b = null;
+            } finally {
+                if (z2) {
+                    Thread.currentThread().interrupt();
                 }
             }
         }
-        int i11 = (i4 + 1) * 3;
-        int[] iArr2 = (int[]) this.e;
-        int length = iArr2.length;
-        int[] iArr3 = iArr2;
-        if (i11 > length) {
-            ?? copyOf = Arrays.copyOf(iArr2, iArr2.length << 1);
-            this.e = copyOf;
-            iArr3 = copyOf;
-        }
-        int i12 = this.a;
-        int i13 = i12 * 3;
-        iArr3[i13] = i;
-        iArr3[i13 + 1] = i2;
-        iArr3[i13 + 2] = i3;
-        this.a = i12 + 1;
     }
 
-    public final void b() {
-        int i;
-        int i2 = this.c;
-        g5f.p(i2 >= 0 && (i2 < (i = this.a) || (i2 == i && this.d == 0)));
-    }
-
-    public final boolean c(int i) {
-        int i2 = this.c;
-        int i3 = i / 8;
-        int i4 = i2 + i3;
-        int i5 = (this.d + i) - (i3 << 3);
-        if (i5 > 7) {
-            i4++;
-            i5 -= 8;
-        }
-        while (true) {
-            i2++;
-            if (i2 > i4 || i4 > this.a) {
-                break;
-            }
-            if (j(i2)) {
-                i4++;
-                i2 += 2;
-            }
-        }
-        int i6 = this.a;
-        return i4 < i6 || (i4 == i6 && i5 == 0);
-    }
-
-    public final boolean d() {
-        int i = this.c;
-        int i2 = this.d;
-        int i3 = 0;
-        while (this.c < this.a && !e()) {
-            i3++;
-        }
-        boolean z = this.c == this.a;
-        this.c = i;
-        this.d = i2;
-        return !z && c((i3 << 1) + 1);
-    }
-
-    public final boolean e() {
-        boolean z = (((byte[]) this.e)[this.c] & (128 >> this.d)) != 0;
-        k();
-        return z;
-    }
-
-    public final int f(int i) {
-        int i2;
-        this.d += i;
-        int i3 = 0;
-        while (true) {
-            i2 = this.d;
-            if (i2 <= 8) {
-                break;
-            }
-            int i4 = i2 - 8;
-            this.d = i4;
-            byte[] bArr = (byte[]) this.e;
-            int i5 = this.c;
-            i3 |= (bArr[i5] & 255) << i4;
-            if (!j(i5 + 1)) {
-                r3 = 1;
-            }
-            this.c = i5 + r3;
-        }
-        byte[] bArr2 = (byte[]) this.e;
-        int i6 = this.c;
-        int i7 = (i3 | ((bArr2[i6] & 255) >> (8 - i2))) & ((-1) >>> (32 - i));
-        if (i2 == 8) {
-            this.d = 0;
-            this.c = i6 + (j(i6 + 1) ? 2 : 1);
-        }
-        b();
-        return i7;
-    }
-
-    public final int g() {
+    @Override // java.lang.Runnable
+    public final void run() {
+        f87 f87Var;
+        boolean z;
+        Throwable th = null;
         int i = 0;
-        while (!e()) {
-            i++;
-        }
-        return ((1 << i) - 1) + (i > 0 ? f(i) : 0);
-    }
-
-    public final int h() {
-        int g = g();
-        return ((g + 1) / 2) * (g % 2 == 0 ? -1 : 1);
-    }
-
-    public final long i() {
-        int i = this.c;
-        if (i == 0) {
-            pb5.n();
-            return 0L;
-        }
-        long[] jArr = (long[]) this.e;
-        int i2 = this.a;
-        long j = jArr[i2];
-        this.a = (i2 + 1) & this.d;
-        this.c = i - 1;
-        return j;
-    }
-
-    public final boolean j(int i) {
-        int i2 = i - 2;
-        if (this.b > i2 || i >= this.a) {
-            return false;
-        }
-        byte[] bArr = (byte[]) this.e;
-        return bArr[i] == 3 && bArr[i2] == 0 && bArr[i - 1] == 0;
-    }
-
-    public final void k() {
-        int i = this.d + 1;
-        this.d = i;
-        if (i == 8) {
-            this.d = 0;
-            int i2 = this.c;
-            this.c = i2 + (j(i2 + 1) ? 2 : 1);
-        }
-        b();
-    }
-
-    public final void l(int i) {
-        int i2 = this.c;
-        int i3 = i / 8;
-        int i4 = i2 + i3;
-        this.c = i4;
-        int i5 = (i - (i3 << 3)) + this.d;
-        this.d = i5;
-        if (i5 > 7) {
-            this.c = i4 + 1;
-            this.d = i5 - 8;
-        }
-        while (true) {
-            i2++;
-            if (i2 > this.c) {
+        switch (this.a) {
+            case 0:
+                sw4 sw4Var = (sw4) this.c;
+                le6 le6Var = (le6) this.b;
+                if (le6Var instanceof u2) {
+                    u2 u2Var = (u2) le6Var;
+                    if (u2Var instanceof p2) {
+                        Object obj = u2Var.a;
+                        if (obj instanceof k2) {
+                            th = ((k2) obj).a;
+                        }
+                    }
+                    if (th != null) {
+                        sw4Var.k(th);
+                        return;
+                    }
+                }
+                try {
+                    sw4Var.onSuccess(dye.a(le6Var));
+                    return;
+                } catch (ExecutionException e) {
+                    sw4Var.k(e.getCause());
+                    return;
+                } catch (Throwable th2) {
+                    sw4Var.k(th2);
+                    return;
+                }
+            case 1:
+                b9 b9Var = (b9) this.b;
+                e9 e9Var = (e9) this.c;
+                h87 h87Var = e9Var.c;
+                if (h87Var != null && (f87Var = h87Var.e) != null) {
+                    f87Var.R1(h87Var);
+                }
+                View view = (View) e9Var.n;
+                if (view != null && view.getWindowToken() != null) {
+                    if (!b9Var.b()) {
+                        if (b9Var.e != null) {
+                            b9Var.d(0, 0, false, false);
+                        }
+                    }
+                    e9Var.J = b9Var;
+                }
+                e9Var.L = null;
+                return;
+            case 2:
+                ((Application) this.b).unregisterActivityLifecycleCallbacks((r9) this.c);
+                return;
+            case 3:
+                wk0 wk0Var = ((lk0) this.c).m0;
+                u3e u3eVar = wk0Var.c;
+                if (u3eVar == null) {
+                    u3eVar = new tk0();
+                    wk0Var.c = u3eVar;
+                }
+                u3eVar.c((qk0) this.b);
+                return;
+            case 4:
+                gw1 gw1Var = ((ru1) this.c).b;
+                if (this == gw1Var.b6) {
+                    gw1Var.rb((CharSequence) this.b, false);
+                    gw1Var.b6 = null;
+                    return;
+                }
+                return;
+            case 5:
+                sub subVar = (sub) this.b;
+                boolean z2 = subVar.d.h;
+                subVar.setChecked(!z2);
+                ji2 ji2Var = ((fi2) this.c).d;
+                TLRPC.TL_chatBannedRights tL_chatBannedRights = ji2Var.E;
+                tL_chatBannedRights.send_media = z2;
+                tL_chatBannedRights.send_gifs = z2;
+                tL_chatBannedRights.send_inline = z2;
+                tL_chatBannedRights.send_games = z2;
+                tL_chatBannedRights.send_photos = z2;
+                tL_chatBannedRights.send_videos = z2;
+                tL_chatBannedRights.send_stickers = z2;
+                tL_chatBannedRights.send_audios = z2;
+                tL_chatBannedRights.send_docs = z2;
+                tL_chatBannedRights.send_voices = z2;
+                tL_chatBannedRights.send_roundvideos = z2;
+                tL_chatBannedRights.embed_links = z2;
+                tL_chatBannedRights.send_polls = z2;
+                tL_chatBannedRights.send_reactions = z2;
+                bm.Y3(ji2Var.c);
+                di2 B0 = ji2Var.B0();
+                ji2Var.G0();
+                ji2Var.E0(B0);
+                return;
+            case 6:
+                ve3 ve3Var = (ve3) this.c;
+                ArrayList arrayList = (ArrayList) this.b;
+                int size = arrayList.size();
+                while (i < size) {
+                    Object obj2 = arrayList.get(i);
+                    i++;
+                    te3 te3Var = (te3) obj2;
+                    ve3Var.B(te3Var);
+                    ve3Var.x.add(te3Var);
+                }
+                arrayList.clear();
+                ve3Var.v.remove(arrayList);
+                return;
+            case 7:
+                ((e41) this.b).j();
+                ((sy3) this.c).F = null;
+                return;
+            case 8:
+                s06 s06Var = (s06) this.b;
+                bh9 bh9Var = s06Var.e;
+                w06 w06Var = (w06) this.c;
+                RecyclerView recyclerView = w06Var.I;
+                if (recyclerView == null || !recyclerView.H || s06Var.w || bh9Var.b() == -1) {
+                    return;
+                }
+                kg9 itemAnimator = w06Var.I.getItemAnimator();
+                if (itemAnimator == null || !itemAnimator.k()) {
+                    ArrayList arrayList2 = w06Var.G;
+                    int size2 = arrayList2.size();
+                    while (i < size2) {
+                        if (((s06) arrayList2.get(i)).x) {
+                            i++;
+                        }
+                    }
+                    w06Var.y.r(bh9Var);
+                    return;
+                }
+                w06Var.I.post(this);
+                return;
+            case 9:
+                ArrayList arrayList3 = (ArrayList) this.b;
+                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                    if (arrayList3.get(i2) != null && ((ug2) arrayList3.get(i2)).a != null) {
+                        ((ug2) arrayList3.get(i2)).a.m(0);
+                    }
+                }
+                bm.f3(new lo6((Object) this, (Object) arrayList3, (byte) 13));
+                return;
+            case 10:
+                ((tr4) this.b).accept(this.c);
+                return;
+            case 11:
+                try {
+                    c();
+                    return;
+                } catch (Error e2) {
+                    synchronized (((kha) this.c).b) {
+                        ((kha) this.c).c = 1;
+                        throw e2;
+                    }
+                }
+            case 12:
+                jm9 jm9Var = (jm9) this.c;
+                try {
+                    ((jm9) this.b).get();
+                    jm9Var.k(null);
+                    return;
+                } catch (Exception e3) {
+                    jm9Var.l(e3);
+                    return;
+                }
+            case 13:
+                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = (ShortcutInfoCompatSaverImpl) this.c;
+                shortcutInfoCompatSaverImpl.b.clear();
+                pt ptVar = shortcutInfoCompatSaverImpl.c;
+                Iterator it = ((jt) ptVar.values()).iterator();
+                while (it.hasNext()) {
+                    ((le6) it.next()).cancel(false);
+                }
+                ptVar.clear();
+                shortcutInfoCompatSaverImpl.h((jm9) this.b);
+                return;
+            case 14:
+                if (((jm9) this.b).a instanceof u3) {
+                    return;
+                }
+                try {
+                    ((Runnable) this.c).run();
+                    ((jm9) this.b).k(null);
+                    return;
+                } catch (Exception e4) {
+                    ((jm9) this.b).l(e4);
+                    return;
+                }
+            case 15:
+                oe6 oe6Var = (oe6) this.b;
+                ne6 ne6Var = (ne6) this.c;
+                me6 me6Var = oe6Var.b;
+                if (me6Var != null) {
+                    ne6Var.b(me6Var.a);
+                    return;
+                }
+                return;
+            case 16:
+                ej0 ej0Var = (ej0) this.b;
+                qj0 qj0Var = (qj0) this.c;
+                mj0 mj0Var = (mj0) ej0Var.f.c;
+                pj0 pj0Var = ej0Var.f;
+                if (mj0Var != null) {
+                    ((mj0) pj0Var.c).m(qj0Var, null, null);
+                    return;
+                } else {
+                    ewd.h("BillingClient", "No valid listener is set in BroadcastManager");
+                    return;
+                }
+            case 17:
+                ej0 ej0Var2 = (ej0) this.b;
+                dw2 dw2Var = (dw2) this.c;
+                qj0 qj0Var2 = yyd.i;
+                ej0Var2.y(24, 4, qj0Var2);
+                dw2Var.d(qj0Var2);
+                return;
+            case 18:
+                ej0 ej0Var3 = (ej0) this.b;
+                i79 i79Var = (i79) this.c;
+                qj0 qj0Var3 = yyd.i;
+                ej0Var3.y(24, 9, qj0Var3);
+                aud audVar = mud.b;
+                i79Var.a(qj0Var3, uwd.e);
+                return;
+            case 19:
+                ((yrd) this.b).V((d27) this.c);
+                return;
+            case 20:
+                iud iudVar = ((bud) this.b).c;
+                kkd kkdVar = (kkd) this.c;
+                zk6 zk6Var = iud.H;
+                String str = kkdVar.a;
+                if (ef1.d(str, iudVar.v)) {
+                    z = false;
+                } else {
+                    iudVar.v = str;
+                    z = true;
+                }
+                iud.H.b("hasChanged=%b, mFirstApplicationStatusUpdate=%b", Boolean.valueOf(z), Boolean.valueOf(iudVar.o));
+                axf axfVar = iudVar.E;
+                if (axfVar != null && (z || iudVar.o)) {
+                    axfVar.d();
+                }
+                iudVar.o = false;
+                return;
+            case 21:
+                a();
+                return;
+            case 22:
                 b();
                 return;
-            } else if (j(i2)) {
-                this.c++;
-                i2 += 2;
-            }
+            case 23:
+                WearAuthListenerService wearAuthListenerService = ((okd) this.c).c;
+                oke okeVar = (oke) this.b;
+                String str2 = okeVar.b;
+                String str3 = okeVar.d;
+                byte[] bArr = okeVar.c;
+                if ("/tg-wear-auth/offer".equals(str2)) {
+                    try {
+                        Intent intent = new Intent(wearAuthListenerService, (Class<?>) LaunchActivity.class);
+                        intent.addFlags(268566528);
+                        wearAuthListenerService.startActivity(intent);
+                    } catch (Exception e5) {
+                        zf4.e("wear-auth: failed to pop LaunchActivity", e5);
+                    }
+                }
+                bm.f3(new szc(str2, str3, bArr, (byte) 11));
+                return;
+            case 24:
+                tl4 tl4Var = (tl4) this.b;
+                AtomicReference atomicReference = (AtomicReference) tl4Var.d;
+                z6f.k(((Thread) atomicReference.getAndSet(Thread.currentThread())) == null);
+                try {
+                    ((Runnable) this.c).run();
+                    atomicReference.set(null);
+                    tl4Var.N();
+                    return;
+                } catch (Throwable th3) {
+                    try {
+                        atomicReference.set(null);
+                        tl4Var.N();
+                    } catch (Throwable th4) {
+                        th3.addSuppressed(th4);
+                    }
+                    throw th3;
+                }
+            default:
+                dsd dsdVar = (dsd) this.b;
+                WearAuthListenerService wearAuthListenerService2 = ((okd) this.c).c;
+                dsdVar.b(wearAuthListenerService2);
+                dsdVar.b(wearAuthListenerService2.n);
+                return;
         }
+    }
+
+    public final String toString() {
+        byte b = this.a;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                jp3 jp3Var = new jp3(tw4.class.getSimpleName(), (byte) 24);
+                vt4 vt4Var = new vt4((byte) 11, false);
+                ((vt4) jp3Var.d).c = vt4Var;
+                jp3Var.d = vt4Var;
+                vt4Var.b = (sw4) obj;
+                return jp3Var.toString();
+            case 11:
+                Runnable runnable = (Runnable) this.b;
+                if (runnable != null) {
+                    return "SequentialExecutorWorker{running=" + runnable + "}";
+                }
+                StringBuilder sb = new StringBuilder("SequentialExecutorWorker{state=");
+                int i = ((kha) obj).c;
+                sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "RUNNING" : "QUEUED" : "QUEUING" : "IDLE");
+                sb.append("}");
+                return sb.toString();
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ tw4(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public /* synthetic */ tw4(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public tw4(kha khaVar) {
+        this.a = (byte) 11;
+        this.c = khaVar;
+    }
+
+    public tw4(w06 w06Var, s06 s06Var, int i) {
+        this.a = (byte) 8;
+        this.c = w06Var;
+        this.b = s06Var;
     }
 }

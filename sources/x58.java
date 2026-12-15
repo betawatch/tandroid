@@ -1,26 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class x58 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nm2 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ x58(nm2 nm2Var, byte b) {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class x58 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y58 b;
+
+    public /* synthetic */ x58(y58 y58Var, byte b) {
         this.a = b;
-        this.b = nm2Var;
+        this.b = y58Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        nm2 nm2Var = this.b;
+        y58 y58Var = this.b;
         switch (b) {
             case 0:
-                nm2Var.E(1.0f);
+                y58Var.K = null;
+                y58Var.f.f(new e38(this, (byte) 1));
                 break;
             default:
-                nm2Var.E(1.0f);
+                y58Var.f.f(new e38(this, (byte) 2));
                 break;
         }
     }

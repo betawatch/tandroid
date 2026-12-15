@@ -3,9 +3,9 @@
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rx1 implements ukc {
+public final /* synthetic */ class rx1 implements nmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ChatActivityEnterView b;
     public final /* synthetic */ long c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class rx1 implements ukc {
         this.c = j;
     }
 
-    @Override // ukc
+    @Override // nmc
     public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
         byte b = this.a;
         long j = this.c;
@@ -25,14 +25,14 @@ public final /* synthetic */ class rx1 implements ukc {
                 Integer num = (Integer) obj2;
                 Integer num2 = (Integer) obj3;
                 Boolean bool = (Boolean) obj4;
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 chatActivityEnterView.B1((TL_iv.RichMessage) obj);
                 if (!chatActivityEnterView.c() || num.intValue() != 0) {
                     chatActivityEnterView.E1(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
                     break;
                 } else {
-                    ck.I(chatActivityEnterView.D3, j, new py1(chatActivityEnterView), chatActivityEnterView.K4);
+                    dk.I(chatActivityEnterView.D3, j, new py1(chatActivityEnterView), chatActivityEnterView.K4);
                     break;
                 }
                 break;
@@ -40,7 +40,7 @@ public final /* synthetic */ class rx1 implements ukc {
                 Integer num3 = (Integer) obj2;
                 Integer num4 = (Integer) obj3;
                 Boolean bool2 = (Boolean) obj4;
-                int i2 = ChatActivityEnterView.W7;
+                int i2 = ChatActivityEnterView.U7;
                 ChatActivityEnterView chatActivityEnterView2 = this.b;
                 chatActivityEnterView2.F0.setText((CharSequence) obj);
                 if (chatActivityEnterView2.O2 == null) {
@@ -48,7 +48,7 @@ public final /* synthetic */ class rx1 implements ukc {
                         chatActivityEnterView2.E1(bool2.booleanValue(), num3.intValue(), num4.intValue(), 0L, true);
                         break;
                     } else {
-                        ck.I(chatActivityEnterView2.D3, j, new my1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
+                        dk.I(chatActivityEnterView2.D3, j, new my1(chatActivityEnterView2, (byte) 2), chatActivityEnterView2.K4);
                         break;
                     }
                 } else {

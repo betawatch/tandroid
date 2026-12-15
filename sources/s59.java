@@ -1,330 +1,265 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.List;
-import org.telegram.tgnet.TLObject;
+import java.io.ByteArrayOutputStream;
+import java.io.OutputStream;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.Charset;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class s59 implements la4 {
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public long h;
-    public kn4 i;
-    public na4 j;
-    public boolean k;
-    public final d1c a = new d1c(0);
-    public final o58 c = new o58(TLObject.FLAG_12);
-    public final SparseArray b = new SparseArray();
-    public final q59 d = new q59((byte) 0);
+public final class s59 implements dz7 {
+    public static final Charset e = Charset.forName("UTF-8");
+    public static final pe4 f = new pe4("key", o40.o(o40.n(p59.class, new ty(1))));
+    public static final pe4 g = new pe4("value", o40.o(o40.n(p59.class, new ty(2))));
+    public static final c36 h = new c36((byte) 1);
+    public OutputStream a;
+    public final HashMap b;
+    public final HashMap c;
+    public final u59 d = new u59(this, (byte) 0);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v1 */
-    /* JADX WARN: Type inference failed for: r2v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r2v4 */
-    /* JADX WARN: Type inference failed for: r2v7 */
-    /* JADX WARN: Type inference failed for: r3v1 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r3v5 */
-    @Override // la4
-    public final int b(ma4 ma4Var, e31 e31Var) {
-        long j;
-        ?? r3;
-        ?? r2;
-        long j2;
-        lx3 lx3Var;
-        q59 q59Var = this.d;
-        d1c d1cVar = q59Var.b;
-        this.j.getClass();
-        long j3 = ((kd3) ma4Var).c;
-        long j4 = -9223372036854775807L;
-        if (j3 != -1 && !q59Var.d) {
-            o58 o58Var = q59Var.c;
-            if (!q59Var.f) {
-                kd3 kd3Var = (kd3) ma4Var;
-                long j5 = kd3Var.c;
-                int min = (int) Math.min(20000L, j5);
-                long j6 = j5 - min;
-                if (kd3Var.d != j6) {
-                    e31Var.a = j6;
-                    return 1;
-                }
-                o58Var.K(min);
-                kd3Var.f = 0;
-                kd3Var.d(o58Var.a, 0, min, false);
-                int i = o58Var.b;
-                int i2 = o58Var.c - 4;
-                while (true) {
-                    if (i2 < i) {
-                        break;
-                    }
-                    if (q59.b(i2, o58Var.a) == 442) {
-                        o58Var.N(i2 + 4);
-                        long c = q59.c(o58Var);
-                        if (c != -9223372036854775807L) {
-                            j4 = c;
-                            break;
-                        }
-                    }
-                    i2--;
-                }
-                q59Var.h = j4;
-                q59Var.f = true;
-                return 0;
-            }
-            if (q59Var.h == -9223372036854775807L) {
-                q59Var.a((kd3) ma4Var);
-                return 0;
-            }
-            if (q59Var.e) {
-                long j7 = q59Var.g;
-                if (j7 == -9223372036854775807L) {
-                    q59Var.a((kd3) ma4Var);
-                    return 0;
-                }
-                q59Var.i = d1cVar.c(q59Var.h) - d1cVar.b(j7);
-                q59Var.a((kd3) ma4Var);
-                return 0;
-            }
-            kd3 kd3Var2 = (kd3) ma4Var;
-            int min2 = (int) Math.min(20000L, kd3Var2.c);
-            if (kd3Var2.d != 0) {
-                e31Var.a = 0L;
-                return 1;
-            }
-            o58Var.K(min2);
-            kd3Var2.f = 0;
-            kd3Var2.d(o58Var.a, 0, min2, false);
-            int i3 = o58Var.b;
-            int i4 = o58Var.c;
-            while (true) {
-                if (i3 >= i4 - 3) {
-                    break;
-                }
-                if (q59.b(i3, o58Var.a) == 442) {
-                    o58Var.N(i3 + 4);
-                    long c2 = q59.c(o58Var);
-                    if (c2 != -9223372036854775807L) {
-                        j4 = c2;
-                        break;
-                    }
-                }
-                i3++;
-            }
-            q59Var.g = j4;
-            q59Var.e = true;
-            return 0;
-        }
-        if (this.k) {
-            j = 0;
-            r3 = 1;
-            r2 = 0;
-        } else {
-            this.k = true;
-            long j8 = q59Var.i;
-            if (j8 != -9223372036854775807L) {
-                j = 0;
-                r3 = 1;
-                r2 = 0;
-                kn4 kn4Var = new kn4(new rje(), new it4(d1cVar), j8, 1 + j8, 0L, j3, 188L, 1000);
-                this.i = kn4Var;
-                this.j.Q0(kn4Var.a);
-            } else {
-                r3 = 1;
-                r2 = 0;
-                j = 0;
-                this.j.Q0(new yd0(j8));
-            }
-        }
-        kn4 kn4Var2 = this.i;
-        if (kn4Var2 != null && kn4Var2.c != null) {
-            return kn4Var2.a((kd3) ma4Var, e31Var);
-        }
-        kd3 kd3Var3 = (kd3) ma4Var;
-        kd3Var3.f = r2;
-        long f = j3 != -1 ? j3 - kd3Var3.f() : -1L;
-        if (f != -1 && f < 4) {
-            g();
-            return -1;
-        }
-        o58 o58Var2 = this.c;
-        if (!kd3Var3.d(o58Var2.a, r2, 4, r3)) {
-            g();
-            return -1;
-        }
-        o58Var2.N(r2);
-        int m = o58Var2.m();
-        if (m == 441) {
-            g();
-            return -1;
-        }
-        if (m == 442) {
-            kd3Var3.d(o58Var2.a, r2, 10, r2);
-            o58Var2.N(9);
-            kd3Var3.l((o58Var2.A() & 7) + 14, r2);
-            return r2;
-        }
-        if (m == 443) {
-            kd3Var3.d(o58Var2.a, r2, 2, r2);
-            o58Var2.N(r2);
-            kd3Var3.l(o58Var2.H() + 6, r2);
-            return r2;
-        }
-        if (((m & (-256)) >> 8) != r3) {
-            kd3Var3.l(r3, r2);
-            return r2;
-        }
-        int i5 = m & ru7.d4;
-        SparseArray sparseArray = this.b;
-        r59 r59Var = (r59) sparseArray.get(i5);
-        if (!this.e) {
-            if (r59Var == null) {
-                if (i5 == 189) {
-                    lx3Var = new g4("video/mp2p");
-                    this.f = r3;
-                    this.h = kd3Var3.d;
-                } else if ((m & ru7.A3) == 192) {
-                    lx3Var = new on7(null, r2, "video/mp2p");
-                    this.f = r3;
-                    this.h = kd3Var3.d;
-                } else if ((m & ru7.O3) == 224) {
-                    lx3Var = new lj5(null, "video/mp2p");
-                    this.g = r3;
-                    this.h = kd3Var3.d;
-                } else {
-                    lx3Var = null;
-                }
-                if (lx3Var != null) {
-                    lx3Var.h(this.j, new tec(i5, 256));
-                    r59Var = new r59(lx3Var, this.a);
-                    sparseArray.put(i5, r59Var);
-                }
-            }
-            if (kd3Var3.d > ((this.f && this.g) ? this.h + 8192 : 1048576L)) {
-                this.e = r3;
-                this.j.B();
-            }
-        }
-        kd3Var3.d(o58Var2.a, r2, 2, r2);
-        o58Var2.N(r2);
-        int H = o58Var2.H() + 6;
-        if (r59Var == null) {
-            kd3Var3.l(H, r2);
-            return r2;
-        }
-        o58Var2.K(H);
-        kd3Var3.c(o58Var2.a, r2, H, r2);
-        o58Var2.N(6);
-        lx3 lx3Var2 = r59Var.a;
-        jf1 jf1Var = r59Var.c;
-        o58Var2.k(r2, 3, jf1Var.b);
-        jf1Var.l(r2);
-        jf1Var.n(8);
-        r59Var.d = jf1Var.e();
-        r59Var.e = jf1Var.e();
-        jf1Var.n(6);
-        o58Var2.k(r2, jf1Var.f(8), jf1Var.b);
-        jf1Var.l(r2);
-        d1c d1cVar2 = r59Var.b;
-        if (r59Var.d) {
-            jf1Var.n(4);
-            jf1Var.n(r3);
-            jf1Var.n(r3);
-            long f2 = (jf1Var.f(3) << 30) | (jf1Var.f(15) << 15) | jf1Var.f(15);
-            jf1Var.n(r3);
-            if (!r59Var.f && r59Var.e) {
-                jf1Var.n(4);
-                jf1Var.n(r3);
-                jf1Var.n(r3);
-                jf1Var.n(r3);
-                d1cVar2.b((jf1Var.f(3) << 30) | (jf1Var.f(15) << 15) | jf1Var.f(15));
-                r59Var.f = r3;
-            }
-            j2 = d1cVar2.b(f2);
-        } else {
-            j2 = j;
-        }
-        lx3Var2.g(4, j2);
-        lx3Var2.b(o58Var2);
-        lx3Var2.e();
-        o58Var2.M(o58Var2.a.length);
-        return r2;
+    public s59(ByteArrayOutputStream byteArrayOutputStream, HashMap hashMap, HashMap hashMap2) {
+        this.a = byteArrayOutputStream;
+        this.b = hashMap;
+        this.c = hashMap2;
     }
 
-    @Override // la4
-    public final boolean c(ma4 ma4Var) {
-        byte[] bArr = new byte[14];
-        kd3 kd3Var = (kd3) ma4Var;
-        kd3Var.d(bArr, 0, 14, false);
-        if (442 == (((bArr[0] & 255) << 24) | ((bArr[1] & 255) << 16) | ((bArr[2] & 255) << 8) | (bArr[3] & 255)) && (bArr[4] & 196) == 68 && (bArr[6] & 4) == 4 && (bArr[8] & 4) == 4 && (bArr[9] & 1) == 1 && (bArr[12] & 3) == 3) {
-            kd3Var.a(bArr[13] & 7, false);
-            kd3Var.d(bArr, 0, 3, false);
-            if (1 == (((bArr[0] & 255) << 16) | ((bArr[1] & 255) << 8) | (bArr[2] & 255))) {
-                return true;
-            }
+    public static int k(pe4 pe4Var) {
+        p59 p59Var = (p59) pe4Var.b(p59.class);
+        if (p59Var != null) {
+            return p59Var.tag();
         }
-        return false;
+        throw new m64("Field has no @Protobuf config");
     }
 
-    @Override // la4
-    public final void d(long j, long j2) {
-        d1c d1cVar = this.a;
-        boolean z = d1cVar.e() == -9223372036854775807L;
-        if (!z) {
-            long d = d1cVar.d();
-            z = (d == -9223372036854775807L || d == 0 || d == j2) ? false : true;
-        }
-        if (z) {
-            d1cVar.g(j2);
-        }
-        kn4 kn4Var = this.i;
-        if (kn4Var != null) {
-            kn4Var.d(j2);
-        }
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            r59 r59Var = (r59) sparseArray.valueAt(i);
-            r59Var.f = false;
-            r59Var.a.d();
-            i++;
-        }
-    }
-
-    @Override // la4
-    public final List e() {
-        zt5 zt5Var = bu5.b;
-        return dh9.e;
-    }
-
-    @Override // la4
-    public final void f(na4 na4Var) {
-        this.j = na4Var;
-    }
-
-    public final void g() {
-        int i = 0;
-        while (true) {
-            SparseArray sparseArray = this.b;
-            if (i >= sparseArray.size()) {
-                return;
-            }
-            ((r59) sparseArray.valueAt(i)).a.f();
-            i++;
-        }
-    }
-
-    @Override // la4
-    public final la4 a() {
+    @Override // dz7
+    public final dz7 a(pe4 pe4Var, Object obj) {
+        i(pe4Var, obj, true);
         return this;
     }
 
-    @Override // la4
-    public final void release() {
+    public final void b(pe4 pe4Var, double d, boolean z) {
+        if (z && d == 0.0d) {
+            return;
+        }
+        l((k(pe4Var) << 3) | 1);
+        this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(d).array());
+    }
+
+    public final void c(pe4 pe4Var, int i, boolean z) {
+        if (z && i == 0) {
+            return;
+        }
+        p59 p59Var = (p59) pe4Var.b(p59.class);
+        if (p59Var == null) {
+            throw new m64("Field has no @Protobuf config");
+        }
+        int ordinal = p59Var.intEncoding().ordinal();
+        if (ordinal == 0) {
+            l(p59Var.tag() << 3);
+            l(i);
+        } else if (ordinal == 1) {
+            l(p59Var.tag() << 3);
+            l((i << 1) ^ (i >> 31));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((p59Var.tag() << 3) | 5);
+            this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putInt(i).array());
+        }
+    }
+
+    @Override // dz7
+    public final dz7 d(pe4 pe4Var, boolean z) {
+        c(pe4Var, z ? 1 : 0, true);
+        return this;
+    }
+
+    @Override // dz7
+    public final dz7 e(pe4 pe4Var, int i) {
+        c(pe4Var, i, true);
+        return this;
+    }
+
+    @Override // dz7
+    public final dz7 f(pe4 pe4Var, double d) {
+        b(pe4Var, d, true);
+        return this;
+    }
+
+    @Override // dz7
+    public final dz7 g(pe4 pe4Var, long j) {
+        h(pe4Var, j, true);
+        return this;
+    }
+
+    public final void h(pe4 pe4Var, long j, boolean z) {
+        if (z && j == 0) {
+            return;
+        }
+        p59 p59Var = (p59) pe4Var.b(p59.class);
+        if (p59Var == null) {
+            throw new m64("Field has no @Protobuf config");
+        }
+        int ordinal = p59Var.intEncoding().ordinal();
+        if (ordinal == 0) {
+            l(p59Var.tag() << 3);
+            m(j);
+        } else if (ordinal == 1) {
+            l(p59Var.tag() << 3);
+            m((j << 1) ^ (j >> 63));
+        } else {
+            if (ordinal != 2) {
+                return;
+            }
+            l((p59Var.tag() << 3) | 1);
+            this.a.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(j).array());
+        }
+    }
+
+    public final void i(pe4 pe4Var, Object obj, boolean z) {
+        if (obj != null) {
+            if (obj instanceof CharSequence) {
+                CharSequence charSequence = (CharSequence) obj;
+                if (z && charSequence.length() == 0) {
+                    return;
+                }
+                l((k(pe4Var) << 3) | 2);
+                byte[] bytes = charSequence.toString().getBytes(e);
+                l(bytes.length);
+                this.a.write(bytes);
+                return;
+            }
+            if (obj instanceof Collection) {
+                Iterator it = ((Collection) obj).iterator();
+                while (it.hasNext()) {
+                    i(pe4Var, it.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Map) {
+                Iterator it2 = ((Map) obj).entrySet().iterator();
+                while (it2.hasNext()) {
+                    j(h, pe4Var, (Map.Entry) it2.next(), false);
+                }
+                return;
+            }
+            if (obj instanceof Double) {
+                b(pe4Var, ((Double) obj).doubleValue(), z);
+                return;
+            }
+            if (obj instanceof Float) {
+                float floatValue = ((Float) obj).floatValue();
+                if (z && floatValue == 0.0f) {
+                    return;
+                }
+                l((k(pe4Var) << 3) | 5);
+                this.a.write(ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN).putFloat(floatValue).array());
+                return;
+            }
+            if (obj instanceof Number) {
+                h(pe4Var, ((Number) obj).longValue(), z);
+                return;
+            }
+            if (obj instanceof Boolean) {
+                c(pe4Var, ((Boolean) obj).booleanValue() ? 1 : 0, z);
+                return;
+            }
+            if (obj instanceof byte[]) {
+                byte[] bArr = (byte[]) obj;
+                if (z && bArr.length == 0) {
+                    return;
+                }
+                l((k(pe4Var) << 3) | 2);
+                l(bArr.length);
+                this.a.write(bArr);
+                return;
+            }
+            cz7 cz7Var = (cz7) this.b.get(obj.getClass());
+            if (cz7Var != null) {
+                j(cz7Var, pe4Var, obj, z);
+                return;
+            }
+            zmc zmcVar = (zmc) this.c.get(obj.getClass());
+            if (zmcVar != null) {
+                u59 u59Var = this.d;
+                u59Var.b = false;
+                u59Var.d = pe4Var;
+                u59Var.c = z;
+                zmcVar.a(obj, u59Var);
+                return;
+            }
+            if (obj instanceof n59) {
+                c(pe4Var, ((n59) obj).a(), true);
+            } else if (obj instanceof Enum) {
+                c(pe4Var, ((Enum) obj).ordinal(), true);
+            } else {
+                j(wrd.a, pe4Var, obj, z);
+            }
+        }
+    }
+
+    public final void j(cz7 cz7Var, pe4 pe4Var, Object obj, boolean z) {
+        e96 e96Var = new e96((byte) 0);
+        e96Var.b = 0L;
+        try {
+            OutputStream outputStream = this.a;
+            this.a = e96Var;
+            try {
+                cz7Var.a(obj, this);
+                this.a = outputStream;
+                long j = e96Var.b;
+                e96Var.close();
+                if (z && j == 0) {
+                    return;
+                }
+                l((k(pe4Var) << 3) | 2);
+                m(j);
+                cz7Var.a(obj, this);
+            } catch (Throwable th) {
+                this.a = outputStream;
+                throw th;
+            }
+        } catch (Throwable th2) {
+            try {
+                e96Var.close();
+            } catch (Throwable th3) {
+                th2.addSuppressed(th3);
+            }
+            throw th2;
+        }
+    }
+
+    public final void l(int i) {
+        while (true) {
+            long j = i & (-128);
+            OutputStream outputStream = this.a;
+            if (j == 0) {
+                outputStream.write(i & ov7.K1);
+                return;
+            } else {
+                outputStream.write((i & ov7.K1) | 128);
+                i >>>= 7;
+            }
+        }
+    }
+
+    public final void m(long j) {
+        while (true) {
+            long j2 = (-128) & j;
+            OutputStream outputStream = this.a;
+            if (j2 == 0) {
+                outputStream.write(((int) j) & ov7.K1);
+                return;
+            } else {
+                outputStream.write((((int) j) & ov7.K1) | 128);
+                j >>>= 7;
+            }
+        }
     }
 }

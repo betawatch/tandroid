@@ -1,150 +1,183 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mb extends FrameLayout implements bwb {
-    public final lf0 a;
-    public final kua b;
-    public final kua c;
-    public final zc0 d;
-    public final ImageView e;
-    public TLRPC.Chat f;
-    public boolean h;
-    public final int n;
-    public final mi2 r;
-    public int s;
+public final class mb extends wz0 {
+    public kjc O1;
+    public TLRPC.TL_channelAdminLogEventsFilter P1;
+    public ArrayList Q1;
+    public ro6 R1;
+    public final boolean S1;
+    public final ms0 T1;
+    public boolean U1;
+    public boolean V1;
+    public boolean W1;
+    public og1 X1;
+    public int Y1;
 
-    public mb(Context context, View.OnClickListener onClickListener, boolean z, int i) {
-        super(context);
-        this.n = djc.t0;
-        this.d = new zc0((ewb) null);
-        lf0 lf0Var = new lf0(context);
-        this.a = lf0Var;
-        lf0Var.setRoundRadius(am.M(24.0f));
-        boolean z2 = jh6.a0;
-        addView(lf0Var, b1f.d(48, 48.0f, (z2 ? 5 : 3) | 48, z2 ? 0.0f : i + 12, 6.0f, z2 ? i + 12 : 0.0f, 6.0f));
-        if (z) {
-            mi2 mi2Var = new mi2(21, null, context);
-            this.r = mi2Var;
-            mi2Var.b(-1, jwb.d6, jwb.k7);
-            mi2Var.setDrawUnchecked(false);
-            mi2Var.setDrawBackgroundAsArc(3);
-            boolean z3 = jh6.a0;
-            addView(mi2Var, b1f.d(24, 24.0f, (z3 ? 5 : 3) | 48, z3 ? 0.0f : i + 42, 32.0f, z3 ? i + 42 : 0.0f, 0.0f));
+    public mb(e eVar, TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter, ro6 ro6Var, boolean z) {
+        super(eVar.getContext(), eVar, false, true, 2, eVar.getResourceProvider());
+        this.P1 = new TLRPC.TL_channelAdminLogEventsFilter();
+        this.U1 = false;
+        this.V1 = false;
+        this.W1 = false;
+        this.q1 = 0.35f;
+        G();
+        int i = vxb.c5;
+        int u0 = vxb.u0(i, this.H0);
+        this.Y1 = u0;
+        o0(u0);
+        O0();
+        this.t1 = true;
+        TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter2 = this.P1;
+        if (tL_channelAdminLogEventsFilter != null) {
+            tL_channelAdminLogEventsFilter2.join = tL_channelAdminLogEventsFilter.join;
+            tL_channelAdminLogEventsFilter2.leave = tL_channelAdminLogEventsFilter.leave;
+            tL_channelAdminLogEventsFilter2.edit_rank = tL_channelAdminLogEventsFilter.edit_rank;
+            tL_channelAdminLogEventsFilter2.invite = tL_channelAdminLogEventsFilter.invite;
+            tL_channelAdminLogEventsFilter2.ban = tL_channelAdminLogEventsFilter.ban;
+            tL_channelAdminLogEventsFilter2.unban = tL_channelAdminLogEventsFilter.unban;
+            tL_channelAdminLogEventsFilter2.kick = tL_channelAdminLogEventsFilter.kick;
+            tL_channelAdminLogEventsFilter2.unkick = tL_channelAdminLogEventsFilter.unkick;
+            tL_channelAdminLogEventsFilter2.promote = tL_channelAdminLogEventsFilter.promote;
+            tL_channelAdminLogEventsFilter2.demote = tL_channelAdminLogEventsFilter.demote;
+            tL_channelAdminLogEventsFilter2.info = tL_channelAdminLogEventsFilter.info;
+            tL_channelAdminLogEventsFilter2.settings = tL_channelAdminLogEventsFilter.settings;
+            tL_channelAdminLogEventsFilter2.pinned = tL_channelAdminLogEventsFilter.pinned;
+            tL_channelAdminLogEventsFilter2.edit = tL_channelAdminLogEventsFilter.edit;
+            tL_channelAdminLogEventsFilter2.delete = tL_channelAdminLogEventsFilter.delete;
+            tL_channelAdminLogEventsFilter2.group_call = tL_channelAdminLogEventsFilter.group_call;
+            tL_channelAdminLogEventsFilter2.invites = tL_channelAdminLogEventsFilter.invites;
+        } else {
+            tL_channelAdminLogEventsFilter2.join = true;
+            tL_channelAdminLogEventsFilter2.leave = true;
+            tL_channelAdminLogEventsFilter2.edit_rank = true;
+            tL_channelAdminLogEventsFilter2.invite = true;
+            tL_channelAdminLogEventsFilter2.ban = true;
+            tL_channelAdminLogEventsFilter2.unban = true;
+            tL_channelAdminLogEventsFilter2.kick = true;
+            tL_channelAdminLogEventsFilter2.unkick = true;
+            tL_channelAdminLogEventsFilter2.promote = true;
+            tL_channelAdminLogEventsFilter2.demote = true;
+            tL_channelAdminLogEventsFilter2.info = true;
+            tL_channelAdminLogEventsFilter2.settings = true;
+            tL_channelAdminLogEventsFilter2.pinned = true;
+            tL_channelAdminLogEventsFilter2.edit = true;
+            tL_channelAdminLogEventsFilter2.delete = true;
+            tL_channelAdminLogEventsFilter2.group_call = true;
+            tL_channelAdminLogEventsFilter2.invites = true;
         }
-        kua kuaVar = new kua(context);
-        this.b = kuaVar;
-        hxb.W(kuaVar, jwb.G6, null);
-        kuaVar.setTextSize(17);
-        kuaVar.setGravity((jh6.a0 ? 5 : 3) | 48);
-        boolean z4 = jh6.a0;
-        addView(kuaVar, b1f.d(-1, 20.0f, (z4 ? 5 : 3) | 48, z4 ? 62 : i + 73, 9.5f, z4 ? i + 73 : 62, 0.0f));
-        kua kuaVar2 = new kua(context);
-        this.c = kuaVar2;
-        kuaVar2.setTextSize(14);
-        int i2 = jwb.y6;
-        hxb.W(kuaVar2, i2, null);
-        kuaVar2.setLinkTextColor(jwb.x0(null, jwb.J6, false));
-        kuaVar2.setGravity((jh6.a0 ? 5 : 3) | 48);
-        boolean z5 = jh6.a0;
-        addView(kuaVar2, b1f.d(-1, 20.0f, (z5 ? 5 : 3) | 48, z5 ? 62 : i + 73, 32.5f, z5 ? i + 73 : 62, 6.0f));
-        ImageView imageView = new ImageView(context);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.msg_panel_clear);
-        imageView.setOnClickListener(onClickListener);
-        int i3 = jwb.i6;
-        pg0 f0 = jwb.f0(jwb.x0(null, i3, false), 1, -1);
-        dxb M = hxb.M(i3);
-        imageView.setBackground(f0);
-        hxb.j(imageView, f0, null, M, null);
-        hxb.s(imageView, i2, null, PorterDuff.Mode.MULTIPLY);
-        boolean z6 = jh6.a0;
-        addView(imageView, b1f.d(48, 48.0f, (z6 ? 3 : 5) | 48, z6 ? 7.0f : 0.0f, 6.0f, z6 ? 0.0f : 7.0f, 0.0f));
+        if (ro6Var != null) {
+            this.R1 = ro6Var.clone();
+        }
+        this.S1 = z;
+        this.O1.O(false);
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        this.j1.setOnItemClickListener(new m0(this, (byte) 5));
+        ms0 ms0Var = new ms0(getContext(), this.H0, (ag9) null);
+        this.T1 = ms0Var;
+        ms0Var.setClickable(true);
+        ms0Var.setOrientation(1);
+        ms0Var.setPadding(bm.M(10.0f), bm.M(10.0f), bm.M(10.0f), bm.M(10.0f));
+        xyb.h(i, this.H0, ms0Var);
+        o61 o61Var = new o61(this.H0, getContext(), true);
+        o61Var.f();
+        o61Var.i(fi6.M0(2131750962, null), false, true);
+        o61Var.setOnClickListener(new k1(this, (byte) 6));
+        ms0Var.addView(o61Var, x2f.r(-1, 48, 87));
+        ViewGroup viewGroup = this.b;
+        int i2 = this.s0;
+        viewGroup.addView(ms0Var, x2f.f(-2.0f, -1, 87, i2, 0, i2, 0));
+        ag9 ag9Var = this.j1;
+        int i3 = this.s0;
+        ag9Var.setPadding(i3, 0, i3, bm.M(68.0f));
+        this.j1.y1();
     }
 
-    public final void a(TLRPC.Chat chat, boolean z) {
-        String k = j10.k(new StringBuilder(), li7.s1(this.n).P2, "/");
-        this.f = chat;
-        zc0 zc0Var = this.d;
-        zc0Var.p(chat);
-        this.b.l(chat.title, false);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(k + ve2.K(chat, false));
-        spannableStringBuilder.setSpan(new kgc("", (bvb) null), k.length(), spannableStringBuilder.length(), 33);
-        this.c.l(spannableStringBuilder, false);
-        this.a.g(chat, zc0Var);
-        this.h = z;
+    @Override // wz0, vy0
+    public final boolean A() {
+        return !this.j1.canScrollVertically(-1);
     }
 
-    public TLRPC.Chat getCurrentChannel() {
-        return this.f;
+    @Override // wz0
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, true, new c(this, (byte) 6), this.H0);
+        this.O1 = kjcVar;
+        return kjcVar;
     }
 
-    public ImageView getDeleteButton() {
-        return this.e;
+    @Override // wz0
+    public final CharSequence E0() {
+        return fi6.M0(2131751038, null);
     }
 
-    public kua getNameTextView() {
-        return this.b;
+    public final String T0(int i) {
+        TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = this.P1;
+        if (i == 0) {
+            StringBuilder sb = new StringBuilder();
+            int i2 = (tL_channelAdminLogEventsFilter.promote || tL_channelAdminLogEventsFilter.demote) ? 1 : 0;
+            boolean z = this.S1;
+            sb.append(i2 + ((z && (tL_channelAdminLogEventsFilter.kick || tL_channelAdminLogEventsFilter.ban || tL_channelAdminLogEventsFilter.unkick || tL_channelAdminLogEventsFilter.unban)) ? 1 : 0) + ((tL_channelAdminLogEventsFilter.invite || tL_channelAdminLogEventsFilter.join) ? 1 : 0) + (tL_channelAdminLogEventsFilter.leave ? 1 : 0) + (tL_channelAdminLogEventsFilter.edit_rank ? 1 : 0));
+            sb.append("/");
+            sb.append(z ? 5 : 3);
+            return sb.toString();
+        }
+        if (i != 1) {
+            return ((tL_channelAdminLogEventsFilter.delete ? 1 : 0) + (tL_channelAdminLogEventsFilter.edit ? 1 : 0) + (tL_channelAdminLogEventsFilter.pinned ? 1 : 0)) + "/3";
+        }
+        StringBuilder sb2 = new StringBuilder();
+        sb2.append(((tL_channelAdminLogEventsFilter.info || tL_channelAdminLogEventsFilter.settings) ? 1 : 0) + (tL_channelAdminLogEventsFilter.invites ? 1 : 0) + (tL_channelAdminLogEventsFilter.group_call ? 1 : 0));
+        sb2.append("/3");
+        return sb2.toString();
     }
 
-    public kua getStatusTextView() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final boolean hasOverlappingRendering() {
-        return false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M((this.h ? 12 : 0) + 60), TLObject.FLAG_30));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            try {
-                int[] iArr = jwb.p8;
-                if (i >= iArr.length) {
-                    break;
-                }
-                i2 = (i2 * 31) + jwb.x0(null, iArr[i], false);
+    public final void U0(ArrayList arrayList) {
+        this.Q1 = arrayList;
+        if (arrayList != null && this.R1 == null) {
+            this.R1 = new ro6();
+            ArrayList arrayList2 = this.Q1;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
                 i++;
-            } catch (Exception e) {
-                lf4.g(e, true);
-                return;
+                long n = ri3.n(((TLRPC.ChannelParticipant) obj).peer);
+                this.R1.k(n, ij7.s1(this.a).X1(Long.valueOf(n)));
             }
         }
-        if (i2 != this.s) {
-            this.s = i2;
-            TLRPC.Chat chat = this.f;
-            if (chat != null) {
-                this.d.p(chat);
-                this.a.invalidate();
-            }
-        }
-        kua kuaVar = this.c;
-        if (kuaVar != null) {
-            kuaVar.setLinkTextColor(jwb.x0(null, jwb.J6, false));
+        kjc kjcVar = this.O1;
+        if (kjcVar != null) {
+            kjcVar.O(true);
         }
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // vy0
+    public final void j0(float f) {
+        super.j0(f);
+        this.T1.setTranslationY(-f);
+    }
+
+    @Override // vy0
+    public final void l0() {
+        try {
+            super.l0();
+            int u0 = vxb.u0(vxb.c5, this.H0);
+            if (u0 != this.Y1) {
+                this.Y1 = u0;
+                o0(u0);
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
     }
 }

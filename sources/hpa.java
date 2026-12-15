@@ -1,173 +1,152 @@
 // default package
 
-import android.text.TextUtils;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Context;
+import android.util.Property;
+import android.util.SparseArray;
 import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class hpa extends p7 {
-    public final /* synthetic */ era a;
+public final class hpa extends ts0 {
+    public final /* synthetic */ nsa H;
 
-    public hpa(era eraVar) {
-        this.a = eraVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hpa(nsa nsaVar, Context context, e eVar, long j) {
+        super(context, eVar, j);
+        this.H = nsaVar;
     }
 
-    @Override // p7
-    public final void g() {
-        this.a.q0.setTranslationX(((View) r2.getParent()).getMeasuredWidth() - r2.getRight());
+    @Override // ts0
+    public final boolean c(xa7 xa7Var) {
+        nsa nsaVar = this.H;
+        return nsaVar.c1[(xa7.B0(xa7Var.k) > nsaVar.m1 ? 1 : (xa7.B0(xa7Var.k) == nsaVar.m1 ? 0 : -1)) == 0 ? (char) 0 : (char) 1].indexOfKey(xa7Var.f1()) >= 0;
     }
 
-    @Override // p7
-    public final void h() {
-        era eraVar = this.a;
-        woa woaVar = eraVar.M0;
-        ImageView imageView = eraVar.u0;
-        eraVar.Y0 = false;
-        eraVar.Z0 = null;
-        t7 t7Var = eraVar.p0;
-        if (t7Var != null) {
-            t7Var.setVisibility(0);
-        }
-        if (imageView != null && eraVar.W(0.0f) > 0.5f) {
-            imageView.setVisibility(0);
-        }
-        if (woaVar != null) {
-            woaVar.d.N(new j62((byte) 2));
-            woaVar.h = 0L;
-            woaVar.g(false);
-        }
-        kpa kpaVar = eraVar.W;
-        if (kpaVar != null) {
-            ow1 ow1Var = kpaVar.a;
-            yv1 yv1Var = ow1Var.wd;
-            if (yv1Var != null) {
-                yv1Var.h();
-            }
-            ow1Var.H3 = false;
-            ow1Var.r0 = false;
-            ow1Var.Rc(false);
-            ow1Var.td();
-        }
-        eraVar.X0 = false;
-        eraVar.setSearchItemVisibility(0);
-        eraVar.j0.G(null, true);
-        eraVar.l0.G(null, true);
-        eraVar.k0.G(null, true);
-        eraVar.m0.F(null, true);
-        qqa qqaVar = eraVar.V;
-        if (qqaVar != null) {
-            qqaVar.E(null, null);
-        }
-        eraVar.V0(false);
-        ca9 ca9Var = eraVar.v0;
-        if (ca9Var != null) {
-            ca9Var.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).setDuration(320L).setInterpolator(r63.h).start();
-        }
-        if (eraVar.C0) {
-            eraVar.C0 = false;
-        } else {
-            eraVar.E1(false);
-        }
-    }
-
-    @Override // p7
-    public final void i() {
-        era eraVar = this.a;
-        eraVar.Y0 = true;
-        woa woaVar = eraVar.M0;
-        if (woaVar != null) {
-            woaVar.g((eraVar.getSelectedTab() == 11 || eraVar.getSelectedTab() == 12) && woaVar.a());
-        }
-        ImageView imageView = eraVar.u0;
-        if (imageView != null) {
-            imageView.setVisibility(8);
-        }
-        t7 t7Var = eraVar.p0;
-        if (t7Var != null) {
-            t7Var.setVisibility(8);
-        }
-        eraVar.setSearchItemVisibility(8);
-        eraVar.V0(true);
-        ca9 ca9Var = eraVar.v0;
-        if (ca9Var != null) {
-            ca9Var.animate().scaleX(0.6f).scaleY(0.6f).alpha(0.0f).setDuration(320L).setInterpolator(r63.h).start();
-        }
-    }
-
-    @Override // p7
-    public final void k(EditTextBoldCursor editTextBoldCursor) {
-        kpa kpaVar = this.a.W;
-        if (kpaVar != null) {
-            kpaVar.a.M7();
-        }
-    }
-
-    @Override // p7
-    public final void l(EditTextBoldCursor editTextBoldCursor) {
-        qqa qqaVar;
-        String obj = editTextBoldCursor.getText().toString();
-        era eraVar = this.a;
-        kpa kpaVar = eraVar.W;
-        if (kpaVar != null) {
-            ow1 ow1Var = kpaVar.a;
-            t7 t7Var = ow1Var.k0;
-            if (t7Var != null) {
-                ow1Var.I3 = obj;
-                t7Var.P(obj, false);
-            }
-            if (TextUtils.isEmpty(obj) && eraVar.Z0 == null) {
-                ow1 ow1Var2 = kpaVar.a;
-                yv1 yv1Var = ow1Var2.wd;
-                if (yv1Var != null) {
-                    yv1Var.h();
+    @Override // ts0
+    public final boolean e(xa7 xa7Var) {
+        nsa nsaVar = this.H;
+        ArrayList arrayList = nsaVar.Q0;
+        SparseArray[] sparseArrayArr = nsaVar.c1;
+        if (xa7Var != null) {
+            char c = xa7.B0(xa7Var.k) == nsaVar.m1 ? (char) 0 : (char) 1;
+            if (sparseArrayArr[c].indexOfKey(xa7Var.f1()) < 0) {
+                if (sparseArrayArr[1].size() + sparseArrayArr[0].size() < 100) {
+                    sparseArrayArr[c].put(xa7Var.f1(), xa7Var);
+                    if (!xa7Var.s(null, false)) {
+                        nsaVar.d1++;
+                    }
+                    if (nsaVar.F1) {
+                        nsaVar.n1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                    } else {
+                        bm.w1(nsaVar.y1.getParentActivity().getCurrentFocus());
+                        int i = 8;
+                        nsaVar.o0.setVisibility(nsaVar.d1 == 0 ? 0 : 8);
+                        t7 t7Var = nsaVar.x0;
+                        if (t7Var != null) {
+                            t7Var.setVisibility((nsaVar.getClosestTab() == 8 || nsaVar.getClosestTab() == 13) ? 8 : 0);
+                        }
+                        t7 t7Var2 = nsaVar.y0;
+                        if (t7Var2 != null) {
+                            t7Var2.setVisibility(8);
+                        }
+                        t7 t7Var3 = nsaVar.z0;
+                        if (t7Var3 != null) {
+                            t7Var3.setVisibility(8);
+                        }
+                        t7 t7Var4 = nsaVar.w0;
+                        if (t7Var4 != null) {
+                            if (nsaVar.getClosestTab() != 8 && nsaVar.getClosestTab() != 13) {
+                                i = 0;
+                            }
+                            t7Var4.setVisibility(i);
+                        }
+                        nsaVar.n1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), false);
+                        AnimatorSet animatorSet = new AnimatorSet();
+                        ArrayList arrayList2 = new ArrayList();
+                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                            View view = (View) arrayList.get(i2);
+                            bm.y(view);
+                            arrayList2.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 0.1f, 1.0f));
+                        }
+                        animatorSet.playTogether(arrayList2);
+                        animatorSet.setDuration(250L);
+                        animatorSet.start();
+                        nsaVar.e1 = false;
+                        nsaVar.p1(true);
+                    }
+                    j();
+                    return true;
                 }
-                ow1Var2.H3 = false;
-                ow1Var2.r0 = false;
-                ow1Var2.Rc(false);
-                ow1Var2.td();
             }
         }
-        eraVar.setSearchItemVisibility(8);
-        eraVar.X0 = (obj.length() == 0 && eraVar.Z0 == null) ? false : true;
-        eraVar.post(new jia(this, (byte) 5));
-        int i = eraVar.n0[0].F;
-        if (i == 1) {
-            aqa aqaVar = eraVar.j0;
-            if (aqaVar != null) {
-                aqaVar.G(obj, true);
-                return;
+        return false;
+    }
+
+    @Override // ts0
+    public final boolean g(xa7 xa7Var) {
+        nsa nsaVar = this.H;
+        ArrayList arrayList = nsaVar.Q0;
+        SparseArray[] sparseArrayArr = nsaVar.c1;
+        if (xa7Var != null) {
+            char c = xa7.B0(xa7Var.k) == nsaVar.m1 ? (char) 0 : (char) 1;
+            if (sparseArrayArr[c].indexOfKey(xa7Var.f1()) >= 0) {
+                sparseArrayArr[c].remove(xa7Var.f1());
+                if (!xa7Var.s(null, false)) {
+                    nsaVar.d1--;
+                }
+                if (sparseArrayArr[0].size() == 0 && sparseArrayArr[1].size() == 0) {
+                    bm.w1(nsaVar.y1.getParentActivity().getCurrentFocus());
+                    sparseArrayArr[0].clear();
+                    sparseArrayArr[1].clear();
+                    int i = 8;
+                    nsaVar.o0.setVisibility(nsaVar.d1 == 0 ? 0 : 8);
+                    t7 t7Var = nsaVar.x0;
+                    if (t7Var != null) {
+                        t7Var.setVisibility((nsaVar.getClosestTab() == 8 || nsaVar.getClosestTab() == 13) ? 8 : 0);
+                    }
+                    t7 t7Var2 = nsaVar.y0;
+                    if (t7Var2 != null) {
+                        t7Var2.setVisibility(8);
+                    }
+                    t7 t7Var3 = nsaVar.z0;
+                    if (t7Var3 != null) {
+                        t7Var3.setVisibility(8);
+                    }
+                    t7 t7Var4 = nsaVar.w0;
+                    if (t7Var4 != null) {
+                        if (nsaVar.getClosestTab() != 8 && nsaVar.getClosestTab() != 13) {
+                            i = 0;
+                        }
+                        t7Var4.setVisibility(i);
+                    }
+                    AnimatorSet animatorSet = new AnimatorSet();
+                    ArrayList arrayList2 = new ArrayList();
+                    for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                        View view = (View) arrayList.get(i2);
+                        bm.y(view);
+                        arrayList2.add(ObjectAnimator.ofFloat(view, (Property<View, Float>) View.SCALE_Y, 1.0f, 0.1f));
+                    }
+                    animatorSet.playTogether(arrayList2);
+                    animatorSet.setDuration(250L);
+                    animatorSet.start();
+                    nsaVar.e1 = false;
+                    bm.g3(new wea(this, (byte) 7), 20L);
+                } else {
+                    nsaVar.n1(sparseArrayArr[1].size() + sparseArrayArr[0].size(), true);
+                }
+                j();
+                return true;
             }
-            return;
         }
-        if (i == 3) {
-            aqa aqaVar2 = eraVar.l0;
-            if (aqaVar2 != null) {
-                aqaVar2.G(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i == 4) {
-            aqa aqaVar3 = eraVar.k0;
-            if (aqaVar3 != null) {
-                aqaVar3.G(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i == 7) {
-            wpa wpaVar = eraVar.m0;
-            if (wpaVar != null) {
-                wpaVar.F(obj, true);
-                return;
-            }
-            return;
-        }
-        if (i != 11 || (qqaVar = eraVar.V) == null) {
-            return;
-        }
-        qqaVar.E(eraVar.Z0, obj);
+        return false;
+    }
+
+    @Override // ts0
+    public final int getStartedTrackingX() {
+        return this.H.C1;
     }
 }

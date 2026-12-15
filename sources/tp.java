@@ -1,65 +1,30 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.drawable.Drawable;
-import android.window.OnBackInvokedCallback;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PhotoViewer;
+import android.content.res.Configuration;
+import android.os.LocaleList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class tp implements OnBackInvokedCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-
-    public /* synthetic */ tp(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+public abstract class tp {
+    public static void a(Configuration configuration, Configuration configuration2, Configuration configuration3) {
+        LocaleList locales = configuration.getLocales();
+        LocaleList locales2 = configuration2.getLocales();
+        if (locales.equals(locales2)) {
+            return;
+        }
+        configuration3.setLocales(locales2);
+        configuration3.locale = configuration2.locale;
     }
 
-    public final void onBackInvoked() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((aq) obj).r();
-                break;
-            case 1:
-                ((bv4) obj).invoke();
-                break;
-            case 2:
-                PhotoViewer photoViewer = (PhotoViewer) obj;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                Activity activity = photoViewer.E;
-                if (!(activity instanceof LaunchActivity)) {
-                    if (photoViewer.V0()) {
-                        photoViewer.A(true, false);
-                        break;
-                    }
-                } else {
-                    ((LaunchActivity) activity).onBackPressed();
-                    break;
-                }
-                break;
-            case 3:
-                ((bkb) obj).L();
-                break;
-            case 4:
-                ukb ukbVar = (ukb) obj;
-                LaunchActivity launchActivity = LaunchActivity.I1;
-                if (launchActivity == null) {
-                    ukbVar.p();
-                    break;
-                } else {
-                    launchActivity.onBackPressed();
-                    break;
-                }
-            case 5:
-                ((Runnable) obj).run();
-                break;
-            default:
-                ((gsc) obj).run();
-                break;
-        }
+    public static hi6 b(Configuration configuration) {
+        return hi6.b(configuration.getLocales().toLanguageTags());
+    }
+
+    public static void c(hi6 hi6Var) {
+        LocaleList.setDefault(LocaleList.forLanguageTags(hi6Var.a.a()));
+    }
+
+    public static void d(Configuration configuration, hi6 hi6Var) {
+        configuration.setLocales(LocaleList.forLanguageTags(hi6Var.a.a()));
     }
 }

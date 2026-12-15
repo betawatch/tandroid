@@ -1,34 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gd1 implements xkc {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gd1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rjb b;
+    public final /* synthetic */ hd1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ gd1(rjb rjbVar, byte b) {
+    public /* synthetic */ gd1(hd1 hd1Var, boolean z, byte b) {
         this.a = b;
-        this.b = rjbVar;
+        this.b = hd1Var;
+        this.c = z;
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        rjb rjbVar = this.b;
-        Integer num = (Integer) obj;
+        boolean z = this.c;
+        hd1 hd1Var = this.b;
         switch (b) {
             case 0:
-                rjbVar.setPeriod(num.intValue());
-                xkc xkcVar = rjbVar.B1;
-                if (xkcVar != null) {
-                    xkcVar.a(num);
+                if (!z) {
+                    hd1Var.V0.setVisibility(8);
                     break;
                 }
                 break;
             default:
-                xkc xkcVar2 = rjbVar.C1;
-                if (xkcVar2 != null) {
-                    xkcVar2.a(num);
+                if (!z) {
+                    hd1Var.Z0.setVisibility(8);
                     break;
                 }
                 break;

@@ -1,98 +1,61 @@
 // default package
 
-import java.io.IOException;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class w0f implements Cloneable {
-    public final a1f a;
-    public a1f b;
-    public boolean c = false;
-
-    public w0f(a1f a1fVar) {
-        this.a = a1fVar;
-        this.b = (a1f) a1fVar.d(4);
+public abstract class w0f {
+    public static int a(byte b) {
+        return b < 0 ? b + ConnectionsManager.USE_IPV4_ONLY : b;
     }
 
-    public static void b(a1f a1fVar, a1f a1fVar2) {
-        s9f s9fVar = s9f.c;
-        s9fVar.getClass();
-        s9fVar.a(a1fVar.getClass()).e(a1fVar, a1fVar2);
-    }
-
-    public final void a(a1f a1fVar) {
-        if (this.c) {
-            d();
-            this.c = false;
-        }
-        b(this.b, a1fVar);
-    }
-
-    public final void c(byte[] bArr, int i, eye eyeVar) {
-        if (this.c) {
-            d();
-            this.c = false;
-        }
+    public static String b(ByteBuffer byteBuffer) {
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
         try {
-            s9f s9fVar = s9f.c;
-            a1f a1fVar = this.b;
-            s9fVar.getClass();
-            kaf a = s9fVar.a(a1fVar.getClass());
-            a1f a1fVar2 = this.b;
-            kod kodVar = new kod();
-            eyeVar.getClass();
-            a.c(a1fVar2, bArr, 0, i, kodVar);
-        } catch (s2f e) {
-            throw e;
-        } catch (IOException e2) {
-            odc.g("Reading from byte array should not throw IOException.", e2);
-        } catch (IndexOutOfBoundsException unused) {
-            throw s2f.a();
+            return new String(bArr, "ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            irb.c(e);
+            return null;
         }
     }
 
-    public final /* synthetic */ Object clone() {
-        w0f w0fVar = (w0f) this.a.d(5);
-        w0fVar.a(e());
-        return w0fVar;
+    public static double c(ByteBuffer byteBuffer) {
+        byteBuffer.get(new byte[4]);
+        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 1.073741824E9d;
     }
 
-    public final void d() {
-        a1f a1fVar = (a1f) this.b.d(4);
-        b(a1fVar, this.b);
-        this.b = a1fVar;
+    public static double d(ByteBuffer byteBuffer) {
+        byteBuffer.get(new byte[4]);
+        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 65536.0d;
     }
 
-    public final a1f e() {
-        boolean z = this.c;
-        a1f a1fVar = this.b;
-        if (z) {
-            return a1fVar;
-        }
-        s9f s9fVar = s9f.c;
-        s9fVar.getClass();
-        s9fVar.a(a1fVar.getClass()).b(a1fVar);
-        this.c = true;
-        return this.b;
+    public static float e(ByteBuffer byteBuffer) {
+        byteBuffer.get(new byte[2]);
+        return ((short) (((short) ((r0[0] << 8) & 65280)) | (r0[1] & 255))) / 256.0f;
     }
 
-    public final a1f f() {
-        a1f e = e();
-        boolean z = true;
-        byte byteValue = ((Byte) e.d(1)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue == 0) {
-                z = false;
-            } else {
-                s9f s9fVar = s9f.c;
-                s9fVar.getClass();
-                z = s9fVar.a(e.getClass()).a(e);
-                e.d(2);
-            }
+    public static int f(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get()) + (a(byteBuffer.get()) << 8);
+    }
+
+    public static long g(ByteBuffer byteBuffer) {
+        long j = byteBuffer.getInt();
+        return j < 0 ? j + 4294967296L : j;
+    }
+
+    public static long h(ByteBuffer byteBuffer) {
+        long g = g(byteBuffer) << 32;
+        if (g >= 0) {
+            return g(byteBuffer) + g;
         }
-        if (z) {
-            return e;
-        }
-        throw new yr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        im4.j("I don't know how to deal with UInt64! long is not sufficient and I don't want to use BigInt");
+        return 0L;
+    }
+
+    public static int i(ByteBuffer byteBuffer) {
+        return a(byteBuffer.get());
     }
 }

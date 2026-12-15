@@ -1,109 +1,60 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class va1 {
-    public static boolean a;
+public final class va1 extends FrameLayout implements oxb {
+    public final d49 a;
+    public final w49 b;
+    public TLRPC.Chat c;
 
-    public static void a(int i, ArrayList arrayList, boolean z) {
-        te2 te2Var;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null || i <= 0) {
-            return;
-        }
-        ArrayList arrayList2 = new ArrayList(3);
-        int i2 = 0;
-        if (z && sharedInstance.mutedByAdmin()) {
-            te2 te2Var2 = sharedInstance.groupCall;
-            TLRPC.GroupCallParticipant groupCallParticipant = te2Var2 != null ? (TLRPC.GroupCallParticipant) te2Var2.d.f(sharedInstance.getSelfId()) : null;
-            boolean z2 = (groupCallParticipant == null || groupCallParticipant.raise_hand_rating == 0) ? false : true;
-            arrayList2.add(new ua1(new zl8(1, R.drawable.msg_voice_muted, jh6.M0(z2 ? 2131742965 : 2131742861, null), !z2), 100, 0));
-        } else if (sharedInstance.isMicMute()) {
-            arrayList2.add(new ua1(new zl8(1, R.drawable.msg_voice_muted, jh6.M0(2131742801, null), true), 100, 0));
-        } else {
-            arrayList2.add(new ua1(new zl8(1, R.drawable.msg_voice_unmuted, jh6.M0(2131742864, null), true), 100, 0));
-        }
-        int videoState = sharedInstance.getVideoState(false);
-        if (videoState == 2) {
-            arrayList2.add(new ua1(new zl8(2, R.drawable.pip_camera_on, jh6.M0(2131742808, null), true), 90, 1));
-        } else if (a || videoState == 1) {
-            arrayList2.add(new ua1(new zl8(2, R.drawable.pip_camera_off, jh6.M0(2131742809, null), a.b.checkSelfPermission("android.permission.CAMERA") == 0 && (!z || ((te2Var = sharedInstance.groupCall) != null && te2Var.c()))), 60, 1));
-        }
-        arrayList2.add(new ua1(new zl8(3, R.drawable.msg_endcall, jh6.M0(z ? 2131742935 : 2131742983, null), true), 80, 2));
-        Collections.sort(arrayList2, new va((byte) 15));
-        while (arrayList2.size() > i) {
-            ah4.v(1, arrayList2);
-        }
-        Collections.sort(arrayList2, new va((byte) 16));
-        int size = arrayList2.size();
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            arrayList.add(((ua1) obj).a);
+    public va1(Context context) {
+        super(context);
+        String M0 = fi6.M0(2131742996, null);
+        w49 w49Var = new w49(context);
+        this.b = w49Var;
+        int ceil = (int) Math.ceil(w49Var.getPaint().measureText(M0));
+        d49 d49Var = new d49(context, null);
+        this.a = d49Var;
+        d49Var.N0 = true;
+        d49Var.F0 = true;
+        d49Var.setPadding(fi6.a0 ? bm.M(44.0f) + ceil : 0, 0, fi6.a0 ? 0 : bm.M(44.0f) + ceil, 0);
+        int i = -bm.M(4.0f);
+        d49Var.b0 = 0;
+        d49Var.c0 = i;
+        addView(d49Var, x2f.c(-1.0f, -1));
+        w49Var.setText(M0);
+        w49Var.setTextSize(1, 14.0f);
+        xyb.X(w49Var, vxb.Bi, null);
+        w49Var.setProgressColor(vxb.v0(null, vxb.wi, false));
+        int i2 = vxb.Ql;
+        int v0 = vxb.v0(null, i2, false);
+        vxb.v0(null, vxb.zi, false);
+        w49Var.setBackground(nxb.e(v0, 16.0f));
+        Drawable background = w49Var.getBackground();
+        tyb M = xyb.M(i2);
+        w49Var.setBackground(background);
+        xyb.j(w49Var, background, M, null, null);
+        w49Var.setPadding(bm.M(14.0f), 0, bm.M(14.0f), 0);
+        addView(w49Var, x2f.i(-2.0f, 28.0f, 8388661, 0.0f, 16.0f, 14.0f, 0.0f));
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        try {
+            this.b.setProgressColor(vxb.v0(null, vxb.wi, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 
-    public static void b(int i, boolean z) {
-        te2 te2Var;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance != null) {
-            if (o21.a) {
-                StringBuilder m = gp9.m(i, "call pip: action ", ", camera ");
-                m.append(sharedInstance.getVideoState(false));
-                m.append(", mic muted ");
-                m.append(sharedInstance.isMicMute());
-                lf4.b(m.toString());
-            }
-            if (i == 1) {
-                if (z && sharedInstance.mutedByAdmin()) {
-                    sharedInstance.editCallMember(djc.h(sharedInstance.getAccount()).f(), null, null, null, Boolean.TRUE, null);
-                    return;
-                } else {
-                    sharedInstance.setMicMute(!sharedInstance.isMicMute(), false, true);
-                    return;
-                }
-            }
-            if (i != 2) {
-                if (i == 3) {
-                    if (z) {
-                        xe5.g1(a.b, null, false, true);
-                        return;
-                    } else {
-                        sharedInstance.hangUp();
-                        return;
-                    }
-                }
-                return;
-            }
-            int videoState = sharedInstance.getVideoState(false);
-            if (videoState == 2) {
-                sharedInstance.setVideoState(false, 0);
-                return;
-            }
-            if (a.b.checkSelfPermission("android.permission.CAMERA") == 0) {
-                if (!z || ((te2Var = sharedInstance.groupCall) != null && te2Var.c())) {
-                    if (videoState == 0) {
-                        sharedInstance.createCaptureDevice(false);
-                        sharedInstance.requestVideoCall(false);
-                    }
-                    sharedInstance.setVideoState(false, 2);
-                }
-            }
-        }
-    }
-
-    public static long c() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return 0L;
-        }
-        return (((sharedInstance.getVideoState(false) << 1) + (sharedInstance.isMicMute() ? 1L : 0L)) << 1) + (sharedInstance.mutedByAdmin() ? 1L : 0L);
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

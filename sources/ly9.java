@@ -1,59 +1,150 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
-import org.telegram.messenger.voip.VoIPService;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.view.Gravity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ly9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ uy9 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ly9 extends Drawable {
+    public final Bitmap a;
+    public final BitmapShader d;
+    public float f;
+    public final int j;
+    public final int k;
+    public final byte b = 119;
+    public final Paint c = new Paint(3);
+    public final Matrix e = new Matrix();
+    public final Rect g = new Rect();
+    public final RectF h = new RectF();
+    public boolean i = true;
 
-    public ly9(uy9 uy9Var) {
-        this.a = uy9Var;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        Surface surface = new Surface(surfaceTexture);
-        uy9 uy9Var = this.a;
-        uy9Var.r0 = surface;
-        uy9Var.v();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        uy9 uy9Var = this.a;
-        Surface surface = uy9Var.r0;
-        uy9Var.r0 = null;
-        wf6 wf6Var = new wf6(surface, surfaceTexture, (byte) 3);
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (!uy9Var.s0 || sharedInstance == null) {
-            uy9Var.s0 = false;
-            wf6Var.run();
+    public ly9(Resources resources, Bitmap bitmap) {
+        int i = resources != null ? resources.getDisplayMetrics().densityDpi : ov7.p2;
+        this.a = bitmap;
+        if (bitmap == null) {
+            this.k = -1;
+            this.j = -1;
+            this.d = null;
         } else {
-            uy9Var.s0 = false;
-            sharedInstance.setRtmpStreamVideoOutput(null, wf6Var);
+            this.j = bitmap.getScaledWidth(i);
+            this.k = bitmap.getScaledHeight(i);
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            this.d = new BitmapShader(bitmap, tileMode, tileMode);
         }
-        return false;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        uy9 uy9Var = this.a;
-        if (uy9Var.u0) {
+    public final void a() {
+        if (this.i) {
+            Gravity.apply(this.b, this.j, this.k, getBounds(), this.g, 0);
+            Rect rect = this.g;
+            RectF rectF = this.h;
+            rectF.set(rect);
+            BitmapShader bitmapShader = this.d;
+            if (bitmapShader != null) {
+                float f = rectF.left;
+                float f2 = rectF.top;
+                Matrix matrix = this.e;
+                matrix.setTranslate(f, f2);
+                float width = rectF.width();
+                Bitmap bitmap = this.a;
+                matrix.preScale(width / bitmap.getWidth(), rectF.height() / bitmap.getHeight());
+                bitmapShader.setLocalMatrix(matrix);
+                this.c.setShader(bitmapShader);
+            }
+            this.i = false;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Bitmap bitmap = this.a;
+        if (bitmap == null) {
             return;
         }
-        uy9Var.u0 = true;
-        am.r(uy9Var.M0);
-        uy9Var.w.setVisibility(8);
-        uy9Var.x.setVisibility(8);
-        uy9Var.p();
-        uy9Var.j();
+        a();
+        Paint paint = this.c;
+        if (paint.getShader() == null) {
+            canvas.drawBitmap(bitmap, (Rect) null, this.g, paint);
+            return;
+        }
+        RectF rectF = this.h;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, paint);
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.c.getAlpha();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        return this.c.getColorFilter();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.k;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.j;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        Bitmap bitmap;
+        return (this.b != 119 || (bitmap = this.a) == null || bitmap.hasAlpha() || this.c.getAlpha() < 255 || this.f > 0.05f) ? -3 : -1;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void getOutline(Outline outline) {
+        a();
+        outline.setRoundRect(this.g, this.f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.i = true;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        Paint paint = this.c;
+        if (i != paint.getAlpha()) {
+            paint.setAlpha(i);
+            invalidateSelf();
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.setColorFilter(colorFilter);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setDither(boolean z) {
+        this.c.setDither(z);
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setFilterBitmap(boolean z) {
+        this.c.setFilterBitmap(z);
+        invalidateSelf();
     }
 }

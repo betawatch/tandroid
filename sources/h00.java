@@ -1,31 +1,31 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h00 implements Runnable {
+public final /* synthetic */ class h00 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ ewb c;
-    public final /* synthetic */ TL_stars.StarGift d;
+    public final /* synthetic */ iy0 b;
 
-    public /* synthetic */ h00(Context context, ewb ewbVar, TL_stars.StarGift starGift, byte b) {
+    public /* synthetic */ h00(iy0 iy0Var, byte b) {
         this.a = b;
-        this.b = context;
-        this.c = ewbVar;
-        this.d = starGift;
+        this.b = iy0Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        iy0 iy0Var = this.b;
+        switch (b) {
             case 0:
-                o00.W0(this.c, this.b, this.d);
+                iy0Var.run();
                 break;
             default:
-                o00.W0(this.c, this.b, this.d);
+                RectF rectF = ProfileActivity.s7;
+                iy0Var.run();
                 break;
         }
     }

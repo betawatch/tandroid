@@ -1,17 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cc2 implements ii5 {
-    public final /* synthetic */ kc2 a;
+public final /* synthetic */ class cc2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pc2 b;
 
-    public cc2(kc2 kc2Var) {
-        this.a = kc2Var;
+    public /* synthetic */ cc2(pc2 pc2Var, byte b) {
+        this.a = b;
+        this.b = pc2Var;
     }
 
-    @Override // ii5
-    public final void a(ji5 ji5Var, long j) {
-        kc2 kc2Var = this.a;
-        kc2Var.e0(kc2Var.getMessagesController().M0(Long.valueOf(j)), ji5Var);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        pc2 pc2Var = this.b;
+        switch (b) {
+            case 0:
+                de deVar = pc2Var.r;
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new lt0(pc2Var, (byte) 7));
+                    pc2Var.showDialog(pc2Var.r);
+                    break;
+                }
+                break;
+            case 1:
+                pc2Var.getMessagesController().e3(0, pc2Var.F, true);
+                break;
+            default:
+                pc2Var.getMessagesController().e3(0, pc2Var.F, true);
+                break;
+        }
     }
 }

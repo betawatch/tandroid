@@ -1,6 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface jq7 {
+public final class jq7 {
+    public final int a;
+    public final boolean b;
+    public final int c;
+    public final int d;
+    public final int[] e;
+    public final int f;
+
+    public jq7(int i, int i2, int i3, int i4, boolean z, int[] iArr) {
+        this.a = i;
+        this.b = z;
+        this.c = i2;
+        this.d = i3;
+        this.e = iArr;
+        this.f = i4;
+    }
 }

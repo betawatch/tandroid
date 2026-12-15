@@ -1,77 +1,47 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class a59 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c59 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class a59 extends ts4 {
+    public final s1a b;
+    public final mr3 c;
+    public final AtomicBoolean d;
 
-    public /* synthetic */ a59(c59 c59Var, byte b) {
-        this.a = b;
-        this.b = c59Var;
+    public a59(s1a s1aVar) {
+        super(s1aVar);
+        this.b = s1aVar;
+        this.c = new mr3();
+        this.d = new AtomicBoolean(false);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        byte b = this.a;
-        c59 c59Var = this.b;
-        switch (b) {
-            case 1:
-                AnimatorSet animatorSet = c59Var.s;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    c59Var.s = null;
-                    c59Var.getClass();
-                    break;
-                }
-                break;
-            case 2:
-                AnimatorSet animatorSet2 = c59Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    c59Var.s = null;
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
-        }
+    @Override // ts4, wbc
+    public final void a(long j, int i, int i2, int i3, vbc vbcVar) {
+        h().a(j, i, i2, i3, vbcVar);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        c59 c59Var = this.b;
-        byte b2 = 0;
-        switch (b) {
-            case 0:
-                AnimatorSet animatorSet = c59Var.h;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    c59Var.h = null;
-                }
-                ru7.e().k(ru7.m1, 512);
-                break;
-            case 1:
-                AnimatorSet animatorSet2 = c59Var.s;
-                if (animatorSet2 != null && animatorSet2.equals(animator)) {
-                    c59Var.s = null;
-                    if (c59Var.x) {
-                        c59Var.setLayerType(0, null);
-                    }
-                }
-                ru7.e().k(ru7.m1, 512);
-                break;
-            default:
-                AnimatorSet animatorSet3 = c59Var.s;
-                if (animatorSet3 != null && animatorSet3.equals(animator)) {
-                    c59Var.s = null;
-                    am.f3(new b59(this, b2));
-                }
-                ru7.e().k(ru7.m1, 512);
-                break;
-        }
+    @Override // ts4, wbc
+    public final void b(p68 p68Var, int i, int i2) {
+        h().b(p68Var, i, i2);
+    }
+
+    @Override // ts4, wbc
+    public final int c(u93 u93Var, int i, boolean z) {
+        return h().c(u93Var, i, z);
+    }
+
+    @Override // ts4, wbc
+    public final void e(int i, p68 p68Var) {
+        h().e(i, p68Var);
+    }
+
+    @Override // ts4, wbc
+    public final int f(u93 u93Var, int i, boolean z) {
+        return h().f(u93Var, i, z);
+    }
+
+    public final wbc h() {
+        return this.d.get() ? this.c : this.b;
     }
 }

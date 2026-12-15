@@ -1,53 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ke3 {
-    public final long a;
-    public final long b;
-    public long c = -9223372036854775807L;
-    public long d = -9223372036854775807L;
-    public long f = -9223372036854775807L;
-    public long g = -9223372036854775807L;
-    public float j = 0.97f;
-    public float i = 1.03f;
-    public float k = 1.0f;
-    public long l = -9223372036854775807L;
-    public long e = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public long m = -9223372036854775807L;
-    public long n = -9223372036854775807L;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-    public ke3(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ke3 extends zxe implements Map {
+    public final Map b;
+
+    public ke3(Map map) {
+        this.b = map;
     }
 
-    public final void a() {
-        long j;
-        long j2 = this.c;
-        if (j2 != -9223372036854775807L) {
-            j = this.d;
-            if (j == -9223372036854775807L) {
-                long j3 = this.f;
-                if (j3 != -9223372036854775807L && j2 < j3) {
-                    j2 = j3;
-                }
-                j = this.g;
-                if (j == -9223372036854775807L || j2 <= j) {
-                    j = j2;
+    @Override // java.util.Map
+    public final void clear() {
+        this.b.clear();
+    }
+
+    @Override // java.util.Map
+    public final boolean containsKey(Object obj) {
+        return obj != null && this.b.containsKey(obj);
+    }
+
+    @Override // java.util.Map
+    public final boolean containsValue(Object obj) {
+        hr6 hr6Var = new hr6(entrySet().iterator());
+        if (obj == null) {
+            while (hr6Var.hasNext()) {
+                if (hr6Var.next() == null) {
+                    return true;
                 }
             }
-        } else {
-            j = -9223372036854775807L;
+            return false;
         }
-        if (this.e == j) {
-            return;
+        while (hr6Var.hasNext()) {
+            if (obj.equals(hr6Var.next())) {
+                return true;
+            }
         }
-        this.e = j;
-        this.h = j;
-        this.m = -9223372036854775807L;
-        this.n = -9223372036854775807L;
-        this.l = -9223372036854775807L;
+        return false;
+    }
+
+    @Override // zxe
+    public final Object d() {
+        return this.b;
+    }
+
+    @Override // java.util.Map
+    public final Set entrySet() {
+        return p9f.b(this.b.entrySet(), new je3((byte) 0));
+    }
+
+    @Override // java.util.Map
+    public final boolean equals(Object obj) {
+        return obj != null && u3f.b(this, obj);
+    }
+
+    @Override // java.util.Map
+    public final Object get(Object obj) {
+        if (obj == null) {
+            return null;
+        }
+        return (List) this.b.get(obj);
+    }
+
+    @Override // java.util.Map
+    public final int hashCode() {
+        return p9f.c(entrySet());
+    }
+
+    @Override // java.util.Map
+    public final boolean isEmpty() {
+        Map map = this.b;
+        return map.isEmpty() || (map.size() == 1 && map.containsKey(null));
+    }
+
+    @Override // java.util.Map
+    public final Set keySet() {
+        return p9f.b(this.b.keySet(), new je3((byte) 1));
+    }
+
+    @Override // java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        return this.b.put(obj, obj2);
+    }
+
+    @Override // java.util.Map
+    public final void putAll(Map map) {
+        this.b.putAll(map);
+    }
+
+    @Override // java.util.Map
+    public final Object remove(Object obj) {
+        return this.b.remove(obj);
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        Map map = this.b;
+        return map.size() - (map.containsKey(null) ? 1 : 0);
+    }
+
+    @Override // java.util.Map
+    public final Collection values() {
+        return this.b.values();
     }
 }

@@ -1,62 +1,47 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Typeface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class s28 extends TextView {
-    public boolean a;
-    public Drawable b;
+public final class s28 extends t28 {
+    public final n7 M;
 
     public s28(Context context) {
-        super(context);
-        setTextColor(-1);
-        setTextSize(1, 14.0f);
-        setCurrent(false);
-        setEllipsize(TextUtils.TruncateAt.END);
-        setSingleLine();
+        super(context, null);
+        n7 n7Var = new n7((byte) 5, context, this);
+        this.M = n7Var;
+        n7Var.setTextSize(1, 18.0f);
+        xyb.X(n7Var, vxb.A6, null);
+        xyb.D(n7Var, vxb.B6, null);
+        n7Var.setBackground(null);
+        n7Var.setSingleLine(true);
+        n7Var.setInputType(1);
+        n7Var.setTypeface(Typeface.DEFAULT);
+        xyb.l(n7Var, 30, vxb.f6, null);
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setPadding(bm.M(15.0f), 0, bm.M(15.0f), 0);
+        e(n7Var);
+        addView(n7Var, x2f.e(-1, -2, 16));
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(0.0f, am.M(-1.0f));
-        super.onDraw(canvas);
-        canvas.restore();
-        if (this.a) {
-            int E = zr8.E(16.0f, getHeight(), 2);
-            boolean z = jh6.a0;
-            Drawable drawable = this.b;
-            if (z) {
-                drawable.setBounds(am.M(7.0f), E, am.M(23.0f), am.M(16.0f) + E);
-            } else {
-                drawable.setBounds(getWidth() - am.M(23.0f), E, getWidth() - am.M(7.0f), am.M(16.0f) + E);
-            }
-            this.b.draw(canvas);
-        }
+    public EditTextBoldCursor getEditText() {
+        return this.M;
     }
 
-    public void setCurrent(boolean z) {
-        this.a = z;
-        if (z) {
-            setPadding(am.M(jh6.a0 ? 27.0f : 12.0f), am.M(6.0f), am.M(jh6.a0 ? 12.0f : 27.0f), am.M(6.0f));
-            setBackground(awb.d(0, awb.b(1090519039), am.M(32.0f)));
-        } else {
-            setPadding(am.M(24.0f), am.M(14.0f), am.M(24.0f), am.M(14.0f));
-            setBackground(awb.d(0, awb.b(-14145495), 0.0f));
+    public void setHint(String str) {
+        setText(str);
+    }
+
+    @Override // t28, oxb
+    public final void updateColors() {
+        super.updateColors();
+        try {
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        if (this.a && this.b == null) {
-            Drawable drawable = getContext().getDrawable(R.drawable.photo_expand);
-            this.b = drawable;
-            drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        }
-        invalidate();
     }
 }

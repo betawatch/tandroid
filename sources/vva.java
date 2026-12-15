@@ -1,60 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public class vva extends qa6 {
-    public final r63 r;
-    public int s;
-    public float t;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class vva extends rz2 {
+    public Object a;
+    public gq7 b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ yva d;
+    public int e;
 
-    public vva(Context context) {
-        super(context);
-        this.r = r63.f;
-        this.t = 1.0f;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vva(yva yvaVar, qz2 qz2Var) {
+        super(qz2Var);
+        this.d = yvaVar;
     }
 
-    @Override // qa6, vf9
-    public final void g(View view, uf9 uf9Var) {
-        int j = j(o(), view);
-        int k = k(p(), view);
-        int m = m((int) Math.sqrt((k * k) + (j * j)));
-        if (m > 0) {
-            uf9Var.b(-j, -k, m, this.r);
-        }
-        am.g3(new fta(this, (byte) 1), Math.max(0, m));
-    }
-
-    @Override // qa6
-    public final int k(int i, View view) {
-        return super.k(i, view) - this.s;
-    }
-
-    @Override // qa6
-    public final int m(int i) {
-        return Math.round(Math.min(super.m(i), 500) * this.t);
-    }
-
-    @Override // qa6
-    public final int n(int i) {
-        return Math.round(Math.min(super.n(i), ru7.f2) * this.t);
-    }
-
-    @Override // qa6
-    public final void q(uf9 uf9Var) {
-        PointF a = a(this.a);
-        if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-            uf9Var.d = this.a;
-            h();
-            return;
-        }
-        vf9.b(a);
-        this.k = a;
-        this.o = (int) (a.x * 10000.0f);
-        this.p = (int) (a.y * 10000.0f);
-        uf9Var.b((int) (this.o * 1.2f), (int) (this.p * 1.2f), (int) (n(10000) * 1.2f), this.r);
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

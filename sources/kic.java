@@ -1,16 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kic extends UnsupportedOperationException {
-    public final hb4 a;
-
-    public kic(hb4 hb4Var) {
-        this.a = hb4Var;
-    }
-
-    @Override // java.lang.Throwable
-    public final String getMessage() {
-        return "Missing ".concat(String.valueOf(this.a));
-    }
+public @interface kic {
 }

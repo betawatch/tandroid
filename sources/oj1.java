@@ -1,60 +1,89 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class oj1 implements TextWatcher {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pj1 b;
+public final class oj1 extends db9 {
+    public final /* synthetic */ byte r;
+    public final /* synthetic */ Object s;
 
-    public /* synthetic */ oj1(pj1 pj1Var, byte b) {
-        this.a = b;
-        this.b = pj1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ oj1(byte b, Context context, Object obj) {
+        super(context);
+        this.r = b;
+        this.s = obj;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        nj1 nj1Var;
-        switch (this.a) {
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
             case 0:
-                pj1 pj1Var = this.b;
-                tta ttaVar = pj1Var.a;
-                if (ttaVar != null && pj1Var.i0 == 0 && (nj1Var = pj1Var.c) != null) {
-                    ttaVar.a(nj1Var.a.length() > 0, true);
+                super.invalidate();
+                ((sj1) obj).f.invalidate();
+                break;
+            case 1:
+            default:
+                super.invalidate();
+                break;
+            case 2:
+                super.invalidate();
+                ((xf5) obj).invalidate();
+                break;
+            case 3:
+                super.invalidate();
+                ((ej5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate();
+                ((vm6) obj).h.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        switch (this.r) {
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                if (!((vg2) this.s).C1) {
+                    accessibilityNodeInfo.setText(fi6.M0(2131754745, null));
+                    break;
+                } else {
+                    accessibilityNodeInfo.setText(fi6.M0(2131754746, null));
                     break;
                 }
-                break;
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        byte b = this.a;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        switch (this.a) {
-            case 0:
-                break;
             default:
-                pj1 pj1Var = this.b;
-                pj1Var.d0(pj1Var.x.getText().toString());
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 break;
         }
     }
 
-    private final void a(Editable editable) {
-    }
-
-    private final void b(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void c(int i, int i2, int i3, CharSequence charSequence) {
-    }
-
-    private final void d(int i, int i2, int i3, CharSequence charSequence) {
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        byte b = this.r;
+        Object obj = this.s;
+        switch (b) {
+            case 0:
+                super.invalidate(i, i2, i3, i4);
+                ((sj1) obj).f.invalidate();
+                break;
+            case 1:
+            case 2:
+            default:
+                super.invalidate(i, i2, i3, i4);
+                break;
+            case 3:
+                super.invalidate(i, i2, i3, i4);
+                ((ej5) obj).e.invalidate();
+                break;
+            case 4:
+                super.invalidate(i, i2, i3, i4);
+                ((vm6) obj).h.invalidate();
+                break;
+        }
     }
 }

@@ -12,7 +12,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class mr0 extends Drawable {
     public final Drawable a;
@@ -28,8 +28,8 @@ public final class mr0 extends Drawable {
         Paint paint2 = new Paint(1);
         this.c = paint2;
         this.d = new Paint();
-        this.e = ru7.d4;
-        Drawable e = j10.e(context, R.drawable.msg_folders_bots);
+        this.e = ov7.d4;
+        Drawable e = o40.e(context, R.drawable.msg_folders_bots);
         this.a = e;
         e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
         paint.setShader(new RadialGradient(400.0f, 213.0f, 500.0f, -4811527, -9674273, Shader.TileMode.CLAMP));
@@ -128,12 +128,12 @@ public final class mr0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicHeight() {
-        return am.M(427.0f);
+        return bm.M(427.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getIntrinsicWidth() {
-        return am.M(800.0f);
+        return bm.M(800.0f);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -143,7 +143,7 @@ public final class mr0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        int max = Math.max(0, Math.min(ru7.d4, i));
+        int max = Math.max(0, Math.min(ov7.d4, i));
         if (this.e != max) {
             this.e = max;
             invalidateSelf();

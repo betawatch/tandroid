@@ -1,131 +1,105 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.os.Build;
+import android.os.Looper;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b94 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+public final class b94 {
+    public static final short E;
+    public static final boolean F;
+    public boolean A;
+    public final String B;
+    public boolean C;
+    public final boolean D;
+    public final Context a;
+    public final pqb b;
+    public gpb c;
+    public final gpb d;
+    public gpb e;
+    public gpb f;
+    public final j10 g;
+    public final y41 h;
+    public Looper i;
+    public final int j;
+    public final y00 k;
+    public final boolean l;
+    public final boolean m;
+    public final v7a n;
+    public final z3a o;
+    public final short p;
+    public final short q;
+    public final short r;
+    public final ye3 s;
+    public final short t;
+    public final short u;
+    public final int v;
+    public final int w;
+    public final int x;
+    public final int y;
+    public final boolean z;
 
-    public /* synthetic */ b94(Object obj, int i, boolean z, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.c = i;
-        this.b = z;
+    static {
+        String str = gmc.a;
+        String c = f2e.c(Build.DEVICE);
+        E = (c.contains("emulator") || c.contains("emu64a") || c.contains("emu64x") || c.contains("generic") || c.contains("vsoc")) ? (short) 30000 : (short) 10000;
+        F = true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // java.lang.Runnable
-    public final void run() {
-        String G;
-        int i;
-        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab;
-        byte b = this.a;
-        int i2 = this.c;
-        boolean z = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                k94 k94Var = (k94) obj;
-                lc3 lc3Var = k94Var.N;
-                byte b2 = k94Var.a[i2].a.b;
-                nk U = lc3Var.U();
-                lc3Var.V(U, 1033, new lw2(U, i2, b2, z));
-                break;
-            case 1:
-                m41 b0 = m41.b0((yi4) obj);
-                if (z) {
-                    G = jh6.G(i2, "FolderLinkAddedChats", new Object[0]);
-                    i = R.raw.folder_in;
-                } else {
-                    G = jh6.G(i2, "FolderLinkRemovedChats", new Object[0]);
-                    i = R.raw.folder_out;
-                }
-                e41 I = b0.I(i, G, jh6.M0(2131750622, null));
-                I.j = 5000;
-                I.j();
-                break;
-            case 2:
-                li7 li7Var = (li7) obj;
-                int i3 = 0;
-                while (i3 < li7Var.I0.size()) {
-                    if (((qh7) li7Var.I0.get(i3)).a == i2) {
-                        li7Var.I0.remove(i3);
-                        i3--;
-                    }
-                    i3++;
-                }
-                li7Var.J0 = null;
-                li7Var.K0.clear();
-                li7Var.getNotificationCenter().k(ru7.P2, new Object[0]);
-                if (z) {
-                    li7Var.getNotificationCenter().k(3, new Object[0]);
-                    break;
-                }
-                break;
-            case 3:
-                HashMap hashMap = ((ifa) obj).I;
-                Boolean bool = (Boolean) hashMap.get(Integer.valueOf(i2));
-                if (bool != null && bool.booleanValue() == z) {
-                    hashMap.remove(Integer.valueOf(i2));
-                    break;
-                }
-                break;
-            case 4:
-                era eraVar = ((bpa) obj).a;
-                e eVar = eraVar.y1;
-                if (eVar != null) {
-                    if (z) {
-                        TLRPC.TL_channels_setMainProfileTab tL_channels_setMainProfileTab = new TLRPC.TL_channels_setMainProfileTab();
-                        tL_channels_setMainProfileTab.tab = era.a0(i2, true);
-                        tL_channels_setMainProfileTab.channel = eVar.getMessagesController().h1(eraVar.g1.id);
-                        TLRPC.ChatFull chatFull = eraVar.g1;
-                        chatFull.flags2 |= TLObject.FLAG_22;
-                        chatFull.main_tab = tL_channels_setMainProfileTab.tab;
-                        tL_account_setMainProfileTab = tL_channels_setMainProfileTab;
-                    } else {
-                        TLRPC.TL_account_setMainProfileTab tL_account_setMainProfileTab2 = new TLRPC.TL_account_setMainProfileTab();
-                        TLRPC.ProfileTab a0 = era.a0(i2, true);
-                        tL_account_setMainProfileTab2.tab = a0;
-                        TLRPC.UserFull userFull = eraVar.h1;
-                        tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
-                        if (userFull != null) {
-                            userFull.flags2 |= TLObject.FLAG_20;
-                            userFull.main_tab = a0;
-                            eVar.getMessagesStorage().m2(eraVar.h1, true);
-                            tL_account_setMainProfileTab = tL_account_setMainProfileTab2;
-                        }
-                    }
-                    eVar.getConnectionsManager().sendRequest(tL_account_setMainProfileTab, null);
-                    eraVar.S1(true);
-                    break;
-                }
-                break;
-            default:
-                o5b o5bVar = (o5b) obj;
-                if (z) {
-                    o5bVar.Q.remove(Integer.valueOf(i2));
-                    Runnable runnable = (Runnable) o5bVar.R.remove(Integer.valueOf(i2));
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-        }
+    public b94(Context context, gpb gpbVar, gpb gpbVar2) {
+        j10 j10Var = new j10(context, (byte) 4);
+        u50 u50Var = new u50((byte) 3);
+        j10 j10Var2 = new j10(context, (byte) 5);
+        y41 y41Var = new y41((byte) 6);
+        context.getClass();
+        this.a = context;
+        this.c = gpbVar;
+        this.d = gpbVar2;
+        this.e = j10Var;
+        this.f = u50Var;
+        this.g = j10Var2;
+        this.h = y41Var;
+        this.i = gmc.z();
+        this.k = y00.i;
+        this.l = true;
+        this.m = true;
+        this.n = v7a.f;
+        this.p = (short) 5000;
+        this.q = (short) 15000;
+        this.r = (short) 3000;
+        this.o = z3a.b;
+        this.s = new ye3(gmc.T(20L), gmc.T(500L));
+        this.b = pqb.a;
+        this.t = (short) 500;
+        this.u = (short) 2000;
+        this.v = 600000;
+        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        boolean z = F;
+        this.w = z ? E : (short) 2147483647;
+        this.x = z ? 60000 : i;
+        this.y = 600000;
+        this.z = true;
+        this.B = "";
+        this.j = -1000;
+        new bm2();
+        this.C = true;
+        this.D = true;
     }
 
-    public /* synthetic */ b94(Object obj, boolean z, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = i;
+    public final o94 a() {
+        a7f.p(!this.A);
+        this.A = true;
+        return new o94(this);
+    }
+
+    public final void b(af3 af3Var) {
+        a7f.p(!this.A);
+        this.f = new df3(af3Var, (byte) 1);
+    }
+
+    public b94(Context context) {
+        this(context, new j10(context, (byte) 2), new j10(context, (byte) 3));
     }
 }

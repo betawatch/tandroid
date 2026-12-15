@@ -1,104 +1,18 @@
 // default package
 
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.os.Build;
-import android.view.View;
-import android.view.animation.PathInterpolator;
-import android.widget.FrameLayout;
-import java.util.Iterator;
-import java.util.List;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class iad implements Comparable {
+    public final int a;
+    public final ead b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public class iad {
-    public static final RectF e = new RectF();
-    public static final Rect f = new Rect();
-    public kbd a;
-    public final FrameLayout b;
-    public int c;
-    public final lg9 d = new lg9(0, false);
-
-    public iad(FrameLayout frameLayout) {
-        this.b = frameLayout;
-        WeakHashMap weakHashMap = qpc.a;
-        if (Build.VERSION.SDK_INT >= 30) {
-            tad.g(frameLayout, this);
-            return;
-        }
-        PathInterpolator pathInterpolator = rad.e;
-        View.OnApplyWindowInsetsListener qadVar = new qad(frameLayout, this);
-        frameLayout.setTag(R.id.tag_window_insets_animation_callback, qadVar);
-        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
-            frameLayout.setOnApplyWindowInsetsListener(qadVar);
-        }
+    public iad(int i, ead eadVar) {
+        this.a = i;
+        this.b = eadVar;
     }
 
-    public static kbd a(kbd kbdVar, View view, View view2) {
-        if (view == null || view2 == null || kbdVar == null) {
-            return null;
-        }
-        RectF rectF = e;
-        if (!frc.c(view, view2, rectF)) {
-            return null;
-        }
-        Rect rect = f;
-        rectF.round(rect);
-        int i = rect.left;
-        int i2 = rect.top;
-        int width = view2.getWidth() - rect.right;
-        int height = view2.getHeight() - rect.bottom;
-        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
-            return kbdVar;
-        }
-        return kbdVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
-    }
-
-    public void b(vad vadVar) {
-        int i = this.c;
-        if (i != 0) {
-            int i2 = i - 1;
-            this.c = i2;
-            if (i2 == 0) {
-                Iterator it = this.d.iterator();
-                while (it.hasNext()) {
-                    ((had) it.next()).Q();
-                }
-            }
-        }
-    }
-
-    public final void d(kbd kbdVar, List list) {
-        Iterator it = list.iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            i |= ((vad) it.next()).a.c();
-        }
-        if (h2e.a(i, 8)) {
-            Iterator it2 = this.d.iterator();
-            while (it2.hasNext()) {
-                had hadVar = (had) it2.next();
-                kbd a = a(kbdVar, hadVar.S(), this.b);
-                if (a != null) {
-                    hadVar.p(a);
-                }
-            }
-        }
-    }
-
-    public sxa e(vad vadVar, sxa sxaVar) {
-        if (this.c == 0) {
-            Iterator it = this.d.iterator();
-            while (it.hasNext()) {
-                ((had) it.next()).x();
-            }
-        }
-        this.c++;
-        return sxaVar;
-    }
-
-    public void c(vad vadVar) {
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Integer.compare(this.a, ((iad) obj).a);
     }
 }

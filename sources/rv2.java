@@ -1,7 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface rv2 {
-    void e(qj0 qj0Var);
+public final /* synthetic */ class rv2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConnectionsManager b;
+    public final /* synthetic */ int c;
+
+    public /* synthetic */ rv2(ConnectionsManager connectionsManager, int i, byte b) {
+        this.a = b;
+        this.b = connectionsManager;
+        this.c = i;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        ConnectionsManager connectionsManager = this.b;
+        switch (b) {
+            case 0:
+                connectionsManager.lambda$failNotRunningRequest$1(i);
+                break;
+            case 1:
+                connectionsManager.lambda$cancelRequestsForGuid$11(i);
+                break;
+            case 2:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 3:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            case 4:
+                connectionsManager.cancelRequest(i, true);
+                break;
+            default:
+                connectionsManager.cancelRequest(i, true);
+                break;
+        }
+    }
 }

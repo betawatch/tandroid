@@ -1,23 +1,29 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.util.AttributeSet;
-import org.xmlpull.v1.XmlPullParser;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class sr2 {
-    public static Drawable a(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        return Drawable.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+public final class sr2 extends ur2 {
+    public final /* synthetic */ byte f;
+    public final /* synthetic */ wr2 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ sr2(wr2 wr2Var, byte b) {
+        super(wr2Var);
+        this.f = b;
+        this.h = wr2Var;
     }
 
-    public static int b(TypedArray typedArray) {
-        return typedArray.getChangingConfigurations();
-    }
-
-    public static void c(Drawable drawable, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
-        drawable.inflate(resources, xmlPullParser, attributeSet, theme);
+    @Override // ur2
+    public final Object a(int i) {
+        byte b = this.f;
+        wr2 wr2Var = this.h;
+        switch (b) {
+            case 0:
+                return wr2Var.g(i);
+            case 1:
+                return new vr2(wr2Var, i);
+            default:
+                return wr2Var.l(i);
+        }
     }
 }

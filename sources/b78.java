@@ -1,123 +1,63 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.TextView;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b78 implements TextView.OnEditorActionListener {
+public final class b78 implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m88 b;
+    public final /* synthetic */ PasscodeActivity b;
 
-    public /* synthetic */ b78(m88 m88Var, byte b) {
+    public /* synthetic */ b78(PasscodeActivity passcodeActivity, byte b) {
         this.a = b;
-        this.b = m88Var;
+        this.b = passcodeActivity;
     }
 
-    @Override // android.widget.TextView.OnEditorActionListener
-    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
         byte b = this.a;
-        m88 m88Var = this.b;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+        PasscodeActivity passcodeActivity = this.b;
         switch (b) {
             case 0:
-                if (i != 5) {
-                    if (i != 6) {
-                        break;
-                    } else {
-                        m88Var.M.callOnClick();
-                        break;
-                    }
-                } else {
-                    m88Var.Z[2].requestFocus();
+                w68 w68Var = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(w68Var);
+                    w68Var.run();
                     break;
-                }
-            case 1:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr = m88Var.Z;
-                    if (intValue < editTextBoldCursorArr.length) {
-                        boolean isFocusable = editTextBoldCursorArr[intValue].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr2 = m88Var.Z;
-                        if (!isFocusable) {
-                            editTextBoldCursorArr2[intValue].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            am.w1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr2[intValue].requestFocus();
-                            break;
-                        }
-                    }
                 }
                 break;
-            case 2:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue2 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr3 = m88Var.b0;
-                    if (intValue2 < editTextBoldCursorArr3.length) {
-                        boolean isFocusable2 = editTextBoldCursorArr3[intValue2].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr4 = m88Var.b0;
-                        if (!isFocusable2) {
-                            editTextBoldCursorArr4[intValue2].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            am.w1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr4[intValue2].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 3:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    m88Var.M.callOnClick();
-                    break;
-                }
-            case 4:
-                if (i != 5) {
-                    break;
-                } else {
-                    int intValue3 = ((Integer) textView.getTag()).intValue() + 1;
-                    EditTextBoldCursor[] editTextBoldCursorArr5 = m88Var.Z;
-                    if (intValue3 < editTextBoldCursorArr5.length) {
-                        boolean isFocusable3 = editTextBoldCursorArr5[intValue3].isFocusable();
-                        EditTextBoldCursor[] editTextBoldCursorArr6 = m88Var.Z;
-                        if (!isFocusable3) {
-                            editTextBoldCursorArr6[intValue3].dispatchTouchEvent(MotionEvent.obtain(0L, 0L, 1, 0.0f, 0.0f, 0));
-                            textView.clearFocus();
-                            am.w1(textView);
-                            break;
-                        } else {
-                            editTextBoldCursorArr6[intValue3].requestFocus();
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 5:
-                if (i != 5 && i != 6) {
-                    break;
-                } else {
-                    m88Var.M.callOnClick();
-                    break;
-                }
             default:
-                if (i != 6 && i != 5) {
-                    break;
-                } else {
-                    m88Var.M.callOnClick();
+                w68 w68Var2 = passcodeActivity.T;
+                if (passcodeActivity.S) {
+                    passcodeActivity.n.removeCallbacks(w68Var2);
+                    w68Var2.run();
                     break;
                 }
+                break;
         }
-        return true;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(Editable editable) {
+    }
+
+    private final void b(Editable editable) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

@@ -1,16 +1,14 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.MotionEvent;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qg9 extends c4 {
-    public static final Parcelable.Creator<qg9> CREATOR = new s27((byte) 15);
+public interface qg9 {
+    void a(RecyclerView recyclerView, MotionEvent motionEvent);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        i7f.s(parcel, i7f.r(parcel, 20293));
-    }
+    boolean b(RecyclerView recyclerView, MotionEvent motionEvent);
+
+    void c(boolean z);
 }

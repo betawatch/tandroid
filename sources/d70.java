@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d70 implements fy7 {
+public final class d70 implements cz7 {
     public static final d70 a = new d70();
-    public static final be4 b = be4.c("filename");
-    public static final be4 c = be4.c("contents");
+    public static final pe4 b = pe4.c("files");
+    public static final pe4 c = pe4.c("orgId");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        i13 i13Var = (i13) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((r90) i13Var).a);
-        gy7Var.a(c, ((r90) i13Var).b);
+        v13 v13Var = (v13) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((r90) v13Var).a);
+        dz7Var.a(c, ((r90) v13Var).b);
     }
 }

@@ -1,43 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class zua extends FrameLayout {
-    public final yua a;
-    public float b;
-    public float c;
-    public boolean d;
-    public final /* synthetic */ bva e;
+public final class zua {
+    public static final zua a;
+    public static final zua b;
+    public static final /* synthetic */ zua[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zua(bva bvaVar, Context context) {
-        super(context);
-        this.e = bvaVar;
-        setVisibility(4);
-        yua yuaVar = new yua(bvaVar, context, (byte) 1);
-        this.a = yuaVar;
-        addView(yuaVar, new FrameLayout.LayoutParams(0, 0, 51));
+    static {
+        zua zuaVar = new zua("ICON", 0);
+        a = zuaVar;
+        zua zuaVar2 = new zua("TEXT", 1);
+        b = zuaVar2;
+        c = new zua[]{zuaVar, zuaVar2};
     }
 
-    public final void a() {
-        if (this.e.M == null) {
-            return;
-        }
-        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
-        setTranslationY((r0.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    public static zua valueOf(String str) {
+        return (zua) Enum.valueOf(zua.class, str);
     }
 
-    public final void b() {
-        yua yuaVar;
-        setVisibility(((!this.d || (yuaVar = this.e.M) == null) ? 4 : yuaVar.getVisibility()) == 0 ? 0 : 4);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    public static zua[] values() {
+        return (zua[]) c.clone();
     }
 }

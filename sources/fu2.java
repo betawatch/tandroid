@@ -1,46 +1,43 @@
 // default package
 
-import java.util.function.IntSupplier;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class fu2 extends zt2 {
-    public int d;
-    public IntSupplier e;
-    public int f;
-    public int g;
-    public Integer h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class fu2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ TLObject d;
+    public final /* synthetic */ TLRPC.TL_error e;
 
-    public final void u() {
-        this.h = 25;
+    public /* synthetic */ fu2(ConferenceCall conferenceCall, long j, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
+        this.d = tLObject;
+        this.e = tL_error;
     }
 
-    public final gu2 v(nu2 nu2Var) {
-        IntSupplier ey9Var;
-        IntSupplier intSupplier = this.e;
-        if (intSupplier != null) {
-            ey9Var = intSupplier;
-        } else {
-            int i = this.d;
-            r(i >= this.f && i <= this.g, Integer.valueOf(i));
-            ey9Var = new ey9(this.d);
-        }
-        gu2 gu2Var = new gu2(s(), ey9Var, this.f, this.g, this.h, this.a);
-        q(nu2Var, gu2Var);
-        return gu2Var;
-    }
-
-    public final void w(int i) {
-        this.d = i;
-        this.e = null;
-    }
-
-    public final void x(int i, int i2) {
-        if (i > i2) {
-            ih6.i(j10.h(i, i2, "range ", ".."));
-        } else {
-            this.f = i;
-            this.g = i2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.e;
+        TLObject tLObject = this.d;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$pull_outbound$5(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$kick$12(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$updateParticipants$10(j, tLObject, tL_error);
+                break;
         }
     }
 }

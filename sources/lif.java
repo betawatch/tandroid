@@ -1,51 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lif extends tkf {
-    public final transient int h;
-    public final transient int n;
-    public final /* synthetic */ tkf r;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lif(tkf tkfVar, int i, int i2) {
-        super((byte) 2);
-        this.r = tkfVar;
-        this.h = i;
-        this.n = i2;
+public abstract class lif {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = xif.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ei6.j(ms9.j(i2, "negative size: "));
+                    return;
+                }
+                a = xif.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        mff.a(i, this.n);
-        return this.r.get(i + this.h);
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : xif.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    @Override // pmd
-    public final int i() {
-        return this.r.j() + this.h + this.n;
-    }
-
-    @Override // pmd
-    public final int j() {
-        return this.r.j() + this.h;
-    }
-
-    @Override // pmd
-    public final Object[] k() {
-        return this.r.k();
-    }
-
-    @Override // tkf, java.util.List
-    /* renamed from: l */
-    public final tkf subList(int i, int i2) {
-        mff.b(i, i2, this.n);
-        int i3 = this.h;
-        return this.r.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return xif.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return xif.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ei6.j(ms9.j(i2, "negative size: "));
+        return null;
     }
 }

@@ -1,57 +1,127 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x79 implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f89 b;
-    public final /* synthetic */ String c;
+public final class x79 extends View {
+    public final int a;
+    public qm b;
+    public final Paint c;
+    public long d;
+    public TLRPC.Document e;
+    public String f;
+    public float h;
+    public float n;
+    public float r;
 
-    public /* synthetic */ x79(f89 f89Var, String str, byte b) {
-        this.a = b;
-        this.b = f89Var;
-        this.c = str;
+    public x79(Context context, int i) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.n = 1.0f;
+        this.r = 1.0f;
+        this.a = i;
+        paint.setColor(738197503);
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        String str = this.c;
-        f89 f89Var = this.b;
-        q69 q69Var = (q69) obj;
-        switch (b) {
-            case 0:
-                if (TextUtils.equals(f89Var.d, str)) {
-                    boolean z = f89Var.u0 == null;
-                    f89Var.u0 = q69Var;
-                    if (!f89Var.w0) {
-                        if (!z) {
-                            f89Var.i1(q69Var);
-                            break;
-                        } else {
-                            f89Var.t0.a(q69Var);
-                            f89Var.invalidate();
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                if (TextUtils.equals(f89Var.e, str)) {
-                    f89Var.v0 = q69Var;
-                    if (f89Var.w0 && f89Var.x0 && f89Var.B0) {
-                        f89Var.B0 = false;
-                        f89Var.A0 = System.currentTimeMillis() + 60000;
-                        f89Var.C2 = -1;
-                    }
-                    if (f89Var.w0) {
-                        f89Var.i1(q69Var);
-                        break;
-                    }
-                }
-                break;
+    public String getKey() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        qm qmVar = this.b;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        hm hmVar;
+        float f = isPressed() ? 1.0f : 0.0f;
+        float f2 = this.h;
+        if (f2 != f) {
+            if (Math.abs(f2 - f) >= 0.02f) {
+                float f3 = this.h;
+                f = go4.z(f, f3, 0.35f, f3);
+            }
+            this.h = f;
+            invalidate();
+        }
+        float f4 = (1.0f - (this.h * 0.2f)) * this.n * this.r;
+        if (f4 > 0.01f) {
+            float width = getWidth() * 0.78f * f4;
+            float width2 = getWidth() / 2.0f;
+            float height = getHeight() / 2.0f;
+            qm qmVar = this.b;
+            if (qmVar == null || (hmVar = qmVar.k) == null || !hmVar.B()) {
+                canvas.drawCircle(width2, height, 0.42f * width, this.c);
+            }
+            qm qmVar2 = this.b;
+            if (qmVar2 != null) {
+                float f5 = width / 2.0f;
+                qmVar2.setBounds((int) (width2 - f5), (int) (height - f5), (int) (width2 + f5), (int) (height + f5));
+                d89.b(canvas, this.b);
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        setMeasuredDimension(size, size);
+    }
+
+    public void set(TLRPC.Document document) {
+        long j = document.id;
+        if (j == 0) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.b = null;
+            this.d = 0L;
+            this.e = document;
+            this.f = null;
+            invalidate();
+            return;
+        }
+        if (j != this.d || this.b == null) {
+            if (this.b != null && isAttachedToWindow()) {
+                this.b.o(this);
+            }
+            this.d = document.id;
+            this.e = document;
+            this.f = "c:" + document.id;
+            this.b = qm.l(this.a, 2, document);
+            if (isAttachedToWindow()) {
+                this.b.b(this);
+            }
+            setContentDescription(document.id + "");
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        if (z != isPressed()) {
+            super.setPressed(z);
+            invalidate();
         }
     }
 }

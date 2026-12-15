@@ -1,32 +1,60 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class c14 extends lf0 {
-    public final /* synthetic */ f14 H;
+public final class c14 extends View {
+    public st5[] a;
+    public hm b;
+    public bn c;
+    public ValueAnimator d;
+    public float e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c14(f14 f14Var, Context context) {
-        super(context);
-        this.H = f14Var;
+    public TLRPC.Document getDocument() {
+        bn bnVar = this.c;
+        if (bnVar == null) {
+            return null;
+        }
+        TLRPC.Document document = bnVar.document;
+        if (document != null) {
+            return document;
+        }
+        return qm.e(wkc.t0, bnVar.getDocumentId());
     }
 
     @Override // android.view.View
-    public final void invalidate() {
-        if (do5.b(this)) {
-            return;
-        }
-        super.invalidate();
-        this.H.f();
+    public final void onMeasure(int i, int i2) {
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30));
     }
 
     @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        if (do5.b(this)) {
-            return;
+    public void setPressed(boolean z) {
+        ValueAnimator valueAnimator;
+        if (isPressed() != z) {
+            super.setPressed(z);
+            invalidate();
+            if (z && (valueAnimator = this.d) != null) {
+                valueAnimator.removeAllListeners();
+                this.d.cancel();
+            }
+            if (z) {
+                return;
+            }
+            float f = this.e;
+            if (f != 0.0f) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(f, 0.0f);
+                this.d = ofFloat;
+                ofFloat.addUpdateListener(new h02(this, (byte) 22));
+                this.d.addListener(new zi2(this, (byte) 18));
+                o40.p(5.0f, this.d);
+                this.d.setDuration(350L);
+                this.d.start();
+            }
         }
-        super.invalidate(i, i2, i3, i4);
     }
 }

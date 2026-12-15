@@ -5,23 +5,23 @@ import android.text.style.CharacterStyle;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class st1 extends UndoView {
     public final /* synthetic */ byte k0 = 0;
     public final /* synthetic */ Object l0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public st1(hw1 hw1Var, Activity activity, hw1 hw1Var2, ewb ewbVar) {
-        super(activity, hw1Var2, true, ewbVar);
-        this.l0 = hw1Var;
+    public st1(gw1 gw1Var, Activity activity, gw1 gw1Var2, rxb rxbVar) {
+        super(activity, gw1Var2, true, rxbVar);
+        this.l0 = gw1Var;
     }
 
     @Override // org.telegram.ui.Components.UndoView
     public final void b(CharacterStyle characterStyle) {
         switch (this.k0) {
             case 0:
-                ((hw1) this.l0).n6(characterStyle, false, null, null);
+                ((gw1) this.l0).l6(characterStyle, false, null, null);
                 break;
         }
     }
@@ -31,7 +31,7 @@ public final class st1 extends UndoView {
         switch (this.k0) {
             case 1:
                 super.invalidate();
-                ((tc5) this.l0).invalidate();
+                ((od5) this.l0).invalidate();
                 break;
             default:
                 super.invalidate();
@@ -44,8 +44,8 @@ public final class st1 extends UndoView {
         int i2;
         switch (this.k0) {
             case 0:
-                qs1 qs1Var = ((hw1) this.l0).m2;
-                setAdditionalTranslationY((qs1Var == null || !(((i2 = qs1Var.U) == 1 || i2 == 3) && qs1Var.T)) ? 0.0f : am.M(qs1Var.getStyleHeight()));
+                qs1 qs1Var = ((gw1) this.l0).m2;
+                setAdditionalTranslationY((qs1Var == null || !(((i2 = qs1Var.U) == 1 || i2 == 3) && qs1Var.T)) ? 0.0f : bm.M(qs1Var.getStyleHeight()));
                 super.k(j, i, obj, obj2, runnable, runnable2);
                 break;
             default:
@@ -55,8 +55,8 @@ public final class st1 extends UndoView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public st1(tc5 tc5Var, LaunchActivity launchActivity) {
+    public st1(od5 od5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.l0 = tc5Var;
+        this.l0 = od5Var;
     }
 }

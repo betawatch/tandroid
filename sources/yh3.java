@@ -1,54 +1,210 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.text.SpannableStringBuilder;
+import android.app.Activity;
+import android.graphics.Paint;
+import android.widget.LinearLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yh3 {
-    public int a;
-    public int b;
-    public ysb c;
-    public int d;
-    public boolean e;
-    public int f;
-    public int g;
+public final class yh3 extends wz0 {
+    public final xh3 O1;
+    public final f81 P1;
+    public final r37 Q1;
+    public a81 R1;
+    public final m95[] S1;
+    public final dj2[] T1;
+    public final LinearLayout U1;
+    public final x71 V1;
+    public final long W1;
+    public final p81 X1;
 
-    public static yh3 b(xh3 xh3Var, qh7 qh7Var) {
-        yh3 yh3Var = new yh3();
-        yh3Var.a = qh7Var.a;
-        yh3Var.b = qh7Var.m;
-        String str = qh7Var.b;
-        if (str == null) {
-            str = "";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r6v0 */
+    /* JADX WARN: Type inference failed for: r6v1, types: [boolean, int] */
+    /* JADX WARN: Type inference failed for: r6v7 */
+    public yh3(l81 l81Var, f81 f81Var, p81 p81Var, r37 r37Var) {
+        super((e) l81Var, false, !p81Var.h(), (rxb) null);
+        String M0;
+        int i;
+        String str;
+        ?? r6 = 1;
+        String str2 = null;
+        int i2 = 8;
+        this.S1 = new m95[8];
+        this.T1 = new dj2[8];
+        this.Q1 = r37Var;
+        this.P1 = f81Var;
+        this.X1 = p81Var;
+        this.W1 = f81Var.a;
+        this.p0 = false;
+        R0();
+        this.p0 = true;
+        this.q1 = 0.2f;
+        Activity parentActivity = l81Var.getParentActivity();
+        G();
+        this.u0 = false;
+        LinearLayout linearLayout = new LinearLayout(parentActivity);
+        this.U1 = linearLayout;
+        linearLayout.setOrientation(1);
+        xh3 xh3Var = new xh3(getContext(), f81Var.a, r37Var);
+        this.O1 = xh3Var;
+        linearLayout.addView(xh3Var, x2f.t(-2, -2, 1, 0, 16, 0, 16));
+        int i3 = 0;
+        dj2 dj2Var = null;
+        while (i3 < i2) {
+            if (i3 == 0) {
+                M0 = fi6.M0(2131748481, str2);
+                i = vxb.Uj;
+            } else if (i3 == r6) {
+                M0 = fi6.M0(2131748477, str2);
+                i = vxb.Qj;
+            } else if (i3 == 2) {
+                M0 = fi6.M0(2131748486, str2);
+                i = vxb.Rj;
+            } else if (i3 == 3) {
+                M0 = fi6.M0(2131748483, str2);
+                i = vxb.Sj;
+            } else if (i3 == 4) {
+                M0 = fi6.M0(2131748493, str2);
+                i = vxb.Vj;
+            } else if (i3 == 5) {
+                M0 = fi6.M0(2131748479, str2);
+                i = vxb.Wj;
+            } else if (i3 == 7) {
+                M0 = fi6.M0(2131748478, str2);
+                i = vxb.Xj;
+            } else {
+                M0 = fi6.M0(2131748484, str2);
+                i = vxb.Yj;
+            }
+            String str3 = M0;
+            int i4 = i;
+            g81 g81Var = (g81) f81Var.d.get(i3);
+            Activity activity = parentActivity;
+            long j = g81Var != null ? g81Var.a : 0L;
+            m95[] m95VarArr = this.S1;
+            if (j > 0) {
+                m95 m95Var = new m95();
+                Paint paint = new Paint((int) r6);
+                m95Var.e = paint;
+                m95Var.b = r6;
+                m95Var.c = false;
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(bm.M(5.0f));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+                paint.setStrokeJoin(Paint.Join.ROUND);
+                m95VarArr[i3] = m95Var;
+                m95 m95Var2 = this.S1[i3];
+                m95Var2.d = j;
+                m95Var2.a = i4;
+                parentActivity = activity;
+                dj2 dj2Var2 = new dj2(parentActivity, 4, 21, false, null);
+                dj2Var2.setTag(Integer.valueOf(i3));
+                dj2Var2.setBackgroundDrawable(vxb.K0(false));
+                this.U1.addView(dj2Var2, x2f.o(-1, 50));
+                dj2Var2.e(str3, bm.j0(j, false, false), true, true, false);
+                if (dj2Var2.getTextView() != null) {
+                    xyb.X(dj2Var2.getTextView(), vxb.d5, null);
+                } else {
+                    dj2Var2.setTextColor(vxb.v0(null, vxb.d5, false));
+                }
+                int i5 = vxb.e7;
+                yi2 yi2Var = dj2Var2.r;
+                if (yi2Var != null) {
+                    yi2Var.b(i4, i4, i5);
+                }
+                dj2Var2.setOnClickListener(new eh3(this, p81Var, (byte) 1));
+                this.T1[i3] = dj2Var2;
+                dj2Var = dj2Var2;
+                str = null;
+            } else {
+                str = str2;
+                parentActivity = activity;
+                m95VarArr[i3] = str;
+                this.T1[i3] = str;
+            }
+            i3++;
+            str2 = str;
+            i2 = 8;
+            r6 = 1;
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.toUpperCase());
-        ysb ysbVar = new ysb(spannableStringBuilder, 10.0f, am.o());
-        ysbVar.q(xh3Var);
-        yh3Var.c = ysbVar;
-        yh3Var.c.p(ca7.D5(ay3.m(spannableStringBuilder, ysbVar.a.getFontMetricsInt(), false, null, 0), qh7Var.c, yh3Var.c.a.getFontMetricsInt(), false));
-        yh3Var.c.n(26);
-        int M = am.M(9.32f);
-        ysb ysbVar2 = yh3Var.c;
-        yh3Var.g = M + ((int) ysbVar2.c);
-        ysbVar2.h();
-        int[] iArr = jwb.r8;
-        int i = iArr[qh7Var.m % iArr.length];
-        yh3Var.f = i;
-        yh3Var.e = true;
-        yh3Var.d = jwb.x0(null, i, false);
-        return yh3Var;
+        if (dj2Var != null) {
+            dj2Var.setNeedDivider(false);
+        }
+        xh3 xh3Var2 = this.O1;
+        m95[] m95VarArr2 = this.S1;
+        xh3Var2.b = m95VarArr2;
+        xh3Var2.G = p81Var;
+        xh3Var2.invalidate();
+        xh3Var2.c = new float[m95VarArr2.length];
+        xh3Var2.d = new float[m95VarArr2.length];
+        xh3Var2.e = new float[m95VarArr2.length];
+        xh3Var2.c(false);
+        if (xh3Var2.E > 1) {
+            xh3Var2.f = 0.0f;
+        } else {
+            xh3Var2.f = 1.0f;
+        }
+        x71 x71Var = new x71(this, getContext(), l81Var);
+        this.V1 = x71Var;
+        int M = bm.M(80.0f);
+        if (x71Var.x == null) {
+            x71Var.w = M;
+            int i6 = 0;
+            while (true) {
+                vsc vscVar = x71Var.n;
+                if (i6 >= vscVar.getViewPages().length) {
+                    break;
+                }
+                ag9 a = x71Var.a(vscVar.getViewPages()[i6]);
+                if (a != null) {
+                    a.setPadding(a.getPaddingLeft(), 0, a.getPaddingRight(), M);
+                }
+                i6++;
+            }
+        }
+        this.V1.setCacheModel(p81Var);
+        this.V1.setDelegate(new r37(this, p81Var, (byte) 21));
+        qz0 qz0Var = this.p1;
+        if (qz0Var != null) {
+            qz0Var.setChildLayout(this.V1);
+        } else {
+            T0();
+            this.U1.addView(this.R1, x2f.r(-1, 72, 80));
+        }
+        if (this.R1 != null) {
+            this.R1.a(this.O1.a(), true);
+        }
     }
 
-    public final void a(Canvas canvas) {
-        if (this.e) {
-            this.d = jwb.x0(null, this.f, false);
+    @Override // wz0
+    public final zf9 B0(ag9 ag9Var) {
+        return new wy0(this, (byte) 1);
+    }
+
+    @Override // wz0
+    public final CharSequence E0() {
+        return this.n1.getMessagesController().c1(this.W1);
+    }
+
+    @Override // wz0
+    public final void K0(jwa jwaVar) {
+        this.j1.k(new br2(this, (byte) 5));
+        if (this.p1 != null) {
+            T0();
+            jwaVar.addView(this.R1, x2f.e(-1, 72, 80));
         }
-        jwb.z0.setColor(jwb.r1(jwb.I.o() ? 0.2f : 0.1f, this.d));
-        RectF rectF = am.P;
-        rectF.set(0.0f, 0.0f, this.g, am.M(14.66f));
-        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), jwb.z0);
-        this.c.c(am.M(4.66f), am.M(14.66f) / 2.0f, 1.0f, this.d, canvas);
+    }
+
+    public final void T0() {
+        a81 a81Var = new a81(getContext());
+        this.R1 = a81Var;
+        a81Var.a.setOnClickListener(new vh3(this, (byte) 0));
+        xh3 xh3Var = this.O1;
+        if (xh3Var != null) {
+            this.R1.a(xh3Var.a(), true);
+        }
     }
 }

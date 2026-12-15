@@ -6,9 +6,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ut1 extends kua {
+public final class ut1 extends sva {
     public final /* synthetic */ byte O0;
     public final Object P0;
 
@@ -19,14 +19,14 @@ public final class ut1 extends kua {
         this.P0 = atomicReference;
     }
 
-    @Override // kua
+    @Override // sva
     public final boolean k(CharSequence charSequence) {
-        kua kuaVar;
+        sva svaVar;
         switch (this.O0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.P0;
-                if (atomicReference != null && (kuaVar = (kua) atomicReference.get()) != null) {
-                    kuaVar.k(charSequence);
+                if (atomicReference != null && (svaVar = (sva) atomicReference.get()) != null) {
+                    svaVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -34,12 +34,12 @@ public final class ut1 extends kua {
         }
     }
 
-    @Override // kua, android.view.View
+    @Override // sva, android.view.View
     public final void onAttachedToWindow() {
         switch (this.O0) {
             case 2:
                 super.onAttachedToWindow();
-                ((qb8) this.P0).s.a();
+                ((sc8) this.P0).s.a();
                 break;
             default:
                 super.onAttachedToWindow();
@@ -47,12 +47,12 @@ public final class ut1 extends kua {
         }
     }
 
-    @Override // kua, android.view.View
+    @Override // sva, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.O0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((qb8) this.P0).s.b();
+                ((sc8) this.P0).s.b();
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -60,7 +60,7 @@ public final class ut1 extends kua {
         }
     }
 
-    @Override // kua, android.view.View
+    @Override // sva, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.O0) {
             case 3:
@@ -77,7 +77,7 @@ public final class ut1 extends kua {
         }
     }
 
-    @Override // kua, android.view.View
+    @Override // sva, android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         switch (this.O0) {
             case 3:
@@ -109,13 +109,13 @@ public final class ut1 extends kua {
         }
     }
 
-    @Override // kua
+    @Override // sva
     public final void setTextColor(int i) {
         switch (this.O0) {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.P0;
                 profileActivity.X5 = i;
-                super.setTextColor(vo2.f(profileActivity.U5, i, profileActivity.j2(jwb.G6)));
+                super.setTextColor(hp2.f(profileActivity.U5, i, profileActivity.j2(vxb.A6)));
                 break;
             default:
                 super.setTextColor(i);
@@ -125,27 +125,27 @@ public final class ut1 extends kua {
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        kua kuaVar;
+        sva svaVar;
         byte b = this.O0;
         Object obj = this.P0;
         switch (b) {
             case 0:
                 super.setTranslationY(f);
-                hw1 hw1Var = (hw1) obj;
-                if (this == hw1Var.S2[0] && hw1Var.W2[1] != null) {
-                    if (hw1Var.c5 && f < 0.0f) {
-                        hw1Var.O2.setTranslationY(f / 2.0f);
+                gw1 gw1Var = (gw1) obj;
+                if (this == gw1Var.S2[0] && gw1Var.W2[1] != null) {
+                    if (gw1Var.c5 && f < 0.0f) {
+                        gw1Var.O2.setTranslationY(f / 2.0f);
                         break;
                     } else {
-                        hw1Var.O2.setTranslationY(0.0f);
+                        gw1Var.O2.setTranslationY(0.0f);
                         break;
                     }
                 }
                 break;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (kuaVar = (kua) atomicReference.get()) != null) {
-                    kuaVar.setTranslationY(f);
+                if (atomicReference != null && (svaVar = (sva) atomicReference.get()) != null) {
+                    svaVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 break;

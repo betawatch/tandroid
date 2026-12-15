@@ -1,311 +1,162 @@
 // default package
 
+import android.app.Dialog;
 import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
+import android.content.DialogInterface;
+import android.content.res.TypedArray;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.TextUtils;
-import android.util.JsonReader;
 import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.URL;
-import java.nio.charset.Charset;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.concurrent.ExecutionException;
-import java.util.regex.Pattern;
-import java.util.zip.GZIPOutputStream;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yl4 {
-    public static final Pattern d = Pattern.compile("[0-9]+s");
-    public static final Charset e = Charset.forName("UTF-8");
-    public final Context a;
-    public final v49 b;
-    public final cf1 c;
+public class yl4 extends oi3 {
+    public final Handler B0 = new Handler(Looper.getMainLooper());
+    public final bx3 C0 = new bx3(this, 6);
+    public wk0 D0;
+    public int E0;
+    public int F0;
+    public ImageView G0;
+    public TextView H0;
 
-    public yl4(Context context, v49 v49Var) {
-        this.a = context;
-        this.b = v49Var;
-        cf1 cf1Var = new cf1();
-        rje rjeVar = rje.E;
-        if (rjeVar == null) {
-            Pattern pattern = blc.b;
-            rjeVar = new rje();
-            rje.E = rjeVar;
-        }
-        blc blcVar = blc.c;
-        if (blcVar == null) {
-            blcVar = new blc(rjeVar);
-            blc.c = blcVar;
-        }
-        cf1Var.c = blcVar;
-        this.c = cf1Var;
+    @Override // bt4
+    public final void E() {
+        this.V = true;
+        this.B0.removeCallbacksAndMessages(null);
     }
 
-    public static URL a(String str) {
-        try {
-            return new URL("https://firebaseinstallations.googleapis.com/v1/".concat(str));
-        } catch (MalformedURLException e2) {
-            throw new cm4(e2.getMessage());
+    @Override // bt4
+    public final void F() {
+        this.V = true;
+        wk0 wk0Var = this.D0;
+        wk0Var.w = 0;
+        wk0Var.d(1);
+        wk0 wk0Var2 = this.D0;
+        String q = q(R.string.fingerprint_dialog_touch_sensor);
+        zp7 zp7Var = wk0Var2.y;
+        if (zp7Var == null) {
+            zp7Var = new zp7();
+            wk0Var2.y = zp7Var;
         }
+        wk0.f(zp7Var, q);
     }
 
-    public static void b(HttpURLConnection httpURLConnection, String str, String str2, String str3) {
-        InputStream errorStream = httpURLConnection.getErrorStream();
-        String str4 = null;
-        if (errorStream != null) {
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(errorStream, e));
-            try {
-                StringBuilder sb = new StringBuilder();
-                while (true) {
-                    String readLine = bufferedReader.readLine();
-                    if (readLine == null) {
-                        break;
-                    }
-                    sb.append(readLine);
-                    sb.append('\n');
-                }
-                str4 = String.format("Error when communicating with the Firebase Installations server API. HTTP response: [%d %s: %s]", Integer.valueOf(httpURLConnection.getResponseCode()), httpURLConnection.getResponseMessage(), sb);
-            } catch (IOException unused) {
-            } catch (Throwable th) {
-                try {
-                    bufferedReader.close();
-                } catch (IOException unused2) {
-                }
-                throw th;
-            }
-            try {
-                bufferedReader.close();
-            } catch (IOException unused3) {
-            }
-        }
-        if (TextUtils.isEmpty(str4)) {
-            return;
-        }
-        Log.w("Firebase-Installations", str4);
-        Log.w("Firebase-Installations", j10.j("Firebase options used while communicating with Firebase server APIs: ", str2, ", ", str3, TextUtils.isEmpty(str) ? "" : j10.i(", ", str)));
-    }
-
-    public static long d(String str) {
-        f5f.a("Invalid Expiration Timestamp.", d.matcher(str).matches());
-        if (str == null || str.length() == 0) {
-            return 0L;
-        }
-        return Long.parseLong(str.substring(0, str.length() - 1));
-    }
-
-    public static gb0 e(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
+    @Override // oi3
+    public final Dialog P() {
+        qd qdVar = new qd(K(), (byte) 0);
+        sk0 sk0Var = this.D0.d;
         String str = null;
-        String str2 = null;
-        String str3 = null;
-        String str4 = null;
-        ac0 ac0Var = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("name")) {
-                str2 = jsonReader.nextString();
-            } else if (nextName.equals("fid")) {
-                str3 = jsonReader.nextString();
-            } else if (nextName.equals("refreshToken")) {
-                str4 = jsonReader.nextString();
-            } else if (nextName.equals("authToken")) {
-                jsonReader.beginObject();
-                while (jsonReader.hasNext()) {
-                    String nextName2 = jsonReader.nextName();
-                    if (nextName2.equals("token")) {
-                        str = jsonReader.nextString();
-                    } else if (nextName2.equals("expiresIn")) {
-                        j = d(jsonReader.nextString());
-                        b = (byte) (b | 1);
-                    } else {
-                        jsonReader.skipValue();
-                    }
-                }
-                if (b != 1) {
-                    xpb.d("Missing required properties: tokenExpirationTimestamp");
-                    return null;
-                }
-                ac0Var = new ac0(str, j, 0);
-                jsonReader.endObject();
+        String str2 = sk0Var != null ? sk0Var.a : null;
+        bd bdVar = (bd) qdVar.c;
+        bdVar.d = str2;
+        View inflate = LayoutInflater.from(bdVar.a).inflate(R.layout.fingerprint_dialog_layout, (ViewGroup) null);
+        TextView textView = (TextView) inflate.findViewById(R.id.fingerprint_subtitle);
+        if (textView != null) {
+            this.D0.getClass();
+            textView.setVisibility(8);
+        }
+        TextView textView2 = (TextView) inflate.findViewById(R.id.fingerprint_description);
+        if (textView2 != null) {
+            sk0 sk0Var2 = this.D0.d;
+            String str3 = sk0Var2 != null ? sk0Var2.b : null;
+            if (TextUtils.isEmpty(str3)) {
+                textView2.setVisibility(8);
             } else {
-                jsonReader.skipValue();
+                textView2.setVisibility(0);
+                textView2.setText(str3);
             }
         }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        return new gb0(str2, str3, str4, ac0Var, 1);
-    }
-
-    public static ac0 f(HttpURLConnection httpURLConnection) {
-        InputStream inputStream = httpURLConnection.getInputStream();
-        JsonReader jsonReader = new JsonReader(new InputStreamReader(inputStream, e));
-        byte b = (byte) (0 | 1);
-        jsonReader.beginObject();
-        long j = 0;
-        String str = null;
-        while (jsonReader.hasNext()) {
-            String nextName = jsonReader.nextName();
-            if (nextName.equals("token")) {
-                str = jsonReader.nextString();
-            } else if (nextName.equals("expiresIn")) {
-                j = d(jsonReader.nextString());
-                b = (byte) (b | 1);
+        this.G0 = (ImageView) inflate.findViewById(R.id.fingerprint_icon);
+        this.H0 = (TextView) inflate.findViewById(R.id.fingerprint_error);
+        if (b3e.b(this.D0.c())) {
+            str = q(R.string.confirm_device_credential_password);
+        } else {
+            wk0 wk0Var = this.D0;
+            String str4 = wk0Var.i;
+            if (str4 != null) {
+                str = str4;
             } else {
-                jsonReader.skipValue();
-            }
-        }
-        jsonReader.endObject();
-        jsonReader.close();
-        inputStream.close();
-        if (b == 1) {
-            return new ac0(str, j, 1);
-        }
-        xpb.d("Missing required properties: tokenExpirationTimestamp");
-        return null;
-    }
-
-    public static void g(HttpURLConnection httpURLConnection, String str, String str2) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("fid", str);
-            jSONObject.put("appId", str2);
-            jSONObject.put("authVersion", "FIS_v2");
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            i(httpURLConnection, jSONObject.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            sma.l(e2);
-        }
-    }
-
-    public static void h(HttpURLConnection httpURLConnection) {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("sdkVersion", "a:19.1.2");
-            JSONObject jSONObject2 = new JSONObject();
-            jSONObject2.put("installation", jSONObject);
-            i(httpURLConnection, jSONObject2.toString().getBytes("UTF-8"));
-        } catch (JSONException e2) {
-            sma.l(e2);
-        }
-    }
-
-    public static void i(HttpURLConnection httpURLConnection, byte[] bArr) {
-        OutputStream outputStream = httpURLConnection.getOutputStream();
-        if (outputStream == null) {
-            fu3.d("Cannot send request to FIS servers. No OutputStream available.");
-            return;
-        }
-        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(outputStream);
-        try {
-            gZIPOutputStream.write(bArr);
-        } finally {
-            try {
-                gZIPOutputStream.close();
-                outputStream.close();
-            } catch (IOException unused) {
-            }
-        }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:23:0x00a0 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00b9 A[Catch: NameNotFoundException -> 0x00e1, TryCatch #0 {NameNotFoundException -> 0x00e1, blocks: (B:8:0x0068, B:10:0x007a, B:17:0x0084, B:21:0x0090, B:23:0x00a0, B:27:0x00b9, B:29:0x00c3, B:31:0x00dc), top: B:7:0x0068 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final HttpURLConnection c(URL url, String str) {
-        PackageInfo b;
-        Signature[] signatureArr;
-        byte[] bArr;
-        MessageDigest messageDigest;
-        try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
-            httpURLConnection.setConnectTimeout(10000);
-            httpURLConnection.setUseCaches(false);
-            httpURLConnection.setReadTimeout(10000);
-            httpURLConnection.addRequestProperty("Content-Type", "application/json");
-            httpURLConnection.addRequestProperty("Accept", "application/json");
-            httpURLConnection.addRequestProperty("Content-Encoding", "gzip");
-            httpURLConnection.addRequestProperty("Cache-Control", "no-cache");
-            Context context = this.a;
-            httpURLConnection.addRequestProperty("X-Android-Package", context.getPackageName());
-            dl5 dl5Var = (dl5) this.b.get();
-            if (dl5Var != null) {
-                try {
-                    httpURLConnection.addRequestProperty("x-firebase-client", (String) Tasks.await(((pd3) dl5Var).b()));
-                } catch (InterruptedException e2) {
-                    Thread.currentThread().interrupt();
-                    Log.w("ContentValues", "Failed to get heartbeats header", e2);
-                } catch (ExecutionException e3) {
-                    Log.w("ContentValues", "Failed to get heartbeats header", e3);
+                sk0 sk0Var3 = wk0Var.d;
+                if (sk0Var3 != null && (str = sk0Var3.c) == null) {
+                    str = "";
                 }
             }
-            String str2 = null;
-            try {
-                b = fcd.a(context).b(64, context.getPackageName());
-                signatureArr = b.signatures;
-            } catch (PackageManager.NameNotFoundException e4) {
-                Log.e("ContentValues", "No such package: " + context.getPackageName(), e4);
-            }
-            if (signatureArr != null && signatureArr.length == 1) {
-                int i = 0;
-                while (true) {
-                    if (i >= 2) {
-                        messageDigest = null;
-                        break;
-                    }
-                    try {
-                        messageDigest = MessageDigest.getInstance("SHA1");
-                    } catch (NoSuchAlgorithmException unused) {
-                    }
-                    if (messageDigest != null) {
-                        break;
-                    }
-                    i++;
-                }
-                if (messageDigest != null) {
-                    bArr = messageDigest.digest(b.signatures[0].toByteArray());
-                    if (bArr != null) {
-                        Log.e("ContentValues", "Could not get fingerprint hash for package: " + context.getPackageName());
-                    } else {
-                        int length = bArr.length;
-                        StringBuilder sb = new StringBuilder(length << 1);
-                        for (int i2 = 0; i2 < length; i2++) {
-                            char[] cArr = wnd.a;
-                            sb.append(cArr[(bArr[i2] & 240) >>> 4]);
-                            sb.append(cArr[bArr[i2] & 15]);
-                        }
-                        str2 = sb.toString();
-                    }
-                    httpURLConnection.addRequestProperty("X-Android-Cert", str2);
-                    httpURLConnection.addRequestProperty("x-goog-api-key", str);
-                    return httpURLConnection;
-                }
-            }
-            bArr = null;
-            if (bArr != null) {
-            }
-            httpURLConnection.addRequestProperty("X-Android-Cert", str2);
-            httpURLConnection.addRequestProperty("x-goog-api-key", str);
-            return httpURLConnection;
-        } catch (IOException unused2) {
-            throw new cm4("Firebase Installations Service is unavailable. Please try again later.");
         }
+        vk0 vk0Var = new vk0(this);
+        bdVar.f = str;
+        bdVar.g = vk0Var;
+        bdVar.k = inflate;
+        ee Z = qdVar.Z();
+        Z.setCanceledOnTouchOutside(false);
+        return Z;
+    }
+
+    public final int Q(int i) {
+        Context n = n();
+        et4 k = k();
+        if (n == null || k == null) {
+            Log.w("FingerprintFragment", "Unable to get themed color. Context or activity is null.");
+            return 0;
+        }
+        TypedValue typedValue = new TypedValue();
+        n.getTheme().resolveAttribute(i, typedValue, true);
+        TypedArray obtainStyledAttributes = k.obtainStyledAttributes(typedValue.data, new int[]{i});
+        int color = obtainStyledAttributes.getColor(0, 0);
+        obtainStyledAttributes.recycle();
+        return color;
+    }
+
+    @Override // oi3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        wk0 wk0Var = this.D0;
+        zp7 zp7Var = wk0Var.v;
+        if (zp7Var == null) {
+            zp7Var = new zp7();
+            wk0Var.v = zp7Var;
+        }
+        wk0.f(zp7Var, Boolean.TRUE);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // oi3, bt4
+    public final void z(Bundle bundle) {
+        super.z(bundle);
+        et4 k = k();
+        Object[] objArr = 0;
+        Object[] objArr2 = 0;
+        if (k != null) {
+            wk0 wk0Var = (wk0) new hx8(k).g(wk0.class);
+            this.D0 = wk0Var;
+            zp7 zp7Var = wk0Var.x;
+            if (zp7Var == null) {
+                zp7Var = new zp7();
+                wk0Var.x = zp7Var;
+            }
+            zp7Var.d(this, new ul4((Object) this, (byte) (objArr2 == true ? 1 : 0)));
+            wk0 wk0Var2 = this.D0;
+            zp7 zp7Var2 = wk0Var2.y;
+            if (zp7Var2 == null) {
+                zp7Var2 = new zp7();
+                wk0Var2.y = zp7Var2;
+            }
+            zp7Var2.d(this, new vl4((Object) this, (byte) (objArr == true ? 1 : 0)));
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            this.E0 = Q(xl4.a());
+        } else {
+            Context n = n();
+            this.E0 = n != null ? n.getColor(R.color.biometric_error_color) : 0;
+        }
+        this.F0 = Q(android.R.attr.textColorSecondary);
     }
 }

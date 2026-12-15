@@ -1,38 +1,21 @@
 // default package
 
-import android.graphics.Canvas;
-import android.text.TextPaint;
-import android.view.View;
-import java.util.HashSet;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qt8 extends View implements bwb {
-    public TextPaint a;
-    public int b;
+public final class qt8 extends BitmapDrawable {
+    public int[] a;
+    public Drawable b;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        TextPaint textPaint = this.a;
-        canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, textPaint);
-        ss8.d().f(-am.M(10.0f), 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - am.M(1.5f), ss8.d().e());
-        canvas.drawText("+" + this.b, measuredWidth, (int) (measuredHeight - ((textPaint.ascent() + textPaint.descent()) / 2.0f)), textPaint);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(int i, PorterDuff.Mode mode) {
     }
 
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            this.a.setColor(jwb.x0(null, jwb.a7, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,48 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
+import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class d72 extends t7 {
-    public final /* synthetic */ byte C0;
-    public final /* synthetic */ nu7 D0;
+public final class d72 implements og9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ d72(FrameLayout frameLayout, Context context, s6 s6Var, ewb ewbVar, byte b) {
-        super(context, s6Var, 0, 0, false, ewbVar);
-        this.C0 = b;
-        this.D0 = (nu7) frameLayout;
+    public /* synthetic */ d72(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // t7, android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        byte b = this.C0;
-        nu7 nu7Var = this.D0;
-        switch (b) {
+    @Override // og9
+    public final void b(View view) {
+        switch (this.a) {
             case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) nu7Var).O.getText());
-                break;
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((kx4) nu7Var).E.getText());
                 break;
             default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(((zyb) nu7Var).h.getText());
+                ((j45) this.b).i++;
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d72(zyb zybVar, Context context, s6 s6Var) {
-        super(context, s6Var, 0);
-        this.C0 = (byte) 2;
-        this.D0 = zybVar;
+    @Override // og9
+    public final void c(View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                if ((view instanceof qg8) && (view.getTag() instanceof Integer)) {
+                    chatAttachAlertPhotoLayout.S.L((qg8) view, ((Integer) view.getTag()).intValue());
+                }
+                boolean z = ChatAttachAlertPhotoLayout.W1;
+                chatAttachAlertPhotoLayout.W0(view, chatAttachAlertPhotoLayout.s0());
+                break;
+            default:
+                ((j45) obj).i++;
+                break;
+        }
+    }
+
+    private final void a(View view) {
     }
 }

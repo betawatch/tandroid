@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class y30 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -32,68 +32,68 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
         Object obj = this.b;
         switch (b) {
             case 0:
-                zw9 zw9Var = (zw9) obj;
-                qqd.a.b(i == 0 ? m40.a : m40.b);
-                ((z30) zw9Var.c).g(1);
+                fy9 fy9Var = (fy9) obj;
+                isd.a.b(i == 0 ? m40.a : m40.b);
+                ((z30) fy9Var.c).g(1);
                 break;
             case 1:
-                am3 am3Var = (am3) obj;
+                nm3 nm3Var = (nm3) obj;
                 if (i != 0) {
-                    if (i == 1 && am3Var.f0 != null) {
+                    if (i == 1 && nm3Var.f0 != null) {
                         while (true) {
-                            zl3[] zl3VarArr = am3Var.f0;
-                            if (i2 >= zl3VarArr.length) {
+                            mm3[] mm3VarArr = nm3Var.f0;
+                            if (i2 >= mm3VarArr.length) {
                                 break;
                             } else {
-                                zl3 zl3Var = zl3VarArr[i2];
-                                if (zl3Var.s == 0 && zl3Var.getVisibility() == 0) {
-                                    xh3 n3 = am3.n3(am3Var.f0[i2]);
-                                    wl3 wl3Var = am3Var.f0[i2].a;
-                                    int i4 = wl3.D3;
-                                    wl3Var.J1(true, n3);
+                                mm3 mm3Var = mm3VarArr[i2];
+                                if (mm3Var.s == 0 && mm3Var.getVisibility() == 0) {
+                                    ji3 n3 = nm3.n3(nm3Var.f0[i2]);
+                                    jm3 jm3Var = nm3Var.f0[i2].a;
+                                    int i4 = jm3.D3;
+                                    jm3Var.J1(true, n3);
                                 }
                                 i2++;
                             }
                         }
                     }
                 } else {
-                    zk7 messagesStorage = am3Var.getMessagesStorage();
-                    messagesStorage.a.b(new qi7(messagesStorage, i3, b2));
+                    wl7 messagesStorage = nm3Var.getMessagesStorage();
+                    messagesStorage.a.b(new nj7(messagesStorage, i3, b2));
                     break;
                 }
                 break;
             case 2:
-                mn6 mn6Var = (mn6) obj;
+                ho6 ho6Var = (ho6) obj;
                 if (i != 0) {
-                    ProfileActivity.x3(mn6Var.h0.getParentActivity(), false);
+                    ProfileActivity.x3(ho6Var.h0.getParentActivity(), false);
                     break;
                 } else {
                     o21.a = !o21.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", o21.a).commit();
-                    m41.b0(mn6Var.h0).Q(R.raw.chats_infotip, 36, o21.a ? "Logs enabled." : "Logs disabled.").j();
+                    m41.b0(ho6Var.h0).Q(R.raw.chats_infotip, 36, o21.a ? "Logs enabled." : "Logs disabled.").j();
                     if (o21.a) {
-                        zr8.q(a.s, new StringBuilder("app start time = "));
+                        zs8.r(a.s, new StringBuilder("app start time = "));
                         try {
-                            lf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            zf4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             break;
                         } catch (Exception e) {
-                            lf4.g(e, true);
+                            zf4.g(e, true);
                             return;
                         }
                     }
                 }
                 break;
             case 3:
-                m88 m88Var = (m88) obj;
+                o98 o98Var = (o98) obj;
                 if (i != 0) {
                     if (i == 1) {
-                        m88Var.x = "female";
-                        m88Var.Z[4].setText(jh6.M0(2131747227, null));
+                        o98Var.x = "female";
+                        o98Var.Z[4].setText(fi6.M0(2131747211, null));
                         break;
                     }
                 } else {
-                    m88Var.x = "male";
-                    m88Var.Z[4].setText(jh6.M0(2131747166, null));
+                    o98Var.x = "male";
+                    o98Var.Z[4].setText(fi6.M0(2131747150, null));
                     break;
                 }
                 break;
@@ -101,29 +101,29 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
                 ((VoIPService) obj).lambda$toggleSpeakerphoneOrShowRouteSheet$90(dialogInterface, i);
                 break;
             default:
-                ao2 ao2Var = (ao2) obj;
-                o4d o4dVar = (o4d) ao2Var.e;
-                Activity activity = (Activity) ao2Var.c;
+                mo2 mo2Var = (mo2) obj;
+                h6d h6dVar = (h6d) mo2Var.e;
+                Activity activity = (Activity) mo2Var.c;
                 try {
                     if (i != 0) {
                         if (i != 1) {
                             if (i != 2) {
                                 if (i == 3) {
-                                    o4dVar.b(null, null, false);
+                                    h6dVar.b(null, null, false);
                                     break;
                                 }
                             } else {
-                                o4dVar.a();
+                                h6dVar.a();
                                 break;
                             }
                         } else {
-                            ao2Var.C();
+                            mo2Var.C();
                             break;
                         }
                     } else {
                         try {
                             Intent intent = new Intent("android.media.action.IMAGE_CAPTURE");
-                            File r0 = am.r0(null, false);
+                            File r0 = bm.r0(null, false);
                             if (r0 != null) {
                                 if (Build.VERSION.SDK_INT >= 24) {
                                     a.d();
@@ -133,17 +133,17 @@ public final /* synthetic */ class y30 implements DialogInterface.OnClickListene
                                 } else {
                                     intent.putExtra("output", Uri.fromFile(r0));
                                 }
-                                ao2Var.b = r0.getAbsolutePath();
+                                mo2Var.b = r0.getAbsolutePath();
                             }
                             activity.startActivityForResult(intent, 10);
                             break;
                         } catch (Exception e2) {
-                            lf4.g(e2, true);
+                            zf4.g(e2, true);
                             return;
                         }
                     }
                 } catch (Exception e3) {
-                    lf4.g(e3, true);
+                    zf4.g(e3, true);
                 }
                 break;
         }

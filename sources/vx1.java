@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vx1 implements xkc {
+public final /* synthetic */ class vx1 implements qmc {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ Object b;
     public final /* synthetic */ boolean c;
@@ -17,10 +17,10 @@ public final /* synthetic */ class vx1 implements xkc {
     public final /* synthetic */ Object i;
     public final /* synthetic */ Object j;
 
-    public /* synthetic */ vx1(xz1 xz1Var, Object obj, vt6 vt6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
+    public /* synthetic */ vx1(xz1 xz1Var, Object obj, qu6 qu6Var, boolean z, int i, int i2, boolean z2, String str, Object obj2) {
         this.h = xz1Var;
         this.b = obj;
-        this.i = vt6Var;
+        this.i = qu6Var;
         this.c = z;
         this.d = i;
         this.e = i2;
@@ -29,7 +29,7 @@ public final /* synthetic */ class vx1 implements xkc {
         this.j = obj2;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         Object obj2 = this.i;
@@ -37,8 +37,8 @@ public final /* synthetic */ class vx1 implements xkc {
         switch (b) {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj3;
-                int i = ChatActivityEnterView.W7;
-                ax1 ax1Var = new ax1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (y97) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
+                int i = ChatActivityEnterView.U7;
+                ax1 ax1Var = new ax1(chatActivityEnterView, (TLRPC.Document) obj2, this.g, (ta7) this.j, this.c, this.d, this.e, this.b, (Long) obj, this.f);
                 if (!chatActivityEnterView.f2(ax1Var)) {
                     ax1Var.run();
                     break;
@@ -46,7 +46,7 @@ public final /* synthetic */ class vx1 implements xkc {
                 break;
             default:
                 xz1 xz1Var = (xz1) obj3;
-                ax1 ax1Var2 = new ax1(xz1Var, this.b, (vt6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
+                ax1 ax1Var2 = new ax1(xz1Var, this.b, (qu6) obj2, this.c, this.d, this.e, this.f, (Long) obj, this.g, this.j);
                 if (!xz1Var.a.f2(ax1Var2)) {
                     ax1Var2.run();
                     break;
@@ -55,11 +55,11 @@ public final /* synthetic */ class vx1 implements xkc {
         }
     }
 
-    public /* synthetic */ vx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, y97 y97Var, boolean z, int i, int i2, Object obj, boolean z2) {
+    public /* synthetic */ vx1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, ta7 ta7Var, boolean z, int i, int i2, Object obj, boolean z2) {
         this.h = chatActivityEnterView;
         this.i = document;
         this.g = str;
-        this.j = y97Var;
+        this.j = ta7Var;
         this.c = z;
         this.d = i;
         this.e = i2;

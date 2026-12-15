@@ -5,15 +5,15 @@ import android.content.Context;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class jy1 extends i02 {
     public final /* synthetic */ ChatActivityEnterView A0;
     public final /* synthetic */ byte z0 = 0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy1(ChatActivityEnterView chatActivityEnterView, Context context, ewb ewbVar) {
-        super(R.drawable.input_done, ewbVar, context, true);
+    public jy1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar) {
+        super(R.drawable.input_done, rxbVar, context, true);
         this.A0 = chatActivityEnterView;
     }
 
@@ -43,8 +43,8 @@ public final class jy1 extends i02 {
     public final boolean f() {
         switch (this.z0) {
             case 0:
-                dc7 dc7Var = this.A0.M0;
-                if ((dc7Var == null || dc7Var.u0) && this.w <= 0) {
+                yc7 yc7Var = this.A0.M0;
+                if ((yc7Var == null || yc7Var.u0) && this.w <= 0) {
                 }
                 break;
         }
@@ -66,7 +66,7 @@ public final class jy1 extends i02 {
         switch (this.z0) {
             case 0:
                 super.setAlpha(f);
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 this.A0.p2();
                 break;
             default:
@@ -76,8 +76,8 @@ public final class jy1 extends i02 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, ewb ewbVar) {
-        super(i, ewbVar, activity, true);
+    public jy1(ChatActivityEnterView chatActivityEnterView, Activity activity, int i, rxb rxbVar) {
+        super(i, rxbVar, activity, true);
         this.A0 = chatActivityEnterView;
     }
 }

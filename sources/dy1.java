@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class dy1 extends ImageView {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final class dy1 extends ImageView {
                 ChatActivityEnterView chatActivityEnterView = this.b;
                 if (chatActivityEnterView.y1 < 1.0f) {
                     long uptimeMillis = SystemClock.uptimeMillis();
-                    long j = chatActivityEnterView.A7;
+                    long j = chatActivityEnterView.y7;
                     if (uptimeMillis >= j) {
                         if (chatActivityEnterView.y1 <= 0.0f) {
                             super.draw(canvas);

@@ -1,111 +1,90 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Color;
-import android.graphics.Matrix;
-import android.graphics.RectF;
-import org.telegram.messenger.Utilities;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class b4d {
-    public float f;
-    public float g;
-    public Bitmap h;
-    public boolean i;
-    public int j;
-    public Bitmap k;
-    public int l;
-    public float m;
-    public int a = ru7.d4;
-    public final RectF b = new RectF();
-    public final Matrix c = new Matrix();
-    public final Matrix d = new Matrix();
-    public float e = 1.0f;
-    public final j4d n = new j4d((byte) 1);
-    public final k4d o = new k4d();
-    public final j4d p = new j4d((byte) 0);
-    public final sxa q = new sxa((byte) 7);
+public final /* synthetic */ class b4d implements lmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j4d b;
+    public final /* synthetic */ c c;
+    public final /* synthetic */ long d;
 
-    public final Bitmap a() {
-        Bitmap bitmap = this.h;
-        float f = this.m;
-        j4d j4dVar = this.p;
-        klc klcVar = j4dVar.a;
-        int round = Math.round(65535.0f * f);
-        if (j4dVar.c == null || klcVar.c(bitmap) || round != j4dVar.b) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            Bitmap bitmap2 = j4dVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != width || j4dVar.c.getHeight() != height) {
-                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                j4dVar.c = createBitmap;
-                createBitmap.setHasAlpha(false);
-            }
-            Utilities.applyMultiply(bitmap, j4dVar.c, f);
-            klcVar.f(bitmap);
-            j4dVar.b = round;
-        }
-        return j4dVar.c;
+    public /* synthetic */ b4d(j4d j4dVar, c cVar, long j, byte b) {
+        this.a = b;
+        this.b = j4dVar;
+        this.c = cVar;
+        this.d = j;
     }
 
-    public final int b() {
-        int i = this.j;
-        float f = this.m;
-        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
-    }
-
-    public final Bitmap c() {
-        Bitmap bitmap = this.k;
-        sxa sxaVar = this.q;
-        klc klcVar = (klc) sxaVar.c;
-        if (((Bitmap) sxaVar.b) == null || klcVar.c(bitmap)) {
-            int width = bitmap.getWidth();
-            int height = bitmap.getHeight();
-            Bitmap bitmap2 = (Bitmap) sxaVar.b;
-            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) sxaVar.b).getHeight() != height) {
-                sxaVar.b = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
-            }
-            Utilities.applyAlphaInvert(bitmap, (Bitmap) sxaVar.b, ru7.d4);
-            klcVar.f(bitmap);
+    @Override // lmc
+    public final void a(Object obj, Object obj2, Object obj3) {
+        byte b = this.a;
+        final j4d j4dVar = this.b;
+        switch (b) {
+            case 0:
+                final qmc qmcVar = (qmc) obj3;
+                final byte b2 = 0;
+                this.c.r0(j4dVar.f, j4dVar.h, this.d, (String) obj, ((Boolean) obj2).booleanValue() ? j4dVar.o0() : null, null, j4dVar.n, new qmc() { // from class: d4d
+                    @Override // qmc
+                    public final void a(Object obj4) {
+                        byte b3 = b2;
+                        byte b4 = 4;
+                        qmc qmcVar2 = qmcVar;
+                        j4d j4dVar2 = j4dVar;
+                        String str = (String) obj4;
+                        j4dVar2.getClass();
+                        switch (b3) {
+                            case 0:
+                                qmcVar2.a(str);
+                                if (!c.N(str) && str == null) {
+                                    j4dVar2.fragmentView.postDelayed(new x3d(j4dVar2, b4), 220L);
+                                    break;
+                                }
+                                break;
+                            default:
+                                qmcVar2.a(str);
+                                if (!c.N(str) && str == null) {
+                                    j4dVar2.fragmentView.postDelayed(new x3d(j4dVar2, b4), 220L);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }, new a4d(j4dVar, (byte) 2));
+                break;
+            default:
+                String str = (String) obj;
+                final qmc qmcVar2 = (qmc) obj3;
+                final byte b3 = 1;
+                this.c.r0(j4dVar.f, j4dVar.h, this.d, str, ((Boolean) obj2).booleanValue() ? j4dVar.o0() : null, null, j4dVar.n, new qmc() { // from class: d4d
+                    @Override // qmc
+                    public final void a(Object obj4) {
+                        byte b32 = b3;
+                        byte b4 = 4;
+                        qmc qmcVar22 = qmcVar2;
+                        j4d j4dVar2 = j4dVar;
+                        String str2 = (String) obj4;
+                        j4dVar2.getClass();
+                        switch (b32) {
+                            case 0:
+                                qmcVar22.a(str2);
+                                if (!c.N(str2) && str2 == null) {
+                                    j4dVar2.fragmentView.postDelayed(new x3d(j4dVar2, b4), 220L);
+                                    break;
+                                }
+                                break;
+                            default:
+                                qmcVar22.a(str2);
+                                if (!c.N(str2) && str2 == null) {
+                                    j4dVar2.fragmentView.postDelayed(new x3d(j4dVar2, b4), 220L);
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                }, new a4d(j4dVar, (byte) 3));
+                break;
         }
-        return (Bitmap) sxaVar.b;
-    }
-
-    public final Bitmap d() {
-        Bitmap bitmap = this.h;
-        int i = this.l;
-        j4d j4dVar = this.n;
-        klc klcVar = j4dVar.a;
-        if (j4dVar.c == null || klcVar.c(bitmap) || i != j4dVar.b) {
-            Bitmap bitmap2 = j4dVar.c;
-            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || j4dVar.c.getHeight() != bitmap.getHeight()) {
-                j4dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-            }
-            Utilities.applySoftLight(bitmap, j4dVar.c, i);
-            klcVar.f(bitmap);
-            j4dVar.b = i;
-        }
-        return j4dVar.c;
-    }
-
-    public final int e() {
-        int i = this.j;
-        int i2 = this.l;
-        k4d k4dVar = this.o;
-        if (!k4dVar.f || i != k4dVar.c || i2 != k4dVar.d) {
-            if (k4dVar.a == null) {
-                Bitmap.Config config = Bitmap.Config.ARGB_8888;
-                k4dVar.a = Bitmap.createBitmap(1, 1, config);
-                k4dVar.b = Bitmap.createBitmap(1, 1, config);
-            }
-            k4dVar.a.setPixel(0, 0, i);
-            Utilities.applySoftLight(k4dVar.a, k4dVar.b, i2);
-            k4dVar.e = k4dVar.b.getPixel(0, 0) | (-16777216);
-            k4dVar.c = i;
-            k4dVar.d = i2;
-            k4dVar.f = true;
-        }
-        return k4dVar.e;
     }
 }

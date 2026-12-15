@@ -1,88 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class qx5 implements r36 {
+    public static final qx5 a = new qx5();
+    public static final iv8 b = new iv8("kotlin.Int", hv8.d);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qx5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m03 b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ qx5(m03 m03Var, String str, byte b) {
-        this.a = b;
-        this.b = m03Var;
-        this.c = str;
+    @Override // r36
+    public final void b(k40 k40Var, Object obj) {
+        k40Var.d(((Number) obj).intValue());
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r5v0 */
-    /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r5v2 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = 1;
-        switch (this.a) {
-            case 0:
-                Utilities.g.b(new qx5(this.b, this.c, b));
-                break;
-            default:
-                m03 m03Var = this.b;
-                String str = this.c;
-                rx5 rx5Var = (rx5) m03Var.c;
-                String lowerCase = str.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    ?? r5 = 0;
-                    String S0 = jh6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList arrayList2 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < rx5Var.n.w.size()) {
-                        mx2 mx2Var = (mx2) rx5Var.n.w.get(i2);
-                        String lowerCase2 = px2.m(r5, mx2Var.i, mx2Var.j).toLowerCase();
-                        String S02 = jh6.D0().S0(lowerCase2, true, r5);
-                        if (lowerCase2.equals(S02)) {
-                            S02 = null;
-                        }
-                        int i3 = r5;
-                        int i4 = i3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str2 = strArr[i3];
-                                if (lowerCase2.startsWith(str2) || gp9.t(" ", str2, lowerCase2) || (S02 != null && (S02.startsWith(str2) || gp9.t(" ", str2, S02)))) {
-                                    i4 = 1;
-                                }
-                                if (i4 != 0) {
-                                    arrayList2.add(am.s0(mx2Var.i, mx2Var.j, str2));
-                                    arrayList.add(mx2Var);
-                                } else {
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r5 = 0;
-                    }
-                    am.f3(new qi4(rx5Var, arrayList, arrayList2, (byte) 26));
-                    break;
-                } else {
-                    ArrayList arrayList3 = new ArrayList();
-                    ArrayList arrayList4 = new ArrayList();
-                    rx5Var.getClass();
-                    am.f3(new qi4(rx5Var, arrayList3, arrayList4, (byte) 26));
-                    break;
-                }
-                break;
-        }
+    @Override // r36
+    public final Object c(ovf ovfVar) {
+        return Integer.valueOf(ovfVar.c());
+    }
+
+    @Override // r36
+    public final lha d() {
+        return b;
     }
 }

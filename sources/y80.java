@@ -1,27 +1,26 @@
 // default package
 
-import android.os.Build;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class y80 implements fy7 {
-    public static final y80 a = new y80();
-    public static final be4 b = be4.c("packageName");
-    public static final be4 c = be4.c("versionName");
-    public static final be4 d = be4.c("appBuildVersion");
-    public static final be4 e = be4.c("deviceManufacturer");
-    public static final be4 f = be4.c("currentProcessDetails");
-    public static final be4 g = be4.c("appProcessDetails");
+public final class y80 {
+    public short a;
+    public short b;
+    public float c;
+    public long d;
+    public long e;
+    public long f;
+    public float g;
+    public int h;
 
-    @Override // v54
-    public final void a(Object obj, Object obj2) {
-        rk rkVar = (rk) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, rkVar.a);
-        gy7Var.a(c, rkVar.b);
-        gy7Var.a(d, rkVar.c);
-        gy7Var.a(e, Build.MANUFACTURER);
-        gy7Var.a(f, rkVar.d);
-        gy7Var.a(g, rkVar.e);
+    public final float a(long j) {
+        if (j < this.d) {
+            return 0.0f;
+        }
+        long j2 = this.f;
+        if (j2 < 0 || j < j2) {
+            return ke6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+        }
+        float f = this.g;
+        return (ke6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

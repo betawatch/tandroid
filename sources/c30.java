@@ -8,20 +8,20 @@ import android.widget.ImageView;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class c30 extends ro {
+public final class c30 extends so {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(z3d z3dVar) {
+    public c30(s5d s5dVar) {
         super("progress", (byte) 0);
         this.b = (byte) 5;
-        this.c = z3dVar;
+        this.c = s5dVar;
     }
 
-    @Override // ro
+    @Override // so
     public final void c(Object obj, float f) {
         byte b = this.b;
         Object obj2 = this.c;
@@ -30,70 +30,70 @@ public final class c30 extends ro {
                 a aVar = (a) obj;
                 p30 p30Var = (p30) obj2;
                 p30Var.G2 = f;
-                kua titleTextView = aVar.getTitleTextView();
+                sva titleTextView = aVar.getTitleTextView();
                 ImageView backButton = aVar.getBackButton();
                 float f2 = 1.0f - f;
-                titleTextView.setTranslationX(am.M(-52.0f) * f2);
-                backButton.setTranslationX(am.M(-52.0f) * f2);
+                titleTextView.setTranslationX(bm.M(-52.0f) * f2);
+                backButton.setTranslationX(bm.M(-52.0f) * f2);
                 t7 t7Var = p30Var.a2;
                 if (t7Var != null && t7Var.getSearchContainer() != null) {
                     t7Var.getSearchContainer().setClipChildren(false);
                     t7Var.getSearchContainer().setClipToPadding(false);
-                    t7Var.getSearchContainer().setPadding(0, 0, am.M(am.R1() ? 74.0f : 66.0f), 0);
-                    t7Var.getSearchContainer().setTranslationX((am.M(-52.0f) * f2) + am.M(am.R1() ? 74.0f : 66.0f));
+                    t7Var.getSearchContainer().setPadding(0, 0, bm.M(bm.R1() ? 74.0f : 66.0f), 0);
+                    t7Var.getSearchContainer().setTranslationX((bm.M(-52.0f) * f2) + bm.M(bm.R1() ? 74.0f : 66.0f));
                     if (t7Var.getSearchClearButton() != null) {
-                        t7Var.getSearchClearButton().setTranslationX(am.M(52.0f) * f2);
+                        t7Var.getSearchClearButton().setTranslationX(bm.M(52.0f) * f2);
                     }
                 }
-                backButton.setScaleX(am.U1(0.6f, 1.0f, f));
-                backButton.setScaleY(am.U1(0.6f, 1.0f, f));
-                backButton.setAlpha(am.U1(0.0f, 1.0f, f));
+                backButton.setScaleX(bm.U1(0.6f, 1.0f, f));
+                backButton.setScaleY(bm.U1(0.6f, 1.0f, f));
+                backButton.setAlpha(bm.U1(0.0f, 1.0f, f));
                 p30Var.b.invalidate();
                 break;
             case 1:
-                hw1.Rd = f;
-                hw1 hw1Var = (hw1) obj2;
-                ColorMatrix colorMatrix = hw1Var.j7;
+                gw1.Qd = f;
+                gw1 gw1Var = (gw1) obj2;
+                ColorMatrix colorMatrix = gw1Var.j7;
                 colorMatrix.setSaturation(f);
-                hw1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                gw1Var.i7.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
                 break;
             case 2:
-                zy2 zy2Var = (zy2) obj2;
-                zy2Var.i0 = f;
-                zy2Var.invalidate();
+                mz2 mz2Var = (mz2) obj2;
+                mz2Var.i0 = f;
+                mz2Var.invalidate();
                 break;
             case 3:
-                rj4 rj4Var = (rj4) obj2;
-                rj4Var.y0 = f;
-                int i = rj4Var.W;
-                ewb ewbVar = rj4Var.a;
-                rj4Var.V.setColor(vo2.f(f, jwb.w0(i, ewbVar), jwb.w0(rj4Var.e0, ewbVar)));
-                bv bvVar = rj4Var.G;
-                bvVar.m1();
-                bvVar.invalidate();
-                ((rj4) obj).invalidate();
+                dk4 dk4Var = (dk4) obj2;
+                dk4Var.y0 = f;
+                int i = dk4Var.W;
+                rxb rxbVar = dk4Var.a;
+                dk4Var.V.setColor(hp2.f(f, vxb.u0(i, rxbVar), vxb.u0(dk4Var.e0, rxbVar)));
+                cv cvVar = dk4Var.G;
+                cvVar.m1();
+                cvVar.invalidate();
+                ((dk4) obj).invalidate();
                 break;
             case 4:
                 ((View) obj).setAlpha(f);
-                wf8 wf8Var = ((PhotoViewer) obj2).D1;
-                if (wf8Var != null) {
-                    wf8Var.setVideoThumbFlashAlpha(f);
+                xg8 xg8Var = ((PhotoViewer) obj2).D1;
+                if (xg8Var != null) {
+                    xg8Var.setVideoThumbFlashAlpha(f);
                     break;
                 }
                 break;
             case 5:
-                z3d z3dVar = (z3d) obj2;
-                z3dVar.y = f;
-                z3dVar.invalidate();
+                s5d s5dVar = (s5d) obj2;
+                s5dVar.E = f;
+                s5dVar.invalidate();
                 break;
             default:
-                ocd ocdVar = (ocd) obj2;
-                ocdVar.F = f;
-                ncd ncdVar = ocdVar.M;
-                if (ncdVar != null) {
-                    ncdVar.b(f);
+                hed hedVar = (hed) obj2;
+                hedVar.F = f;
+                ged gedVar = hedVar.M;
+                if (gedVar != null) {
+                    gedVar.b(f);
                 }
-                ocdVar.invalidate();
+                hedVar.invalidate();
                 break;
         }
     }
@@ -106,17 +106,17 @@ public final class c30 extends ro {
             case 0:
                 return Float.valueOf(((p30) obj2).G2);
             case 1:
-                return Float.valueOf(hw1.Rd);
+                return Float.valueOf(gw1.Qd);
             case 2:
-                return Float.valueOf(((zy2) obj2).i0);
+                return Float.valueOf(((mz2) obj2).i0);
             case 3:
-                return Float.valueOf(((rj4) obj2).y0);
+                return Float.valueOf(((dk4) obj2).y0);
             case 4:
                 return Float.valueOf(((View) obj).getAlpha());
             case 5:
-                return Float.valueOf(((z3d) obj2).y);
+                return Float.valueOf(((s5d) obj2).E);
             default:
-                return Float.valueOf(((ocd) obj2).F);
+                return Float.valueOf(((hed) obj2).F);
         }
     }
 
@@ -128,10 +128,10 @@ public final class c30 extends ro {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(ocd ocdVar) {
+    public c30(hed hedVar) {
         super("clipProgress", (byte) 0);
         this.b = (byte) 6;
-        this.c = ocdVar;
+        this.c = hedVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -142,10 +142,10 @@ public final class c30 extends ro {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c30(hw1 hw1Var) {
+    public c30(gw1 gw1Var) {
         super("", (byte) 0);
         this.b = (byte) 1;
-        this.c = hw1Var;
+        this.c = gw1Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

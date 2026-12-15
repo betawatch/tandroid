@@ -1,85 +1,156 @@
 // default package
 
-import android.media.MediaRoute2Info;
-import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
+import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.support.v4.media.MediaMetadataCompat;
 import android.text.TextUtils;
 import android.util.Log;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Arrays;
+import java.util.MissingFormatArgumentException;
+import org.json.JSONArray;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qz6 extends MediaRouter2$TransferCallback {
-    public final /* synthetic */ rz6 a;
+public final class qz6 {
+    public final Bundle a;
 
-    public qz6(rz6 rz6Var) {
-        this.a = rz6Var;
+    public qz6(MediaMetadataCompat mediaMetadataCompat) {
+        Bundle bundle = new Bundle(mediaMetadataCompat.a);
+        this.a = bundle;
+        s37.D(bundle);
     }
 
-    public final void onStop(MediaRouter2.RoutingController routingController) {
-        rz6 rz6Var = this.a;
-        h17 h17Var = (h17) rz6Var.w.remove(routingController);
-        if (h17Var == null) {
-            Log.w("MR2Provider", "onStop: No matching routeController found. routingController=" + routingController);
-            return;
+    public static boolean f(Bundle bundle) {
+        return "1".equals(bundle.getString("gcm.n.e")) || "1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")));
+    }
+
+    public static String k(String str) {
+        return str.startsWith("gcm.n.") ? str.substring(6) : str;
+    }
+
+    public final boolean a(String str) {
+        String e = e(str);
+        return "1".equals(e) || Boolean.parseBoolean(e);
+    }
+
+    public final Integer b(String str) {
+        String e = e(str);
+        if (TextUtils.isEmpty(e)) {
+            return null;
         }
-        e55 e55Var = (e55) rz6Var.s.b;
-        if (h17Var != e55Var.e) {
-            int i = e55.F;
-            return;
-        }
-        p17 c = e55Var.c();
-        if (e55Var.e() != c) {
-            e55Var.j(c, 2);
+        try {
+            return Integer.valueOf(Integer.parseInt(e));
+        } catch (NumberFormatException unused) {
+            Log.w("NotificationParams", "Couldn't parse value of " + k(str) + "(" + e + ") into an int");
+            return null;
         }
     }
 
-    public final void onTransfer(MediaRouter2.RoutingController routingController, MediaRouter2.RoutingController routingController2) {
-        p17 p17Var;
-        rz6 rz6Var = this.a;
-        rz6Var.w.remove(routingController);
-        if (routingController2 == rz6Var.r.getSystemController()) {
-            e55 e55Var = (e55) rz6Var.s.b;
-            p17 c = e55Var.c();
-            if (e55Var.e() != c) {
-                e55Var.j(c, 3);
-                return;
-            }
-            return;
+    public final JSONArray c(String str) {
+        String e = e(str);
+        if (TextUtils.isEmpty(e)) {
+            return null;
         }
-        List<MediaRoute2Info> selectedRoutes = routingController2.getSelectedRoutes();
-        if (selectedRoutes.isEmpty()) {
-            Log.w("MR2Provider", "Selected routes are empty. This shouldn't happen.");
-            return;
+        try {
+            return new JSONArray(e);
+        } catch (JSONException unused) {
+            Log.w("NotificationParams", "Malformed JSON for key " + k(str) + ": " + e + ", falling back to default");
+            return null;
         }
-        int i = 0;
-        String id = ih6.f(selectedRoutes.get(0)).getId();
-        rz6Var.w.put(routingController2, new nz6(rz6Var, routingController2, id));
-        e55 e55Var2 = (e55) rz6Var.s.b;
-        ArrayList arrayList = e55Var2.j;
-        int size = arrayList.size();
-        while (true) {
-            if (i >= size) {
-                p17Var = null;
-                break;
-            }
-            Object obj = arrayList.get(i);
-            i++;
-            p17Var = (p17) obj;
-            if (p17Var.c() == e55Var2.r && TextUtils.equals(id, p17Var.b)) {
-                break;
-            }
+    }
+
+    public final String d(Resources resources, String str, String str2) {
+        String[] strArr;
+        String e = e(str2);
+        if (!TextUtils.isEmpty(e)) {
+            return e;
         }
-        if (p17Var == null) {
-            Log.w("GlobalMediaRouter", "onSelectRoute: The target RouteInfo is not found for descriptorId=" + id);
+        String e2 = e(str2.concat("_loc_key"));
+        if (TextUtils.isEmpty(e2)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(e2, "string", str);
+        if (identifier == 0) {
+            Log.w("NotificationParams", k(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
+            return null;
+        }
+        JSONArray c = c(str2.concat("_loc_args"));
+        if (c == null) {
+            strArr = null;
         } else {
-            e55Var2.j(p17Var, 3);
+            int length = c.length();
+            strArr = new String[length];
+            for (int i = 0; i < length; i++) {
+                strArr[i] = c.optString(i);
+            }
         }
-        rz6Var.r(routingController2);
+        if (strArr == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, strArr);
+        } catch (MissingFormatArgumentException e3) {
+            Log.w("NotificationParams", "Missing format argument for " + k(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
+            return null;
+        }
     }
 
-    public final void onTransferFailure(MediaRoute2Info mediaRoute2Info) {
-        Log.w("MR2Provider", "Transfer failed. requestedRoute=" + mediaRoute2Info);
+    public final String e(String str) {
+        Bundle bundle = this.a;
+        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
+            String replace = !str.startsWith("gcm.n.") ? str : str.replace("gcm.n.", "gcm.notification.");
+            if (bundle.containsKey(replace)) {
+                str = replace;
+            }
+        }
+        return bundle.getString(str);
+    }
+
+    public final Bundle g() {
+        Bundle bundle = this.a;
+        Bundle bundle2 = new Bundle(bundle);
+        for (String str : bundle.keySet()) {
+            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
+                bundle2.remove(str);
+            }
+        }
+        return bundle2;
+    }
+
+    public final void h(String str, Bitmap bitmap) {
+        pt ptVar = MediaMetadataCompat.d;
+        if (!ptVar.containsKey(str) || ((Integer) ptVar.get(str)).intValue() == 2) {
+            this.a.putParcelable(str, bitmap);
+        } else {
+            ei6.j(go4.x("The ", str, " key cannot be used to put a Bitmap"));
+        }
+    }
+
+    public final void i(long j) {
+        pt ptVar = MediaMetadataCompat.d;
+        if (!ptVar.containsKey("android.media.metadata.DURATION") || ((Integer) ptVar.get("android.media.metadata.DURATION")).intValue() == 0) {
+            this.a.putLong("android.media.metadata.DURATION", j);
+        } else {
+            ei6.j("The android.media.metadata.DURATION key cannot be used to put a long");
+        }
+    }
+
+    public final void j(String str, String str2) {
+        pt ptVar = MediaMetadataCompat.d;
+        if (!ptVar.containsKey(str) || ((Integer) ptVar.get(str)).intValue() == 1) {
+            this.a.putCharSequence(str, str2);
+        } else {
+            ei6.j(go4.x("The ", str, " key cannot be used to put a String"));
+        }
+    }
+
+    public qz6() {
+        this.a = new Bundle();
+    }
+
+    public qz6(Bundle bundle) {
+        this.a = new Bundle(bundle);
     }
 }

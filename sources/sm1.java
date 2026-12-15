@@ -1,54 +1,89 @@
 // default package
 
-import android.content.DialogInterface;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sm1 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class sm1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw1 b;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ sm1(hw1 hw1Var, byte b) {
-        this.a = b;
-        this.b = hw1Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ sm1(gw1 gw1Var, int i) {
+        this.a = (byte) 4;
+        this.b = gw1Var;
+        this.c = i;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        yd2 yd2Var;
+        xa7 messageObject;
         byte b = this.a;
-        hw1 hw1Var = this.b;
+        boolean z = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                qs1 qs1Var = hw1Var.m2;
-                if (qs1Var != null) {
-                    qs1Var.c(false);
-                    break;
+                gw1Var.e = gw1Var.getMessagesController().M0(Long.valueOf(gw1Var.e.id));
+                if (gw1Var.V7()) {
+                    TLRPC.Chat chat = gw1Var.e;
+                    if (chat.in_news || !bf2.r0(chat)) {
+                        gw1Var.xb = false;
+                        if (z && !gw1Var.e.in_news) {
+                            gw1Var.O4(true, false, true);
+                            break;
+                        } else {
+                            gw1Var.Xb(gw1Var.e.in_news ? 2131752490 : 2131752492);
+                            if (z && gw1Var.e.in_news) {
+                                on1 on1Var = gw1Var.Cb;
+                                if (gw1Var.V7() && !gw1Var.isFinishing()) {
+                                    gw1Var.yb = true;
+                                    bm.r(on1Var);
+                                    bm.g3(on1Var, 3000L);
+                                }
+                            }
+                        }
+                    }
                 }
+                gw1Var.Oc(gw1Var.yb);
                 break;
             case 1:
-                hw1Var.E9();
+                gw1Var.presentFragment(new PremiumPreviewFragment(0, z ? "upload_speed" : "download_speed"));
                 break;
             case 2:
-                hw1Var.z6(false, true, 0.0f);
+                gw1Var.getNotificationsController().G(gw1Var.l6, 0L, !z);
+                gw1Var.Oc(false);
+                gw1Var.Xb(z ? 2131752304 : 2131752382);
                 break;
             case 3:
-                hw1Var.z6(false, true, 0.0f);
+                gw1Var.getMessagesController().b(!z ? 1 : 0, 0, gw1Var.l6);
+                gw1Var.Xb(z ? 2131752234 : 2131752427);
                 break;
             case 4:
-                hw1Var.z6(false, true, 0.0f);
-                break;
-            case 5:
-                hw1Var.z6(false, true, 0.0f);
-                break;
-            case 6:
-                hw1Var.z6(false, true, 0.0f);
-                break;
-            case 7:
-                hw1Var.Ic = null;
+                es1 es1Var = gw1Var.A0;
+                if (es1Var != null) {
+                    int childCount = es1Var.getChildCount();
+                    for (int i = 0; i < childCount; i++) {
+                        View childAt = gw1Var.A0.getChildAt(i);
+                        if ((childAt instanceof yd2) && (messageObject = (yd2Var = (yd2) childAt).getMessageObject()) != null && messageObject.T(gw1Var.V3)) {
+                            yd2Var.N3(z ? 1 : 0, true, true);
+                        }
+                    }
+                }
+                gw1Var.V3 = null;
                 break;
             default:
-                hw1Var.z6(false, true, 0.0f);
+                gw1Var.hd(0, z);
                 break;
         }
+    }
+
+    public /* synthetic */ sm1(gw1 gw1Var, boolean z, byte b) {
+        this.a = b;
+        this.b = gw1Var;
+        this.c = z;
     }
 }

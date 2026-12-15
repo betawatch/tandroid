@@ -1,30 +1,38 @@
 // default package
 
-import java.util.function.LongSupplier;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class iu2 extends zt2 {
-    public long d;
-    public long e;
-    public long f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class iu2 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ConferenceCall b;
+    public final /* synthetic */ long c;
 
-    public final ju2 u(nu2 nu2Var) {
-        long j = this.d;
-        r(j >= this.e && j <= this.f, Long.valueOf(j));
-        final long j2 = this.d;
-        ju2 ju2Var = new ju2(s(), new LongSupplier() { // from class: hu2
-            @Override // java.util.function.LongSupplier
-            public final long getAsLong() {
-                return j2;
-            }
-        }, this.e, this.f, this.a);
-        q(nu2Var, ju2Var);
-        return ju2Var;
+    public /* synthetic */ iu2(ConferenceCall conferenceCall, long j, byte b) {
+        this.a = b;
+        this.b = conferenceCall;
+        this.c = j;
     }
 
-    public final void v() {
-        this.e = 0L;
-        this.f = Long.MAX_VALUE;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        ConferenceCall conferenceCall = this.b;
+        switch (b) {
+            case 0:
+                conferenceCall.lambda$updateParticipants$11(j, tLObject, tL_error);
+                break;
+            case 1:
+                conferenceCall.lambda$pull_outbound$6(j, tLObject, tL_error);
+                break;
+            default:
+                conferenceCall.lambda$kick$13(j, tLObject, tL_error);
+                break;
+        }
     }
 }

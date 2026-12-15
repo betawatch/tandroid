@@ -1,21 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gje implements fy7 {
-    public static final gje a = new gje();
-    public static final be4 b = new be4("imageFormat", j10.n(gwb.q(ayd.class, new swd(1))));
-    public static final be4 c = new be4("originalImageSize", j10.n(gwb.q(ayd.class, new swd(2))));
-    public static final be4 d = new be4("compressedImageSize", j10.n(gwb.q(ayd.class, new swd(3))));
-    public static final be4 e = new be4("isOdmlImage", j10.n(gwb.q(ayd.class, new swd(4))));
+public enum gje {
+    b(Void.class),
+    c(Integer.class),
+    d(Long.class),
+    e(Float.class),
+    f(Double.class),
+    h(Boolean.class),
+    n(String.class),
+    r(gae.class),
+    s(Integer.class),
+    w(Object.class);
 
-    @Override // v54
-    public final void a(Object obj, Object obj2) {
-        g4f g4fVar = (g4f) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, g4fVar.a);
-        gy7Var.a(c, g4fVar.b);
-        gy7Var.a(d, null);
-        gy7Var.a(e, null);
+    public final Class a;
+
+    static {
+        gae gaeVar = gae.c;
+    }
+
+    gje(Class cls) {
+        this.a = cls;
     }
 }

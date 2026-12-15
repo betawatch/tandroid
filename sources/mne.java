@@ -1,47 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mne extends doe {
-    public final int d;
-    public final int e;
+public final class mne implements cz7 {
+    public static final mne a = new mne();
 
-    public mne(byte[] bArr, int i, int i2) {
-        super(bArr);
-        doe.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)));
     }
 
-    @Override // doe
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(gp9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(j10.h(i, i2, "Index > length: ", ", "));
-    }
-
-    @Override // doe
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // doe
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // doe
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // doe
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+        throw null;
     }
 }

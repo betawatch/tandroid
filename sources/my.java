@@ -1,27 +1,44 @@
 // default package
 
-import android.os.HandlerThread;
+import android.media.MediaCodec;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Message;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class my implements vnb {
+public final /* synthetic */ class my implements MediaCodec.OnFrameRenderedListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ qt6 b;
 
-    public /* synthetic */ my(int i, byte b) {
+    public /* synthetic */ my(zs6 zs6Var, qt6 qt6Var, byte b) {
         this.a = b;
-        this.b = i;
+        this.b = qt6Var;
     }
 
-    @Override // vnb
-    public final Object get() {
+    @Override // android.media.MediaCodec.OnFrameRenderedListener
+    public final void onFrameRendered(MediaCodec mediaCodec, long j, long j2) {
         byte b = this.a;
-        int i = this.b;
+        qt6 qt6Var = this.b;
         switch (b) {
             case 0:
-                return new HandlerThread(oy.o(i, "ExoPlayer:MediaCodecAsyncAdapter:"));
+                Handler handler = qt6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    qt6Var.a(j);
+                    break;
+                } else {
+                    handler.sendMessageAtFrontOfQueue(Message.obtain(handler, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
             default:
-                return new HandlerThread(oy.o(i, "ExoPlayer:MediaCodecQueueingThread:"));
+                Handler handler2 = qt6Var.a;
+                if (Build.VERSION.SDK_INT >= 30) {
+                    qt6Var.a(j);
+                    break;
+                } else {
+                    handler2.sendMessageAtFrontOfQueue(Message.obtain(handler2, 0, (int) (j >> 32), (int) j));
+                    break;
+                }
         }
     }
 }

@@ -1,53 +1,56 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ee9 extends Drawable {
-    public final Paint a = new Paint(1);
-    public final /* synthetic */ View b;
-    final /* synthetic */ Path c;
-    public final /* synthetic */ RectF d;
-    public final /* synthetic */ ye9 e;
+public final class ee9 extends FrameLayout implements oxb {
+    public final mf0 a;
+    public final hw b;
+    public final Paint c;
+    public TLRPC.Chat d;
+    public final ad0 e;
 
-    public ee9(ye9 ye9Var, View view, Path path, RectF rectF) {
-        this.e = ye9Var;
-        this.b = view;
-        this.c = path;
-        this.d = rectF;
+    public ee9(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.c = paint;
+        this.e = new ad0((rxb) null);
+        mf0 mf0Var = new mf0(getContext());
+        this.a = mf0Var;
+        mf0Var.setRoundRadius(bm.M(30.0f));
+        hw hwVar = new hw(context);
+        Paint paint2 = new Paint(1);
+        hwVar.b = paint2;
+        hwVar.c = hwVar.getContext().getDrawable(R.drawable.mini_boost_remove);
+        int i = vxb.b5;
+        paint2.setColor(vxb.v0(null, i, false));
+        this.b = hwVar;
+        hwVar.setAlpha(0.0f);
+        addView(mf0Var, x2f.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
+        addView(hwVar, x2f.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
+        paint.setColor(vxb.v0(null, i, false));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        canvas.save();
-        View view = this.b;
-        canvas.translate(-view.getX(), -view.getY());
-        canvas.clipPath(this.c);
-        int w0 = jwb.w0(jwb.d6, this.e.o2);
-        Paint paint = this.a;
-        paint.setColor(vo2.o(w0, paint.getAlpha()));
-        canvas.drawRect(this.d, paint);
-        canvas.restore();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - bm.M(2.0f), this.c);
+        super.dispatchDraw(canvas);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // oxb
+    public final void updateColors() {
+        this.c.setColor(vxb.v0(null, vxb.b5, false));
+        invalidate();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

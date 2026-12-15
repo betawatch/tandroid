@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class es0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,8 +28,8 @@ public final /* synthetic */ class es0 implements Runnable {
                 b32Var.hide();
                 break;
             case 1:
-                vw3 vw3Var = b32Var.h1 ? b32Var.Y1 : b32Var.N1;
-                b32Var.Z0(vw3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(vw3Var.getText().toString().trim()));
+                jx3 jx3Var = b32Var.h1 ? b32Var.Y1 : b32Var.N1;
+                b32Var.Z0(jx3Var.getEditText().getLineCount() > 2 && !TextUtils.isEmpty(jx3Var.getText().toString().trim()));
                 break;
             case 2:
                 b32Var.s1(false);
@@ -56,7 +56,7 @@ public final /* synthetic */ class es0 implements Runnable {
                 p22 p22Var2 = b32Var2.H1;
                 if (p22Var2 == b32Var2.p1 || p22Var2 == b32Var2.w1) {
                     z = b32Var2.R0(false, 0, 0, i, b32Var2.w0());
-                } else if (!p22Var2.W(false, 0, 0, i, b32Var2.w0())) {
+                } else if (!p22Var2.X(false, 0, 0, i, b32Var2.w0())) {
                     b32Var2.dismiss();
                 }
                 wy1 wy1Var2 = b32Var2.m1;
@@ -73,8 +73,8 @@ public final /* synthetic */ class es0 implements Runnable {
                     b32Var.d.removeView(p22Var3);
                 }
                 b32Var.H1.setVisibility(8);
-                b32Var.H1.B();
-                b32Var.I1.U();
+                b32Var.H1.C();
+                b32Var.I1.V();
                 p22 p22Var4 = b32Var.I1;
                 b32Var.H1 = p22Var4;
                 b32Var.I1 = null;

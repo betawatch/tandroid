@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class dm0 extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,8 +19,8 @@ public final class dm0 extends Drawable {
 
     public dm0() {
         this.a = (byte) 1;
-        this.d = ru7.d4;
-        this.b = j10.e(a.b, R.drawable.settings_arrow);
+        this.d = ov7.d4;
+        this.b = o40.e(a.b, R.drawable.settings_arrow);
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -34,19 +34,19 @@ public final class dm0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int x0 = jwb.x0(null, jwb.G6, false);
-                int x02 = jwb.x0(null, jwb.d6, false);
-                if (this.c != x02) {
-                    this.c = x02;
-                    drawable.setColorFilter(new PorterDuffColorFilter(x02, PorterDuff.Mode.SRC_IN));
+                int v0 = vxb.v0(null, vxb.A6, false);
+                int v02 = vxb.v0(null, vxb.X5, false);
+                if (this.c != v02) {
+                    this.c = v02;
+                    drawable.setColorFilter(new PorterDuffColorFilter(v02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, am.M(7.6666665f), jwb.l0(vo2.o(x02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, am.M(6.6666665f), jwb.l0(vo2.o(x0, this.d)));
-                kt3.d(drawable, exactCenterX, exactCenterY, 17);
-                canvas.translate(0.0f, am.M(0.66f));
+                canvas.drawCircle(exactCenterX, exactCenterY, bm.M(7.6666665f), vxb.j0(hp2.o(v02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, bm.M(6.6666665f), vxb.j0(hp2.o(v0, this.d)));
+                yt3.d(drawable, exactCenterX, exactCenterY, 17);
+                canvas.translate(0.0f, bm.M(0.66f));
                 canvas.save();
                 canvas.rotate(90.0f, exactCenterX, exactCenterY);
-                kt3.b(canvas, drawable, 0.8f);
+                yt3.b(canvas, drawable, 0.8f);
                 canvas.restore();
                 break;
         }
@@ -66,7 +66,7 @@ public final class dm0 extends Drawable {
     public final int getIntrinsicHeight() {
         switch (this.a) {
             case 1:
-                return am.M(13.333333f);
+                return bm.M(13.333333f);
             default:
                 return super.getIntrinsicHeight();
         }
@@ -76,7 +76,7 @@ public final class dm0 extends Drawable {
     public final int getIntrinsicWidth() {
         switch (this.a) {
             case 1:
-                return am.M(13.333333f);
+                return bm.M(13.333333f);
             default:
                 return super.getIntrinsicWidth();
         }

@@ -1,34 +1,21 @@
 // default package
 
-import java.io.InputStream;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class f84 extends b84 {
-    public f84(InputStream inputStream) {
-        super(inputStream);
-        if (inputStream.markSupported()) {
-            this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
-        } else {
-            ih6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
-            throw null;
-        }
+public enum f84 implements ny7 {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    b(1);
+
+    public final boolean a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    f84(int i) {
+        this.a = i;
     }
 
-    public final void b(long j) {
-        int i = this.c;
-        if (i > j) {
-            this.c = 0;
-            this.a.reset();
-        } else {
-            j -= i;
-        }
-        a((int) j);
-    }
-
-    public f84(byte[] bArr) {
-        super(bArr);
-        this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
+    @Override // ny7
+    public final int a() {
+        return this.a ? 1 : 0;
     }
 }

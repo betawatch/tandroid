@@ -1,57 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Intent;
+import android.net.Uri;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class k89 {
-    public static final k89 d;
-    public final /* synthetic */ byte a;
-    public int b;
-    public int c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class k89 implements vd {
+    public final /* synthetic */ s89 a;
 
-    static {
-        int i = 0;
-        d = new k89(i, i, (byte) 0);
+    public /* synthetic */ k89(s89 s89Var) {
+        this.a = s89Var;
     }
 
-    public /* synthetic */ k89(int i, int i2, byte b) {
-        this.a = b;
-        this.b = i;
-        this.c = i2;
-    }
-
-    public final int a() {
-        int i = this.c;
-        if (i == 2) {
-            return 10;
-        }
-        if (i == 5) {
-            return 11;
-        }
-        if (i == 29) {
-            return 12;
-        }
-        if (i != 42) {
-            return i != 22 ? i != 23 ? 0 : 15 : TLObject.FLAG_30;
-        }
-        return 16;
-    }
-
-    public final int b() {
-        return this.b | this.c;
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 0:
-                StringBuilder sb = new StringBuilder(k89.class.getSimpleName());
-                sb.append("[position = ");
-                sb.append(this.b);
-                sb.append(", length = ");
-                return gp9.l(sb, this.c, "]");
-            default:
-                return super.toString();
+    @Override // vd
+    public final void o(de deVar, int i) {
+        s89 s89Var = this.a;
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+            s89Var.getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
     }
 }

@@ -1,34 +1,43 @@
 // default package
 
-import java.text.Collator;
-import java.util.Comparator;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bx2 implements Comparator {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Collator b;
-    public final /* synthetic */ Object c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class bx2 extends rg9 {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ ContactsActivity c;
 
-    public /* synthetic */ bx2(Object obj, Collator collator, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = collator;
+    public bx2(ContactsActivity contactsActivity) {
+        this.c = contactsActivity;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        byte b = this.a;
-        Collator collator = this.b;
-        Object obj3 = this.c;
-        switch (b) {
-            case 0:
-                px2 px2Var = (px2) obj3;
-                return collator.compare(rjc.k(px2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj).user_id)), true), rjc.k(px2Var.getMessagesController().X1(Long.valueOf(((TLRPC.TL_contact) obj2).user_id)), true));
-            default:
-                vn6 vn6Var = (vn6) obj3;
-                return collator.compare(rjc.k((TLRPC.User) vn6Var.f(((TLRPC.TL_contact) obj).user_id), true), rjc.k((TLRPC.User) vn6Var.f(((TLRPC.TL_contact) obj2).user_id), true));
+    @Override // rg9
+    public final void a(RecyclerView recyclerView, int i) {
+        if (i != 1) {
+            this.b = false;
+            return;
         }
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.E && contactsActivity.y) {
+            bm.w1(contactsActivity.getParentActivity().getCurrentFocus());
+        }
+        this.b = true;
+    }
+
+    @Override // rg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ContactsActivity contactsActivity = this.c;
+        if (contactsActivity.s == null || contactsActivity.E) {
+            return;
+        }
+        boolean z = i2 > 0;
+        if (i2 != 0 && this.a && (z || this.b)) {
+            contactsActivity.w = !z;
+            contactsActivity.f0();
+        }
+        this.a = true;
     }
 }

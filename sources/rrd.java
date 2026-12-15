@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class rrd {
-    public static final hb4 a;
-    public static final hb4 b;
-    public static final hb4[] c;
+import j$.util.Objects;
 
-    static {
-        hb4 hb4Var = new hb4("CLIENT_TELEMETRY", 1L);
-        a = hb4Var;
-        hb4 hb4Var2 = new hb4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
-        b = hb4Var2;
-        c = new hb4[]{hb4Var, hb4Var2};
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class rrd implements et2, fuf {
+    public static final CharSequence a(Object obj) {
+        Objects.requireNonNull(obj);
+        return obj instanceof CharSequence ? (CharSequence) obj : obj.toString();
+    }
+
+    @Override // et2
+    public final Object H(mo2 mo2Var) {
+        return new bm2((byte) 0);
     }
 }

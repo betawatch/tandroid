@@ -1,21 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class kz9 {
-    public static final String c;
-    public static final String d;
-    public final String a;
-    public final int b;
+import android.content.DialogInterface;
 
-    static {
-        String str = nkc.a;
-        c = "0";
-        d = "1";
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kz9 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zz9 b;
+
+    public /* synthetic */ kz9(zz9 zz9Var, byte b) {
+        this.a = b;
+        this.b = zz9Var;
     }
 
-    public kz9(String str, int i) {
-        this.a = str;
-        this.b = i;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        zz9 zz9Var = this.b;
+        switch (b) {
+            case 0:
+                zz9Var.K0 = null;
+                break;
+            default:
+                zz9Var.dismiss();
+                break;
+        }
     }
 }

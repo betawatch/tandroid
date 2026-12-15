@@ -1,19 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class m34 {
-    public Long a;
-    public TLRPC.StickerSet b;
-    public ArrayList c = new ArrayList();
-    public TLRPC.TL_inputStickerSetID d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public boolean i;
-    public int j;
+public final class m34 extends FrameLayout {
+    public final /* synthetic */ m54 a;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public m34(m54 m54Var, Context context) {
+        super(context);
+        this.a = m54Var;
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        m54 m54Var = this.a;
+        r34 r34Var = m54Var.J;
+        m24 m24Var = m54Var.W;
+        z34 z34Var = m54Var.Q;
+        if (view != z34Var && view != m24Var) {
+            return super.drawChild(canvas, view, j);
+        }
+        canvas.save();
+        float y = r34Var.getY() + r34Var.getMeasuredHeight() + 1.0f;
+        if (view == z34Var && m24Var != null) {
+            y = Math.max(y, m24Var.getY() + m24Var.getMeasuredHeight() + 1.0f);
+        }
+        canvas.clipRect(0.0f, y - (bm.M(16.0f) * m54Var.b.e), getMeasuredWidth(), getMeasuredHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restore();
+        return drawChild;
+    }
 }

@@ -1,79 +1,95 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class j8a extends FrameLayout {
-    public final TextView a;
-    public final ca9 b;
-    public final ImageView c;
-    public float d;
-    public ValueAnimator e;
-    public final /* synthetic */ e9a f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class j8a {
+    public final /* synthetic */ byte a;
+    public final List b;
+    public final wbc[] c;
+    public final oy4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j8a(e9a e9aVar, Context context, boolean z) {
-        super(context);
-        this.f = e9aVar;
-        LinearLayout j = gp9.j(context, 0);
-        addView(j, b1f.e(-2, -2, z ? 3 : 17));
-        ca9 ca9Var = new ca9(context);
-        this.b = ca9Var;
-        ca9Var.f(R.raw.unlock_icon, 20, 20, null);
-        int i = jwb.Lf;
-        ewb ewbVar = e9aVar.a1;
-        hxb.s(ca9Var, i, ewbVar, PorterDuff.Mode.SRC_ATOP);
-        j.addView(ca9Var, b1f.o(20, 20));
-        TextView textView = new TextView(context);
-        this.a = textView;
-        hxb.X(textView, i, ewbVar);
-        textView.setTypeface(am.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setLines(1);
-        textView.setMaxLines(1);
-        textView.setSingleLine(true);
-        j.addView(textView, b1f.r(-2, -2, 17));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(R.drawable.msg_close);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        hxb.s(imageView, jwb.Nf, ewbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, b1f.e(24, 24, 21));
-    }
-
-    public final void a(String str, boolean z) {
-        this.a.setText(str);
-        b(z);
-    }
-
-    public final void b(boolean z) {
-        ValueAnimator valueAnimator = this.e;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.e = null;
+    public j8a(List list, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = list;
+                this.c = new wbc[list.size()];
+                oy4 oy4Var = new oy4(new v2c(this, (byte) 7));
+                this.d = oy4Var;
+                oy4Var.o(3);
+                break;
+            default:
+                this.b = list;
+                this.c = new wbc[list.size()];
+                this.d = new oy4(new qn9(this, (byte) 24));
+                break;
         }
-        this.d = z ? 1.0f : 0.0f;
-        float M = (1.0f - this.d) * am.M(-8.0f);
-        ca9 ca9Var = this.b;
-        ca9Var.setTranslationX(M);
-        this.a.setTranslationX((1.0f - this.d) * am.M(-8.0f));
-        ca9Var.setAlpha(this.d);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(30.0f), TLObject.FLAG_30));
+    public final void a(long j, p68 p68Var) {
+        if (p68Var.a() >= 9) {
+            int m = p68Var.m();
+            int m2 = p68Var.m();
+            int A = p68Var.A();
+            if (m == 434 && m2 == 1195456820 && A == 3) {
+                this.d.a(j, p68Var);
+            }
+        }
+    }
+
+    public final void b(bb4 bb4Var, mgc mgcVar) {
+        byte b = this.a;
+        List list = this.b;
+        wbc[] wbcVarArr = this.c;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < wbcVarArr.length; i++) {
+                    mgcVar.a();
+                    mgcVar.b();
+                    wbc m0 = bb4Var.m0(mgcVar.d, 3);
+                    fs4 fs4Var = (fs4) list.get(i);
+                    String str = fs4Var.t;
+                    a7f.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
+                    String str2 = fs4Var.a;
+                    if (str2 == null) {
+                        mgcVar.b();
+                        str2 = mgcVar.e;
+                    }
+                    es4 es4Var = new es4();
+                    es4Var.a = str2;
+                    es4Var.r = qm7.n("video/mp2t");
+                    es4Var.s = qm7.n(str);
+                    es4Var.e = fs4Var.e;
+                    es4Var.d = fs4Var.d;
+                    es4Var.S = fs4Var.T;
+                    es4Var.v = fs4Var.w;
+                    c4c.v(es4Var, m0);
+                    wbcVarArr[i] = m0;
+                }
+                break;
+            default:
+                for (int i2 = 0; i2 < wbcVarArr.length; i2++) {
+                    mgcVar.a();
+                    mgcVar.b();
+                    wbc m02 = bb4Var.m0(mgcVar.d, 3);
+                    fs4 fs4Var2 = (fs4) list.get(i2);
+                    String str3 = fs4Var2.t;
+                    a7f.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
+                    es4 es4Var2 = new es4();
+                    mgcVar.b();
+                    es4Var2.a = mgcVar.e;
+                    es4Var2.r = qm7.n("video/mp2t");
+                    es4Var2.s = qm7.n(str3);
+                    es4Var2.e = fs4Var2.e;
+                    es4Var2.d = fs4Var2.d;
+                    es4Var2.S = fs4Var2.T;
+                    es4Var2.v = fs4Var2.w;
+                    c4c.v(es4Var2, m02);
+                    wbcVarArr[i2] = m02;
+                }
+                break;
+        }
     }
 }

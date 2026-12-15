@@ -1,39 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class z43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b53 b;
+import android.os.CancellationSignal;
 
-    public /* synthetic */ z43(b53 b53Var, byte b) {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class z43 implements qv4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ z43(Object obj, byte b) {
         this.a = b;
-        this.b = b53Var;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qv4
+    public final Object invoke(Object obj) {
         byte b = this.a;
-        b53 b53Var = this.b;
+        fjc fjcVar = fjc.a;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                n43 n43Var = b53Var.f;
-                if (n43Var != null) {
-                    n43Var.D(new a33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
+                ((CancellationSignal) obj2).cancel();
+                break;
             default:
-                n43 n43Var2 = b53Var.f;
-                if (n43Var2 != null) {
-                    n43Var2.D(new y33(new i1((byte) 26), "Upon handling create public key credential response, fido module giving null bytes indicating internal error"));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
+                ((jc1) obj2).resumeWith(fjcVar);
+                break;
         }
+        return fjcVar;
     }
 }

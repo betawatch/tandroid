@@ -1,21 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class rgf {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+import sun.misc.Unsafe;
 
-    public /* synthetic */ rgf(u2f u2fVar) {
-        this.a = u2fVar.a;
-        this.b = u2fVar.b;
-        this.c = u2fVar.c;
-        this.d = u2fVar.d;
-        this.e = u2fVar.e;
-        this.f = u2fVar.f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class rgf {
+    public static /* synthetic */ boolean a(Unsafe unsafe, izd izdVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(izdVar, j, obj, obj2)) {
+            if (unsafe.getObject(izdVar, j) != obj && unsafe.getObject(izdVar, j) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

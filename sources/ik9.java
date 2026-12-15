@@ -1,24 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ik9 extends fgc {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class ik9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kk9 b;
 
-    static {
-        fgc.h(new ik9());
+    public /* synthetic */ ik9(kk9 kk9Var, byte b) {
+        this.a = b;
+        this.b = kk9Var;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ((jk9) view).set(ggcVar.m);
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new jk9(context, ewbVar);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        kk9 kk9Var = this.b;
+        switch (b) {
+            case 0:
+                int i = kk9Var.a;
+                lk9 lk9Var = kk9Var.w;
+                if (i != 0) {
+                    lk9Var.onBackPressed();
+                    break;
+                } else {
+                    lk9Var.dismiss();
+                    break;
+                }
+            default:
+                bm.H3(kk9Var.n.d);
+                break;
+        }
     }
 }

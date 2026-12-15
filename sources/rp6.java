@@ -1,84 +1,77 @@
 // default package
 
-import android.util.SparseIntArray;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.os.Build;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class rp6 extends xre {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public final SparseIntArray h = new SparseIntArray();
-    public final SparseIntArray i = new SparseIntArray();
-    public final ArrayList j = new ArrayList();
-    public final ArrayList k = new ArrayList();
-    public final /* synthetic */ zp6 l;
+public final /* synthetic */ class rp6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wp6 b;
 
-    public rp6(zp6 zp6Var) {
-        this.l = zp6Var;
+    public /* synthetic */ rp6(wp6 wp6Var, byte b) {
+        this.a = b;
+        this.b = wp6Var;
     }
 
-    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
-        if (i2 >= 0) {
-            sparseIntArray.put(i2, i);
+    @Override // java.lang.Runnable
+    public final void run() {
+        k55 k55Var;
+        n55[] n55VarArr;
+        byte b = this.a;
+        wp6 wp6Var = this.b;
+        switch (b) {
+            case 0:
+                if (Build.VERSION.SDK_INT >= 31 && (k55Var = wp6Var.X) != null) {
+                    k55Var.c.d = 0L;
+                    wp6Var.Y.c.d = 0L;
+                    wp6Var.e0();
+                    break;
+                }
+                break;
+            case 1:
+                bm.E2(wp6Var.U);
+                break;
+            case 2:
+                wp6Var.q0();
+                break;
+            case 3:
+                wa1.l0(wp6Var);
+                break;
+            case 4:
+                wp6Var.r0();
+                break;
+            case 5:
+                new bs7(wp6Var, wp6Var.getParentActivity()).show();
+                break;
+            case 6:
+                wp6Var.presentFragment(new wa1(zu2.j("needFinishFragment", false)));
+                break;
+            case 7:
+                wp6Var.i0();
+                break;
+            case 8:
+                wp6Var.j0(false);
+                break;
+            default:
+                if (wp6Var.getParentActivity() != null && (n55VarArr = wp6Var.O) != null) {
+                    float width = ((r0.getWidth() / 2.0f) + (wp6Var.b.getWidth() - ((n55VarArr[5].getX() + wp6Var.J.getX()) + r0.getWidth()))) / bm.p;
+                    sm5 sm5Var = new sm5(wp6Var.getParentActivity(), 3);
+                    wp6Var.U = sm5Var;
+                    sm5Var.setTranslationY(bm.M(4.0f) + (-wp6Var.P));
+                    wp6Var.U.setPadding(bm.M(7.33f), 0, bm.M(7.33f), 0);
+                    wp6Var.U.q(false);
+                    wp6Var.U.j(true);
+                    wp6Var.U.u(fi6.M0(2131743857, null));
+                    wp6Var.U.o(1.0f, (-width) + 7.33f);
+                    wp6Var.b.addView(wp6Var.U, x2f.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+                    sm5 sm5Var2 = wp6Var.U;
+                    sm5Var2.r0 = new rp6(wp6Var, (byte) 1);
+                    sm5Var2.d = 8000L;
+                    sm5Var2.w();
+                    um5.r.b();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // xre
-    public final boolean a(int i, int i2) {
-        return b(i, i2);
-    }
-
-    @Override // xre
-    public final boolean b(int i, int i2) {
-        int i3;
-        int i4;
-        int i5 = this.b;
-        zp6 zp6Var = this.l;
-        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = zp6Var.E) && i2 < zp6Var.F) || (i2 >= zp6Var.I && i2 < zp6Var.J))) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= zp6Var.F) ? (TLRPC.TL_chatInviteExported) zp6Var.k0.get(i2 - zp6Var.I) : (TLRPC.TL_chatInviteExported) zp6Var.j0.get(i2 - i4);
-            int i6 = this.b;
-            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
-        }
-        int i7 = this.f;
-        if (i >= i7 && i < this.g && i2 >= (i3 = zp6Var.V) && i2 < zp6Var.W) {
-            return i - i7 == i2 - i3;
-        }
-        int i8 = this.h.get(i, -1);
-        return i8 >= 0 && i8 == this.i.get(i2, -1);
-    }
-
-    @Override // xre
-    public final int c() {
-        return this.l.Y;
-    }
-
-    @Override // xre
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e(SparseIntArray sparseIntArray) {
-        sparseIntArray.clear();
-        zp6 zp6Var = this.l;
-        f(1, zp6Var.r, sparseIntArray);
-        f(2, zp6Var.s, sparseIntArray);
-        f(3, zp6Var.w, sparseIntArray);
-        f(4, zp6Var.x, sparseIntArray);
-        f(5, zp6Var.y, sparseIntArray);
-        f(6, zp6Var.M, sparseIntArray);
-        f(7, zp6Var.O, sparseIntArray);
-        f(8, zp6Var.P, sparseIntArray);
-        f(9, zp6Var.R, sparseIntArray);
-        f(10, zp6Var.S, sparseIntArray);
-        f(11, zp6Var.T, sparseIntArray);
-        f(12, zp6Var.Q, sparseIntArray);
-        f(13, zp6Var.G, sparseIntArray);
     }
 }

@@ -1,148 +1,214 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashMap;
-import org.telegram.ui.ActionBar.e;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class aaa extends wz0 implements nu7 {
-    public final y94 O1;
-    public final l61 P1;
-    public final feb Q1;
-    public final HashMap R1;
-    public final int S1;
-    public int T1;
-    public rhc U1;
+public final /* synthetic */ class aaa implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public aaa(e eVar, long j, int i, qs7 qs7Var) {
-        super(r2, eVar, new vz0(r3));
-        Activity parentActivity = eVar.getParentActivity();
-        vz0 vz0Var = new vz0();
-        vz0Var.a = false;
-        vz0Var.c = false;
-        vz0Var.f = 2;
-        vz0Var.g = eVar.getResourceProvider();
-        this.R1 = new HashMap();
-        this.S1 = i;
-        feb z = li7.s1(eVar.getCurrentAccount()).O1().z(1, -1, j, true);
-        this.Q1 = z;
-        z.p(30, false);
-        this.A1 = am.M(12.0f);
-        F();
-        O0();
-        FrameLayout frameLayout = new FrameLayout(getContext());
-        hxb.h(jwb.h5, this.H0, frameLayout);
-        int i2 = this.s0;
-        frameLayout.setPadding(i2, 0, i2, 0);
-        this.b.addView(frameLayout, b1f.d(-1, -2.0f, 87, 0.0f, 0.0f, 0.0f, 0.0f));
-        View view = new View(getContext());
-        hxb.h(jwb.d7, this.H0, view);
-        frameLayout.addView(view, b1f.a(-1.0f, 1.0f / am.p, 55));
-        l61 l61Var = new l61(this.H0, getContext(), true);
-        this.P1 = l61Var;
-        l61Var.i(jh6.M0(2131744374, null), false, true);
-        l61Var.setEnabled(false);
-        l61Var.setOnClickListener(new gx8(this, qs7Var, (byte) 12));
-        frameLayout.addView(l61Var, b1f.d(-1, 48.0f, ru7.D1, 10.0f, (1.0f / am.p) + 10.0f, 10.0f, 10.0f));
-        getContext();
-        y94 y94Var = new y94(i, false);
-        this.O1 = y94Var;
-        y94Var.O = new js1(this, (byte) 16);
-        ye9 ye9Var = this.j1;
-        int i3 = this.s0;
-        ye9Var.setPadding(i3, 0, i3, 0);
-        this.j1.setSelectorType(9);
-        this.j1.setSelectorDrawableColor(0);
-        this.j1.setLayoutManager(y94Var);
-        this.j1.setOnItemClickListener(new cb9(this, (byte) 7));
-        this.j1.setOnItemLongClickListener(new hj9(this, (byte) 26));
-        this.j1.setOnScrollListener(new ao7(this, (byte) 21));
-        this.U1.O(true);
+    public /* synthetic */ aaa(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // wz0
-    public final xe9 B0(ye9 ye9Var) {
-        rhc rhcVar = new rhc(ye9Var, getContext(), this.a, 0, false, new cq8(this, (byte) 21), this.H0);
-        this.U1 = rhcVar;
-        rhcVar.r = false;
-        return rhcVar;
-    }
-
-    @Override // wz0
-    public final CharSequence E0() {
-        return jh6.M0(2131744374, null);
-    }
-
-    public final void T0() {
-        y94 y94Var = this.O1;
-        int K0 = y94Var.K0();
-        int abs = K0 == -1 ? 0 : Math.abs(y94Var.M0() - K0) + 1;
-        feb febVar = this.Q1;
-        if (febVar != null) {
-            int i = K0 + abs;
-            int i2 = febVar.i();
-            int i3 = this.S1;
-            if (i > i2 - i3) {
-                febVar.p(Math.min(100, Math.max(1, i3 / 2) * i3 * i3), false);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        g3b g3bVar;
+        boolean z;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                faa faaVar = (faa) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                faaVar.M = floatValue;
+                ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = faaVar.w;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setBackScaleY(floatValue);
+                jyb jybVar = actionBarPopupWindow$ActionBarPopupWindowLayout.M;
+                actionBarPopupWindow$ActionBarPopupWindowLayout.setAlpha(f73.g.getInterpolation(faaVar.M));
+                int itemsCount = actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount();
+                for (int i = 0; i < itemsCount; i++) {
+                    float s = bm.s(faaVar.M, i, itemsCount, 4.0f);
+                    jybVar.getChildAt(i).setTranslationY((1.0f - s) * bm.M(-12.0f));
+                    jybVar.getChildAt(i).setAlpha(s);
+                }
+                break;
+            case 1:
+                ((wba) obj).setContainerHeight(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 2:
+                mca mcaVar = (mca) obj;
+                mcaVar.r = ((Float) mcaVar.x.getAnimatedValue()).floatValue();
+                mcaVar.invalidate();
+                break;
+            case 3:
+                bda bdaVar = (bda) obj;
+                bdaVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bdaVar.e.setTranslationY(((-bdaVar.d) + bdaVar.getMeasuredHeight()) - bdaVar.w);
+                break;
+            case 4:
+                zga zgaVar = (zga) obj;
+                zgaVar.n = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zgaVar.invalidate();
+                break;
+            case 5:
+                ((wka) obj).m0(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 6:
+                tma tmaVar = (tma) obj;
+                qna qnaVar = tmaVar.b;
+                qnaVar.l2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qnaVar.i1.invalidate();
+                tmaVar.invalidate();
+                break;
+            case 7:
+                ((vw3) obj).setOffsetY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 8:
+                nsa nsaVar = (nsa) obj;
+                nsaVar.X0(nsaVar.getTabProgress());
+                break;
+            case 9:
+                ((gra) obj).h.invalidate();
+                break;
+            case 10:
+                qsa qsaVar = (qsa) obj;
+                qsaVar.j0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                qsaVar.invalidate();
+                break;
+            case 11:
+                jva jvaVar = (jva) obj;
+                jvaVar.d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jvaVar.invalidate();
+                break;
+            case 12:
+                owa owaVar = (owa) obj;
+                ColorMatrix colorMatrix = new ColorMatrix();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                owaVar.w = floatValue2;
+                colorMatrix.setSaturation(floatValue2);
+                if (vxb.I.o()) {
+                    bm.h(colorMatrix, (1.0f - owaVar.w) * (-0.3f));
+                }
+                owaVar.d.setEmojiColorFilter(new ColorMatrixColorFilter(colorMatrix));
+                break;
+            case 13:
+                p4b p4bVar = (p4b) obj;
+                p4bVar.W2.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                p4bVar.L1();
+                break;
+            case 14:
+                ((n3b) obj).h.invalidate();
+                break;
+            case 15:
+                h3b h3bVar = (h3b) obj;
+                h3bVar.getClass();
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h3bVar.F = floatValue3;
+                if (floatValue3 >= 0.8f && (g3bVar = h3bVar.I) != null && (z = g3bVar.l) && z) {
+                    g3bVar.l = false;
+                    g3bVar.b();
+                }
+                h3bVar.invalidate();
+                break;
+            case 16:
+                ((w4b) obj).a.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 17:
+                d5b d5bVar = (d5b) obj;
+                d5bVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d5bVar.invalidate();
+                break;
+            case 18:
+                float floatValue4 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                bj2 bj2Var = ((t8b) obj).c;
+                bj2Var.setScaleX(floatValue4);
+                bj2Var.setScaleY(floatValue4);
+                break;
+            case 19:
+                u9b u9bVar = (u9b) obj;
+                u9bVar.d0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                u9bVar.invalidate();
+                break;
+            case 20:
+                zab zabVar = (zab) obj;
+                float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                zabVar.e.setAlpha(1.0f - floatValue5);
+                xg0 xg0Var = zabVar.b;
+                xg0Var.A0.f = floatValue5;
+                zabVar.c.invalidate();
+                xg0Var.invalidate();
+                break;
+            case 21:
+                ((ncb) obj).K1(valueAnimator);
+                break;
+            case 22:
+                tcb tcbVar = (tcb) obj;
+                tcbVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                tcbVar.a();
+                break;
+            case 23:
+                fdb fdbVar = (fdb) obj;
+                fdbVar.getClass();
+                fdbVar.S = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                break;
+            case 24:
+                web webVar = (web) obj;
+                webVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                webVar.invalidate();
+                break;
+            case 25:
+                jn9 jn9Var = (jn9) obj;
+                float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ArrayList arrayList = (ArrayList) jn9Var.d;
+                bgb bgbVar = (bgb) arrayList.get(jn9Var.c);
+                bgbVar.n = floatValue6;
+                bgbVar.invalidate();
+                int i2 = jn9Var.b;
+                if (i2 != -1) {
+                    bgb bgbVar2 = (bgb) arrayList.get(i2);
+                    bgbVar2.n = 1.0f - floatValue6;
+                    bgbVar2.invalidate();
+                    break;
+                }
+                break;
+            case 26:
+                ahb ahbVar = (ahb) obj;
+                ahbVar.I = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ahbVar.invalidate();
+                ahbVar.requestLayout();
+                ahbVar.L.requestLayout();
+                break;
+            case 27:
+                fib fibVar = (fib) obj;
+                float floatValue7 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fibVar.E = floatValue7;
+                u1 u1Var = fibVar.c;
+                u1Var.setAlpha(floatValue7);
+                u1Var.setScaleX(bm.U1(0.9f, 1.0f, fibVar.E));
+                u1Var.setScaleY(bm.U1(0.9f, 1.0f, fibVar.E));
+                fibVar.b.invalidate();
+                break;
+            case 28:
+                rib ribVar = (rib) obj;
+                float floatValue8 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ribVar.r = floatValue8;
+                qmc qmcVar = ribVar.y;
+                if (qmcVar != null) {
+                    qmcVar.a(Float.valueOf(Utilities.i(floatValue8, 1.0f, -1.0f)));
+                }
+                ribVar.a.invalidate();
+                break;
+            default:
+                ((ljb) obj).y.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-    }
-
-    public final boolean U0(int i, View view) {
-        ggc G;
-        rhc rhcVar = this.U1;
-        if (rhcVar == null || i == 0 || (G = rhcVar.G(i - 1)) == null) {
-            return false;
-        }
-        Object obj = G.H;
-        if (obj instanceof ca7) {
-            ca7 ca7Var = (ca7) obj;
-            int f1 = ca7Var.f1();
-            Integer valueOf = Integer.valueOf(f1);
-            HashMap hashMap = this.R1;
-            if (hashMap.containsKey(valueOf)) {
-                hashMap.remove(Integer.valueOf(f1));
-                G.e = false;
-                ((hra) view).i(false, true);
-            } else {
-                hashMap.put(Integer.valueOf(f1), ca7Var.l);
-                G.e = true;
-                ((hra) view).i(true, true);
-            }
-            boolean z = !hashMap.isEmpty();
-            l61 l61Var = this.P1;
-            l61Var.setEnabled(z);
-            l61Var.c(hashMap.size(), true);
-        }
-        return true;
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.C5 && ((feb) objArr[0]) == this.Q1) {
-            this.U1.O(false);
-            T0();
-        }
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.T1 = this.Q1.o();
-        ru7.f(this.a).b(this, ru7.C5);
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.Q1.z(this.T1);
-        ru7.f(this.a).n(this, ru7.C5);
     }
 }

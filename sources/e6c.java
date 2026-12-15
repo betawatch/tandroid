@@ -1,49 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class e6c extends e9a {
-    public boolean f2;
-    public final /* synthetic */ f6c g2;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e6c(f6c f6cVar, f6c f6cVar2, Activity activity) {
-        super(f6cVar2, activity, false, null, 3, null);
-        this.g2 = f6cVar;
-        this.f2 = true;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public enum e6c extends t6c {
+    public e6c() {
+        super("DoctypePublicIdentifier_singleQuoted", 57);
     }
 
-    @Override // e9a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        int i2;
-        f6c f6cVar = this.g2;
-        i = ((e) f6cVar).currentAccount;
-        boolean z = false;
-        if (!TextUtils.isEmpty(djc.h(i).f0)) {
-            rx6 mediaDataController = f6cVar.getMediaDataController();
-            i2 = ((e) f6cVar).currentAccount;
-            TLRPC.TL_messages_stickerSet o0 = mediaDataController.o0(djc.h(i2).f0);
-            if ((o0 == null ? 0L : o0.set.id) == rx6.r0(document)) {
-                z = true;
-            }
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        t3c t3cVar = d4cVar.m;
+        char d = ul1Var.d();
+        if (d == 0) {
+            d4cVar.m(this);
+            t3cVar.f.append((char) 65533);
+            return;
         }
-        f6cVar.h0(l, z);
-    }
-
-    @Override // e9a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.f.r(null);
+        if (d == '\'') {
+            d4cVar.c = t6c.w0;
+            return;
+        }
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.m(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+        } else {
+            if (d != 65535) {
+                t3cVar.f.append(d);
+                return;
+            }
+            d4cVar.l(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
         }
     }
 }

@@ -1,56 +1,80 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.widget.LinearLayout;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ib9 extends LinearLayout {
-    public boolean a;
+public final class ib9 extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+    public final RadioButton c;
+    public byte d;
 
-    @Override // android.widget.LinearLayout, android.view.View
+    public ib9(Context context, rxb rxbVar) {
+        super(context);
+        this.d = (byte) 50;
+        RadioButton radioButton = new RadioButton(context);
+        this.c = radioButton;
+        radioButton.setSize(bm.M(20.0f));
+        xyb.O(radioButton, vxb.x5, vxb.y5, rxbVar);
+        boolean z = fi6.a0;
+        addView(radioButton, x2f.d(22, 22.0f, (z ? 5 : 3) | 48, z ? 0 : 18, 14.0f, z ? 18 : 0, 0.0f));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        xyb.X(textView, vxb.d5, rxbVar);
+        zs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((fi6.a0 ? 5 : 3) | 16);
+        boolean z2 = fi6.a0;
+        addView(textView, x2f.d(-2, -2.0f, (z2 ? 5 : 3) | 48, z2 ? 21 : 51, 13.0f, z2 ? 51 : 21, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        xyb.X(textView2, vxb.s6, rxbVar);
+        textView2.setTextSize(1, 14.0f);
+        textView2.setGravity((fi6.a0 ? 5 : 3) | 16);
+        textView2.setVisibility(8);
+        boolean z3 = fi6.a0;
+        addView(textView2, x2f.d(-2, -2.0f, (z3 ? 5 : 3) | 48, z3 ? 21 : 51, 37.0f, z3 ? 51 : 21, 0.0f));
+    }
+
+    public final void a(int i, int i2) {
+        this.c.b(i, i2);
+    }
+
+    public final void b(CharSequence charSequence, boolean z) {
+        this.a.setText(charSequence);
+        this.b.setVisibility(8);
+        this.c.a(z, false);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        accessibilityNodeInfo.setCheckable(true);
+        accessibilityNodeInfo.setChecked(this.c.f);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
-        eb9 eb9Var = null;
-        if (this.a) {
-            i3 = 0;
+        TextView textView = this.b;
+        if (textView.getVisibility() == 0) {
+            textView.measure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i) - bm.M(72.0f), TLObject.FLAG_30), i2);
+        }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        int M = bm.M(this.d);
+        if (textView.getVisibility() == 0) {
+            i3 = textView.getMeasuredHeight() + bm.M(4.0f);
         } else {
             i3 = 0;
-            for (int i4 = 0; i4 < getChildCount(); i4++) {
-                if (getChildAt(i4) instanceof mb9) {
-                    eb9Var = ((mb9) getChildAt(i4)).e;
-                    if (eb9Var.getAdapter().b() == eb9Var.getChildCount()) {
-                        int childCount = eb9Var.getChildCount();
-                        for (int i5 = 0; i5 < childCount; i5++) {
-                            eb9Var.getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(am.M(1000.0f), 0), i2);
-                            if (eb9Var.getChildAt(i5).getMeasuredWidth() > i3) {
-                                i3 = eb9Var.getChildAt(i5).getMeasuredWidth();
-                            }
-                        }
-                        i3 += am.M(16.0f);
-                    }
-                }
-            }
         }
-        int size = View.MeasureSpec.getSize(i);
-        if (size < am.M(240.0f)) {
-            size = am.M(240.0f);
-        }
-        if (size > am.M(280.0f)) {
-            size = am.M(280.0f);
-        }
-        if (size < 0) {
-            size = 0;
-        }
-        if (i3 == 0 || i3 >= size) {
-            i3 = size;
-        }
-        if (eb9Var != null) {
-            for (int i6 = 0; i6 < eb9Var.getChildCount(); i6++) {
-                eb9Var.getChildAt(i6).measure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
-            }
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30), i2);
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(M + i3, TLObject.FLAG_30));
     }
 }

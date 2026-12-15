@@ -1,48 +1,41 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.ScrollView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class dec extends pf9 {
-    public final /* synthetic */ kec a;
+public final class dec extends ScrollView {
+    public Drawable a;
+    public gn b;
+    public boolean c;
 
-    public dec(kec kecVar) {
-        this.a = kecVar;
-    }
-
-    @Override // pf9
-    public final void a(RecyclerView recyclerView, int i) {
-        pf9 pf9Var = this.a.E;
-        if (pf9Var != null) {
-            pf9Var.a(recyclerView, i);
-        }
-    }
-
-    @Override // pf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        kec kecVar = this.a;
-        jec jecVar = kecVar.s;
-        aec aecVar = kecVar.n;
-        pf9 pf9Var = kecVar.E;
-        if (pf9Var != null) {
-            pf9Var.b(aecVar, i, i2);
-        }
-        if (i2 <= 0 || aecVar.getAdapter() != jecVar || !kecVar.K || jecVar.r || jecVar.s) {
-            return;
-        }
-        if (kecVar.r.M0() >= ((jecVar.x + 1) - ((jecVar.w + 1) * 10)) - 1) {
-            kec kecVar2 = jecVar.y;
-            if (!kecVar2.K || jecVar.r || jecVar.s) {
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        float e = this.b.e(false, canScrollVertically(-1) ? 1.0f : 0.0f) * 0.5f;
+        if (e > 0.0f) {
+            Drawable drawable = this.a;
+            if (drawable == null) {
+                drawable = getContext().getResources().getDrawable(R.drawable.header_shadow);
+                this.a = drawable;
             }
-            jecVar.r = true;
-            TLRPC.TL_messages_getOldFeaturedStickers tL_messages_getOldFeaturedStickers = new TLRPC.TL_messages_getOldFeaturedStickers();
-            tL_messages_getOldFeaturedStickers.offset = jecVar.n.size();
-            tL_messages_getOldFeaturedStickers.limit = 40;
-            ConnectionsManager.getInstance(kecVar2.a).sendRequest(tL_messages_getOldFeaturedStickers, new lu9(jecVar, (byte) 19));
+            drawable.setBounds(0, getScrollY(), getWidth(), this.a.getIntrinsicHeight() + getScrollY());
+            this.a.setAlpha((int) (e * 255.0f));
+            this.a.draw(canvas);
+        }
+    }
+
+    @Override // android.widget.ScrollView, android.view.ViewGroup, android.view.ViewParent
+    public final void onNestedScroll(View view, int i, int i2, int i3, int i4) {
+        super.onNestedScroll(view, i, i2, i3, i4);
+        boolean canScrollVertically = canScrollVertically(-1);
+        if (this.c != canScrollVertically) {
+            invalidate();
+            this.c = canScrollVertically;
         }
     }
 }

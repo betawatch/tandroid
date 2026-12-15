@@ -1,43 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class bff {
-    public void a(mdf mdfVar, mdf mdfVar2) {
-        mdfVar.b = mdfVar2;
-    }
-
-    public void b(mdf mdfVar, Thread thread) {
-        mdfVar.a = thread;
-    }
-
-    public boolean c(mif mifVar, tpe tpeVar, tpe tpeVar2) {
-        synchronized (mifVar) {
-            if (mifVar.b != tpeVar) {
-                return false;
+    public static int a(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
+        int i2;
+        int i3;
+        int a = nff.a(obj);
+        int i4 = a & i;
+        int b = b(i4, obj3);
+        if (b != 0) {
+            int i5 = ~i;
+            int i6 = a & i5;
+            int i7 = -1;
+            while (true) {
+                i2 = b - 1;
+                int i8 = iArr[i2];
+                i3 = i8 & i;
+                if ((i8 & i5) != i6 || !bhf.a(obj, objArr[i2]) || (objArr2 != null && !bhf.a(obj2, objArr2[i2]))) {
+                    if (i3 == 0) {
+                        break;
+                    }
+                    i7 = i2;
+                    b = i3;
+                }
             }
-            mifVar.b = tpeVar2;
-            return true;
+            if (i7 == -1) {
+                d(i4, i3, obj3);
+                return i2;
+            }
+            iArr[i7] = (iArr[i7] & i5) | (i3 & i);
+            return i2;
         }
+        return -1;
     }
 
-    public boolean d(mif mifVar, Object obj, Object obj2) {
-        synchronized (mifVar) {
-            if (mifVar.a != obj) {
-                return false;
-            }
-            mifVar.a = obj2;
-            return true;
+    public static int b(int i, Object obj) {
+        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? (char) ((short[]) obj)[i] : ((int[]) obj)[i];
+    }
+
+    public static Object c(int i) {
+        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
+            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
         }
+        ei6.j(ms9.j(i, "must be power of 2 between 2^1 and 2^30: "));
+        return null;
     }
 
-    public boolean e(mif mifVar, mdf mdfVar, mdf mdfVar2) {
-        synchronized (mifVar) {
-            if (mifVar.c != mdfVar) {
-                return false;
-            }
-            mifVar.c = mdfVar2;
-            return true;
+    public static void d(int i, int i2, Object obj) {
+        if (obj instanceof byte[]) {
+            ((byte[]) obj)[i] = (byte) i2;
+        } else if (obj instanceof short[]) {
+            ((short[]) obj)[i] = (short) i2;
+        } else {
+            ((int[]) obj)[i] = i2;
         }
     }
 }

@@ -1,20 +1,23 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class r7a extends g8a {
-    public final /* synthetic */ e9a o3;
+public final class r7a {
+    public final fv9 a;
+    public final ArrayList b = new ArrayList(50);
+    public final ArrayList c = new ArrayList(50);
+    public final Paint d;
+    public RectF e;
+    public long f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r7a(e9a e9aVar, Context context) {
-        super(e9aVar, context);
-        this.o3 = e9aVar;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void o0(int i) {
-        this.o3.f();
+    public r7a(fv9 fv9Var) {
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.a = fv9Var;
+        paint.setStrokeWidth(bm.M(1.33f));
     }
 }

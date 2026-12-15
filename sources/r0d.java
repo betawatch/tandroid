@@ -1,39 +1,34 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class r0d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ qkc c;
-    public final /* synthetic */ TL_wallet.walletTransaction d;
-    public final /* synthetic */ String e;
+public final class r0d extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ r0d(WalletEngine2 walletEngine2, qkc qkcVar, TL_wallet.walletTransaction wallettransaction, String str, byte b) {
-        this.a = b;
-        this.b = walletEngine2;
-        this.c = qkcVar;
-        this.d = wallettransaction;
-        this.e = str;
+    static {
+        yhc.h(new r0d());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        String str = this.e;
-        TL_wallet.walletTransaction wallettransaction = this.d;
-        qkc qkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
-        switch (b) {
-            case 0:
-                walletEngine2.lambda$emulateRotateKey$32(qkcVar, wallettransaction, str);
-                break;
-            default:
-                walletEngine2.lambda$previewTonConnect$1(qkcVar, wallettransaction, str);
-                break;
-        }
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        ((s0d) view).a(zhcVar.k, zhcVar.m, zhcVar.n);
+    }
+
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new s0d(context, rxbVar);
+    }
+
+    @Override // yhc
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // yhc
+    public final boolean g() {
+        return true;
     }
 }

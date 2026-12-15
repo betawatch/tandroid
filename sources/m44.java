@@ -1,466 +1,333 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Paint;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
+import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.TextView;
 import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class m44 extends FrameLayout implements bwb, za4 {
-    public ValueAnimator E;
-    public fy3 F;
-    public boolean G;
-    public final /* synthetic */ y44 H;
-    public final on0 a;
-    public final byte b;
-    public final s3a c;
-    public final k44 d;
-    public final View e;
-    public final View f;
-    public final ImageView h;
-    public final FrameLayout n;
-    public final l44 r;
-    public final f6a s;
-    public final View w;
-    public float x;
-    public boolean y;
+public final class m44 extends zf9 {
+    public boolean E;
+    public boolean F;
+    public final /* synthetic */ m54 G;
+    public final h44 c;
+    public long d;
+    public TLRPC.StickerSet e;
+    public ArrayList f;
+    public final ArrayList h = new ArrayList();
+    public final ArrayList n = new ArrayList();
+    public final ArrayList r = new ArrayList();
+    public final ArrayList s = new ArrayList();
+    public String w;
+    public String x;
+    public l44 y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public m44(y44 y44Var, Context context, int i) {
-        super(context);
-        k44 k44Var;
-        ImageView.ScaleType scaleType;
-        int i2;
-        float f;
-        this.H = y44Var;
-        this.a = new on0(0, this, r63.g, 200L, false);
-        final byte b = 0;
-        this.y = false;
-        gxb gxbVar = hxb.a;
-        this.b = i;
-        View view = new View(context);
-        this.e = view;
-        view.setVisibility(4);
-        int i3 = jwb.Cf;
-        ewb ewbVar = y44Var.a2;
-        boolean z = y44Var.j2;
-        hxb.h(i3, ewbVar, view);
-        addView(view, new FrameLayout.LayoutParams(-1, am.h1(), 83));
-        View view2 = new View(context);
-        this.f = view2;
-        if (y44Var.v0) {
-            hxb.h(jwb.zf, ewbVar, view2);
-        }
-        addView(view2, new FrameLayout.LayoutParams(-1, y44Var.c1));
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.n = frameLayout;
-        frameLayout.setBackground(jwb.b0(am.M(18.0f), z ? y44Var.u(0.06f) : y44Var.y(jwb.Af)));
-        frameLayout.setClipToOutline(true);
-        float M = am.M(18.0f);
-        rj rjVar = gqc.a;
-        frameLayout.setOutlineProvider(new eqc(0, M));
-        if (i == 2) {
-            addView(frameLayout, b1f.d(-1, 36.0f, ru7.D1, 10.0f, 8.0f, 10.0f, 8.0f));
-        } else {
-            addView(frameLayout, b1f.d(-1, 36.0f, ru7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
-        }
-        f6a f6aVar = new f6a((byte) 14, context, (Object) this);
-        this.s = f6aVar;
-        frameLayout.addView(f6aVar, b1f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        s3a s3aVar = new s3a();
-        this.c = s3aVar;
-        s3aVar.c(0, false, false);
-        s3aVar.a(z ? y44Var.u(0.4f) : y44Var.y(jwb.Bf));
-        ImageView.ScaleType scaleType2 = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType2);
-        imageView.setImageDrawable(s3aVar);
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: i44
-            public final /* synthetic */ m44 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view3) {
-                byte b2 = b;
-                m44 m44Var = this.b;
-                switch (b2) {
-                    case 0:
-                        l44 l44Var = m44Var.r;
-                        k44 k44Var2 = m44Var.d;
-                        if (m44Var.c.k == 1) {
-                            k44Var2.setText("");
-                            m44Var.b(null, false);
-                            if (l44Var != null) {
-                                l44Var.N1();
-                                l44Var.P1(null);
-                                l44Var.Q1(true, true);
-                            }
-                            m44Var.f(false);
-                            k44Var2.clearAnimation();
-                            k44Var2.animate().translationX(0.0f).setInterpolator(r63.h).start();
-                            m44Var.c(false);
-                            break;
-                        }
-                        break;
-                    default:
-                        k44 k44Var3 = m44Var.d;
-                        k44Var3.setText("");
-                        m44Var.b(null, false);
-                        l44 l44Var2 = m44Var.r;
-                        if (l44Var2 != null) {
-                            l44Var2.N1();
-                            l44Var2.P1(null);
-                            l44Var2.Q1(true, true);
-                        }
-                        m44Var.f(false);
-                        k44Var3.clearAnimation();
-                        k44Var3.animate().translationX(0.0f).setInterpolator(r63.h).start();
-                        m44Var.c(false);
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(imageView, b1f.e(36, 36, 51));
-        k44 k44Var2 = new k44(this, context, i);
-        this.d = k44Var2;
-        k44Var2.setTextSize(1, 16.0f);
-        k44Var2.setHintTextColor(z ? y44Var.u(0.45f) : y44Var.y(jwb.Bf));
-        k44Var2.setTextColor(z ? y44Var.u(0.8f) : y44Var.y(jwb.G6));
-        k44Var2.setBackgroundDrawable(null);
-        k44Var2.setPadding(0, 0, 0, 0);
-        k44Var2.setMaxLines(1);
-        k44Var2.setLines(1);
-        k44Var2.setSingleLine(true);
-        k44Var2.setImeOptions(268435459);
-        k44Var2.setHint(jh6.M0(2131745492, null));
-        hxb.l(k44Var2, 30, jwb.Bi, ewbVar);
-        k44Var2.setCursorSize(am.M(20.0f));
-        k44Var2.setCursorWidth(1.5f);
-        k44Var2.setTranslationY(am.M(-2.0f));
-        f6aVar.addView(k44Var2, b1f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
-        k44Var2.addTextChangedListener(new d7(this, (byte) 20));
-        if (y44Var.v0) {
-            View view3 = new View(context);
-            this.w = view3;
-            Drawable e = j10.e(context, R.drawable.gradient_right);
-            dxb p = hxb.p(jwb.zf, jwb.Af);
-            k44Var = k44Var2;
-            scaleType = scaleType2;
-            i2 = 3;
-            f = 16.0f;
-            hxb.k(this, e, p.a, p.b, 4, 0.0f, ewbVar, PorterDuff.Mode.MULTIPLY);
-            view3.setBackground(e);
-            view3.setAlpha(0.0f);
-            f6aVar.addView(view3, b1f.e(18, -1, 3));
-        } else {
-            k44Var = k44Var2;
-            scaleType = scaleType2;
-            i2 = 3;
-            f = 16.0f;
-        }
-        ImageView imageView2 = new ImageView(context);
-        this.h = imageView2;
-        imageView2.setScaleType(scaleType);
-        imageView2.setImageDrawable(new f7(this));
-        int i4 = jwb.i6;
-        final byte b2 = 1;
-        pg0 f0 = jwb.f0(jwb.w0(i4, ewbVar), 1, am.M(15.0f));
-        dxb M2 = hxb.M(i4);
-        imageView2.setBackground(f0);
-        hxb.j(imageView2, f0, null, M2, ewbVar);
-        imageView2.setAlpha(0.0f);
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: i44
-            public final /* synthetic */ m44 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view32) {
-                byte b22 = b2;
-                m44 m44Var = this.b;
-                switch (b22) {
-                    case 0:
-                        l44 l44Var = m44Var.r;
-                        k44 k44Var22 = m44Var.d;
-                        if (m44Var.c.k == 1) {
-                            k44Var22.setText("");
-                            m44Var.b(null, false);
-                            if (l44Var != null) {
-                                l44Var.N1();
-                                l44Var.P1(null);
-                                l44Var.Q1(true, true);
-                            }
-                            m44Var.f(false);
-                            k44Var22.clearAnimation();
-                            k44Var22.animate().translationX(0.0f).setInterpolator(r63.h).start();
-                            m44Var.c(false);
-                            break;
-                        }
-                        break;
-                    default:
-                        k44 k44Var3 = m44Var.d;
-                        k44Var3.setText("");
-                        m44Var.b(null, false);
-                        l44 l44Var2 = m44Var.r;
-                        if (l44Var2 != null) {
-                            l44Var2.N1();
-                            l44Var2.P1(null);
-                            l44Var2.Q1(true, true);
-                        }
-                        m44Var.f(false);
-                        k44Var3.clearAnimation();
-                        k44Var3.animate().translationX(0.0f).setInterpolator(r63.h).start();
-                        m44Var.c(false);
-                        break;
-                }
-            }
-        });
-        frameLayout.addView(imageView2, b1f.e(36, 36, 53));
-        if (i != 1 || (y44Var.d2 && djc.h(djc.t0).p())) {
-            l44 l44Var = new l44(this, context, i == 0 ? i2 : 0, y44Var.a2, i);
-            this.r = l44Var;
-            l44Var.F3 = z;
-            l44Var.setDontOccupyWidth(am.M(f) + ((int) k44Var.getPaint().measureText(((Object) k44Var.getHint()) + "")));
-            if (y44Var.v0) {
-                hxb.i(l44Var, hxb.p(jwb.zf, jwb.Af), ewbVar);
-            }
-            final byte b3 = 0;
-            l44Var.setOnScrollIntoOccupiedWidth(new xkc(this) { // from class: j44
-                public final /* synthetic */ m44 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // xkc
-                public final void a(Object obj) {
-                    byte b4 = b3;
-                    m44 m44Var = this.b;
-                    switch (b4) {
-                        case 0:
-                            Integer num = (Integer) obj;
-                            m44Var.d.setTranslationX(-Math.max(0, num.intValue()));
-                            m44Var.c(num.intValue() > 0);
-                            m44Var.g(false);
-                            break;
-                        default:
-                            xab xabVar = (xab) obj;
-                            y44 y44Var2 = m44Var.H;
-                            l44 l44Var2 = m44Var.r;
-                            if (xabVar != null) {
-                                if (l44Var2.getSelectedCategory() != xabVar) {
-                                    m44Var.b(xabVar.a, false);
-                                    l44Var2.P1(xabVar);
-                                    break;
-                                } else {
-                                    m44Var.b(null, false);
-                                    l44Var2.P1(null);
-                                    break;
-                                }
-                            } else {
-                                m44Var.c(false);
-                                l44Var2.P1(null);
-                                y44Var2.p0.d.setText("");
-                                y44Var2.j0.g1(0, 0);
-                                break;
-                            }
-                    }
-                }
-            });
-            final byte b4 = 1;
-            l44Var.setOnTouchListener(new u34(this, b4));
-            l44Var.setOnCategoryClick(new xkc(this) { // from class: j44
-                public final /* synthetic */ m44 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // xkc
-                public final void a(Object obj) {
-                    byte b42 = b4;
-                    m44 m44Var = this.b;
-                    switch (b42) {
-                        case 0:
-                            Integer num = (Integer) obj;
-                            m44Var.d.setTranslationX(-Math.max(0, num.intValue()));
-                            m44Var.c(num.intValue() > 0);
-                            m44Var.g(false);
-                            break;
-                        default:
-                            xab xabVar = (xab) obj;
-                            y44 y44Var2 = m44Var.H;
-                            l44 l44Var2 = m44Var.r;
-                            if (xabVar != null) {
-                                if (l44Var2.getSelectedCategory() != xabVar) {
-                                    m44Var.b(xabVar.a, false);
-                                    l44Var2.P1(xabVar);
-                                    break;
-                                } else {
-                                    m44Var.b(null, false);
-                                    l44Var2.P1(null);
-                                    break;
-                                }
-                            } else {
-                                m44Var.c(false);
-                                l44Var2.P1(null);
-                                y44Var2.p0.d.setText("");
-                                y44Var2.j0.g1(0, 0);
-                                break;
-                            }
-                    }
-                }
-            });
-            frameLayout.addView(l44Var, b1f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
-        }
+    public m44(m54 m54Var, Context context) {
+        this.G = m54Var;
+        h44 h44Var = new h44(context, m54Var.d1, new la2(this, (byte) 25), new ex3(this, (byte) 4), m54Var.a2);
+        this.c = h44Var;
+        h44Var.setPadding(bm.M(10.0f), 0, bm.M(10.0f), bm.M(5.0f));
+        h44Var.setClipToPadding(false);
+        h44Var.h3.r = false;
+        h44Var.setNestedScrollingEnabled(false);
+        h44Var.setDrawSelection(false);
+        h44Var.setOnTouchListener(new i44(this, (byte) 0));
     }
 
-    public final void a() {
-        am.w1(this.d);
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        int i = bh9Var.f;
+        return i == 0 || i == 4;
     }
 
-    public final void b(String str, boolean z) {
-        y44 y44Var = this.H;
-        byte b = this.b;
-        if (b != 0) {
-            if (b == 1) {
-                y44Var.T.E(str, z);
+    public final void E(String str, boolean z) {
+        m54 m54Var = this.G;
+        z34 z34Var = m54Var.Q;
+        if (TextUtils.isEmpty(str)) {
+            this.w = null;
+            fg9 adapter = z34Var.getAdapter();
+            w34 w34Var = m54Var.S;
+            if (adapter != w34Var) {
+                z34Var.setAdapter(w34Var);
+                this.E = false;
+            }
+            this.d = 0L;
+            m54Var.b.a(false, true);
+            f();
+        } else {
+            this.w = str.toLowerCase();
+        }
+        l44 l44Var = this.y;
+        if (l44Var != null) {
+            bm.r(l44Var);
+        }
+        if (TextUtils.isEmpty(this.w)) {
+            return;
+        }
+        this.n.clear();
+        this.F = false;
+        m54Var.W.d(true);
+        l44 l44Var2 = new l44(this);
+        this.y = l44Var2;
+        bm.g3(l44Var2, z ? 300L : 0L);
+    }
+
+    public final void F(Runnable runnable, ArrayList arrayList, boolean z) {
+        m54 m54Var = this.G;
+        String[] strArr = m54Var.X0;
+        String str = (strArr == null || strArr.length == 0) ? "" : strArr[0];
+        String str2 = this.w;
+        if (str2 == null) {
+            return;
+        }
+        my6.d0(m54Var.d1).c2(true, str, str2, new tv0((Object) this, str2, (Object) arrayList, (Object) runnable, (byte) 8), z);
+    }
+
+    @Override // fg9
+    public final int b() {
+        if (this.d != 0) {
+            return this.f.size() + 4;
+        }
+        ArrayList arrayList = this.h;
+        boolean isEmpty = arrayList.isEmpty();
+        ArrayList arrayList2 = this.s;
+        ArrayList arrayList3 = this.r;
+        if (isEmpty && arrayList3.isEmpty() && arrayList2.isEmpty() && !this.E) {
+            return this.G.getRecentEmoji().size() + 1;
+        }
+        int i = 2;
+        if (arrayList.isEmpty() && arrayList3.isEmpty() && arrayList2.isEmpty()) {
+            return 2;
+        }
+        if (!arrayList2.isEmpty()) {
+            i = 3;
+        } else if (arrayList.isEmpty()) {
+            i = 1;
+        }
+        int size = arrayList.size() + i;
+        if (arrayList3.isEmpty()) {
+            return size;
+        }
+        return arrayList3.size() + size + 1;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0046, code lost:
+    
+        if (r7 == 2) goto L44;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x004f, code lost:
+    
+        if (r7 == 1) goto L44;
+     */
+    @Override // fg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int d(int i) {
+        int i2 = 2;
+        if (this.d != 0) {
+            if (i != 0) {
+                if (i == 1) {
+                    return 4;
+                }
+                if (i != 2) {
+                    return i == b() - 1 ? 5 : 0;
+                }
+                return 3;
+            }
+            return 1;
+        }
+        if (i != 0) {
+            ArrayList arrayList = this.s;
+            ArrayList arrayList2 = this.r;
+            ArrayList arrayList3 = this.h;
+            if (i == 1 && this.E && arrayList3.isEmpty() && arrayList2.isEmpty() && arrayList.isEmpty()) {
+                return 2;
+            }
+            if (arrayList.isEmpty()) {
+                if (!arrayList3.isEmpty()) {
+                }
+                if (arrayList2.isEmpty()) {
+                    return 0;
+                }
+                if (!arrayList.isEmpty()) {
+                    i2 = 3;
+                } else if (arrayList3.isEmpty()) {
+                    i2 = 1;
+                }
+                if (i != arrayList3.size() + i2) {
+                    return 0;
+                }
+            } else if (i == 1) {
+                return 4;
+            }
+            return 3;
+        }
+        return 1;
+    }
+
+    @Override // fg9
+    public final void f() {
+        this.c.h3.O(false);
+        super.f();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:44:0x0109  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0123  */
+    @Override // fg9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void t(bh9 bh9Var, int i) {
+        String str;
+        String str2;
+        TLRPC.Document document;
+        String str3;
+        String str4;
+        Long l;
+        int i2 = bh9Var.f;
+        View view = bh9Var.a;
+        ArrayList arrayList = this.s;
+        boolean z = true;
+        int i3 = 1;
+        ArrayList arrayList2 = this.h;
+        if (i2 != 0) {
+            if (i2 != 3) {
+                return;
+            }
+            odb odbVar = (odb) view;
+            if (this.d != 0) {
+                odbVar.a(0, fi6.G(this.f.size(), "EmojiCount", new Object[0]));
+                return;
+            }
+            if (!arrayList.isEmpty()) {
+                i3 = 3;
+            } else if (!arrayList2.isEmpty()) {
+                i3 = 2;
+            }
+            if (i == arrayList2.size() + i3) {
+                odbVar.a(0, fi6.M0(2131744435, null));
                 return;
             } else {
-                if (b == 2) {
-                    y44Var.k0.G(str, z);
-                    return;
-                }
+                odbVar.a(0, fi6.M0(2131744434, null));
                 return;
             }
         }
-        t44 t44Var = y44Var.A0;
-        s44 s44Var = t44Var.P;
-        y44 y44Var2 = t44Var.R;
-        k24 k24Var = y44Var2.H0;
-        h24 h24Var = y44Var2.E0;
-        if (t44Var.M != 0) {
-            ConnectionsManager.getInstance(y44Var2.d1).cancelRequest(t44Var.M, true);
-            t44Var.M = 0;
+        v44 v44Var = (v44) view;
+        v44Var.a = i;
+        v44Var.e = null;
+        int i4 = i - 1;
+        if (!arrayList.isEmpty() || this.d != 0) {
+            i4 = i - 3;
+        } else if (!arrayList2.isEmpty()) {
+            i4 = i - 2;
         }
-        if (TextUtils.isEmpty(str)) {
-            t44Var.O = null;
-            t44Var.F.clear();
-            t44Var.I.clear();
-            t44Var.L = new ArrayList();
-            df9 adapter = h24Var.getAdapter();
-            q44 q44Var = y44Var2.z0;
-            if (adapter != q44Var) {
-                h24Var.setAdapter(q44Var);
-            }
-            t44Var.d = 0L;
-            y44Var2.a.a(false, true);
-            t44Var.f();
-            k24Var.d(false);
+        if (this.d != 0) {
+            document = (TLRPC.Document) this.f.get(i4);
+            z = false;
+            str = null;
+            str2 = null;
         } else {
-            t44Var.O = str.toLowerCase();
-            k24Var.d(true);
-        }
-        am.r(s44Var);
-        am.g3(s44Var, 300L);
-    }
-
-    public final void c(boolean z) {
-        if (z == this.y) {
-            return;
-        }
-        this.y = z;
-        ValueAnimator valueAnimator = this.E;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.x, z ? 1.0f : 0.0f);
-        this.E = ofFloat;
-        ofFloat.addUpdateListener(new h02(this, (byte) 27));
-        this.E.setDuration(120L);
-        this.E.setInterpolator(r63.h);
-        this.E.start();
-    }
-
-    public final void d(boolean z) {
-        this.G = z;
-        if (z) {
-            this.c.b(2);
-        } else {
-            g(true);
-        }
-    }
-
-    public final void e(boolean z, boolean z2) {
-        this.a.a(z, z2);
-    }
-
-    public final void f(boolean z) {
-        fy3 fy3Var = this.F;
-        if (!z) {
-            if (fy3Var != null) {
-                am.r(fy3Var);
-                this.F = null;
+            boolean isEmpty = arrayList2.isEmpty();
+            ArrayList arrayList3 = this.r;
+            if (isEmpty && arrayList3.isEmpty() && !this.E) {
+                str = this.G.getRecentEmoji().get(i4);
+                str2 = str;
+            } else {
+                str = i4 < arrayList2.size() ? ((iy6) arrayList2.get(i4)).a : ((iy6) arrayList3.get((i4 - arrayList2.size()) - 1)).a;
+                str2 = str;
+                z = false;
             }
-            am.S3(this.h, false, true);
-            return;
+            document = null;
         }
-        if (fy3Var == null) {
-            fy3 fy3Var2 = new fy3((Object) this, (byte) 9);
-            this.F = fy3Var2;
-            am.g3(fy3Var2, 340L);
+        if (str != null && str.startsWith("animated_")) {
+            try {
+                l = Long.valueOf(Long.parseLong(str.substring(9)));
+                str4 = null;
+                str3 = null;
+            } catch (Exception unused) {
+            }
+            if (document == null || l != null) {
+                v44Var.setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
+            } else {
+                v44Var.setPadding(0, 0, 0, 0);
+            }
+            if (document == null) {
+                v44Var.a(null, z);
+                if (v44Var.getSpan() == null || v44Var.getSpan().document != document) {
+                    v44Var.setSpan(new bn(document, (Paint.FontMetricsInt) null));
+                }
+            } else if (l != null) {
+                v44Var.a(null, z);
+                if (v44Var.getSpan() == null || v44Var.getSpan().getDocumentId() != l.longValue()) {
+                    v44Var.setSpan(new bn(l.longValue(), (Paint.FontMetricsInt) null));
+                }
+            } else if (str3 != null) {
+                v44Var.a(oy3.f(str3), z);
+                v44Var.setSpan(null);
+            } else {
+                v44Var.a(null, z);
+                v44Var.setSpan(null);
+            }
+            v44Var.setTag(str4);
         }
+        str3 = str2;
+        str4 = str;
+        l = null;
+        if (document == null) {
+        }
+        v44Var.setPadding(bm.M(3.0f), bm.M(3.0f), bm.M(3.0f), bm.M(3.0f));
+        if (document == null) {
+        }
+        v44Var.setTag(str4);
     }
 
-    public final void g(boolean z) {
-        boolean z2 = this.G;
-        k44 k44Var = this.d;
-        l44 l44Var = this.r;
-        if (!z2 || ((k44Var.length() == 0 && (l44Var == null || l44Var.getSelectedCategory() == null)) || z)) {
-            this.c.b((k44Var.length() > 0 || (l44Var != null && l44Var.x3 > 0.5f && (l44Var.s3 || l44Var.getSelectedCategory() != null))) ? 1 : 0);
-            this.G = false;
-        }
-    }
-
-    @Override // za4
-    public final void q(int i, float f, float f2, ab4 ab4Var) {
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View view;
+        m54 m54Var = this.G;
+        rxb rxbVar = m54Var.a2;
         if (i == 0) {
-            View view = this.e;
-            view.setAlpha(f);
-            view.setVisibility(f > 0.0f ? 0 : 4);
+            view = new v44(m54Var.getContext());
+        } else if (i == 1) {
+            View view2 = new View(m54Var.getContext());
+            view2.setLayoutParams(new ng9(-1, m54Var.c1));
+            view = view2;
+        } else if (i == 3) {
+            view = new odb(m54Var.getContext(), true, false, m54Var.a2, m54Var.j2);
+        } else if (i == 4) {
+            ViewGroup.LayoutParams ng9Var = new ng9(-1, bm.M(79.0f));
+            View view3 = this.c;
+            view3.setLayoutParams(ng9Var);
+            view = view3;
+        } else if (i != 5) {
+            kd kdVar = new kd((byte) 18, m54Var.getContext(), this);
+            TextView textView = new TextView(m54Var.getContext());
+            go4.u(16.0f, 2131747859, 1, textView, null);
+            int i2 = vxb.xf;
+            xyb.X(textView, i2, rxbVar);
+            kdVar.addView(textView, x2f.d(-2, -2.0f, 49, 0.0f, 10.0f, 0.0f, 0.0f));
+            ImageView imageView = new ImageView(m54Var.getContext());
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.setImageResource(R.drawable.msg_emoji_question);
+            xyb.s(imageView, i2, rxbVar, PorterDuff.Mode.MULTIPLY);
+            kdVar.addView(imageView, x2f.e(48, 48, 85));
+            imageView.setOnClickListener(new h6(this, (byte) 5));
+            kdVar.setLayoutParams(new ng9(-1, -2));
+            view = kdVar;
+        } else {
+            View view4 = new View(m54Var.getContext());
+            view4.setLayoutParams(new ng9(-1, bm.M(68.0f)));
+            view = view4;
         }
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            this.d.setCursorColor(this.H.y(jwb.Bi));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    @Override // za4
-    public final void I(float f, int i) {
+        return new kf9(view);
     }
 }

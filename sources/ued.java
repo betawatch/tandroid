@@ -1,82 +1,162 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.util.Log;
+import j$.util.List;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.RandomAccess;
+import java.util.function.UnaryOperator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ued extends ffd {
-    public final /* synthetic */ byte b = 0;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+public abstract class ued extends red implements List, RandomAccess, j$.util.List {
+    public static final sed n = new sed(ved.s, 0);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ued(ved vedVar, efd efdVar, av2 av2Var) {
-        super(efdVar);
-        this.c = av2Var;
-        this.d = vedVar;
+    @Override // java.util.List
+    public final void add(int i, Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // ffd
-    public final void a() {
-        io5 xrfVar;
-        byte b = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                ((ved) obj).c.g((av2) obj2);
-                break;
-            default:
-                yed yedVar = (yed) obj2;
-                rgd rgdVar = (rgd) obj;
-                if (yedVar.i(0)) {
-                    av2 av2Var = rgdVar.b;
-                    if (!av2Var.c()) {
-                        if (yedVar.x && !av2Var.b()) {
-                            yedVar.f();
-                            yedVar.b();
-                            break;
-                        } else {
-                            yedVar.g(av2Var);
-                            break;
-                        }
-                    } else {
-                        ahd ahdVar = rgdVar.c;
-                        f5f.h(ahdVar);
-                        av2 av2Var2 = ahdVar.c;
-                        if (!av2Var2.c()) {
-                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(av2Var2)), new Exception());
-                            yedVar.g(av2Var2);
-                            break;
-                        } else {
-                            yedVar.E = true;
-                            IBinder iBinder = ahdVar.b;
-                            if (iBinder == null) {
-                                xrfVar = null;
-                            } else {
-                                int i = f5.b;
-                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-                                xrfVar = queryLocalInterface instanceof io5 ? (io5) queryLocalInterface : new xrf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-                            }
-                            f5f.h(xrfVar);
-                            yedVar.F = xrfVar;
-                            yedVar.G = ahdVar.d;
-                            yedVar.H = ahdVar.e;
-                            yedVar.b();
+    @Override // java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final boolean equals(Object obj) {
+        Object next;
+        Object next2;
+        int i;
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof List) {
+            List list = (List) obj;
+            int size = size();
+            if (size == list.size()) {
+                if (list instanceof RandomAccess) {
+                    for (0; i < size; i + 1) {
+                        Object obj2 = get(i);
+                        Object obj3 = list.get(i);
+                        i = (obj2 == obj3 || (obj2 != null && obj2.equals(obj3))) ? i + 1 : 0;
+                    }
+                    return true;
+                }
+                sed listIterator = listIterator(0);
+                Iterator it = list.iterator();
+                while (true) {
+                    if (listIterator.hasNext()) {
+                        if (!it.hasNext() || ((next = listIterator.next()) != (next2 = it.next()) && (next == null || !next.equals(next2)))) {
                             break;
                         }
+                    } else if (!it.hasNext()) {
+                        return true;
                     }
                 }
-                break;
+            }
         }
+        return false;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ued(wed wedVar, yed yedVar, yed yedVar2, rgd rgdVar) {
-        super(yedVar);
-        this.c = yedVar2;
-        this.d = rgdVar;
+    @Override // red
+    public int h(Object[] objArr) {
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            objArr[i] = get(i);
+        }
+        return size;
+    }
+
+    @Override // java.util.Collection, java.util.List
+    public final int hashCode() {
+        int size = size();
+        int i = 1;
+        for (int i2 = 0; i2 < size; i2++) {
+            i = (i * 31) + get(i2).hashCode();
+        }
+        return i;
+    }
+
+    @Override // java.util.List
+    public final int indexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        int size = size();
+        for (int i = 0; i < size; i++) {
+            if (obj.equals(get(i))) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
+    public final /* synthetic */ Iterator iterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    public final int lastIndexOf(Object obj) {
+        if (obj == null) {
+            return -1;
+        }
+        for (int size = size() - 1; size >= 0; size--) {
+            if (obj.equals(get(size))) {
+                return size;
+            }
+        }
+        return -1;
+    }
+
+    @Override // java.util.List
+    public final /* synthetic */ ListIterator listIterator() {
+        return listIterator(0);
+    }
+
+    @Override // java.util.List
+    public final Object remove(int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void replaceAll(UnaryOperator unaryOperator) {
+        List.-CC.$default$replaceAll(this, unaryOperator);
+    }
+
+    @Override // java.util.List
+    public final Object set(int i, Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.List, j$.util.List
+    public final /* synthetic */ void sort(Comparator comparator) {
+        List.-CC.$default$sort(this, comparator);
+    }
+
+    @Override // java.util.List
+    /* renamed from: y */
+    public ued subList(int i, int i2) {
+        kef.b(i, i2, size());
+        int i3 = i2 - i;
+        return i3 == size() ? this : i3 == 0 ? ved.s : new ted(this, i, i3);
+    }
+
+    @Override // java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public final sed listIterator(int i) {
+        int size = size();
+        if (i >= 0 && i <= size) {
+            return isEmpty() ? n : new sed(this, i);
+        }
+        tu3.g(kef.c(i, size, "index"));
+        return null;
     }
 }

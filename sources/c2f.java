@@ -1,19 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class c2f implements fy7 {
-    public static final c2f a = new c2f();
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
 
-    static {
-        gwb.y(gwb.p(wvd.class, new rtd(1)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class c2f extends ked implements IInterface {
+    public final int b;
+
+    public c2f(byte[] bArr) {
+        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
+        z6f.b(bArr.length == 25);
+        this.b = Arrays.hashCode(bArr);
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static byte[] U(String str) {
+        try {
+            return str.getBytes("ISO-8859-1");
+        } catch (UnsupportedEncodingException e) {
+            f57.a(e);
+            return null;
         }
-        throw null;
+    }
+
+    public abstract byte[] T();
+
+    @Override // ked
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        if (i == 1) {
+            ez7 ez7Var = new ez7(T());
+            parcel2.writeNoException();
+            tvd.b(parcel2, ez7Var);
+            return true;
+        }
+        if (i != 2) {
+            return false;
+        }
+        parcel2.writeNoException();
+        parcel2.writeInt(this.b);
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof c2f) {
+            try {
+                c2f c2fVar = (c2f) obj;
+                if (c2fVar.b == this.b) {
+                    return Arrays.equals(T(), (byte[]) ez7.U(new ez7(c2fVar.T())));
+                }
+            } catch (RemoteException e) {
+                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.b;
     }
 }

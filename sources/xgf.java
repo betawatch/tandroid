@@ -1,53 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class xgf extends isf {
-    private static final xgf zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-
-    static {
-        xgf xgfVar = new xgf();
-        zzb = xgfVar;
-        isf.e(xgf.class, xgfVar);
+public abstract class xgf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = ygf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ei6.j(ms9.j(i2, "negative size: "));
+                    return;
+                }
+                a = ygf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public static ugf l() {
-        return (ugf) zzb.j();
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : ygf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    public static /* synthetic */ void m(xgf xgfVar, String str) {
-        str.getClass();
-        xgfVar.zzd |= 1;
-        xgfVar.zze = str;
-    }
-
-    public static /* synthetic */ void n(xgf xgfVar, String str) {
-        str.getClass();
-        xgfVar.zzd |= 2;
-        xgfVar.zzf = str;
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return ygf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        if (i2 >= 0) {
+            return ygf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 3) {
-            return new xgf();
-        }
-        if (i2 == 4) {
-            return new ugf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        ei6.j(ms9.j(i2, "negative size: "));
+        return null;
     }
 }

@@ -1,83 +1,86 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class hrb extends u94 {
-    public final Rect o;
-    public final /* synthetic */ jrb p;
+public final /* synthetic */ class hrb implements Vector.TLDeserializer {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hrb(jrb jrbVar, jrb jrbVar2) {
-        super(jrbVar2);
-        this.p = jrbVar;
-        this.o = new Rect();
+    public /* synthetic */ hrb(byte b) {
+        this.a = b;
     }
 
-    @Override // u94
-    public final int g(float f, float f2) {
-        int i;
-        jrb jrbVar = this.p;
-        int childCount = jrbVar.getChildCount();
-        for (int i2 = 0; i2 < childCount; i2++) {
-            crb e = jrbVar.e(i2);
-            if (e.k > 0 && (i = e.l) > 0) {
-                if (f >= e.p && f < r5 + r3) {
-                    if (f2 >= e.q && f2 < r2 + i) {
-                        return i2;
-                    }
-                }
-            }
+    @Override // org.telegram.tgnet.Vector.TLDeserializer
+    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
+        switch (this.a) {
+            case 0:
+                return TL_phone.TL_groupCallStreamChannel.TLdeserialize(inputSerializedData, i, z);
+            case 1:
+                return TL_stars.TL_starsGiftOption.TLdeserialize(inputSerializedData, i, z);
+            case 2:
+                return TL_stars.TL_starsGiveawayOption.TLdeserialize(inputSerializedData, i, z);
+            case 3:
+                return TL_stars.TL_starsTopupOption.TLdeserialize(inputSerializedData, i, z);
+            case 4:
+                return TL_stars.SavedStarGift.TLdeserialize(inputSerializedData, i, z);
+            case 5:
+                return TL_stars.TL_payments_starGiftOnchainOfferTxMessage.TLdeserialize(inputSerializedData, i, z);
+            case 6:
+                return TL_stars.StarsSubscription.TLdeserialize(inputSerializedData, i, z);
+            case 7:
+                return TL_stars.StarsTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 8:
+                return TL_stars.TL_AuctionBidLevel.TLdeserialize(inputSerializedData, i, z);
+            case 9:
+                return TL_stars.StarGiftAuctionRound.TLdeserialize(inputSerializedData, i, z);
+            case 10:
+                return TL_stars.TL_starGiftCollection.TLdeserialize(inputSerializedData, i, z);
+            case 11:
+                return TL_stars.StarGiftAttribute.TLdeserialize(inputSerializedData, i, z);
+            case 12:
+                return TL_stars.StarsAmount.TLdeserialize(inputSerializedData, i, z);
+            case 13:
+                return TL_stars.StarGift.TLdeserialize(inputSerializedData, i, z);
+            case 14:
+                return TL_stars.TL_starsGiveawayWinnersOption.TLdeserialize(inputSerializedData, i, z);
+            case 15:
+                return TLRPC.MessageMedia.TLdeserialize(inputSerializedData, i, z);
+            case 16:
+                return TL_stars.starGiftAttributeCounter.TLdeserialize(inputSerializedData, i, z);
+            case 17:
+                return TL_stars.StarGiftUpgradePrice.TLdeserialize(inputSerializedData, i, z);
+            case 18:
+                return TL_stats.BroadcastRevenueTransaction.TLdeserialize(inputSerializedData, i, z);
+            case 19:
+                return TL_stats.PostInteractionCounters.TLdeserialize(inputSerializedData, i, z);
+            case 20:
+                return TL_stats.TL_statsGroupTopPoster.TLdeserialize(inputSerializedData, i, z);
+            case 21:
+                return TL_stats.TL_statsGroupTopAdmin.TLdeserialize(inputSerializedData, i, z);
+            case 22:
+                return TL_stats.TL_statsGroupTopInviter.TLdeserialize(inputSerializedData, i, z);
+            case 23:
+                return TL_stats.PublicForward.TLdeserialize(inputSerializedData, i, z);
+            case 24:
+                return TL_stories.TL_storyAlbum.TLdeserialize(inputSerializedData, i, z);
+            case 25:
+                return TL_stories.TL_foundStory.TLdeserialize(inputSerializedData, i, z);
+            case 26:
+                return TL_stories.StoryItem.TLdeserialize(inputSerializedData, i, z);
+            case 27:
+                return TL_stories.Boost.TLdeserialize(inputSerializedData, i, z);
+            case 28:
+                return TL_stories.PrepaidGiveaway.TLdeserialize(inputSerializedData, i, z);
+            default:
+                return TL_stories.TL_myBoost.TLdeserialize(inputSerializedData, i, z);
         }
-        return TLObject.FLAG_31;
-    }
-
-    @Override // u94
-    public final void h(ArrayList arrayList) {
-        jrb jrbVar = this.p;
-        int childCount = jrbVar.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            crb e = jrbVar.e(i);
-            if (e.k > 0 && e.l > 0) {
-                arrayList.add(Integer.valueOf(i));
-            }
-        }
-    }
-
-    @Override // u94
-    public final void l(int i, v4 v4Var) {
-        Rect rect = this.o;
-        if (i >= 0) {
-            jrb jrbVar = this.p;
-            if (i < jrbVar.getChildCount()) {
-                crb e = jrbVar.e(i);
-                int i2 = e.p;
-                int i3 = e.q;
-                rect.set(i2, i3, e.k + i2, e.l + i3);
-                v4Var.h(rect);
-                v4Var.i("android.widget.TextView");
-                v4Var.a.setEnabled(true);
-                brb brbVar = e.b;
-                CharSequence text = brbVar != null ? brbVar.getText() : null;
-                if (text == null || text.length() == 0) {
-                    text = " ";
-                }
-                v4Var.o(text);
-                TL_iv.pageTableCell pagetablecell = e.c;
-                if (pagetablecell == null || !pagetablecell.header) {
-                    return;
-                }
-                v4Var.k(true);
-                return;
-            }
-        }
-        rect.set(0, 0, 1, 1);
-        v4Var.h(rect);
-        v4Var.p(false);
-        v4Var.j("");
     }
 }

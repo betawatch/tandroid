@@ -1,55 +1,144 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.os.Bundle;
+import java.util.regex.Pattern;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class loa extends jf9 {
-    public final /* synthetic */ eoa a;
-    public final /* synthetic */ era b;
+public final /* synthetic */ class loa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nsa b;
 
-    public loa(era eraVar, eoa eoaVar) {
-        this.b = eraVar;
-        this.a = eoaVar;
+    public /* synthetic */ loa(nsa nsaVar, byte b) {
+        this.a = b;
+        this.b = nsaVar;
     }
 
-    @Override // jf9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
-        eoa eoaVar = this.a;
-        if (eoaVar.h.getAdapter() == this.b.R) {
-            int S = RecyclerView.S(view);
-            rect.left = 0;
-            rect.bottom = 0;
-            foa foaVar = eoaVar.x;
-            foaVar.z1();
-            if (S <= foaVar.U) {
-                rect.top = 0;
-            } else {
-                rect.top = am.M(2.0f);
-            }
-            rect.right = eoaVar.x.C1(S) ? 0 : am.M(2.0f);
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        byte b2 = 0;
+        nsa nsaVar = this.b;
+        switch (b) {
+            case 0:
+                nsaVar.j0();
+                break;
+            case 1:
+                nsaVar.u2 = (int) nsaVar.S0.c(nsa.A2);
+                nsaVar.p();
+                if (nsaVar.b0 != null) {
+                    nsaVar.K1();
+                }
+                gra[] graVarArr = nsaVar.n0;
+                if (graVarArr != null) {
+                    for (gra graVar : graVarArr) {
+                        if (graVar != null) {
+                            int paddingTop = graVar.h.getPaddingTop();
+                            qpa qpaVar = graVar.h;
+                            int paddingLeft = qpaVar.getPaddingLeft();
+                            int V = nsaVar.V(graVar.F);
+                            int paddingRight = graVar.h.getPaddingRight();
+                            qpa qpaVar2 = graVar.h;
+                            int U = nsaVar.U(nsaVar.w0());
+                            qpaVar2.j3 = U;
+                            qpaVar.setPadding(paddingLeft, V, paddingRight, U);
+                            bm.K(graVar.h, new poa(graVar, paddingTop - graVar.h.getPaddingTop(), b2));
+                        }
+                    }
+                    break;
+                }
+                break;
+            case 2:
+                nsaVar.setVisibleHeight(nsaVar.S1);
+                break;
+            case 3:
+                dk.P(nsaVar.getContext(), nsaVar.y1, nsaVar.I1, new noa(nsaVar));
+                break;
+            case 4:
+                Bundle j = a37.j(2, TeXSymbolParser.TYPE_ATTR);
+                j.putLong("dialog_id", -nsaVar.g1.id);
+                us6 us6Var = new us6(j, null);
+                us6Var.c = nsaVar.g1;
+                nsaVar.y1.presentFragment(us6Var);
+                break;
+            case 5:
+                e eVar = nsaVar.y1;
+                nlb D = nlb.D(eVar.getParentActivity(), eVar.getCurrentAccount());
+                long j2 = nsaVar.m1;
+                String currentLang = nsaVar.a0.getCurrentLang();
+                D.w0 = j2;
+                D.x0 = currentLang;
+                D.R(null);
+                D.w0 = j2;
+                D.x0 = currentLang;
+                break;
+            case 6:
+                nsaVar.a0.f();
+                break;
+            case 7:
+                hpa hpaVar = nsaVar.a0;
+                if (hpaVar.d()) {
+                    hpaVar.h();
+                    break;
+                } else {
+                    hpaVar.f();
+                    break;
+                }
+            case 8:
+                hpa hpaVar2 = nsaVar.a0;
+                hpaVar2.b(hpaVar2.getCurrentLang());
+                break;
+            case 9:
+                e eVar2 = nsaVar.y1;
+                eVar2.getMessagesController().c5(false);
+                Bundle bundle = new Bundle();
+                bundle.putLong("user_id", eVar2.getUserConfig().e());
+                eVar2.presentFragment(new gw1(bundle), true);
+                break;
+            case 10:
+                e eVar3 = nsaVar.y1;
+                try {
+                    my6 mediaDataController = eVar3.getMediaDataController();
+                    long e = eVar3.getUserConfig().e();
+                    Pattern pattern = my6.U1;
+                    mediaDataController.z0(e, 0, null);
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+            case 11:
+                e eVar4 = nsaVar.y1;
+                TLRPC.User f = eVar4.getUserConfig().f();
+                dk.r(eVar4, false, null, f, false, true, false, true, new u0a(nsaVar, f, (byte) 7));
+                break;
+            case 12:
+                ipa ipaVar = nsaVar.b0;
+                ipaVar.getClass();
+                ipaVar.i(new l29(ipaVar, (byte) 1), null);
+                break;
+            case 13:
+                nsaVar.b0.setReordering(true);
+                break;
+            case 14:
+                if (!nsaVar.q0()) {
+                    nsaVar.H1();
+                    break;
+                }
+                break;
+            default:
+                nsaVar.p1(false);
+                yua yuaVar = nsaVar.I;
+                if (yuaVar != null) {
+                    yuaVar.x(true);
+                } else {
+                    nsaVar.H.r(true);
+                }
+                nsaVar.d1 = 0;
+                break;
         }
-        if (!(view instanceof hra)) {
-            rect.left = 0;
-            rect.top = 0;
-            rect.bottom = 0;
-            rect.right = 0;
-            return;
-        }
-        hra hraVar = (hra) view;
-        eoaVar.h.getClass();
-        int S2 = RecyclerView.S(hraVar);
-        int i = eoaVar.x.J;
-        hraVar.b0 = S2 < i;
-        int i2 = S2 % i;
-        hraVar.W = i2 == 0;
-        hraVar.a0 = i2 == i - 1;
-        rect.left = 0;
-        rect.top = 0;
-        rect.bottom = 0;
-        rect.right = 0;
     }
 }

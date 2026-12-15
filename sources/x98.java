@@ -1,14 +1,33 @@
 // default package
 
-import android.view.MotionEvent;
-import android.webkit.WebView;
+import java.util.ArrayList;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class x98 extends WebView {
-    @Override // android.webkit.WebView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        getParent().requestDisallowInterceptTouchEvent(true);
-        return super.onTouchEvent(motionEvent);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class x98 {
+    static {
+        Pattern.compile("(....|\\.\\.)(\\[(.*)\\])?");
+    }
+
+    public static String a(zz0 zz0Var, String str) {
+        gy2 parent = zz0Var.getParent();
+        ArrayList arrayList = ((ii0) parent).b;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            zz0 zz0Var2 = (zz0) obj;
+            if (zz0Var2.getType().equals(zz0Var.getType())) {
+                if (zz0Var2 == zz0Var) {
+                    break;
+                }
+                i++;
+            }
+        }
+        String concat = String.format("/%s[%d]", zz0Var.getType(), Integer.valueOf(i)).concat(str);
+        return parent instanceof zz0 ? a((zz0) parent, concat) : concat;
     }
 }

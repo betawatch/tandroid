@@ -1,136 +1,77 @@
 // default package
 
-import android.view.SurfaceView;
-import org.telegram.messenger.video.VideoPlayerHolderBase;
+import android.app.Activity;
+import android.app.Dialog;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class tkb extends VideoPlayerHolderBase {
-    public boolean a;
-    public final /* synthetic */ ukb b;
+public final class tkb extends e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nlb b;
 
-    public tkb(ukb ukbVar, SurfaceView surfaceView, mkb mkbVar) {
-        this.b = ukbVar;
-        if (ukbVar.a) {
-            with(surfaceView);
-        } else {
-            with(mkbVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tkb(nlb nlbVar, byte b) {
+        super(null);
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = nlbVar;
+                super(null);
+                this.currentAccount = nlbVar.c;
+                break;
+            default:
+                this.b = nlbVar;
+                break;
         }
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final boolean needRepeat() {
-        return this.b.m1;
+    @Override // org.telegram.ui.ActionBar.e, fx5
+    public final Activity getParentActivity() {
+        byte b = this.a;
+        nlb nlbVar = this.b;
+        switch (b) {
+        }
+        return nlbVar.b;
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onRenderedFirstFrame() {
-        ukb ukbVar = this.b;
-        k40 k40Var = ukbVar.G0;
-        if (k40Var != null) {
-            k40Var.a = true;
-            this.firstFrameRendered = true;
-            k40Var.m();
-            if (!this.paused || ukbVar.D0 == null) {
-                return;
-            }
-            prepareStub();
+    @Override // org.telegram.ui.ActionBar.e
+    public final rxb getResourceProvider() {
+        byte b = this.a;
+        nlb nlbVar = this.b;
+        switch (b) {
+            case 0:
+                return new yv0(nlbVar.a, (byte) 8);
+            default:
+                return new yv0(nlbVar.a, (byte) 9);
         }
     }
 
-    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
-    public final void onStateChanged(boolean z, int i) {
-        if (i == 3 || i == 2) {
-            if (this.firstFrameRendered && i == 2) {
-                this.a = true;
-                final byte b = 0;
-                am.f3(new Runnable(this) { // from class: skb
-                    public final /* synthetic */ tkb b;
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        byte b = this.a;
+        return false;
+    }
 
-                    {
-                        this.b = this;
-                    }
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean presentFragment(e eVar) {
+        switch (this.a) {
+            case 0:
+                this.b.T();
+                return false;
+            default:
+                return super.presentFragment(eVar);
+        }
+    }
 
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        tkb tkbVar = this.b;
-                        switch (b2) {
-                            case 0:
-                                zd8 w = tkbVar.b.w();
-                                if (w != null) {
-                                    yd8 yd8Var = w.o1;
-                                    if (yd8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(w.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        j10.q(yd8Var.a.id, sb);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                zd8 w2 = tkbVar.b.w();
-                                if (w2 != null) {
-                                    yd8 yd8Var2 = w2.o1;
-                                    if (yd8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(w2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        j10.q(yd8Var2.a.id, sb2);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-            }
-            if (this.a && i == 3) {
-                this.a = false;
-                final byte b2 = 1;
-                am.f3(new Runnable(this) { // from class: skb
-                    public final /* synthetic */ tkb b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b22 = b2;
-                        tkb tkbVar = this.b;
-                        switch (b22) {
-                            case 0:
-                                zd8 w = tkbVar.b.w();
-                                if (w != null) {
-                                    yd8 yd8Var = w.o1;
-                                    if (yd8Var.a != null) {
-                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
-                                        sb.append(w.getCurrentPeer());
-                                        sb.append(" storyId=");
-                                        j10.q(yd8Var.a.id, sb);
-                                        break;
-                                    }
-                                }
-                                break;
-                            default:
-                                zd8 w2 = tkbVar.b.w();
-                                if (w2 != null) {
-                                    yd8 yd8Var2 = w2.o1;
-                                    if (yd8Var2.a != null) {
-                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
-                                        sb2.append(w2.getCurrentPeer());
-                                        sb2.append(" storyId=");
-                                        j10.q(yd8Var2.a.id, sb2);
-                                        break;
-                                    }
-                                }
-                                break;
-                        }
-                    }
-                });
-            }
+    @Override // org.telegram.ui.ActionBar.e
+    public final Dialog showDialog(Dialog dialog) {
+        switch (this.a) {
+            case 1:
+                dialog.show();
+                return dialog;
+            default:
+                return super.showDialog(dialog);
         }
     }
 }

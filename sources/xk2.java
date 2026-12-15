@@ -1,188 +1,93 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.lang.reflect.Method;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class xk2 extends vy0 {
-    public final Drawable h1;
-    public final ArrayList i1;
-    public final uk2 j1;
-    public final wk2 k1;
-    public final boolean l1;
-    public int m1;
-    public final int[] n1;
-    public final byte o1;
-    public int p1;
-    public boolean q1;
-    public pg1 r1;
-    public int s1;
-    public int t1;
-    public int u1;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class xk2 {
+    public static final xk2 c = new xk2();
+    public final HashMap a = new HashMap();
+    public final HashMap b = new HashMap();
 
-    public xk2(Activity activity, TLRPC.Chat chat) {
-        super(1, (ewb) null, (Context) activity, false);
-        ArrayList arrayList = new ArrayList();
-        this.i1 = arrayList;
-        int i = 2;
-        this.n1 = new int[2];
-        this.l1 = true;
-        this.u0 = false;
-        TLRPC.ChatFull N0 = li7.s1(this.a).N0(chat.id);
-        int i2 = N0 != null ? N0.ttl_period : 0;
-        if (i2 == 0) {
-            this.o1 = (byte) 0;
-            this.p1 = 0;
-            i = 0;
-        } else if (i2 == 86400) {
-            this.o1 = (byte) 1;
-            this.p1 = 1;
-            i = 1;
-        } else if (i2 == 604800) {
-            this.o1 = (byte) 2;
-            this.p1 = 2;
-        } else {
-            i = 3;
-            this.o1 = (byte) 3;
-            this.p1 = 3;
+    public static void b(HashMap hashMap, wk2 wk2Var, l96 l96Var, Class cls) {
+        l96 l96Var2 = (l96) hashMap.get(wk2Var);
+        if (l96Var2 == null) {
+            hashMap.put(wk2Var, l96Var);
+            return;
         }
-        Drawable mutate = activity.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
-        this.h1 = mutate;
-        int i3 = jwb.h5;
-        mutate.setColorFilter(new PorterDuffColorFilter(jwb.w0(i3, this.H0), PorterDuff.Mode.MULTIPLY));
-        tk2 tk2Var = new tk2(this, activity);
-        tk2Var.setFillViewport(true);
-        tk2Var.setWillNotDraw(false);
-        tk2Var.setClipToPadding(false);
-        int i4 = this.s0;
-        tk2Var.setPadding(i4, 0, i4, 0);
-        this.b = tk2Var;
-        uk2 uk2Var = new uk2(this, activity);
-        this.j1 = uk2Var;
-        uk2Var.setOrientation(1);
-        tk2Var.addView(uk2Var, b1f.x(-1, -2, 80));
-        this.N = uk2Var;
-        djc.h(this.a).e();
-        li7.s1(this.a);
-        ca9 ca9Var = new ca9(activity);
-        ca9Var.setAutoRepeat(false);
-        ca9Var.f(R.raw.utyan_private, ru7.E1, ru7.E1, null);
-        ca9Var.setPadding(0, am.M(20.0f), 0, 0);
-        ca9Var.d();
-        uk2Var.addView(ca9Var, b1f.t(ru7.p2, ru7.p2, 49, 17, 0, 17, 0));
-        TextView textView = new TextView(activity);
-        zr8.v(textView, 1, 24.0f);
-        zr8.x(textView, jwb.j5, null, null, 2131753855);
-        uk2Var.addView(textView, b1f.t(-2, -2, 49, 17, 18, 17, 0));
-        TextView textView2 = new TextView(activity);
-        textView2.setTextSize(1, 14.0f);
-        hxb.X(textView2, jwb.r5, null);
-        textView2.setGravity(1);
-        if (!ve2.T(chat) || chat.megagroup) {
-            textView2.setText(jh6.M0(2131753856, null));
-        } else {
-            textView2.setText(jh6.M0(2131753857, null));
+        if (l96Var == l96Var2) {
+            return;
         }
-        uk2Var.addView(textView2, b1f.t(-2, -2, 49, 30, 22, 30, 20));
-        eva evaVar = new eva(activity, null);
-        evaVar.setCallback(new vk2(this, tk2Var));
-        evaVar.b(i, null, jh6.M0(2131753835, null), jh6.M0(2131753865, null), jh6.M0(2131753864, null), jh6.M0(2131753866, null));
-        uk2Var.addView(evaVar, b1f.k(0.0f, 8.0f, 0.0f, 0.0f, -1, -2));
-        FrameLayout frameLayout = new FrameLayout(activity);
-        zo2 zo2Var = new zo2(new ColorDrawable(jwb.w0(jwb.a7, this.H0)), jwb.X0(activity, R.drawable.greydivider_bottom, jwb.b7));
-        zo2Var.x = true;
-        frameLayout.setBackgroundDrawable(zo2Var);
-        arrayList.add(zo2Var);
-        uk2Var.addView(frameLayout, b1f.o(-1, -2));
-        rtb rtbVar = new rtb(activity, null);
-        rtbVar.setText(jh6.M0(2131753838, null));
-        frameLayout.addView(rtbVar);
-        wk2 wk2Var = new wk2(activity);
-        this.k1 = wk2Var;
-        hxb.h(i3, null, wk2Var);
-        wk2Var.setText(jh6.M0(2131753831, null));
-        wk2Var.a.setOnClickListener(new u81(this, (byte) 16));
-        frameLayout.addView(wk2Var);
-        z0(false);
+        throw new IllegalArgumentException("Method " + wk2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + l96Var2 + ", new value " + l96Var);
     }
 
-    @Override // vy0
-    public final boolean A() {
-        return false;
-    }
-
-    @Override // vy0
-    public final void l0() {
-        ArrayList arrayList = this.i1;
-        try {
-            super.l0();
-            int w0 = jwb.w0(jwb.a7, this.H0);
-            int w02 = jwb.w0(jwb.b7, this.H0);
-            if (w0 != this.t1 || w02 != this.u1) {
-                this.t1 = w0;
-                this.u1 = w02;
-                for (int i = 0; i < arrayList.size(); i++) {
-                    zo2 zo2Var = (zo2) arrayList.get(i);
-                    jwb.B1(zo2Var, w0, false);
-                    if (zo2Var.b != null) {
-                        jwb.B1(zo2Var, w02, true);
+    public final vk2 a(Class cls, Method[] methodArr) {
+        int i;
+        Class superclass = cls.getSuperclass();
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = this.a;
+        if (superclass != null) {
+            vk2 vk2Var = (vk2) hashMap2.get(superclass);
+            if (vk2Var == null) {
+                vk2Var = a(superclass, null);
+            }
+            hashMap.putAll(vk2Var.b);
+        }
+        for (Class<?> cls2 : cls.getInterfaces()) {
+            vk2 vk2Var2 = (vk2) hashMap2.get(cls2);
+            if (vk2Var2 == null) {
+                vk2Var2 = a(cls2, null);
+            }
+            for (Map.Entry entry : vk2Var2.b.entrySet()) {
+                b(hashMap, (wk2) entry.getKey(), (l96) entry.getValue(), cls);
+            }
+        }
+        if (methodArr == null) {
+            try {
+                methodArr = cls.getDeclaredMethods();
+            } catch (NoClassDefFoundError e) {
+                throw new IllegalArgumentException("The observer class has some methods that use newer APIs which are not available in the current OS version. Lifecycles cannot access even other methods so you should make sure that your observer classes only access framework classes that are available in your min API level OR use lifecycle:compiler annotation processor.", e);
+            }
+        }
+        boolean z = false;
+        for (Method method : methodArr) {
+            j08 j08Var = (j08) method.getAnnotation(j08.class);
+            if (j08Var != null) {
+                Class<?>[] parameterTypes = method.getParameterTypes();
+                if (parameterTypes.length <= 0) {
+                    i = 0;
+                } else {
+                    if (!v96.class.isAssignableFrom(parameterTypes[0])) {
+                        ei6.j("invalid parameter type. Must be one and instanceof LifecycleOwner");
+                        return null;
                     }
-                    zo2Var.invalidateSelf();
+                    i = 1;
                 }
-            }
-            int w03 = jwb.w0(jwb.h5, this.H0);
-            Drawable drawable = this.h1;
-            if (drawable == null || w03 == this.s1) {
-                return;
-            }
-            this.s1 = w03;
-            drawable.setColorFilter(new PorterDuffColorFilter(w03, PorterDuff.Mode.MULTIPLY));
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    public final void y0() {
-        View childAt = this.j1.getChildAt(0);
-        int[] iArr = this.n1;
-        childAt.getLocationInWindow(iArr);
-        int max = Math.max(iArr[1] - am.M(this.l1 ? 6.0f : 19.0f), 0);
-        if (this.m1 != max) {
-            this.m1 = max;
-            this.b.invalidate();
-        }
-    }
-
-    public final void z0(boolean z) {
-        byte b = this.o1;
-        int i = this.p1;
-        wk2 wk2Var = this.k1;
-        if (b != i || this.l1) {
-            wk2Var.setVisibility(0);
-            if (z) {
-                wk2Var.animate().alpha(1.0f).setDuration(180L).start();
-                return;
-            } else {
-                wk2Var.setAlpha(1.0f);
-                return;
+                l96 value = j08Var.value();
+                if (parameterTypes.length > 1) {
+                    if (!l96.class.isAssignableFrom(parameterTypes[1])) {
+                        ei6.j("invalid parameter type. second arg must be an event");
+                        return null;
+                    }
+                    if (value != l96.ON_ANY) {
+                        ei6.j("Second arg is supported only for ON_ANY value");
+                        return null;
+                    }
+                    i = 2;
+                }
+                if (parameterTypes.length > 2) {
+                    ei6.j("cannot have more than 2 params");
+                    return null;
+                }
+                b(hashMap, new wk2(i, method), value, cls);
+                z = true;
             }
         }
-        if (z) {
-            wk2Var.animate().alpha(0.0f).setDuration(180L).start();
-        } else {
-            wk2Var.setVisibility(4);
-            wk2Var.setAlpha(0.0f);
-        }
+        vk2 vk2Var3 = new vk2(hashMap);
+        hashMap2.put(cls, vk2Var3);
+        this.b.put(cls, Boolean.valueOf(z));
+        return vk2Var3;
     }
 }

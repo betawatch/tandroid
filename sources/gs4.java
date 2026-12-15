@@ -1,46 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class gs4 implements dac {
-    public final dac a;
+public final class gs4 extends zd9 {
+    public static final gs4 c;
 
-    public gs4(dac dacVar) {
-        this.a = dacVar;
+    static {
+        gs4 gs4Var = new gs4();
+        c = gs4Var;
+        gs4Var.setStackTrace(zd9.b);
     }
 
-    @Override // dac
-    public void a(long j, int i, int i2, int i3, cac cacVar) {
-        this.a.a(j, i, i2, i3, cacVar);
-    }
-
-    @Override // dac
-    public void b(o58 o58Var, int i, int i2) {
-        this.a.b(o58Var, i, i2);
-    }
-
-    @Override // dac
-    public int c(g93 g93Var, int i, boolean z) {
-        return this.a.c(g93Var, i, z);
-    }
-
-    @Override // dac
-    public final void d(long j) {
-        this.a.d(j);
-    }
-
-    @Override // dac
-    public void e(int i, o58 o58Var) {
-        this.a.e(i, o58Var);
-    }
-
-    @Override // dac
-    public int f(g93 g93Var, int i, boolean z) {
-        return this.a.f(g93Var, i, z);
-    }
-
-    @Override // dac
-    public void g(sr4 sr4Var) {
-        this.a.g(sr4Var);
+    public static gs4 a() {
+        return zd9.a ? new gs4() : c;
     }
 }

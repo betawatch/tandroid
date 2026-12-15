@@ -1,26 +1,47 @@
 // default package
 
-import android.app.Activity;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class fr1 extends vb2 {
-    public final /* synthetic */ hw1 N;
+public final /* synthetic */ class fr1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gr1 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ gd9 e;
+    public final /* synthetic */ float f;
+    public final /* synthetic */ float h;
+    public final /* synthetic */ ud9 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fr1(hw1 hw1Var, Activity activity, int i, TLRPC.Document document, ewb ewbVar) {
-        super(activity, i, document, ewbVar);
-        this.N = hw1Var;
+    public /* synthetic */ fr1(gr1 gr1Var, int i, boolean z, gd9 gd9Var, float f, float f2, ud9 ud9Var, byte b) {
+        this.a = b;
+        this.b = gr1Var;
+        this.c = i;
+        this.d = z;
+        this.e = gd9Var;
+        this.f = f;
+        this.h = f2;
+        this.n = ud9Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        float y = getY();
-        hw1 hw1Var = this.N;
-        float y2 = hw1Var.g1.getY() + y;
-        this.K = hw1Var.m1.getBackgroundSizeY();
-        this.J = y2;
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        switch (this.a) {
+            case 0:
+                bm.g3(new fr1(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1), 50L);
+                break;
+            default:
+                gw1 gw1Var = this.b.s;
+                rg0 K6 = gw1Var.K6(this.c, true);
+                if (this.d) {
+                    i = ((e) gw1Var).currentAccount;
+                    qd9.d(gw1Var, this.e, K6, null, this.f, this.h, this.n, i, 1);
+                    qd9.f();
+                    break;
+                }
+                break;
+        }
     }
 }

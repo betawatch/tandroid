@@ -1,133 +1,176 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class x63 implements rmb {
-    public static final m61 c = new m61(new y41(3), eq7.b);
-    public final bu5 a;
-    public final long[] b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class x63 extends Drawable {
+    public final Drawable a;
+    public final RectF b = new RectF();
+    public final Paint c;
+    public final Paint d;
+    public int e;
+    public final int f;
+    public float g;
+    public boolean h;
+    public float i;
+    public float j;
+    public float k;
 
-    /* JADX WARN: Removed duplicated region for block: B:45:0x0104  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0110 A[SYNTHETIC] */
+    public x63(Context context, int i, int i2) {
+        Paint paint = new Paint(1);
+        this.c = paint;
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        this.a = context.getDrawable(i);
+        this.f = i2;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(bm.O(1.7f));
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setColor(-16777216);
+        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(bm.O(2.5f));
+    }
+
+    public final void a(boolean z, boolean z2) {
+        if (this.h != z) {
+            this.h = z;
+            if (z2) {
+                this.g = z ? 0.0f : 1.0f;
+            } else {
+                this.g = z ? 1.0f : 0.0f;
+            }
+            invalidateSelf();
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0039  */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:16:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:19:0x0062  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x003b  */
+    @Override // android.graphics.drawable.Drawable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public x63(dh9 dh9Var) {
-        long j;
-        int i = dh9Var.d;
-        long j2 = -9223372036854775807L;
-        int i2 = 0;
-        if (i == 1) {
-            zt5 listIterator = dh9Var.listIterator(0);
-            Object next = listIterator.next();
-            if (listIterator.hasNext()) {
-                StringBuilder sb = new StringBuilder("expected one element but was: <");
-                sb.append(next);
-                while (i2 < 4 && listIterator.hasNext()) {
-                    sb.append(", ");
-                    sb.append(listIterator.next());
-                    i2++;
+    public final void draw(Canvas canvas) {
+        int v0;
+        int i;
+        boolean z = this.h;
+        if (z) {
+            float f = this.g;
+            if (f != 1.0f) {
+                this.g = f + 0.10666667f;
+                invalidateSelf();
+                if (this.g > 1.0f) {
+                    this.g = 1.0f;
                 }
-                if (listIterator.hasNext()) {
-                    sb.append(", ...");
+                int i2 = this.f;
+                v0 = i2 >= 0 ? -1 : vxb.v0(null, i2, false);
+                i = this.e;
+                Drawable drawable = this.a;
+                Paint paint = this.c;
+                if (i != v0) {
+                    this.e = v0;
+                    paint.setColor(v0);
+                    drawable.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
                 }
-                sb.append('>');
-                throw new IllegalArgumentException(sb.toString());
-            }
-            w63 w63Var = (w63) next;
-            long j3 = w63Var.b;
-            long j4 = w63Var.c;
-            long j5 = j3 == -9223372036854775807L ? 0L : j3;
-            bu5 bu5Var = w63Var.a;
-            if (j4 == -9223372036854775807L) {
-                this.a = bu5.u(bu5Var);
-                this.b = new long[]{j5};
+                if (this.g != 0.0f) {
+                    drawable.draw(canvas);
+                    return;
+                }
+                Rect bounds = drawable.getBounds();
+                RectF rectF = this.b;
+                rectF.set(bounds);
+                canvas.saveLayerAlpha(rectF, ov7.d4, 31);
+                drawable.draw(canvas);
+                float O = bm.O(4.5f) + rectF.left + this.i + this.j;
+                float O2 = ((bm.O(4.5f) + rectF.top) - bm.M(1.0f)) + this.j;
+                float M = ((rectF.right - bm.M(3.0f)) + this.i) - this.k;
+                float M2 = ((rectF.bottom - bm.M(1.0f)) - bm.M(3.0f)) - this.k;
+                boolean z2 = this.h;
+                float f2 = this.g;
+                if (z2) {
+                    M = go4.z(M, O, f2, O);
+                    M2 = go4.z(M2, O2, f2, O2);
+                } else {
+                    O = go4.z(1.0f, f2, M - O, O);
+                    O2 = go4.z(1.0f, f2, M2 - O2, O2);
+                }
+                float f3 = M2;
+                float f4 = O2;
+                float f5 = M;
+                float strokeWidth = f4 - paint.getStrokeWidth();
+                float strokeWidth2 = f3 - paint.getStrokeWidth();
+                Paint paint2 = this.d;
+                float f6 = O;
+                canvas.drawLine(f6, strokeWidth, f5, strokeWidth2, paint2);
+                float strokeWidth3 = ((paint2.getStrokeWidth() - paint.getStrokeWidth()) / 2.0f) + 1.0f;
+                canvas.drawLine(f6, f4 - strokeWidth3, f5, f3 - strokeWidth3, paint2);
+                canvas.drawLine(f6, f4, f5, f3, paint);
+                canvas.restore();
                 return;
-            } else {
-                zt5 zt5Var = bu5.b;
-                this.a = bu5.v(bu5Var, dh9.e);
-                this.b = new long[]{j5, j4 + j5};
-                return;
             }
         }
-        long[] jArr = new long[i << 1];
-        this.b = jArr;
-        Arrays.fill(jArr, Long.MAX_VALUE);
-        ArrayList arrayList = new ArrayList();
-        dh9 w = bu5.w(c, dh9Var);
-        int i3 = 0;
-        while (i2 < w.d) {
-            w63 w63Var2 = (w63) w.get(i2);
-            long j6 = w63Var2.b;
-            long j7 = w63Var2.c;
-            bu5 bu5Var2 = w63Var2.a;
-            j6 = j6 == j2 ? 0L : j6;
-            long j8 = j6 + j7;
-            if (i3 != 0) {
-                int i4 = i3 - 1;
-                long j9 = this.b[i4];
-                if (j9 >= j6) {
-                    if (j9 == j6 && ((bu5) arrayList.get(i4)).isEmpty()) {
-                        arrayList.set(i4, bu5Var2);
-                        j = j2;
-                    } else {
-                        j = j2;
-                        hod.f("CuesWithTimingSubtitle", "Truncating unsupported overlapping cues.");
-                        this.b[i4] = j6;
-                        arrayList.set(i4, bu5Var2);
-                    }
-                    if (j7 == j) {
-                        this.b[i3] = j8;
-                        arrayList.add(dh9.e);
-                        i3++;
-                    }
-                    i2++;
-                    j2 = j;
+        if (!z) {
+            float f7 = this.g;
+            if (f7 != 0.0f) {
+                this.g = f7 - 0.10666667f;
+                invalidateSelf();
+                if (this.g < 0.0f) {
+                    this.g = 0.0f;
                 }
             }
-            j = j2;
-            this.b[i3] = j6;
-            arrayList.add(bu5Var2);
-            i3++;
-            if (j7 == j) {
-            }
-            i2++;
-            j2 = j;
         }
-        this.a = bu5.q(arrayList);
-    }
-
-    @Override // rmb
-    public final int g(long j) {
-        int b = nkc.b(this.b, j, false);
-        if (b < this.a.size()) {
-            return b;
+        int i22 = this.f;
+        if (i22 >= 0) {
         }
-        return -1;
-    }
-
-    @Override // rmb
-    public final long i(int i) {
-        g5f.f(i < this.a.size());
-        return this.b[i];
-    }
-
-    @Override // rmb
-    public final List n(long j) {
-        int f = nkc.f(this.b, j, false);
-        if (f != -1) {
-            return (bu5) this.a.get(f);
+        i = this.e;
+        Drawable drawable2 = this.a;
+        Paint paint3 = this.c;
+        if (i != v0) {
         }
-        zt5 zt5Var = bu5.b;
-        return dh9.e;
+        if (this.g != 0.0f) {
+        }
     }
 
-    @Override // rmb
-    public final int s() {
-        return this.a.size();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return this.a.getIntrinsicHeight();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return this.a.getIntrinsicWidth();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        super.setBounds(i, i2, i3, i4);
+        this.a.setBounds(i, i2, i3, i4);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

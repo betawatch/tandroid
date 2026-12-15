@@ -1,37 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class ewc extends View {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ewc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gwc b;
+    public final /* synthetic */ fwc b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ewc(gwc gwcVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ ewc(fwc fwcVar, byte b) {
         this.a = b;
-        this.b = gwcVar;
+        this.b = fwcVar;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        gwc gwcVar = this.b;
+        fwc fwcVar = this.b;
         switch (b) {
             case 0:
-                RectF rectF = am.P;
-                rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                gwcVar.j(canvas, rectF, gwcVar.j0 ? -1 : gwcVar.k0, 1.0f);
+                fwcVar.b.setVisibility(8);
                 break;
             default:
-                RectF rectF2 = am.P;
-                rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
-                gwcVar.e(canvas, rectF2, gwcVar.j0 ? -1 : gwcVar.k0, 1.0f);
+                fwcVar.c.setVisibility(8);
                 break;
         }
     }

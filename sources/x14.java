@@ -1,50 +1,37 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerHolderBase;
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.messenger.voip.VoipAudioManager;
+import android.text.InputFilter;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x14 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
+public final class x14 extends zue {
+    public final w14 a;
 
-    public /* synthetic */ x14(Object obj, boolean z, boolean z2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = z;
-        this.c = z2;
+    public x14(TextView textView) {
+        this.a = new w14(textView);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                ((y44) obj).P(false, z2, z);
-                break;
-            case 1:
-                ((NativeInstance) obj).lambda$onNetworkStateUpdated$0(z2, z);
-                break;
-            case 2:
-                ((VideoPlayerHolderBase) obj).lambda$setAudioEnabled$8(z2, z);
-                break;
-            case 3:
-                ((VoIPService) obj).lambda$createGroupInstance$76(z2, z);
-                break;
-            case 4:
-                VoipAudioManager.lambda$isBluetoothAndSpeakerOnAsync$3((qkc) obj, z2, z);
-                break;
-            default:
-                ((sxa) ((bxc) obj).c).i(z2, z);
-                break;
+    @Override // zue
+    public final InputFilter[] a(InputFilter[] inputFilterArr) {
+        return !(f04.j != null) ? inputFilterArr : this.a.a(inputFilterArr);
+    }
+
+    @Override // zue
+    public final void b(boolean z) {
+        if (f04.j != null) {
+            this.a.b(z);
+        }
+    }
+
+    @Override // zue
+    public final void c(boolean z) {
+        boolean z2 = f04.j != null;
+        w14 w14Var = this.a;
+        if (z2) {
+            w14Var.c(z);
+        } else {
+            w14Var.c = z;
         }
     }
 }

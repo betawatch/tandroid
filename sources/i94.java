@@ -1,28 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class i94 {
-    public final b57 a;
-    public final long b;
-    public final long c;
-    public final boolean d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final byte i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class i94 implements aw4 {
+    public final /* synthetic */ int a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public i94(b57 b57Var, long j, long j2, boolean z, boolean z2, boolean z3, boolean z4, boolean z5, int i) {
-        this.a = b57Var;
-        this.b = j;
-        this.c = j2;
-        this.d = z;
-        this.e = z2;
-        this.f = z3;
-        this.g = z4;
-        this.h = z5;
-        this.i = i;
+    @Override // aw4
+    public final Object apply(Object obj) {
+        return Integer.valueOf(this.a);
     }
 }

@@ -1,33 +1,39 @@
 // default package
 
-import android.content.Context;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class uk5 extends k3b {
-    public final /* synthetic */ xk5 r;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class uk5 implements Executor {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uk5(xk5 xk5Var, Context context) {
-        super(context);
-        this.r = xk5Var;
+    public uk5(Looper looper) {
+        this.a = (byte) 0;
+        this.b = new xh9(looper, (byte) 4);
     }
 
-    @Override // k3b, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.r.b.setPaused(false);
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((xh9) obj).post(runnable);
+                break;
+            case 1:
+                ((ExecutorService) obj).execute(new j1a(runnable, (byte) 0));
+                break;
+            default:
+                ((xh9) obj).post(runnable);
+                break;
+        }
     }
 
-    @Override // k3b, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.r.b.setPaused(true);
-    }
-
-    @Override // k3b, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - am.M(52.0f));
+    public /* synthetic */ uk5(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 }

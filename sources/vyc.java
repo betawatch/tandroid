@@ -1,37 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class vyc extends tzc {
-    public final /* synthetic */ hzc m0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class vyc implements xo {
+    public final byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vyc(hzc hzcVar, Context context) {
-        super(context);
-        this.m0 = hzcVar;
+    public vyc(l10 l10Var) {
+        this.a = l10Var.a;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, 0);
-        hzc hzcVar = this.m0;
-        if (hzcVar.r <= 0 || getMeasuredHeight() <= hzcVar.r) {
-            return;
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof vyc) || !x5f.a(Integer.valueOf(this.a), Integer.valueOf(((vyc) obj).a)) || !x5f.a(1, 1) || !x5f.a(null, null)) {
+            return false;
         }
-        int paddingRight = getPaddingRight() + getPaddingLeft();
-        int paddingBottom = getPaddingBottom() + getPaddingTop();
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(paddingRight + ((int) ((getMeasuredWidth() - paddingRight) * (Math.max(0, hzcVar.r - paddingBottom) / Math.max(1, getMeasuredHeight() - paddingBottom)))), TLObject.FLAG_30), 0);
+        Boolean bool = Boolean.TRUE;
+        return x5f.a(bool, bool);
     }
 
-    @Override // tzc
-    public final void setStickerStyle(float[] fArr) {
-        super.setStickerStyle(fArr);
-        hzc hzcVar = this.m0;
-        hzcVar.d1(hzcVar.F0);
-        hzcVar.e1(fArr);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

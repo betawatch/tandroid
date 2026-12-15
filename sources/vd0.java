@@ -1,231 +1,118 @@
 // default package
 
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vd0 extends z1 {
-    public static final /* synthetic */ fj4 E;
-    public static final /* synthetic */ fj4 b;
-    public static final /* synthetic */ fj4 c;
-    public static final /* synthetic */ fj4 d;
-    public static final /* synthetic */ fj4 e;
-    public static final /* synthetic */ fj4 f;
-    public static final /* synthetic */ fj4 h;
-    public static final /* synthetic */ fj4 n;
-    public static final /* synthetic */ fj4 r;
-    public static final /* synthetic */ fj4 s;
-    public static final /* synthetic */ fj4 w;
-    public static final /* synthetic */ fj4 x;
-    public static final /* synthetic */ fj4 y;
-    public wd0 a;
+public final class vd0 {
+    public final ArrayList a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final float k;
+    public final String l;
 
-    static {
-        bb4 bb4Var = new bb4(vd0.class, "AvcConfigurationBox.java");
-        bb4Var.e(bb4Var.d("getConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        bb4Var.e(bb4Var.d("getAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        e = bb4Var.e(bb4Var.d("setAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcLevelIndication", "void"));
-        f = bb4Var.e(bb4Var.d("setLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "lengthSizeMinusOne", "void"));
-        h = bb4Var.e(bb4Var.d("setSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSets", "void"));
-        n = bb4Var.e(bb4Var.d("setPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "pictureParameterSets", "void"));
-        bb4Var.e(bb4Var.d("getChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        r = bb4Var.e(bb4Var.d("setChromaFormat", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "chromaFormat", "void"));
-        bb4Var.e(bb4Var.d("getBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        s = bb4Var.e(bb4Var.d("setBitDepthLumaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthLumaMinus8", "void"));
-        bb4Var.e(bb4Var.d("getBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        w = bb4Var.e(bb4Var.d("setBitDepthChromaMinus8", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "bitDepthChromaMinus8", "void"));
-        bb4Var.e(bb4Var.d("getProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        bb4Var.e(bb4Var.d("getSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        bb4Var.e(bb4Var.d("setSequenceParameterSetExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.util.List", "sequenceParameterSetExts", "void"));
-        bb4Var.e(bb4Var.d("hasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "boolean"));
-        bb4Var.e(bb4Var.d("setHasExts", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "boolean", "hasExts", "void"));
-        x = bb4Var.e(bb4Var.d("getContentSize", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "long"));
-        y = bb4Var.e(bb4Var.d("getContent", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "java.nio.ByteBuffer", "byteBuffer", "void"));
-        bb4Var.e(bb4Var.d("getSPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        bb4Var.e(bb4Var.d("getPPS", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "[Ljava.lang.String;"));
-        bb4Var.e(bb4Var.d("getavcDecoderConfigurationRecord", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "com.mp4parser.iso14496.part15.AvcDecoderConfigurationRecord"));
-        E = bb4Var.e(bb4Var.d("toString", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.lang.String"));
-        bb4Var.e(bb4Var.d("getAvcLevelIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        bb4Var.e(bb4Var.d("getLengthSizeMinusOne", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "int"));
-        bb4Var.e(bb4Var.d("getSequenceParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        bb4Var.e(bb4Var.d("getPictureParameterSets", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "", "", "java.util.List"));
-        b = bb4Var.e(bb4Var.d("setConfigurationVersion", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "configurationVersion", "void"));
-        c = bb4Var.e(bb4Var.d("setAvcProfileIndication", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "avcProfileIndication", "void"));
-        d = bb4Var.e(bb4Var.d("setProfileCompatibility", "com.mp4parser.iso14496.part15.AvcConfigurationBox", "int", "profileCompatibility", "void"));
+    public vd0(ArrayList arrayList, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, float f, String str) {
+        this.a = arrayList;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = f;
+        this.l = str;
     }
 
-    @Override // z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
+    public static vd0 a(p68 p68Var) {
+        String str;
         int i;
-        wd0 wd0Var = new wd0();
-        wd0Var.f = new ArrayList();
-        wd0Var.g = new ArrayList();
-        wd0Var.h = true;
-        wd0Var.i = 1;
-        wd0Var.j = 0;
-        wd0Var.k = 0;
-        wd0Var.l = new ArrayList();
-        wd0Var.m = 63;
-        wd0Var.n = 7;
-        wd0Var.o = 31;
-        wd0Var.p = 31;
-        wd0Var.q = 31;
-        wd0Var.a = cze.i(byteBuffer);
-        wd0Var.b = cze.a(byteBuffer.get());
-        wd0Var.c = cze.a(byteBuffer.get());
-        wd0Var.d = cze.a(byteBuffer.get());
-        oy7 oy7Var = new oy7(byteBuffer, (byte) 1);
-        wd0Var.m = oy7Var.a(6);
-        wd0Var.e = oy7Var.a(2);
-        wd0Var.n = oy7Var.a(3);
-        int a = oy7Var.a(5);
-        for (int i2 = 0; i2 < a; i2++) {
-            byte[] bArr = new byte[cze.f(byteBuffer)];
-            byteBuffer.get(bArr);
-            wd0Var.f.add(bArr);
-        }
-        long a2 = cze.a(byteBuffer.get());
-        for (int i3 = 0; i3 < a2; i3++) {
-            byte[] bArr2 = new byte[cze.f(byteBuffer)];
-            byteBuffer.get(bArr2);
-            wd0Var.g.add(bArr2);
-        }
-        if (byteBuffer.remaining() < 4) {
-            wd0Var.h = false;
-        }
-        if (wd0Var.h && ((i = wd0Var.b) == 100 || i == 110 || i == 122 || i == 144)) {
-            oy7 oy7Var2 = new oy7(byteBuffer, (byte) 1);
-            wd0Var.o = oy7Var2.a(6);
-            wd0Var.i = oy7Var2.a(2);
-            wd0Var.p = oy7Var2.a(5);
-            wd0Var.j = oy7Var2.a(3);
-            wd0Var.q = oy7Var2.a(5);
-            wd0Var.k = oy7Var2.a(3);
-            long a3 = cze.a(byteBuffer.get());
-            for (int i4 = 0; i4 < a3; i4++) {
-                byte[] bArr3 = new byte[cze.f(byteBuffer)];
-                byteBuffer.get(bArr3);
-                wd0Var.l.add(bArr3);
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        float f;
+        int i7;
+        int i8;
+        try {
+            p68Var.O(4);
+            int A = (p68Var.A() & 3) + 1;
+            if (A == 3) {
+                throw new IllegalStateException();
             }
-        } else {
-            wd0Var.i = -1;
-            wd0Var.j = -1;
-            wd0Var.k = -1;
-        }
-        this.a = wd0Var;
-    }
-
-    public final void d(int i) {
-        kq1.s(bb4.c(e, this, this, new Integer(i)));
-        this.a.d = i;
-    }
-
-    public final void e(int i) {
-        kq1.s(bb4.c(c, this, this, new Integer(i)));
-        this.a.b = i;
-    }
-
-    @Override // z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        kq1.s(bb4.c(y, this, this, byteBuffer));
-        wd0 wd0Var = this.a;
-        dze.f(wd0Var.a, byteBuffer);
-        byteBuffer.put((byte) (wd0Var.b & ru7.d4));
-        byteBuffer.put((byte) (wd0Var.c & ru7.d4));
-        byteBuffer.put((byte) (wd0Var.d & ru7.d4));
-        oy7 oy7Var = new oy7(byteBuffer, (byte) 2);
-        oy7Var.c(wd0Var.m, 6);
-        oy7Var.c(wd0Var.e, 2);
-        oy7Var.c(wd0Var.n, 3);
-        oy7Var.c(wd0Var.g.size(), 5);
-        ArrayList arrayList = wd0Var.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            byte[] bArr = (byte[]) obj;
-            dze.d(bArr.length, byteBuffer);
-            byteBuffer.put(bArr);
-        }
-        byteBuffer.put((byte) (wd0Var.g.size() & ru7.d4));
-        ArrayList arrayList2 = wd0Var.g;
-        int size2 = arrayList2.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList2.get(i3);
-            i3++;
-            byte[] bArr2 = (byte[]) obj2;
-            dze.d(bArr2.length, byteBuffer);
-            byteBuffer.put(bArr2);
-        }
-        if (wd0Var.h) {
-            int i4 = wd0Var.b;
-            if (i4 == 100 || i4 == 110 || i4 == 122 || i4 == 144) {
-                oy7 oy7Var2 = new oy7(byteBuffer, (byte) 2);
-                oy7Var2.c(wd0Var.o, 6);
-                oy7Var2.c(wd0Var.i, 2);
-                oy7Var2.c(wd0Var.p, 5);
-                oy7Var2.c(wd0Var.j, 3);
-                oy7Var2.c(wd0Var.q, 5);
-                oy7Var2.c(wd0Var.k, 3);
-                ArrayList arrayList3 = wd0Var.l;
-                int size3 = arrayList3.size();
-                while (i < size3) {
-                    Object obj3 = arrayList3.get(i);
-                    i++;
-                    byte[] bArr3 = (byte[]) obj3;
-                    dze.d(bArr3.length, byteBuffer);
-                    byteBuffer.put(bArr3);
-                }
+            ArrayList arrayList = new ArrayList();
+            int A2 = p68Var.A() & 31;
+            for (int i9 = 0; i9 < A2; i9++) {
+                int H = p68Var.H();
+                int i10 = p68Var.b;
+                p68Var.O(H);
+                byte[] bArr = p68Var.a;
+                byte[] bArr2 = new byte[H + 4];
+                System.arraycopy(dn2.a, 0, bArr2, 0, 4);
+                System.arraycopy(bArr, i10, bArr2, 4, H);
+                arrayList.add(bArr2);
             }
+            int A3 = p68Var.A();
+            for (int i11 = 0; i11 < A3; i11++) {
+                int H2 = p68Var.H();
+                int i12 = p68Var.b;
+                p68Var.O(H2);
+                byte[] bArr3 = p68Var.a;
+                byte[] bArr4 = new byte[H2 + 4];
+                System.arraycopy(dn2.a, 0, bArr4, 0, 4);
+                System.arraycopy(bArr3, i12, bArr4, 4, H2);
+                arrayList.add(bArr4);
+            }
+            if (A2 > 0) {
+                pq7 k = jqd.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                int i13 = k.e;
+                int i14 = k.f;
+                int i15 = k.h + 8;
+                int i16 = k.i + 8;
+                int i17 = k.p;
+                int i18 = k.q;
+                int i19 = k.r;
+                int i20 = k.s;
+                float f2 = k.g;
+                int i21 = k.a;
+                int i22 = k.b;
+                int i23 = k.c;
+                byte[] bArr5 = dn2.a;
+                str = String.format("avc1.%02X%02X%02X", Integer.valueOf(i21), Integer.valueOf(i22), Integer.valueOf(i23));
+                i6 = i20;
+                f = f2;
+                i7 = i18;
+                i8 = i19;
+                i4 = i16;
+                i5 = i17;
+                i2 = i14;
+                i3 = i15;
+                i = i13;
+            } else {
+                str = null;
+                i = -1;
+                i2 = -1;
+                i3 = -1;
+                i4 = -1;
+                i5 = -1;
+                i6 = 16;
+                f = 1.0f;
+                i7 = -1;
+                i8 = -1;
+            }
+            return new vd0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw s68.a("Error parsing AVC config", e);
         }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        int i;
-        kq1.s(bb4.b(x, this, this));
-        wd0 wd0Var = this.a;
-        ArrayList arrayList = wd0Var.f;
-        int size = arrayList.size();
-        long j = 6;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            j = j + 2 + ((byte[]) obj).length;
-        }
-        long j2 = j + 1;
-        ArrayList arrayList2 = wd0Var.g;
-        int size2 = arrayList2.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList2.get(i4);
-            i4++;
-            j2 = j2 + 2 + ((byte[]) obj2).length;
-        }
-        if (!wd0Var.h || ((i = wd0Var.b) != 100 && i != 110 && i != 122 && i != 144)) {
-            return j2;
-        }
-        long j3 = j2 + 4;
-        ArrayList arrayList3 = wd0Var.l;
-        int size3 = arrayList3.size();
-        while (i2 < size3) {
-            Object obj3 = arrayList3.get(i2);
-            i2++;
-            j3 = j3 + 2 + ((byte[]) obj3).length;
-        }
-        return j3;
-    }
-
-    public final String toString() {
-        mga b2 = bb4.b(E, this, this);
-        xj9.a().getClass();
-        xj9.b(b2);
-        return "AvcConfigurationBox{avcDecoderConfigurationRecord=" + this.a + '}';
     }
 }

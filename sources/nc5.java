@@ -1,30 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import android.content.DialogInterface;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class nc5 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ xe5 b;
+public final /* synthetic */ class nc5 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sf5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nc5(xe5 xe5Var, Context context) {
-        super(context);
-        this.b = xe5Var;
-        this.a = new RectF();
+    public /* synthetic */ nc5(sf5 sf5Var, byte b) {
+        this.a = b;
+        this.b = sf5Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, am.M(12.0f), am.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        sf5 sf5Var = this.b;
+        switch (b) {
+            case 0:
+                e S = LaunchActivity.S();
+                if (sf5Var.n2 && (S instanceof gw1)) {
+                    ((gw1) S).fa(true, true);
+                    break;
+                }
+                break;
+            case 1:
+                sf5Var.dismiss();
+                break;
+            case 2:
+                sf5Var.g2 = null;
+                break;
+            default:
+                sf5Var.u3 = null;
+                break;
+        }
     }
 }

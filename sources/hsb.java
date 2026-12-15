@@ -1,37 +1,48 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class hsb {
-    public static final String a;
-    public static final long b;
-    public static final int c;
-    public static final int d;
-    public static final long e;
-    public static final wff f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class hsb {
+    public final /* synthetic */ byte a;
 
-    static {
-        String str;
-        int i = lpb.a;
-        try {
-            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
-        } catch (SecurityException unused) {
-            str = null;
+    public /* synthetic */ hsb(byte b) {
+        this.a = b;
+    }
+
+    public final int a(osb osbVar, int i) {
+        switch (this.a) {
+            case 0:
+            case 3:
+            default:
+                return TLObject.FLAG_31;
+            case 1:
+                return 0;
+            case 2:
+                return i;
         }
-        if (str == null) {
-            str = "DefaultDispatcher";
+    }
+
+    public final int b(osb osbVar, int i) {
+        switch (this.a) {
+            case 0:
+                return TLObject.FLAG_31;
+            case 1:
+            case 3:
+            default:
+                return 0;
+            case 2:
+                return i;
         }
-        a = str;
-        b = v8f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
-        int i2 = lpb.a;
-        if (i2 < 2) {
-            i2 = 2;
+    }
+
+    public final int c(int i, int i2) {
+        switch (this.a) {
+            case 4:
+                return i2;
+            default:
+                return i;
         }
-        c = v8f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
-        d = v8f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
-        e = TimeUnit.SECONDS.toNanos(v8f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
-        f = wff.d;
     }
 }

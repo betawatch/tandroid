@@ -1,21 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum r74 implements qx7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1);
+public abstract class r74 {
+    public static final Pattern a = Pattern.compile("[\\\\&]");
+    public static final Pattern b = Pattern.compile("\\\\[!\"#$%&'()*+,./:;<=>?@\\[\\\\\\]^_`{|}~-]|&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
+    public static final Pattern c;
+    public static final kle d;
 
-    public final boolean a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    r74(int i) {
-        this.a = i;
+    static {
+        Pattern.compile("(%[a-fA-F0-9]{0,2}|[^:/?#@!$&'()*+,;=a-zA-Z0-9\\-._~])");
+        c = Pattern.compile("[ \t\r\n]+");
+        d = new kle();
     }
 
-    @Override // qx7
-    public final int a() {
-        return this.a ? 1 : 0;
+    public static String a(String str) {
+        if (!a.matcher(str).find()) {
+            return str;
+        }
+        Matcher matcher = b.matcher(str);
+        if (!matcher.find()) {
+            return str;
+        }
+        StringBuilder sb = new StringBuilder(str.length() + 16);
+        int i = 0;
+        do {
+            sb.append((CharSequence) str, i, matcher.start());
+            String group = matcher.group();
+            d.getClass();
+            if (group.charAt(0) == '\\') {
+                sb.append((CharSequence) group, 1, group.length());
+            } else {
+                sb.append(ko5.a(group));
+            }
+            i = matcher.end();
+        } while (matcher.find());
+        if (i != str.length()) {
+            sb.append((CharSequence) str, i, str.length());
+        }
+        return sb.toString();
     }
 }

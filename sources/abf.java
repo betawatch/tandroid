@@ -1,54 +1,30 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import android.content.Context;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public abstract class abf {
-    public static jq a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        jq jqVar;
-        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        byte b = 3;
-        Object obj = null;
-        int i2 = 0;
-        if (attributeValue != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i3 = typedValue.type;
-            if (i3 >= 28 && i3 <= 31) {
-                return new jq(obj, obj, typedValue.data, b);
-            }
-            try {
-                jqVar = jq.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                jqVar = null;
-            }
-            if (jqVar != null) {
-                return jqVar;
-            }
+    public static dd6 a(Context context, float f, int i, boolean z, rxb rxbVar) {
+        int i2 = vxb.Rc;
+        dd6 dd6Var = new dd6(context, null);
+        dd6Var.setTextSize(1, f);
+        xyb.X(dd6Var, i, rxbVar);
+        xyb.G(dd6Var, i2, rxbVar);
+        if (z) {
+            dd6Var.setTypeface(bm.o());
         }
-        return new jq(obj, obj, i2, b);
+        return dd6Var;
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
+    public static TextView b(Context context, float f, int i, boolean z, rxb rxbVar) {
+        TextView textView = new TextView(context);
+        textView.setTextSize(1, f);
+        xyb.X(textView, i, rxbVar);
+        if (z) {
+            textView.setTypeface(bm.o());
         }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
+        return textView;
     }
 }

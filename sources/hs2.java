@@ -1,58 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hs2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ os2 b;
+public final class hs2 {
+    public final Object a;
+    public final fc1 b;
+    public final gw4 c;
+    public final Object d;
+    public final Throwable e;
 
-    public /* synthetic */ hs2(os2 os2Var, byte b) {
-        this.a = b;
-        this.b = os2Var;
+    public /* synthetic */ hs2(Object obj, fc1 fc1Var, gw4 gw4Var, CancellationException cancellationException, int i) {
+        this(obj, (i & 2) != 0 ? null : fc1Var, (i & 4) != 0 ? null : gw4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
     }
 
-    public final void a() {
-        byte b = this.a;
-        os2 os2Var = this.b;
-        switch (b) {
-            case 0:
-                Bundle c = ((np) os2Var.e.d).c("android:support:activity-result");
-                if (c != null) {
-                    is2 is2Var = os2Var.x;
-                    HashMap hashMap = is2Var.b;
-                    HashMap hashMap2 = is2Var.a;
-                    Bundle bundle = is2Var.g;
-                    ArrayList<Integer> integerArrayList = c.getIntegerArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_RCS");
-                    ArrayList<String> stringArrayList = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_REGISTERED_KEYS");
-                    if (stringArrayList != null && integerArrayList != null) {
-                        is2Var.d = c.getStringArrayList("KEY_COMPONENT_ACTIVITY_LAUNCHED_KEYS");
-                        bundle.putAll(c.getBundle("KEY_COMPONENT_ACTIVITY_PENDING_RESULT"));
-                        for (int i = 0; i < stringArrayList.size(); i++) {
-                            String str = stringArrayList.get(i);
-                            if (hashMap.containsKey(str)) {
-                                Integer num = (Integer) hashMap.remove(str);
-                                if (!bundle.containsKey(str)) {
-                                    hashMap2.remove(num);
-                                }
-                            }
-                            Integer num2 = integerArrayList.get(i);
-                            num2.intValue();
-                            String str2 = stringArrayList.get(i);
-                            hashMap2.put(num2, str2);
-                            is2Var.b.put(str2, num2);
-                        }
-                        break;
-                    }
-                }
-                break;
-            default:
-                qs4 qs4Var = (qs4) ((rs4) os2Var).K.a;
-                qs4Var.d.b(qs4Var, qs4Var, null);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Throwable] */
+    public static hs2 a(hs2 hs2Var, fc1 fc1Var, CancellationException cancellationException, int i) {
+        Object obj = hs2Var.a;
+        if ((i & 2) != 0) {
+            fc1Var = hs2Var.b;
         }
+        fc1 fc1Var2 = fc1Var;
+        gw4 gw4Var = hs2Var.c;
+        Object obj2 = hs2Var.d;
+        CancellationException cancellationException2 = cancellationException;
+        if ((i & 16) != 0) {
+            cancellationException2 = hs2Var.e;
+        }
+        return new hs2(obj, fc1Var2, gw4Var, obj2, cancellationException2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof hs2)) {
+            return false;
+        }
+        hs2 hs2Var = (hs2) obj;
+        return by5.a(this.a, hs2Var.a) && by5.a(this.b, hs2Var.b) && by5.a(this.c, hs2Var.c) && by5.a(this.d, hs2Var.d) && by5.a(this.e, hs2Var.e);
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
+        fc1 fc1Var = this.b;
+        int hashCode2 = (hashCode + (fc1Var == null ? 0 : fc1Var.hashCode())) * 31;
+        gw4 gw4Var = this.c;
+        int hashCode3 = (hashCode2 + (gw4Var == null ? 0 : gw4Var.hashCode())) * 31;
+        Object obj2 = this.d;
+        int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
+        Throwable th = this.e;
+        return hashCode4 + (th != null ? th.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
+    }
+
+    public hs2(Object obj, fc1 fc1Var, gw4 gw4Var, Object obj2, Throwable th) {
+        this.a = obj;
+        this.b = fc1Var;
+        this.c = gw4Var;
+        this.d = obj2;
+        this.e = th;
     }
 }

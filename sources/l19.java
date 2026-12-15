@@ -1,34 +1,94 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l19 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z19 b;
-    public final /* synthetic */ int c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Wallet.c;
 
-    public /* synthetic */ l19(z19 z19Var, int i, byte b) {
-        this.a = b;
-        this.b = z19Var;
-        this.c = i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class l19 extends v39 {
+    public final Drawable R;
+    public final Drawable S;
+    public final mub T;
+    public mub U;
+    public final Paint V;
+    private final Path W;
+    public float a0;
+    public final DecimalFormat b0;
+
+    public l19(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.V = paint;
+        Path path = new Path();
+        this.W = path;
+        this.b0 = new DecimalFormat("#,##0.#########", new DecimalFormatSymbols(Locale.US));
+        this.R = o40.e(context, R.drawable.profile_balance_gram);
+        this.S = o40.e(context, R.drawable.profile_balance_gram_color);
+        this.T = new mub(fi6.M0(2131744715, null).concat(":"), 11.0f, null);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.O(1.16f));
+        path.moveTo(0.0f, -bm.O(3.33f));
+        path.lineTo(bm.O(3.16f), 0.0f);
+        path.lineTo(0.0f, bm.O(3.33f));
+        setBalance(0L);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        z19 z19Var = this.b;
-        switch (b) {
-            case 0:
-                z19Var.f.scrollBy(0, i);
-                break;
-            default:
-                ya yaVar = z19Var.f;
-                if (yaVar != null) {
-                    yaVar.setSpanCount(i);
-                    break;
-                }
-                break;
+    @Override // v39
+    public final void b(Canvas canvas, float f) {
+        float height = getHeight() / 2.0f;
+        canvas.translate(0.0f, (-bm.M(20.0f)) * this.a0);
+        float f2 = f * 0.85f;
+        this.T.c(0.0f, height, f2, this.F, canvas);
+        canvas.translate(this.T.j() + bm.M(4.0f), 0.0f);
+        Drawable drawable = (this.G || this.H >= 0.8f) ? this.S : this.R;
+        int M = bm.M(13.0f);
+        int i = ((int) height) - (M / 2);
+        drawable.setBounds(0, i, M, i + M);
+        drawable.setAlpha((int) (255.0f * f));
+        drawable.draw(canvas);
+        canvas.translate(bm.M(2.0f) + M, 0.0f);
+        this.U.c(0.0f, height, f, this.F, canvas);
+        canvas.translate(bm.O(4.8f) + this.U.j(), height);
+        int p1 = vxb.p1(f2, this.F);
+        Paint paint = this.V;
+        paint.setColor(p1);
+        canvas.drawPath(this.W, paint);
+    }
+
+    @Override // v39
+    public final float c(float f) {
+        mub mubVar = this.T;
+        mubVar.p = -1.0f;
+        this.U.p = -1.0f;
+        float max = Math.max(0.0f, f - bm.M(43.0f));
+        mubVar.p = Math.max(0.0f, max - this.U.j());
+        this.U.p = Math.max(0.0f, max - mubVar.j());
+        return this.U.j() + mubVar.j() + bm.M(27.0f);
+    }
+
+    public void setBalance(long j) {
+        String format = this.b0.format(new BigDecimal(c.t(j, false)));
+        this.U = new mub(format, 11.0f, bm.o());
+        setContentDescription(fi6.M0(2131744715, null) + ": " + format);
+        invalidate();
+    }
+
+    public void setEjectProgress(float f) {
+        if (this.a0 == f) {
+            return;
         }
+        this.a0 = f;
+        invalidate();
     }
 }

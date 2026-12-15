@@ -1,54 +1,86 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.SQLite.SQLitePreparedStatement;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class pv6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ rx6 b;
-    public final /* synthetic */ TLRPC.messages_Messages c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ ArrayList f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ boolean r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
+    public final /* synthetic */ my6 b;
+    public final /* synthetic */ TLRPC.TL_messages_stickerSet c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ pv6(rx6 rx6Var, TLRPC.messages_Messages messages_messages, int i, long j, ArrayList arrayList, int i2, int i3, boolean z, int i4, int i5, byte b) {
+    public /* synthetic */ pv6(my6 my6Var, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, byte b) {
         this.a = b;
-        this.b = rx6Var;
-        this.c = messages_messages;
-        this.d = i;
-        this.e = j;
-        this.f = arrayList;
-        this.h = i2;
-        this.n = i3;
-        this.r = z;
-        this.s = i4;
-        this.w = i5;
+        this.b = my6Var;
+        this.c = tL_messages_stickerSet;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
+        byte b = this.a;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.c;
+        my6 my6Var = this.b;
+        switch (b) {
             case 0:
-                am.f3(new pv6(this.b, this.c, this.d ? 1 : 0, this.e, this.f, this.h, this.n, this.r, this.s, this.w, (byte) 1));
+                my6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                my6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                 break;
+            case 1:
+                ro6 ro6Var = my6Var.I[4];
+                for (int i = 0; i < tL_messages_stickerSet.documents.size(); i++) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i);
+                    ro6Var.k(document.id, document);
+                }
+                break;
+            case 2:
+                try {
+                    SQLitePreparedStatement executeFast = my6Var.getMessagesStorage().b.executeFast("REPLACE INTO web_recent_v3 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    executeFast.requery();
+                    executeFast.bindString(1, "s_" + tL_messages_stickerSet.set.id);
+                    executeFast.bindInteger(2, 6);
+                    executeFast.bindString(3, "");
+                    executeFast.bindString(4, "");
+                    executeFast.bindString(5, "");
+                    executeFast.bindInteger(6, 0);
+                    executeFast.bindInteger(7, 0);
+                    executeFast.bindInteger(8, 0);
+                    executeFast.bindInteger(9, 0);
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
+                    executeFast.bindByteBuffer(10, nativeByteBuffer);
+                    executeFast.step();
+                    nativeByteBuffer.reuse();
+                    executeFast.dispose();
+                    break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 3:
+                try {
+                    SQLitePreparedStatement executeFast2 = my6Var.getMessagesStorage().b.executeFast("REPLACE INTO stickersets2 VALUES(?, ?, ?, ?, ?)");
+                    executeFast2.requery();
+                    NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+                    tL_messages_stickerSet.serializeToStream(nativeByteBuffer2);
+                    executeFast2.bindLong(1, tL_messages_stickerSet.set.id);
+                    executeFast2.bindByteBuffer(2, nativeByteBuffer2);
+                    executeFast2.bindInteger(3, tL_messages_stickerSet.set.hash);
+                    executeFast2.bindLong(4, System.currentTimeMillis());
+                    String str = tL_messages_stickerSet.set.short_name;
+                    executeFast2.bindString(5, str != null ? str.toLowerCase() : "");
+                    executeFast2.step();
+                    nativeByteBuffer2.reuse();
+                    executeFast2.dispose();
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
             default:
-                TLRPC.messages_Messages messages_messages = this.c;
-                int i = messages_messages.count;
-                rx6 rx6Var = this.b;
-                li7 messagesController = rx6Var.getMessagesController();
-                ArrayList<TLRPC.User> arrayList = messages_messages.users;
-                boolean z = this.d;
-                messagesController.k4(arrayList, z);
-                rx6Var.getMessagesController().d4(messages_messages.chats, z);
-                rx6Var.getNotificationCenter().k(35, Long.valueOf(this.e), Integer.valueOf(i), this.f, Integer.valueOf(this.h), Integer.valueOf(this.n), Boolean.valueOf(this.r), Boolean.valueOf(this.s != 0), Integer.valueOf(this.w));
+                my6Var.N.k(tL_messages_stickerSet.set.id, tL_messages_stickerSet);
+                my6Var.getNotificationCenter().k(67, Long.valueOf(tL_messages_stickerSet.set.id), tL_messages_stickerSet);
                 break;
         }
     }

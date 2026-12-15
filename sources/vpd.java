@@ -1,61 +1,12 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vpd implements Iterator {
-    public final /* synthetic */ byte a;
-    public Iterator b;
+public abstract class vpd {
+    public static final xl5 a = new xl5(18);
 
-    public vpd(Iterator it, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                it.getClass();
-                this.b = it;
-                break;
-            default:
-                it.getClass();
-                this.b = it;
-                break;
-        }
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        switch (this.a) {
-        }
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        switch (this.a) {
-        }
-        return (String) this.b.next();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        switch (this.a) {
-            case 0:
-                this.b.remove();
-                return;
-            case 1:
-                this.b.remove();
-                return;
-            case 2:
-                throw new UnsupportedOperationException();
-            case 3:
-                throw new UnsupportedOperationException();
-            default:
-                throw new UnsupportedOperationException();
-        }
-    }
-
-    public vpd(ruf rufVar) {
-        this.a = (byte) 4;
-        this.b = rufVar.a.iterator();
+    public static final void a(a36 a36Var, lha lhaVar) {
+        lhaVar.getClass();
+        by5.a(lhaVar.e(), onb.b);
     }
 }

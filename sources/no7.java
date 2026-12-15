@@ -1,478 +1,536 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.channels.FileLock;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class no7 implements yw5 {
-    public static final rje j = new rje();
-    public final qz2 a;
-    public final File b;
-    public final sj1 c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final kp7 g;
-    public final cpb h;
-    public final cpb i;
+public final class no7 implements zx3 {
+    public String e;
+    public wbc f;
+    public boolean i;
+    public int k;
+    public int l;
+    public int n;
+    public int o;
+    public int s;
+    public boolean u;
+    public byte d = 0;
+    public final p68 a = new p68(2, new byte[15]);
+    public final nf1 b = new nf1();
+    public final p68 c = new p68();
+    public final z01 p = new z01();
+    public int q = -2147483647;
+    public int r = -1;
+    public long t = -1;
+    public boolean j = true;
+    public boolean m = true;
+    public double g = -9.223372036854776E18d;
+    public double h = -9.223372036854776E18d;
 
-    public no7(qz2 qz2Var, File file) {
-        qz2Var.getClass();
-        this.a = qz2Var;
-        this.b = file;
-        Object obj = qo7.b;
-        this.c = new sj1(new ha3(file, null, (byte) 1), e54.a, -2, g21.a, (byte) 0);
-        this.d = ".lock";
-        this.e = ".version";
-        this.f = "fcntl failed: EAGAIN";
-        this.g = new kp7();
-        this.h = new cpb(new ko7(this, (byte) 1));
-        this.i = new cpb(new ko7(this, (byte) 0));
-    }
-
-    public static void f(File file) {
-        File parentFile = file.getCanonicalFile().getParentFile();
-        if (parentFile != null) {
-            parentFile.mkdirs();
-            if (!parentFile.isDirectory()) {
-                ug.f(file, "Unable to create parent directories of ");
-                return;
-            }
-        }
-        if (file.exists()) {
-            return;
-        }
-        file.createNewFile();
-    }
-
-    @Override // yw5
-    public final Object a(ua3 ua3Var) {
-        if (this.i.b == cl5.d) {
-            return q3e.c(this.a, new jo7(this, null, (byte) 1), ua3Var);
-        }
-        return new Integer(vma.b.nativeIncrementAndGetCounterValue(((vma) this.i.getValue()).a));
-    }
-
-    @Override // yw5
-    public final Object b(dz2 dz2Var) {
-        if (this.i.b == cl5.d) {
-            return q3e.c(this.a, new jo7(this, null, (byte) 0), dz2Var);
-        }
-        return new Integer(vma.b.nativeGetCounterValue(((vma) this.i.getValue()).a));
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0078, code lost:
-    
-        if (r10.d(r0) != r6) goto L26;
-     */
-    /* JADX WARN: Finally extract failed */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b4 A[Catch: all -> 0x00d8, TRY_ENTER, TRY_LEAVE, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x00d4 A[Catch: all -> 0x00d8, TRY_ENTER, TryCatch #3 {all -> 0x00d8, blocks: (B:16:0x00b4, B:30:0x00d4, B:31:0x00d7), top: B:7:0x0022, outer: #0 }] */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x00ae  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:59:0x0067  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0024  */
-    /* JADX WARN: Type inference failed for: r8v21, types: [ip7] */
-    /* JADX WARN: Type inference failed for: r9v0, types: [dv4, java.io.Closeable, java.lang.Object] */
-    @Override // yw5
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0402  */
+    /* JADX WARN: Removed duplicated region for block: B:86:0x045e A[SYNTHETIC] */
+    @Override // zx3
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object c(dv4 dv4Var, dz2 dz2Var) {
-        lo7 lo7Var;
-        Object obj;
+    public final void b(p68 p68Var) {
         int i;
-        zz2 zz2Var;
-        kp7 kp7Var;
-        dv4 dv4Var2;
-        Throwable th;
-        Object h;
-        ip7 ip7Var;
-        dv4 dv4Var3;
-        Closeable closeable;
-        FileLock fileLock;
-        FileLock fileLock2;
-        Object invoke;
-        ip7 ip7Var2;
-        try {
-            try {
-                try {
-                    if (dz2Var instanceof lo7) {
-                        lo7Var = (lo7) dz2Var;
-                        int i2 = lo7Var.f;
-                        if ((i2 & TLObject.FLAG_31) != 0) {
-                            lo7Var.f = i2 - TLObject.FLAG_31;
-                            obj = lo7Var.d;
-                            i = lo7Var.f;
-                            zz2Var = zz2.a;
-                            if (i != 0) {
-                                w6f.b(obj);
-                                lo7Var.a = this;
-                                lo7Var.b = dv4Var;
-                                kp7Var = this.g;
-                                lo7Var.c = kp7Var;
-                                lo7Var.f = 1;
-                                dv4Var2 = dv4Var;
+        byte b;
+        int i2;
+        int i3;
+        int i4;
+        char c;
+        byte[] bArr;
+        double d;
+        int i5;
+        long j;
+        this.f.getClass();
+        while (p68Var.a() > 0) {
+            byte b2 = this.d;
+            int i6 = 8;
+            int i7 = 3;
+            int i8 = 1;
+            if (b2 != 0) {
+                p68 p68Var2 = this.c;
+                z01 z01Var = this.p;
+                if (b2 == 1) {
+                    int a = p68Var.a();
+                    p68 p68Var3 = this.a;
+                    int min = Math.min(a, p68Var3.a());
+                    p68Var.k(p68Var3.b, min, p68Var3.a);
+                    p68Var3.O(min);
+                    if (p68Var3.a() == 0) {
+                        int i9 = p68Var3.c;
+                        byte[] bArr2 = p68Var3.a;
+                        nf1 nf1Var = this.b;
+                        nf1Var.j(i9, bArr2);
+                        nf1Var.d();
+                        int a2 = d5f.a(nf1Var, 3, 8, 8);
+                        z01Var.b = a2;
+                        if (a2 != -1) {
+                            s3f.a(s3f.a(3L, 255L), 4294967296L);
+                            if (nf1Var.b() >= 2) {
+                                long h = nf1Var.h(2);
+                                if (h == 3) {
+                                    if (nf1Var.b() >= 8) {
+                                        long h2 = nf1Var.h(8);
+                                        h += h2;
+                                        if (h2 == 255) {
+                                            if (nf1Var.b() >= 32) {
+                                                h = nf1Var.h(32) + h;
+                                            }
+                                        }
+                                    }
+                                }
+                                j = h;
+                                z01Var.c = j;
+                                if (j != -1) {
+                                    if (j > 16) {
+                                        throw s68.d("Contains sub-stream with an invalid packet label " + z01Var.c);
+                                    }
+                                    if (j == 0) {
+                                        int i10 = z01Var.b;
+                                        if (i10 == 1) {
+                                            throw s68.a("Mpegh3daConfig packet with invalid packet label 0", null);
+                                        }
+                                        if (i10 == 2) {
+                                            throw s68.a("Mpegh3daFrame packet with invalid packet label 0", null);
+                                        }
+                                        if (i10 == 17) {
+                                            throw s68.a("AudioTruncation packet with invalid packet label 0", null);
+                                        }
+                                    }
+                                    int a3 = d5f.a(nf1Var, 11, 24, 24);
+                                    z01Var.d = a3;
+                                    if (a3 != -1) {
+                                        this.n = 0;
+                                        this.o = a3 + i9 + this.o;
+                                        p68Var3.N(0);
+                                        this.f.e(p68Var3.c, p68Var3);
+                                        p68Var3.K(2);
+                                        p68Var2.K(z01Var.d);
+                                        this.m = true;
+                                        this.d = (byte) 2;
+                                    }
+                                }
+                            }
+                            j = -1;
+                            z01Var.c = j;
+                            if (j != -1) {
+                            }
+                        }
+                        int i11 = p68Var3.c;
+                        if (i11 < 15) {
+                            p68Var3.M(i11 + 1);
+                            this.m = false;
+                        }
+                    } else {
+                        this.m = false;
+                    }
+                } else {
+                    if (b2 != 2) {
+                        irb.a();
+                        return;
+                    }
+                    int i12 = z01Var.b;
+                    if (i12 == 1 || i12 == 17) {
+                        int i13 = p68Var.b;
+                        int min2 = Math.min(p68Var.a(), p68Var2.a());
+                        p68Var.k(p68Var2.b, min2, p68Var2.a);
+                        p68Var2.O(min2);
+                        p68Var.N(i13);
+                    }
+                    int min3 = Math.min(p68Var.a(), z01Var.d - this.n);
+                    this.f.e(min3, p68Var);
+                    int i14 = this.n + min3;
+                    this.n = i14;
+                    if (i14 != z01Var.d) {
+                        continue;
+                    } else {
+                        int i15 = z01Var.b;
+                        if (i15 == 1) {
+                            byte[] bArr3 = p68Var2.a;
+                            nf1 nf1Var2 = new nf1(bArr3.length, bArr3);
+                            int f = nf1Var2.f(8);
+                            int f2 = nf1Var2.f(5);
+                            if (f2 != 31) {
+                                switch (f2) {
+                                    case 0:
+                                        i3 = 96000;
+                                        break;
+                                    case 1:
+                                        i3 = 88200;
+                                        break;
+                                    case 2:
+                                        i3 = 64000;
+                                        break;
+                                    case 3:
+                                        i3 = 48000;
+                                        break;
+                                    case 4:
+                                        i3 = 44100;
+                                        break;
+                                    case 5:
+                                        i3 = 32000;
+                                        break;
+                                    case 6:
+                                        i3 = 24000;
+                                        break;
+                                    case 7:
+                                        i3 = 22050;
+                                        break;
+                                    case 8:
+                                        i3 = ce1.AUDIO_CONTENT_SAMPLING_RATE;
+                                        break;
+                                    case 9:
+                                        i3 = 12000;
+                                        break;
+                                    case 10:
+                                        i3 = 11025;
+                                        break;
+                                    case 11:
+                                        i3 = 8000;
+                                        break;
+                                    case 12:
+                                        i3 = 7350;
+                                        break;
+                                    case 13:
+                                    case 14:
+                                    default:
+                                        throw s68.d("Unsupported sampling rate index " + f2);
+                                    case 15:
+                                        i3 = 57600;
+                                        break;
+                                    case 16:
+                                        i3 = 51200;
+                                        break;
+                                    case 17:
+                                        i3 = 40000;
+                                        break;
+                                    case 18:
+                                        i3 = 38400;
+                                        break;
+                                    case 19:
+                                        i3 = 34150;
+                                        break;
+                                    case 20:
+                                        i3 = 28800;
+                                        break;
+                                    case 21:
+                                        i3 = 25600;
+                                        break;
+                                    case 22:
+                                        i3 = 20000;
+                                        break;
+                                    case 23:
+                                        i3 = 19200;
+                                        break;
+                                    case 24:
+                                        i3 = 17075;
+                                        break;
+                                    case 25:
+                                        i3 = 14400;
+                                        break;
+                                    case 26:
+                                        i3 = 12800;
+                                        break;
+                                    case 27:
+                                        i3 = 9600;
+                                        break;
+                                }
                             } else {
-                                if (i != 1) {
-                                    if (i != 2) {
-                                        if (i != 3) {
-                                            xpb.d("call to 'resume' before 'invoke' with coroutine");
-                                            return null;
-                                        }
-                                        fileLock = (FileLock) lo7Var.c;
-                                        closeable = (Closeable) lo7Var.b;
-                                        ip7Var2 = (ip7) lo7Var.a;
-                                        try {
-                                            w6f.b(obj);
-                                            if (fileLock != null) {
-                                                fileLock.release();
-                                            }
-                                            try {
-                                                f5e.a(closeable, null);
-                                                ((kp7) ip7Var2).f(null);
-                                                return obj;
-                                            } catch (Throwable th2) {
-                                                th = th2;
-                                                obj = ip7Var2;
-                                                ((kp7) obj).f(null);
-                                                throw th;
-                                            }
-                                        } catch (Throwable th3) {
-                                            th = th3;
-                                            if (fileLock != null) {
-                                            }
-                                            throw th;
-                                        }
+                                i3 = nf1Var2.f(24);
+                            }
+                            int f3 = nf1Var2.f(3);
+                            if (f3 == 0) {
+                                i4 = 768;
+                            } else if (f3 == 1) {
+                                i4 = 1024;
+                            } else if (f3 == 2 || f3 == 3) {
+                                i4 = 2048;
+                            } else {
+                                if (f3 != 4) {
+                                    throw s68.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                }
+                                i4 = TLObject.FLAG_12;
+                            }
+                            int i16 = i4;
+                            if (f3 == 0 || f3 == 1) {
+                                c = 0;
+                            } else if (f3 == 2) {
+                                c = 2;
+                            } else if (f3 == 3) {
+                                c = 3;
+                            } else {
+                                if (f3 != 4) {
+                                    throw s68.d("Unsupported coreSbrFrameLengthIndex " + f3);
+                                }
+                                c = 1;
+                            }
+                            nf1Var2.n(2);
+                            d5f.c(nf1Var2);
+                            int f4 = nf1Var2.f(5);
+                            int i17 = 0;
+                            int i18 = 0;
+                            while (true) {
+                                int i19 = i8;
+                                int i20 = 16;
+                                if (i17 < f4 + 1) {
+                                    int f5 = nf1Var2.f(3);
+                                    i18 = d5f.a(nf1Var2, 5, 8, 16) + 1 + i18;
+                                    if ((f5 == 0 || f5 == 2) && nf1Var2.e()) {
+                                        d5f.c(nf1Var2);
                                     }
-                                    closeable = (Closeable) lo7Var.c;
-                                    ip7Var = (ip7) lo7Var.b;
-                                    dv4Var3 = (dv4) lo7Var.a;
-                                    try {
-                                        w6f.b(obj);
-                                        fileLock2 = (FileLock) obj;
-                                        try {
-                                            lo7Var.a = ip7Var;
-                                            lo7Var.b = closeable;
-                                            lo7Var.c = fileLock2;
-                                            lo7Var.f = 3;
-                                            invoke = dv4Var3.invoke(lo7Var);
-                                            if (invoke != zz2Var) {
-                                                ip7Var2 = ip7Var;
-                                                fileLock = fileLock2;
-                                                obj = invoke;
-                                                if (fileLock != null) {
+                                    i17++;
+                                    i8 = i19;
+                                } else {
+                                    int a4 = d5f.a(nf1Var2, 4, 8, 16) + 1;
+                                    nf1Var2.m();
+                                    int i21 = 0;
+                                    while (i21 < a4) {
+                                        int f6 = nf1Var2.f(2);
+                                        if (f6 == 0) {
+                                            nf1Var2.n(i7);
+                                            if (nf1Var2.e()) {
+                                                nf1Var2.n(13);
+                                            }
+                                            if (c > 0) {
+                                                d5f.b(nf1Var2);
+                                            }
+                                        } else if (f6 == i19) {
+                                            nf1Var2.n(i7);
+                                            if (nf1Var2.e()) {
+                                                nf1Var2.n(13);
+                                                nf1Var2.m();
+                                            }
+                                            if (c > 0) {
+                                                d5f.b(nf1Var2);
+                                                i5 = nf1Var2.f(2);
+                                            } else {
+                                                i5 = 0;
+                                            }
+                                            if (i5 > 0) {
+                                                nf1Var2.n(6);
+                                                int f7 = nf1Var2.f(2);
+                                                nf1Var2.n(4);
+                                                if (nf1Var2.e()) {
+                                                    nf1Var2.n(5);
                                                 }
-                                                f5e.a(closeable, null);
-                                                ((kp7) ip7Var2).f(null);
-                                                return obj;
+                                                if (i5 == 2 || i5 == i7) {
+                                                    nf1Var2.n(6);
+                                                }
+                                                if (f7 == 2) {
+                                                    nf1Var2.m();
+                                                }
                                             }
-                                            return zz2Var;
-                                        } catch (Throwable th4) {
-                                            fileLock = fileLock2;
-                                            th = th4;
-                                            if (fileLock != null) {
-                                                fileLock.release();
+                                            int floor = ((int) Math.floor(Math.log(i18 - 1) / 0.6931471805599453d)) + 1;
+                                            int f8 = nf1Var2.f(2);
+                                            if (f8 > 0 && nf1Var2.e()) {
+                                                nf1Var2.n(floor);
                                             }
-                                            throw th;
+                                            if (nf1Var2.e()) {
+                                                nf1Var2.n(floor);
+                                            }
+                                            if (c == 0 && f8 == 0) {
+                                                nf1Var2.m();
+                                            }
+                                        } else if (f6 == i7) {
+                                            d5f.a(nf1Var2, 4, i6, i20);
+                                            int a5 = d5f.a(nf1Var2, 4, i6, i20);
+                                            if (nf1Var2.e()) {
+                                                d5f.a(nf1Var2, i6, i20, 0);
+                                            }
+                                            nf1Var2.m();
+                                            if (a5 > 0) {
+                                                nf1Var2.n(a5 << 3);
+                                            }
                                         }
-                                    } catch (Throwable th5) {
-                                        th = th5;
-                                        fileLock = null;
-                                        if (fileLock != null) {
+                                        i21++;
+                                        i6 = 8;
+                                        i7 = 3;
+                                        i20 = 16;
+                                        i19 = 1;
+                                    }
+                                    if (nf1Var2.e()) {
+                                        int i22 = 8;
+                                        int a6 = d5f.a(nf1Var2, 2, 4, 8) + 1;
+                                        int i23 = 0;
+                                        bArr = null;
+                                        while (i23 < a6) {
+                                            int a7 = d5f.a(nf1Var2, 4, i22, 16);
+                                            int a8 = d5f.a(nf1Var2, 4, i22, 16);
+                                            if (a7 == 7) {
+                                                int f9 = nf1Var2.f(4) + 1;
+                                                nf1Var2.n(4);
+                                                byte[] bArr4 = new byte[f9];
+                                                int i24 = 0;
+                                                while (i24 < f9) {
+                                                    bArr4[i24] = (byte) nf1Var2.f(i22);
+                                                    i24++;
+                                                    i22 = 8;
+                                                }
+                                                bArr = bArr4;
+                                            } else {
+                                                nf1Var2.n(a8 << 3);
+                                            }
+                                            i23++;
+                                            i22 = 8;
                                         }
-                                        throw th;
+                                    } else {
+                                        bArr = null;
                                     }
-                                }
-                                ?? r8 = (ip7) lo7Var.c;
-                                dv4 dv4Var4 = (dv4) lo7Var.b;
-                                no7 no7Var = (no7) lo7Var.a;
-                                w6f.b(obj);
-                                kp7Var = r8;
-                                this = no7Var;
-                                dv4Var2 = dv4Var4;
-                            }
-                            FileOutputStream fileOutputStream = new FileOutputStream((File) this.h.getValue());
-                            rje rjeVar = j;
-                            lo7Var.a = dv4Var2;
-                            lo7Var.b = kp7Var;
-                            lo7Var.c = fileOutputStream;
-                            lo7Var.f = 2;
-                            h = rjeVar.h(fileOutputStream, lo7Var);
-                            if (h != zz2Var) {
-                                kp7 kp7Var2 = kp7Var;
-                                obj = h;
-                                ip7Var = kp7Var2;
-                                dv4Var3 = dv4Var2;
-                                closeable = fileOutputStream;
-                                fileLock2 = (FileLock) obj;
-                                lo7Var.a = ip7Var;
-                                lo7Var.b = closeable;
-                                lo7Var.c = fileLock2;
-                                lo7Var.f = 3;
-                                invoke = dv4Var3.invoke(lo7Var);
-                                if (invoke != zz2Var) {
-                                }
-                            }
-                            return zz2Var;
-                        }
-                    }
-                    rje rjeVar2 = j;
-                    lo7Var.a = dv4Var2;
-                    lo7Var.b = kp7Var;
-                    lo7Var.c = fileOutputStream;
-                    lo7Var.f = 2;
-                    h = rjeVar2.h(fileOutputStream, lo7Var);
-                    if (h != zz2Var) {
-                    }
-                    return zz2Var;
-                } catch (Throwable th6) {
-                    th = th6;
-                    fileLock = null;
-                    if (fileLock != null) {
-                    }
-                    throw th;
-                }
-                if (i != 0) {
-                }
-                FileOutputStream fileOutputStream2 = new FileOutputStream((File) this.h.getValue());
-            } catch (Throwable th7) {
-                th = th7;
-            }
-        } catch (Throwable th8) {
-            obj = lo7Var;
-            try {
-                throw th8;
-            } catch (Throwable th9) {
-                f5e.a(dv4Var, th8);
-                throw th9;
-            }
-        }
-        lo7Var = new lo7(this, dz2Var);
-        obj = lo7Var.d;
-        i = lo7Var.f;
-        zz2Var = zz2.a;
-    }
-
-    @Override // yw5
-    public final up4 d() {
-        return this.c;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00d4 A[Catch: all -> 0x00f0, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00dc  */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0103  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00ec A[Catch: all -> 0x00f0, TRY_ENTER, TryCatch #1 {all -> 0x00f0, blocks: (B:15:0x00d4, B:31:0x00ec, B:32:0x00ef), top: B:7:0x0025 }] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x006b  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x004c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0027  */
-    /* JADX WARN: Type inference failed for: r18v0, types: [rv4] */
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v17 */
-    /* JADX WARN: Type inference failed for: r1v18, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r1v2 */
-    /* JADX WARN: Type inference failed for: r1v20 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4 */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r3v11 */
-    /* JADX WARN: Type inference failed for: r3v12 */
-    /* JADX WARN: Type inference failed for: r3v13 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [java.lang.Object, mo7] */
-    /* JADX WARN: Type inference failed for: r3v3 */
-    /* JADX WARN: Type inference failed for: r3v6 */
-    /* JADX WARN: Type inference failed for: r3v7, types: [kp7] */
-    /* JADX WARN: Type inference failed for: r4v0, types: [int, java.io.Closeable] */
-    @Override // yw5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(rv4 rv4Var, dz2 dz2Var) {
-        ?? r3;
-        ?? r4;
-        ?? r1;
-        kp7 kp7Var;
-        FileLock fileLock;
-        FileLock fileLock2;
-        FileInputStream fileInputStream;
-        boolean z;
-        try {
-            if (dz2Var instanceof mo7) {
-                mo7 mo7Var = (mo7) dz2Var;
-                int i = mo7Var.h;
-                if ((i & TLObject.FLAG_31) != 0) {
-                    mo7Var.h = i - TLObject.FLAG_31;
-                    r3 = mo7Var;
-                    Object obj = r3.e;
-                    r4 = r3.h;
-                    if (r4 == 0) {
-                        if (r4 == 1) {
-                            r1 = r3.d;
-                            kp7Var = r3.a;
-                            try {
-                                w6f.b(obj);
-                                z = r1;
-                                if (z) {
-                                    kp7Var.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th) {
-                                th = th;
-                                if (r1 != 0) {
-                                }
-                                throw th;
-                            }
-                        }
-                        if (r4 != 2) {
-                            xpb.d("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        boolean z2 = r3.d;
-                        fileLock2 = r3.c;
-                        fileInputStream = r3.b;
-                        kp7 kp7Var2 = r3.a;
-                        try {
-                            w6f.b(obj);
-                            r1 = z2;
-                            r3 = kp7Var2;
-                            if (fileLock2 != null) {
-                                fileLock2.release();
-                            }
-                            try {
-                                f5e.a(fileInputStream, null);
-                                if (r1 != 0) {
-                                    r3.f(null);
-                                }
-                                return obj;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                kp7Var = r3;
-                                if (r1 != 0) {
-                                    kp7Var.f(null);
-                                }
-                                throw th;
-                            }
-                        } catch (Throwable th3) {
-                            th = th3;
-                            if (fileLock2 != null) {
-                            }
-                            throw th;
-                        }
-                    }
-                    w6f.b(obj);
-                    kp7 kp7Var3 = this.g;
-                    boolean e = kp7Var3.e();
-                    zz2 zz2Var = zz2.a;
-                    try {
-                        if (e) {
-                            FileInputStream fileInputStream2 = new FileInputStream((File) this.h.getValue());
-                            try {
-                                try {
-                                    fileLock = fileInputStream2.getChannel().tryLock(0L, Long.MAX_VALUE, true);
-                                } catch (Throwable th4) {
-                                    th = th4;
-                                    fileLock2 = null;
-                                    if (fileLock2 != null) {
+                                    switch (i3) {
+                                        case 14700:
+                                        case ce1.AUDIO_CONTENT_SAMPLING_RATE /* 16000 */:
+                                            d = 3.0d;
+                                            break;
+                                        case 22050:
+                                        case 24000:
+                                            d = 2.0d;
+                                            break;
+                                        case 29400:
+                                        case 32000:
+                                        case 58800:
+                                        case 64000:
+                                            d = 1.5d;
+                                            break;
+                                        case 44100:
+                                        case 48000:
+                                        case 88200:
+                                        case 96000:
+                                            d = 1.0d;
+                                            break;
+                                        default:
+                                            throw s68.d("Unsupported sampling rate " + i3);
                                     }
-                                    throw th;
-                                }
-                            } catch (IOException e2) {
-                                String message = e2.getMessage();
-                                if (message != null) {
-                                    String str = this.f;
-                                    str.getClass();
-                                    if (message.startsWith(str)) {
-                                        fileLock = null;
+                                    this.q = (int) (i3 * d);
+                                    this.r = (int) (i16 * d);
+                                    long j2 = this.t;
+                                    long j3 = z01Var.c;
+                                    if (j2 != j3) {
+                                        this.t = j3;
+                                        String concat = f != -1 ? "mhm1".concat(String.format(".%02X", Integer.valueOf(f))) : "mhm1";
+                                        fi9 v = (bArr == null || bArr.length <= 0) ? null : wu5.v(gmc.b, bArr);
+                                        es4 es4Var = new es4();
+                                        es4Var.a = this.e;
+                                        es4Var.r = qm7.n("video/mp2t");
+                                        es4Var.s = qm7.n("audio/mhm1");
+                                        es4Var.O = this.q;
+                                        es4Var.k = concat;
+                                        es4Var.v = v;
+                                        this.f.g(new fs4(es4Var));
                                     }
+                                    b = 1;
+                                    this.u = true;
                                 }
-                                String message2 = e2.getMessage();
-                                if (message2 == null || !message2.startsWith("Resource deadlock would occur")) {
-                                    throw e2;
-                                }
-                                fileLock = null;
-                            }
-                            try {
-                                Boolean valueOf = Boolean.valueOf(fileLock != null);
-                                r3.a = kp7Var3;
-                                r3.b = fileInputStream2;
-                                r3.c = fileLock;
-                                r3.d = e;
-                                r3.h = 2;
-                                obj = rv4Var.invoke(valueOf, r3);
-                                if (obj != zz2Var) {
-                                    fileLock2 = fileLock;
-                                    r3 = kp7Var3;
-                                    r1 = e;
-                                    fileInputStream = fileInputStream2;
-                                    if (fileLock2 != null) {
-                                    }
-                                    f5e.a(fileInputStream, null);
-                                    if (r1 != 0) {
-                                    }
-                                    return obj;
-                                }
-                            } catch (Throwable th5) {
-                                th = th5;
-                                fileLock2 = fileLock;
-                                if (fileLock2 != null) {
-                                    fileLock2.release();
-                                }
-                                throw th;
                             }
                         } else {
-                            Boolean bool = Boolean.FALSE;
-                            r3.a = kp7Var3;
-                            r3.d = e;
-                            r3.h = 1;
-                            obj = rv4Var.invoke(bool, r3);
-                            if (obj != zz2Var) {
-                                kp7Var = kp7Var3;
-                                z = e;
-                                if (z) {
+                            if (i15 == 17) {
+                                byte[] bArr5 = p68Var2.a;
+                                nf1 nf1Var3 = new nf1(bArr5.length, bArr5);
+                                if (nf1Var3.e()) {
+                                    nf1Var3.n(2);
+                                    i2 = nf1Var3.f(13);
+                                } else {
+                                    i2 = 0;
                                 }
-                                return obj;
+                                this.s = i2;
+                            } else if (i15 == 2) {
+                                if (this.u) {
+                                    this.j = false;
+                                    i = 1;
+                                } else {
+                                    i = 0;
+                                }
+                                double d2 = ((this.r - this.s) * 1000000.0d) / this.q;
+                                long round = Math.round(this.g);
+                                if (this.i) {
+                                    this.i = false;
+                                    this.g = this.h;
+                                } else {
+                                    this.g += d2;
+                                }
+                                this.f.a(round, i, this.o, 0, null);
+                                this.u = false;
+                                this.s = 0;
+                                this.o = 0;
                             }
+                            b = 1;
                         }
-                        return zz2Var;
-                    } catch (Throwable th6) {
-                        th = th6;
-                        kp7Var = kp7Var3;
-                        r1 = e;
-                        if (r1 != 0) {
-                        }
-                        throw th;
+                        this.d = b;
                     }
                 }
-            }
-            if (r4 == 0) {
-            }
-        } catch (Throwable th7) {
-            try {
-                throw th7;
-            } catch (Throwable th8) {
-                try {
-                    f5e.a(r4, th7);
-                    throw th8;
-                } catch (Throwable th9) {
-                    th = th9;
-                    r1 = this;
-                    kp7Var = r3;
-                    if (r1 != 0) {
+            } else {
+                int i25 = this.k;
+                if ((i25 & 2) == 0) {
+                    p68Var.N(p68Var.c);
+                } else {
+                    if ((i25 & 4) == 0) {
+                        while (p68Var.a() > 0) {
+                            int i26 = this.l << 8;
+                            this.l = i26;
+                            int A = i26 | p68Var.A();
+                            this.l = A;
+                            if ((A & 16777215) == 12583333) {
+                                p68Var.N(p68Var.b - 3);
+                                this.l = 0;
+                            }
+                        }
                     }
-                    throw th;
+                    this.d = (byte) 1;
                 }
             }
         }
-        r3 = new mo7(this, dz2Var);
-        Object obj2 = r3.e;
-        r4 = r3.h;
+    }
+
+    @Override // zx3
+    public final void d() {
+        this.d = (byte) 0;
+        this.l = 0;
+        this.a.K(2);
+        this.n = 0;
+        this.o = 0;
+        this.q = -2147483647;
+        this.r = -1;
+        this.s = 0;
+        this.t = -1L;
+        this.u = false;
+        this.i = false;
+        this.m = true;
+        this.j = true;
+        this.g = -9.223372036854776E18d;
+        this.h = -9.223372036854776E18d;
+    }
+
+    @Override // zx3
+    public final void g(int i, long j) {
+        this.k = i;
+        if (!this.j && (this.o != 0 || !this.m)) {
+            this.i = true;
+        }
+        if (j != -9223372036854775807L) {
+            if (this.i) {
+                this.h = j;
+            } else {
+                this.g = j;
+            }
+        }
+    }
+
+    @Override // zx3
+    public final void h(bb4 bb4Var, mgc mgcVar) {
+        mgcVar.a();
+        mgcVar.b();
+        this.e = mgcVar.e;
+        mgcVar.b();
+        this.f = bb4Var.m0(mgcVar.d, 1);
+    }
+
+    @Override // zx3
+    public final void e() {
+    }
+
+    @Override // zx3
+    public final void f() {
     }
 }

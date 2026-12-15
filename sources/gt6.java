@@ -1,23 +1,23 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gt6 implements Runnable {
-    public final /* synthetic */ MediaController a;
+public final class gt6 {
+    public static final gt6 i = new gt6(-9223372036854775807L, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, 0);
+    public final long a;
+    public final long b;
+    public final long c;
+    public long e;
+    public int f;
+    public boolean g;
+    public final ir d = new ir();
+    public long h = -9223372036854775807L;
 
-    public gt6(MediaController mediaController) {
-        this.a = mediaController;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        MediaController mediaController = this.a;
-        ca7 ca7Var = mediaController.v0;
-        if (ca7Var == null) {
-            return;
-        }
-        gf4.H(ca7Var.K1).d0(mediaController.v0.F0(), true, false);
+    public gt6(long j, long j2, long j3, long j4, int i2) {
+        this.a = j;
+        this.b = j2;
+        this.c = j3;
+        this.e = j4;
+        this.f = i2;
     }
 }

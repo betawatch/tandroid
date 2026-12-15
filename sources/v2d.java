@@ -1,55 +1,29 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class v2d implements wn3, ud {
-    public final /* synthetic */ x2d a;
+public final /* synthetic */ class v2d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s2d b;
 
-    public /* synthetic */ v2d(x2d x2dVar) {
-        this.a = x2dVar;
+    public /* synthetic */ v2d(s2d s2dVar, byte b) {
+        this.a = b;
+        this.b = s2dVar;
     }
 
-    @Override // wn3
-    public final void a(vn6 vn6Var, ArrayList arrayList) {
-        x2d x2dVar = this.a;
-        ArrayList arrayList2 = x2dVar.s;
-        if (x2dVar.r) {
-            return;
-        }
-        arrayList2.clear();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            xn3 xn3Var = (xn3) obj;
-            TLObject tLObject = xn3Var.a;
-            if ((tLObject instanceof TLRPC.User) && x2d.f0((TLRPC.User) tLObject)) {
-                arrayList2.add((TLRPC.User) xn3Var.a);
-            }
-        }
-        ya yaVar = x2dVar.a;
-        if (yaVar != null) {
-            yaVar.h3.O(true);
-        }
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        x2d x2dVar = this.a;
-        try {
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-            x2dVar.getParentActivity().startActivity(intent);
-        } catch (Exception e) {
-            lf4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        s2d s2dVar = this.b;
+        switch (b) {
+            case 0:
+                s2dVar.animate().rotation(0.0f).setDuration(120L).start();
+                break;
+            default:
+                s2dVar.animate().scaleX(1.0f).scaleY(1.0f).setDuration(260L).setInterpolator(new OvershootInterpolator(2.0f)).start();
+                break;
         }
     }
 }

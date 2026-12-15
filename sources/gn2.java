@@ -1,283 +1,726 @@
 // default package
 
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.io.FileInputStream;
+import java.nio.charset.Charset;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gn2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kn2 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class gn2 extends hn2 {
+    public final FileInputStream c;
+    public final byte[] d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
 
-    public /* synthetic */ gn2(kn2 kn2Var, byte b) {
-        this.a = b;
-        this.b = kn2Var;
+    public gn2(FileInputStream fileInputStream) {
+        Charset charset = wx5.a;
+        this.c = fileInputStream;
+        this.d = new byte[TLObject.FLAG_12];
+        this.e = 0;
+        this.g = 0;
+        this.i = 0;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:73:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:79:0x0185  */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x019c  */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x01b0  */
-    /* JADX WARN: Removed duplicated region for block: B:95:0x01c6 A[ADDED_TO_REGION, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x019f  */
-    @Override // java.lang.Runnable
+    public final byte[] A(int i) {
+        if (i == 0) {
+            return wx5.b;
+        }
+        if (i < 0) {
+            throw jy5.d();
+        }
+        int i2 = this.i;
+        int i3 = this.g;
+        int i4 = i2 + i3 + i;
+        if (i4 - ConnectionsManager.DEFAULT_DATACENTER_ID > 0) {
+            throw new jy5("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+        }
+        int i5 = this.j;
+        if (i4 > i5) {
+            J((i5 - i2) - i3);
+            throw jy5.e();
+        }
+        int i6 = this.e - i3;
+        int i7 = i - i6;
+        FileInputStream fileInputStream = this.c;
+        if (i7 >= 4096) {
+            try {
+                if (i7 > fileInputStream.available()) {
+                    return null;
+                }
+            } catch (jy5 e) {
+                e.a = true;
+                throw e;
+            }
+        }
+        byte[] bArr = new byte[i];
+        System.arraycopy(this.d, this.g, bArr, 0, i6);
+        this.i += this.e;
+        this.g = 0;
+        this.e = 0;
+        while (i6 < i) {
+            try {
+                int read = fileInputStream.read(bArr, i6, i - i6);
+                if (read == -1) {
+                    throw jy5.e();
+                }
+                this.i += read;
+                i6 += read;
+            } catch (jy5 e2) {
+                e2.a = true;
+                throw e2;
+            }
+        }
+        return bArr;
+    }
+
+    public final ArrayList B(int i) {
+        ArrayList arrayList = new ArrayList();
+        while (i > 0) {
+            int min = Math.min(i, TLObject.FLAG_12);
+            byte[] bArr = new byte[min];
+            int i2 = 0;
+            while (i2 < min) {
+                int read = this.c.read(bArr, i2, min - i2);
+                if (read == -1) {
+                    throw jy5.e();
+                }
+                this.i += read;
+                i2 += read;
+            }
+            i -= min;
+            arrayList.add(bArr);
+        }
+        return arrayList;
+    }
+
+    public final int C() {
+        int i = this.g;
+        if (this.e - i < 4) {
+            I(4);
+            i = this.g;
+        }
+        this.g = i + 4;
+        byte[] bArr = this.d;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24);
+    }
+
+    public final long D() {
+        int i = this.g;
+        if (this.e - i < 8) {
+            I(8);
+            i = this.g;
+        }
+        this.g = i + 8;
+        byte[] bArr = this.d;
+        return (bArr[i] & 255) | ((bArr[i + 1] & 255) << 8) | ((bArr[i + 2] & 255) << 16) | ((bArr[i + 3] & 255) << 24) | ((bArr[i + 4] & 255) << 32) | ((bArr[i + 5] & 255) << 40) | ((bArr[i + 6] & 255) << 48) | ((bArr[i + 7] & 255) << 56);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0066, code lost:
+    
+        if (r3[r2] < 0) goto L32;
+     */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void run() {
-        in2 in2Var;
-        long j;
-        in2 in2Var2;
-        boolean z;
-        boolean z2;
-        long k;
-        float f;
-        in2 in2Var3;
-        byte b = this.a;
-        an2 an2Var = null;
-        boolean z3 = true;
-        kn2 kn2Var = this.b;
-        switch (b) {
-            case 0:
-                if (!kn2Var.f0 && !kn2Var.o0) {
-                    jn2 jn2Var = kn2Var.k0;
-                    if (jn2Var != null && (in2Var = jn2Var.d) != null) {
-                        in2Var.setVolume(0.0f);
-                    }
-                    jn2 jn2Var2 = kn2Var.h0;
-                    kn2Var.k0 = jn2Var2;
-                    if (jn2Var2 != null && jn2Var2.n != null) {
-                        Runnable runnable = kn2Var.m0;
-                        if (runnable != null) {
-                            runnable.run();
-                        }
-                        jn2 jn2Var3 = kn2Var.k0;
-                        in2 in2Var4 = jn2Var3.d;
-                        if (in2Var4 != null) {
-                            in2Var4.setVolume(jn2Var3.n.P);
-                        }
-                        FrameLayout frameLayout = new FrameLayout(kn2Var.getContext());
-                        ImageView imageView = new ImageView(kn2Var.getContext());
-                        imageView.setImageResource(R.drawable.menu_lightbulb);
-                        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                        imageView.setScaleType(ImageView.ScaleType.CENTER);
-                        frameLayout.addView(imageView, b1f.d(24, 24.0f, 19, 12.0f, 12.0f, 12.0f, 12.0f));
-                        TextView textView = new TextView(kn2Var.getContext());
-                        ah4.u(13.0f, 2131744278, 1, textView, null);
-                        textView.setTextColor(-1);
-                        frameLayout.addView(textView, b1f.d(-1, -2.0f, 23, 47.0f, 8.0f, 24.0f, 8.0f));
-                        uz5 I = uz5.I(kn2Var.a, kn2Var.b, kn2Var);
-                        if (kn2Var.k0.n.K) {
-                            jva jvaVar = new jva(kn2Var.getContext(), 0);
-                            jvaVar.b = 0.0f;
-                            jvaVar.c = 1.5f;
-                            jvaVar.c(kn2Var.k0.n.P);
-                            jvaVar.h = new rg2(kn2Var, (byte) 25);
-                            jvaVar.S = am.M(220.0f);
-                            I.q(jvaVar);
-                            I.o(true);
-                        }
-                        I.k0 = (short) 220;
-                        I.b(R.drawable.menu_camera_retake, jh6.M0(2131744387, null), new gn2(kn2Var, (byte) 4), false);
-                        I.b(R.drawable.msg_delete, jh6.M0(2131751557, null), new gn2(kn2Var, (byte) 5), true);
-                        I.o(true);
-                        I.r(frameLayout, b1f.o(ru7.w3, -2));
-                        I.p = new uc((byte) 10);
-                        I.i = (byte) 1;
-                        I.m0 = true;
-                        I.u = true;
-                        I.v = false;
-                        int M = am.M(12.0f);
-                        int M2 = am.M(10.0f);
-                        I.l = M;
-                        I.k = M2;
-                        I.p = new gn2(kn2Var, (byte) 6);
-                        I.c0();
-                        try {
-                            kn2Var.performHapticFeedback(0, 1);
-                            break;
-                        } catch (Exception unused) {
-                            return;
-                        }
-                    }
-                }
-                break;
-            case 1:
-                kn2Var.invalidate();
-                break;
-            case 2:
-                if (kn2Var.g0) {
-                    kn2Var.g0 = false;
-                    kn2Var.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                long position = kn2Var.getPosition();
-                jn2 mainPart = kn2Var.getMainPart();
-                if (mainPart == null) {
-                    j = 0;
+    public final int E() {
+        int i;
+        int i2 = this.g;
+        int i3 = this.e;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.d;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.g = i4;
+                return b;
+            }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 < 0) {
+                    i = i6 ^ (-128);
                 } else {
-                    kgb kgbVar = mainPart.n;
-                    j = kgbVar.X + ((long) (kgbVar.V * kgbVar.h0));
-                }
-                int i = 0;
-                while (i < kn2Var.h.size()) {
-                    jn2 jn2Var4 = (jn2) kn2Var.h.get(i);
-                    if (jn2Var4.n != null && (in2Var2 = jn2Var4.d) != null) {
-                        long duration = in2Var2.getDuration();
-                        long k2 = Utilities.k((position + j) - jn2Var4.n.X, duration, 0L);
-                        if (!kn2Var.o0 || kn2Var.r0) {
-                            float f2 = k2;
-                            kgb kgbVar2 = jn2Var4.n;
-                            float f3 = duration;
-                            if (f2 > kgbVar2.V * f3 && f2 < kgbVar2.W * f3) {
-                                z = z3;
-                                kgb kgbVar3 = jn2Var4.n;
-                                float f4 = duration;
-                                z2 = z;
-                                k = Utilities.k(k2, (long) (kgbVar3.W * f4), (long) (kgbVar3.V * f4));
-                                if (jn2Var4.d.isPlaying() != z2) {
-                                    in2 in2Var5 = jn2Var4.d;
-                                    if (z2) {
-                                        in2Var5.play();
-                                    } else {
-                                        in2Var5.pause();
-                                    }
-                                }
-                                in2 in2Var6 = jn2Var4.d;
-                                if (!kn2Var.w0) {
-                                    kgb kgbVar4 = jn2Var4.n;
-                                    if (!kgbVar4.Y && kn2Var.o0) {
-                                        f = kgbVar4.P;
-                                        in2Var6.setVolume(f);
-                                        if (Math.abs((jn2Var4.g >= 0 ? jn2Var4.g : jn2Var4.d.getCurrentPosition()) - k) <= 450 && jn2Var4.g < 0) {
-                                            in2 in2Var7 = jn2Var4.d;
-                                            jn2Var4.g = k;
-                                            in2Var7.seekTo(k, kn2Var.q0, new je2(jn2Var4, (byte) 8));
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 >= 0) {
+                        i = i8 ^ 16256;
+                    } else {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
+                        } else {
+                            i7 = i2 + 5;
+                            byte b2 = bArr[i5];
+                            i = (i9 ^ (b2 << 28)) ^ 266354560;
+                            if (b2 < 0) {
+                                i5 = i2 + 6;
+                                if (bArr[i7] < 0) {
+                                    i7 = i2 + 7;
+                                    if (bArr[i5] < 0) {
+                                        i5 = i2 + 8;
+                                        if (bArr[i7] < 0) {
+                                            i7 = i2 + 9;
+                                            if (bArr[i5] < 0) {
+                                                i5 = i2 + 10;
+                                            }
                                         }
                                     }
                                 }
-                                f = 0.0f;
-                                in2Var6.setVolume(f);
-                                if (Math.abs((jn2Var4.g >= 0 ? jn2Var4.g : jn2Var4.d.getCurrentPosition()) - k) <= 450) {
-                                    in2 in2Var72 = jn2Var4.d;
-                                    jn2Var4.g = k;
-                                    in2Var72.seekTo(k, kn2Var.q0, new je2(jn2Var4, (byte) 8));
-                                }
                             }
                         }
-                        z = false;
-                        kgb kgbVar32 = jn2Var4.n;
-                        float f42 = duration;
-                        z2 = z;
-                        k = Utilities.k(k2, (long) (kgbVar32.W * f42), (long) (kgbVar32.V * f42));
-                        if (jn2Var4.d.isPlaying() != z2) {
-                        }
-                        in2 in2Var62 = jn2Var4.d;
-                        if (!kn2Var.w0) {
-                        }
-                        f = 0.0f;
-                        in2Var62.setVolume(f);
-                        if (Math.abs((jn2Var4.g >= 0 ? jn2Var4.g : jn2Var4.d.getCurrentPosition()) - k) <= 450) {
-                        }
                     }
-                    i++;
-                    z3 = true;
+                    i5 = i7;
                 }
-                t0c t0cVar = kn2Var.s0;
-                if (t0cVar != null) {
-                    t0cVar.setProgress(position);
-                }
-                gu8 gu8Var = kn2Var.t0;
-                if (gu8Var != null) {
-                    gu8Var.w(true);
-                    kn2Var.t0.y(true);
-                }
-                if (kn2Var.o0 && kn2Var.r0) {
-                    am.g3(kn2Var.x0, (long) (1000.0f / am.r));
-                    break;
-                }
-                break;
-            case 4:
-                jn2 jn2Var5 = kn2Var.k0;
-                if (jn2Var5 != null) {
-                    jn2Var5.a(null);
-                    kn2Var.q();
-                    kn2Var.invalidate();
-                    Runnable runnable2 = kn2Var.n0;
-                    if (runnable2 != null) {
-                        runnable2.run();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                jn2 jn2Var6 = kn2Var.k0;
-                if (jn2Var6 != null && kn2Var.h.indexOf(jn2Var6) >= 0) {
-                    an2 an2Var2 = kn2Var.f;
-                    int indexOf = an2Var2.e.indexOf(jn2Var6.h);
-                    ArrayList arrayList = an2Var2.e;
-                    if (indexOf >= 0 && indexOf < arrayList.size()) {
-                        ArrayList arrayList2 = new ArrayList(arrayList);
-                        arrayList2.remove(indexOf);
-                        StringBuilder sb = new StringBuilder();
-                        int i2 = 0;
-                        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
-                            zm2 zm2Var = (zm2) arrayList2.get(i3);
-                            if (zm2Var.c != i2) {
-                                sb.append("/");
-                                i2 = zm2Var.c;
-                            }
-                            sb.append(".");
-                        }
-                        an2Var = new an2(sb.toString());
-                    }
-                    if (an2Var.e.size() <= 1) {
-                        kn2Var.b();
-                        kn2Var.invalidate();
-                    }
-                    kn2Var.o(an2Var);
-                    kn2Var.g0 = true;
-                    kn2Var.q();
-                    kn2Var.invalidate();
-                    Runnable runnable3 = kn2Var.n0;
-                    if (runnable3 != null) {
-                        runnable3.run();
-                    }
-                    bkb bkbVar = ((pjb) kn2Var).y0;
-                    bkbVar.J0.a(false, true);
-                    int size = an2Var.e.size();
-                    fn2 fn2Var = bkbVar.H0;
-                    if (size > 1) {
-                        bkbVar.A0 = an2Var;
-                        fn2Var.a(new bn2(an2Var, false), true);
-                        bkbVar.H0.b(true, true);
-                    } else {
-                        fn2Var.b(false, true);
-                    }
-                    bkbVar.m0(true);
-                    rx4 rx4Var = bkbVar.N0;
-                    if (rx4Var != null) {
-                        rx4Var.setMultipleOnClick(bkbVar.B0.i());
-                        bkbVar.N0.setMaxCount(Math.min(10, an2.b() - bkbVar.B0.getFilledCount()));
-                        break;
-                    }
-                }
-                break;
-            default:
-                jn2 jn2Var7 = kn2Var.k0;
-                if (jn2Var7 != null && (in2Var3 = jn2Var7.d) != null) {
-                    in2Var3.setVolume(0.0f);
-                    break;
-                }
-                break;
+                this.g = i5;
+                return i;
+            }
         }
+        return (int) G();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x00ad, code lost:
+    
+        if (r3[r2] < 0) goto L39;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final long F() {
+        long j;
+        long j2;
+        long j3;
+        long j4;
+        int i;
+        int i2 = this.g;
+        int i3 = this.e;
+        if (i3 != i2) {
+            int i4 = i2 + 1;
+            byte[] bArr = this.d;
+            byte b = bArr[i2];
+            if (b >= 0) {
+                this.g = i4;
+                return b;
+            }
+            if (i3 - i4 >= 9) {
+                int i5 = i2 + 2;
+                int i6 = b ^ (bArr[i4] << 7);
+                if (i6 >= 0) {
+                    int i7 = i2 + 3;
+                    int i8 = i6 ^ (bArr[i5] << 14);
+                    if (i8 >= 0) {
+                        j4 = i8 ^ 16256;
+                    } else {
+                        i5 = i2 + 4;
+                        int i9 = i8 ^ (bArr[i7] << 21);
+                        if (i9 < 0) {
+                            i = i9 ^ (-2080896);
+                        } else {
+                            i7 = i2 + 5;
+                            long j5 = i9 ^ (bArr[i5] << 28);
+                            if (j5 < 0) {
+                                i5 = i2 + 6;
+                                long j6 = j5 ^ (bArr[i7] << 35);
+                                if (j6 < 0) {
+                                    j2 = -34093383808L;
+                                } else {
+                                    i7 = i2 + 7;
+                                    j5 = j6 ^ (bArr[i5] << 42);
+                                    if (j5 >= 0) {
+                                        j3 = 4363953127296L;
+                                    } else {
+                                        i5 = i2 + 8;
+                                        j6 = j5 ^ (bArr[i7] << 49);
+                                        if (j6 >= 0) {
+                                            long j7 = (j6 ^ (bArr[i5] << 56)) ^ 71499008037633920L;
+                                            i5 = j7 < 0 ? i2 + 10 : i2 + 9;
+                                            j = j7;
+                                            this.g = i5;
+                                            return j;
+                                        }
+                                        j2 = -558586000294016L;
+                                    }
+                                }
+                                j = j2 ^ j6;
+                                this.g = i5;
+                                return j;
+                            }
+                            j3 = 266354560;
+                            j4 = j3 ^ j5;
+                        }
+                    }
+                    i5 = i7;
+                    j = j4;
+                    this.g = i5;
+                    return j;
+                }
+                i = i6 ^ (-128);
+                j = i;
+                this.g = i5;
+                return j;
+            }
+        }
+        return G();
+    }
+
+    public final long G() {
+        long j = 0;
+        for (int i = 0; i < 64; i += 7) {
+            if (this.g == this.e) {
+                I(1);
+            }
+            int i2 = this.g;
+            this.g = i2 + 1;
+            j |= (r3 & Byte.MAX_VALUE) << i;
+            if ((this.d[i2] & 128) == 0) {
+                return j;
+            }
+        }
+        throw jy5.c();
+    }
+
+    public final void H() {
+        int i = this.e + this.f;
+        this.e = i;
+        int i2 = this.i + i;
+        int i3 = this.j;
+        if (i2 <= i3) {
+            this.f = 0;
+            return;
+        }
+        int i4 = i2 - i3;
+        this.f = i4;
+        this.e = i - i4;
+    }
+
+    public final void I(int i) {
+        if (K(i)) {
+            return;
+        }
+        if (i <= (ConnectionsManager.DEFAULT_DATACENTER_ID - this.i) - this.g) {
+            throw jy5.e();
+        }
+        throw new jy5("Protocol message was too large.  May be malicious.  Use CodedInputStream.setSizeLimit() to increase the size limit.");
+    }
+
+    public final void J(int i) {
+        int i2 = this.e;
+        int i3 = this.g;
+        int i4 = i2 - i3;
+        if (i <= i4 && i >= 0) {
+            this.g = i3 + i;
+            return;
+        }
+        FileInputStream fileInputStream = this.c;
+        if (i < 0) {
+            throw jy5.d();
+        }
+        int i5 = this.i;
+        int i6 = i5 + i3;
+        int i7 = i6 + i;
+        int i8 = this.j;
+        if (i7 > i8) {
+            J((i8 - i5) - i3);
+            throw jy5.e();
+        }
+        this.i = i6;
+        this.e = 0;
+        this.g = 0;
+        while (i4 < i) {
+            long j = i - i4;
+            try {
+                try {
+                    long skip = fileInputStream.skip(j);
+                    if (skip >= 0 && skip <= j) {
+                        if (skip == 0) {
+                            break;
+                        } else {
+                            i4 += (int) skip;
+                        }
+                    } else {
+                        throw new IllegalStateException(fileInputStream.getClass() + "#skip returned invalid result: " + skip + "\nThe InputStream implementation is buggy.");
+                    }
+                } catch (jy5 e) {
+                    e.a = true;
+                    throw e;
+                }
+            } finally {
+                this.i += i4;
+                H();
+            }
+        }
+        if (i4 >= i) {
+            return;
+        }
+        int i9 = this.e;
+        int i10 = i9 - this.g;
+        this.g = i9;
+        I(1);
+        while (true) {
+            int i11 = i - i10;
+            int i12 = this.e;
+            if (i11 <= i12) {
+                this.g = i11;
+                return;
+            } else {
+                i10 += i12;
+                this.g = i12;
+                I(1);
+            }
+        }
+    }
+
+    public final boolean K(int i) {
+        FileInputStream fileInputStream = this.c;
+        int i2 = this.g;
+        int i3 = i2 + i;
+        int i4 = this.e;
+        if (i3 <= i4) {
+            irb.b(go4.n(i, "refillBuffer() called when ", " bytes were already available in buffer"));
+            return false;
+        }
+        int i5 = this.i;
+        if (i <= (ConnectionsManager.DEFAULT_DATACENTER_ID - i5) - i2 && i5 + i2 + i <= this.j) {
+            byte[] bArr = this.d;
+            if (i2 > 0) {
+                if (i4 > i2) {
+                    System.arraycopy(bArr, i2, bArr, 0, i4 - i2);
+                }
+                i5 = this.i + i2;
+                this.i = i5;
+                i4 = this.e - i2;
+                this.e = i4;
+                this.g = 0;
+            }
+            try {
+                int read = fileInputStream.read(bArr, i4, Math.min(bArr.length - i4, (ConnectionsManager.DEFAULT_DATACENTER_ID - i5) - i4));
+                if (read == 0 || read < -1 || read > bArr.length) {
+                    throw new IllegalStateException(fileInputStream.getClass() + "#read(byte[]) returned invalid result: " + read + "\nThe InputStream implementation is buggy.");
+                }
+                if (read > 0) {
+                    this.e += read;
+                    H();
+                    if (this.e >= i) {
+                        return true;
+                    }
+                    return K(i);
+                }
+            } catch (jy5 e) {
+                e.a = true;
+                throw e;
+            }
+        }
+        return false;
+    }
+
+    @Override // hn2
+    public final void a(int i) {
+        if (this.h != i) {
+            throw new jy5("Protocol message end-group tag did not match expected tag.");
+        }
+    }
+
+    @Override // hn2
+    public final int b() {
+        return this.i + this.g;
+    }
+
+    @Override // hn2
+    public final boolean c() {
+        return this.g == this.e && !K(1);
+    }
+
+    @Override // hn2
+    public final void d(int i) {
+        this.j = i;
+        H();
+    }
+
+    @Override // hn2
+    public final int e(int i) {
+        if (i < 0) {
+            throw jy5.d();
+        }
+        int i2 = this.i + this.g + i;
+        if (i2 < 0) {
+            throw new jy5("Failed to parse the message.");
+        }
+        int i3 = this.j;
+        if (i2 > i3) {
+            throw jy5.e();
+        }
+        this.j = i2;
+        H();
+        return i3;
+    }
+
+    @Override // hn2
+    public final boolean f() {
+        return F() != 0;
+    }
+
+    @Override // hn2
+    public final z61 g() {
+        int E = E();
+        int i = this.e;
+        int i2 = this.g;
+        int i3 = i - i2;
+        byte[] bArr = this.d;
+        if (E <= i3 && E > 0) {
+            z61 j = z61.j(i2, E, bArr);
+            this.g += E;
+            return j;
+        }
+        if (E == 0) {
+            return z61.c;
+        }
+        if (E < 0) {
+            throw jy5.d();
+        }
+        byte[] A = A(E);
+        if (A != null) {
+            return z61.j(0, A.length, A);
+        }
+        int i4 = this.g;
+        int i5 = this.e;
+        int i6 = i5 - i4;
+        this.i += i5;
+        this.g = 0;
+        this.e = 0;
+        ArrayList B = B(E - i6);
+        byte[] bArr2 = new byte[E];
+        System.arraycopy(bArr, i4, bArr2, 0, i6);
+        int size = B.size();
+        int i7 = 0;
+        while (i7 < size) {
+            Object obj = B.get(i7);
+            i7++;
+            byte[] bArr3 = (byte[]) obj;
+            System.arraycopy(bArr3, 0, bArr2, i6, bArr3.length);
+            i6 += bArr3.length;
+        }
+        z61 z61Var = z61.c;
+        return new z61(bArr2);
+    }
+
+    @Override // hn2
+    public final double h() {
+        return Double.longBitsToDouble(D());
+    }
+
+    @Override // hn2
+    public final int i() {
+        return E();
+    }
+
+    @Override // hn2
+    public final int j() {
+        return C();
+    }
+
+    @Override // hn2
+    public final long k() {
+        return D();
+    }
+
+    @Override // hn2
+    public final float l() {
+        return Float.intBitsToFloat(C());
+    }
+
+    @Override // hn2
+    public final int m() {
+        return E();
+    }
+
+    @Override // hn2
+    public final long n() {
+        return F();
+    }
+
+    @Override // hn2
+    public final int o() {
+        return C();
+    }
+
+    @Override // hn2
+    public final long p() {
+        return D();
+    }
+
+    @Override // hn2
+    public final int q() {
+        int E = E();
+        return (E >>> 1) ^ (-(E & 1));
+    }
+
+    @Override // hn2
+    public final long r() {
+        long F = F();
+        return (F >>> 1) ^ (-(F & 1));
+    }
+
+    @Override // hn2
+    public final String s() {
+        int E = E();
+        byte[] bArr = this.d;
+        if (E > 0) {
+            int i = this.e;
+            int i2 = this.g;
+            if (E <= i - i2) {
+                String str = new String(bArr, i2, E, wx5.a);
+                this.g += E;
+                return str;
+            }
+        }
+        if (E == 0) {
+            return "";
+        }
+        if (E < 0) {
+            throw jy5.d();
+        }
+        if (E > this.e) {
+            return new String(z(E), wx5.a);
+        }
+        I(E);
+        String str2 = new String(bArr, this.g, E, wx5.a);
+        this.g += E;
+        return str2;
+    }
+
+    @Override // hn2
+    public final String t() {
+        int E = E();
+        int i = this.g;
+        int i2 = this.e;
+        int i3 = i2 - i;
+        byte[] bArr = this.d;
+        if (E <= i3 && E > 0) {
+            this.g = i + E;
+        } else {
+            if (E == 0) {
+                return "";
+            }
+            if (E < 0) {
+                throw jy5.d();
+            }
+            i = 0;
+            if (E <= i2) {
+                I(E);
+                this.g = E;
+            } else {
+                bArr = z(E);
+            }
+        }
+        return fmc.a.a(i, E, bArr);
+    }
+
+    @Override // hn2
+    public final int u() {
+        if (c()) {
+            this.h = 0;
+            return 0;
+        }
+        int E = E();
+        this.h = E;
+        if ((E >>> 3) != 0) {
+            return E;
+        }
+        throw new jy5("Protocol message contained an invalid tag (zero).");
+    }
+
+    @Override // hn2
+    public final int v() {
+        return E();
+    }
+
+    @Override // hn2
+    public final long w() {
+        return F();
+    }
+
+    @Override // hn2
+    public final boolean x(int i) {
+        int i2 = i & 7;
+        int i3 = 0;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                J(8);
+                return true;
+            }
+            if (i2 == 2) {
+                J(E());
+                return true;
+            }
+            if (i2 == 3) {
+                y();
+                a(((i >>> 3) << 3) | 4);
+                return true;
+            }
+            if (i2 == 4) {
+                return false;
+            }
+            if (i2 != 5) {
+                throw jy5.b();
+            }
+            J(4);
+            return true;
+        }
+        int i4 = this.e - this.g;
+        byte[] bArr = this.d;
+        if (i4 >= 10) {
+            while (i3 < 10) {
+                int i5 = this.g;
+                this.g = i5 + 1;
+                if (bArr[i5] < 0) {
+                    i3++;
+                }
+            }
+            throw jy5.c();
+        }
+        while (i3 < 10) {
+            if (this.g == this.e) {
+                I(1);
+            }
+            int i6 = this.g;
+            this.g = i6 + 1;
+            if (bArr[i6] < 0) {
+                i3++;
+            }
+        }
+        throw jy5.c();
+        return true;
+    }
+
+    public final byte[] z(int i) {
+        byte[] A = A(i);
+        if (A != null) {
+            return A;
+        }
+        int i2 = this.g;
+        int i3 = this.e;
+        int i4 = i3 - i2;
+        this.i += i3;
+        this.g = 0;
+        this.e = 0;
+        ArrayList B = B(i - i4);
+        byte[] bArr = new byte[i];
+        System.arraycopy(this.d, i2, bArr, 0, i4);
+        int size = B.size();
+        int i5 = 0;
+        while (i5 < size) {
+            Object obj = B.get(i5);
+            i5++;
+            byte[] bArr2 = (byte[]) obj;
+            System.arraycopy(bArr2, 0, bArr, i4, bArr2.length);
+            i4 += bArr2.length;
+        }
+        return bArr;
     }
 }

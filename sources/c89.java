@@ -1,46 +1,116 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.graphics.RectF;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.LinearLayout;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class c89 {
-    public TLRPC.Document A;
-    public TL_stars.TL_starGiftUnique B;
-    public long C;
-    public Bitmap D;
-    public long E;
-    public d79 F;
-    public boolean G;
-    public byte a;
-    public Drawable[] b;
-    public pm c;
-    public pm d;
-    public Bitmap e;
-    public Bitmap f;
-    public long g;
-    public boolean h;
-    public int j;
-    public Bitmap k;
-    public Bitmap l;
-    public Bitmap m;
-    public Bitmap n;
-    public int o;
-    public int p;
-    public int r;
-    public PorterDuffColorFilter u;
-    public long[] w;
-    public boolean[] x;
-    public long[] y;
-    public TLRPC.Document z;
-    public final Paint i = new Paint(2);
-    public int q = -1;
-    public int s = -1;
-    public int t = -1;
-    public final Paint v = new Paint(2);
+public final class c89 extends HorizontalScrollView {
+    public me8 a;
+    public k89 b;
+    public final jyb c;
+    public final Paint d;
+    public int e;
+    public float f;
+    public final /* synthetic */ q89 h;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c89(q89 q89Var, Activity activity) {
+        super(activity);
+        this.h = q89Var;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        this.e = -1;
+        this.f = Float.NaN;
+        setHorizontalScrollBarEnabled(false);
+        setOverScrollMode(2);
+        setFillViewport(true);
+        setWillNotDraw(false);
+        jyb jybVar = new jyb((byte) 11, activity, this);
+        this.c = jybVar;
+        jybVar.setOrientation(0);
+        jybVar.setGravity(16);
+        jybVar.setPadding(bm.M(3.0f), 0, bm.M(3.0f), 0);
+        addView(jybVar, new FrameLayout.LayoutParams(-2, -1));
+        paint.setColor(1560281087);
+    }
+
+    public final void a(int i, boolean z) {
+        if (i == this.e || i < 0) {
+            return;
+        }
+        jyb jybVar = this.c;
+        if (i < jybVar.getChildCount()) {
+            this.e = i;
+            if (!z) {
+                this.f = Float.NaN;
+            }
+            View childAt = jybVar.getChildAt(i);
+            int left = childAt.getLeft() - bm.M(30.0f);
+            int M = bm.M(30.0f) + childAt.getRight();
+            if (left >= getScrollX()) {
+                if (M > getWidth() + getScrollX()) {
+                    if (z) {
+                        smoothScrollTo(M - getWidth(), 0);
+                    } else {
+                        scrollTo(M - getWidth(), 0);
+                    }
+                }
+            } else if (z) {
+                smoothScrollTo(left, 0);
+            } else {
+                scrollTo(left, 0);
+            }
+            jybVar.invalidate();
+        }
+    }
+
+    @Override // android.widget.HorizontalScrollView, android.view.View
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        me8 me8Var = this.a;
+        if (me8Var != null) {
+            canvas2 = canvas;
+            ((s89) me8Var.b).l0(canvas2, (c89) me8Var.c, getScrollX(), getWidth() + getScrollX(), getHeight());
+        } else {
+            canvas2 = canvas;
+        }
+        super.draw(canvas2);
+        k89 k89Var = this.b;
+        if (k89Var != null) {
+            float scrollX = getScrollX();
+            float width = getWidth() + getScrollX();
+            float height = getHeight();
+            s89 s89Var = k89Var.a;
+            RectF rectF = s89Var.q0;
+            float f = s89Var.b0;
+            rectF.set(scrollX + f, 0.0f + s89Var.c0, width - f, height - s89Var.d0);
+            s89Var.p0.a(rectF.height() / 2.0f, 1.0f, 0, canvas2, rectF);
+        }
+    }
+
+    public void setSections(ArrayList<a89> arrayList) {
+        jyb jybVar = this.c;
+        jybVar.removeAllViews();
+        for (int i = 0; i < arrayList.size(); i++) {
+            a89 a89Var = arrayList.get(i);
+            Context context = getContext();
+            byte b = a89Var.a;
+            b89 b89Var = new b89(this.h, context, b, b == 2 ? (TLRPC.Document) a89Var.c.get(0) : null);
+            b89Var.setOnClickListener(new w0(this, i, (byte) 22));
+            b89Var.setContentDescription(a89Var.b);
+            jybVar.addView(b89Var, new LinearLayout.LayoutParams(bm.M(34.0f), bm.M(30.0f)));
+        }
+        this.e = -1;
+        this.f = Float.NaN;
+    }
 }

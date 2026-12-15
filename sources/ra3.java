@@ -1,179 +1,138 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CancellationException;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ra3 extends hob implements dv4 {
-    public final /* synthetic */ byte a = 0;
-    public byte b;
-    public final /* synthetic */ va3 c;
-    public Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class ra3 extends spb implements ew4 {
+    public final /* synthetic */ byte a;
+    public /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ra3(jg9 jg9Var, va3 va3Var, hg9 hg9Var, dz2 dz2Var) {
-        super(1, dz2Var);
-        this.e = jg9Var;
-        this.c = va3Var;
-        this.f = hg9Var;
+    public /* synthetic */ ra3(Object obj, qz2 qz2Var, byte b) {
+        super(2, qz2Var);
+        this.a = b;
+        this.c = obj;
     }
 
     @Override // yg0
-    public final dz2 create(dz2 dz2Var) {
+    public final qz2 create(Object obj, qz2 qz2Var) {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        va3 va3Var = this.c;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                return new ra3((jg9) obj2, va3Var, (hg9) obj, dz2Var);
+                ra3 ra3Var = new ra3((bab) obj2, qz2Var, (byte) 0);
+                ra3Var.b = obj;
+                return ra3Var;
+            case 1:
+                ra3 ra3Var2 = new ra3((rs2) obj2, qz2Var, (byte) 1);
+                ra3Var2.b = obj;
+                return ra3Var2;
+            case 2:
+                ra3 ra3Var3 = new ra3((qv4) obj2, qz2Var, (byte) 2);
+                ra3Var3.b = obj;
+                return ra3Var3;
             default:
-                return new ra3(va3Var, (qz2) obj2, (rv4) obj, dz2Var);
+                ra3 ra3Var4 = new ra3((Set) obj2, qz2Var, (byte) 3);
+                ra3Var4.b = obj;
+                return ra3Var4;
         }
     }
 
-    @Override // dv4
-    public final Object invoke(Object obj) {
+    @Override // ew4
+    public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        mhc mhcVar = mhc.a;
-        dz2 dz2Var = (dz2) obj;
+        fjc fjcVar = fjc.a;
         switch (b) {
+            case 0:
+                return ((ra3) create((bab) obj, (qz2) obj2)).invokeSuspend(fjcVar);
+            case 1:
+                ((ra3) create((l03) obj, (qz2) obj2)).invokeSuspend(fjcVar);
+                return fjcVar;
+            case 2:
+                ((ra3) create((aq7) obj, (qz2) obj2)).invokeSuspend(fjcVar);
+                return fjcVar;
+            default:
+                return ((ra3) create((aq7) obj, (qz2) obj2)).invokeSuspend(fjcVar);
         }
-        return ((ra3) create(dz2Var)).invokeSuspend(mhcVar);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x005a  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0064  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0078  */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x005f  */
     @Override // yg0
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final Object invokeSuspend(Object obj) {
-        jg9 jg9Var;
-        hg9 hg9Var;
-        r83 r83Var;
-        Object obj2;
+        Unsafe unsafe;
+        long j;
+        int intVolatile;
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        zz2 zz2Var = zz2.a;
-        va3 va3Var = this.c;
+        fjc fjcVar = fjc.a;
+        boolean z = false;
+        Object obj2 = this.c;
         switch (b) {
             case 0:
-                hg9 hg9Var2 = (hg9) obj3;
-                jg9 jg9Var2 = (jg9) obj4;
-                byte b2 = this.b;
+                q8f.b(obj);
+                bab babVar = (bab) this.b;
+                if ((babVar instanceof f93) && babVar.a <= ((bab) obj2).a) {
+                    z = true;
+                }
+                return Boolean.valueOf(z);
+            case 1:
+                q8f.b(obj);
+                d03 c = ((l03) this.b).c();
+                rs2 rs2Var = (rs2) obj2;
                 try {
-                } catch (d03 unused) {
-                    Object obj5 = jg9Var2.a;
-                    this.d = hg9Var2;
-                    this.b = (byte) 3;
-                    obj = va3Var.i(obj5, true, this);
-                    if (obj == zz2Var) {
-                        return zz2Var;
+                    g1c g1cVar = new g1c();
+                    g1cVar.f = i1f.c(i1f.b(c), true, g1cVar);
+                    try {
+                        do {
+                            unsafe = cy.a;
+                            j = g1c.h;
+                            intVolatile = unsafe.getIntVolatile(g1cVar, j);
+                            if (intVolatile != 0) {
+                                if (intVolatile != 2 && intVolatile != 3) {
+                                    g1c.n(intVolatile);
+                                    throw null;
+                                }
+                            }
+                            rs2Var.invoke();
+                            return fjcVar;
+                        } while (!unsafe.compareAndSwapInt(g1cVar, j, intVolatile, 0));
+                        rs2Var.invoke();
+                        return fjcVar;
+                    } finally {
+                        g1cVar.m();
                     }
+                } catch (InterruptedException e) {
+                    throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
                 }
-                if (b2 == 0) {
-                    w6f.b(obj);
-                    this.d = jg9Var2;
-                    this.b = (byte) 1;
-                    obj = ((og4) va3Var.j.getValue()).a(new ea3(3, (dz2) null), this);
-                    if (obj == zz2Var) {
-                        return zz2Var;
-                    }
-                    jg9Var = jg9Var2;
-                } else {
-                    if (b2 != 1) {
-                        if (b2 == 2) {
-                            hg9Var = (hg9) ((Serializable) this.d);
-                            w6f.b(obj);
-                            hg9Var.a = ((Number) obj).intValue();
-                            return mhc.a;
-                        }
-                        if (b2 != 3) {
-                            xpb.d("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        hg9Var2 = (hg9) ((Serializable) this.d);
-                        w6f.b(obj);
-                        hg9Var2.a = ((Number) obj).intValue();
-                        return mhc.a;
-                    }
-                    jg9Var = (jg9) ((Serializable) this.d);
-                    w6f.b(obj);
-                }
-                jg9Var.a = obj;
-                yw5 c = va3Var.c();
-                this.d = hg9Var2;
-                this.b = (byte) 2;
-                obj = c.b(this);
-                if (obj == zz2Var) {
-                    return zz2Var;
-                }
-                hg9Var = hg9Var2;
-                hg9Var.a = ((Number) obj).intValue();
-                return mhc.a;
+            case 2:
+                q8f.b(obj);
+                ((qv4) obj2).invoke((aq7) this.b);
+                return fjcVar;
             default:
-                byte b3 = this.b;
-                if (b3 == 0) {
-                    w6f.b(obj);
-                    this.b = (byte) 1;
-                    obj = va3Var.h(true, this);
-                    if (obj == zz2Var) {
-                        return zz2Var;
-                    }
-                } else {
-                    if (b3 != 1) {
-                        if (b3 != 2) {
-                            if (b3 != 3) {
-                                xpb.d("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            Object obj6 = this.d;
-                            w6f.b(obj);
-                            return obj6;
-                        }
-                        r83Var = (r83) this.d;
-                        w6f.b(obj);
-                        obj2 = r83Var.b;
-                        if ((obj2 == null ? obj2.hashCode() : 0) == r83Var.c) {
-                            xpb.d("Data in DataStore was mutated but DataStore is only compatible with Immutable types.");
-                            return null;
-                        }
-                        if (!fx5.a(r83Var.b, obj)) {
-                            this.d = obj;
-                            this.b = (byte) 3;
-                            if (va3Var.i(obj, true, this) == zz2Var) {
-                                return zz2Var;
+                q8f.b(obj);
+                Set keySet = ((aq7) this.b).a().keySet();
+                ArrayList arrayList = new ArrayList(go2.c(keySet, 10));
+                Iterator it = keySet.iterator();
+                while (it.hasNext()) {
+                    arrayList.add(((qs8) it.next()).a);
+                }
+                Set set = (Set) obj2;
+                if (set != xsa.a) {
+                    if (!set.isEmpty()) {
+                        Iterator it2 = set.iterator();
+                        while (it2.hasNext()) {
+                            if (!arrayList.contains((String) it2.next())) {
                             }
                         }
-                        return obj;
                     }
-                    w6f.b(obj);
+                    return Boolean.valueOf(z);
                 }
-                r83Var = (r83) obj;
-                rj1 rj1Var = new rj1((rv4) obj3, r83Var, null, (byte) 4);
-                this.d = r83Var;
-                this.b = (byte) 2;
-                obj = q3e.c((qz2) obj4, rj1Var, this);
-                if (obj == zz2Var) {
-                    return zz2Var;
-                }
-                obj2 = r83Var.b;
-                if ((obj2 == null ? obj2.hashCode() : 0) == r83Var.c) {
-                }
+                z = true;
+                return Boolean.valueOf(z);
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ra3(va3 va3Var, qz2 qz2Var, rv4 rv4Var, dz2 dz2Var) {
-        super(1, dz2Var);
-        this.c = va3Var;
-        this.e = qz2Var;
-        this.f = rv4Var;
     }
 }

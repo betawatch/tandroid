@@ -1,50 +1,14 @@
 // default package
 
-import android.app.Notification;
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.os.Build;
-import androidx.core.graphics.drawable.IconCompat;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class yu7 extends nv7 {
-    public IconCompat e;
-    public IconCompat f;
-    public boolean g;
-
-    @Override // nv7
-    public final void b(z41 z41Var) {
-        Notification.Builder builder = (Notification.Builder) z41Var.c;
-        Context context = (Context) z41Var.b;
-        Notification.BigPictureStyle bigContentTitle = new Notification.BigPictureStyle(builder).setBigContentTitle(this.b);
-        IconCompat iconCompat = this.e;
-        if (iconCompat != null) {
-            if (Build.VERSION.SDK_INT >= 31) {
-                xu7.a(bigContentTitle, pye.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
-            }
-        }
-        if (this.g) {
-            IconCompat iconCompat2 = this.f;
-            if (iconCompat2 == null) {
-                bigContentTitle.bigLargeIcon((Bitmap) null);
-            } else {
-                wu7.a(bigContentTitle, pye.a(iconCompat2, context));
-            }
-        }
-        if (this.d) {
-            bigContentTitle.setSummaryText(this.c);
-        }
-        if (Build.VERSION.SDK_INT >= 31) {
-            xu7.c(bigContentTitle, false);
-            xu7.b(bigContentTitle, null);
-        }
-    }
-
-    @Override // nv7
-    public final String c() {
-        return "androidx.core.app.NotificationCompat$BigPictureStyle";
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class yu7 {
+    public byte a;
+    public boolean b;
+    public boolean c;
+    public Path d;
+    public RectF e;
 }

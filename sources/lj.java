@@ -1,109 +1,67 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.widget.Button;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Point;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class lj extends io {
-    public final /* synthetic */ byte s;
+public final class lj extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public final /* synthetic */ ly7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lj(Context context, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
-        super(context, z, z2, z3, z4, z5);
-        this.s = (byte) 5;
+    public /* synthetic */ lj(Context context, ly7 ly7Var, byte b) {
+        super(context);
+        this.a = b;
+        this.c = ly7Var;
+        this.b = false;
     }
 
-    @Override // android.view.View
-    public final CharSequence getAccessibilityClassName() {
-        switch (this.s) {
-            case 0:
-                return Button.class.getName();
-            case 1:
-            default:
-                return super.getAccessibilityClassName();
-            case 2:
-                return Button.class.getName();
-        }
-    }
-
-    @Override // android.view.View
-    public final int getBaseline() {
-        switch (this.s) {
-            case 5:
-                return Math.round((getHeight() - getDrawable().e) / 2.0f) - getPaint().getFontMetricsInt().ascent;
-            default:
-                return super.getBaseline();
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.s) {
-            case 3:
-                if (!do5.b(this)) {
-                    super.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // io, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.s) {
-            case 4:
-                canvas.save();
-                canvas.translate(am.M(17.0f), 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
-    }
-
-    @Override // io, android.view.View
+    @Override // android.widget.LinearLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.s) {
-            case 1:
+        int i3;
+        byte b = this.a;
+        ly7 ly7Var = this.c;
+        switch (b) {
+            case 0:
+                kj kjVar = (kj) ly7Var;
+                this.b = true;
+                Point point = bm.q;
+                i3 = point.x > point.y ? 3 : 5;
+                kjVar.setItemCount(i3);
+                kjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
                 super.onMeasure(i, i2);
-                setPivotX(getMeasuredWidth());
-                break;
-            case 5:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.q.x, TLObject.FLAG_31), i2);
-                setMeasuredDimension(View.resolveSize((int) Math.ceil(getDrawable().c()), i), getMeasuredHeight());
                 break;
             default:
+                qj qjVar = (qj) ly7Var;
+                this.b = true;
+                Point point2 = bm.q;
+                i3 = point2.x > point2.y ? 3 : 5;
+                qjVar.setItemCount(i3);
+                qjVar.getLayoutParams().height = bm.M(42.0f) * i3;
+                this.b = false;
                 super.onMeasure(i, i2);
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lj(Context context, boolean z, boolean z2, boolean z3, byte b) {
-        super(context, z, z2, z3);
-        this.s = b;
-    }
-
-    @Override // android.view.View
-    public final void invalidate(int i, int i2, int i3, int i4) {
-        switch (this.s) {
-            case 3:
-                if (!do5.b(this)) {
-                    super.invalidate(i, i2, i3, i4);
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        switch (this.a) {
+            case 0:
+                if (!this.b) {
+                    super.requestLayout();
                     break;
                 }
                 break;
             default:
-                super.invalidate(i, i2, i3, i4);
+                if (!this.b) {
+                    super.requestLayout();
+                    break;
+                }
                 break;
         }
     }

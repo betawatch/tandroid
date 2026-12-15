@@ -1,30 +1,36 @@
 // default package
 
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a6c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ f6c b;
-
-    public /* synthetic */ a6c(f6c f6cVar, byte b) {
-        this.a = b;
-        this.b = f6cVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public enum a6c extends t6c {
+    public a6c() {
+        super("AfterDoctypeName", 53);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        f6c f6cVar = this.b;
-        switch (b) {
-            case 0:
-                new os8((e) f6cVar, 11, false).show();
-                break;
-            default:
-                f6cVar.e.requestFocus();
-                am.H3(f6cVar.e);
-                break;
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        boolean j = ul1Var.j();
+        o4c o4cVar = t6c.a;
+        if (j) {
+            d4cVar.l(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+            return;
+        }
+        if (ul1Var.n('\t', '\n', '\r', '\f', ' ')) {
+            ul1Var.a();
+            return;
+        }
+        if (ul1Var.m('>')) {
+            d4cVar.j();
+            d4cVar.a(o4cVar);
+        } else if (ul1Var.l("PUBLIC")) {
+            d4cVar.c = t6c.s0;
+        } else if (ul1Var.l("SYSTEM")) {
+            d4cVar.c = t6c.y0;
+        } else {
+            d4cVar.m(this);
+            d4cVar.a(t6c.D0);
         }
     }
 }

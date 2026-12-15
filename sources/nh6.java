@@ -1,15 +1,32 @@
 // default package
 
-import java.util.Locale;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface nh6 {
-    String a();
+public final class nh6 {
+    public final long a;
+    public final float b;
+    public final long c;
 
-    Object b();
+    public nh6(mh6 mh6Var) {
+        this.a = mh6Var.a;
+        this.b = mh6Var.b;
+        this.c = mh6Var.c;
+    }
 
-    Locale get(int i);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof nh6)) {
+            return false;
+        }
+        nh6 nh6Var = (nh6) obj;
+        return this.a == nh6Var.a && this.b == nh6Var.b && this.c == nh6Var.c;
+    }
 
-    int size();
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Float.valueOf(this.b), Long.valueOf(this.c));
+    }
 }

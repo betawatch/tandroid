@@ -5,7 +5,7 @@ import android.text.Spanned;
 import java.math.BigDecimal;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gx1 implements InputFilter {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class gx1 implements InputFilter {
         StringBuilder sb = null;
         switch (this.a) {
             case 0:
-                int i5 = ChatActivityEnterView.W7;
+                int i5 = ChatActivityEnterView.U7;
                 for (int i6 = i; i6 < i2; i6++) {
                     char charAt = charSequence.charAt(i6);
                     if (charAt == '\n' || charAt == '\r') {
@@ -45,7 +45,7 @@ public final /* synthetic */ class gx1 implements InputFilter {
                 if (max >= 0 && (sb3.length() - max) - 1 > 9) {
                     return spanned.subSequence(i3, i4);
                 }
-                if (g3d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
+                if (z4d.m0(sb3).compareTo(BigDecimal.valueOf(4611686018427387903L, 9)) > 0) {
                     return spanned.subSequence(i3, i4);
                 }
                 if (i == i2) {

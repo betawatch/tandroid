@@ -4,29 +4,29 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class e32 implements qkc {
+public final /* synthetic */ class e32 implements jmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ l32 b;
-    public final /* synthetic */ li7 c;
+    public final /* synthetic */ ij7 c;
     public final /* synthetic */ int d;
 
-    public /* synthetic */ e32(l32 l32Var, li7 li7Var, int i, byte b) {
+    public /* synthetic */ e32(l32 l32Var, ij7 ij7Var, int i, byte b) {
         this.a = b;
         this.b = l32Var;
-        this.c = li7Var;
+        this.c = ij7Var;
         this.d = i;
     }
 
-    @Override // qkc
+    @Override // jmc
     public final void a(Object obj, Object obj2) {
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio;
         TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio2;
         byte b = this.a;
         boolean z = false;
         int i = this.d;
-        li7 li7Var = this.c;
+        ij7 ij7Var = this.c;
         l32 l32Var = this.b;
         switch (b) {
             case 0:
@@ -34,7 +34,7 @@ public final /* synthetic */ class e32 implements qkc {
                 l32Var.p0 = -1;
                 l32Var.y0 = false;
                 if (messages_botresults != null) {
-                    li7Var.k4(messages_botresults.users, false);
+                    ij7Var.k4(messages_botresults.users, false);
                     ArrayList<TLRPC.BotInlineResult> arrayList = messages_botresults.results;
                     int size = arrayList.size();
                     int i2 = 0;
@@ -54,7 +54,7 @@ public final /* synthetic */ class e32 implements qkc {
                                 TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
                                 tL_message.from_id = tL_peerUser;
                                 TLRPC.Peer peer = tL_message.peer_id;
-                                long e = djc.h(i).e();
+                                long e = wkc.h(i).e();
                                 tL_peerUser.user_id = e;
                                 peer.user_id = e;
                                 tL_message.date = (int) (System.currentTimeMillis() / 1000);
@@ -64,10 +64,10 @@ public final /* synthetic */ class e32 implements qkc {
                                 tL_messageMediaDocument.flags |= 3;
                                 tL_messageMediaDocument.document = tL_botInlineMediaResult.document;
                                 tL_message.flags |= 768;
-                                mt6 mt6Var = new mt6();
-                                ca7 ca7Var = new ca7(i, tL_message, false, true);
-                                mt6Var.e = ca7Var;
-                                TLRPC.Document F0 = ca7Var.F0();
+                                hu6 hu6Var = new hu6();
+                                xa7 xa7Var = new xa7(i, tL_message, false, true);
+                                hu6Var.e = xa7Var;
+                                TLRPC.Document F0 = xa7Var.F0();
                                 if (F0 != null) {
                                     int i4 = 0;
                                     while (true) {
@@ -80,10 +80,10 @@ public final /* synthetic */ class e32 implements qkc {
                                         }
                                     }
                                     if (tL_documentAttributeAudio != null) {
-                                        mt6Var.a = tL_documentAttributeAudio.performer;
-                                        mt6Var.b = tL_documentAttributeAudio.title;
-                                        mt6Var.c = (int) tL_documentAttributeAudio.duration;
-                                        l32Var.b0.add(mt6Var);
+                                        hu6Var.a = tL_documentAttributeAudio.performer;
+                                        hu6Var.b = tL_documentAttributeAudio.title;
+                                        hu6Var.c = (int) tL_documentAttributeAudio.duration;
+                                        l32Var.b0.add(hu6Var);
                                     }
                                 }
                             }
@@ -91,7 +91,7 @@ public final /* synthetic */ class e32 implements qkc {
                     }
                     l32Var.w0 = messages_botresults.next_offset;
                     l32Var.s0 = !TextUtils.isEmpty(r13);
-                    l32Var.g0();
+                    l32Var.h0();
                     break;
                 }
                 break;
@@ -101,18 +101,18 @@ public final /* synthetic */ class e32 implements qkc {
                 l32Var.j0 = -1;
                 l32Var.l0 = false;
                 if (messages_messages != null) {
-                    li7Var.k4(messages_messages.users, false);
-                    li7Var.d4(messages_messages.chats, false);
+                    ij7Var.k4(messages_messages.users, false);
+                    ij7Var.d4(messages_messages.chats, false);
                     ArrayList<TLRPC.Message> arrayList3 = messages_messages.messages;
                     int size2 = arrayList3.size();
                     int i5 = 0;
                     while (i5 < size2) {
                         TLRPC.Message message = arrayList3.get(i5);
                         i5++;
-                        mt6 mt6Var2 = new mt6();
-                        ca7 ca7Var2 = new ca7(i, message, false, true);
-                        mt6Var2.e = ca7Var2;
-                        TLRPC.Document F02 = ca7Var2.F0();
+                        hu6 hu6Var2 = new hu6();
+                        xa7 xa7Var2 = new xa7(i, message, false, true);
+                        hu6Var2.e = xa7Var2;
+                        TLRPC.Document F02 = xa7Var2.F0();
                         if (F02 != null) {
                             int i6 = 0;
                             while (true) {
@@ -125,10 +125,10 @@ public final /* synthetic */ class e32 implements qkc {
                                 }
                             }
                             if (tL_documentAttributeAudio2 != null) {
-                                mt6Var2.a = tL_documentAttributeAudio2.performer;
-                                mt6Var2.b = tL_documentAttributeAudio2.title;
-                                mt6Var2.c = (int) tL_documentAttributeAudio2.duration;
-                                arrayList2.add(mt6Var2);
+                                hu6Var2.a = tL_documentAttributeAudio2.performer;
+                                hu6Var2.b = tL_documentAttributeAudio2.title;
+                                hu6Var2.c = (int) tL_documentAttributeAudio2.duration;
+                                arrayList2.add(hu6Var2);
                             }
                         }
                     }
@@ -138,7 +138,7 @@ public final /* synthetic */ class e32 implements qkc {
                         z = true;
                     }
                     l32Var.o0 = z;
-                    l32Var.g0();
+                    l32Var.h0();
                     break;
                 }
                 break;

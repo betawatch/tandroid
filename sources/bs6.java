@@ -1,13 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface bs6 {
-    public static final wff z = new wff((byte) 21);
+public final class bs6 extends a2c {
+    public final hz6 e;
 
-    long a();
+    public bs6(hz6 hz6Var) {
+        this.e = hz6Var;
+    }
 
-    long c();
+    @Override // a2c
+    public final z1c m(int i, z1c z1cVar, long j) {
+        z1cVar.b(z1c.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        z1cVar.j = true;
+        return z1cVar;
+    }
 
-    boolean next();
+    @Override // a2c
+    public final int o() {
+        return 1;
+    }
 }

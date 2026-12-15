@@ -1,10 +1,35 @@
 // default package
 
-import android.os.Handler;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ut3 {
-    public Handler a;
-    public wt3 b;
+public final /* synthetic */ class ut3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qmc b;
+    public final /* synthetic */ ArrayList c;
+
+    public /* synthetic */ ut3(qmc qmcVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.b = qmcVar;
+        this.c = arrayList;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        qmc qmcVar = this.b;
+        switch (b) {
+            case 0:
+                qmcVar.a(arrayList);
+                break;
+            default:
+                if (qmcVar != null) {
+                    qmcVar.a(arrayList);
+                    break;
+                }
+                break;
+        }
+    }
 }

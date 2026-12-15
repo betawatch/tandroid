@@ -1,12 +1,23 @@
 // default package
 
-import android.graphics.Canvas;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public abstract class l2e {
-    public abstract void b(Canvas canvas, q45 q45Var);
+    public static final /* synthetic */ int a = 0;
 
-    public void a() {
+    static {
+        l2e.class.getClassLoader();
+    }
+
+    public static void a(Parcel parcel, Parcelable parcelable) {
+        if (parcelable == null) {
+            parcel.writeInt(0);
+        } else {
+            parcel.writeInt(1);
+            parcelable.writeToParcel(parcel, 0);
+        }
     }
 }

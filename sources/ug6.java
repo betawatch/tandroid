@@ -1,48 +1,154 @@
 // default package
 
 import android.content.Context;
-import android.os.Bundle;
+import android.graphics.Bitmap;
+import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
+import android.view.Surface;
+import android.view.TextureView;
+import android.view.View;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ug6 implements tja {
-    public final Bundle a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class ug6 extends TextureView implements k0a, TextureView.SurfaceTextureListener {
+    public final ul4 a;
+    public volatile Surface b;
+    public volatile boolean c;
+    public int d;
+    public int e;
 
-    public ug6(Context context) {
-        context.getClass();
-        Bundle bundle = context.getPackageManager().getApplicationInfo(context.getPackageName(), 128).metaData;
-        this.a = bundle == null ? Bundle.EMPTY : bundle;
+    public ug6(Context context, ul4 ul4Var) {
+        super(context);
+        this.a = ul4Var;
+        setOpaque(false);
+        setSurfaceTextureListener(this);
     }
 
-    @Override // tja
-    public final Object a(dz2 dz2Var) {
-        return mhc.a;
+    @Override // k0a
+    public final void a(int i, int i2) {
+        bm.f3(new au((Object) this, i, i2, (byte) 9));
     }
 
-    @Override // tja
-    public final Boolean b() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_enabled")) {
-            return Boolean.valueOf(bundle.getBoolean("firebase_sessions_enabled"));
+    @Override // k0a
+    public final boolean b() {
+        return this.c;
+    }
+
+    public final void c() {
+        this.c = isAttachedToWindow() && getWindowVisibility() == 0 && isShown();
+    }
+
+    @Override // k0a
+    public Surface getSurface() {
+        return this.b;
+    }
+
+    public int getVideoHeight() {
+        return this.e;
+    }
+
+    public int getVideoWidth() {
+        return this.d;
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3;
+        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
+        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
+        int i4 = this.d;
+        if (i4 <= 0 || (i3 = this.e) <= 0 || defaultSize <= 0 || defaultSize2 <= 0) {
+            setMeasuredDimension(defaultSize, defaultSize2);
+        } else {
+            float f = i4 / i3;
+            setMeasuredDimension(Math.min(defaultSize, Math.round(defaultSize2 * f)), Math.min(defaultSize2, Math.round(defaultSize / f)));
         }
-        return null;
     }
 
-    @Override // tja
-    public final lu3 c() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sessions_restart_timeout")) {
-            return new lu3(rse.c(bundle.getInt("firebase_sessions_sessions_restart_timeout"), pu3.d));
-        }
-        return null;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.b = new Surface(surfaceTexture);
+        fz9.I(this, null);
     }
 
-    @Override // tja
-    public final Double d() {
-        Bundle bundle = this.a;
-        if (bundle.containsKey("firebase_sessions_sampling_rate")) {
-            return Double.valueOf(bundle.getDouble("firebase_sessions_sampling_rate"));
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        Surface surface = this.b;
+        this.b = null;
+        fz9.I(this, new sg6(surface, surfaceTexture, (byte) 2));
+        return false;
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        int i;
+        og6 og6Var = (og6) this.a.b;
+        if (!og6Var.y) {
+            og6Var.onFirstFrameRendered();
         }
-        return null;
+        ug6 ug6Var = og6Var.e;
+        if (ug6Var != null && ug6Var.isAvailable() && we6.e(512)) {
+            int videoWidth = og6Var.e.getVideoWidth();
+            int videoHeight = og6Var.e.getVideoHeight();
+            if (videoWidth <= 0 || videoHeight <= 0) {
+                return;
+            }
+            if (og6Var.e.getMeasuredWidth() < og6Var.getMeasuredWidth() || og6Var.e.getMeasuredHeight() < og6Var.getMeasuredHeight()) {
+                long elapsedRealtime = SystemClock.elapsedRealtime();
+                if (elapsedRealtime - og6Var.n >= 100) {
+                    og6Var.n = elapsedRealtime;
+                    int i2 = 48;
+                    if (videoWidth >= videoHeight) {
+                        i = Math.max(1, Math.round((videoHeight * 48) / videoWidth));
+                    } else {
+                        i2 = Math.max(1, Math.round((videoWidth * 48) / videoHeight));
+                        i = 48;
+                    }
+                    Bitmap bitmap = og6Var.h;
+                    if (bitmap == null || bitmap.getWidth() != i2 || og6Var.h.getHeight() != i) {
+                        og6Var.h = Bitmap.createBitmap(i2, i, Bitmap.Config.ARGB_8888);
+                    }
+                    try {
+                        og6Var.e.getBitmap(og6Var.h);
+                        Utilities.stackBlurBitmap(og6Var.h, 3);
+                        n91 n91Var = og6Var.f;
+                        n91Var.c = og6Var.h;
+                        n91Var.invalidate();
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // android.view.TextureView, android.view.View
+    public final void onVisibilityChanged(View view, int i) {
+        super.onVisibilityChanged(view, i);
+        c();
+    }
+
+    @Override // android.view.View
+    public final void onWindowVisibilityChanged(int i) {
+        super.onWindowVisibilityChanged(i);
+        this.c = isAttachedToWindow() && i == 0 && isShown();
+    }
+
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
     }
 }

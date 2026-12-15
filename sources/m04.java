@@ -1,438 +1,50 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.view.ViewGroup;
+import android.text.InputFilter;
+import android.text.Spanned;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class m04 extends xe9 {
-    public final /* synthetic */ w04 c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class m04 implements InputFilter {
+    public final TextView a;
+    public l04 b;
 
-    public m04(w04 w04Var) {
-        this.c = w04Var;
+    public m04(TextView textView) {
+        this.a = textView;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        return zf9Var.f == 1;
-    }
-
-    public final int E(int i) {
-        w04 w04Var = this.c;
-        i04 i04Var = w04Var.k1;
-        int i2 = w04Var.y1 ? 2 : 1;
-        int i3 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = i04Var.c;
-            if (i3 >= arrayListArr.length || i3 == i) {
-                break;
-            }
-            int size = arrayListArr[i3].size();
-            if (i04Var.c.length > 1) {
-                size = Math.min(w04Var.t1.J << 1, size);
-            }
-            i2 += size + 2;
-            i3++;
-        }
-        return i2;
-    }
-
-    /* JADX WARN: Type inference failed for: r1v13 */
-    /* JADX WARN: Type inference failed for: r1v3 */
-    /* JADX WARN: Type inference failed for: r1v4, types: [boolean, int] */
-    @Override // df9
-    public final int b() {
-        int i;
-        ArrayList arrayList;
-        w04 w04Var = this.c;
-        i04 i04Var = w04Var.k1;
-        ?? r1 = (djc.h(w04Var.a).p() || (arrayList = i04Var.b) == null || arrayList.size() != 1 || !ca7.V3((TLRPC.TL_messages_stickerSet) i04Var.b.get(0))) ? 0 : 1;
-        w04Var.y1 = r1;
-        int i2 = r1 + 1;
-        if (i04Var.c != null) {
-            int i3 = 0;
-            i = 0;
-            while (true) {
-                ArrayList[] arrayListArr = i04Var.c;
-                if (i3 >= arrayListArr.length) {
-                    break;
-                }
-                ArrayList arrayList2 = arrayListArr[i3];
-                if (arrayList2 != null) {
-                    i = (arrayListArr.length == 1 ? arrayList2.size() : Math.min(i04Var.f.t1.J << 1, arrayList2.size())) + i + 1;
-                }
-                i3++;
-            }
-        } else {
-            i = 0;
-        }
-        return Math.max(0, i04Var.c.length - 1) + i2 + i;
-    }
-
-    @Override // df9
-    public final int d(int i) {
-        w04 w04Var = this.c;
-        i04 i04Var = w04Var.k1;
-        int i2 = 0;
-        if (i == 0) {
-            return 0;
-        }
-        int i3 = i - 1;
-        if (w04Var.y1) {
-            if (i3 == 1) {
-                return 3;
-            }
-            if (i3 > 0) {
-                i3 = i - 2;
-            }
-        }
-        int i4 = 0;
-        while (true) {
-            ArrayList[] arrayListArr = i04Var.c;
-            if (i2 >= arrayListArr.length) {
-                return 1;
-            }
-            if (i3 == i4) {
-                return 2;
-            }
-            int size = arrayListArr[i2].size();
-            if (i04Var.c.length > 1) {
-                size = Math.min(w04Var.t1.J << 1, size);
-            }
-            int i5 = size + 1 + i4;
-            if (i3 == i5) {
-                return 4;
-            }
-            i4 = i5 + 1;
-            i2++;
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:67:0x013d  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0173 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0183  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x0195  */
-    /* JADX WARN: Removed duplicated region for block: B:94:0x019b  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x01a0  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x01a5  */
-    /* JADX WARN: Type inference failed for: r6v12, types: [android.text.SpannableStringBuilder] */
-    /* JADX WARN: Type inference failed for: r6v15 */
-    /* JADX WARN: Type inference failed for: r6v21 */
-    /* JADX WARN: Type inference failed for: r7v10, types: [boolean] */
-    /* JADX WARN: Type inference failed for: r7v11 */
-    /* JADX WARN: Type inference failed for: r7v16 */
-    /* JADX WARN: Type inference failed for: r7v9 */
-    @Override // df9
+    /* JADX WARN: Code restructure failed: missing block: B:8:0x0016, code lost:
+    
+        if (r1 != 3) goto L24;
+     */
+    @Override // android.text.InputFilter
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(zf9 zf9Var, int i) {
-        e34 e34Var;
-        TLRPC.Document document;
-        boolean z;
-        TextView textView;
-        boolean z2;
-        TLRPC.StickerSet stickerSet;
-        ?? r7;
-        ArrayList<TLRPC.Document> arrayList;
-        w04 w04Var = this.c;
-        gb5 gb5Var = w04Var.t1;
-        i04 i04Var = w04Var.k1;
-        int i2 = i - 1;
-        int i3 = zf9Var.f;
-        View view = zf9Var.a;
-        CharSequence charSequence = null;
-        charSequence = null;
-        charSequence = null;
-        byte b = 1;
-        if (i3 == 1) {
-            if (w04Var.y1) {
-                i2 = i - 2;
-            }
-            p04 p04Var = (p04) view;
-            int i4 = 0;
-            int i5 = 0;
-            while (true) {
-                ArrayList[] arrayListArr = i04Var.c;
-                if (i4 >= arrayListArr.length) {
-                    e34Var = null;
-                    break;
-                }
-                int size = arrayListArr[i4].size();
-                if (i04Var.c.length > 1) {
-                    size = Math.min(gb5Var.J << 1, size);
-                }
-                if (i2 > i5 && i2 <= i5 + size) {
-                    e34Var = (e34) i04Var.c[i4].get((i2 - i5) - 1);
-                    break;
-                } else {
-                    i5 += size + 2;
-                    i4++;
-                }
-            }
-            an anVar = p04Var.c;
-            if (anVar != null || e34Var == null) {
-                if (e34Var == null) {
-                    if (anVar == null) {
-                        return;
-                    }
-                } else if (anVar.documentId == e34Var.b) {
-                    return;
-                }
-            }
-            if (e34Var == null) {
-                p04Var.c = null;
-                return;
-            }
-            TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
-            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = e34Var.a;
-            TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
-            tL_inputStickerSetID.id = stickerSet2.id;
-            tL_inputStickerSetID.short_name = stickerSet2.short_name;
-            tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
-            if (tL_messages_stickerSet.documents != null) {
-                for (int i6 = 0; i6 < e34Var.a.documents.size(); i6++) {
-                    document = e34Var.a.documents.get(i6);
-                    if (document != null && document.id == e34Var.b) {
-                        break;
-                    }
-                }
-            }
-            document = null;
-            if (document != null) {
-                p04Var.c = new an(document, (Paint.FontMetricsInt) null);
-                return;
-            } else {
-                p04Var.c = new an(e34Var.b, (Paint.FontMetricsInt) null);
-                return;
-            }
-        }
-        if (i3 != 2) {
-            if (i3 == 3) {
-                TextView textView2 = (TextView) view;
-                textView2.setTextSize(1, 13.0f);
-                hxb.X(textView2, jwb.Of, w04Var.H0);
-                textView2.setText(am.V2(jh6.M0(2131746665, null)));
-                textView2.setPadding(am.M(14.0f), 0, am.M(30.0f), am.M(14.0f));
-                return;
-            }
-            return;
-        }
-        if (w04Var.y1 && i2 > 0) {
-            i2 = i - 2;
-        }
-        int i7 = 0;
-        int i8 = 0;
-        while (true) {
-            ArrayList[] arrayListArr2 = i04Var.c;
-            if (i7 >= arrayListArr2.length) {
-                break;
-            }
-            int size2 = arrayListArr2[i7].size();
-            if (i04Var.c.length > 1) {
-                size2 = Math.min(gb5Var.J << 1, size2);
-            }
-            if (i2 == i8) {
-                break;
-            }
-            i8 += size2 + 2;
-            i7++;
-        }
-        ArrayList arrayList2 = i04Var.b;
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (arrayList2 == null || i7 >= arrayList2.size()) ? null : (TLRPC.TL_messages_stickerSet) i04Var.b.get(i7);
-        if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.documents != null) {
-            for (int i9 = 0; i9 < tL_messages_stickerSet2.documents.size(); i9++) {
-                if (!ca7.n3(tL_messages_stickerSet2.documents.get(i9))) {
-                    z = true;
-                    break;
-                }
-            }
-        }
-        z = false;
-        if (i7 < i04Var.c.length) {
-            s04 s04Var = (s04) view;
-            int size3 = (tL_messages_stickerSet2 == null || (arrayList = tL_messages_stickerSet2.documents) == null) ? 0 : arrayList.size();
-            TextView textView3 = s04Var.d;
-            TextView textView4 = s04Var.c;
-            w04 w04Var2 = s04Var.y;
-            fs8 fs8Var = s04Var.e;
-            hc6 hc6Var = s04Var.a;
-            s04Var.r = tL_messages_stickerSet2;
-            if (tL_messages_stickerSet2 == null || tL_messages_stickerSet2.set == null) {
-                hc6Var.setText((CharSequence) null);
-            } else {
-                try {
-                    Pattern pattern = w04.L1;
-                    if (pattern == null) {
-                        try {
-                            pattern = Pattern.compile("@[a-zA-Z\\d_]{1,32}");
-                            w04.L1 = pattern;
-                        } catch (Exception e) {
-                            e = e;
-                            r7 = b;
-                            charSequence = charSequence;
-                            lf4.g(e, r7);
-                            if (charSequence == null) {
-                            }
-                            hc6Var.setText(charSequence);
-                            textView = s04Var.b;
-                            if (textView != null) {
-                            }
-                            if (z) {
-                            }
-                            if (fs8Var != null) {
-                            }
-                            if (textView4 != null) {
-                            }
-                            if (textView3 != null) {
-                            }
-                            if (tL_messages_stickerSet2 != null) {
-                            }
-                            z2 = false;
-                            s04Var.a(z2, false);
+    public final CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
+        TextView textView = this.a;
+        if (!textView.isInEditMode()) {
+            int b = f04.a().b();
+            if (b != 0) {
+                if (b == 1) {
+                    if ((i4 != 0 || i3 != 0 || spanned.length() != 0 || charSequence != textView.getText()) && charSequence != null) {
+                        if (i != 0 || i2 != charSequence.length()) {
+                            charSequence = charSequence.subSequence(i, i2);
                         }
+                        return f04.a().e(0, charSequence.length(), charSequence);
                     }
-                    Matcher matcher = pattern.matcher(tL_messages_stickerSet2.set.title);
-                    while (true) {
-                        ?? r6 = charSequence;
-                        if (!matcher.find()) {
-                            break;
-                        }
-                        if (charSequence == null) {
-                            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(tL_messages_stickerSet2.set.title);
-                            try {
-                                hc6Var.setMovementMethod(new wl(b));
-                                r6 = spannableStringBuilder;
-                            } catch (Exception e2) {
-                                e = e2;
-                                r7 = b;
-                                charSequence = spannableStringBuilder;
-                                lf4.g(e, r7);
-                                if (charSequence == null) {
-                                }
-                                hc6Var.setText(charSequence);
-                                textView = s04Var.b;
-                                if (textView != null) {
-                                }
-                                if (z) {
-                                    Pattern pattern2 = w04.L1;
-                                    if (!djc.h(w04Var2.a).p()) {
-                                    }
-                                }
-                                if (fs8Var != null) {
-                                }
-                                if (textView4 != null) {
-                                }
-                                if (textView3 != null) {
-                                }
-                                if (tL_messages_stickerSet2 != null) {
-                                }
-                                z2 = false;
-                                s04Var.a(z2, false);
-                            }
-                        }
-                        int start = matcher.start();
-                        int end = matcher.end();
-                        if (tL_messages_stickerSet2.set.title.charAt(start) != '@') {
-                            start++;
-                        }
-                        r6.setSpan(new r04(s04Var, tL_messages_stickerSet2.set.title.subSequence(start + 1, end).toString()), start, end, 0);
-                        b = 1;
-                        charSequence = r6;
-                    }
-                } catch (Exception e3) {
-                    e = e3;
-                    r7 = 1;
-                    charSequence = charSequence;
-                }
-                if (charSequence == null) {
-                    charSequence = tL_messages_stickerSet2.set.title;
-                }
-                hc6Var.setText(charSequence);
-            }
-            textView = s04Var.b;
-            if (textView != null) {
-                if (tL_messages_stickerSet2 == null || (stickerSet = tL_messages_stickerSet2.set) == null || stickerSet.emojis) {
-                    textView.setText(jh6.G(size3, "EmojiCount", new Object[0]));
-                } else {
-                    textView.setText(jh6.G(size3, "Stickers", new Object[0]));
                 }
             }
-            if (z && fs8Var != null) {
-                Pattern pattern22 = w04.L1;
-                if (!djc.h(w04Var2.a).p()) {
-                    fs8Var.setVisibility(0);
-                    if (textView4 != null) {
-                        textView4.setVisibility(8);
-                    }
-                    if (textView3 != null) {
-                        textView3.setVisibility(8);
-                        return;
-                    }
-                    return;
-                }
+            f04 a = f04.a();
+            l04 l04Var = this.b;
+            if (l04Var == null) {
+                l04Var = new l04(textView, this);
+                this.b = l04Var;
             }
-            if (fs8Var != null) {
-                fs8Var.setVisibility(8);
-            }
-            if (textView4 != null) {
-                textView4.setVisibility(0);
-            }
-            if (textView3 != null) {
-                textView3.setVisibility(0);
-            }
-            if (tL_messages_stickerSet2 != null) {
-                Pattern pattern3 = w04.L1;
-                if (rx6.d0(w04Var2.a).D0(tL_messages_stickerSet2.set.id, true)) {
-                    z2 = true;
-                    s04Var.a(z2, false);
-                }
-            }
-            z2 = false;
-            s04Var.a(z2, false);
+            a.f(l04Var);
+            return charSequence;
         }
-    }
-
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        View view;
-        View v04Var;
-        w04 w04Var = this.c;
-        if (i == 0) {
-            view = w04Var.j1;
-        } else {
-            if (i == 1) {
-                p04 p04Var = new p04(w04Var.getContext());
-                p04Var.a = new xs5[2];
-                view = p04Var;
-            } else {
-                if (i == 2) {
-                    v04Var = new s04(w04Var, w04Var.getContext(), w04Var.k1.c.length <= 1);
-                } else if (i == 3) {
-                    v04Var = new TextView(w04Var.getContext());
-                } else if (i == 4) {
-                    v04Var = new v04(w04Var.getContext());
-                    int i2 = jwb.Cf;
-                    Pattern pattern = w04.L1;
-                    hxb.h(i2, w04Var.H0, v04Var);
-                    lf9 lf9Var = new lf9(-1, am.h1());
-                    ((ViewGroup.MarginLayoutParams) lf9Var).topMargin = am.M(14.0f);
-                    v04Var.setLayoutParams(lf9Var);
-                } else {
-                    view = null;
-                }
-                view = v04Var;
-            }
-        }
-        return new ie9(view);
+        return charSequence;
     }
 }

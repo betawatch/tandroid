@@ -4,9 +4,9 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class is0 extends jf9 {
+public final class is0 extends lg9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ps0 b;
 
@@ -15,27 +15,27 @@ public final class is0 extends jf9 {
         this.b = ps0Var;
     }
 
-    @Override // jf9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, wf9 wf9Var) {
+    @Override // lg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
         byte b = this.a;
         ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                if (!(view instanceof hra)) {
+                if (!(view instanceof qsa)) {
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
                     rect.right = 0;
                     break;
                 } else {
-                    hra hraVar = (hra) view;
+                    qsa qsaVar = (qsa) view;
                     ps0Var.f.getClass();
-                    int S = RecyclerView.S(hraVar);
+                    int T = RecyclerView.T(qsaVar);
                     int i = ps0Var.h.J;
-                    hraVar.b0 = S < i;
-                    int i2 = S % i;
-                    hraVar.W = i2 == 0;
-                    hraVar.a0 = i2 == i - 1;
+                    qsaVar.b0 = T < i;
+                    int i2 = T % i;
+                    qsaVar.W = i2 == 0;
+                    qsaVar.a0 = i2 == i - 1;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
@@ -43,21 +43,21 @@ public final class is0 extends jf9 {
                     break;
                 }
             default:
-                if (!(view instanceof hra)) {
+                if (!(view instanceof qsa)) {
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;
                     rect.right = 0;
                     break;
                 } else {
-                    hra hraVar2 = (hra) view;
+                    qsa qsaVar2 = (qsa) view;
                     ps0Var.r.getClass();
-                    int S2 = RecyclerView.S(hraVar2);
+                    int T2 = RecyclerView.T(qsaVar2);
                     int i3 = ps0Var.s.J;
-                    hraVar2.b0 = S2 < i3;
-                    int i4 = S2 % i3;
-                    hraVar2.W = i4 == 0;
-                    hraVar2.a0 = i4 == i3 - 1;
+                    qsaVar2.b0 = T2 < i3;
+                    int i4 = T2 % i3;
+                    qsaVar2.W = i4 == 0;
+                    qsaVar2.a0 = i4 == i3 - 1;
                     rect.left = 0;
                     rect.top = 0;
                     rect.bottom = 0;

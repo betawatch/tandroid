@@ -1,9 +1,16 @@
 // default package
 
-import java.util.Set;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class h91 {
+    public final String a;
+    public final byte b;
+    public final u81 c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface h91 {
-    Set b();
+    /* JADX WARN: Multi-variable type inference failed */
+    public h91(String str, int i, u81 u81Var) {
+        this.a = str;
+        this.b = i;
+        this.c = u81Var;
+    }
 }

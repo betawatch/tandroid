@@ -1,48 +1,77 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLRPC;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class dc2 extends LinearLayout implements nu7 {
-    public lf0 a;
-    public tg6 b;
-    public int c;
+public final /* synthetic */ class dc2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ pc2 b;
+    public final /* synthetic */ de[] c;
+    public final /* synthetic */ int d;
 
-    public final void a() {
-        lf0 lf0Var = this.a;
-        int i = this.c;
-        TLRPC.TL_messages_stickerSet q0 = rx6.d0(i).q0("tg_placeholders_android");
-        if (q0 == null) {
-            q0 = rx6.d0(i).o0("tg_placeholders_android");
-        }
-        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = q0;
-        if (tL_messages_stickerSet != null && tL_messages_stickerSet.documents.size() >= 3) {
-            lf0Var.o(vs5.b(tL_messages_stickerSet.documents.get(2)), "104_104", "tgs", this.b, tL_messages_stickerSet);
-        } else {
-            rx6.d0(i).e1("tg_placeholders_android", false, tL_messages_stickerSet == null);
-            lf0Var.setImageDrawable(this.b);
-        }
+    public /* synthetic */ dc2(pc2 pc2Var, de[] deVarArr, int i, byte b) {
+        this.a = b;
+        this.b = pc2Var;
+        this.c = deVarArr;
+        this.d = i;
     }
 
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.A0 && "tg_placeholders_android".equals((String) objArr[0])) {
-            a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        final int i = this.d;
+        de[] deVarArr = this.c;
+        final pc2 pc2Var = this.b;
+        final byte b2 = 0;
+        switch (b) {
+            case 0:
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    final byte b3 = 1;
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ec2
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b3;
+                            int i2 = i;
+                            pc2 pc2Var2 = pc2Var;
+                            switch (b4) {
+                                case 0:
+                                    pc2Var2.d0(i2);
+                                    break;
+                                default:
+                                    pc2Var2.b0(i2);
+                                    break;
+                            }
+                        }
+                    });
+                    pc2Var.showDialog(deVarArr[0]);
+                    break;
+                }
+                break;
+            default:
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: ec2
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            byte b4 = b2;
+                            int i2 = i;
+                            pc2 pc2Var2 = pc2Var;
+                            switch (b4) {
+                                case 0:
+                                    pc2Var2.d0(i2);
+                                    break;
+                                default:
+                                    pc2Var2.b0(i2);
+                                    break;
+                            }
+                        }
+                    });
+                    pc2Var.showDialog(deVarArr[0]);
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        a();
-        ru7.f(this.c).b(this, ru7.A0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ru7.f(this.c).n(this, ru7.A0);
     }
 }

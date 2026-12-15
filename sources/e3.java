@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.RandomAccess;
 import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public class e3 extends AbstractMap {
     public final /* synthetic */ byte a;
@@ -27,11 +27,11 @@ public class e3 extends AbstractMap {
         this.d = map;
     }
 
-    public final wt5 b(Map.Entry entry) {
+    public final ru5 b(Map.Entry entry) {
         Object key = entry.getKey();
-        so7 so7Var = (so7) this.e;
+        op7 op7Var = (op7) this.e;
         List list = (List) ((Collection) entry.getValue());
-        return new wt5(key, list instanceof RandomAccess ? new i3(so7Var, key, list, null) : new m3(so7Var, key, list, (m3) null));
+        return new ru5(key, list instanceof RandomAccess ? new i3(op7Var, key, list, null) : new m3(op7Var, key, list, (m3) null));
     }
 
     @Override // java.util.AbstractMap, java.util.Map
@@ -41,8 +41,8 @@ public class e3 extends AbstractMap {
         Map map = this.d;
         switch (b) {
             case 0:
-                so7 so7Var = (so7) serializable;
-                if (map != so7Var.e) {
+                op7 op7Var = (op7) serializable;
+                if (map != op7Var.e) {
                     d3 d3Var = new d3(this);
                     while (d3Var.hasNext()) {
                         d3Var.next();
@@ -50,13 +50,13 @@ public class e3 extends AbstractMap {
                     }
                     break;
                 } else {
-                    so7Var.b();
+                    op7Var.b();
                     break;
                 }
             case 1:
-                kr2 kr2Var = (kr2) map;
-                kr2 kr2Var2 = ((jvf) serializable).c;
-                if (kr2Var != kr2Var2) {
+                wr2 wr2Var = (wr2) map;
+                wr2 wr2Var2 = ((bxf) serializable).c;
+                if (wr2Var != wr2Var2) {
                     d3 d3Var2 = new d3(this, (byte) 0);
                     while (d3Var2.hasNext()) {
                         d3Var2.next();
@@ -64,18 +64,18 @@ public class e3 extends AbstractMap {
                     }
                     break;
                 } else {
-                    Iterator it = kr2Var2.values().iterator();
+                    Iterator it = wr2Var2.values().iterator();
                     while (it.hasNext()) {
                         ((Collection) it.next()).clear();
                     }
-                    kr2Var2.clear();
+                    wr2Var2.clear();
                     break;
                 }
             default:
-                kr2 kr2Var3 = (kr2) map;
-                ald aldVar = (ald) serializable;
-                kr2 kr2Var4 = aldVar.c;
-                if (kr2Var3 != kr2Var4) {
+                wr2 wr2Var3 = (wr2) map;
+                tmd tmdVar = (tmd) serializable;
+                wr2 wr2Var4 = tmdVar.c;
+                if (wr2Var3 != wr2Var4) {
                     d3 d3Var3 = new d3(this, (char) 0);
                     while (d3Var3.hasNext()) {
                         d3Var3.next();
@@ -83,12 +83,12 @@ public class e3 extends AbstractMap {
                     }
                     break;
                 } else {
-                    Iterator it2 = kr2Var4.values().iterator();
+                    Iterator it2 = wr2Var4.values().iterator();
                     while (it2.hasNext()) {
                         ((Collection) it2.next()).clear();
                     }
-                    kr2Var4.clear();
-                    aldVar.d = 0;
+                    wr2Var4.clear();
+                    tmdVar.d = 0;
                     break;
                 }
         }
@@ -107,18 +107,18 @@ public class e3 extends AbstractMap {
                     return false;
                 }
             case 1:
-                kr2 kr2Var = (kr2) map;
-                kr2Var.getClass();
+                wr2 wr2Var = (wr2) map;
+                wr2Var.getClass();
                 try {
-                    return kr2Var.containsKey(obj);
+                    return wr2Var.containsKey(obj);
                 } catch (ClassCastException | NullPointerException unused2) {
                     return false;
                 }
             default:
-                kr2 kr2Var2 = (kr2) map;
-                kr2Var2.getClass();
+                wr2 wr2Var2 = (wr2) map;
+                wr2Var2.getClass();
                 try {
-                    return kr2Var2.containsKey(obj);
+                    return wr2Var2.containsKey(obj);
                 } catch (ClassCastException | NullPointerException unused3) {
                     return false;
                 }
@@ -137,21 +137,21 @@ public class e3 extends AbstractMap {
                 this.b = c3Var2;
                 return c3Var2;
             case 1:
-                ldf ldfVar = (ldf) this.b;
-                if (ldfVar != null) {
-                    return ldfVar;
+                dff dffVar = (dff) this.b;
+                if (dffVar != null) {
+                    return dffVar;
                 }
-                ldf ldfVar2 = new ldf(this);
-                this.b = ldfVar2;
-                return ldfVar2;
+                dff dffVar2 = new dff(this);
+                this.b = dffVar2;
+                return dffVar2;
             default:
-                juf jufVar = (juf) this.b;
-                if (jufVar != null) {
-                    return jufVar;
+                cwf cwfVar = (cwf) this.b;
+                if (cwfVar != null) {
+                    return cwfVar;
                 }
-                juf jufVar2 = new juf(this);
-                this.b = jufVar2;
-                return jufVar2;
+                cwf cwfVar2 = new cwf(this);
+                this.b = cwfVar2;
+                return cwfVar2;
         }
     }
 
@@ -163,11 +163,11 @@ public class e3 extends AbstractMap {
                 }
                 break;
             case 1:
-                if (this == obj || ((kr2) this.d).equals(obj)) {
+                if (this == obj || ((wr2) this.d).equals(obj)) {
                 }
                 break;
             default:
-                if (this == obj || ((kr2) this.d).equals(obj)) {
+                if (this == obj || ((wr2) this.d).equals(obj)) {
                 }
                 break;
         }
@@ -192,37 +192,37 @@ public class e3 extends AbstractMap {
                 }
                 Collection collection = (Collection) obj2;
                 if (collection != null) {
-                    so7 so7Var = (so7) serializable;
+                    op7 op7Var = (op7) serializable;
                     List list = (List) collection;
                     break;
                 }
                 break;
             case 1:
-                kr2 kr2Var = (kr2) map;
-                kr2Var.getClass();
+                wr2 wr2Var = (wr2) map;
+                wr2Var.getClass();
                 try {
-                    obj3 = kr2Var.get(obj);
+                    obj3 = wr2Var.get(obj);
                 } catch (ClassCastException | NullPointerException unused2) {
                     obj3 = null;
                 }
                 Collection collection2 = (Collection) obj3;
                 if (collection2 != null) {
-                    jvf jvfVar = (jvf) serializable;
+                    bxf bxfVar = (bxf) serializable;
                     List list2 = (List) collection2;
                     break;
                 }
                 break;
             default:
-                kr2 kr2Var2 = (kr2) map;
-                kr2Var2.getClass();
+                wr2 wr2Var2 = (wr2) map;
+                wr2Var2.getClass();
                 try {
-                    obj4 = kr2Var2.get(obj);
+                    obj4 = wr2Var2.get(obj);
                 } catch (ClassCastException | NullPointerException unused3) {
                     obj4 = null;
                 }
                 Collection collection3 = (Collection) obj4;
                 if (collection3 != null) {
-                    ald aldVar = (ald) serializable;
+                    tmd tmdVar = (tmd) serializable;
                     List list3 = (List) collection3;
                     break;
                 }
@@ -235,7 +235,7 @@ public class e3 extends AbstractMap {
     public final int hashCode() {
         switch (this.a) {
         }
-        return ((kr2) this.d).hashCode();
+        return ((wr2) this.d).hashCode();
     }
 
     @Override // java.util.AbstractMap, java.util.Map
@@ -244,25 +244,25 @@ public class e3 extends AbstractMap {
         Serializable serializable = this.e;
         switch (b) {
             case 0:
-                return ((so7) serializable).j();
+                return ((op7) serializable).j();
             case 1:
-                jvf jvfVar = (jvf) serializable;
-                ldf ldfVar = jvfVar.a;
-                if (ldfVar != null) {
-                    return ldfVar;
+                bxf bxfVar = (bxf) serializable;
+                dff dffVar = bxfVar.a;
+                if (dffVar != null) {
+                    return dffVar;
                 }
-                ldf ldfVar2 = new ldf(jvfVar, jvfVar.c);
-                jvfVar.a = ldfVar2;
-                return ldfVar2;
+                dff dffVar2 = new dff(bxfVar, bxfVar.c);
+                bxfVar.a = dffVar2;
+                return dffVar2;
             default:
-                ald aldVar = (ald) serializable;
-                tid tidVar = aldVar.a;
-                if (tidVar != null) {
-                    return tidVar;
+                tmd tmdVar = (tmd) serializable;
+                nkd nkdVar = tmdVar.a;
+                if (nkdVar != null) {
+                    return nkdVar;
                 }
-                tid tidVar2 = new tid(aldVar, aldVar.c);
-                aldVar.a = tidVar2;
-                return tidVar2;
+                nkd nkdVar2 = new nkd(tmdVar, tmdVar.c);
+                tmdVar.a = nkdVar2;
+                return nkdVar2;
         }
     }
 
@@ -273,18 +273,18 @@ public class e3 extends AbstractMap {
         Map map = this.d;
         switch (b) {
             case 0:
-                so7 so7Var = (so7) serializable;
+                op7 op7Var = (op7) serializable;
                 Collection collection = (Collection) map.remove(obj);
                 if (collection == null) {
                     return null;
                 }
-                Collection m = so7Var.m();
+                Collection m = op7Var.m();
                 m.addAll(collection);
-                so7Var.f -= collection.size();
+                op7Var.f -= collection.size();
                 collection.clear();
                 return m;
             case 1:
-                Collection collection2 = (Collection) ((kr2) map).remove(obj);
+                Collection collection2 = (Collection) ((wr2) map).remove(obj);
                 if (collection2 == null) {
                     return null;
                 }
@@ -294,14 +294,14 @@ public class e3 extends AbstractMap {
                 collection2.clear();
                 return arrayList;
             default:
-                ald aldVar = (ald) serializable;
-                Collection collection3 = (Collection) ((kr2) map).remove(obj);
+                tmd tmdVar = (tmd) serializable;
+                Collection collection3 = (Collection) ((wr2) map).remove(obj);
                 if (collection3 == null) {
                     return null;
                 }
                 ArrayList arrayList2 = new ArrayList(3);
                 arrayList2.addAll(collection3);
-                aldVar.d -= collection3.size();
+                tmdVar.d -= collection3.size();
                 collection3.clear();
                 return arrayList2;
         }
@@ -311,14 +311,14 @@ public class e3 extends AbstractMap {
     public final int size() {
         switch (this.a) {
         }
-        return ((kr2) this.d).size();
+        return ((wr2) this.d).size();
     }
 
     @Override // java.util.AbstractMap
     public final String toString() {
         switch (this.a) {
         }
-        return ((kr2) this.d).toString();
+        return ((wr2) this.d).toString();
     }
 
     @Override // java.util.AbstractMap, java.util.Map

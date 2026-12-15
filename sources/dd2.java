@@ -1,151 +1,58 @@
 // default package
 
-import android.R;
+import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dd2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ td2 b;
+public final class dd2 extends FrameLayout implements oxb {
+    public final j7a a;
+    public final RadialProgressView b;
+    public final rxb c;
+    public final uha d;
+    public float e;
+    public int f;
 
-    public /* synthetic */ dd2(td2 td2Var, byte b) {
-        this.a = b;
-        this.b = td2Var;
+    public dd2(Context context, rxb rxbVar) {
+        super(context);
+        this.c = rxbVar;
+        this.d = new uha(rxbVar);
+        j7a j7aVar = new j7a(this, context);
+        this.a = j7aVar;
+        j7aVar.setWillNotDraw(false);
+        addView(j7aVar, x2f.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, rxbVar);
+        this.b = radialProgressView;
+        radialProgressView.setSize(bm.M(28.0f));
+        radialProgressView.setProgressColor(vxb.u0(vxb.g1(rxbVar) ? vxb.Ea : vxb.Tc, rxbVar));
+        j7aVar.addView(radialProgressView, x2f.e(32, 32, 17));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        td2 td2Var = this.b;
-        switch (b) {
-            case 0:
-                td2Var.t2();
-                break;
-            case 1:
-                if (td2Var.w4.a <= 0) {
-                    boolean z = td2Var.N.p;
-                    break;
-                }
-                break;
-            case 2:
-                om2 om2Var = td2Var.w;
-                om2Var.a(td2Var.mc);
-                om2Var.a(td2Var.nc);
-                td2Var.l3();
-                ca7 ca7Var = td2Var.S5;
-                if (ca7Var != null) {
-                    ca7Var.n0(null);
-                    ca7 ca7Var2 = td2Var.S5;
-                    if (ca7Var2.z != null) {
-                        ca7Var2.z = null;
-                        ca7Var2.k0();
-                    }
-                    nd2 nd2Var = td2Var.hb;
-                    if (nd2Var != null) {
-                        nd2Var.A0(td2Var, true);
-                        break;
-                    }
-                }
-                break;
-            case 3:
-                if (td2Var.g8 && !td2Var.h8 && td2Var.i8) {
-                    td2Var.h8 = true;
-                    td2Var.Za.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
-                    break;
-                }
-                break;
-            case 4:
-                td2Var.Za.setState(new int[0]);
-                td2Var.invalidate();
-                break;
-            case 5:
-                td2Var.R5 = false;
-                td2Var.getMessageObject().N0 = true;
-                aa7 aa7Var = td2Var.s3;
-                if (aa7Var != null) {
-                    ArrayList arrayList = aa7Var.f;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ((z97) obj).y.clear();
-                    }
-                }
-                aa7 aa7Var2 = td2Var.o3;
-                if (aa7Var2 != null) {
-                    ArrayList arrayList2 = aa7Var2.f;
-                    int size2 = arrayList2.size();
-                    while (i < size2) {
-                        Object obj2 = arrayList2.get(i);
-                        i++;
-                        ((z97) obj2).y.clear();
-                    }
-                } else {
-                    ArrayList arrayList3 = td2Var.S5.B2;
-                    if (arrayList3 != null) {
-                        int size3 = arrayList3.size();
-                        while (i < size3) {
-                            Object obj3 = arrayList3.get(i);
-                            i++;
-                            ((z97) obj3).y.clear();
-                        }
-                    }
-                }
-                td2Var.invalidate();
-                break;
-            case 6:
-                td2Var.getMessageObject().C.N0 = true;
-                td2Var.ic.clear();
-                td2Var.invalidate();
-                break;
-            case 7:
-                nd2 nd2Var2 = td2Var.hb;
-                if (nd2Var2 != null) {
-                    nd2Var2.A0(td2Var, false);
-                    break;
-                }
-                break;
-            case 8:
-                td2Var.Za.setState(new int[0]);
-                td2Var.invalidate();
-                break;
-            case 9:
-                td2Var.post(new dd2(td2Var, (byte) 5));
-                break;
-            case 10:
-                nd2 nd2Var3 = td2Var.hb;
-                if (nd2Var3 != null) {
-                    nd2Var3.d1(td2Var);
-                    break;
-                }
-                break;
-            case 11:
-                td2Var.l3();
-                break;
-            case 12:
-                int i3 = k99.v;
-                if (td2Var != null) {
-                    td2Var.invalidate();
-                }
-                if (td2Var.getParent() instanceof View) {
-                    ((View) td2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                int i4 = k99.v;
-                if (td2Var != null) {
-                    td2Var.invalidate();
-                }
-                if (td2Var.getParent() instanceof View) {
-                    ((View) td2Var.getParent()).invalidate();
-                    break;
-                }
-                break;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(44.0f), TLObject.FLAG_30));
+    }
+
+    public void setProgressVisible(boolean z) {
+        this.a.setVisibility(z ? 0 : 4);
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        rxb rxbVar = this.c;
+        try {
+            this.b.setProgressColor(vxb.u0(vxb.g1(rxbVar) ? vxb.Ea : vxb.Tc, rxbVar));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

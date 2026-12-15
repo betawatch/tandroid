@@ -1,7 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public interface vxa {
-    void k(qxa qxaVar, float f, float f2);
+import android.os.Build;
+import android.text.Editable;
+import android.text.SpanWatcher;
+import android.text.Spannable;
+import android.text.TextWatcher;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class vxa implements TextWatcher, SpanWatcher {
+    public final Object a;
+    public final AtomicInteger b = new AtomicInteger(0);
+
+    public vxa(Object obj) {
+        this.a = obj;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        ((TextWatcher) this.a).afterTextChanged(editable);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).beforeTextChanged(charSequence, i, i2, i3);
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanAdded(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof vhc)) {
+            ((SpanWatcher) this.a).onSpanAdded(spannable, obj, i, i2);
+        }
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanChanged(Spannable spannable, Object obj, int i, int i2, int i3, int i4) {
+        int i5;
+        int i6;
+        if (this.b.get() <= 0 || !(obj instanceof vhc)) {
+            if (Build.VERSION.SDK_INT < 28) {
+                if (i > i2) {
+                    i = 0;
+                }
+                if (i3 > i4) {
+                    i5 = i;
+                    i6 = 0;
+                    ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+                }
+            }
+            i5 = i;
+            i6 = i3;
+            ((SpanWatcher) this.a).onSpanChanged(spannable, obj, i5, i2, i6, i4);
+        }
+    }
+
+    @Override // android.text.SpanWatcher
+    public final void onSpanRemoved(Spannable spannable, Object obj, int i, int i2) {
+        if (this.b.get() <= 0 || !(obj instanceof vhc)) {
+            ((SpanWatcher) this.a).onSpanRemoved(spannable, obj, i, i2);
+        }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        ((TextWatcher) this.a).onTextChanged(charSequence, i, i2, i3);
+    }
 }

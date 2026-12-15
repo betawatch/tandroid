@@ -1,45 +1,31 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class rd2 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final Path c;
+public final class rd2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd2 b;
 
-    public rd2() {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        this.b = new RectF();
-        this.c = new Path();
+    public /* synthetic */ rd2(yd2 yd2Var, byte b) {
+        this.a = b;
+        this.b = yd2Var;
     }
 
-    public abstract void a();
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        a();
-        canvas.drawPath(this.c, this.a);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        yd2 yd2Var = this.b;
+        switch (b) {
+            case 0:
+                yd2Var.T5.O0 = true;
+                yd2Var.invalidate();
+                break;
+            default:
+                yd2Var.setSelectedBackgroundProgress(0.0f);
+                break;
+        }
     }
 }

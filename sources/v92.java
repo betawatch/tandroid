@@ -4,36 +4,36 @@ import android.view.View;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class v92 extends zeb {
-    public final /* synthetic */ byte S = 2;
+public final class v92 extends lgb {
+    public final /* synthetic */ byte S = 1;
     public final /* synthetic */ View T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v92(ajc ajcVar) {
+    public v92(tkc tkcVar) {
         super(null, false);
-        this.T = ajcVar;
+        this.T = tkcVar;
     }
 
-    @Override // zeb
+    @Override // lgb
     public final void f(long j) {
         byte b = this.S;
         View view = this.T;
         switch (b) {
             case 0:
                 w92 w92Var = (w92) view;
-                w92Var.I.getOrCreateStoryViewer().H(w92Var.getContext(), j, new bf1(this, (byte) 21));
+                w92Var.I.getOrCreateStoryViewer().H(w92Var.getContext(), j, new ff1(this, (byte) 20));
                 break;
             case 1:
-                ((bb9) view).b(j);
+                ((cc9) view).b(j);
                 break;
             default:
-                ajc ajcVar = (ajc) view;
+                tkc tkcVar = (tkc) view;
                 e Q = LaunchActivity.Q();
                 if (Q != null) {
                     Q.getOrCreateStoryViewer().getClass();
-                    Q.getOrCreateStoryViewer().H(ajcVar.getContext(), j, ueb.a((ye9) ajcVar.getParent()));
+                    Q.getOrCreateStoryViewer().H(tkcVar.getContext(), j, ggb.a((ag9) tkcVar.getParent()));
                     break;
                 }
                 break;
@@ -41,9 +41,9 @@ public final class v92 extends zeb {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v92(bb9 bb9Var, ewb ewbVar) {
-        super(ewbVar, false);
-        this.T = bb9Var;
+    public v92(cc9 cc9Var, rxb rxbVar) {
+        super(rxbVar, false);
+        this.T = cc9Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */

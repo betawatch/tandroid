@@ -1,24 +1,32 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ydd extends c4 {
-    public static final Parcelable.Creator<ydd> CREATOR = new s27((byte) 25);
-    public final String a;
+public final class ydd {
+    public static final ydd b;
+    public q53 a;
 
-    public ydd(String str) {
-        str.getClass();
-        this.a = str;
+    static {
+        ydd yddVar = new ydd();
+        yddVar.a = null;
+        b = yddVar;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public static q53 a(Context context) {
+        q53 q53Var;
+        ydd yddVar = b;
+        synchronized (yddVar) {
+            q53Var = yddVar.a;
+            if (q53Var == null) {
+                if (context.getApplicationContext() != null) {
+                    context = context.getApplicationContext();
+                }
+                q53Var = new q53(context, (byte) 1);
+                yddVar.a = q53Var;
+            }
+        }
+        return q53Var;
     }
 }

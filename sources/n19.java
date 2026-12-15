@@ -1,80 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class n19 extends Drawable {
-    public final /* synthetic */ byte a;
-    public final ShapeDrawable b;
-    public final Rect c;
+public final class n19 implements vt5 {
+    public final /* synthetic */ Runnable[] a;
 
-    public n19(coa coaVar) {
-        this.a = (byte) 1;
-        int M = am.M(16.0f);
-        int M2 = am.M(16.0f);
-        ewb ewbVar = coaVar.c;
-        this.b = jwb.c0(M, M2, jwb.v(jwb.t0(ewbVar), jwb.r1(0.04f, jwb.w0(jwb.G6, ewbVar))));
-        this.c = new Rect();
+    public n19(Runnable[] runnableArr) {
+        this.a = runnableArr;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        ShapeDrawable shapeDrawable = this.b;
-        Rect rect = this.c;
-        switch (b) {
-            case 0:
-                rect.set(getBounds());
-                rect.inset(am.M(2.0f), am.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                break;
-            default:
-                rect.set(getBounds());
-                rect.inset(am.M(2.0f), am.M(8.0f));
-                shapeDrawable.setBounds(rect);
-                shapeDrawable.draw(canvas);
-                break;
+    @Override // vt5
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.B()) {
+            Runnable[] runnableArr = this.a;
+            if (runnableArr[0] != null) {
+                ab9 y = imageReceiver.y();
+                if (y == null) {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                } else if (y.u()) {
+                    y.B0 = new dl8(runnableArr, (byte) 27);
+                } else {
+                    runnableArr[0].run();
+                    runnableArr[0] = null;
+                }
+            }
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        byte b = this.a;
-        return -2;
+    @Override // vt5
+    public final void q(ImageReceiver imageReceiver) {
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        switch (this.a) {
-            case 0:
-                this.b.setAlpha(i);
-                break;
-            default:
-                this.b.setAlpha(i);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-    }
-
-    private final void a(ColorFilter colorFilter) {
-    }
-
-    private final void b(ColorFilter colorFilter) {
-    }
-
-    public n19(aoa aoaVar) {
-        this.a = (byte) 0;
-        this.b = jwb.c0(am.M(16.0f), am.M(16.0f), 0);
-        this.c = new Rect();
+    @Override // vt5
+    public final void x(int i, Drawable drawable) {
     }
 }

@@ -1,17 +1,29 @@
 // default package
 
-import android.view.View;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public interface jk4 {
-    void H(ca7 ca7Var);
+public final class jk4 extends oo4 {
+    public final /* synthetic */ byte V;
+    public final /* synthetic */ Object W;
 
-    boolean U();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ jk4(byte b, Context context, Object obj) {
+        super(context, null);
+        this.V = b;
+        this.W = obj;
+    }
 
-    boolean e(ck4 ck4Var);
-
-    void j();
-
-    void r(ca7 ca7Var, View view, int i);
+    @Override // oo4
+    public final int getColumnsCount() {
+        byte b = this.V;
+        Object obj = this.W;
+        switch (b) {
+            case 0:
+                return ((wk4) obj).s;
+            default:
+                return ((uk4) obj).d.s;
+        }
+    }
 }

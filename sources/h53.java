@@ -1,23 +1,33 @@
 // default package
 
-import android.content.Context;
-import android.os.CancellationSignal;
-import android.os.Handler;
-import android.os.Looper;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class h53 extends w43 {
-    public final Context e;
-    public n43 f;
-    public Executor g;
-    public CancellationSignal h;
-    public final w33 i;
+public final /* synthetic */ class h53 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ i53 b;
+    public final /* synthetic */ mz4 c;
 
-    public h53(Context context) {
-        context.getClass();
-        this.e = context;
-        this.i = new w33(this, new Handler(Looper.getMainLooper()), (byte) 3);
+    public /* synthetic */ h53(i53 i53Var, mz4 mz4Var, byte b) {
+        this.a = b;
+        this.b = i53Var;
+        this.c = mz4Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mz4 mz4Var = this.c;
+        i53 i53Var = this.b;
+        switch (b) {
+            case 0:
+                i53Var.e().M(mz4Var);
+                break;
+            case 1:
+                i53Var.e().M(mz4Var);
+                break;
+            default:
+                i53Var.e().M(mz4Var);
+                break;
+        }
     }
 }

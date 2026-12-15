@@ -1,31 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yc5 implements kqc {
-    public final /* synthetic */ xe5 a;
+public final class yc5 extends yp {
+    public final /* synthetic */ sf5 c;
 
-    public yc5(xe5 xe5Var) {
-        this.a = xe5Var;
+    public yc5(sf5 sf5Var) {
+        this.c = sf5Var;
     }
 
-    @Override // kqc
-    public final void a(int i) {
-        xe5 xe5Var = this.a;
-        xe5Var.h1.E0.k(i);
-        uc5 uc5Var = xe5Var.p4;
-        uc5Var.K = uc5Var.M;
-        uc5Var.L = uc5Var.N;
-        uc5Var.O = 0.0f;
-        uc5Var.P = 1;
-        uc5Var.invalidate();
-    }
-
-    @Override // kqc
-    public final void c(int i) {
-    }
-
-    @Override // kqc
-    public final void b(float f, int i, int i2) {
+    @Override // yp
+    public final int i(int i) {
+        int size = this.c.c4.e.size();
+        if (size <= 1 || size == 2) {
+            return 6;
+        }
+        return (size != 3 || i == 0 || i == 1) ? 3 : 6;
     }
 }

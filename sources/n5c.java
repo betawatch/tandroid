@@ -1,127 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
-import androidx.appcompat.widget.Toolbar;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class n5c implements g87 {
-    public m77 a;
-    public q77 b;
-    public final /* synthetic */ Toolbar c;
-
-    public n5c(Toolbar toolbar) {
-        this.c = toolbar;
+public enum n5c extends t6c {
+    public n5c() {
+        super("SelfClosingStartTag", 41);
     }
 
-    @Override // g87
-    public final boolean b(imb imbVar) {
-        return false;
-    }
-
-    @Override // g87
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // g87
-    public final boolean g(q77 q77Var) {
-        Toolbar toolbar = this.c;
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof mn2) {
-            ((mn2) callback).onActionViewCollapsed();
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.i.l = true;
+            d4cVar.k();
+            d4cVar.c = o4cVar;
+        } else if (d == 65535) {
+            d4cVar.l(this);
+            d4cVar.c = o4cVar;
+        } else {
+            d4cVar.m(this);
+            ul1Var.q();
+            d4cVar.c = t6c.X;
         }
-        toolbar.removeView(toolbar.r);
-        toolbar.removeView(toolbar.n);
-        toolbar.r = null;
-        ArrayList arrayList = toolbar.V;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            toolbar.addView((View) arrayList.get(size));
-        }
-        arrayList.clear();
-        this.b = null;
-        toolbar.requestLayout();
-        q77Var.C = false;
-        q77Var.n.p(false);
-        toolbar.t();
-        return true;
-    }
-
-    @Override // g87
-    public final boolean i(q77 q77Var) {
-        Toolbar toolbar = this.c;
-        toolbar.c();
-        ViewParent parent = toolbar.n.getParent();
-        if (parent != toolbar) {
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(toolbar.n);
-            }
-            toolbar.addView(toolbar.n);
-        }
-        View actionView = q77Var.getActionView();
-        toolbar.r = actionView;
-        this.b = q77Var;
-        ViewParent parent2 = actionView.getParent();
-        if (parent2 != toolbar) {
-            if (parent2 instanceof ViewGroup) {
-                ((ViewGroup) parent2).removeView(toolbar.r);
-            }
-            o5c h = Toolbar.h();
-            h.a = (toolbar.E & ru7.w1) | 8388611;
-            h.b = (byte) 2;
-            toolbar.r.setLayoutParams(h);
-            toolbar.addView(toolbar.r);
-        }
-        for (int childCount = toolbar.getChildCount() - 1; childCount >= 0; childCount--) {
-            View childAt = toolbar.getChildAt(childCount);
-            if (((o5c) childAt.getLayoutParams()).b != 2 && childAt != toolbar.a) {
-                toolbar.removeViewAt(childCount);
-                toolbar.V.add(childAt);
-            }
-        }
-        toolbar.requestLayout();
-        q77Var.C = true;
-        q77Var.n.p(false);
-        KeyEvent.Callback callback = toolbar.r;
-        if (callback instanceof mn2) {
-            ((mn2) callback).onActionViewExpanded();
-        }
-        toolbar.t();
-        return true;
-    }
-
-    @Override // g87
-    public final void j() {
-        if (this.b != null) {
-            m77 m77Var = this.a;
-            if (m77Var != null) {
-                int size = m77Var.f.size();
-                for (int i = 0; i < size; i++) {
-                    if (this.a.getItem(i) == this.b) {
-                        return;
-                    }
-                }
-            }
-            g(this.b);
-        }
-    }
-
-    @Override // g87
-    public final void k(Context context, m77 m77Var) {
-        q77 q77Var;
-        m77 m77Var2 = this.a;
-        if (m77Var2 != null && (q77Var = this.b) != null) {
-            m77Var2.d(q77Var);
-        }
-        this.a = m77Var;
-    }
-
-    @Override // g87
-    public final void e(m77 m77Var, boolean z) {
     }
 }

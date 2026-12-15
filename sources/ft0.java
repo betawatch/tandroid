@@ -4,8 +4,8 @@ import android.content.Context;
 import android.hardware.Sensor;
 import android.hardware.SensorManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public final class ft0 {
     public final SensorManager a;
     public Sensor b;
@@ -19,8 +19,8 @@ public final class ft0 {
     public long j;
     public uw0 k;
     public boolean l;
-    public tz m;
-    public tz o;
+    public uz m;
+    public uz o;
     public ct0 q;
     public ct0 s;
     public final bt0 n = new bt0(this, (byte) 0);
@@ -50,18 +50,18 @@ public final class ft0 {
             if (sensor != null) {
                 sensorManager.unregisterListener(this.n, sensor);
             }
-            tz tzVar = this.m;
-            if (tzVar != null) {
-                am.r(tzVar);
+            uz uzVar = this.m;
+            if (uzVar != null) {
+                bm.r(uzVar);
                 this.m = null;
             }
             Sensor sensor2 = this.d;
             if (sensor2 != null) {
                 sensorManager.unregisterListener(this.p, sensor2);
             }
-            tz tzVar2 = this.o;
-            if (tzVar2 != null) {
-                am.r(tzVar2);
+            uz uzVar2 = this.o;
+            if (uzVar2 != null) {
+                bm.r(uzVar2);
                 this.o = null;
             }
             Sensor sensor3 = this.g;
@@ -75,7 +75,7 @@ public final class ft0 {
             }
             ct0 ct0Var = this.q;
             if (ct0Var != null) {
-                am.r(ct0Var);
+                bm.r(ct0Var);
                 this.q = null;
             }
             Sensor sensor5 = this.i;
@@ -84,7 +84,7 @@ public final class ft0 {
             }
             ct0 ct0Var2 = this.s;
             if (ct0Var2 != null) {
-                am.r(ct0Var2);
+                bm.r(ct0Var2);
                 this.s = null;
             }
         }
@@ -140,7 +140,7 @@ public final class ft0 {
             if (this.i != null) {
                 ct0 ct0Var = this.s;
                 if (ct0Var != null) {
-                    am.r(ct0Var);
+                    bm.r(ct0Var);
                     this.s = null;
                 }
                 if (!this.l && (sensor = this.i) != null) {
@@ -167,7 +167,7 @@ public final class ft0 {
             if (this.f != null || this.g != null) {
                 ct0 ct0Var2 = this.q;
                 if (ct0Var2 != null) {
-                    am.r(ct0Var2);
+                    bm.r(ct0Var2);
                     this.q = null;
                 }
                 if (!this.l) {
@@ -210,9 +210,9 @@ public final class ft0 {
         if (!this.l) {
             sensorManager.unregisterListener(this.n, sensor);
         }
-        tz tzVar = this.m;
-        if (tzVar != null) {
-            am.r(tzVar);
+        uz uzVar = this.m;
+        if (uzVar != null) {
+            bm.r(uzVar);
             this.m = null;
         }
         this.b = null;
@@ -231,9 +231,9 @@ public final class ft0 {
         if (!this.l) {
             sensorManager.unregisterListener(this.p, sensor);
         }
-        tz tzVar = this.o;
-        if (tzVar != null) {
-            am.r(tzVar);
+        uz uzVar = this.o;
+        if (uzVar != null) {
+            bm.r(uzVar);
             this.o = null;
         }
         this.d = null;
@@ -265,12 +265,12 @@ public final class ft0 {
         }
         ct0 ct0Var = this.q;
         if (ct0Var != null) {
-            am.r(ct0Var);
+            bm.r(ct0Var);
             this.q = null;
         }
         ct0 ct0Var2 = this.s;
         if (ct0Var2 != null) {
-            am.r(ct0Var2);
+            bm.r(ct0Var2);
             this.s = null;
         }
         this.g = null;

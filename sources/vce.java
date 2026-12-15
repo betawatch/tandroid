@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vce implements fy7 {
+public final class vce implements cz7 {
     public static final vce a = new vce();
-    public static final be4 b = new be4("identifiedLanguage", j10.n(gwb.o(zld.class, new rkd(1))));
 
-    @Override // v54
-    public final void a(Object obj, Object obj2) {
-        ((gy7) obj2).a(b, ((u0f) obj).a);
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

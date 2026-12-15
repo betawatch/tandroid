@@ -1,23 +1,19 @@
 // default package
 
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class mte {
-    public static void a(Throwable th, Throwable th2) {
-        th.getClass();
-        th2.getClass();
-        if (th != th2) {
-            Integer num = g06.a;
-            if (num == null || num.intValue() >= 19) {
-                th.addSuppressed(th2);
-                return;
-            }
-            Method method = wm8.a;
-            if (method != null) {
-                method.invoke(th, th2);
-            }
+public final class mte implements cz7 {
+    public static final mte a = new mte();
+
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

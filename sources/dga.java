@@ -1,29 +1,22 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class dga implements xfa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class dga implements RequestDelegate {
+    public final /* synthetic */ TLRPC.TL_messages_startHistoryImport a;
+    public final /* synthetic */ ega b;
 
-    public /* synthetic */ dga(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public dga(ega egaVar, TLRPC.TL_messages_startHistoryImport tL_messages_startHistoryImport) {
+        this.b = egaVar;
+        this.a = tL_messages_startHistoryImport;
     }
 
-    @Override // xfa
-    public final Iterator iterator() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                yfa yfaVar = new yfa();
-                yfaVar.c = ((d16) obj).create(yfaVar, yfaVar);
-                return yfaVar;
-            default:
-                return (Iterator) obj;
-        }
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        bm.f3(new aq9((Object) this, (Object) tL_error, (Object) this.a, (byte) 18));
     }
 }

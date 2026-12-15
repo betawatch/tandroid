@@ -1,48 +1,84 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
 import android.graphics.RectF;
+import android.net.Uri;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class vx8 extends he3 {
-    public int F = -1;
-    public final /* synthetic */ ProfileActivity G;
+public final /* synthetic */ class vx8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ProfileActivity b;
+    public final /* synthetic */ TLRPC.User c;
 
-    public vx8(ProfileActivity profileActivity) {
-        this.G = profileActivity;
+    public /* synthetic */ vx8(ProfileActivity profileActivity, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = profileActivity;
+        this.c = user;
     }
 
-    @Override // he3
-    public final long K(long j, long j2, long j3) {
-        return 0L;
-    }
-
-    @Override // he3
-    public final void N() {
-        am.f3(new ok8(this, (byte) 19));
-    }
-
-    @Override // he3
-    public final void P(zf9 zf9Var) {
-        RectF rectF = ProfileActivity.s7;
-        this.G.U3();
-    }
-
-    @Override // he3, if9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.s.isEmpty();
-        boolean isEmpty4 = this.q.isEmpty();
-        if (!isEmpty || !isEmpty2 || !isEmpty4 || !isEmpty3) {
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            ofFloat.addUpdateListener(new ue6(this, (byte) 26));
-            ofFloat.setDuration(this.e);
-            ofFloat.start();
-            this.F = this.G.getNotificationCenter().p(null, this.F, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ProfileActivity profileActivity = this.b;
+                TLRPC.User user = this.c;
+                RectF rectF = ProfileActivity.s7;
+                profileActivity.presentFragment(gw1.da(user.id));
+                break;
+            case 1:
+                ProfileActivity profileActivity2 = this.b;
+                TLRPC.User user2 = this.c;
+                RectF rectF2 = ProfileActivity.s7;
+                if (profileActivity2.getParentActivity() != null) {
+                    TLRPC.UserFull userFull = profileActivity2.w2;
+                    zuc.m(user2, false, userFull != null && userFull.video_calls_available, profileActivity2.getParentActivity(), profileActivity2.w2, profileActivity2.getAccountInstance());
+                    break;
+                }
+                break;
+            case 2:
+                ProfileActivity profileActivity3 = this.b;
+                TLRPC.User user3 = this.c;
+                RectF rectF3 = ProfileActivity.s7;
+                if (profileActivity3.getParentActivity() != null) {
+                    TLRPC.UserFull userFull2 = profileActivity3.w2;
+                    zuc.m(user3, true, userFull2 != null && userFull2.video_calls_available, profileActivity3.getParentActivity(), profileActivity3.w2, profileActivity3.getAccountInstance());
+                    break;
+                }
+                break;
+            case 3:
+                ProfileActivity profileActivity4 = this.b;
+                TLRPC.User user4 = this.c;
+                RectF rectF4 = ProfileActivity.s7;
+                try {
+                    Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:+" + user4.phone));
+                    intent.addFlags(TLObject.FLAG_28);
+                    profileActivity4.getParentActivity().startActivityForResult(intent, 500);
+                    break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                ProfileActivity profileActivity5 = this.b;
+                TLRPC.User user5 = this.c;
+                RectF rectF5 = ProfileActivity.s7;
+                try {
+                    ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", "+" + user5.phone));
+                    if (bm.F3()) {
+                        m41.b0(profileActivity5).i(fi6.M0(2131746937, null)).j();
+                        break;
+                    }
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
+                break;
         }
-        super.m();
     }
 }

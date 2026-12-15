@@ -1,39 +1,38 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class u08 implements TextWatcher {
-    public final /* synthetic */ v08 a;
+public final /* synthetic */ class u08 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ long c;
 
-    public u08(v08 v08Var) {
-        this.a = v08Var;
+    public /* synthetic */ u08(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable == null ? "" : editable.toString();
-        int indexOf = obj.indexOf(46);
-        if (indexOf >= 0 && (obj.length() - indexOf) - 1 > 2) {
-            editable.delete(indexOf + 3, obj.length());
-            return;
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
+        byte b = this.a;
+        long j = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    a18.g(j);
+                    break;
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    a18.g(j);
+                    break;
+                }
+                break;
         }
-        boolean z = obj.isEmpty() || ".".equals(obj);
-        hk i = z ? null : hk.i(obj, ik.b);
-        if (z || i != null) {
-            this.a.z0(z ? 0L : i.b);
-        } else {
-            editable.delete(obj.length() - 1, obj.length());
-        }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

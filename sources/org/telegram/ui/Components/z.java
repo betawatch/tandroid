@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class z extends AnimatorListenerAdapter {
     public final /* synthetic */ ThemeEditorView.EditorAlert a;
@@ -19,7 +19,7 @@ public final class z extends AnimatorListenerAdapter {
         if (editorAlert.i1.getAdapter() == editorAlert.o1) {
             f0 f0Var = editorAlert.l1.b;
             f0Var.requestFocus();
-            am.H3(f0Var);
+            bm.H3(f0Var);
         }
         editorAlert.h1.setVisibility(8);
         editorAlert.q1.setVisibility(8);

@@ -1,9 +1,97 @@
 // default package
 
-import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface c86 extends List {
-    Object a();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class c86 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ x76 c;
+    public final /* synthetic */ Long d;
+
+    public /* synthetic */ c86(LaunchActivity launchActivity, x76 x76Var, Long l, byte b) {
+        this.a = b;
+        this.b = launchActivity;
+        this.c = x76Var;
+        this.d = l;
+    }
+
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        Long l = this.d;
+        x76 x76Var = this.c;
+        LaunchActivity launchActivity = this.b;
+        TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.D1;
+                try {
+                    x76Var.run();
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                e Q = LaunchActivity.Q();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (Q != null) {
+                            storyItem.dialogId = l.longValue();
+                            gmb createOverlayStoryViewer = Q.createOverlayStoryViewer();
+                            createOverlayStoryViewer.z();
+                            createOverlayStoryViewer.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        m41 Y = m41.Y();
+                        if (Y != null) {
+                            zu2.u(null, 2131744163, Y, R.raw.story_bomb1, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    m41 Y2 = m41.Y();
+                    if (Y2 != null) {
+                        zu2.u(null, 2131744163, Y2, R.raw.story_bomb2, 36);
+                        break;
+                    }
+                }
+                break;
+            default:
+                String str2 = LaunchActivity.D1;
+                try {
+                    x76Var.run();
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
+                e Q2 = LaunchActivity.Q();
+                if (storyItem != null) {
+                    if (!(storyItem instanceof TL_stories.TL_storyItemDeleted)) {
+                        if (Q2 != null) {
+                            storyItem.dialogId = l.longValue();
+                            gmb createOverlayStoryViewer2 = Q2.createOverlayStoryViewer();
+                            createOverlayStoryViewer2.z();
+                            createOverlayStoryViewer2.J(launchActivity, storyItem, null);
+                            break;
+                        }
+                    } else {
+                        m41 Y3 = m41.Y();
+                        if (Y3 != null) {
+                            zu2.u(null, 2131744163, Y3, R.raw.story_bomb1, 36);
+                            break;
+                        }
+                    }
+                } else {
+                    m41 Y4 = m41.Y();
+                    if (Y4 != null) {
+                        zu2.u(null, 2131744163, Y4, R.raw.story_bomb2, 36);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
 }

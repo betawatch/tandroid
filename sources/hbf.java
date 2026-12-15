@@ -1,44 +1,37 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class hbf {
-    public static gvf j;
-    public static final sjd k;
-    public final String a;
-    public final String b;
-    public final maf c;
-    public final jra d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new sjd(objArr);
-    }
-
-    public hbf(Context context, jra jraVar, maf mafVar, String str) {
-        this.a = context.getPackageName();
-        this.b = hp2.a(context);
-        this.d = jraVar;
-        this.c = mafVar;
-        wcf.o();
-        this.g = str;
-        no6.P0();
-        this.e = no6.U0(new im7(this, (byte) 5));
-        no6.P0();
-        jraVar.getClass();
-        this.f = no6.U0(new waf(jraVar, (byte) 0));
-        sjd sjdVar = k;
-        this.h = sjdVar.containsKey(str) ? fv3.d(context, (String) sjdVar.get(str), false) : -1;
+public abstract class hbf {
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
+        }
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ov7.u0 /* 58 */:
+                    case ov7.v0 /* 59 */:
+                    case ov7.w0 /* 60 */:
+                    case ov7.x0 /* 61 */:
+                    case ov7.y0 /* 62 */:
+                    case ov7.z0 /* 63 */:
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case ov7.b1 /* 91 */:
+                            case ov7.c1 /* 92 */:
+                            case ov7.d1 /* 93 */:
+                                break;
+                            default:
+                        }
+                }
+            }
+            return false;
+        }
+        return true;
     }
 }

@@ -1,7 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class s6e {
-    public static final zo a = new zo("AppDataSearch.LIGHTWEIGHT_API", new cx5((byte) 15), new xo());
+public final class s6e extends c4 {
+    public static final Parcelable.Creator<s6e> CREATOR = new y4e((byte) 5);
+    public final int a;
+    public final ParcelFileDescriptor b;
+
+    public s6e(int i, ParcelFileDescriptor parcelFileDescriptor) {
+        this.a = i;
+        this.b = parcelFileDescriptor;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.k(parcel, 3, this.b, i);
+        c9f.s(parcel, r);
+    }
 }

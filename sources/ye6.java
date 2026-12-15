@@ -1,47 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class ye6 extends LinearLayout {
-    public e8b a;
-    Path b;
-    public final /* synthetic */ cf6 c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ye6 extends na {
+    public final String c;
+    public final int d;
+    public final int e;
+    public final boolean f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ye6(cf6 cf6Var, Context context) {
-        super(context);
-        this.c = cf6Var;
-        this.b = new Path();
+    /* JADX WARN: Multi-variable type inference failed */
+    public ye6(int i, int i2, int i3, int i4, String str) {
+        super(i, false);
+        this.c = str;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = am.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, am.M(13.0f), am.M(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            e8b e8bVar = this.a;
-            if (e8bVar == null) {
-                e8bVar = new e8b(1, ru7.Y3);
-                this.a = e8bVar;
-            }
-            e8bVar.f(0, 0, getWidth(), getHeight());
-            e8b e8bVar2 = this.a;
-            e8bVar2.h = 30.0f;
-            e8bVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
+    public static ye6 b(int i, String str) {
+        return new ye6(4, 0, i, 0, str);
+    }
+
+    public static ye6 c(int i, int i2, String str) {
+        return new ye6(3, i, i2, 0, str);
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        super.dispatchDraw(canvas);
+        if (!(obj instanceof ye6)) {
+            return false;
+        }
+        ye6 ye6Var = (ye6) obj;
+        int i = ye6Var.a;
+        int i2 = this.a;
+        if (i != i2) {
+            return false;
+        }
+        if (i2 == 3 && ye6Var.d != this.d) {
+            return false;
+        }
+        if (i2 == 5 && ye6Var.f != this.f) {
+            return false;
+        }
+        if ((i2 == 3 || i2 == 4) && ye6Var.e != this.e) {
+            return false;
+        }
+        return !(i2 == 0 || i2 == 2 || i2 == 3 || i2 == 4 || i2 == 5) || TextUtils.equals(ye6Var.c, this.c);
     }
 }

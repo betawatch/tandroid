@@ -1,33 +1,16 @@
 // default package
 
-import android.os.Bundle;
+import android.media.MediaDescription;
+import android.net.Uri;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class oy6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
-
-    static {
-        String str = nkc.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+public abstract class oy6 {
+    public static Uri a(MediaDescription mediaDescription) {
+        return mediaDescription.getMediaUri();
     }
 
-    public static oy6 a(Bundle bundle) {
-        Bundle o = nkc.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
-        }
-        oy6 oy6Var = new oy6();
-        new Bundle(o);
-        return oy6Var;
+    public static void b(MediaDescription.Builder builder, Uri uri) {
+        builder.setMediaUri(uri);
     }
 }

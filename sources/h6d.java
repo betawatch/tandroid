@@ -1,91 +1,12 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Bitmap;
+import java.io.File;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class h6d extends c4 {
-    public static final Parcelable.Creator<h6d> CREATOR = new qed((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface h6d {
+    void a();
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public h6d(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
-            }
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof h6d)) {
-            h6d h6dVar = (h6d) obj;
-            if (d4f.a(this.b, h6dVar.b) && this.c == h6dVar.c && this.d == h6dVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder o = ku2.o("Image ", this.c, "x", this.d, " ");
-        o.append(uri);
-        return o.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.k(parcel, 2, this.b, i);
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        i7f.s(parcel, r);
-    }
-
-    public h6d(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            ih6.i("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            ih6.i("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public h6d(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
-    }
+    void b(File file, Bitmap bitmap, boolean z);
 }

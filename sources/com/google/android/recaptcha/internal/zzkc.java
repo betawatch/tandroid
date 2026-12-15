@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.lang.reflect.Method;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class zzkc implements zzjt {
     public static final zzkc zza = new zzkc();
@@ -15,7 +15,7 @@ public final class zzkc implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         int length = zzztVarArr.length;
         if (length == 0) {
-            t8d.e(4, 3, null);
+            oad.c(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -24,14 +24,14 @@ public final class zzkc implements zzjt {
         }
         Method method = (Method) zza2;
         if (method == null) {
-            t8d.e(4, 5, null);
+            oad.c(4, 5, null);
             return;
         }
-        Object[] zzg = zzizVar.zzc().zzg(rt.h(zzztVarArr).subList(1, length));
+        Object[] zzg = zzizVar.zzc().zzg(st.h(zzztVarArr).subList(1, length));
         try {
             zzizVar.zzc().zze(i, method.invoke(null, Arrays.copyOf(zzg, zzg.length)));
         } catch (Exception e) {
-            t8d.e(6, 15, e);
+            oad.c(6, 15, e);
         }
     }
 }

@@ -1,32 +1,48 @@
 // default package
 
-import android.graphics.Canvas;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class xo8 extends qo8 {
-    public final TLRPC.MessageMedia b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class xo8 implements Handler.Callback {
+    public final s37 a;
+    public final vv9 b;
+    public u83 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = gmc.q(this);
+    public final qs c = new qs((byte) 1);
 
-    public xo8(TLRPC.MessageMedia messageMedia) {
-        this.b = messageMedia;
-        this.a.q0(am.M(7.0f));
-        ImageReceiver imageReceiver = this.a;
-        TLRPC.GeoPoint geoPoint = messageMedia.geo;
-        if (geoPoint == null) {
-            imageReceiver.f();
-            return;
-        }
-        int min = Math.min(2, (int) Math.ceil(am.p));
-        int i = g6d.i;
-        imageReceiver.a0(vs5.p(g6d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
+    public xo8(u83 u83Var, vv9 vv9Var, s37 s37Var) {
+        this.f = u83Var;
+        this.b = vv9Var;
+        this.a = s37Var;
     }
 
-    @Override // qo8
-    public final void c(Canvas canvas, int i, int i2) {
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(0.0f, 0.0f, i, i2);
-        imageReceiver.h(canvas, null);
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
+            }
+            vo8 vo8Var = (vo8) message.obj;
+            long j = vo8Var.a;
+            long j2 = vo8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+            }
+        }
+        return true;
     }
 }

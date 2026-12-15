@@ -1,11 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class d50 extends Exception {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d50(String str) {
-        super(str);
-        f5f.g(str, "Detail message must not be empty");
-    }
+public interface d50 {
+    void C(xl5 xl5Var);
+
+    void F1();
+
+    void L();
+
+    void O();
+
+    void e(int i);
+
+    void h1();
+
+    void j(boolean z);
+
+    void n2();
+
+    void p(long j);
+
+    void v0(xl5 xl5Var);
+
+    void x1(Exception exc);
+
+    void x2(long j, int i, long j2);
 }

@@ -1,29 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class zv3 extends ho {
-    public final /* synthetic */ byte e0;
-    public final /* synthetic */ hw3 f0;
+import java.nio.ByteBuffer;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zv3(hw3 hw3Var, byte b) {
-        super(false, false, false);
-        this.e0 = b;
-        this.f0 = hw3Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class zv3 extends f2 {
+    public static final /* synthetic */ vl4 n;
+    public static final /* synthetic */ vl4 r;
+
+    static {
+        pb4 pb4Var = new pb4(zv3.class, "ESDescriptorBox.java");
+        pb4Var.e(pb4Var.d("getEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor"));
+        pb4Var.e(pb4Var.d("setEsDescriptor", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "com.googlecode.mp4parser.boxes.mp4.objectdescriptors.ESDescriptor", "esDescriptor", "void"));
+        n = pb4Var.e(pb4Var.d("equals", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "java.lang.Object", "o", "boolean"));
+        r = pb4Var.e(pb4Var.d("hashCode", "com.googlecode.mp4parser.boxes.mp4.ESDescriptorBox", "", "", "int"));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        byte b = this.e0;
-        hw3 hw3Var = this.f0;
-        switch (b) {
-            case 0:
-                hw3Var.invalidate();
-                break;
-            default:
-                hw3Var.invalidate();
-                break;
+    public final boolean equals(Object obj) {
+        ds1.s(pb4.c(n, this, this, obj));
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || zv3.class != obj.getClass()) {
+            return false;
+        }
+        ByteBuffer byteBuffer = this.e;
+        ByteBuffer byteBuffer2 = ((zv3) obj).e;
+        return byteBuffer != null ? byteBuffer.equals(byteBuffer2) : byteBuffer2 == null;
+    }
+
+    public final int hashCode() {
+        ds1.s(pb4.b(r, this, this));
+        ByteBuffer byteBuffer = this.e;
+        if (byteBuffer != null) {
+            return byteBuffer.hashCode();
+        }
+        return 0;
     }
 }

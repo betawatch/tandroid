@@ -1,24 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.SessionsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pja extends ez2 {
-    public /* synthetic */ Object a;
-    public final /* synthetic */ qja b;
-    public int c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class pja implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SessionsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pja(qja qjaVar, ez2 ez2Var) {
-        super(ez2Var);
-        this.b = qjaVar;
+    public /* synthetic */ pja(SessionsActivity sessionsActivity, byte b) {
+        this.a = b;
+        this.b = sessionsActivity;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.a = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.b.c(null, this);
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        SessionsActivity sessionsActivity = this.b;
+        switch (b) {
+            case 0:
+                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
+                if (connectedbots != null) {
+                    sessionsActivity.f = connectedbots.connected_bots;
+                    if (sessionsActivity.a != null) {
+                        sessionsActivity.s0();
+                        sessionsActivity.a.f();
+                        break;
+                    }
+                }
+                break;
+            default:
+                sessionsActivity.o0((Boolean) obj);
+                break;
+        }
     }
 }

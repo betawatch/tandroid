@@ -1,48 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class h34 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Object d;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ h34(Object obj, float f, int i, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class h34 extends agc {
+    public final /* synthetic */ m54 b;
+
+    public h34(m54 m54Var) {
+        this.b = m54Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        float f = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                y44 y44Var = ((i34) obj).G;
-                try {
-                    ra6 ra6Var = new ra6(y44Var.Q.getContext(), 0, f);
-                    ra6Var.a = i;
-                    y44Var.R.v0(ra6Var);
-                    break;
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                    return;
-                }
-            default:
-                e9a e9aVar = (e9a) obj;
-                try {
-                    ra6 ra6Var2 = new ra6(e9aVar.i0.getContext(), 0, f);
-                    ra6Var2.a = i;
-                    e9aVar.s0.v0(ra6Var2);
-                    break;
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                }
+    @Override // agc
+    public final boolean a() {
+        return this.b.u1.b();
+    }
+
+    @Override // agc
+    public final String[] b() {
+        return this.b.X0;
+    }
+
+    @Override // agc
+    public final boolean c() {
+        return this.b.u1.c();
+    }
+
+    @Override // agc
+    public final boolean d(tfc tfcVar, MotionEvent motionEvent) {
+        iz2 e = iz2.e();
+        m54 m54Var = this.b;
+        m54Var.getMeasuredHeight();
+        return e.h(motionEvent, tfcVar, m54Var.h2, m54Var.a2);
+    }
+
+    @Override // agc
+    public final boolean e(tfc tfcVar, dc9 dc9Var, MotionEvent motionEvent) {
+        iz2 e = iz2.e();
+        m54 m54Var = this.b;
+        m54Var.getMeasuredHeight();
+        return e.i(motionEvent, tfcVar, dc9Var, m54Var.h2, m54Var.a2);
+    }
+
+    @Override // agc
+    public final void f(int i, Object obj, TLRPC.Document document, boolean z) {
+        this.b.u1.x(null, document, null, obj, null, z, i);
+    }
+
+    @Override // agc
+    public final void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z) {
+        m54 m54Var = this.b;
+        m54Var.u1.q(stickerSetCovered);
+        if (z) {
+            m54Var.Y(true);
         }
+    }
+
+    @Override // agc
+    public final void h(TLRPC.StickerSetCovered stickerSetCovered) {
+        this.b.u1.i(stickerSetCovered);
+    }
+
+    @Override // agc
+    public final void i(String[] strArr) {
+        this.b.X0 = strArr;
     }
 }

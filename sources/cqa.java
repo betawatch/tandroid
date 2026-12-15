@@ -1,11 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.content.Context;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public interface cqa {
-    void B();
+public final class cqa extends tcb {
+    public final /* synthetic */ nsa L;
 
-    c8 E(String str);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cqa(nsa nsaVar, Context context, aqa aqaVar, rxb rxbVar) {
+        super(context, aqaVar, 1, rxbVar);
+        this.L = nsaVar;
+    }
 
-    c8 T(int i, Runnable runnable, String str, boolean z, boolean z2);
+    @Override // tcb
+    public final void a() {
+        invalidate();
+        this.L.O0();
+    }
 }

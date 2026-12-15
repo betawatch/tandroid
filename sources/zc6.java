@@ -1,16 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class zc6 {
-    public static zw5 a(long j, Object obj) {
-        zw5 zw5Var = (zw5) jic.h(j, obj);
-        if (((t3) zw5Var).a) {
-            return zw5Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ad6 b;
+    public final /* synthetic */ ed6 c;
+
+    public /* synthetic */ zc6(ad6 ad6Var, ed6 ed6Var, byte b) {
+        this.a = b;
+        this.b = ad6Var;
+        this.c = ed6Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ed6 ed6Var = this.c;
+        ad6 ad6Var = this.b;
+        switch (b) {
+            case 0:
+                ad6Var.l(ed6Var, false);
+                break;
+            default:
+                ad6Var.l(ed6Var, false);
+                break;
         }
-        int size = zw5Var.size();
-        p49 j2 = ((p49) zw5Var).j(size == 0 ? 10 : size << 1);
-        jic.o(j, obj, j2);
-        return j2;
     }
 }

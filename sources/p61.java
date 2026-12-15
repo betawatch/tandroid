@@ -1,38 +1,42 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.channels.ByteChannel;
+import java.io.Serializable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class p61 implements ByteChannel {
-    public ByteBuffer a;
+public final class p61 extends n28 implements Serializable {
+    public final aw4 a;
+    public final n28 b;
 
-    @Override // java.nio.channels.Channel
-    public final boolean isOpen() {
-        return true;
+    public p61(aw4 aw4Var, n28 n28Var) {
+        this.a = aw4Var;
+        this.b = n28Var;
     }
 
-    @Override // java.nio.channels.ReadableByteChannel
-    public final int read(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        ByteBuffer byteBuffer2 = this.a;
-        if (byteBuffer2.remaining() <= 0) {
-            return -1;
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        aw4 aw4Var = this.a;
+        return this.b.compare(aw4Var.apply(obj), aw4Var.apply(obj2));
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        byteBuffer.put((ByteBuffer) byteBuffer2.duplicate().limit(byteBuffer.remaining() + byteBuffer2.position()));
-        byteBuffer2.position(byteBuffer2.position() + remaining);
-        return remaining;
+        if (!(obj instanceof p61)) {
+            return false;
+        }
+        p61 p61Var = (p61) obj;
+        return this.a.equals(p61Var.a) && this.b.equals(p61Var.b);
     }
 
-    @Override // java.nio.channels.WritableByteChannel
-    public final int write(ByteBuffer byteBuffer) {
-        int remaining = byteBuffer.remaining();
-        this.a.put(byteBuffer);
-        return remaining;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
-    @Override // java.nio.channels.Channel, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    public final String toString() {
+        return this.b + ".onResultOf(" + this.a + ")";
     }
 }

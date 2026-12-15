@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class fne {
-    public static final void a(qz2 qz2Var, Throwable th) {
-        try {
-            xk xkVar = (xk) qz2Var.get(cl5.b);
-            if (xkVar != null) {
-                xkVar.c(th);
-            } else {
-                ane.a(qz2Var, th);
-            }
-        } catch (Throwable th2) {
-            if (th != th2) {
-                RuntimeException runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                mte.a(runtimeException, th);
-                th = runtimeException;
-            }
-            ane.a(qz2Var, th);
+public final class fne implements cz7 {
+    public static final fne a = new fne();
+
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

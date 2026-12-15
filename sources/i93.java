@@ -1,43 +1,53 @@
 // default package
 
-import org.telegram.ui.DataSettingsActivity;
+import android.animation.AnimatorSet;
+import android.app.Activity;
+import android.text.TextUtils;
+import android.widget.TextView;
+import org.telegram.ui.DataAutoDownloadActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i93 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ DataSettingsActivity b;
+public final class i93 extends ms6 {
+    public final /* synthetic */ int e;
+    public final /* synthetic */ fvb f;
+    public final /* synthetic */ tub[] h;
+    public final /* synthetic */ AnimatorSet[] n;
+    public final /* synthetic */ DataAutoDownloadActivity r;
 
-    public /* synthetic */ i93(DataSettingsActivity dataSettingsActivity, byte b) {
-        this.a = b;
-        this.b = dataSettingsActivity;
-    }
-
-    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
-    @Override // java.lang.Runnable
-    public final void run() {
-        ?? r9;
-        byte b = this.a;
-        DataSettingsActivity dataSettingsActivity = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                dataSettingsActivity.getMediaDataController().G(true);
-                break;
-            case 1:
-                dataSettingsActivity.X = true;
-                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
-                    dataSettingsActivity.t0(r9 == true ? 1 : 0);
-                    break;
-                }
-                break;
-            default:
-                i81.k0 = null;
-                DataSettingsActivity dataSettingsActivity2 = this.b;
-                i93 i93Var = new i93(dataSettingsActivity2, b2);
-                am.g3(i93Var, 100L);
-                i81.e0(new vcc((Object) dataSettingsActivity2, (Object) i93Var, System.currentTimeMillis(), (byte) 1));
-                break;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i93(DataAutoDownloadActivity dataAutoDownloadActivity, Activity activity, int i, fvb fvbVar, tub[] tubVarArr, AnimatorSet[] animatorSetArr) {
+        super(activity);
+        this.r = dataAutoDownloadActivity;
+        this.e = i;
+        this.f = fvbVar;
+        this.h = tubVarArr;
+        this.n = animatorSetArr;
+        setWillNotDraw(false);
+        TextView textView = new TextView(activity);
+        this.a = textView;
+        xyb.X(textView, vxb.d5, null);
+        zs8.x(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        textView.setGravity((fi6.a0 ? 5 : 3) | 48);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setImportantForAccessibility(2);
+        addView(textView, x2f.d(-1, -1.0f, (fi6.a0 ? 5 : 3) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(activity);
+        this.b = textView2;
+        xyb.X(textView2, vxb.h5, null);
+        zs8.x(textView2, 1, 16.0f, 1, 1);
+        textView2.setSingleLine(true);
+        textView2.setGravity((fi6.a0 ? 3 : 5) | 48);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, x2f.d(-2, -1.0f, (fi6.a0 ? 3 : 5) | 48, 21.0f, 13.0f, 21.0f, 0.0f));
+        k01 k01Var = new k01(activity);
+        this.c = k01Var;
+        k01Var.setReportChanges(true);
+        k01Var.setDelegate(new ul4(this, (byte) 17));
+        k01Var.setImportantForAccessibility(2);
+        addView(k01Var, x2f.d(-1, 38.0f, 51, 6.0f, 36.0f, 6.0f, 0.0f));
+        setImportantForAccessibility(1);
+        setAccessibilityDelegate(k01Var.getSeekBarAccessibilityDelegate());
     }
 }

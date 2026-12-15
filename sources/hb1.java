@@ -1,71 +1,38 @@
 // default package
 
-import java.util.ArrayList;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class hb1 {
-    public ArrayList a;
-    public String b;
-    public ArrayList c;
-    public ArrayList d;
-    public ArrayList e;
+    public Serializable a;
+    public jb1 b;
+    public jm9 c;
+    public boolean d;
 
-    public final String a(String str) {
-        String str2;
-        String str3;
-        String str4;
-        String str5 = null;
-        if (str.startsWith(this.b)) {
-            str4 = this.b;
-            str3 = str.substring(str4.length());
-        } else {
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            int i = 0;
-            while (true) {
-                if (i >= size) {
-                    str2 = null;
-                    break;
-                }
-                Object obj = arrayList.get(i);
-                i++;
-                str2 = (String) obj;
-                if (str.startsWith(str2)) {
-                    break;
-                }
-            }
-            if (str2 != null) {
-                str3 = str.substring(str2.length());
-                str4 = null;
-                str5 = str2;
-            } else {
-                str3 = str;
-                str4 = null;
+    public final void a() {
+        this.d = true;
+        jb1 jb1Var = this.b;
+        if (jb1Var == null || !jb1Var.b.k(null)) {
+            return;
+        }
+        this.a = null;
+        this.b = null;
+        this.c = null;
+    }
+
+    public final void finalize() {
+        jm9 jm9Var;
+        jb1 jb1Var = this.b;
+        if (jb1Var != null) {
+            ib1 ib1Var = jb1Var.b;
+            if (!ib1Var.isDone()) {
+                ib1Var.l(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: " + this.a, (byte) 2));
             }
         }
-        ArrayList arrayList2 = this.e;
-        int size2 = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj2 = arrayList2.get(i2);
-            i2++;
-            String a = ((lz9) obj2).a(str3, str4, str5, true);
-            if (a != null) {
-                return a;
-            }
+        if (this.d || (jm9Var = this.c) == null) {
+            return;
         }
-        ArrayList arrayList3 = this.e;
-        int size3 = arrayList3.size();
-        int i3 = 0;
-        while (i3 < size3) {
-            Object obj3 = arrayList3.get(i3);
-            i3++;
-            String a2 = ((lz9) obj3).a(str3, str4, str5, false);
-            if (a2 != null) {
-                return a2;
-            }
-        }
-        return (str4 == null || str3.length() == 0) ? str : ah4.y(str4, " ", str3);
+        jm9Var.k(null);
     }
 }

@@ -1,147 +1,58 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class av2 extends c4 {
-    public final int a;
-    public final int b;
-    public final PendingIntent c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class av2 extends ou2 {
     public final String d;
-    public final Integer e;
-    public static final av2 f = new av2(0, null, null);
-    public static final Parcelable.Creator<av2> CREATOR = new jid(2);
+    public final int e;
+    public volatile String f;
 
-    public av2(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
-        this.a = i;
-        this.b = i2;
-        this.c = pendingIntent;
-        this.d = str;
-        this.e = num;
+    public av2(int i, String str, String str2) {
+        super(str);
+        this.d = str2;
+        this.e = i;
+        this.f = str2;
     }
 
-    public static String d(int i) {
-        if (i == 99) {
-            return "UNFINISHED";
-        }
-        if (i == 1500) {
-            return "DRIVE_EXTERNAL_STORAGE_REQUIRED";
-        }
-        switch (i) {
-            case -1:
-                return "UNKNOWN";
-            case 0:
-                return "SUCCESS";
-            case 1:
-                return "SERVICE_MISSING";
-            case 2:
-                return "SERVICE_VERSION_UPDATE_REQUIRED";
-            case 3:
-                return "SERVICE_DISABLED";
-            case 4:
-                return "SIGN_IN_REQUIRED";
-            case 5:
-                return "INVALID_ACCOUNT";
-            case 6:
-                return "RESOLUTION_REQUIRED";
-            case 7:
-                return "NETWORK_ERROR";
-            case 8:
-                return "INTERNAL_ERROR";
-            case 9:
-                return "SERVICE_INVALID";
-            case 10:
-                return "DEVELOPER_ERROR";
-            case 11:
-                return "LICENSE_CHECK_FAILED";
-            default:
-                switch (i) {
-                    case 13:
-                        return "CANCELED";
-                    case 14:
-                        return "TIMEOUT";
-                    case 15:
-                        return "INTERRUPTED";
-                    case 16:
-                        return "API_UNAVAILABLE";
-                    case 17:
-                        return "SIGN_IN_FAILED";
-                    case 18:
-                        return "SERVICE_UPDATING";
-                    case 19:
-                        return "SERVICE_MISSING_PERMISSION";
-                    case 20:
-                        return "RESTRICTED_PROFILE";
-                    case 21:
-                        return "API_VERSION_UPDATE_REQUIRED";
-                    case 22:
-                        return "RESOLUTION_ACTIVITY_NOT_FOUND";
-                    case 23:
-                        return "API_DISABLED";
-                    case 24:
-                        return "API_DISABLED_FOR_CONNECTION";
-                    case 25:
-                        return "API_INSTALL_REQUIRED";
-                    default:
-                        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                        sb.append("UNKNOWN_ERROR_CODE(");
-                        sb.append(i);
-                        sb.append(")");
-                        return sb.toString();
-                }
-        }
-    }
-
-    public final boolean b() {
-        return (this.b == 0 || this.c == null) ? false : true;
-    }
-
-    public final boolean c() {
-        return this.b == 0;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof av2)) {
+    @Override // ou2
+    public final boolean b(SharedPreferences.Editor editor, TLRPC.JSONValue jSONValue) {
+        if (!(jSONValue instanceof TLRPC.TL_jsonString)) {
             return false;
         }
-        av2 av2Var = (av2) obj;
-        return this.b == av2Var.b && d4f.a(this.c, av2Var.c) && d4f.a(this.d, av2Var.d) && d4f.a(this.e, av2Var.e);
+        String str = ((TLRPC.TL_jsonString) jSONValue).value;
+        if (TextUtils.equals(str, this.f)) {
+            return false;
+        }
+        this.f = str;
+        editor.putString(e(), str);
+        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), this.c, this.d, this.e});
+    @Override // ou2
+    public final boolean c(SharedPreferences.Editor editor) {
+        if (this.e != 2 || TextUtils.equals(this.f, this.d)) {
+            return false;
+        }
+        this.f = this.d;
+        editor.remove(e());
+        return true;
+    }
+
+    @Override // ou2
+    public final void d(SharedPreferences sharedPreferences) {
+        try {
+            this.f = sharedPreferences.getString(e(), this.d);
+        } catch (ClassCastException e) {
+            zf4.g(e, true);
+            this.f = this.d;
+        }
     }
 
     public final String toString() {
-        it4 it4Var = new it4(this);
-        it4Var.d(d(this.b), "statusCode");
-        it4Var.d(this.c, "resolution");
-        it4Var.d(this.d, "message");
-        it4Var.d(this.e, "clientMethodKey");
-        return it4Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        i7f.k(parcel, 3, this.c, i);
-        i7f.l(parcel, 4, this.d);
-        i7f.i(parcel, 5, this.e);
-        i7f.s(parcel, r);
-    }
-
-    public av2(int i, PendingIntent pendingIntent, String str) {
-        this(1, i, pendingIntent, str, null);
+        return this.a + "=" + this.f;
     }
 }

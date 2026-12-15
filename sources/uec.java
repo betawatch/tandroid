@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface uec {
-    void a(int i, o58 o58Var);
-
-    void c(d1c d1cVar, na4 na4Var, tec tecVar);
-
-    void d();
+public final class uec {
+    public ffb a;
+    public String e;
+    public int g;
+    public final ArrayList b = new ArrayList();
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int f = 80;
+    public int h = -1;
 }

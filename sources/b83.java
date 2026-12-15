@@ -1,19 +1,10 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class b83 implements Closeable {
-    public u49 a;
-    public w64 b;
-    public u49 c;
-    public uj9 d;
-    public u49 e;
-    public u49 f;
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        ((rz9) this.e.get()).close();
+public abstract class b83 extends pp6 {
+    @Override // pp6
+    public final void a(z0e z0eVar) {
+        z0eVar.d(this);
     }
 }

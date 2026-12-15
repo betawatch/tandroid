@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class d7 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -27,10 +27,10 @@ public final class d7 implements TextWatcher {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // android.text.TextWatcher
     public final void afterTextChanged(Editable editable) {
-        hb hbVar;
+        ib ibVar;
         int i;
         boolean z;
-        wfb wfbVar;
+        ihb ihbVar;
         int i2;
         int i3;
         ArrayList arrayList;
@@ -39,9 +39,9 @@ public final class d7 implements TextWatcher {
         int i5;
         int currentTop;
         int currentTop2;
-        qta qtaVar;
-        qta qtaVar2;
-        qta qtaVar3;
+        yua yuaVar;
+        yua yuaVar2;
+        yua yuaVar3;
         byte b = 3;
         boolean z2 = false;
         r12 = false;
@@ -53,8 +53,8 @@ public final class d7 implements TextWatcher {
         switch (this.a) {
             case 1:
                 o oVar = (o) this.b;
-                if (oVar.i0.a0 && (hbVar = oVar.j0) != null) {
-                    hbVar.setInput(editable != null ? editable.toString() : null);
+                if (oVar.i0.a0 && (ibVar = oVar.j0) != null) {
+                    ibVar.setInput(editable != null ? editable.toString() : null);
                     break;
                 }
                 break;
@@ -78,7 +78,7 @@ public final class d7 implements TextWatcher {
                     z = true;
                 }
                 ju0Var.Y = ju0Var.Z == j ? z : false;
-                am.r(vt0Var);
+                bm.r(vt0Var);
                 vt0Var.run();
                 if (!ju0Var.X) {
                     ju0Var.Y = false;
@@ -86,17 +86,17 @@ public final class d7 implements TextWatcher {
                 }
                 break;
             case 3:
-                ed1 ed1Var = (ed1) this.b;
-                if (ed1Var.f.getEditText().getLineCount() > 2 && editable != null && !TextUtils.isEmpty(editable.toString().trim())) {
+                hd1 hd1Var = (hd1) this.b;
+                if (hd1Var.f.getEditText().getLineCount() > 2 && editable != null && !TextUtils.isEmpty(editable.toString().trim())) {
                     z2 = true;
                 }
-                ed1Var.F(z2);
+                hd1Var.F(z2);
                 break;
             case 4:
-                vd1 vd1Var = (vd1) this.b;
-                if (!vd1Var.H0 && vd1Var.G0 && (wfbVar = vd1Var.E0) != null) {
-                    wfbVar.c = new SpannableStringBuilder(editable);
-                    wfb wfbVar2 = vd1Var.E0;
+                yd1 yd1Var = (yd1) this.b;
+                if (!yd1Var.H0 && yd1Var.G0 && (ihbVar = yd1Var.E0) != null) {
+                    ihbVar.c = new SpannableStringBuilder(editable);
+                    ihb ihbVar2 = yd1Var.E0;
                     ArrayList arrayList2 = new ArrayList();
                     int i7 = -1;
                     for (int i8 = 0; i8 <= editable.length(); i8++) {
@@ -111,10 +111,10 @@ public final class d7 implements TextWatcher {
                         }
                     }
                     int size = arrayList2.size() / 2;
-                    int[] iArr2 = wfbVar2.d;
+                    int[] iArr2 = ihbVar2.d;
                     Object[] objArr = iArr2 != null && iArr2.length == (size << 2);
-                    long j2 = (iArr2 == null || iArr2.length < 4) ? wfbVar2.a : iArr2[2];
-                    long max = Math.max(j2, (iArr2 == null || iArr2.length < 4) ? wfbVar2.b : iArr2[iArr2.length - 1]);
+                    long j2 = (iArr2 == null || iArr2.length < 4) ? ihbVar2.a : iArr2[2];
+                    long max = Math.max(j2, (iArr2 == null || iArr2.length < 4) ? ihbVar2.b : iArr2[iArr2.length - 1]);
                     int[] iArr3 = new int[size << 2];
                     while (i6 < size) {
                         int i9 = i6 << 2;
@@ -146,28 +146,28 @@ public final class d7 implements TextWatcher {
                         iArr2 = iArr;
                         b2 = 1;
                     }
-                    wfbVar2.d = iArr3;
-                    vd1Var.E0.e = true;
+                    ihbVar2.d = iArr3;
+                    yd1Var.E0.e = true;
                     break;
                 }
                 break;
             case 5:
-                eg1 eg1Var = ((yf1) this.b).c;
-                if (eg1Var.r.startsWith("@")) {
-                    eg1Var.r = eg1Var.r.substring(1);
+                ig1 ig1Var = ((cg1) this.b).c;
+                if (ig1Var.r.startsWith("@")) {
+                    ig1Var.r = ig1Var.r.substring(1);
                 }
-                if (eg1Var.r.length() > 0) {
+                if (ig1Var.r.length() > 0) {
                     StringBuilder sb = new StringBuilder("https://");
-                    i5 = ((e) eg1Var).currentAccount;
-                    sb.append(li7.s1(i5).P2);
+                    i5 = ((e) ig1Var).currentAccount;
+                    sb.append(ij7.s1(i5).P2);
                     sb.append("/");
-                    sb.append(eg1Var.r);
+                    sb.append(ig1Var.r);
                     String sb2 = sb.toString();
-                    String a0 = jh6.a0("UsernameHelpLink", null, 2131743233, sb2);
+                    String a0 = fi6.a0("UsernameHelpLink", null, 2131743217, sb2);
                     int indexOf = a0.indexOf(sb2);
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(a0);
                     if (indexOf >= 0) {
-                        spannableStringBuilder.setSpan(new r1(b2, sb2, eg1Var), indexOf, sb2.length() + indexOf, 33);
+                        spannableStringBuilder.setSpan(new r1(b2, sb2, ig1Var), indexOf, sb2.length() + indexOf, 33);
                         break;
                     }
                 }
@@ -175,7 +175,7 @@ public final class d7 implements TextWatcher {
             case 6:
                 TextUtils.isEmpty(((l32) this.b).P);
                 ((l32) this.b).P = editable.toString().trim();
-                am.r(((l32) this.b).m0);
+                bm.r(((l32) this.b).m0);
                 if (!TextUtils.isEmpty(((l32) this.b).P)) {
                     l32 l32Var = (l32) this.b;
                     String str = l32Var.P;
@@ -187,32 +187,32 @@ public final class d7 implements TextWatcher {
                         l32Var3.n0 = 0;
                         l32Var3.o0 = false;
                     }
-                    am.g3(((l32) this.b).m0, 1500L);
+                    bm.g3(((l32) this.b).m0, 1500L);
                 }
-                am.r(((l32) this.b).r0);
+                bm.r(((l32) this.b).r0);
                 if (!TextUtils.isEmpty(((l32) this.b).P)) {
                     l32 l32Var4 = (l32) this.b;
                     String str2 = l32Var4.P;
-                    l32Var4.y0 = (str2 == null || str2.length() < 3 || TextUtils.isEmpty(li7.s1(((l32) this.b).d.N2).n4.S.f)) ? false : true;
+                    l32Var4.y0 = (str2 == null || str2.length() < 3 || TextUtils.isEmpty(ij7.s1(((l32) this.b).d.N2).n4.S.f)) ? false : true;
                     l32 l32Var5 = (l32) this.b;
                     if (!TextUtils.equals(l32Var5.q0, l32Var5.P)) {
                         ((l32) this.b).b0.clear();
                         ((l32) this.b).s0 = false;
                     }
-                    am.g3(((l32) this.b).r0, 1500L);
+                    bm.g3(((l32) this.b).r0, 1500L);
                 }
-                ((l32) this.b).g0();
+                ((l32) this.b).h0();
                 break;
             case 7:
                 String obj = editable.toString();
                 boolean isEmpty = obj.isEmpty();
                 o42 o42Var = (o42) this.b;
                 if (isEmpty) {
-                    df9 adapter = o42Var.L.getAdapter();
+                    fg9 adapter = o42Var.L.getAdapter();
                     o42 o42Var2 = (o42) this.b;
                     if (adapter != o42Var2.Q) {
                         currentTop = o42Var2.getCurrentTop();
-                        ((o42) this.b).S.setText(jh6.M0(2131747885, null));
+                        ((o42) this.b).S.setText(fi6.M0(2131747869, null));
                         ((o42) this.b).S.c();
                         o42 o42Var3 = (o42) this.b;
                         o42Var3.L.setAdapter(o42Var3.Q);
@@ -222,9 +222,9 @@ public final class d7 implements TextWatcher {
                         }
                     }
                 } else {
-                    l54 l54Var = o42Var.S;
-                    if (l54Var != null) {
-                        l54Var.setText(jh6.M0(2131747829, null));
+                    z54 z54Var = o42Var.S;
+                    if (z54Var != null) {
+                        z54Var.setText(fi6.M0(2131747813, null));
                     }
                 }
                 k42 k42Var = ((o42) this.b).R;
@@ -235,10 +235,10 @@ public final class d7 implements TextWatcher {
                     }
                     int i13 = k42Var.h + 1;
                     k42Var.h = i13;
-                    cr3 cr3Var = Utilities.g;
+                    qr3 qr3Var = Utilities.g;
                     j42 j42Var = new j42(k42Var, obj, i13, false ? (byte) 1 : (byte) 0);
                     k42Var.f = j42Var;
-                    cr3Var.c(j42Var, 300L);
+                    qr3Var.c(j42Var, 300L);
                     break;
                 }
                 break;
@@ -246,188 +246,188 @@ public final class d7 implements TextWatcher {
                 String obj2 = editable.toString();
                 boolean isEmpty2 = obj2.isEmpty();
                 a92 a92Var = (a92) this.b;
-                bv bvVar = a92Var.L;
-                l54 l54Var2 = a92Var.Q;
+                cv cvVar = a92Var.L;
+                z54 z54Var2 = a92Var.Q;
                 x82 x82Var = a92Var.O;
                 if (isEmpty2) {
-                    if (bvVar.getAdapter() != x82Var) {
+                    if (cvVar.getAdapter() != x82Var) {
                         currentTop2 = a92Var.getCurrentTop();
-                        l54Var2.c();
-                        bvVar.setAdapter(x82Var);
+                        z54Var2.c();
+                        cvVar.setAdapter(x82Var);
                         x82Var.f();
                         if (currentTop2 > 0) {
                             a92Var.M.g1(0, -currentTop2);
                         }
                     }
-                } else if (l54Var2 != null) {
-                    l54Var2.setText(jh6.M0(2131747829, null));
+                } else if (z54Var2 != null) {
+                    z54Var2.setText(fi6.M0(2131747813, null));
                 }
                 y82 y82Var = a92Var.P;
                 if (y82Var != null) {
                     a92 a92Var2 = y82Var.f;
-                    bv bvVar2 = a92Var2.L;
+                    cv cvVar2 = a92Var2.L;
                     ArrayList arrayList3 = y82Var.d;
                     arrayList3.clear();
                     y82Var.e = obj2;
-                    String L3 = am.L3(obj2);
+                    String L3 = bm.L3(obj2);
                     if (L3.startsWith("/")) {
                         L3 = L3.substring(1);
                     }
-                    ArrayList arrayList4 = z89.f(djc.t0).b;
+                    ArrayList arrayList4 = aa9.f(wkc.t0).b;
                     for (int i14 = 0; i14 < arrayList4.size(); i14++) {
-                        y89 y89Var = (y89) arrayList4.get(i14);
-                        if (!z89.g(y89Var.b)) {
-                            String L32 = am.L3(y89Var.b);
+                        z99 z99Var = (z99) arrayList4.get(i14);
+                        if (!aa9.g(z99Var.b)) {
+                            String L32 = bm.L3(z99Var.b);
                             if (L32.startsWith(L3) || L32.contains(" ".concat(L3))) {
-                                arrayList3.add(y89Var);
+                                arrayList3.add(z99Var);
                             }
                         }
                     }
-                    df9 adapter2 = bvVar2.getAdapter();
+                    fg9 adapter2 = cvVar2.getAdapter();
                     y82 y82Var2 = a92Var2.P;
                     if (adapter2 != y82Var2) {
-                        bvVar2.setAdapter(y82Var2);
+                        cvVar2.setAdapter(y82Var2);
                     }
                     y82Var.f();
                     break;
                 }
                 break;
             case 9:
-                cb2 cb2Var = (cb2) this.b;
-                cb2Var.r.j(5L, cb2Var.w.getText().toString(), null, null);
-                uc0 uc0Var = cb2Var.e;
-                if (uc0Var != null) {
-                    uc0Var.invalidate();
+                fb2 fb2Var = (fb2) this.b;
+                fb2Var.r.j(5L, fb2Var.w.getText().toString(), null, null);
+                vc0 vc0Var = fb2Var.e;
+                if (vc0Var != null) {
+                    vc0Var.invalidate();
                     break;
                 }
                 break;
             case 10:
-                ((rb2) this.b).c0();
+                ((ub2) this.b).c0();
                 break;
             case 11:
-                nf2 nf2Var = (nf2) this.b;
-                of2 of2Var = nf2Var.e;
-                if (!nf2Var.d) {
-                    of2Var.T = editable.toString();
-                    zf9 L = of2Var.b.L(of2Var.v0);
-                    if (L != null) {
-                        of2Var.s0(L.a);
+                wf2 wf2Var = (wf2) this.b;
+                xf2 xf2Var = wf2Var.e;
+                if (!wf2Var.d) {
+                    xf2Var.T = editable.toString();
+                    bh9 M = xf2Var.b.M(xf2Var.v0);
+                    if (M != null) {
+                        xf2Var.s0(M.a);
                         break;
                     }
                 }
                 break;
             case 12:
-                ki2 ki2Var = (ki2) this.b;
-                ki2Var.y = false;
-                di2 di2Var = ki2Var.G;
-                am.r(di2Var);
-                if (TextUtils.isEmpty(ki2Var.f.getText())) {
-                    ki2Var.E = null;
-                    ki2Var.d.b();
+                wi2 wi2Var = (wi2) this.b;
+                wi2Var.y = false;
+                pi2 pi2Var = wi2Var.G;
+                bm.r(pi2Var);
+                if (TextUtils.isEmpty(wi2Var.f.getText())) {
+                    wi2Var.E = null;
+                    wi2Var.d.b();
                 } else {
-                    ki2Var.y = true;
-                    am.g3(di2Var, 800L);
+                    wi2Var.y = true;
+                    bm.g3(pi2Var, 800L);
                 }
-                ki2Var.c.h3.O(true);
-                ki2Var.h0();
+                wi2Var.c.h3.O(true);
+                wi2Var.h0();
                 break;
             case 14:
-                ((wp2) this.b).a0();
+                ((iq2) this.b).a0();
                 break;
             case 15:
-                v03 v03Var = (v03) this.b;
-                v03Var.N0();
-                v03Var.T1 = editable.toString();
-                v03Var.U1.O(true);
+                i13 i13Var = (i13) this.b;
+                i13Var.N0();
+                i13Var.T1 = editable.toString();
+                i13Var.U1.O(true);
                 break;
             case 16:
-                kp3 kp3Var = (kp3) this.b;
-                if (!kp3Var.M) {
-                    byte b3 = kp3Var.r;
+                xp3 xp3Var = (xp3) this.b;
+                if (!xp3Var.M) {
+                    byte b3 = xp3Var.r;
                     if (b3 == 1) {
-                        kp3Var.O = kp3Var.N.length();
-                        kp3Var.I = editable.length();
+                        xp3Var.O = xp3Var.N.length();
+                        xp3Var.I = editable.length();
                         if (editable.length() > 0 && !Character.isWhitespace(editable.charAt(editable.length() - 1))) {
                             z3 = true;
                         }
-                        kp3Var.P = z3;
+                        xp3Var.P = z3;
                         break;
                     } else if (b3 == 3 && TextUtils.isEmpty(editable)) {
-                        kp3Var.o();
+                        xp3Var.o();
                         break;
                     }
                 }
                 break;
             case 17:
-                hw3 hw3Var = (hw3) this.b;
-                if (hw3Var.Y1 != hw3Var.getLineCount()) {
-                    if (!hw3Var.Z1 && hw3Var.getMeasuredWidth() > 0) {
-                        hw3Var.H(hw3Var.Y1, hw3Var.getLineCount());
+                vw3 vw3Var = (vw3) this.b;
+                if (vw3Var.Y1 != vw3Var.getLineCount()) {
+                    if (!vw3Var.Z1 && vw3Var.getMeasuredWidth() > 0) {
+                        vw3Var.H(vw3Var.Y1, vw3Var.getLineCount());
                     }
-                    hw3Var.Y1 = hw3Var.getLineCount();
+                    vw3Var.Y1 = vw3Var.getLineCount();
                     break;
                 }
                 break;
             case 18:
-                ((ig7) this.b).run();
+                ((fh7) this.b).run();
                 break;
             case 19:
-                dz3 dz3Var = (dz3) this.b;
-                ImageView imageView = dz3Var.r;
-                n7 n7Var = dz3Var.e;
-                if (!dz3Var.s) {
-                    dz3Var.d(false);
+                rz3 rz3Var = (rz3) this.b;
+                ImageView imageView = rz3Var.r;
+                n7 n7Var = rz3Var.e;
+                if (!rz3Var.s) {
+                    rz3Var.d(false);
                     String obj3 = n7Var.getText().toString();
                     String str3 = TextUtils.isEmpty(obj3) ? null : obj3;
-                    qkc qkcVar = dz3Var.x;
-                    if (qkcVar != null) {
-                        qkcVar.a(str3, -1);
+                    jmc jmcVar = rz3Var.x;
+                    if (jmcVar != null) {
+                        jmcVar.a(str3, -1);
                     }
-                    cz3 cz3Var = dz3Var.h;
-                    if (cz3Var != null) {
-                        cz3Var.P1(null);
-                        dz3Var.h.Q1(TextUtils.isEmpty(obj3), true);
+                    qz3 qz3Var = rz3Var.h;
+                    if (qz3Var != null) {
+                        qz3Var.P1(null);
+                        rz3Var.h.Q1(TextUtils.isEmpty(obj3), true);
                     }
                     if (n7Var != null) {
                         n7Var.animate().cancel();
                         ViewPropertyAnimator translationX = n7Var.animate().translationX(0.0f);
-                        r63 r63Var = r63.h;
-                        translationX.setInterpolator(r63Var).start();
-                        if (imageView != null && dz3Var.n != (!TextUtils.isEmpty(n7Var.getText()))) {
-                            dz3Var.n = !dz3Var.n;
+                        f73 f73Var = f73.h;
+                        translationX.setInterpolator(f73Var).start();
+                        if (imageView != null && rz3Var.n != (!TextUtils.isEmpty(n7Var.getText()))) {
+                            rz3Var.n = !rz3Var.n;
                             imageView.animate().cancel();
-                            if (dz3Var.n) {
+                            if (rz3Var.n) {
                                 imageView.setVisibility(0);
                             }
-                            imageView.animate().scaleX(dz3Var.n ? 1.0f : 0.7f).scaleY(dz3Var.n ? 1.0f : 0.7f).alpha(dz3Var.n ? 1.0f : 0.0f).withEndAction(new fy3(this, b)).setInterpolator(r63Var).setDuration(320L).setStartDelay(dz3Var.n ? 240L : 0L).start();
+                            imageView.animate().scaleX(rz3Var.n ? 1.0f : 0.7f).scaleY(rz3Var.n ? 1.0f : 0.7f).alpha(rz3Var.n ? 1.0f : 0.0f).withEndAction(new ty3(this, b)).setInterpolator(f73Var).setDuration(320L).setStartDelay(rz3Var.n ? 240L : 0L).start();
                             break;
                         }
                     }
                 }
                 break;
             case 20:
-                m44 m44Var = (m44) this.b;
-                m44Var.g(false);
-                k44 k44Var = m44Var.d;
-                String obj4 = k44Var.getText().toString();
-                m44Var.b(obj4, true);
-                l44 l44Var = m44Var.r;
-                if (l44Var != null) {
-                    l44Var.P1(null);
-                    l44Var.Q1(TextUtils.isEmpty(obj4), true);
+                a54 a54Var = (a54) this.b;
+                a54Var.g(false);
+                y44 y44Var = a54Var.d;
+                String obj4 = y44Var.getText().toString();
+                a54Var.b(obj4, true);
+                z44 z44Var = a54Var.r;
+                if (z44Var != null) {
+                    z44Var.P1(null);
+                    z44Var.Q1(TextUtils.isEmpty(obj4), true);
                 }
-                m44Var.f(!TextUtils.isEmpty(obj4));
-                if (k44Var != null) {
-                    k44Var.clearAnimation();
-                    k44Var.animate().translationX(0.0f).setInterpolator(r63.h).start();
+                a54Var.f(!TextUtils.isEmpty(obj4));
+                if (y44Var != null) {
+                    y44Var.clearAnimation();
+                    y44Var.animate().translationX(0.0f).setInterpolator(f73.h).start();
                 }
-                m44Var.c(false);
+                a54Var.c(false);
                 break;
             case 21:
-                g64 g64Var = ((h64) this.b).c;
-                if (g64Var != null) {
+                v64 v64Var = ((w64) this.b).c;
+                if (v64Var != null) {
                     String trim = editable.toString().trim();
-                    jp0 jp0Var = ((bp0) g64Var).a;
+                    jp0 jp0Var = ((bp0) v64Var).a;
                     jp0Var.m2 = trim;
                     jp0Var.a1(false, false);
                     jp0Var.a1(true, true);
@@ -435,105 +435,105 @@ public final class d7 implements TextWatcher {
                 }
                 break;
             case 22:
-                yi4 yi4Var = ((vi4) this.b).e;
-                if (!TextUtils.equals(editable, yi4Var.x)) {
-                    yi4Var.n = !TextUtils.isEmpty(editable);
-                    yi4Var.x = an.onlyEmojiSpans(editable);
-                    mi4 mi4Var = yi4Var.J;
-                    if (mi4Var != null) {
-                        mi4Var.e(an.cloneSpans(yi4Var.x, -1, mi4Var.s.getPaint().getFontMetricsInt(), 0.5f), true);
+                kj4 kj4Var = ((hj4) this.b).e;
+                if (!TextUtils.equals(editable, kj4Var.x)) {
+                    kj4Var.n = !TextUtils.isEmpty(editable);
+                    kj4Var.x = bn.onlyEmojiSpans(editable);
+                    zi4 zi4Var = kj4Var.J;
+                    if (zi4Var != null) {
+                        zi4Var.e(bn.cloneSpans(kj4Var.x, -1, zi4Var.s.getPaint().getFontMetricsInt(), 0.5f), true);
                     }
-                    ni4 ni4Var = yi4Var.K;
-                    if (ni4Var != null) {
-                        ni4Var.r.setText(yi4.o0(yi4Var.x) ? jh6.M0(yi4Var.y ? 2131750694 : 2131750693, null) : null);
+                    aj4 aj4Var = kj4Var.K;
+                    if (aj4Var != null) {
+                        aj4Var.r.setText(kj4.o0(kj4Var.x) ? fi6.M0(kj4Var.y ? 2131750694 : 2131750693, null) : null);
                     }
-                    if (yi4Var.s && TextUtils.isEmpty(yi4Var.x)) {
-                        qtaVar3 = ((e) yi4Var).simpleActionBar;
-                        qtaVar3.setTitle(jh6.M0(2131750687, null));
+                    if (kj4Var.s && TextUtils.isEmpty(kj4Var.x)) {
+                        yuaVar3 = ((e) kj4Var).simpleActionBar;
+                        yuaVar3.setTitle(fi6.M0(2131750687, null));
                     } else {
-                        qtaVar = ((e) yi4Var).simpleActionBar;
-                        CharSequence charSequence = yi4Var.x;
-                        qtaVar2 = ((e) yi4Var).simpleActionBar;
-                        qtaVar.setTitle(an.cloneSpans(charSequence, -1, qtaVar2.getTitleFontMetricsInt()));
+                        yuaVar = ((e) kj4Var).simpleActionBar;
+                        CharSequence charSequence = kj4Var.x;
+                        yuaVar2 = ((e) kj4Var).simpleActionBar;
+                        yuaVar.setTitle(bn.cloneSpans(charSequence, -1, yuaVar2.getTitleFontMetricsInt()));
                     }
                 }
-                yi4Var.m0(true);
+                kj4Var.m0(true);
                 break;
             case 23:
-                zt4 zt4Var = (zt4) this.b;
-                if (!zt4Var.H.isEmpty() && editable.length() > 0 && zt4Var.K >= 0) {
-                    zt4Var.K = -1;
-                    zt4Var.f();
+                mu4 mu4Var = (mu4) this.b;
+                if (!mu4Var.H.isEmpty() && editable.length() > 0 && mu4Var.K >= 0) {
+                    mu4Var.K = -1;
+                    mu4Var.f();
                 }
-                zt4Var.b();
+                mu4Var.b();
                 break;
             case 24:
                 String lowerCase = editable.toString().trim().toLowerCase();
-                g05 g05Var = (g05) this.b;
-                if (!lowerCase.equals(g05Var.u1)) {
-                    char c = g05Var.I1 > 0 ? (char) 0 : (char) 1;
-                    g05Var.u1 = lowerCase;
-                    g05Var.z0();
-                    pa6 pa6Var = g05Var.G1;
-                    if (pa6Var != null) {
-                        int i15 = g05Var.C1;
+                w05 w05Var = (w05) this.b;
+                if (!lowerCase.equals(w05Var.u1)) {
+                    char c = w05Var.I1 > 0 ? (char) 0 : (char) 1;
+                    w05Var.u1 = lowerCase;
+                    w05Var.z0();
+                    lb6 lb6Var = w05Var.G1;
+                    if (lb6Var != null) {
+                        int i15 = w05Var.C1;
                         if (c == 0) {
-                            i15 -= g05Var.I1;
+                            i15 -= w05Var.I1;
                         }
-                        pa6Var.g1(0, -i15);
+                        lb6Var.g1(0, -i15);
                         break;
                     }
                 }
                 break;
             case 25:
-                q05 q05Var = (q05) this.b;
-                q05Var.y = editable.toString();
-                h05 h05Var = q05Var.J;
-                am.r(h05Var);
-                am.g3(h05Var, 250L);
-                q05Var.m();
+                g15 g15Var = (g15) this.b;
+                g15Var.y = editable.toString();
+                x05 x05Var = g15Var.J;
+                bm.r(x05Var);
+                bm.g3(x05Var, 250L);
+                g15Var.m();
                 break;
             case 26:
-                ei5 ei5Var = (ei5) this.b;
-                if (ei5Var.f.r.length() != 0) {
-                    ci5 ci5Var = ei5Var.w;
-                    boolean z4 = ci5Var.n;
+                zi5 zi5Var = (zi5) this.b;
+                if (zi5Var.f.r.length() != 0) {
+                    xi5 xi5Var = zi5Var.w;
+                    boolean z4 = xi5Var.n;
                     if (!z4) {
-                        ei5Var.U = true;
-                        ei5Var.T = true;
+                        zi5Var.U = true;
+                        zi5Var.T = true;
                         if (!z4) {
-                            ci5Var.n = true;
-                            ci5Var.f();
+                            xi5Var.n = true;
+                            xi5Var.f();
                         }
-                        ei5Var.n.setFastScrollVisible(false);
-                        ei5Var.n.setVerticalScrollBarEnabled(true);
+                        zi5Var.n.setFastScrollVisible(false);
+                        zi5Var.n.setVerticalScrollBarEnabled(true);
                     }
-                    ei5Var.w.L(ei5Var.f.r.getText().toString());
-                    ei5Var.s.e(true, false);
+                    zi5Var.w.L(zi5Var.f.r.getText().toString());
+                    zi5Var.s.e(true, false);
                     break;
                 } else {
-                    ei5Var.U = false;
-                    ei5Var.T = false;
-                    ci5 ci5Var2 = ei5Var.w;
-                    if (ci5Var2.n) {
-                        ci5Var2.n = false;
-                        ci5Var2.f();
+                    zi5Var.U = false;
+                    zi5Var.T = false;
+                    xi5 xi5Var2 = zi5Var.w;
+                    if (xi5Var2.n) {
+                        xi5Var2.n = false;
+                        xi5Var2.f();
                     }
-                    ei5Var.w.L(null);
-                    ei5Var.n.setFastScrollVisible(true);
-                    ei5Var.n.setVerticalScrollBarEnabled(false);
-                    ei5Var.v0(0);
+                    zi5Var.w.L(null);
+                    zi5Var.n.setFastScrollVisible(true);
+                    zi5Var.n.setVerticalScrollBarEnabled(false);
+                    zi5Var.v0(0);
                     break;
                 }
             case 27:
-                ((ji5) this.b).w.a(editable.length() > 0, true);
+                ((ej5) this.b).w.a(editable.length() > 0, true);
                 break;
             case 28:
-                oi6 oi6Var = (oi6) this.b;
-                if (!oi6Var.c) {
-                    oi6Var.E = false;
-                    oi6Var.y = editable.toString();
-                    oi6Var.a0(true);
+                kj6 kj6Var = (kj6) this.b;
+                if (!kj6Var.c) {
+                    kj6Var.E = false;
+                    kj6Var.y = editable.toString();
+                    kj6Var.a0(true);
                     break;
                 }
                 break;
@@ -552,14 +552,14 @@ public final class d7 implements TextWatcher {
             case 4:
                 break;
             case 5:
-                yf1 yf1Var = (yf1) obj;
-                eg1 eg1Var = yf1Var.c;
-                String str = eg1Var.r;
-                eg1Var.r = charSequence == null ? "" : charSequence.toString();
-                eg1 eg1Var2 = yf1Var.c;
-                ag1 ag1Var = eg1Var2.F;
-                if (ag1Var != null && str != null) {
-                    ag1Var.b(eg1Var2.r);
+                cg1 cg1Var = (cg1) obj;
+                ig1 ig1Var = cg1Var.c;
+                String str = ig1Var.r;
+                ig1Var.r = charSequence == null ? "" : charSequence.toString();
+                ig1 ig1Var2 = cg1Var.c;
+                eg1 eg1Var = ig1Var2.F;
+                if (eg1Var != null && str != null) {
+                    eg1Var.b(ig1Var2.r);
                     break;
                 }
                 break;
@@ -572,22 +572,22 @@ public final class d7 implements TextWatcher {
             case 12:
                 break;
             case 13:
-                xl2 xl2Var = (xl2) obj;
-                xl2Var.Y1 = charSequence.length() != 0;
-                xl2Var.W1 = 0.0f;
+                jm2 jm2Var = (jm2) obj;
+                jm2Var.Y1 = charSequence.length() != 0;
+                jm2Var.W1 = 0.0f;
                 ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                xl2Var.b2 = ofFloat;
-                ofFloat.addUpdateListener(new h02(xl2Var, (byte) 14));
-                boolean z = xl2Var.Y1;
-                ValueAnimator valueAnimator = xl2Var.b2;
+                jm2Var.b2 = ofFloat;
+                ofFloat.addUpdateListener(new h02(jm2Var, (byte) 14));
+                boolean z = jm2Var.Y1;
+                ValueAnimator valueAnimator = jm2Var.b2;
                 if (z) {
                     valueAnimator.setDuration(220L);
                 } else {
-                    j10.o(1.5f, valueAnimator);
-                    xl2Var.b2.setDuration(350L);
+                    o40.p(1.5f, valueAnimator);
+                    jm2Var.b2.setDuration(350L);
                 }
-                xl2Var.b2.start();
-                xl2Var.m();
+                jm2Var.b2.start();
+                jm2Var.m();
                 break;
             case 14:
             case 15:
@@ -606,11 +606,11 @@ public final class d7 implements TextWatcher {
             case 28:
                 break;
             default:
-                zk6 zk6Var = (zk6) obj;
-                tk6 tk6Var = zk6Var.T;
-                if (zk6Var.S) {
-                    zk6Var.removeCallbacks(tk6Var);
-                    tk6Var.run();
+                vl6 vl6Var = (vl6) obj;
+                pl6 pl6Var = vl6Var.T;
+                if (vl6Var.S) {
+                    vl6Var.removeCallbacks(pl6Var);
+                    pl6Var.run();
                     break;
                 }
                 break;
@@ -636,29 +636,29 @@ public final class d7 implements TextWatcher {
                 }
                 break;
             case 5:
-                yf1 yf1Var = (yf1) obj;
-                eg1 eg1Var = yf1Var.c;
-                String str = eg1Var.r;
-                eg1Var.r = charSequence == null ? "" : charSequence.toString();
-                eg1 eg1Var2 = yf1Var.c;
-                ag1 ag1Var = eg1Var2.F;
-                if (ag1Var != null && str != null) {
-                    ag1Var.b(eg1Var2.r);
+                cg1 cg1Var = (cg1) obj;
+                ig1 ig1Var = cg1Var.c;
+                String str = ig1Var.r;
+                ig1Var.r = charSequence == null ? "" : charSequence.toString();
+                ig1 ig1Var2 = cg1Var.c;
+                eg1 eg1Var = ig1Var2.F;
+                if (eg1Var != null && str != null) {
+                    eg1Var.b(ig1Var2.r);
                 }
-                if (!eg1Var.n) {
-                    eg1Var.d0(eg1Var.r);
+                if (!ig1Var.n) {
+                    ig1Var.d0(ig1Var.r);
                     break;
                 }
                 break;
             case 10:
-                rb2 rb2Var = (rb2) obj;
-                if (!rb2Var.n0) {
-                    String obj2 = rb2Var.b.getText().toString();
-                    ag1 ag1Var2 = rb2Var.P;
-                    if (ag1Var2 != null) {
-                        ag1Var2.b(obj2);
+                ub2 ub2Var = (ub2) obj;
+                if (!ub2Var.n0) {
+                    String obj2 = ub2Var.b.getText().toString();
+                    eg1 eg1Var2 = ub2Var.P;
+                    if (eg1Var2 != null) {
+                        eg1Var2.b(obj2);
                     }
-                    rb2Var.d0(obj2);
+                    ub2Var.d0(obj2);
                     break;
                 }
                 break;

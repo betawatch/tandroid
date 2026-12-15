@@ -1,33 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class r5c extends krc {
-    public boolean a = false;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ s5c c;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public r5c(s5c s5cVar, int i) {
-        this.c = s5cVar;
-        this.b = i;
+public enum r5c extends t6c {
+    public r5c() {
+        super("CommentStartDash", 45);
     }
 
-    @Override // krc, jrc
-    public final void a() {
-        this.a = true;
-    }
-
-    @Override // krc, jrc
-    public final void b() {
-        this.c.a.setVisibility(0);
-    }
-
-    @Override // jrc
-    public final void c() {
-        if (this.a) {
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        s3c s3cVar = d4cVar.n;
+        char d = ul1Var.d();
+        s5c s5cVar = t6c.k0;
+        if (d == 0) {
+            d4cVar.m(this);
+            s3cVar.e.append((char) 65533);
+            d4cVar.c = s5cVar;
             return;
         }
-        this.c.a.setVisibility(this.b);
+        if (d == '-') {
+            d4cVar.c = t6c.j0;
+            return;
+        }
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.m(this);
+            d4cVar.i();
+            d4cVar.c = o4cVar;
+        } else if (d != 65535) {
+            s3cVar.e.append(d);
+            d4cVar.c = s5cVar;
+        } else {
+            d4cVar.l(this);
+            d4cVar.i();
+            d4cVar.c = o4cVar;
+        }
     }
 }

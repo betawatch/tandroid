@@ -2,73 +2,73 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class zm0 extends xm0 {
-    public final /* synthetic */ ewb s;
+    public final /* synthetic */ rxb s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zm0(ewb ewbVar, ewb ewbVar2) {
-        super(ewbVar);
-        this.s = ewbVar2;
-    }
-
-    @Override // xm0, um0
-    public final float B0() {
-        return jwb.i1(this.s) ? am.O(1.0f) : this.r;
+    public zm0(rxb rxbVar, rxb rxbVar2) {
+        super(rxbVar);
+        this.s = rxbVar2;
     }
 
     @Override // xm0, jm0
-    public final int F0() {
+    public final int A0() {
         int a = a(this.d);
-        ewb ewbVar = this.s;
-        if (!jwb.i1(ewbVar) || Color.alpha(jwb.w0(jwb.wa, ewbVar)) == 0) {
+        rxb rxbVar = this.s;
+        if (!vxb.g1(rxbVar) || Color.alpha(vxb.u0(vxb.qa, rxbVar)) == 0) {
             return a;
         }
         return 0;
     }
 
     @Override // xm0, jm0
-    public final int F1() {
-        ewb ewbVar = this.s;
-        return jwb.i1(ewbVar) ? jwb.w0(jwb.xa, ewbVar) : a(this.b);
-    }
-
-    @Override // xm0, jm0
-    public final int U() {
+    public final int M() {
         int a = a(this.c);
-        ewb ewbVar = this.s;
-        if (!jwb.i1(ewbVar) || Color.alpha(jwb.w0(jwb.wa, ewbVar)) == 0) {
+        rxb rxbVar = this.s;
+        if (!vxb.g1(rxbVar) || Color.alpha(vxb.u0(vxb.qa, rxbVar)) == 0) {
             return a;
         }
         return 0;
     }
 
     @Override // xm0, um0
-    public final float i1() {
-        return jwb.i1(this.s) ? am.O(2.25f) : this.n;
+    public final float W0() {
+        return vxb.g1(this.s) ? bm.O(2.25f) : this.n;
     }
 
     @Override // xm0, jm0
-    public final float r1() {
-        return am.O(0.6f);
+    public final float c1() {
+        return bm.O(0.6f);
     }
 
     @Override // xm0, jm0
-    public final int s1() {
-        ewb ewbVar = this.s;
-        if (jwb.i1(ewbVar)) {
-            return jwb.w0(jwb.ya, ewbVar);
+    public final int g1() {
+        rxb rxbVar = this.s;
+        if (vxb.g1(rxbVar)) {
+            return vxb.u0(vxb.sa, rxbVar);
         }
         return 0;
     }
 
     @Override // xm0, jm0
-    public final int t0() {
-        ewb ewbVar = this.s;
-        if (jwb.i1(ewbVar)) {
-            return jwb.w0(jwb.wa, ewbVar);
+    public final int h1() {
+        rxb rxbVar = this.s;
+        return vxb.g1(rxbVar) ? vxb.u0(vxb.ra, rxbVar) : a(this.b);
+    }
+
+    @Override // xm0, jm0
+    public final int j0() {
+        rxb rxbVar = this.s;
+        if (vxb.g1(rxbVar)) {
+            return vxb.u0(vxb.qa, rxbVar);
         }
         return 0;
+    }
+
+    @Override // xm0, um0
+    public final float r0() {
+        return vxb.g1(this.s) ? bm.O(1.0f) : this.r;
     }
 }

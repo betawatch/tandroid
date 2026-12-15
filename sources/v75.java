@@ -1,26 +1,16 @@
 // default package
 
-import org.telegram.ui.PasscodeActivity;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class v75 extends PasscodeActivity {
-    public final /* synthetic */ boolean[] X;
-    public final /* synthetic */ xkc Y;
+public final /* synthetic */ class v75 {
+    public final /* synthetic */ c a;
+    public final /* synthetic */ TL_wallet.walletTransaction b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v75(boolean[] zArr, xkc xkcVar) {
-        super(3);
-        this.X = zArr;
-        this.Y = xkcVar;
-    }
-
-    @Override // org.telegram.ui.PasscodeActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.X[0]) {
-            return;
-        }
-        this.Y.a("PASSCODE_FAILED");
+    public /* synthetic */ v75(c cVar, TL_wallet.walletTransaction wallettransaction) {
+        this.a = cVar;
+        this.b = wallettransaction;
     }
 }

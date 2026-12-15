@@ -1,90 +1,23 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class dk2 extends h2 {
+    public static final /* synthetic */ vl4 e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class dk2 implements kqc {
-    public final /* synthetic */ byte a;
-    public int b;
-    public final /* synthetic */ View c;
-
-    public /* synthetic */ dk2(View view, byte b) {
-        this.a = b;
-        this.c = view;
+    static {
+        pb4 pb4Var = new pb4(dk2.class, "ChunkOffsetBox.java");
+        e = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
-    @Override // kqc
-    public final void a(int i) {
-        switch (this.a) {
-            case 0:
-                break;
-            default:
-                wz8 wz8Var = (wz8) this.c;
-                ProfileActivity profileActivity = wz8Var.n;
-                int k = profileActivity.o0.E0.k(i);
-                wz8Var.a(this.b != k);
-                this.b = k;
-                if (profileActivity.r0 != null) {
-                    if (!profileActivity.T0.y()) {
-                        wz8Var.c();
-                        break;
-                    } else {
-                        am.g3(new ok8(wz8Var, (byte) 22), 500L);
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // kqc
-    public final void b(float f, int i, int i2) {
-        y35 y35Var;
-        byte b = this.a;
-        View view = this.c;
-        switch (b) {
-            case 0:
-                if (i == ((e19) view).getCurrentItem() && f == 0.0f && this.b == 1) {
-                    d();
-                    break;
-                }
-                break;
-            default:
-                y35Var = ((e) ((wz8) view).n).glassEngine;
-                y35Var.g();
-                break;
-        }
-    }
-
-    @Override // kqc
-    public final void c(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    d();
-                }
-                this.b = i;
-                break;
-        }
-    }
-
-    public final void d() {
-        e19 e19Var = (e19) this.c;
-        if (e19Var.x0 != null) {
-            int currentItem = e19Var.getCurrentItem();
-            int k = e19Var.x0.k(currentItem) + e19Var.x0.j();
-            if (currentItem != k) {
-                e19Var.x(k, false);
-            }
-        }
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
+    public final String toString() {
+        wha b = pb4.b(e, this, this);
+        yk9.a().getClass();
+        yk9.b(b);
+        StringBuilder sb = new StringBuilder(getClass().getSimpleName());
+        sb.append("[entryCount=");
+        gab gabVar = (gab) this;
+        ds1.s(pb4.b(gab.h, gabVar, gabVar));
+        return ms9.k(sb, gabVar.f.length, "]");
     }
 }

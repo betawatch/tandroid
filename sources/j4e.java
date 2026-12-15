@@ -1,19 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class j4e implements fy7 {
-    public static final j4e a = new j4e();
+import java.util.Arrays;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class j4e {
+    public final e8f a;
+    public final Boolean b;
+    public final qcf c;
+
+    public /* synthetic */ j4e(pxd pxdVar) {
+        this.a = (e8f) pxdVar.b;
+        this.b = (Boolean) pxdVar.c;
+        this.c = (qcf) pxdVar.d;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        if (!(obj instanceof j4e)) {
+            return false;
+        }
+        j4e j4eVar = (j4e) obj;
+        return x5f.a(this.a, j4eVar.a) && x5f.a(this.b, j4eVar.b) && x5f.a(null, null) && x5f.a(this.c, j4eVar.c);
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
     }
 }

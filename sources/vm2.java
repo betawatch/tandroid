@@ -1,72 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class vm2 {
-    public int a;
-    public kg0 b;
+import android.graphics.Typeface;
+import android.text.TextPaint;
+import android.text.style.MetricAffectingSpan;
 
-    public abstract void a(int i);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class vm2 extends MetricAffectingSpan {
+    public static final Typeface[] c;
+    public final int a;
+    public final int b;
 
-    public abstract int b();
+    static {
+        Typeface typeface = Typeface.MONOSPACE;
+        c = new Typeface[]{typeface, Typeface.create(typeface, 1), Typeface.create(typeface, 2), Typeface.create(typeface, 3)};
+    }
 
-    public abstract boolean c();
+    public vm2(int i) {
+        this.b = i;
+        this.a = ((i & 256) != 0 ? 1 : 0) | ((i & 512) != 0 ? 2 : 0);
+    }
 
-    public abstract void d(int i);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        updateMeasureState(textPaint);
+    }
 
-    public abstract int e(int i);
-
-    public abstract boolean f();
-
-    public abstract w61 g();
-
-    public abstract double h();
-
-    public abstract int i();
-
-    public abstract int j();
-
-    public abstract long k();
-
-    public abstract float l();
-
-    public abstract int m();
-
-    public abstract long n();
-
-    public abstract int o();
-
-    public abstract long p();
-
-    public abstract int q();
-
-    public abstract long r();
-
-    public abstract String s();
-
-    public abstract String t();
-
-    public abstract int u();
-
-    public abstract int v();
-
-    public abstract long w();
-
-    public abstract boolean x(int i);
-
-    public final void y() {
-        int u;
-        do {
-            u = u();
-            if (u == 0) {
-                return;
-            }
-            int i = this.a;
-            if (i >= 100) {
-                throw new nx5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
-            }
-            this.a = i + 1;
-            this.a--;
-        } while (x(u));
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        textPaint.setTypeface(c[this.a]);
     }
 }

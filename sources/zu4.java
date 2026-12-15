@@ -1,62 +1,70 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zu4 extends LinkedHashMap {
-    public static final /* synthetic */ int b = 0;
+public final /* synthetic */ class zu4 implements aw4 {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zu4(int i, float f, boolean z, byte b2) {
-        super(i, f, z);
-        this.a = b2;
+    public /* synthetic */ zu4(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final Matcher b(Pattern pattern, String str) {
-        Matcher matcher = (Matcher) get(pattern);
-        if (matcher != null) {
-            matcher.reset(str);
-            return matcher;
-        }
-        Matcher matcher2 = pattern.matcher(str);
-        put(pattern, matcher2);
-        return matcher2;
-    }
-
-    @Override // java.util.LinkedHashMap
-    public final boolean removeEldestEntry(Map.Entry entry) {
-        switch (this.a) {
+    @Override // aw4
+    public final Object apply(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.b;
+        switch (b) {
             case 0:
-                if (size() > 4) {
+                dv4 dv4Var = (dv4) obj2;
+                obc obcVar = (obc) obj;
+                if (obcVar == null) {
+                    return null;
                 }
-                break;
+                if ((dv4Var.b & 2048) == 0 || !dn2.e(obcVar.g)) {
+                    return obcVar;
+                }
+                return null;
             case 1:
-                if (size() > 32) {
+                io7 io7Var = (io7) obj2;
+                obc obcVar2 = (obc) obj;
+                if (obcVar2 == null) {
+                    return null;
                 }
-                break;
+                if ((io7Var.b & 1024) == 0 || !dn2.e(obcVar2.g)) {
+                    return obcVar2;
+                }
+                return null;
             case 2:
-                if (size() > 600) {
+                Bitmap bitmap = (Bitmap) obj;
+                int height = bitmap.getHeight();
+                int width = bitmap.getWidth();
+                su5 su5Var = (su5) ((vt4) obj2).c;
+                if (!su5Var.a(Math.max(height, width))) {
+                    return bitmap;
                 }
-                break;
-            case 3:
-                if (size() > 512) {
+                if (su5Var.a(height)) {
+                    height--;
                 }
-                break;
-            case 4:
-                if (size() > 100) {
+                if (su5Var.a(width)) {
+                    width--;
                 }
-                break;
+                return fz.r(Bitmap.createScaledBitmap(bitmap, width, height, true));
             default:
-                if (size() > 8192) {
+                Bitmap bitmap2 = (Bitmap) obj;
+                int width2 = bitmap2.getWidth();
+                int i = ((qd) obj2).b;
+                if (width2 > i || bitmap2.getHeight() > i) {
+                    float f = i;
+                    float width3 = bitmap2.getWidth();
+                    float height2 = bitmap2.getHeight();
+                    float min = Math.min(f / width3, f / height2);
+                    bitmap2 = Bitmap.createScaledBitmap(bitmap2, (int) (width3 * min), (int) (height2 * min), true);
                 }
-                break;
+                return fz.r(bitmap2);
         }
-        return false;
     }
 }

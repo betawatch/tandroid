@@ -1,74 +1,11 @@
 // default package
 
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.concurrent.locks.ReentrantLock;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zed extends vg9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public abstract class zed {
+    public static final /* synthetic */ int a = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zed(Object obj, Looper looper, byte b) {
-        super(looper, (byte) 1);
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // android.os.Handler
-    public final void handleMessage(Message message) {
-        switch (this.a) {
-            case 0:
-                bfd bfdVar = (bfd) this.b;
-                int i = message.what;
-                if (i == 1) {
-                    ReentrantLock reentrantLock = bfdVar.b;
-                    reentrantLock.lock();
-                    try {
-                        if (bfdVar.e()) {
-                            bfdVar.i();
-                        }
-                        return;
-                    } finally {
-                        reentrantLock.unlock();
-                    }
-                }
-                if (i == 2) {
-                    bfdVar.g();
-                    return;
-                }
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Unknown message id: ");
-                sb.append(i);
-                Log.w("GoogleApiClientImpl", sb.toString());
-                return;
-            default:
-                int i2 = message.what;
-                if (i2 != 1) {
-                    if (i2 == 2) {
-                        throw ((RuntimeException) message.obj);
-                    }
-                    StringBuilder sb2 = new StringBuilder(String.valueOf(i2).length() + 20);
-                    sb2.append("Unknown message id: ");
-                    sb2.append(i2);
-                    Log.w("GACStateManager", sb2.toString());
-                    return;
-                }
-                ffd ffdVar = (ffd) message.obj;
-                gfd gfdVar = (gfd) this.b;
-                ffdVar.getClass();
-                gfdVar.a.lock();
-                try {
-                    if (gfdVar.m == ffdVar.a) {
-                        ffdVar.a();
-                    }
-                    return;
-                } finally {
-                    gfdVar.a.unlock();
-                }
-        }
+    static {
+        zed.class.getClassLoader();
     }
 }

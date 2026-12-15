@@ -1,44 +1,137 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class lff {
-    public static void a(int i, int i2) {
-        String b;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                b = off.b("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    ih6.i(gp9.k(i2, "negative size: "));
-                    return;
+public final class lff extends bkc {
+    public final /* synthetic */ byte b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lff(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
+    }
+
+    @Override // bkc
+    public final byte j(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (!pff.g) {
+                    break;
+                } else {
+                    break;
                 }
-                b = off.b("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(b);
+            default:
+                if (!pff.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return pff.o(j, obj);
+    }
+
+    @Override // bkc
+    public final void l(long j, Object obj, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!pff.g) {
+                    pff.j(obj, j, b);
+                    break;
+                } else {
+                    pff.h(j, obj, b);
+                    break;
+                }
+            default:
+                if (!pff.g) {
+                    pff.j(obj, j, b);
+                    break;
+                } else {
+                    pff.h(j, obj, b);
+                    break;
+                }
         }
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            fu3.g(d(i, i2, "index"));
+    @Override // bkc
+    public final void m(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
         }
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : off.b("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+    @Override // bkc
+    public final void n(Object obj, long j, float f) {
+        switch (this.b) {
+            case 0:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                this.a.putInt(obj, j, Float.floatToIntBits(f));
+                break;
         }
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return off.b("%s (%s) must not be negative", str, Integer.valueOf(i));
+    @Override // bkc
+    public final void o(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!pff.g) {
+                    pff.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    pff.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!pff.g) {
+                    pff.j(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    pff.h(j, obj, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
         }
-        if (i2 >= 0) {
-            return off.b("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+    }
+
+    @Override // bkc
+    public final boolean q(long j, Object obj) {
+        switch (this.b) {
+            case 0:
+                if (pff.g) {
+                    if (pff.n(j, obj) == 0) {
+                    }
+                } else if (pff.o(j, obj) == 0) {
+                }
+                break;
+            default:
+                if (pff.g) {
+                    if (pff.n(j, obj) == 0) {
+                    }
+                } else if (pff.o(j, obj) == 0) {
+                }
+                break;
         }
-        ih6.i(gp9.k(i2, "negative size: "));
-        return null;
+        return true;
+    }
+
+    @Override // bkc
+    public final float r(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Float.intBitsToFloat(this.a.getInt(obj, j));
+    }
+
+    @Override // bkc
+    public final double t(long j, Object obj) {
+        switch (this.b) {
+        }
+        return Double.longBitsToDouble(this.a.getLong(obj, j));
     }
 }

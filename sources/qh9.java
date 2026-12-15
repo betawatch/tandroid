@@ -1,24 +1,22 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.io.Serializable;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qh9 extends c4 {
-    public static final Parcelable.Creator<qh9> CREATOR = new s27((byte) 17);
-    public final Bundle a;
-    public ot b;
+public final class qh9 implements Serializable {
+    public final Pattern a;
 
-    public qh9(Bundle bundle) {
-        this.a = bundle;
+    public qh9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.b(parcel, 2, this.a);
-        i7f.s(parcel, r);
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

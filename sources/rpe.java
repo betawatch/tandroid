@@ -1,13 +1,31 @@
 // default package
 
-import java.util.logging.Logger;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class rpe {
-    public static final /* synthetic */ int a = 0;
+    public static fta a;
 
-    static {
-        Logger.getLogger(rpe.class.getName());
+    public static final void a() {
+        try {
+            fta ftaVar = a;
+            if (ftaVar == null) {
+                ftaVar = (fta) ((o83) ((gn4) gm4.c().b(gn4.class))).o.get();
+                ftaVar.getClass();
+                a = ftaVar;
+            }
+            if (ftaVar == null) {
+                by5.e("sharedSessionRepository");
+                throw null;
+            }
+            if (ftaVar.i) {
+                if (ftaVar != null) {
+                    ftaVar.a();
+                } else {
+                    by5.e("sharedSessionRepository");
+                    throw null;
+                }
+            }
+        } catch (Exception unused) {
+        }
     }
 }

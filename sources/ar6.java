@@ -1,66 +1,128 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.maps.model.LatLng;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.Choreographer;
+import android.view.PixelCopy;
+import android.view.Surface;
+import android.view.SurfaceView;
+import android.view.View;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ar6 extends c4 {
-    public static final Parcelable.Creator<ar6> CREATOR = new eve((byte) 0);
-    public float E;
-    public LatLng a;
-    public String b;
-    public String c;
-    public el0 d;
-    public float e;
-    public float f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ar6 {
+    public final Runnable a;
+    public SurfaceView d;
+    public Bitmap e;
+    public Bitmap f;
+    public boolean g;
     public boolean h;
-    public boolean n;
-    public boolean r;
-    public float s;
-    public float w;
-    public float x;
-    public float y;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public long l;
+    public final Handler b = new Handler(Looper.getMainLooper());
+    public final Paint c = new Paint(2);
+    public final fv4 m = new fv4(this, (byte) 1);
+    public final d86 n = new d86(this, (byte) 19);
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.k(parcel, 2, this.a, i);
-        i7f.l(parcel, 3, this.b);
-        i7f.l(parcel, 4, this.c);
-        el0 el0Var = this.d;
-        i7f.f(parcel, 5, el0Var == null ? null : el0Var.a.asBinder());
-        float f = this.e;
-        i7f.q(parcel, 6, 4);
-        parcel.writeFloat(f);
-        float f2 = this.f;
-        i7f.q(parcel, 7, 4);
-        parcel.writeFloat(f2);
-        boolean z = this.h;
-        i7f.q(parcel, 8, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.n;
-        i7f.q(parcel, 9, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        boolean z3 = this.r;
-        i7f.q(parcel, 10, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        float f3 = this.s;
-        i7f.q(parcel, 11, 4);
-        parcel.writeFloat(f3);
-        float f4 = this.w;
-        i7f.q(parcel, 12, 4);
-        parcel.writeFloat(f4);
-        float f5 = this.x;
-        i7f.q(parcel, 13, 4);
-        parcel.writeFloat(f5);
-        float f6 = this.y;
-        i7f.q(parcel, 14, 4);
-        parcel.writeFloat(f6);
-        float f7 = this.E;
-        i7f.q(parcel, 15, 4);
-        parcel.writeFloat(f7);
-        i7f.s(parcel, r);
+    public ar6(Runnable runnable) {
+        this.a = runnable;
+    }
+
+    public static View b(View view, Class cls) {
+        if (cls.isInstance(view)) {
+            return (View) cls.cast(view);
+        }
+        if (!(view instanceof ViewGroup)) {
+            return null;
+        }
+        ViewGroup viewGroup = (ViewGroup) view;
+        for (int i = 0; i < viewGroup.getChildCount(); i++) {
+            View b = b(viewGroup.getChildAt(i), cls);
+            if (b != null) {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    public final void a(Canvas canvas, RectF rectF, float f) {
+        Bitmap bitmap = this.e;
+        if (bitmap == null || bitmap.isRecycled() || f <= 0.0f) {
+            return;
+        }
+        int min = (int) (Math.min(1.0f, f) * 255.0f);
+        Paint paint = this.c;
+        paint.setAlpha(min);
+        canvas.drawBitmap(bitmap, (Rect) null, rectF, paint);
+    }
+
+    public final void c() {
+        this.l = SystemClock.uptimeMillis() + 1500;
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
+        }
+        d();
+    }
+
+    public final void d() {
+        if (!this.g || this.i || this.d == null || this.j || this.k) {
+            return;
+        }
+        if (SystemClock.uptimeMillis() < this.l) {
+            this.j = true;
+            Choreographer.getInstance().postFrameCallback(this.m);
+        } else {
+            this.k = true;
+            this.b.postDelayed(this.n, 400L);
+        }
+    }
+
+    public final void e() {
+        Surface surface;
+        if (!this.g || this.i) {
+            return;
+        }
+        if (!this.h) {
+            SurfaceView surfaceView = this.d;
+            if (Build.VERSION.SDK_INT >= 24 && surfaceView != null && surfaceView.isAttachedToWindow() && surfaceView.getWidth() > 0 && surfaceView.getHeight() > 0 && (surface = surfaceView.getHolder().getSurface()) != null && surface.isValid()) {
+                int max = Math.max(1, surfaceView.getWidth() / 4);
+                int max2 = Math.max(1, surfaceView.getHeight() / 4);
+                Bitmap bitmap = this.f;
+                if (bitmap == null || bitmap.getWidth() != max || this.f.getHeight() != max2) {
+                    this.f = Bitmap.createBitmap(max, max2, Bitmap.Config.ARGB_8888);
+                }
+                Bitmap bitmap2 = this.f;
+                this.h = true;
+                try {
+                    PixelCopy.request(surfaceView, bitmap2, new jl(this, bitmap2, (byte) 2), this.b);
+                } catch (Exception e) {
+                    this.h = false;
+                    zf4.g(e, true);
+                }
+            }
+        }
+        d();
+    }
+
+    public final void f() {
+        if (this.j) {
+            Choreographer.getInstance().removeFrameCallback(this.m);
+            this.j = false;
+        }
+        if (this.k) {
+            this.b.removeCallbacks(this.n);
+            this.k = false;
+        }
     }
 }

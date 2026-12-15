@@ -1,32 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum gv3 implements dk {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(-260),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF17(-261),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF26(-8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF35(-7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF45(-25),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF55(-35),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF65(-36);
+public final class gv3 {
+    public final int a;
+    public final boolean b;
+    public final byte[] c;
+    public final byte[] d;
 
-    public final short a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    gv3(int i) {
+    public gv3(int i, boolean z, byte[] bArr, byte[] bArr2) {
         this.a = i;
-    }
-
-    @Override // dk
-    public final int a() {
-        return this.a;
+        this.b = z;
+        this.c = bArr;
+        this.d = bArr2;
     }
 }

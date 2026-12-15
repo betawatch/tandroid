@@ -1,37 +1,15 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mtd extends sqd {
-    public final transient wtd h;
-    public final transient qtd n;
+public abstract class mtd {
+    public static final vb4 a;
+    public static final vb4[] b;
 
-    public mtd(wtd wtdVar, qtd qtdVar) {
-        super((byte) 1);
-        this.h = wtdVar;
-        this.n = qtdVar;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // pmd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    static {
+        vb4 vb4Var = new vb4("auth_api_credentials_begin_sign_in", 9L);
+        vb4 vb4Var2 = new vb4("auth_api_credentials_sign_out", 2L);
+        a = vb4Var2;
+        b = new vb4[]{vb4Var, vb4Var2, new vb4("auth_api_credentials_authorize", 1L), new vb4("auth_api_credentials_revoke_access", 1L), new vb4("auth_api_credentials_save_password", 4L), new vb4("auth_api_credentials_get_sign_in_intent", 6L), new vb4("auth_api_credentials_save_account_linking_token", 3L), new vb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
     }
 }

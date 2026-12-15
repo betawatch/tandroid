@@ -10,7 +10,7 @@ import java.io.File;
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final class uq0 {
     public Long a;
@@ -25,17 +25,17 @@ public final class uq0 {
     public long j;
     public boolean k;
     public boolean l;
-    public final Runnable m = new tz(this, 23);
+    public final Runnable m = new uz(this, 23);
     public final /* synthetic */ vq0 n;
 
     public uq0(vq0 vq0Var, String str, String str2) {
         this.n = vq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = li7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
+        TLRPC.User X1 = ij7.s1(vq0Var.b).X1(Long.valueOf(vq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(rjc.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : ah4.y("Downloading ", str2, "..."));
+        request.setTitle(klc.r(X1));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : go4.x("Downloading ", str2, "..."));
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(vq0Var.d.enqueue(request));
@@ -85,7 +85,7 @@ public final class uq0 {
             return;
         }
         Runnable runnable = this.m;
-        am.r(runnable);
+        bm.r(runnable);
         this.j = System.currentTimeMillis();
         DownloadManager.Query query = new DownloadManager.Query();
         query.setFilterById(this.a.longValue());
@@ -112,13 +112,13 @@ public final class uq0 {
                     } else {
                         this.f = cursor.getLong(cursor.getColumnIndex("bytes_so_far"));
                         this.g = cursor.getLong(cursor.getColumnIndex("total_size"));
-                        am.g3(runnable, 160L);
+                        bm.g3(runnable, 160L);
                     }
                 } else if (!this.h) {
                     a();
                 }
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
             cursor.close();
             vq0Var.e();

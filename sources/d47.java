@@ -1,39 +1,34 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class d47 implements s47, t47, sv2 {
-    public final /* synthetic */ y47 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
+public final /* synthetic */ class d47 implements q47 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ r47 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ d47(y47 y47Var, int i, int i2) {
-        this.a = y47Var;
-        this.b = i;
-        this.c = i2;
+    public /* synthetic */ d47(r47 r47Var, long j, byte b) {
+        this.a = b;
+        this.b = r47Var;
+        this.c = j;
     }
 
-    @Override // sv2
-    public final void accept(Object obj) {
-        y47 y47Var = this.a;
-        ((e37) y47Var.a.get()).getClass();
-        w47 w47Var = y47Var.n;
-        if (w47Var != null) {
-            w47Var.setFixedSize(this.b, this.c);
+    @Override // q47
+    public final void a(x27 x27Var) {
+        byte b = this.a;
+        long j = this.c;
+        r47 r47Var = this.b;
+        switch (b) {
+            case 0:
+                a47 a47Var = r47Var.j;
+                a47Var.t();
+                a47Var.t.W((int) j);
+                break;
+            default:
+                a47 a47Var2 = r47Var.j;
+                a47Var2.t();
+                a47Var2.t.g(j);
+                break;
         }
-    }
-
-    @Override // t47
-    public final void b(fo8 fo8Var, d27 d27Var, List list) {
-        y47 y47Var = this.a;
-        fo8Var.r0(list, y47Var.f(d27Var, fo8Var, this.b), y47Var.f(d27Var, fo8Var, this.c));
-    }
-
-    @Override // s47
-    public final void f(fo8 fo8Var, d27 d27Var) {
-        y47 y47Var = this.a;
-        fo8Var.P(y47Var.f(d27Var, fo8Var, this.b), y47Var.f(d27Var, fo8Var, this.c));
     }
 }

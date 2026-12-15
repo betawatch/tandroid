@@ -1,21 +1,60 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ls4 {
-    public final /* synthetic */ os4 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ls4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public ls4(os4 os4Var) {
-        this.a = os4Var;
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    public final void a() {
-        os4 os4Var = this.a;
-        os4Var.h0.f();
-        kqd.b(os4Var);
-        Bundle bundle = os4Var.b;
-        os4Var.h0.g(bundle != null ? bundle.getBundle("registryState") : null);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        Drawable drawable = this.a;
+        if (f == 1.0f) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) ms9.w(bounds.width(), 2.0f, f, bounds.centerX()), (int) ms9.w(bounds.height(), 2.0f, f, bounds.centerY()), (int) o40.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) o40.B(bounds.height(), 2.0f, f, bounds.centerY()));
+        }
+        drawable.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

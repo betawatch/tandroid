@@ -1,51 +1,50 @@
 // default package
 
-import android.view.View;
-import androidx.appcompat.widget.ActionBarOverlayLayout;
-import java.util.WeakHashMap;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mad extends krc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oad b;
+public abstract class mad {
+    public static final Pattern a = Pattern.compile("^NOTE([ \t].*)?$");
 
-    public /* synthetic */ mad(oad oadVar, byte b) {
-        this.a = b;
-        this.b = oadVar;
+    public static boolean a(p68 p68Var) {
+        String n = p68Var.n(StandardCharsets.UTF_8);
+        return n != null && n.startsWith("WEBVTT");
     }
 
-    @Override // jrc
-    public final void c() {
-        View view;
-        byte b = this.a;
-        oad oadVar = this.b;
-        switch (b) {
-            case 0:
-                if (oadVar.o && (view = oadVar.g) != null) {
-                    view.setTranslationY(0.0f);
-                    oadVar.d.setTranslationY(0.0f);
-                }
-                oadVar.d.setVisibility(8);
-                oadVar.d.setTransitioning(false);
-                oadVar.s = null;
-                jj2 jj2Var = oadVar.k;
-                if (jj2Var != null) {
-                    jj2Var.C(oadVar.j);
-                    oadVar.j = null;
-                    oadVar.k = null;
-                }
-                ActionBarOverlayLayout actionBarOverlayLayout = oadVar.c;
-                if (actionBarOverlayLayout != null) {
-                    WeakHashMap weakHashMap = qpc.a;
-                    gpc.c(actionBarOverlayLayout);
-                    break;
-                }
-                break;
-            default:
-                oadVar.s = null;
-                oadVar.d.requestLayout();
-                break;
+    public static float b(String str) {
+        if (str.endsWith("%")) {
+            return Float.parseFloat(str.substring(0, str.length() - 1)) / 100.0f;
         }
+        throw new NumberFormatException("Percentages must end with %");
+    }
+
+    public static long c(String str) {
+        String str2 = gmc.a;
+        String[] split = str.split("\\.", 2);
+        long j = 0;
+        for (String str3 : split[0].split(":", -1)) {
+            j = (j * 60) + Long.parseLong(str3);
+        }
+        long j2 = j * 1000;
+        if (split.length == 2) {
+            String trim = split[1].trim();
+            if (trim.length() != 3) {
+                ei6.j("Expected 3 decimal places, got: ".concat(trim));
+                return 0L;
+            }
+            j2 += Long.parseLong(trim);
+        }
+        return j2 * 1000;
+    }
+
+    public static void d(p68 p68Var) {
+        int i = p68Var.b;
+        if (a(p68Var)) {
+            return;
+        }
+        p68Var.N(i);
+        throw s68.a("Expected WEBVTT. Got " + p68Var.n(StandardCharsets.UTF_8), null);
     }
 }

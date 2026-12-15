@@ -1,102 +1,122 @@
 // default package
 
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.d;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.security.keystore.KeyGenParameterSpec;
+import java.io.File;
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPairGenerator;
+import java.util.Iterator;
+import java.util.Locale;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.a;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class ep3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kp3 b;
+    public final /* synthetic */ boolean b;
 
-    public /* synthetic */ ep3(kp3 kp3Var, byte b) {
+    public /* synthetic */ ep3(byte b, boolean z) {
         this.a = b;
-        this.b = kp3Var;
+        this.b = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        np3 np3Var;
-        np3 np3Var2;
-        np3 np3Var3;
+        CountDownLatch e;
         byte b = this.a;
-        kp3 kp3Var = this.b;
+        KeyPairGenerator keyPairGenerator = null;
+        byte b2 = 2;
+        boolean z = this.b;
         switch (b) {
             case 0:
-                byte b2 = kp3Var.r;
-                if ((b2 == 3 || b2 == 4) && !fi3.B(kp3Var.f.a.F3)) {
-                    kp3Var.w.setIsland(true);
-                    break;
+                if (DictationAsr.L()) {
+                    if (lq3.d() && (e = lq3.e()) != null) {
+                        try {
+                            e.await(20000L, TimeUnit.MILLISECONDS);
+                        } catch (InterruptedException unused) {
+                        }
+                    }
+                    TLRPC.TL_transcriptionModel f = lq3.f(lq3.a(), "tinypar");
+                    if (f != null) {
+                        DictationAsr.t().mkdirs();
+                        if (lq3.c(f, new File(DictationAsr.t(), "tinypar.tpar"), z, null) > 0) {
+                            for (hp3 hp3Var : DictationAsr.X()) {
+                                synchronized (hp3Var) {
+                                    DictationAsr.g0(hp3Var);
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    return;
                 }
-                break;
+                return;
             case 1:
-                az1 az1Var = kp3Var.f.a.F0;
-                if (az1Var != null) {
-                    az1Var.requestFocus();
-                    break;
+                KeyPairGenerator keyPairGenerator2 = iwe.b;
+                if (keyPairGenerator2 == null) {
+                    try {
+                        keyPairGenerator2 = KeyPairGenerator.getInstance("RSA", "AndroidKeyStore");
+                        iwe.b = keyPairGenerator2;
+                    } catch (Exception e2) {
+                        zf4.g(e2, true);
+                    }
                 }
-                break;
+                keyPairGenerator = keyPairGenerator2;
+                if (keyPairGenerator != null) {
+                    try {
+                        Locale locale = Locale.getDefault();
+                        Locale locale2 = Locale.ENGLISH;
+                        Locale.setDefault(locale2);
+                        Resources resources = a.b.getResources();
+                        Configuration configuration = resources.getConfiguration();
+                        configuration.setLocale(locale2);
+                        resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+                        keyPairGenerator.initialize(new KeyGenParameterSpec.Builder("tmessages_passcode", 3).setDigests("SHA-256", "SHA-512").setEncryptionPaddings("OAEPPadding").setUserAuthenticationRequired(true).build());
+                        keyPairGenerator.generateKeyPair();
+                        Locale.setDefault(locale);
+                        Resources resources2 = a.b.getResources();
+                        Configuration configuration2 = resources2.getConfiguration();
+                        configuration2.setLocale(locale);
+                        resources2.updateConfiguration(configuration2, resources2.getDisplayMetrics());
+                        bm.f3(new ep3(b2, z));
+                        return;
+                    } catch (InvalidAlgorithmParameterException e3) {
+                        zf4.g(e3, true);
+                        return;
+                    } catch (Exception e4) {
+                        if (e4.getClass().getName().equals("android.security.KeyStoreException")) {
+                            return;
+                        }
+                        zf4.g(e4, true);
+                        return;
+                    }
+                }
+                return;
             case 2:
-                ChatActivityEnterView chatActivityEnterView = kp3Var.f.a;
-                chatActivityEnterView.F1 = 0L;
-                chatActivityEnterView.G1 = null;
-                break;
+                ov7.e().k(ov7.S1, Boolean.valueOf(z));
+                return;
             case 3:
-                d dVar = kp3Var.f;
-                String B = kp3Var.B();
-                fm3 fm3Var = new fm3(kp3Var, (byte) 3);
-                ChatActivityEnterView chatActivityEnterView2 = dVar.a;
-                int i = ChatActivityEnterView.W7;
-                chatActivityEnterView2.m1(B, fm3Var);
-                break;
+                Iterator it = we6.n.iterator();
+                while (it.hasNext()) {
+                    qmc qmcVar = (qmc) it.next();
+                    if (qmcVar != null) {
+                        qmcVar.a(Boolean.valueOf(z));
+                    }
+                }
+                return;
             case 4:
-                az1 az1Var2 = kp3Var.f.a.F0;
-                if (az1Var2 != null) {
-                    az1Var2.requestFocus();
-                    break;
-                }
-                break;
-            case 5:
-                if (kp3Var.r == 3 && (np3Var = kp3Var.s) != null) {
-                    np3Var.e();
-                    break;
-                }
-                break;
-            case 6:
-                if (kp3Var.r == 1) {
-                    kp3Var.Q(true);
-                    break;
-                }
-                break;
-            case 7:
-                if (kp3Var.r == 1) {
-                    kp3Var.Q(false);
-                    break;
-                }
-                break;
-            case 8:
-                kp3Var.b(0.0f, 320L, r63.h);
-                am.g3(new ep3(kp3Var, (byte) 11), 360L);
-                break;
-            case 9:
-                if (!kp3Var.s()) {
-                    kp3Var.f.d(null);
-                    kp3Var.b(0.0f, 240L, r63.g);
-                    break;
-                }
-                break;
-            case 10:
-                if (!kp3Var.s() && (np3Var2 = kp3Var.s) != null) {
-                    np3Var2.setShown(false);
-                    break;
-                }
-                break;
+                OpusDred.lambda$loadDocument$9(z);
+                return;
             default:
-                if (!kp3Var.s() && (np3Var3 = kp3Var.s) != null) {
-                    np3Var3.e();
-                    break;
-                }
-                break;
+                ov7.e().k(ov7.s4, Boolean.FALSE, Boolean.valueOf(z));
+                return;
         }
     }
 }

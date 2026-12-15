@@ -13,7 +13,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class bz0 extends Dialog {
     public final mz0 a;
@@ -30,24 +30,24 @@ public final class bz0 extends Dialog {
         nz0 d = mz0Var.d();
         zy0 zy0Var = new zy0(this, getContext());
         this.c = zy0Var;
-        paint.setColor(jwb.x0(null, jwb.a7, false));
+        paint.setColor(vxb.v0(null, vxb.U6, false));
         az0 az0Var = new az0(d);
         this.b = az0Var;
         setContentView(az0Var, new ViewGroup.LayoutParams(-1, -1));
-        az0Var.addView(zy0Var, b1f.e(-1, -2, 80));
+        az0Var.addView(zy0Var, x2f.e(-1, -2, 80));
         az0Var.setClipToPadding(false);
     }
 
     public static void a(mz0 mz0Var) {
         e S = LaunchActivity.S();
         if (S != null) {
-            if (am.R1() || mz0Var.h() || am.v1(S)) {
+            if (bm.R1() || mz0Var.i() || bm.v1(S)) {
                 bz0 bz0Var = new bz0(mz0Var);
                 if (mz0Var.k(bz0Var)) {
                     az0 az0Var = bz0Var.b;
                     View view = (View) az0Var.a;
-                    am.E2(view);
-                    az0Var.addView(view, b1f.e(-1, -1, ru7.D1));
+                    bm.E2(view);
+                    az0Var.addView(view, x2f.e(-1, -1, ov7.D1));
                 }
             }
         }
@@ -70,7 +70,7 @@ public final class bz0 extends Dialog {
             try {
                 super.dismiss();
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
         }
     }
@@ -97,13 +97,13 @@ public final class bz0 extends Dialog {
         attributes.flags &= -3;
         attributes.softInputMode = 16;
         attributes.height = -1;
-        am.m(attributes);
+        bm.m(attributes);
         window.setAttributes(attributes);
         window.setStatusBarColor(0);
         az0 az0Var = this.b;
         az0Var.setFitsSystemWindows(true);
         az0Var.setSystemUiVisibility(1792);
         az0Var.setPadding(0, 0, 0, 0);
-        az0Var.setOnApplyWindowInsetsListener(new st((byte) 1));
+        az0Var.setOnApplyWindowInsetsListener(new tt((byte) 1));
     }
 }

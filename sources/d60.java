@@ -1,15 +1,9 @@
 // default package
 
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d60 {
-    public BiometricPrompt$AuthenticationCallback a;
-    public xhd b;
-    public final uk0 c;
+public abstract class d60 {
+    public abstract void a(int i, CharSequence charSequence);
 
-    public d60(uk0 uk0Var) {
-        this.c = uk0Var;
-    }
+    public abstract void b(qk0 qk0Var);
 }

@@ -1,54 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qsd extends vsd {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ vsd e;
+public final class qsd {
+    public final wpd a;
+    public boolean b;
+    public long c;
+    public long d;
 
-    public qsd(vsd vsdVar, int i, int i2) {
-        this.e = vsdVar;
-        this.c = i;
-        this.d = i2;
+    public qsd(wpd wpdVar) {
+        if (wpdVar != null) {
+            this.a = wpdVar;
+        } else {
+            oad.f("ticker");
+            throw null;
+        }
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        bef.a(i, this.d);
-        return this.e.get(i + this.c);
+    public final void a() {
+        if (this.b) {
+            irb.b("This stopwatch is already running.");
+        } else {
+            this.b = true;
+            this.d = this.a.a();
+        }
     }
 
-    @Override // esd
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // esd
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // esd
-    public final boolean l() {
-        return true;
-    }
-
-    @Override // esd
-    public final Object[] m() {
-        return this.e.m();
-    }
-
-    @Override // vsd, java.util.List
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final vsd subList(int i, int i2) {
-        bef.c(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public final String toString() {
+        String str;
+        long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
+        TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
+        switch (lsd.a[timeUnit.ordinal()]) {
+            case 1:
+                str = "ns";
+                break;
+            case 2:
+                str = "μs";
+                break;
+            case 3:
+                str = "ms";
+                break;
+            case 4:
+                str = "s";
+                break;
+            case 5:
+                str = "min";
+                break;
+            case 6:
+                str = "h";
+                break;
+            case 7:
+                str = "d";
+                break;
+            default:
+                e95.i();
+                return null;
+        }
+        return go4.x(format, " ", str);
     }
 }

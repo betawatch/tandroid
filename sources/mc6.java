@@ -1,70 +1,58 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class mc6 implements v26 {
-    public final v26 a;
-    public final lc6 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mc6 implements jmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc6 b;
+    public final /* synthetic */ String c;
 
-    public mc6(v26 v26Var) {
-        jlb jlbVar = jlb.a;
-        this.a = v26Var;
-        this.b = new lc6(jlb.b, v26Var.d());
+    public /* synthetic */ mc6(sc6 sc6Var, String str, byte b) {
+        this.a = b;
+        this.b = sc6Var;
+        this.c = str;
     }
 
-    @Override // v26
-    public final void b(k40 k40Var, Object obj) {
-        Map map = (Map) obj;
-        map.getClass();
-        map.size();
-        lc6 lc6Var = this.b;
-        k40 a = k40Var.a(lc6Var);
-        Map map2 = (Map) obj;
-        map2.getClass();
-        int i = 0;
-        for (Map.Entry entry : map2.entrySet()) {
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            int i2 = i + 1;
-            a.i(lc6Var, i, jlb.a, key);
-            i += 2;
-            a.i(lc6Var, i2, this.a, value);
+    @Override // jmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        String str = this.c;
+        sc6 sc6Var = this.b;
+        switch (b) {
+            case 0:
+                TL_account.Passkeys passkeys = (TL_account.Passkeys) obj;
+                sc6Var.c();
+                if (passkeys != null) {
+                    sc6Var.v(new PasskeysActivity(passkeys.passkeys), false);
+                    if ("create".equalsIgnoreCase(str)) {
+                        sc6Var.y("addPasskeyRow");
+                        break;
+                    }
+                }
+                break;
+            default:
+                xa5 xa5Var = (xa5) obj;
+                String str2 = (String) obj2;
+                sc6Var.c();
+                if (xa5Var != null) {
+                    e S = LaunchActivity.S();
+                    if (S != null && S.getContext() != null) {
+                        cb5.D(S.getContext(), sc6Var.b, xa5Var, null, S.getResourceProvider(), null, new lc6(sc6Var, str, (byte) 3));
+                        break;
+                    }
+                } else {
+                    if (str2 == null) {
+                        str2 = fi6.M0(2131742462, null);
+                    }
+                    m41.c0(str2);
+                    break;
+                }
+                break;
         }
-        a.l(lc6Var);
-    }
-
-    @Override // v26
-    public final Object c(vtf vtfVar) {
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
-        int size = linkedHashMap.size() << 1;
-        vtf b = vtfVar.b(d());
-        while (true) {
-            int c = b.c(d());
-            if (c == -1) {
-                b.o(d());
-                return linkedHashMap;
-            }
-            int i = c + size;
-            LinkedHashMap linkedHashMap2 = linkedHashMap;
-            jlb jlbVar = jlb.a;
-            lc6 lc6Var = this.b;
-            Object k = b.k(lc6Var, i, jlbVar, null);
-            int c2 = b.c(lc6Var);
-            if (c2 == i + 1) {
-                boolean containsKey = linkedHashMap2.containsKey(k);
-                v26 v26Var = this.a;
-                linkedHashMap2.put(k, (!containsKey || (v26Var.d().e() instanceof hu8)) ? b.k(lc6Var, c2, v26Var, null) : b.k(lc6Var, c2, v26Var, rq6.a(linkedHashMap2, k)));
-            } else {
-                sma.i(j10.h(i, c2, "Value must follow key in a map, index for key: ", ", returned index for value: "));
-            }
-        }
-    }
-
-    @Override // v26
-    public final gga d() {
-        return this.b;
     }
 }

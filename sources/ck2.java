@@ -1,221 +1,62 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Animatable;
-import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ck2 extends Drawable implements Animatable {
-    public static final LinearInterpolator h = new LinearInterpolator();
-    public static final eb4 n = new eb4((byte) 1);
-    public static final int[] r = {-16777216};
-    public final ak2 a;
-    public float b;
-    public final Resources c;
-    public final ValueAnimator d;
-    public float e;
-    public boolean f;
+public final class ck2 implements u7a {
+    public final int a;
+    public final int[] b;
+    public final long[] c;
+    public final long[] d;
+    public final long[] e;
+    public final long f;
 
-    public ck2(Context context) {
-        context.getClass();
-        this.c = context.getResources();
-        ak2 ak2Var = new ak2();
-        this.a = ak2Var;
-        ak2Var.i = r;
-        ak2Var.a(0);
-        ak2Var.h = 2.5f;
-        ak2Var.b.setStrokeWidth(2.5f);
-        invalidateSelf();
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-        ofFloat.addUpdateListener(new yj2(this, ak2Var, (byte) 0));
-        ofFloat.setRepeatCount(-1);
-        ofFloat.setRepeatMode(1);
-        ofFloat.setInterpolator(h);
-        ofFloat.addListener(new zj2(this, ak2Var));
-        this.d = ofFloat;
-    }
-
-    public static void b(float f, ak2 ak2Var) {
-        if (f <= 0.75f) {
-            ak2Var.u = ak2Var.i[ak2Var.j];
-            return;
-        }
-        float f2 = (f - 0.75f) / 0.25f;
-        int[] iArr = ak2Var.i;
-        int i = ak2Var.j;
-        int i2 = iArr[i];
-        int i3 = iArr[(i + 1) % iArr.length];
-        ak2Var.u = ((((i2 >> 24) & ru7.d4) + ((int) ((((i3 >> 24) & ru7.d4) - r1) * f2))) << 24) | ((((i2 >> 16) & ru7.d4) + ((int) ((((i3 >> 16) & ru7.d4) - r3) * f2))) << 16) | ((((i2 >> 8) & ru7.d4) + ((int) ((((i3 >> 8) & ru7.d4) - r4) * f2))) << 8) | ((i2 & ru7.d4) + ((int) (f2 * ((i3 & ru7.d4) - r2))));
-    }
-
-    public final void a(float f, ak2 ak2Var, boolean z) {
-        float f2;
-        if (this.f) {
-            b(f, ak2Var);
-            float floor = (float) (Math.floor(ak2Var.m / 0.8f) + 1.0d);
-            float f3 = ak2Var.k;
-            float f4 = ak2Var.l;
-            ak2Var.e = (((f4 - 0.01f) - f3) * f) + f3;
-            ak2Var.f = f4;
-            float f5 = ak2Var.m;
-            ak2Var.g = ah4.A(floor, f5, f, f5);
-            return;
-        }
-        if (f != 1.0f || z) {
-            float f6 = ak2Var.m;
-            float f7 = ak2Var.k;
-            eb4 eb4Var = n;
-            if (f < 0.5f) {
-                f2 = (eb4Var.getInterpolation(f / 0.5f) * 0.79f) + 0.01f + f7;
-            } else {
-                float f8 = f7 + 0.79f;
-                f7 = f8 - (((1.0f - eb4Var.getInterpolation((f - 0.5f) / 0.5f)) * 0.79f) + 0.01f);
-                f2 = f8;
-            }
-            float f9 = (0.20999998f * f) + f6;
-            float f10 = (f + this.e) * 216.0f;
-            ak2Var.e = f7;
-            ak2Var.f = f2;
-            ak2Var.g = f9;
-            this.b = f10;
+    public ck2(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
+        this.b = iArr;
+        this.c = jArr;
+        this.d = jArr2;
+        this.e = jArr3;
+        int length = iArr.length;
+        this.a = length;
+        if (length <= 0) {
+            this.f = 0L;
+        } else {
+            int i = length - 1;
+            this.f = jArr2[i] + jArr3[i];
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        canvas.save();
-        canvas.rotate(this.b, bounds.exactCenterX(), bounds.exactCenterY());
-        ak2 ak2Var = this.a;
-        Paint paint = ak2Var.b;
-        RectF rectF = ak2Var.a;
-        float f = ak2Var.q;
-        float f2 = (ak2Var.h / 2.0f) + f;
-        if (f <= 0.0f) {
-            f2 = (Math.min(bounds.width(), bounds.height()) / 2.0f) - Math.max((ak2Var.r * ak2Var.p) / 2.0f, ak2Var.h / 2.0f);
+    @Override // u7a
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // u7a
+    public final boolean e() {
+        return false;
+    }
+
+    @Override // u7a
+    public final t7a f(long j) {
+        long[] jArr = this.e;
+        int f = gmc.f(jArr, j, true);
+        long j2 = jArr[f];
+        long[] jArr2 = this.c;
+        w7a w7aVar = new w7a(j2, jArr2[f]);
+        if (j2 >= j || f == this.a - 1) {
+            return new t7a(w7aVar, w7aVar);
         }
-        rectF.set(bounds.centerX() - f2, bounds.centerY() - f2, bounds.centerX() + f2, bounds.centerY() + f2);
-        float f3 = ak2Var.e;
-        float f4 = ak2Var.g;
-        float f5 = (f3 + f4) * 360.0f;
-        float f6 = ((ak2Var.f + f4) * 360.0f) - f5;
-        paint.setColor(ak2Var.u);
-        paint.setAlpha(ak2Var.t);
-        float f7 = ak2Var.h / 2.0f;
-        rectF.inset(f7, f7);
-        canvas.drawCircle(rectF.centerX(), rectF.centerY(), rectF.width() / 2.0f, ak2Var.d);
-        float f8 = -f7;
-        rectF.inset(f8, f8);
-        canvas.drawArc(rectF, f5, f6, false, paint);
-        Paint paint2 = ak2Var.c;
-        if (ak2Var.n) {
-            Path path = ak2Var.o;
-            if (path == null) {
-                Path path2 = new Path();
-                ak2Var.o = path2;
-                path2.setFillType(Path.FillType.EVEN_ODD);
-            } else {
-                path.reset();
-            }
-            float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
-            float f9 = (ak2Var.r * ak2Var.p) / 2.0f;
-            ak2Var.o.moveTo(0.0f, 0.0f);
-            ak2Var.o.lineTo(ak2Var.r * ak2Var.p, 0.0f);
-            Path path3 = ak2Var.o;
-            float f10 = ak2Var.r;
-            float f11 = ak2Var.p;
-            path3.lineTo((f10 * f11) / 2.0f, ak2Var.s * f11);
-            ak2Var.o.offset((rectF.centerX() + min) - f9, (ak2Var.h / 2.0f) + rectF.centerY());
-            ak2Var.o.close();
-            paint2.setColor(ak2Var.u);
-            paint2.setAlpha(ak2Var.t);
-            canvas.save();
-            canvas.rotate(f5 + f6, rectF.centerX(), rectF.centerY());
-            canvas.drawPath(ak2Var.o, paint2);
-            canvas.restore();
-        }
-        canvas.restore();
+        int i = f + 1;
+        return new t7a(w7aVar, new w7a(jArr[i], jArr2[i]));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.a.t;
+    @Override // u7a
+    public final long h() {
+        return this.f;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Animatable
-    public final boolean isRunning() {
-        return this.d.isRunning();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.t = i;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.b.setColorFilter(colorFilter);
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Animatable
-    public final void start() {
-        ValueAnimator valueAnimator = this.d;
-        valueAnimator.cancel();
-        ak2 ak2Var = this.a;
-        float f = ak2Var.e;
-        ak2Var.k = f;
-        float f2 = ak2Var.f;
-        ak2Var.l = f2;
-        ak2Var.m = ak2Var.g;
-        if (f2 != f) {
-            this.f = true;
-            valueAnimator.setDuration(666L);
-            valueAnimator.start();
-            return;
-        }
-        ak2Var.a(0);
-        ak2Var.k = 0.0f;
-        ak2Var.l = 0.0f;
-        ak2Var.m = 0.0f;
-        ak2Var.e = 0.0f;
-        ak2Var.f = 0.0f;
-        ak2Var.g = 0.0f;
-        valueAnimator.setDuration(1332L);
-        valueAnimator.start();
-    }
-
-    @Override // android.graphics.drawable.Animatable
-    public final void stop() {
-        this.d.cancel();
-        this.b = 0.0f;
-        ak2 ak2Var = this.a;
-        if (ak2Var.n) {
-            ak2Var.n = false;
-        }
-        ak2Var.a(0);
-        ak2Var.k = 0.0f;
-        ak2Var.l = 0.0f;
-        ak2Var.m = 0.0f;
-        ak2Var.e = 0.0f;
-        ak2Var.f = 0.0f;
-        ak2Var.g = 0.0f;
-        invalidateSelf();
+    public final String toString() {
+        return "ChunkIndex(length=" + this.a + ", sizes=" + Arrays.toString(this.b) + ", offsets=" + Arrays.toString(this.c) + ", timeUs=" + Arrays.toString(this.e) + ", durationsUs=" + Arrays.toString(this.d) + ")";
     }
 }

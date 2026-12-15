@@ -1,37 +1,35 @@
 // default package
 
-import java.util.Arrays;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class cm7 extends jr5 {
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int[] e;
-    public final int[] f;
-
-    public cm7(int i, int i2, int i3, int[] iArr, int[] iArr2) {
-        super("MLLT");
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-        this.e = iArr;
-        this.f = iArr2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class cm7 extends JSONObject {
+    public cm7(p pVar, byte b) {
+        switch (b) {
+            case 4:
+                put(TeXSymbolParser.TYPE_ATTR, "PAYMENT_GATEWAY");
+                Object obj = pVar.N0;
+                if (obj == null) {
+                    cm7 cm7Var = new cm7();
+                    cm7Var.put("gateway", "stripe");
+                    cm7Var.put("stripe:publishableKey", pVar.k0);
+                    cm7Var.put("stripe:version", "3.5.0");
+                    put("parameters", cm7Var);
+                    break;
+                } else {
+                    put("parameters", obj);
+                    break;
+                }
+            default:
+                put(TeXSymbolParser.TYPE_ATTR, "DIRECT");
+                cm7 cm7Var2 = new cm7();
+                cm7Var2.put("protocolVersion", "ECv2");
+                cm7Var2.put("publicKey", pVar.L0);
+                put("parameters", cm7Var2);
+                break;
         }
-        if (obj == null || cm7.class != obj.getClass()) {
-            return false;
-        }
-        cm7 cm7Var = (cm7) obj;
-        return this.b == cm7Var.b && this.c == cm7Var.c && this.d == cm7Var.d && Arrays.equals(this.e, cm7Var.e) && Arrays.equals(this.f, cm7Var.f);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(this.f) + ((Arrays.hashCode(this.e) + ((((((527 + this.b) * 31) + this.c) * 31) + this.d) * 31)) * 31);
     }
 }

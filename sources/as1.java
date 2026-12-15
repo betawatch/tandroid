@@ -1,58 +1,82 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.content.SharedPreferences;
+import android.os.Bundle;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class as1 extends aa2 {
-    public final /* synthetic */ hw1 B0;
+public final class as1 implements re2 {
+    public final /* synthetic */ gw1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public as1(hw1 hw1Var, Context context, hw1 hw1Var2, boolean z, ewb ewbVar) {
-        super(context, hw1Var2, z, ewbVar);
-        this.B0 = hw1Var;
+    public as1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
-    @Override // aa2
-    public final boolean a() {
-        boolean z;
-        hw1 hw1Var = this.B0;
-        if (hw1Var.sb || hw1Var.isInPreviewMode()) {
-            return false;
-        }
-        z = ((e) hw1Var).inBubbleMode;
-        if (z || hw1Var.k0 == null || hw1Var.H3) {
-            return false;
-        }
-        return (!hw1Var.k8() || hw1Var.x4) && !rjc.B(hw1Var.f);
+    @Override // re2
+    public final void dismiss() {
+        this.a.j0.U(null, null);
     }
 
-    @Override // aa2
-    public final boolean d() {
-        hw1 hw1Var = this.B0;
-        TLRPC.User user = hw1Var.f;
-        if (user != null && user.linked_community_id != 0) {
-            hw1Var.showDialog(new wq2(hw1Var, hw1Var.f.linked_community_id, null, null));
-            return true;
-        }
-        TLRPC.Chat chat = hw1Var.e;
-        if (chat == null || chat.linked_community_id == 0) {
-            return false;
-        }
-        hw1Var.showDialog(new wq2(hw1Var, hw1Var.e.linked_community_id, null, null));
-        return true;
+    @Override // re2
+    public final void k() {
+        gw1 gw1Var = this.a;
+        gw1Var.Gc(true);
+        m41.A(gw1Var, gw1Var.getMessagesController().p2(gw1Var.l6, gw1Var.c(), null), gw1Var.Ga).j();
     }
 
-    @Override // aa2
-    public final void f() {
-        hw1 hw1Var = this.B0;
-        hw1Var.Ca(hw1Var.j8() ? "" : null);
+    @Override // re2
+    public final void l() {
+        gw1 gw1Var = this.a;
+        if (gw1Var.l6 == 0 || gw1Var.g4 == 3) {
+            return;
+        }
+        if (gw1Var.f != null) {
+            gw1Var.getMessagesController().j4(gw1Var.f, true, false);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("dialog_id", gw1Var.l6);
+        if (gw1Var.c() != 0) {
+            bundle.putLong("topic_id", gw1Var.c());
+        }
+        gw1Var.presentFragment(new b49(bundle, gw1Var.Ga));
     }
 
-    @Override // aa2
-    public final boolean o() {
-        return this.B0.g4 == 3;
+    @Override // re2
+    public final void p() {
+        int i;
+        gw1 gw1Var = this.a;
+        i = ((e) gw1Var).currentAccount;
+        SharedPreferences sharedPreferences = ij7.s1(i).Z3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + mx7.p(gw1Var.l6, gw1Var.c(), false), true);
+        boolean z2 = !z;
+        sharedPreferences.edit().putBoolean("sound_enabled_" + mx7.p(gw1Var.l6, gw1Var.c(), false), z2).apply();
+        if (m41.a(gw1Var)) {
+            m41.S(z ? 1 : 0, gw1Var.getResourceProvider(), gw1Var).j();
+        }
+        gw1Var.zd(false);
+    }
+
+    @Override // re2
+    public final void t(int i) {
+        gw1 gw1Var = this.a;
+        if (i != 0) {
+            gw1Var.getNotificationsController().H(gw1Var.l6, i, gw1Var.c());
+            if (m41.a(gw1Var)) {
+                m41.z(gw1Var, 5, i, gw1Var.getResourceProvider()).j();
+                return;
+            }
+            return;
+        }
+        if (gw1Var.getMessagesController().p2(gw1Var.l6, gw1Var.c(), null)) {
+            gw1Var.Gc(true);
+        }
+        if (m41.a(gw1Var)) {
+            m41.z(gw1Var, 4, i, gw1Var.getResourceProvider()).j();
+        }
+    }
+
+    @Override // re2
+    public final void j() {
     }
 }

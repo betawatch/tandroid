@@ -1,43 +1,34 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Rect;
+import android.os.Build;
+import android.util.Log;
+import android.view.View;
+import java.lang.reflect.Method;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ftc extends r16 {
-    public final /* synthetic */ TLRPC.User i1;
-    public final /* synthetic */ TLRPC.Chat j1;
-    public final /* synthetic */ String k1;
-    public final /* synthetic */ TLRPC.InputPeer l1;
-    public final /* synthetic */ boolean m1;
-    public final /* synthetic */ boolean n1;
-    public final /* synthetic */ boolean o1;
-    public final /* synthetic */ Activity p1;
-    public final /* synthetic */ e q1;
-    public final /* synthetic */ k5 r1;
-    public final /* synthetic */ boolean s1;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class ftc {
+    public static final Method a;
+    public static final boolean b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ftc(Context context, TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, String str, TLRPC.InputPeer inputPeer, boolean z, boolean z2, boolean z3, Activity activity, e eVar, k5 k5Var, boolean z4) {
-        super(context, chat);
-        this.i1 = user;
-        this.j1 = chat2;
-        this.k1 = str;
-        this.l1 = inputPeer;
-        this.m1 = z;
-        this.n1 = z2;
-        this.o1 = z3;
-        this.p1 = activity;
-        this.q1 = eVar;
-        this.r1 = k5Var;
-        this.s1 = z4;
+    static {
+        b = Build.VERSION.SDK_INT >= 27;
+        try {
+            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
+            a = declaredMethod;
+            if (declaredMethod.isAccessible()) {
+                return;
+            }
+            declaredMethod.setAccessible(true);
+        } catch (NoSuchMethodException unused) {
+            Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+        }
     }
 
-    @Override // r16
-    public final void y0() {
-        gtc.b(this.i1, this.j1, this.k1, this.l1, false, this.m1, this.n1, this.o1, this.p1, this.q1, this.r1, false, true, this.s1);
+    public static boolean a(View view) {
+        WeakHashMap weakHashMap = jrc.a;
+        return view.getLayoutDirection() == 1;
     }
 }

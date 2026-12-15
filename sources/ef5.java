@@ -1,62 +1,38 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class ef5 extends FrameLayout {
-    public int a;
-    public fh5 b;
-    public yf5 c;
-    public ue2 d;
-    public boolean e;
-    public final boolean f;
+public final /* synthetic */ class ef5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ff5 b;
 
-    public ef5(Context context, boolean z) {
-        super(context);
-        this.f = z;
+    public /* synthetic */ ef5(ff5 ff5Var, byte b) {
+        this.a = b;
+        this.b = ff5Var;
     }
 
-    public float getItemHeight() {
-        return this.b != null ? r0.F() : getMeasuredHeight();
-    }
-
-    public ue2 getParticipant() {
-        return this.d;
-    }
-
-    public yf5 getRenderer() {
-        return this.c;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.e = true;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.e = false;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        if (this.f) {
-            ((View) getParent()).getMeasuredWidth();
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
-        } else {
-            float f = xe5.q5 ? 3.0f : 2.0f;
-            float M = (am.q.x - (am.M(14.0f) << 1)) + (xe5.q5 ? -am.M(90.0f) : 0);
-            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((xe5.r5 ? M / 2.0f : M / f) + am.M(4.0f)), TLObject.FLAG_30));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ff5 ff5Var = this.b;
+        switch (b) {
+            case 0:
+                wb wbVar = ff5Var.b;
+                if (wbVar != null) {
+                    wbVar.setVisibility(0);
+                }
+                bm.g3(new ef5(ff5Var, (byte) 2), 16L);
+                break;
+            case 1:
+                wb wbVar2 = ff5Var.b;
+                if (wbVar2 != null) {
+                    wbVar2.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                ff5Var.b();
+                break;
         }
-    }
-
-    public void setRenderer(yf5 yf5Var) {
-        this.c = yf5Var;
     }
 }

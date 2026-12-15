@@ -1,32 +1,56 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eg2 implements yyb {
+public final /* synthetic */ class eg2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ fg2 b;
+    public final /* synthetic */ vg2 b;
 
-    public /* synthetic */ eg2(fg2 fg2Var, byte b) {
+    public /* synthetic */ eg2(vg2 vg2Var, byte b) {
         this.a = b;
-        this.b = fg2Var;
+        this.b = vg2Var;
     }
 
-    @Override // yyb
-    public final void a(TLRPC.WallPaper wallPaper) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        fg2 fg2Var = this.b;
+        vg2 vg2Var = this.b;
         switch (b) {
             case 0:
-                mg2 mg2Var = fg2Var.a;
-                mg2Var.N1.d();
-                mg2Var.dismiss();
+                vg2Var.m1.f();
+                break;
+            case 1:
+                vg2Var.z0(true);
+                break;
+            case 2:
+                gw1 gw1Var = vg2Var.q1;
+                e f0 = pbb.f0(gw1Var.getMessagesController().M0(Long.valueOf(-gw1Var.a())), true);
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                f0.setResourceProvider(gw1Var.getResourceProvider());
+                kh0Var.c = new vc((byte) 23);
+                kh0Var.d = new eg2(vg2Var, (byte) 3);
+                kh0Var.b = new eg2(vg2Var, (byte) 4);
+                kh0Var.e = true;
+                vg2Var.M1 = f0;
+                gw1Var.showAsSheet(f0, kh0Var);
+                break;
+            case 3:
+                vg2Var.D0();
+                break;
+            case 4:
+                vg2Var.M1 = null;
+                break;
+            case 5:
+                vg2Var.D0();
+                break;
+            case 6:
+                vg2Var.M1 = null;
                 break;
             default:
-                mg2 mg2Var2 = fg2Var.a;
-                mg2Var2.N1.d();
-                mg2Var2.dismiss();
+                vg2Var.J1.c(vg2Var.v1);
                 break;
         }
     }

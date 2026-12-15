@@ -1,593 +1,152 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.Base64;
-import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.b;
-import org.telegram.ui.Wallet.c;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class g75 implements Runnable {
-    public final /* synthetic */ xkc E;
-    public final /* synthetic */ ka5 F;
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ xkc d;
-    public final /* synthetic */ TL_wallet.nftItem e;
-    public final /* synthetic */ String f;
-    public final /* synthetic */ String h;
-    public final /* synthetic */ byte[] n;
-    public final /* synthetic */ long r;
-    public final /* synthetic */ e85 s;
-    public final /* synthetic */ ka5 w;
-    public final /* synthetic */ TLRPC.User x;
-    public final /* synthetic */ String y;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class g75 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = ov7.d4;
 
-    public /* synthetic */ g75(c cVar, String str, xkc xkcVar, TL_wallet.nftItem nftitem, String str2, String str3, byte[] bArr, long j, e85 e85Var, ka5 ka5Var, TLRPC.User user, String str4, xkc xkcVar2, ka5 ka5Var2, byte b) {
-        this.a = b;
-        this.b = cVar;
-        this.c = str;
-        this.d = xkcVar;
-        this.e = nftitem;
-        this.f = str2;
-        this.h = str3;
-        this.n = bArr;
-        this.r = j;
-        this.s = e85Var;
-        this.w = ka5Var;
-        this.x = user;
-        this.y = str4;
-        this.E = xkcVar2;
-        this.F = ka5Var2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public g75(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 == 1) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        } else if (i2 == 2) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+        } else if (i2 == 4) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+        } else if (i2 == 8) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+        }
+        b(0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                c cVar = this.b;
-                String str = this.c;
-                xkc xkcVar = this.d;
-                g75 g75Var = new g75(cVar, str, xkcVar, this.e, this.f, this.h, this.n, this.r, this.s, this.w, this.x, this.y, this.E, this.F, (byte) 1);
-                if (cVar.V() && !cVar.U()) {
-                    c.S("send " + str + ": asking passcode");
-                    e S = LaunchActivity.S();
-                    if (S != null) {
-                        kh0 kh0Var = new kh0();
-                        kh0Var.a = true;
-                        boolean[] zArr = {false};
-                        v75 v75Var = new v75(zArr, xkcVar);
-                        v75Var.W = new ci4(zArr, g75Var, (byte) 21);
-                        S.showAsSheet(v75Var, kh0Var);
-                        break;
-                    } else {
-                        xkcVar.a("PASSCODE_FAILED");
-                        break;
-                    }
-                } else {
-                    g75Var.run();
-                    break;
-                }
-                break;
-            default:
-                StringBuilder sb = new StringBuilder("send ");
-                final String str2 = this.c;
-                sb.append(str2);
-                sb.append(": ready, get secret phrase");
-                c.S(sb.toString());
-                final c cVar2 = this.b;
-                final xkc xkcVar2 = this.d;
-                final TL_wallet.nftItem nftitem = this.e;
-                final String str3 = this.f;
-                final String str4 = this.h;
-                final byte[] bArr = this.n;
-                final long j = this.r;
-                final e85 e85Var = this.s;
-                final ka5 ka5Var = this.w;
-                final TLRPC.User user = this.x;
-                final String str5 = this.y;
-                final xkc xkcVar3 = this.E;
-                final ka5 ka5Var2 = this.F;
-                cVar2.F(false, true, true, new qkc() { // from class: i75
-                    /* JADX WARN: Removed duplicated region for block: B:103:0x0305  */
-                    /* JADX WARN: Removed duplicated region for block: B:46:0x013a  */
-                    /* JADX WARN: Removed duplicated region for block: B:69:0x0218  */
-                    /* JADX WARN: Removed duplicated region for block: B:72:0x0236  */
-                    /* JADX WARN: Removed duplicated region for block: B:77:0x0303  */
-                    /* JADX WARN: Removed duplicated region for block: B:80:0x0311  */
-                    /* JADX WARN: Removed duplicated region for block: B:83:0x031c  */
-                    /* JADX WARN: Removed duplicated region for block: B:87:0x032a  */
-                    /* JADX WARN: Removed duplicated region for block: B:90:0x034c  */
-                    /* JADX WARN: Removed duplicated region for block: B:96:0x037a  */
-                    @Override // qkc
-                    /*
-                        Code decompiled incorrectly, please refer to instructions dump.
-                    */
-                    public final void a(Object obj, Object obj2) {
-                        TL_wallet.nftItem nftitem2;
-                        b bVar;
-                        TL_wallet.nftItem nftitem3;
-                        b bVar2;
-                        e85 e85Var2;
-                        ca7 ca7Var;
-                        xkc xkcVar4;
-                        TL_update.TL_updateWalletGaslessInfo tL_updateWalletGaslessInfo;
-                        String str6;
-                        TL_update.TL_updateWalletGaslessInfo tL_updateWalletGaslessInfo2;
-                        byte[] bArr2;
-                        String textCommentFromBody;
-                        int i;
-                        String str7;
-                        long j2;
-                        g85 g85Var = (g85) obj;
-                        String str8 = (String) obj2;
-                        c cVar3 = c.this;
-                        int i2 = cVar3.a;
-                        xkc xkcVar5 = xkcVar2;
-                        if (str8 != null) {
-                            xkcVar5.a(str8);
-                            return;
-                        }
-                        if (g85Var == null) {
-                            xkcVar5.a("NULL_ERROR");
-                            return;
-                        }
-                        if (cVar3.b == null) {
-                            xkcVar5.a("NULL_ENGINE");
-                            return;
-                        }
-                        TL_wallet.nftItem nftitem4 = nftitem;
-                        if (nftitem4 != null) {
-                            if (!c.b(str3, cVar3.y())) {
-                                xkcVar5.a("WALLET_CHANGED");
-                                return;
-                            }
-                        }
-                        b H = cVar3.H();
-                        TL_wallet.walletTransaction wallettransaction = new TL_wallet.walletTransaction();
-                        wallettransaction.incoming = false;
-                        wallettransaction.pending = true;
-                        String str9 = str4;
-                        wallettransaction.comment = str9;
-                        wallettransaction.comment_encrypted = false;
-                        byte[] bArr3 = bArr;
-                        wallettransaction.comment_encrypted_preparing = (nftitem4 != null || bArr3 == null || TextUtils.isEmpty(str9)) ? false : true;
-                        wallettransaction.date = ConnectionsManager.getInstance(i2).getCurrentTime();
-                        long j3 = j;
-                        wallettransaction.amount = j3;
-                        wallettransaction.nft = nftitem4;
-                        e85 e85Var3 = e85Var;
-                        String str10 = str2;
-                        ka5 ka5Var3 = ka5Var;
-                        TLRPC.User user2 = user;
-                        if (e85Var3 != null) {
-                            if (e85Var3.h != null) {
-                                TL_wallet.walletTransactionPeerOnchainGift wallettransactionpeeronchaingift = new TL_wallet.walletTransactionPeerOnchainGift();
-                                TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = e85Var3.h;
-                                wallettransactionpeeronchaingift.action = walletOnchainGiftAction;
-                                wallettransactionpeeronchaingift.address = r08.a(walletOnchainGiftAction);
-                                wallettransaction.peer = wallettransactionpeeronchaingift;
-                                wallettransaction.nft = cVar3.f0(e85Var3.i);
-                                TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction2 = wallettransactionpeeronchaingift.action;
-                                if ((walletOnchainGiftAction2 instanceof TL_wallet.walletOnchainGiftActionOfferAccept) || (walletOnchainGiftAction2 instanceof TL_wallet.walletOnchainGiftActionOfferCancel)) {
-                                    nftitem2 = nftitem4;
-                                    bVar = H;
-                                    j2 = 0;
-                                } else {
-                                    nftitem2 = nftitem4;
-                                    bVar = H;
-                                    j2 = -Math.abs(j3);
-                                }
-                                wallettransaction.amount = j2;
-                            } else {
-                                nftitem2 = nftitem4;
-                                bVar = H;
-                                if (e85Var3.k != null) {
-                                    TL_wallet.walletTransactionPeerStaking wallettransactionpeerstaking = new TL_wallet.walletTransactionPeerStaking();
-                                    wallettransactionpeerstaking.action = e85Var3.k;
-                                    wallettransactionpeerstaking.address = str10;
-                                    wallettransaction.peer = wallettransactionpeerstaking;
-                                    wallettransaction.amount = e85Var3.l;
-                                }
-                            }
-                            TL_wallet.nftItem nftitem5 = nftitem2;
-                            b bVar3 = bVar;
-                            lp1 lp1Var = new lp1(cVar3, wallettransaction, nftitem5, bVar3, (byte) 24);
-                            long nextLong = Utilities.b.nextLong();
-                            wallettransaction.random_id = nextLong;
-                            if (e85Var3 != null && e85Var3.j && e85Var3.i != null && (bArr2 = e85Var3.c) != null) {
-                                textCommentFromBody = WalletEngine2.textCommentFromBody(Base64.encodeToString(bArr2, 2));
-                                if (!TextUtils.isEmpty(textCommentFromBody)) {
-                                    cVar3.R();
-                                    if (!cVar3.S.containsKey(textCommentFromBody)) {
-                                        cVar3.R.add(textCommentFromBody);
-                                    }
-                                    cVar3.S.put(textCommentFromBody, e85Var3.i);
-                                    while (cVar3.R.size() > 50) {
-                                        cVar3.S.remove(cVar3.R.remove(0));
-                                    }
-                                    try {
-                                        JSONArray jSONArray = new JSONArray();
-                                        ArrayList arrayList = cVar3.R;
-                                        int size = arrayList.size();
-                                        nftitem3 = nftitem5;
-                                        int i3 = 0;
-                                        while (i3 < size) {
-                                            try {
-                                                Object obj3 = arrayList.get(i3);
-                                                i = i3 + 1;
-                                                str7 = (String) obj3;
-                                                bVar2 = bVar3;
-                                            } catch (Exception e) {
-                                                e = e;
-                                                bVar2 = bVar3;
-                                                e85Var2 = e85Var3;
-                                                c.n("failed to save top-ups", e);
-                                                cVar3.p.add(0, wallettransaction);
-                                                if (nftitem3 != null) {
-                                                }
-                                                bVar2.l();
-                                                bVar2.j();
-                                                cVar3.d0();
-                                                ifa B = ifa.B(i2);
-                                                if (user2 == null) {
-                                                }
-                                                ca7Var = null;
-                                                wallettransaction.localMessageId = ca7Var != null ? 0 : ca7Var.f1();
-                                                xkcVar4 = xkcVar3;
-                                                if (xkcVar4 != null) {
-                                                }
-                                                xkcVar5.a(null);
-                                                tL_updateWalletGaslessInfo = cVar3.f;
-                                                if (tL_updateWalletGaslessInfo != null) {
-                                                }
-                                                str6 = null;
-                                                c.S("prepare sending");
-                                                TL_wallet.nftItem nftitem6 = nftitem3;
-                                                final byte b = 1;
-                                                final n75 n75Var = new n75(cVar3, lp1Var, B, ca7Var, wallettransaction, str10, bVar2, nextLong, user2, e85Var2);
-                                                WalletEngine2 walletEngine2 = cVar3.b;
-                                                if (ka5Var3 == null) {
-                                                }
-                                            }
-                                            try {
-                                                TL_stars.StarGift starGift = (TL_stars.StarGift) cVar3.S.get(str7);
-                                                ArrayList arrayList2 = arrayList;
-                                                e85Var2 = e85Var3;
-                                                try {
-                                                    SerializedData serializedData = new SerializedData(starGift.getObjectSize());
-                                                    starGift.serializeToStream(serializedData);
-                                                    jSONArray.put(new JSONObject().put("comment", str7).put("gift", Base64.encodeToString(serializedData.toByteArray(), 2)));
-                                                    serializedData.cleanup();
-                                                    bVar3 = bVar2;
-                                                    i3 = i;
-                                                    arrayList = arrayList2;
-                                                    e85Var3 = e85Var2;
-                                                } catch (Exception e2) {
-                                                    e = e2;
-                                                    c.n("failed to save top-ups", e);
-                                                    cVar3.p.add(0, wallettransaction);
-                                                    if (nftitem3 != null) {
-                                                    }
-                                                    bVar2.l();
-                                                    bVar2.j();
-                                                    cVar3.d0();
-                                                    ifa B2 = ifa.B(i2);
-                                                    if (user2 == null) {
-                                                    }
-                                                    ca7Var = null;
-                                                    wallettransaction.localMessageId = ca7Var != null ? 0 : ca7Var.f1();
-                                                    xkcVar4 = xkcVar3;
-                                                    if (xkcVar4 != null) {
-                                                    }
-                                                    xkcVar5.a(null);
-                                                    tL_updateWalletGaslessInfo = cVar3.f;
-                                                    if (tL_updateWalletGaslessInfo != null) {
-                                                    }
-                                                    str6 = null;
-                                                    c.S("prepare sending");
-                                                    TL_wallet.nftItem nftitem62 = nftitem3;
-                                                    final byte b2 = 1;
-                                                    final n75 n75Var2 = new n75(cVar3, lp1Var, B2, ca7Var, wallettransaction, str10, bVar2, nextLong, user2, e85Var2);
-                                                    WalletEngine2 walletEngine22 = cVar3.b;
-                                                    if (ka5Var3 == null) {
-                                                    }
-                                                }
-                                            } catch (Exception e3) {
-                                                e = e3;
-                                                e85Var2 = e85Var3;
-                                                c.n("failed to save top-ups", e);
-                                                cVar3.p.add(0, wallettransaction);
-                                                if (nftitem3 != null) {
-                                                }
-                                                bVar2.l();
-                                                bVar2.j();
-                                                cVar3.d0();
-                                                ifa B22 = ifa.B(i2);
-                                                if (user2 == null) {
-                                                }
-                                                ca7Var = null;
-                                                wallettransaction.localMessageId = ca7Var != null ? 0 : ca7Var.f1();
-                                                xkcVar4 = xkcVar3;
-                                                if (xkcVar4 != null) {
-                                                }
-                                                xkcVar5.a(null);
-                                                tL_updateWalletGaslessInfo = cVar3.f;
-                                                if (tL_updateWalletGaslessInfo != null) {
-                                                }
-                                                str6 = null;
-                                                c.S("prepare sending");
-                                                TL_wallet.nftItem nftitem622 = nftitem3;
-                                                final byte b22 = 1;
-                                                final n75 n75Var22 = new n75(cVar3, lp1Var, B22, ca7Var, wallettransaction, str10, bVar2, nextLong, user2, e85Var2);
-                                                WalletEngine2 walletEngine222 = cVar3.b;
-                                                if (ka5Var3 == null) {
-                                                }
-                                            }
-                                        }
-                                        bVar2 = bVar3;
-                                        e85Var2 = e85Var3;
-                                        c.C().getSharedPreferences("gram_wallet_topups" + i2, 0).edit().putString("list", jSONArray.toString()).apply();
-                                    } catch (Exception e4) {
-                                        e = e4;
-                                        nftitem3 = nftitem5;
-                                    }
-                                    cVar3.p.add(0, wallettransaction);
-                                    if (nftitem3 != null) {
-                                        b85 B3 = cVar3.B();
-                                        B3.c.add(wallettransaction);
-                                        B3.j();
-                                        B3.g();
-                                    }
-                                    bVar2.l();
-                                    bVar2.j();
-                                    cVar3.d0();
-                                    ifa B222 = ifa.B(i2);
-                                    if (user2 == null && user2.id != djc.h(i2).e() && nftitem3 == null) {
-                                        String str11 = wallettransaction.comment;
-                                        boolean z = wallettransaction.comment_encrypted;
-                                        boolean z2 = wallettransaction.comment_encrypted_preparing;
-                                        TLRPC.TL_messageService tL_messageService = new TLRPC.TL_messageService();
-                                        int i4 = B222.getUserConfig().i();
-                                        tL_messageService.id = i4;
-                                        tL_messageService.local_id = i4;
-                                        tL_messageService.random_id = nextLong;
-                                        tL_messageService.dialog_id = user2.id;
-                                        tL_messageService.out = true;
-                                        tL_messageService.unread = true;
-                                        TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                                        tL_messageService.from_id = tL_peerUser;
-                                        tL_peerUser.user_id = B222.getUserConfig().e();
-                                        tL_messageService.flags |= 256;
-                                        TLRPC.TL_peerUser tL_peerUser2 = new TLRPC.TL_peerUser();
-                                        tL_messageService.peer_id = tL_peerUser2;
-                                        tL_peerUser2.user_id = user2.id;
-                                        tL_messageService.date = B222.getConnectionsManager().getCurrentTime();
-                                        tL_messageService.send_state = 1;
-                                        TLRPC.TL_messageActionGramTransfer tL_messageActionGramTransfer = new TLRPC.TL_messageActionGramTransfer();
-                                        tL_messageActionGramTransfer.amount = j3;
-                                        tL_messageActionGramTransfer.peer_address = str10;
-                                        tL_messageActionGramTransfer.transaction_id = "";
-                                        tL_messageActionGramTransfer.comment = str11;
-                                        tL_messageActionGramTransfer.comment_encrypted = z;
-                                        tL_messageActionGramTransfer.comment_encrypted_preparing = z2;
-                                        tL_messageService.action = tL_messageActionGramTransfer;
-                                        B222.getUserConfig().u(false);
-                                        ca7 ca7Var2 = new ca7(B222.currentAccount, tL_messageService, false, true);
-                                        ca7Var2.X1 = true;
-                                        ArrayList arrayList3 = new ArrayList();
-                                        arrayList3.add(tL_messageService);
-                                        B222.getMessagesStorage().l1(arrayList3, false, true, false, 0, false, 0, 0L);
-                                        B222.getMessagesController().A5(0, user2.id, ah4.t(ca7Var2));
-                                        B222.getNotificationCenter().k(3, new Object[0]);
-                                        B222.e0(tL_messageService, false);
-                                        ca7Var = ca7Var2;
-                                    } else {
-                                        ca7Var = null;
-                                    }
-                                    wallettransaction.localMessageId = ca7Var != null ? 0 : ca7Var.f1();
-                                    xkcVar4 = xkcVar3;
-                                    if (xkcVar4 != null) {
-                                        xkcVar4.a(wallettransaction);
-                                    }
-                                    xkcVar5.a(null);
-                                    tL_updateWalletGaslessInfo = cVar3.f;
-                                    if (tL_updateWalletGaslessInfo != null && !TextUtils.isEmpty(tL_updateWalletGaslessInfo.relayer_address)) {
-                                        tL_updateWalletGaslessInfo2 = cVar3.f;
-                                        if (tL_updateWalletGaslessInfo2.available) {
-                                            str6 = tL_updateWalletGaslessInfo2.relayer_address;
-                                            c.S("prepare sending");
-                                            TL_wallet.nftItem nftitem6222 = nftitem3;
-                                            final byte b222 = 1;
-                                            final n75 n75Var222 = new n75(cVar3, lp1Var, B222, ca7Var, wallettransaction, str10, bVar2, nextLong, user2, e85Var2);
-                                            WalletEngine2 walletEngine2222 = cVar3.b;
-                                            if (ka5Var3 == null) {
-                                                if (nftitem6222 == null) {
-                                                    walletEngine2222.prepareSend(g85Var, str10, j3, str9, bArr3, str6, n75Var222);
-                                                    return;
-                                                } else {
-                                                    final byte b3 = 2;
-                                                    walletEngine2222.prepareSendNFT(g85Var, str10, nftitem6222.address, str9, new qkc() { // from class: o75
-                                                        @Override // qkc
-                                                        public final void a(Object obj4, Object obj5) {
-                                                            byte b4 = b3;
-                                                            n75 n75Var3 = n75Var222;
-                                                            TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj4;
-                                                            String str12 = (String) obj5;
-                                                            switch (b4) {
-                                                                case 0:
-                                                                    n75Var3.a(sendtransfer, null, str12);
-                                                                    break;
-                                                                case 1:
-                                                                    n75Var3.a(sendtransfer, null, str12);
-                                                                    break;
-                                                                default:
-                                                                    n75Var3.a(sendtransfer, null, str12);
-                                                                    break;
-                                                            }
-                                                        }
-                                                    });
-                                                    return;
-                                                }
-                                            }
-                                            ka5 ka5Var4 = ka5Var2;
-                                            if (ka5Var4 == null) {
-                                                walletEngine2222.prepareTonConnectTransfer(g85Var, ka5Var3, xz6.n(nextLong, "deposit:"), new qkc() { // from class: o75
-                                                    @Override // qkc
-                                                    public final void a(Object obj4, Object obj5) {
-                                                        byte b4 = b222;
-                                                        n75 n75Var3 = n75Var222;
-                                                        TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj4;
-                                                        String str12 = (String) obj5;
-                                                        switch (b4) {
-                                                            case 0:
-                                                                n75Var3.a(sendtransfer, null, str12);
-                                                                break;
-                                                            case 1:
-                                                                n75Var3.a(sendtransfer, null, str12);
-                                                                break;
-                                                            default:
-                                                                n75Var3.a(sendtransfer, null, str12);
-                                                                break;
-                                                        }
-                                                    }
-                                                });
-                                                return;
-                                            } else {
-                                                final byte b4 = 0;
-                                                walletEngine2222.prepareTonConnectTransferPair(g85Var, ka5Var3, ka5Var4, xz6.n(nextLong, "prepared:"), new qkc() { // from class: o75
-                                                    @Override // qkc
-                                                    public final void a(Object obj4, Object obj5) {
-                                                        byte b42 = b4;
-                                                        n75 n75Var3 = n75Var222;
-                                                        TL_wallet.sendTransfer sendtransfer = (TL_wallet.sendTransfer) obj4;
-                                                        String str12 = (String) obj5;
-                                                        switch (b42) {
-                                                            case 0:
-                                                                n75Var3.a(sendtransfer, null, str12);
-                                                                break;
-                                                            case 1:
-                                                                n75Var3.a(sendtransfer, null, str12);
-                                                                break;
-                                                            default:
-                                                                n75Var3.a(sendtransfer, null, str12);
-                                                                break;
-                                                        }
-                                                    }
-                                                });
-                                                return;
-                                            }
-                                        }
-                                    }
-                                    str6 = null;
-                                    c.S("prepare sending");
-                                    TL_wallet.nftItem nftitem62222 = nftitem3;
-                                    final byte b2222 = 1;
-                                    final n75 n75Var2222 = new n75(cVar3, lp1Var, B222, ca7Var, wallettransaction, str10, bVar2, nextLong, user2, e85Var2);
-                                    WalletEngine2 walletEngine22222 = cVar3.b;
-                                    if (ka5Var3 == null) {
-                                    }
-                                }
-                            }
-                            nftitem3 = nftitem5;
-                            bVar2 = bVar3;
-                            e85Var2 = e85Var3;
-                            cVar3.p.add(0, wallettransaction);
-                            if (nftitem3 != null) {
-                            }
-                            bVar2.l();
-                            bVar2.j();
-                            cVar3.d0();
-                            ifa B2222 = ifa.B(i2);
-                            if (user2 == null) {
-                            }
-                            ca7Var = null;
-                            wallettransaction.localMessageId = ca7Var != null ? 0 : ca7Var.f1();
-                            xkcVar4 = xkcVar3;
-                            if (xkcVar4 != null) {
-                            }
-                            xkcVar5.a(null);
-                            tL_updateWalletGaslessInfo = cVar3.f;
-                            if (tL_updateWalletGaslessInfo != null) {
-                                tL_updateWalletGaslessInfo2 = cVar3.f;
-                                if (tL_updateWalletGaslessInfo2.available) {
-                                }
-                            }
-                            str6 = null;
-                            c.S("prepare sending");
-                            TL_wallet.nftItem nftitem622222 = nftitem3;
-                            final byte b22222 = 1;
-                            final n75 n75Var22222 = new n75(cVar3, lp1Var, B2222, ca7Var, wallettransaction, str10, bVar2, nextLong, user2, e85Var2);
-                            WalletEngine2 walletEngine222222 = cVar3.b;
-                            if (ka5Var3 == null) {
-                            }
-                        } else {
-                            nftitem2 = nftitem4;
-                            bVar = H;
-                        }
-                        if (ka5Var3 == null || nftitem2 == null) {
-                            wallettransaction.peer = c.h(user2, str10, str5);
-                        } else {
-                            TL_wallet.walletTransactionPeerTelegramGift wallettransactionpeertelegramgift = new TL_wallet.walletTransactionPeerTelegramGift();
-                            wallettransactionpeertelegramgift.own_profile = user2 != null && user2.id == djc.h(i2).e();
-                            wallettransaction.peer = wallettransactionpeertelegramgift;
-                        }
-                        TL_wallet.nftItem nftitem52 = nftitem2;
-                        b bVar32 = bVar;
-                        lp1 lp1Var2 = new lp1(cVar3, wallettransaction, nftitem52, bVar32, (byte) 24);
-                        long nextLong2 = Utilities.b.nextLong();
-                        wallettransaction.random_id = nextLong2;
-                        if (e85Var3 != null) {
-                            textCommentFromBody = WalletEngine2.textCommentFromBody(Base64.encodeToString(bArr2, 2));
-                            if (!TextUtils.isEmpty(textCommentFromBody)) {
-                            }
-                        }
-                        nftitem3 = nftitem52;
-                        bVar2 = bVar32;
-                        e85Var2 = e85Var3;
-                        cVar3.p.add(0, wallettransaction);
-                        if (nftitem3 != null) {
-                        }
-                        bVar2.l();
-                        bVar2.j();
-                        cVar3.d0();
-                        ifa B22222 = ifa.B(i2);
-                        if (user2 == null) {
-                        }
-                        ca7Var = null;
-                        wallettransaction.localMessageId = ca7Var != null ? 0 : ca7Var.f1();
-                        xkcVar4 = xkcVar3;
-                        if (xkcVar4 != null) {
-                        }
-                        xkcVar5.a(null);
-                        tL_updateWalletGaslessInfo = cVar3.f;
-                        if (tL_updateWalletGaslessInfo != null) {
-                        }
-                        str6 = null;
-                        c.S("prepare sending");
-                        TL_wallet.nftItem nftitem6222222 = nftitem3;
-                        final byte b222222 = 1;
-                        final n75 n75Var222222 = new n75(cVar3, lp1Var2, B22222, ca7Var, wallettransaction, str10, bVar2, nextLong2, user2, e85Var2);
-                        WalletEngine2 walletEngine2222222 = cVar3.b;
-                        if (ka5Var3 == null) {
-                        }
-                    }
-                });
-                break;
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = hp2.o(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
         }
+    }
+
+    public final void b(int i2) {
+        if (this.g == i2) {
+            return;
+        }
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(vxb.p1(this.h / 255.0f, this.g));
+    }
+
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
+        }
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        GradientDrawable gradientDrawable;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty()) {
+            Paint paint = this.c;
+            Rect rect = this.d;
+            byte b = this.e;
+            if (b == 1 && (i5 = rect.left) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
+            } else if (b == 2 && (i4 = rect.top) > 0) {
+                float f = bounds.left;
+                int i6 = bounds.top;
+                float f2 = i6;
+                float f3 = bounds.right;
+                float min = Math.min(bounds.bottom, i6 + i4);
+                canvas2 = canvas;
+                canvas2.drawRect(f, f2, f3, min, paint);
+            } else if (b == 4 && (i3 = rect.right) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
+            } else if (b == 8 && (i2 = rect.bottom) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
+            }
+            gradientDrawable = this.b;
+            if (gradientDrawable.getBounds().isEmpty()) {
+                gradientDrawable.draw(canvas2);
+                return;
+            }
+            return;
+        }
+        canvas2 = canvas;
+        gradientDrawable = this.b;
+        if (gradientDrawable.getBounds().isEmpty()) {
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.h;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(vxb.p1(this.h / 255.0f, this.g));
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

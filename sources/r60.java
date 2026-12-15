@@ -1,16 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class r60 implements fy7 {
+public final class r60 implements cz7 {
     public static final r60 a = new r60();
-    public static final be4 b = be4.c("privacyContext");
-    public static final be4 c = be4.c("productIdOrigin");
+    public static final pe4 b = pe4.c("clientType");
+    public static final pe4 c = pe4.c("androidClientInfo");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((i90) ((as2) obj)).a);
-        gy7Var.a(c, zr2.a);
+        rl2 rl2Var = (rl2) obj;
+        dz7 dz7Var = (dz7) obj2;
+        ((i90) rl2Var).getClass();
+        dz7Var.a(b, ql2.a);
+        dz7Var.a(c, ((i90) rl2Var).a);
     }
 }

@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class dye implements fy7 {
-    public static final dye a = new dye();
+import java.util.concurrent.Future;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class dye {
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (!future.isDone()) {
+            irb.b(gaf.a("Future was expected to be done: %s", future));
+            return null;
+        }
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static ju5 b(RuntimeException runtimeException) {
+        ju5 ju5Var = new ju5();
+        ju5Var.m(runtimeException);
+        return ju5Var;
+    }
+
+    public static ku5 c(Object obj) {
+        return obj == null ? ku5.b : new ku5(obj);
     }
 }

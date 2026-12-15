@@ -1,831 +1,217 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Point;
-import android.graphics.PointF;
 import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.os.Handler;
-import android.os.HandlerThread;
 import android.os.SystemClock;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
-import java.nio.ByteBuffer;
-import java.util.ArrayList;
-import org.telegram.messenger.MrzRecognizer;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraView;
-import org.telegram.messenger.camera.Size;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class wb1 extends e {
-    public boolean E;
-    public zxa F;
-    public float G;
-    public final PointF[] H;
-    public final PointF[] I;
-    public final PointF[] J;
-    public final PointF[] K;
-    public final RectF L;
-    public final RectF M;
-    public long N;
-    public vb1 O;
-    public boolean P;
-    public long Q;
-    public int R;
-    public int S;
-    public String T;
-    public final byte U;
-    public boolean V;
-    public tf8 W;
-    public ig0 X;
-    public final byte Y;
-    public ValueAnimator Z;
-    public av4 a;
-    public float a0;
-    public ub1 b;
-    public float b0;
-    public TextView c;
-    public zxa c0;
-    public CameraView d;
-    public float d0;
-    public final HandlerThread e;
-    public RectF e0;
-    public Handler f;
-    public final p1 f0;
-    public float g0;
-    public TextView h;
-    public long h0;
-    public final Paint n;
-    public final Paint r;
-    private Path s;
-    public ImageView w;
-    public AnimatorSet x;
-    public float y;
+public final class wb1 extends ViewGroup {
+    Path a;
+    public final /* synthetic */ zb1 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wb1(int i) {
-        super(null);
-        this.e = new HandlerThread("ScanCamera");
-        this.n = new Paint();
-        this.r = new Paint(1);
-        this.s = new Path();
-        this.y = 0.5f;
-        this.E = false;
-        this.F = null;
-        this.G = 0.0f;
-        this.H = new PointF[4];
-        this.I = new PointF[4];
-        this.J = new PointF[4];
-        this.K = new PointF[4];
-        for (int i2 = 0; i2 < 4; i2++) {
-            this.H[i2] = new PointF(-1.0f, -1.0f);
-            this.I[i2] = new PointF(-1.0f, -1.0f);
-            this.J[i2] = new PointF(-1.0f, -1.0f);
-            this.K[i2] = new PointF(-1.0f, -1.0f);
-        }
-        this.L = new RectF();
-        this.M = new RectF();
-        this.N = 0L;
-        this.R = 0;
-        this.S = 0;
-        this.V = false;
-        this.W = null;
-        this.X = null;
-        this.a0 = 0.0f;
-        this.b0 = 0.0f;
-        this.d0 = 0.0f;
-        this.f0 = new p1(this, (byte) 12);
-        this.g0 = 0.0f;
-        this.h0 = 0L;
-        this.Y = i;
-        if (g0()) {
-            Utilities.e.b(new ob1(this, (byte) 7));
-        }
-        int o = uma.o();
-        if (o == 0) {
-            this.U = (byte) 8;
-        } else if (o != 1) {
-            this.U = (byte) 40;
-        } else {
-            this.U = (byte) 24;
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wb1(zb1 zb1Var, Context context) {
+        super(context);
+        this.b = zb1Var;
+        this.a = new Path();
     }
 
-    public static Bitmap f0(Bitmap bitmap) {
-        Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        Paint paint = new Paint();
-        ColorMatrix colorMatrix = new ColorMatrix();
-        colorMatrix.setSaturation(0.0f);
-        ColorMatrix colorMatrix2 = new ColorMatrix();
-        colorMatrix2.set(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f});
-        colorMatrix2.preConcat(colorMatrix);
-        paint.setColorFilter(new ColorMatrixColorFilter(colorMatrix2));
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-        return createBitmap;
+    public static RectF a(int i, int i2, int i3) {
+        RectF rectF = bm.P;
+        rectF.set(i - i3, i2 - i3, i + i3, i2 + i3);
+        return rectF;
     }
 
-    public static Bitmap h0(Bitmap bitmap) {
-        Bitmap createBitmap = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        Paint paint = new Paint();
-        paint.setColorFilter(new ColorMatrixColorFilter(new ColorMatrix(new float[]{85.0f, 85.0f, 85.0f, 0.0f, -22950.0f, 85.0f, 85.0f, 85.0f, 0.0f, -22950.0f, 85.0f, 85.0f, 85.0f, 0.0f, -22950.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f})));
-        canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
-        return createBitmap;
-    }
-
-    public static void j0(RectF rectF, PointF[] pointFArr) {
-        pointFArr[0].set(rectF.left, rectF.top);
-        pointFArr[1].set(rectF.right, rectF.top);
-        pointFArr[2].set(rectF.right, rectF.bottom);
-        pointFArr[3].set(rectF.left, rectF.bottom);
-    }
-
-    public static sb1 k0(Activity activity, int i, vb1 vb1Var) {
-        if (activity == null) {
-            return null;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean drawChild = super.drawChild(canvas, view, j);
+        zb1 zb1Var = this.b;
+        Paint paint = zb1Var.r;
+        Paint paint2 = zb1Var.n;
+        if (!zb1Var.g0() || view != zb1Var.d) {
+            return drawChild;
         }
-        sb1 sb1Var = new sb1(activity, new iq5[]{new ActionBarLayout(activity, false)}, i, vb1Var);
-        sb1Var.v0(false);
-        am.l3(sb1Var, false);
-        am.r3(sb1Var, -16777216, false, null);
-        sb1Var.v0(false);
-        sb1Var.getWindow().addFlags(512);
-        sb1Var.show();
-        return sb1Var;
-    }
-
-    public static PointF[] l0(Point[] pointArr, int i, int i2) {
-        PointF[] pointFArr = new PointF[pointArr.length];
-        for (int i3 = 0; i3 < pointArr.length; i3++) {
-            Point point = pointArr[i3];
-            pointFArr[i3] = new PointF(point.x / i, point.y / i2);
+        float min = Math.min(1.0f, Math.max(0.0f, (SystemClock.elapsedRealtime() - zb1Var.N) / 75.0f));
+        if (min < 1.0f) {
+            zb1Var.fragmentView.invalidate();
         }
-        return pointFArr;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        boolean z = this.E;
-        a aVar = this.actionBar;
-        byte b = this.Y;
-        m18 m18Var = null;
-        if (z) {
-            aVar.L(-1, false);
-            this.actionBar.K(-1, false);
-            this.actionBar.setTitleColor(-1);
-        } else if (b == 0) {
-            hxb.l(aVar, 1, jwb.z6, null);
-            hxb.l(this.actionBar, 3, jwb.u8, null);
-            hxb.l(this.actionBar, 5, jwb.A8, null);
-        } else {
-            aVar.L(jwb.x0(null, jwb.z6, false), false);
-            this.actionBar.K(jwb.x0(null, jwb.u8, false), false);
-            this.actionBar.setTitleColor(jwb.x0(null, jwb.A8, false));
-        }
-        this.actionBar.setCastShadows(false);
-        if (!am.R1() && !g0()) {
-            a aVar2 = this.actionBar;
-            if (aVar2.J && aVar2.w == null) {
-                View view = new View(aVar2.getContext());
-                aVar2.w = view;
-                hxb.h(jwb.x8, aVar2.K0, view);
-                aVar2.addView(aVar2.w);
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) aVar2.w.getLayoutParams();
-                layoutParams.height = aVar2.getStatusBarInset();
-                layoutParams.width = -1;
-                layoutParams.gravity = 51;
-                aVar2.w.setLayoutParams(layoutParams);
+        RectF rectF = zb1Var.L;
+        RectF rectF2 = zb1Var.M;
+        RectF rectF3 = bm.P;
+        bm.Y1(min, rectF, rectF2, rectF3);
+        if (zb1Var.d0 < 1.0f) {
+            if (zb1Var.e0 == null) {
+                zb1Var.n0();
             }
+            bm.Y1(zb1Var.d0, zb1Var.e0, rectF3, rectF3);
         }
-        this.actionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 18));
-        this.n.setColor(2130706432);
-        Paint paint = this.r;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.FILL);
-        tb1 tb1Var = new tb1(this, context);
-        tb1Var.setOnTouchListener(new r8((byte) 20));
-        this.fragmentView = tb1Var;
-        if (g0()) {
-            this.fragmentView.postDelayed(new ob1(this, (byte) 6), 450L);
-        } else {
-            e0();
-        }
-        a aVar3 = this.actionBar;
+        int width = (int) (rectF3.width() * view.getWidth());
+        int height = (int) (rectF3.height() * view.getHeight());
+        int centerX = (int) (rectF3.centerX() * view.getWidth());
+        int centerY = (int) (rectF3.centerY() * view.getHeight());
+        float f = zb1Var.G;
+        float f2 = (f * 0.5f) + 0.5f;
+        int i = (int) (width * f2);
+        int i2 = (int) (f2 * height);
+        int i3 = centerX - (i / 2);
+        int i4 = centerY - (i2 / 2);
+        paint2.setAlpha((int) ((1.0f - (Math.min(1.0f, f) * (1.0f - zb1Var.y))) * 255.0f));
+        float f3 = i4;
+        canvas.drawRect(0.0f, 0.0f, view.getMeasuredWidth(), f3, paint2);
+        int i5 = i4 + i2;
+        float f4 = i5;
+        canvas.drawRect(0.0f, f4, view.getMeasuredWidth(), view.getMeasuredHeight(), paint2);
+        float f5 = i3;
+        canvas.drawRect(0.0f, f3, f5, f4, paint2);
+        int i6 = i3 + i;
+        float f6 = i6;
+        canvas.drawRect(f6, f3, view.getMeasuredWidth(), f4, paint2);
+        paint2.setAlpha((int) (Math.max(0.0f, 1.0f - zb1Var.G) * 255.0f));
+        canvas.drawRect(f5, f3, f6, f4, paint2);
+        int X1 = bm.X1(Math.min(1.0f, zb1Var.G * 20.0f), 0, bm.M(4.0f));
+        int i7 = X1 / 2;
+        int X12 = bm.X1(Math.min(1.2f, (float) Math.pow(zb1Var.G, 1.7999999523162842d)), Math.min(i, i2), bm.M(20.0f));
+        paint.setAlpha((int) (Math.min(1.0f, zb1Var.G) * 255.0f));
+        this.a.reset();
+        int i8 = i4 + X12;
+        this.a.arcTo(a(i3, i8, i7), 0.0f, 180.0f);
+        float f7 = X1 * 1.5f;
+        int i9 = (int) (f5 + f7);
+        int i10 = (int) (f3 + f7);
+        int i11 = X1 << 1;
+        this.a.arcTo(a(i9, i10, i11), 180.0f, 90.0f);
+        int i12 = i3 + X12;
+        this.a.arcTo(a(i12, i4, i7), 270.0f, 180.0f);
+        this.a.lineTo(i3 + i7, i4 + i7);
+        this.a.arcTo(a(i9, i10, X1), 270.0f, -90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        this.a.reset();
+        this.a.arcTo(a(i6, i8, i7), 180.0f, -180.0f);
+        int i13 = (int) (f6 - f7);
+        this.a.arcTo(a(i13, i10, i11), 0.0f, -90.0f);
+        int i14 = i6 - X12;
+        this.a.arcTo(a(i14, i4, i7), 270.0f, -180.0f);
+        this.a.arcTo(a(i13, i10, X1), 270.0f, 90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        this.a.reset();
+        int i15 = i5 - X12;
+        this.a.arcTo(a(i3, i15, i7), 0.0f, -180.0f);
+        int i16 = (int) (f4 - f7);
+        this.a.arcTo(a(i9, i16, i11), 180.0f, -90.0f);
+        this.a.arcTo(a(i12, i5, i7), 90.0f, -180.0f);
+        this.a.arcTo(a(i9, i16, X1), 90.0f, 90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        this.a.reset();
+        this.a.arcTo(a(i6, i15, i7), 180.0f, 180.0f);
+        this.a.arcTo(a(i13, i16, i11), 0.0f, 90.0f);
+        this.a.arcTo(a(i14, i5, i7), 90.0f, 180.0f);
+        this.a.arcTo(a(i13, i16, X1), 90.0f, -90.0f);
+        this.a.close();
+        canvas.drawPath(this.a, paint);
+        return drawChild;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        a aVar;
+        a aVar2;
+        a aVar3;
+        int measuredHeight;
+        int M;
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        zb1 zb1Var = this.b;
+        byte b = zb1Var.Y;
         if (b == 0) {
-            int i = jwb.d6;
-            hxb.h(i, null, aVar3);
-            hxb.h(i, null, this.fragmentView);
+            CameraView cameraView = zb1Var.d;
+            if (cameraView != null) {
+                cameraView.layout(0, 0, cameraView.getMeasuredWidth(), zb1Var.d.getMeasuredHeight());
+            }
+            zb1Var.h.setTextSize(0, i6 / 22);
+            zb1Var.h.setPadding(0, 0, 0, i6 / 15);
+            int i7 = (int) (i6 * 0.65f);
+            zb1Var.b.layout(bm.M(36.0f), i7, zb1Var.b.getMeasuredWidth() + bm.M(36.0f), zb1Var.b.getMeasuredHeight() + i7);
         } else {
-            aVar3.setBackgroundDrawable(null);
-            this.actionBar.setAddToContainer(false);
-            this.actionBar.setTitleColor(-1);
-            this.actionBar.L(-1, false);
-            this.actionBar.K(587202559, false);
-            tb1Var.setBackgroundColor(-16777216);
-            tb1Var.addView(this.actionBar);
-        }
-        if (b == 2 || b == 3) {
-            this.actionBar.setTitle(jh6.M0(2131753871, null));
-        }
-        Paint paint2 = new Paint(1);
-        paint2.setPathEffect(xb6.c());
-        paint2.setColor(vo2.o(-1, 40));
-        ub1 ub1Var = new ub1(context, paint2);
-        this.b = ub1Var;
-        ub1Var.setGravity(1);
-        this.b.setTextSize(1, 24.0f);
-        tb1Var.addView(this.b);
-        TextView textView = new TextView(context);
-        this.c = textView;
-        if (b == 3) {
-            textView.setTextColor(jwb.x0(null, jwb.D6, false));
-        } else {
-            hxb.X(textView, jwb.D6, null);
-        }
-        this.c.setGravity(1);
-        this.c.setTextSize(1, 16.0f);
-        tb1Var.addView(this.c);
-        TextView textView2 = new TextView(context);
-        this.h = textView2;
-        textView2.setTextColor(-1);
-        this.h.setGravity(81);
-        this.h.setAlpha(0.0f);
-        if (b == 0) {
-            this.b.setText(jh6.M0(2131747128, null));
-            this.c.setText(jh6.M0(2131747127, null));
-            hxb.X(this.b, jwb.G6, null);
-            this.h.setTypeface(Typeface.MONOSPACE);
-        } else {
-            if (b == 1 || b == 3) {
-                this.b.setText(jh6.M0(2131753871, null));
+            aVar = ((e) zb1Var).actionBar;
+            aVar2 = ((e) zb1Var).actionBar;
+            int measuredWidth = aVar2.getMeasuredWidth();
+            aVar3 = ((e) zb1Var).actionBar;
+            aVar.layout(0, 0, measuredWidth, aVar3.getMeasuredHeight());
+            CameraView cameraView2 = zb1Var.d;
+            if (cameraView2 != null) {
+                cameraView2.layout(0, 0, cameraView2.getMeasuredWidth(), zb1Var.d.getMeasuredHeight());
+            }
+            int min = (int) (Math.min(i5, i6) / 1.5f);
+            xb1 xb1Var = zb1Var.b;
+            if (b == 1) {
+                measuredHeight = ((i6 - min) / 2) - xb1Var.getMeasuredHeight();
+                M = bm.M(30.0f);
             } else {
-                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(jh6.M0(2131753874, null));
-                String[] strArr = {jh6.M0(2131753879, null), jh6.M0(2131753869, null)};
-                int i2 = 0;
-                for (int i3 = 2; i2 < i3; i3 = 2) {
-                    String spannableStringBuilder2 = spannableStringBuilder.toString();
-                    int indexOf = spannableStringBuilder2.indexOf(42);
-                    int i4 = indexOf + 1;
-                    int indexOf2 = spannableStringBuilder2.indexOf(42, i4);
-                    if (indexOf == -1 || indexOf2 == -1 || indexOf == indexOf2) {
-                        break;
-                    }
-                    this.b.setMovementMethod(new wl((byte) 0));
-                    spannableStringBuilder.replace(indexOf2, indexOf2 + 1, (CharSequence) " ");
-                    spannableStringBuilder.replace(indexOf, i4, (CharSequence) " ");
-                    spannableStringBuilder.setSpan(new kgc(strArr[i2], 0), i4, indexOf2, 33);
-                    spannableStringBuilder.setSpan(new dgc(am.o()), i4, indexOf2, 33);
-                    i2++;
-                }
-                this.b.setLinkTextColor(-1);
-                this.b.setTextSize(1, 16.0f);
-                this.b.setLineSpacing(am.M(2.0f), 1.0f);
-                this.b.setPadding(0, 0, 0, 0);
-                this.b.setText(spannableStringBuilder);
+                measuredHeight = ((i6 - min) / 2) - xb1Var.getMeasuredHeight();
+                M = bm.M(64.0f);
             }
-            this.b.setTextColor(-1);
+            int i8 = measuredHeight - M;
+            zb1Var.b.layout(bm.M(36.0f), i8, zb1Var.b.getMeasuredWidth() + bm.M(36.0f), zb1Var.b.getMeasuredHeight() + i8);
             if (b == 3) {
-                this.c.setTextColor(-1711276033);
+                int v = ms9.v(8.0f, zb1Var.b.getMeasuredHeight(), i8);
+                zb1Var.c.layout(bm.M(36.0f), v, zb1Var.c.getMeasuredWidth() + bm.M(36.0f), zb1Var.c.getMeasuredHeight() + v);
             }
-            this.h.setTextSize(1, 16.0f);
-            this.h.setPadding(am.M(10.0f), 0, am.M(10.0f), am.M(10.0f));
-            m18Var = null;
-            this.h.setText(jh6.M0(2131753873, null));
-            tb1Var.addView(this.h);
-            ImageView imageView = new ImageView(context);
-            this.w = imageView;
-            imageView.setScaleType(ImageView.ScaleType.CENTER);
-            this.w.setImageResource(R.drawable.qr_flashlight);
-            this.w.setBackgroundDrawable(jwb.K(am.M(60.0f), 587202559));
-            tb1Var.addView(this.w);
-            this.w.setOnClickListener(new u81(this, (byte) 3));
+            zb1Var.h.layout(0, getMeasuredHeight() - zb1Var.h.getMeasuredHeight(), getMeasuredWidth(), getMeasuredHeight());
+            int measuredWidth2 = (i5 / 2) - (zb1Var.w.getMeasuredWidth() / 2);
+            int M2 = bm.M(80.0f) + zs8.g(i6, min, 2, min);
+            ImageView imageView = zb1Var.w;
+            imageView.layout(measuredWidth2, M2, imageView.getMeasuredWidth() + measuredWidth2, zb1Var.w.getMeasuredHeight() + M2);
         }
-        Activity parentActivity = getParentActivity();
-        if (parentActivity instanceof LaunchActivity) {
-            m18Var = ((LaunchActivity) parentActivity).u1;
+        if (b != 3) {
+            int i9 = (int) (i6 * 0.74f);
+            int i10 = (int) (i5 * 0.05f);
+            TextView textView = zb1Var.c;
+            textView.layout(i10, i9, textView.getMeasuredWidth() + i10, zb1Var.c.getMeasuredHeight() + i9);
         }
-        if (m18Var != null && this.a == null) {
-            av4 av4Var = new av4(m18Var);
-            m18Var.b.add(av4Var);
-            m18Var.a();
-            this.a = av4Var;
-        }
-        this.fragmentView.setKeepScreenOn(true);
-        return this.fragmentView;
+        zb1Var.n0();
     }
 
-    public final void e0() {
-        TextView textView;
-        if (this.fragmentView == null || !CameraView.isCameraAllowed()) {
-            return;
-        }
-        CameraController.getInstance().initCamera(null);
-        CameraView cameraView = new CameraView(this.fragmentView.getContext(), false);
-        this.d = cameraView;
-        cameraView.setUseMaxPreview(true);
-        this.d.setOptimizeForBarcode(true);
-        this.d.setDelegate(new mh0(this, (byte) 27));
-        ((ViewGroup) this.fragmentView).addView(this.d, 0, b1f.c(-1.0f, -1));
-        if (this.Y != 0 || (textView = this.h) == null) {
-            return;
-        }
-        this.d.addView(textView);
-    }
-
-    public final boolean g0() {
-        byte b = this.Y;
-        return b == 1 || b == 2 || b == 3;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        ArrayList arrayList = new ArrayList();
-        if (g0()) {
-            return arrayList;
-        }
-        arrayList.add(new jxb(this.b, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.G6));
-        arrayList.add(new jxb(this.c, 256, (Class[]) null, (Paint) null, (Drawable[]) null, (ixb) null, jwb.D6));
-        return arrayList;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x001c, code lost:
-    
-        if (r6 == null) goto L10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0022, code lost:
-    
-        if (r6 != null) goto L12;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0025, code lost:
-    
-        if (r5 == null) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x002d, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r5.b) != false) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x0035, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r5.c) != false) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:66:0x003d, code lost:
-    
-        if (android.text.TextUtils.isEmpty(r5.e) != false) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x0041, code lost:
-    
-        if (r5.k == 0) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0045, code lost:
-    
-        if (r5.h != 0) goto L26;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:72:0x0049, code lost:
-    
-        if (r5.o == false) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x004d, code lost:
-    
-        if (r5.n == 0) goto L73;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x004f, code lost:
-    
-        r15.P = true;
-        org.telegram.messenger.camera.CameraController.getInstance().stopPreview(r15.d.getCameraSession());
-        am.f3(new i41(r15, r5, 12));
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x0068, code lost:
-    
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x0024, code lost:
-    
-        r5 = r6;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void i0(Bitmap bitmap) {
-        rn7 rn7Var;
-        p1 p1Var = this.f0;
-        if (this.d != null) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            try {
-                Size previewSize = this.d.getPreviewSize();
-                rn7 rn7Var2 = null;
-                byte b = this.Y;
-                if (b == 0) {
-                    try {
-                        rn7Var = MrzRecognizer.j(bitmap);
-                    } catch (Exception unused) {
-                    }
-                } else {
-                    int min = (int) (Math.min(previewSize.getWidth(), previewSize.getHeight()) / 1.5f);
-                    x27 m0 = m0(previewSize, (previewSize.getWidth() - min) / 2, (previewSize.getHeight() - min) / 2, min, bitmap);
-                    boolean z = this.P;
-                    if (z) {
-                        this.S++;
-                    }
-                    if (m0 != null) {
-                        this.R = 0;
-                        String str = (String) m0.b;
-                        this.T = str;
-                        if (!z) {
-                            this.P = true;
-                            this.V = this.O.K(str, new ob1(this, (byte) 0));
-                            this.Q = SystemClock.elapsedRealtime();
-                            am.f3(new ob1(this, (byte) 1));
-                        }
-                        am.f3(new i41(this, m0, (byte) 10));
-                    } else if (z) {
-                        int i = this.R + 1;
-                        this.R = i;
-                        if (i > 4 && !this.V) {
-                            this.P = false;
-                            this.S = 0;
-                            this.T = null;
-                            am.f3(new ob1(this, (byte) 1));
-                            am.g3(p1Var, 500L);
-                            return;
-                        }
-                    }
-                    if (((this.S == 0 && m0 != null && ((RectF) m0.c) == null && !this.V) || (SystemClock.elapsedRealtime() - this.Q > 1000 && !this.V)) && this.T != null) {
-                        CameraView cameraView = this.d;
-                        if (cameraView != null && cameraView.getCameraSession() != null && b != 3) {
-                            CameraController.getInstance().stopPreview(this.d.getCameraSession());
-                        }
-                        am.f3(new i41(this, this.T, (byte) 11));
-                        if (b == 3) {
-                            am.f3(new ob1(this, (byte) 2));
-                        }
-                    } else if (this.P) {
-                        this.f.postDelayed(new ob1(this, (byte) 3), Math.max(16L, (1000 / this.U) - ((long) this.g0)));
-                    }
-                }
-            } catch (Throwable unused2) {
-                am.f3(new ob1(this, (byte) 8));
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        a aVar;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        zb1 zb1Var = this.b;
+        aVar = ((e) zb1Var).actionBar;
+        aVar.measure(i, i2);
+        byte b = zb1Var.Y;
+        CameraView cameraView = zb1Var.d;
+        if (b != 0) {
+            if (cameraView != null) {
+                cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
             }
-            long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-            float f = this.g0;
-            long j = this.h0;
-            float f2 = (f * j) + elapsedRealtime2;
-            long j2 = j + 1;
-            this.h0 = j2;
-            this.g0 = f2 / j2;
-            this.h0 = Math.max(j2, 30L);
-            if (this.P) {
-                return;
-            }
-            am.g3(p1Var, 500L);
-            return;
+            zb1Var.h.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+            zb1Var.w.measure(View.MeasureSpec.makeMeasureSpec(bm.M(60.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(60.0f), TLObject.FLAG_30));
+        } else if (cameraView != null) {
+            cameraView.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (size * 0.704f), TLObject.FLAG_30));
         }
-        return;
-        rn7Var = MrzRecognizer.i(bitmap);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v13, types: [java.lang.CharSequence, java.lang.Object, java.lang.String] */
-    /* JADX WARN: Type inference failed for: r2v25 */
-    /* JADX WARN: Type inference failed for: r2v29 */
-    /* JADX WARN: Type inference failed for: r2v30 */
-    /* JADX WARN: Type inference failed for: r2v31 */
-    /* JADX WARN: Type inference failed for: r2v32 */
-    /* JADX WARN: Type inference failed for: r2v33 */
-    /* JADX WARN: Type inference failed for: r2v7 */
-    /* JADX WARN: Type inference failed for: r5v10, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r5v19, types: [android.graphics.PointF[]] */
-    /* JADX WARN: Type inference failed for: r5v20, types: [android.graphics.PointF[]] */
-    /* JADX WARN: Type inference failed for: r5v21, types: [android.graphics.PointF[]] */
-    /* JADX WARN: Type inference failed for: r5v4 */
-    /* JADX WARN: Type inference failed for: r5v5, types: [android.graphics.PointF[]] */
-    /* JADX WARN: Type inference failed for: r5v6 */
-    /* JADX WARN: Type inference failed for: r5v7 */
-    /* JADX WARN: Type inference failed for: r5v9 */
-    public final x27 m0(Size size, int i, int i2, int i3, Bitmap bitmap) {
-        x27 x27Var;
-        RectF rectF;
-        ig0 ig0Var;
-        float f;
-        float f2;
-        int i4;
-        x27 x27Var2;
-        int i5;
-        int i6;
-        go6 go6Var;
-        ?? r5;
-        ?? r2;
-        wo3 wo3Var;
-        x27 x27Var3 = null;
-        try {
-            rectF = new RectF();
-            ig0Var = this.X;
-            f = Float.MIN_VALUE;
-            f2 = Float.MAX_VALUE;
-            i4 = 0;
-        } catch (Throwable unused) {
-            x27Var = x27Var3;
+        zb1Var.b.measure(zs8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        TextView textView = zb1Var.c;
+        if (b == 3) {
+            textView.measure(zs8.f(72.0f, size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
+        } else {
+            textView.measure(View.MeasureSpec.makeMeasureSpec((int) (size * 0.9f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, 0));
         }
-        try {
-            if (ig0Var == null || !ig0Var.b.k()) {
-                x27Var2 = null;
-                if (this.W != null) {
-                    if (bitmap != null) {
-                        int[] iArr = new int[bitmap.getWidth() * bitmap.getHeight()];
-                        bitmap.getPixels(iArr, 0, bitmap.getWidth(), 0, 0, bitmap.getWidth(), bitmap.getHeight());
-                        go6Var = new v99(bitmap.getWidth(), bitmap.getHeight(), iArr);
-                        int width = bitmap.getWidth();
-                        i6 = bitmap.getHeight();
-                        i5 = width;
-                    } else {
-                        vm8 vm8Var = new vm8(size.getWidth(), size.getHeight(), i, i2, i3, i3);
-                        i5 = size.getWidth();
-                        i6 = size.getHeight();
-                        go6Var = vm8Var;
-                    }
-                    wo3 T = this.W.T(new jj2((Object) new x27(go6Var), (byte) 9));
-                    yl9[] yl9VarArr = (yl9[]) T.b;
-                    String str = (String) T.c;
-                    if (yl9VarArr.length == 0) {
-                        r5 = null;
-                        rectF = null;
-                    } else {
-                        float f3 = Float.MIN_VALUE;
-                        float f4 = Float.MAX_VALUE;
-                        for (yl9 yl9Var : yl9VarArr) {
-                            float f5 = yl9Var.a;
-                            float f6 = yl9Var.b;
-                            f2 = Math.min(f2, f5);
-                            f = Math.max(f, yl9Var.a);
-                            f4 = Math.min(f4, f6);
-                            f3 = Math.max(f3, f6);
-                        }
-                        rectF.set(f2, f4, f, f3);
-                        if (yl9VarArr.length == 4) {
-                            r5 = new PointF[4];
-                            for (int i7 = 0; i7 < 4; i7++) {
-                                yl9 yl9Var2 = yl9VarArr[i7];
-                                r5[i7] = new PointF(yl9Var2.a / i5, yl9Var2.b / i6);
-                            }
-                        } else {
-                            r5 = null;
-                        }
-                    }
-                    r2 = str;
-                } else {
-                    i5 = 1;
-                    i6 = 1;
-                    x27 x27Var4 = x27Var2;
-                    r5 = x27Var4;
-                    r2 = x27Var4;
-                }
-            } else {
-                if (bitmap != null) {
-                    wo3Var = new wo3((byte) 4);
-                    int width2 = bitmap.getWidth();
-                    int height = bitmap.getHeight();
-                    wo3Var.d = bitmap;
-                    zd0 zd0Var = (zd0) wo3Var.b;
-                    zd0Var.a = width2;
-                    zd0Var.b = height;
-                    i5 = bitmap.getWidth();
-                    i6 = bitmap.getHeight();
-                } else {
-                    wo3Var = new wo3((byte) 4);
-                    ByteBuffer wrap = ByteBuffer.wrap(null);
-                    int width3 = size.getWidth();
-                    int height2 = size.getHeight();
-                    if (wrap == null) {
-                        throw new IllegalArgumentException("Null image data supplied.");
-                    }
-                    if (wrap.capacity() < width3 * height2) {
-                        throw new IllegalArgumentException("Invalid image data size.");
-                    }
-                    wo3Var.c = wrap;
-                    zd0 zd0Var2 = (zd0) wo3Var.b;
-                    zd0Var2.a = width3;
-                    zd0Var2.b = height2;
-                    i5 = size.getWidth();
-                    i6 = size.getWidth();
-                }
-                SparseArray h = this.X.h(wo3Var);
-                if (h.size() > 0) {
-                    hg0 hg0Var = (hg0) h.valueAt(0);
-                    String str2 = hg0Var.b;
-                    Point[] pointArr = hg0Var.e;
-                    r5 = l0(pointArr, i5, i6);
-                    if (pointArr.length == 0) {
-                        rectF = null;
-                        x27Var2 = null;
-                        r2 = str2;
-                    } else {
-                        int length = pointArr.length;
-                        float f7 = Float.MIN_VALUE;
-                        float f8 = Float.MAX_VALUE;
-                        while (i4 < length) {
-                            Point point = pointArr[i4];
-                            x27 x27Var5 = x27Var3;
-                            f2 = Math.min(f2, point.x);
-                            f = Math.max(f, point.x);
-                            f8 = Math.min(f8, point.y);
-                            f7 = Math.max(f7, point.y);
-                            i4++;
-                            x27Var3 = x27Var5;
-                        }
-                        x27Var2 = x27Var3;
-                        rectF.set(f2, f8, f, f7);
-                        r2 = str2;
-                    }
-                } else {
-                    x27Var2 = null;
-                    if (bitmap != null) {
-                        Bitmap f0 = f0(bitmap);
-                        bitmap.recycle();
-                        wo3 wo3Var2 = new wo3((byte) 4);
-                        int width4 = f0.getWidth();
-                        int height3 = f0.getHeight();
-                        wo3Var2.d = f0;
-                        zd0 zd0Var3 = (zd0) wo3Var2.b;
-                        zd0Var3.a = width4;
-                        zd0Var3.b = height3;
-                        i5 = f0.getWidth();
-                        i6 = f0.getHeight();
-                        SparseArray h2 = this.X.h(wo3Var2);
-                        if (h2.size() > 0) {
-                            hg0 hg0Var2 = (hg0) h2.valueAt(0);
-                            String str3 = hg0Var2.b;
-                            Point[] pointArr2 = hg0Var2.e;
-                            r5 = l0(pointArr2, i5, i6);
-                            if (pointArr2.length == 0) {
-                                rectF = null;
-                                r2 = str3;
-                            } else {
-                                int length2 = pointArr2.length;
-                                float f9 = Float.MIN_VALUE;
-                                float f10 = Float.MAX_VALUE;
-                                while (i4 < length2) {
-                                    Point point2 = pointArr2[i4];
-                                    f2 = Math.min(f2, point2.x);
-                                    f = Math.max(f, point2.x);
-                                    f10 = Math.min(f10, point2.y);
-                                    f9 = Math.max(f9, point2.y);
-                                    i4++;
-                                }
-                                rectF.set(f2, f10, f, f9);
-                                r2 = str3;
-                            }
-                        } else {
-                            Bitmap h0 = h0(f0);
-                            f0.recycle();
-                            wo3 wo3Var3 = new wo3((byte) 4);
-                            int width5 = h0.getWidth();
-                            int height4 = h0.getHeight();
-                            wo3Var3.d = h0;
-                            zd0 zd0Var4 = (zd0) wo3Var3.b;
-                            zd0Var4.a = width5;
-                            zd0Var4.b = height4;
-                            int width6 = f0.getWidth();
-                            int height5 = f0.getHeight();
-                            SparseArray h3 = this.X.h(wo3Var3);
-                            if (h3.size() > 0) {
-                                hg0 hg0Var3 = (hg0) h3.valueAt(0);
-                                String str4 = hg0Var3.b;
-                                Point[] pointArr3 = hg0Var3.e;
-                                r5 = l0(pointArr3, width6, height5);
-                                if (pointArr3.length == 0) {
-                                    rectF = null;
-                                } else {
-                                    int length3 = pointArr3.length;
-                                    float f11 = Float.MIN_VALUE;
-                                    float f12 = Float.MAX_VALUE;
-                                    while (i4 < length3) {
-                                        Point point3 = pointArr3[i4];
-                                        f2 = Math.min(f2, point3.x);
-                                        f = Math.max(f, point3.x);
-                                        f12 = Math.min(f12, point3.y);
-                                        f11 = Math.max(f11, point3.y);
-                                        i4++;
-                                    }
-                                    rectF.set(f2, f12, f, f11);
-                                }
-                                i6 = height5;
-                                r2 = str4;
-                                i5 = width6;
-                            } else {
-                                i5 = width6;
-                                i6 = height5;
-                            }
-                        }
-                    }
-                    x27 x27Var42 = x27Var2;
-                    r5 = x27Var42;
-                    r2 = x27Var42;
-                }
-            }
-            if (TextUtils.isEmpty(r2)) {
-                am.f3(new ob1(this, (byte) 8));
-                return x27Var2;
-            }
-            if (this.Y == 2 && !r2.startsWith("tg://login?token=")) {
-                am.f3(new ob1(this, (byte) 8));
-                return x27Var2;
-            }
-            x27 x27Var6 = new x27((byte) 13);
-            if (rectF != null) {
-                float M = am.M(25.0f);
-                float M2 = am.M(15.0f);
-                rectF.set(rectF.left - M, rectF.top - M2, rectF.right + M, rectF.bottom + M2);
-                float f13 = i5;
-                float f14 = i6;
-                rectF.set(rectF.left / f13, rectF.top / f14, rectF.right / f13, rectF.bottom / f14);
-            }
-            x27Var6.d = r5;
-            x27Var6.c = rectF;
-            x27Var6.b = r2;
-            return x27Var6;
-        } catch (Throwable unused2) {
-            am.f3(new ob1(this, (byte) 8));
-            return x27Var;
-        }
-    }
-
-    public final void n0() {
-        if (this.e0 == null) {
-            this.e0 = new RectF();
-        }
-        int width = this.fragmentView.getWidth();
-        int min = (int) (Math.min(width, r1) / 1.5f);
-        float f = width;
-        float height = this.fragmentView.getHeight();
-        this.e0.set(((width - min) / 2.0f) / f, ((r1 - min) / 2.0f) / height, ((width + min) / 2.0f) / f, ((r1 + min) / 2.0f) / height);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onActivityResultFragment(int i, int i2, Intent intent) {
-        if (i2 != -1 || i != 11 || intent == null || intent.getData() == null) {
-            return;
-        }
-        try {
-            Point e1 = am.e1();
-            x27 m0 = m0(null, 0, 0, 0, us5.H(null, intent.getData(), e1.x, e1.y, true));
-            if (m0 != null) {
-                vb1 vb1Var = this.O;
-                if (vb1Var != null) {
-                    vb1Var.A((String) m0.b);
-                }
-                finishFragment();
-            }
-        } catch (Throwable th) {
-            lf4.g(th, true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        CameraView cameraView = this.d;
-        if (cameraView != null) {
-            cameraView.destroy(false, null);
-            this.d = null;
-        }
-        this.e.quitSafely();
-        av4 av4Var = this.a;
-        if (av4Var != null) {
-            m18 m18Var = (m18) av4Var.a;
-            if (m18Var.b.remove(av4Var)) {
-                m18Var.a();
-            }
-            this.a = null;
-        }
-        ig0 ig0Var = this.X;
-        if (ig0Var != null) {
-            ig0Var.d();
-        }
+        setMeasuredDimension(size, size2);
     }
 }

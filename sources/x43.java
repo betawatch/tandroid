@@ -1,44 +1,77 @@
 // default package
 
-import org.json.JSONException;
+import android.os.Bundle;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class x43 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b53 b;
-    public final /* synthetic */ JSONException c;
+public abstract class x43 {
+    public Object a;
 
-    public /* synthetic */ x43(b53 b53Var, JSONException jSONException, byte b) {
-        this.a = b;
-        this.b = b53Var;
-        this.c = jSONException;
+    public x43(byte b) {
+        switch (b) {
+            case 2:
+                this.a = new Object();
+                break;
+            case 3:
+            default:
+                this.a = new LinkedHashMap();
+                break;
+            case 4:
+                this.a = new HashMap();
+                break;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        JSONException jSONException = this.c;
-        b53 b53Var = this.b;
-        switch (b) {
-            case 0:
-                n43 n43Var = b53Var.f;
-                if (n43Var != null) {
-                    n43Var.D(new y33(new i1((byte) 4), jSONException.getMessage()));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
-            default:
-                n43 n43Var2 = b53Var.f;
-                if (n43Var2 == null) {
-                    fx5.e("callback");
-                    throw null;
-                }
-                String message = jSONException.getMessage();
-                n43Var2.D((message == null || message.length() <= 0) ? new y33(new i1((byte) 4), "Unknown error") : new y33(new i1((byte) 4), message));
-                return;
+    public abstract Object a(Object obj);
+
+    public Object b(w43 w43Var) {
+        return null;
+    }
+
+    public final Object c(Object obj) {
+        synchronized (((HashMap) this.a)) {
+            if (((HashMap) this.a).containsKey(obj)) {
+                return ((HashMap) this.a).get(obj);
+            }
+            Object a = a(obj);
+            ((HashMap) this.a).put(obj, a);
+            return a;
         }
+    }
+
+    public void d() {
+        synchronized (this.a) {
+        }
+    }
+
+    public final void e() {
+        synchronized (this) {
+        }
+    }
+
+    public final void f() {
+        synchronized (this) {
+        }
+        e();
+    }
+
+    public final void g() {
+        synchronized (this) {
+        }
+    }
+
+    public /* synthetic */ x43(Object obj) {
+        this.a = obj;
+    }
+
+    public x43(String str, Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
+
+    public x43(k9d k9dVar, String str, xl5 xl5Var) {
+        this.a = k9dVar;
     }
 }

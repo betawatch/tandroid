@@ -1,105 +1,54 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.os.Looper;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Process;
+import android.util.Log;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class n84 {
-    public static final short E;
-    public static final boolean F;
-    public boolean A;
-    public final String B;
-    public boolean C;
-    public final boolean D;
-    public final Context a;
-    public final epb b;
-    public vnb c;
-    public final vnb d;
-    public vnb e;
-    public vnb f;
-    public final i10 g;
-    public final y41 h;
-    public Looper i;
-    public final int j;
-    public final x00 k;
-    public final boolean l;
-    public final boolean m;
-    public final r6a n;
-    public final t2a o;
-    public final short p;
-    public final short q;
-    public final short r;
-    public final ke3 s;
-    public final short t;
-    public final short u;
-    public final int v;
-    public final int w;
-    public final int x;
-    public final int y;
-    public final boolean z;
+public final class n84 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        String str = nkc.a;
-        String c = m0e.c(Build.DEVICE);
-        E = (c.contains("emulator") || c.contains("emu64a") || c.contains("emu64x") || c.contains("generic") || c.contains("vsoc")) ? (short) 30000 : (short) 10000;
-        F = true;
+    public /* synthetic */ n84(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public n84(Context context, vnb vnbVar, vnb vnbVar2) {
-        i10 i10Var = new i10(context, (byte) 4);
-        t50 t50Var = new t50((byte) 3);
-        i10 i10Var2 = new i10(context, (byte) 5);
-        y41 y41Var = new y41((byte) 6);
-        context.getClass();
-        this.a = context;
-        this.c = vnbVar;
-        this.d = vnbVar2;
-        this.e = i10Var;
-        this.f = t50Var;
-        this.g = i10Var2;
-        this.h = y41Var;
-        this.i = nkc.z();
-        this.k = x00.i;
-        this.l = true;
-        this.m = true;
-        this.n = r6a.f;
-        this.p = (short) 5000;
-        this.q = (short) 15000;
-        this.r = (short) 3000;
-        this.o = t2a.b;
-        this.s = new ke3(nkc.T(20L), nkc.T(500L));
-        this.b = epb.a;
-        this.t = (short) 500;
-        this.u = (short) 2000;
-        this.v = 600000;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        boolean z = F;
-        this.w = z ? E : (short) 2147483647;
-        this.x = z ? 60000 : i;
-        this.y = 600000;
-        this.z = true;
-        this.B = "";
-        this.j = -1000;
-        new pl2();
-        this.C = true;
-        this.D = true;
-    }
-
-    public final a94 a() {
-        g5f.p(!this.A);
-        this.A = true;
-        return new a94(this);
-    }
-
-    public final void b(me3 me3Var) {
-        g5f.p(!this.A);
-        this.f = new pe3(me3Var, (byte) 1);
-    }
-
-    public n84(Context context) {
-        this(context, new i10(context, (byte) 2), new i10(context, (byte) 3));
+    @Override // java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(10);
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((Runnable) obj).run();
+                break;
+            default:
+                ExecutorService executorService = (ExecutorService) obj;
+                try {
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", "Executing shutdown hook for awaitEvenIfOnMainThread task continuation executor", null);
+                    }
+                    executorService.shutdown();
+                    if (!executorService.awaitTermination(2L, TimeUnit.SECONDS)) {
+                        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                            Log.d("FirebaseCrashlytics", "awaitEvenIfOnMainThread task continuation executor did not shut down in the allocated time. Requesting immediate shutdown.", null);
+                        }
+                        executorService.shutdownNow();
+                        break;
+                    }
+                } catch (InterruptedException unused) {
+                    Locale locale = Locale.US;
+                    if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                        Log.d("FirebaseCrashlytics", "Interrupted while waiting for awaitEvenIfOnMainThread task continuation executor to shut down. Requesting immediate shutdown.", null);
+                    }
+                    executorService.shutdownNow();
+                    return;
+                }
+                break;
+        }
     }
 }

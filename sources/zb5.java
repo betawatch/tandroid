@@ -1,301 +1,417 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.Toast;
-import j$.util.Objects;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.tgnet.RequestDelegate;
+import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zb5 implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class zb5 extends yb5 {
+    public final ArrayList Q;
+    public boolean R;
 
-    public /* synthetic */ zb5(Object obj, Object obj2, Object obj3, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+    public zb5(boolean z) {
+        super(1000, z);
+        this.Q = new ArrayList(4);
+        this.R = true;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public boolean A1(View view) {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:100:0x01d6, code lost:
+    
+        r15 = r15 + r1;
+        mg9.N(r8, r1, r7, r15, r2);
+        r17 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:101:0x01df, code lost:
+    
+        if (r24.f != (-1)) goto L101;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:102:0x01e1, code lost:
+    
+        r1 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:104:0x01eb, code lost:
+    
+        if (r13.a.j() != false) goto L106;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:106:0x01f3, code lost:
+    
+        if (r13.a.m() == false) goto L151;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:108:0x01f8, code lost:
+    
+        r25.d |= r8.hasFocusable();
+        r10 = r10 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:109:0x01f5, code lost:
+    
+        r25.c = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:111:0x01e3, code lost:
+    
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:112:0x01d4, code lost:
+    
+        r1 = r17;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:115:0x01aa, code lost:
+    
+        r2 = r1 + r7;
+        r2 = r2 + r14;
+        r1 = r21.m;
+        r7 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:116:0x0204, code lost:
+    
+        r1 = r24.b;
+        r5 = r25.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:117:0x0209, code lost:
+    
+        if (r2 != (-1)) goto L111;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:118:0x020b, code lost:
+    
+        r1 = r1 - r5;
+        r2 = r1 - r14;
+        r2 = r1;
+        r1 = r21.m;
+        r5 = r2;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:119:0x021e, code lost:
+    
+        r7 = r1;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:120:0x0220, code lost:
+    
+        if (r1 >= r10) goto L134;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:121:0x0222, code lost:
+    
+        r8 = r21.L[r1];
+        r13 = (xb5) r8.getLayoutParams();
+        r15 = r21.q.c(r8);
+        r17 = r1;
+        r19 = r6;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:122:0x0239, code lost:
+    
+        if (r24.f != (-1)) goto L117;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:123:0x023b, code lost:
+    
+        r7 = r7 - r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:124:0x023c, code lost:
+    
+        r15 = r15 + r7;
+        mg9.N(r8, r7, r5, r15, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:125:0x0243, code lost:
+    
+        if (r24.f != 1) goto L120;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:126:0x0245, code lost:
+    
+        r7 = r15;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:128:0x024c, code lost:
+    
+        if (r13.a.j() != false) goto L124;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:130:0x0254, code lost:
+    
+        if (r13.a.m() == false) goto L153;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:132:0x0259, code lost:
+    
+        r25.d |= r8.hasFocusable();
+        r1 = r17 + 1;
+        r6 = r19;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:133:0x0256, code lost:
+    
+        r25.c = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:136:0x0217, code lost:
+    
+        r2 = r1 + r5;
+        r5 = r2;
+        r2 = r2 + r14;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:138:0x019b, code lost:
+    
+        if (r2 == 1) goto L88;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:140:0x00d8, code lost:
+    
+        r25.b = r16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:141:0x00dc, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:91:0x0195, code lost:
+    
+        if (r2 != (-1)) goto L108;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x019d, code lost:
+    
+        r1 = r24.b;
+        r7 = r25.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:93:0x01a1, code lost:
+    
+        if (r2 != r13) goto L91;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a3, code lost:
+    
+        r1 = r1 - r7;
+        r7 = r1 - r14;
+        r2 = r1;
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:95:0x01b6, code lost:
+    
+        r10 = r10 - 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:96:0x01b8, code lost:
+    
+        if (r10 < 0) goto L133;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:97:0x01ba, code lost:
+    
+        r8 = r21.L[r10];
+        r13 = (xb5) r8.getLayoutParams();
+        r15 = r21.q.c(r8);
+        r17 = r1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:98:0x01cf, code lost:
+    
+        if (r24.f != 1) goto L97;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:99:0x01d1, code lost:
+    
+        r1 = r17 - r15;
+     */
+    @Override // yb5, lb6
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void Y0(yj2 yj2Var, yg9 yg9Var, jb6 jb6Var, ib6 ib6Var) {
+        boolean z;
+        View[] viewArr;
         int i;
-        xl1 xl1Var;
-        xl1 xl1Var2;
-        byte b = this.a;
-        xl1 xl1Var3 = null;
-        int i2 = 0;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new tb5(tLObject, (ArrayList) obj3, (ArrayList) obj2, (v15) obj, (byte) 2));
-                break;
-            case 1:
-                yi5 yi5Var = (yi5) obj3;
-                String str = (String) obj;
-                zi5 zi5Var = yi5Var.r;
-                if (Objects.equals(yi5Var.h, (String) obj2) && (tLObject instanceof TLRPC.TL_messages_foundStickerSets)) {
-                    ArrayList arrayList = new ArrayList();
-                    ArrayList<TLRPC.StickerSetCovered> arrayList2 = ((TLRPC.TL_messages_foundStickerSets) tLObject).sets;
-                    int size = arrayList2.size();
-                    int i3 = 0;
-                    while (i3 < size) {
-                        TLRPC.StickerSetCovered stickerSetCovered = arrayList2.get(i3);
-                        i3++;
-                        TLRPC.StickerSetCovered stickerSetCovered2 = stickerSetCovered;
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = new TLRPC.TL_messages_stickerSet();
-                        TLRPC.StickerSet stickerSet = stickerSetCovered2.set;
-                        tL_messages_stickerSet.set = stickerSet;
-                        tL_messages_stickerSet.documents = stickerSetCovered2.covers;
-                        if (!zi5Var.O || stickerSet.emojis) {
-                            arrayList.add(tL_messages_stickerSet);
-                        }
+        int i2;
+        boolean z2;
+        View c;
+        int i3;
+        boolean z3;
+        yj2 yj2Var2 = yj2Var;
+        yg9 yg9Var2 = yg9Var;
+        int i4 = this.q.i();
+        int i5 = 0;
+        boolean z4 = true;
+        boolean z5 = jb6Var.e == 1;
+        ib6Var.a = 0;
+        int i6 = jb6Var.d;
+        boolean z6 = this.v;
+        Rect rect = this.P;
+        ArrayList arrayList = this.Q;
+        int i7 = -1;
+        if (z6 && jb6Var.f != -1 && z1(i6) && m(jb6Var.d + 1) == null) {
+            boolean z1 = z1(jb6Var.d + 1);
+            int i8 = jb6Var.d;
+            if (z1) {
+                i3 = i8 + 3;
+                jb6Var.d = i3;
+            } else {
+                i3 = i8 + 2;
+                jb6Var.d = i3;
+            }
+            int i9 = i3;
+            while (i9 > i6) {
+                View c2 = jb6Var.c(yj2Var2);
+                if (c2 != null) {
+                    arrayList.add(c2);
+                    if (i9 != i3) {
+                        c(c2, rect);
+                        v1(i4, c2, false);
+                        z3 = z4;
+                        int b = this.q.b(c2);
+                        jb6Var.b -= b;
+                        jb6Var.c += b;
+                        i9--;
+                        z4 = z3;
                     }
-                    String trim = str.toLowerCase(Locale.ROOT).trim();
-                    ArrayList arrayList3 = new ArrayList();
-                    i = ((e) zi5Var).currentAccount;
-                    ArrayList t0 = rx6.d0(i).t0(zi5Var.f0());
-                    int size2 = t0.size();
-                    while (i2 < size2) {
-                        Object obj4 = t0.get(i2);
-                        i2++;
-                        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) obj4;
-                        String str2 = tL_messages_stickerSet2.set.short_name;
-                        Locale locale = Locale.ROOT;
-                        if (str2.toLowerCase(locale).contains(trim) || tL_messages_stickerSet2.set.title.toLowerCase(locale).contains(trim)) {
-                            arrayList3.add(tL_messages_stickerSet2);
-                        }
-                    }
-                    am.f3(new tb5(yi5Var, arrayList, arrayList3, str, (byte) 5));
+                }
+                z3 = z4;
+                i9--;
+                z4 = z3;
+            }
+            z = z4;
+            jb6Var.d = i3;
+        } else {
+            z = true;
+        }
+        boolean z7 = z;
+        while (z7) {
+            int i10 = this.J;
+            boolean z8 = !arrayList.isEmpty();
+            int i11 = i5;
+            while (i11 < this.J && jb6Var.b(yg9Var2) && i10 > 0) {
+                int i12 = jb6Var.d;
+                i10 -= u1(i12, yj2Var2, yg9Var2);
+                if (i10 < 0) {
                     break;
                 }
-                break;
-            case 2:
-                String str3 = LaunchActivity.D1;
-                am.f3(new v15(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 13));
-                break;
-            case 3:
-                String str4 = LaunchActivity.D1;
-                am.f3(new v15(obj3, obj2, tLObject, (TLObject) obj, tL_error, (byte) 11));
-                break;
-            case 4:
-                String str5 = LaunchActivity.D1;
-                am.f3(new v15(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 10));
-                break;
-            case 5:
-                am.f3(new v15((byte) 14, obj3, (Object) tLObject, obj2, obj, tL_error));
-                break;
-            case 6:
-                am.f3(new ty5((pi6) obj3, (ce[]) obj2, (TLRPC.TL_messageMediaVenue) obj, (byte) 20));
-                break;
-            case 7:
-                am.f3(new v15((KeyEvent.Callback) obj3, tLObject, obj2, tL_error, (TLObject) obj, (byte) 16));
-                break;
-            case 8:
-                am.f3(new v15((KeyEvent.Callback) obj3, tLObject, obj2, tL_error, (TLObject) obj, (byte) 18));
-                break;
-            case 9:
-                am.f3(new v15((KeyEvent.Callback) obj3, tLObject, obj2, tL_error, (TLObject) obj, (byte) 17));
-                break;
-            case 10:
-                am.f3(new v15(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 19));
-                break;
-            case 11:
-                rx6 rx6Var = (rx6) obj3;
-                TLRPC.TL_messages_faveSticker tL_messages_faveSticker = (TLRPC.TL_messages_faveSticker) obj;
-                if (tL_error != null && hg4.r(tL_error.text) && obj2 != null) {
-                    rx6Var.getFileRefController().u(new Object[]{tL_messages_faveSticker}, obj2);
-                    break;
+                if (arrayList.isEmpty()) {
+                    c = jb6Var.c(yj2Var2);
                 } else {
-                    am.f3(new qu6(rx6Var, (byte) 7));
+                    c = (View) arrayList.get(i5);
+                    arrayList.remove(i5);
+                    jb6Var.d--;
+                }
+                if (c == null) {
                     break;
                 }
-            case 12:
-                rx6 rx6Var2 = (rx6) obj3;
-                TLRPC.TL_messages_saveRecentSticker tL_messages_saveRecentSticker = (TLRPC.TL_messages_saveRecentSticker) obj;
-                if (tL_error != null && hg4.r(tL_error.text) && obj2 != null) {
-                    rx6Var2.getFileRefController().u(new Object[]{tL_messages_saveRecentSticker}, obj2);
-                    break;
+                this.L[i11] = c;
+                i11++;
+                if (jb6Var.f == i7 && i10 <= 0 && z1(i12)) {
+                    z8 = z;
                 }
-                break;
-            case 13:
-                am.f3(new u37(tL_error, (l61) obj3, (z71) obj2, (Runnable) obj, (byte) 4));
-                break;
-            case 14:
-                nc7 nc7Var = (nc7) obj3;
-                String str6 = (String) obj2;
-                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = (TL_stats.TL_loadAsyncGraph) obj;
-                nc7Var.getClass();
-                if (tLObject instanceof TL_stats.TL_statsGraph) {
-                    try {
-                        xl1Var2 = cab.g0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), 1, false);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                        xl1Var2 = null;
-                    }
-                    xl1Var = xl1Var2;
-                } else {
-                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                        am.f3(new jn6((Object) nc7Var, tLObject, (byte) 23));
-                    }
-                    xl1Var = null;
-                }
-                am.f3(new v15((byte) 20, (Object) nc7Var, (Object) xl1Var, (Object) str6, (Object) tL_loadAsyncGraph, tL_error));
-                break;
-            case 15:
-                kc7 kc7Var = (kc7) obj3;
-                String str7 = (String) obj2;
-                bab babVar = (bab) obj;
-                if (tLObject instanceof TL_stats.TL_statsGraph) {
-                    try {
-                        xl1Var3 = cab.g0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), kc7Var.r.i, false);
-                    } catch (JSONException e2) {
-                        e2.printStackTrace();
-                    }
-                } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                    Toast.makeText(kc7Var.getContext(), ((TL_stats.TL_statsGraphError) tLObject).error, 1).show();
-                }
-                am.f3(new u37(kc7Var, xl1Var3, str7, babVar, (byte) 5));
-                break;
-            case 16:
-                li7 li7Var = (li7) obj3;
-                e eVar = (e) obj2;
-                TLRPC.TL_messages_createChat tL_messages_createChat = (TLRPC.TL_messages_createChat) obj;
-                if (tL_error == null) {
-                    if (tLObject instanceof TLRPC.TL_messages_invitedUsers) {
-                        TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) tLObject;
-                        li7Var.Z3(tL_messages_invitedUsers.updates, false);
-                        am.f3(new tg2(li7Var, tL_messages_invitedUsers, (byte) 9));
-                        break;
-                    }
-                } else {
-                    am.f3(new bf7(li7Var, tL_error, eVar, tL_messages_createChat, (byte) 2));
-                    break;
-                }
-                break;
-            case 17:
-                li7 li7Var2 = (li7) obj3;
-                e eVar2 = (e) obj2;
-                TLRPC.TL_channels_createChannel tL_channels_createChannel = (TLRPC.TL_channels_createChannel) obj;
-                if (tL_error == null) {
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    li7Var2.Z3(updates, false);
-                    am.f3(new zd7(li7Var2, updates, (byte) 8));
-                    break;
-                } else {
-                    am.f3(new bf7(li7Var2, tL_error, eVar2, tL_channels_createChannel, (byte) 1));
-                    break;
-                }
-            case 18:
-                li7 li7Var3 = (li7) obj3;
-                TLRPC.TL_messages_saveGif tL_messages_saveGif = (TLRPC.TL_messages_saveGif) obj;
-                if (tL_error != null && hg4.r(tL_error.text)) {
-                    li7Var3.getFileRefController().u(new Object[]{tL_messages_saveGif}, obj2);
-                    break;
-                }
-                break;
-            case 19:
-                am.f3(new v15((byte) 22, obj3, (Object) tLObject, obj2, obj, tL_error));
-                break;
-            case 20:
-                li7 li7Var4 = (li7) obj3;
-                TLRPC.ChatFull chatFull = (TLRPC.ChatFull) obj2;
-                String str8 = (String) obj;
-                if ((tLObject instanceof TLRPC.TL_boolTrue) && chatFull != null) {
-                    am.f3(new vm6((Object) li7Var4, (Object) chatFull, (Object) str8, (byte) 29));
-                    break;
-                }
-                break;
-            case 21:
-                li7 li7Var5 = (li7) obj3;
-                TLRPC.Chat chat = (TLRPC.Chat) obj2;
-                TLRPC.User user = (TLRPC.User) obj;
-                if (tLObject != null) {
-                    TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
-                    boolean T = ve2.T(chat);
-                    int i4 = tL_messages_affectedHistory.pts;
-                    int i5 = tL_messages_affectedHistory.pts_count;
-                    if (T) {
-                        li7Var5.W3(i4, i5, chat.id);
+                i5 = 0;
+            }
+            o1(i11, yj2Var2, yg9Var2, z5);
+            float f = 0.0f;
+            int i13 = 0;
+            for (int i14 = 0; i14 < i11; i14++) {
+                View view = this.L[i14];
+                if (jb6Var.k == null) {
+                    if (z5) {
+                        a(-1, view, false);
                     } else {
-                        li7Var5.X3(i4, -1, i5);
+                        a(0, view, false);
                     }
-                    li7Var5.getMessagesStorage().f2(chat != null ? -chat.id : user.id, null, false, 0, 0, false, null);
-                    break;
-                }
-                break;
-            case 22:
-                li7 li7Var6 = (li7) obj3;
-                pf7 pf7Var = (pf7) obj2;
-                bc2 bc2Var = (bc2) obj;
-                li7Var6.getClass();
-                if (tLObject == null) {
-                    if (tL_error != null && !"CHAT_NOT_MODIFIED".equals(tL_error.text)) {
-                        if (bc2Var != null) {
-                            bc2Var.run();
-                            break;
-                        }
-                    } else if (pf7Var != null) {
-                        pf7Var.run();
-                        break;
-                    }
+                    z2 = false;
+                } else if (z5) {
+                    a(-1, view, true);
+                    z2 = false;
                 } else {
-                    li7Var6.Z3((TLRPC.Updates) tLObject, false);
-                    am.f3(new xf7(li7Var6, (byte) 12));
-                    if (pf7Var != null) {
-                        pf7Var.run();
-                        break;
-                    }
+                    z2 = false;
+                    a(0, view, true);
                 }
-                break;
-            case 23:
-                am.f3(new v15((KeyEvent.Callback) obj3, tLObject, obj2, tL_error, (TLObject) obj, (byte) 28));
-                break;
-            case 24:
-                am.f3(new u37((bt7) obj3, (iu1) obj2, tLObject, (z95) obj, (byte) 13));
-                break;
-            case 25:
-                am.f3(new w78(obj3, (Object) tL_error, obj2, (Object) tLObject, obj, (byte) 1));
-                break;
-            case 26:
-                p pVar = (p) obj3;
-                m38 m38Var = (m38) obj2;
-                TLObject tLObject2 = (TLObject) obj;
-                pVar.getClass();
-                if (!(tLObject instanceof TLRPC.TL_payments_validatedRequestedInfo)) {
-                    am.f3(new n98(pVar, tL_error, tLObject2, (byte) 2));
+                c(view, rect);
+                v1(i4, view, z2);
+                int b2 = this.q.b(view);
+                if (b2 > i13) {
+                    i13 = b2;
+                }
+                float c3 = (this.q.c(view) * 1.0f) / ((xb5) view.getLayoutParams()).f;
+                if (c3 > f) {
+                    f = c3;
+                }
+            }
+            int i15 = 0;
+            while (true) {
+                viewArr = this.L;
+                if (i15 >= i11) {
                     break;
+                }
+                View view2 = viewArr[i15];
+                if (this.q.b(view2) != i13) {
+                    xb5 xb5Var = (xb5) view2.getLayoutParams();
+                    Rect rect2 = xb5Var.b;
+                    i = i15;
+                    i2 = i4;
+                    w1(mg9.s(false, this.K[xb5Var.f], TLObject.FLAG_30, rect2.left + rect2.right + ((ViewGroup.MarginLayoutParams) xb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) xb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) xb5Var).width), View.MeasureSpec.makeMeasureSpec(i13 - (((rect2.top + rect2.bottom) + ((ViewGroup.MarginLayoutParams) xb5Var).topMargin) + ((ViewGroup.MarginLayoutParams) xb5Var).bottomMargin), TLObject.FLAG_30), view2, true);
                 } else {
-                    am.f3(new fi7(pVar, (TLRPC.TL_payments_validatedRequestedInfo) tLObject, m38Var, (byte) 28));
-                    break;
+                    i = i15;
+                    i2 = i4;
                 }
-            case 27:
-                p pVar2 = (p) obj3;
-                pVar2.getClass();
-                am.f3(new w78((Object) pVar2, (Object) tL_error, (Object) tLObject, obj2, obj, (byte) 2));
-                break;
-            case 28:
-                am.f3(new u37((ud8) obj3, tLObject, (TL_stories.StoryItem) obj2, (xkc) obj, (byte) 19));
-                break;
-            default:
-                am.f3(new u37((si8) obj3, tLObject, (djc) obj2, (TLRPC.Photo) obj, (byte) 23));
-                break;
+                i15 = i + 1;
+                i4 = i2;
+            }
+            int i16 = i4;
+            boolean A1 = A1(viewArr[0]);
+            int i17 = jb6Var.f;
+            int i18 = A1 ? -1 : -1;
+            ib6Var.a += i13;
+            Arrays.fill(this.L, (Object) null);
+            yg9Var2 = yg9Var;
+            z = true;
+            z7 = z8;
+            i4 = i16;
+            z5 = z5;
+            i5 = 0;
+            i7 = -1;
+            yj2Var2 = yj2Var;
         }
     }
+
+    @Override // lb6
+    public final void d1(yj2 yj2Var, int i, int i2) {
+        if (i >= 0) {
+            int r = r();
+            if (!this.v) {
+                for (int i3 = 0; i3 < r; i3++) {
+                    View q = q(i3);
+                    if (q.getBottom() + ((ViewGroup.MarginLayoutParams) ((ng9) q.getLayoutParams())).bottomMargin <= i) {
+                        if (q.getHeight() + q.getTop() <= i) {
+                        }
+                    }
+                    c1(yj2Var, 0, i3);
+                    return;
+                }
+                return;
+            }
+            int i4 = r - 1;
+            for (int i5 = i4; i5 >= 0; i5--) {
+                View q2 = q(i5);
+                if (q2.getBottom() + ((ViewGroup.MarginLayoutParams) ((ng9) q2.getLayoutParams())).bottomMargin <= i) {
+                    if (q2.getHeight() + q2.getTop() <= i) {
+                    }
+                }
+                c1(yj2Var, i4, i5);
+                return;
+            }
+        }
+    }
+
+    @Override // lb6, mg9
+    public final boolean e() {
+        return this.R;
+    }
+
+    @Override // yb5
+    public final int[] p1(int i, int i2, int[] iArr) {
+        if (iArr == null || iArr.length != i + 1 || iArr[iArr.length - 1] != i2) {
+            iArr = new int[i + 1];
+        }
+        iArr[0] = 0;
+        for (int i3 = 1; i3 <= i; i3++) {
+            iArr[i3] = (int) Math.ceil((i3 / i) * i2);
+        }
+        return iArr;
+    }
+
+    @Override // yb5
+    public final void v1(int i, View view, boolean z) {
+        xb5 xb5Var = (xb5) view.getLayoutParams();
+        Rect rect = xb5Var.b;
+        int i2 = rect.top + rect.bottom + ((ViewGroup.MarginLayoutParams) xb5Var).topMargin + ((ViewGroup.MarginLayoutParams) xb5Var).bottomMargin;
+        w1(mg9.s(false, this.K[xb5Var.f], i, rect.left + rect.right + ((ViewGroup.MarginLayoutParams) xb5Var).leftMargin + ((ViewGroup.MarginLayoutParams) xb5Var).rightMargin, ((ViewGroup.MarginLayoutParams) xb5Var).width), mg9.s(true, this.q.k(), this.l, i2, ((ViewGroup.MarginLayoutParams) xb5Var).height), view, z);
+    }
+
+    public abstract boolean z1(int i);
 }

@@ -1,38 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class di9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ji9 b;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public /* synthetic */ di9(ji9 ji9Var, byte b) {
-        this.a = b;
-        this.b = ji9Var;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class di9 extends c4 {
+    public static final Parcelable.Creator<di9> CREATOR = new n37((byte) 16);
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ji9 ji9Var = this.b;
-        switch (b) {
-            case 0:
-                ii9 ii9Var = ji9Var.a;
-                if (ii9Var != null) {
-                    ii9Var.u();
-                    break;
-                }
-                break;
-            case 1:
-                ji9Var.c.a(ji9Var.r);
-                hi9 hi9Var = ji9Var.d;
-                hi9Var.getClass();
-                hi9Var.postRunnable(new gi9(hi9Var, (byte) 1));
-                ji9Var.d = null;
-                break;
-            default:
-                ji9Var.c.q(ji9Var.y);
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        c9f.s(parcel, c9f.r(parcel, 20293));
     }
 }

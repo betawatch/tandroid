@@ -1,148 +1,104 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.os.Build;
+import android.view.View;
+import android.view.animation.PathInterpolator;
+import android.widget.FrameLayout;
+import java.util.Iterator;
+import java.util.List;
+import java.util.WeakHashMap;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ccd implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public acd e;
-    public boolean f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public class ccd {
+    public static final RectF e = new RectF();
+    public static final Rect f = new Rect();
+    public edd a;
+    public final FrameLayout b;
+    public int c;
+    public final nh9 d = new nh9(0, false);
 
-    public ccd(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new rx7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
-    }
-
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
-            }
-            acd acdVar = this.e;
-            if (acdVar == null || !acdVar.isBinderAlive()) {
-                c();
-                return;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-            }
-            this.e.a((bcd) this.d.poll());
-        }
-    }
-
-    public final synchronized Task b(Intent intent) {
-        bcd bcdVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        bcdVar = new bcd(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        bcdVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new cyb(scheduledThreadPoolExecutor.schedule(new j2d(bcdVar, (byte) 12), 20L, TimeUnit.SECONDS), (byte) 28));
-        this.d.add(bcdVar);
-        a();
-        return bcdVar.b.getTask();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c() {
-        ccd ccdVar;
-        ArrayDeque arrayDeque;
-        a55 F;
-        Context context;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
-            sb.append(!this.f);
-            Log.d("FirebaseMessaging", sb.toString());
-        }
-        if (this.f) {
+    public ccd(FrameLayout frameLayout) {
+        this.b = frameLayout;
+        WeakHashMap weakHashMap = jrc.a;
+        if (Build.VERSION.SDK_INT >= 30) {
+            ncd.g(frameLayout, this);
             return;
         }
-        this.f = true;
-        try {
-            F = a55.F();
-            context = this.a;
-            ccdVar = this;
-            try {
-            } catch (SecurityException e) {
-                e = e;
-                Log.e("FirebaseMessaging", "Exception while binding the service", e);
-                ccdVar.f = false;
-                while (true) {
-                    arrayDeque = ccdVar.d;
-                    if (!arrayDeque.isEmpty()) {
-                    }
-                    ((bcd) arrayDeque.poll()).b.trySetResult(null);
+        PathInterpolator pathInterpolator = lcd.e;
+        View.OnApplyWindowInsetsListener kcdVar = new kcd(frameLayout, this);
+        frameLayout.setTag(R.id.tag_window_insets_animation_callback, kcdVar);
+        if (frameLayout.getTag(R.id.tag_compat_insets_dispatch) == null && frameLayout.getTag(R.id.tag_on_apply_window_listener) == null) {
+            frameLayout.setOnApplyWindowInsetsListener(kcdVar);
+        }
+    }
+
+    public static edd a(edd eddVar, View view, View view2) {
+        if (view == null || view2 == null || eddVar == null) {
+            return null;
+        }
+        RectF rectF = e;
+        if (!ysc.c(view, view2, rectF)) {
+            return null;
+        }
+        Rect rect = f;
+        rectF.round(rect);
+        int i = rect.left;
+        int i2 = rect.top;
+        int width = view2.getWidth() - rect.right;
+        int height = view2.getHeight() - rect.bottom;
+        if (i == 0 && i2 == 0 && width == 0 && height == 0) {
+            return eddVar;
+        }
+        return eddVar.a.m(Math.max(0, i), Math.max(0, i2), Math.max(0, width), Math.max(0, height));
+    }
+
+    public void b(pcd pcdVar) {
+        int i = this.c;
+        if (i != 0) {
+            int i2 = i - 1;
+            this.c = i2;
+            if (i2 == 0) {
+                Iterator it = this.d.iterator();
+                while (it.hasNext()) {
+                    ((bcd) it.next()).Q();
                 }
             }
-        } catch (SecurityException e2) {
-            e = e2;
-            ccdVar = this;
         }
-        if (F.M(context, context.getClass().getName(), this.b, ccdVar, 65)) {
-            return;
+    }
+
+    public final void d(edd eddVar, List list) {
+        Iterator it = list.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            i |= ((pcd) it.next()).a.c();
         }
-        Log.e("FirebaseMessaging", "binding to the service failed");
-        ccdVar.f = false;
-        while (true) {
-            arrayDeque = ccdVar.d;
-            if (!arrayDeque.isEmpty()) {
-                return;
-            } else {
-                ((bcd) arrayDeque.poll()).b.trySetResult(null);
+        if (z3e.a(i, 8)) {
+            Iterator it2 = this.d.iterator();
+            while (it2.hasNext()) {
+                bcd bcdVar = (bcd) it2.next();
+                edd a = a(eddVar, bcdVar.S(), this.b);
+                if (a != null) {
+                    bcdVar.p(a);
+                }
             }
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
+    public jgc e(pcd pcdVar, jgc jgcVar) {
+        if (this.c == 0) {
+            Iterator it = this.d.iterator();
+            while (it.hasNext()) {
+                ((bcd) it.next()).x();
+            }
         }
-        this.f = false;
-        if (iBinder instanceof acd) {
-            this.e = (acd) iBinder;
-            a();
-            return;
-        }
-        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-        ArrayDeque arrayDeque = this.d;
-        while (!arrayDeque.isEmpty()) {
-            ((bcd) arrayDeque.poll()).b.trySetResult(null);
-        }
+        this.c++;
+        return jgcVar;
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
-        }
-        a();
+    public void c(pcd pcdVar) {
     }
 }

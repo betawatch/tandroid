@@ -1,30 +1,56 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.messenger.voip.GroupCallMessage;
+import android.app.Activity;
+import android.content.Context;
+import android.os.Handler;
+import android.view.View;
+import android.view.Window;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class dt4 implements eh3 {
-    public final b6 a;
-    public final jf5 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class dt4 extends cye implements trc, v96, p2a, ju4 {
+    public final Activity a;
+    public final Context b;
+    public final Handler c;
+    public final gu4 d;
+    public final /* synthetic */ et4 e;
 
-    public dt4(b6 b6Var, GroupCallMessage groupCallMessage) {
-        jf5 jf5Var = new jf5(b6Var.getContext());
-        this.b = jf5Var;
-        jf5Var.setBackgroundColor(vo2.o(-16777216, 34));
-        xxa xxaVar = jf5Var.w;
-        xxaVar.setMaxLines(1);
-        xxaVar.setSingleLine(true);
-        xxaVar.setEllipsize(TextUtils.TruncateAt.END);
-        jf5Var.set(groupCallMessage);
-        jf5Var.setAlpha(0.0f);
-        this.a = b6Var;
-        b6Var.addView(jf5Var);
+    public dt4(et4 et4Var) {
+        this.e = et4Var;
+        Handler handler = new Handler();
+        this.a = et4Var;
+        this.b = et4Var;
+        this.c = handler;
+        this.d = new gu4();
     }
 
-    @Override // eh3
+    @Override // cye
+    public final View b(int i) {
+        return this.e.findViewById(i);
+    }
+
+    @Override // cye
+    public final boolean c() {
+        Window window = this.e.getWindow();
+        return (window == null || window.peekDecorView() == null) ? false : true;
+    }
+
+    @Override // trc
+    public final src f() {
+        return this.e.f();
+    }
+
+    @Override // p2a
+    public final op g() {
+        return (op) this.e.e.d;
+    }
+
+    @Override // v96
+    public final x96 m() {
+        return this.e.L;
+    }
+
+    @Override // ju4
     public final void a() {
-        this.a.removeView(this.b);
     }
 }

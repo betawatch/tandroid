@@ -9,7 +9,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class d {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -24,14 +24,14 @@ public final class d {
         if (backgroundImage != null) {
             backgroundImage.draw(canvas);
         }
-        hw1 hw1Var = chatActivityEnterView.E3;
-        fs1 fs1Var = hw1Var != null ? hw1Var.A0 : null;
-        if (fs1Var == null || fs1Var.getWidth() <= 0) {
+        gw1 gw1Var = chatActivityEnterView.E3;
+        es1 es1Var = gw1Var != null ? gw1Var.A0 : null;
+        if (es1Var == null || es1Var.getWidth() <= 0) {
             return;
         }
         canvas.save();
-        canvas.translate(fs1Var.getX(), fs1Var.getY());
-        fs1Var.draw(canvas);
+        canvas.translate(es1Var.getX(), es1Var.getY());
+        es1Var.draw(canvas);
         canvas.restore();
     }
 
@@ -41,20 +41,20 @@ public final class d {
         if (by1Var != null) {
             by1Var.invalidate();
         }
-        chatActivityEnterView.x2(chatActivityEnterView.k7);
-        kp3 kp3Var = chatActivityEnterView.j1;
-        boolean z = kp3Var != null && kp3Var.q();
+        chatActivityEnterView.x2(chatActivityEnterView.i7);
+        xp3 xp3Var = chatActivityEnterView.j1;
+        boolean z = xp3Var != null && xp3Var.q();
         az1 az1Var = chatActivityEnterView.F0;
         Editable text = az1Var == null ? null : az1Var.getText();
         az1 az1Var2 = chatActivityEnterView.F0;
         chatActivityEnterView.j2((az1Var2 == null || az1Var2.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         chatActivityEnterView.v6 = z;
-        hw1 hw1Var = chatActivityEnterView.E3;
-        if (hw1Var != null) {
-            hw1Var.gd();
-            jnb jnbVar = hw1Var.s1;
-            if (jnbVar != null) {
-                jnbVar.e();
+        gw1 gw1Var = chatActivityEnterView.E3;
+        if (gw1Var != null) {
+            gw1Var.ed();
+            uob uobVar = gw1Var.s1;
+            if (uobVar != null) {
+                uobVar.e();
             }
         }
     }
@@ -63,8 +63,8 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         by1 by1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = jwb.Ll;
-        int i3 = ChatActivityEnterView.W7;
+        int i2 = vxb.Fl;
+        int i3 = ChatActivityEnterView.U7;
         int I0 = chatActivityEnterView.I0(i2);
         if (f <= 0.004f) {
             if (chatActivityEnterView.B1 != 0) {
@@ -74,7 +74,7 @@ public final class d {
             }
             return;
         }
-        int f2 = vo2.f(Math.min(1.0f, f), I0, i | (-16777216)) & (-117901064);
+        int f2 = hp2.f(Math.min(1.0f, f), I0, i | (-16777216)) & (-117901064);
         if (f2 == chatActivityEnterView.B1) {
             return;
         }
@@ -115,9 +115,9 @@ public final class d {
             chatActivityEnterView.c2((chatActivityEnterView.F0.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         }
         chatActivityEnterView.v2();
-        xwb xwbVar = chatActivityEnterView.e2;
-        if (xwbVar != null) {
-            xwbVar.invalidate();
+        jyb jybVar = chatActivityEnterView.e2;
+        if (jybVar != null) {
+            jybVar.invalidate();
         }
         dy1 dy1Var = chatActivityEnterView.g2;
         if (dy1Var != null) {

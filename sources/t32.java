@@ -5,7 +5,7 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class t32 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ byte a;
@@ -22,14 +22,14 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
     public final boolean onDown(MotionEvent motionEvent) {
         switch (this.a) {
             case 1:
-                r73 r73Var = (r73) this.c;
-                o73 o73Var = r73Var.r;
-                if (r73Var.n) {
-                    r73Var.removeCallbacks(o73Var);
+                f83 f83Var = (f83) this.c;
+                c83 c83Var = f83Var.r;
+                if (f83Var.n) {
+                    f83Var.removeCallbacks(c83Var);
                 }
-                r73Var.n = true;
-                r73Var.postDelayed(o73Var, 200L);
-                r73Var.h.run();
+                f83Var.n = true;
+                f83Var.postDelayed(c83Var, 200L);
+                f83Var.h.run();
                 return true;
             case 2:
                 return true;
@@ -59,22 +59,22 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
                 float y = motionEvent.getY();
                 float x2 = motionEvent2.getX();
                 float y2 = motionEvent2.getY();
-                Typeface typeface = am.a;
+                Typeface typeface = bm.a;
                 float f3 = x2 - x;
                 float f4 = y2 - y;
                 float sqrt = (float) Math.sqrt((f4 * f4) + (f3 * f3));
                 float eventTime = motionEvent2.getEventTime() - motionEvent.getEventTime();
-                if (f2 >= am.M(650.0f) && ((sqrt > am.M(200.0f) || eventTime > 250.0f) && ((uw0Var = v32Var.y) == null || uw0Var.getScrollY() == 0))) {
+                if (f2 >= bm.M(650.0f) && ((sqrt > bm.M(200.0f) || eventTime > 250.0f) && ((uw0Var = v32Var.y) == null || uw0Var.getScrollY() == 0))) {
                     v32Var.x = true;
                     float f5 = v32Var.r;
                     if (f5 < v32Var.I && !v32Var.K) {
                         v32Var.d(0.0f);
-                    } else if (v32Var.K && v32Var.M && (v32Var.R == (-v32Var.f) + v32Var.e || (f5 <= (-r7) && f2 < am.M(1200.0f)))) {
+                    } else if (v32Var.K && v32Var.M && (v32Var.R == (-v32Var.f) + v32Var.e || (f5 <= (-r7) && f2 < bm.M(1200.0f)))) {
                         v32Var.d((-v32Var.f) + v32Var.e);
                     } else {
                         u32 u32Var = v32Var.G;
                         if (u32Var != null) {
-                            u32Var.e(false);
+                            u32Var.c(false);
                         }
                     }
                 } else {
@@ -94,11 +94,11 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
             default:
                 return super.onFling(motionEvent, motionEvent2, f, f2);
             case 2:
-                xq8 xq8Var = (xq8) viewGroup;
-                if (!xq8Var.f && !xq8Var.h && f >= 600.0f) {
-                    xq8Var.e = false;
-                    xq8Var.h = false;
-                    xq8Var.a(0.0f, f / 6000.0f);
+                xr8 xr8Var = (xr8) viewGroup;
+                if (!xr8Var.f && !xr8Var.h && f >= 600.0f) {
+                    xr8Var.e = false;
+                    xr8Var.h = false;
+                    xr8Var.a(0.0f, f / 6000.0f);
                 }
                 return false;
         }
@@ -147,7 +147,7 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
                     }
                 }
                 if (!v32Var.c && !v32Var.d && v32Var.N && (!v32Var.O || v32Var.r != (-v32Var.f) + v32Var.e || v32Var.b(false))) {
-                    if (((Boolean) v32Var.J.j(null)).booleanValue() && v32Var.r == (-v32Var.f) + v32Var.e) {
+                    if (((Boolean) v32Var.J.n(null)).booleanValue() && v32Var.r == (-v32Var.f) + v32Var.e) {
                         v32Var.d = true;
                     } else {
                         float f7 = i;
@@ -178,7 +178,7 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
                         } else {
                             if (v32Var.y != null) {
                                 float scrollY = r5.getScrollY() + f3;
-                                v32Var.y.setScrollY((int) i2f.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), v32Var.y.getHeight()) - v32Var.e));
+                                v32Var.y.setScrollY((int) c4f.a(scrollY, 0.0f, Math.max(r1.getContentHeight(), v32Var.y.getHeight()) - v32Var.e));
                                 if (scrollY < 0.0f) {
                                     v32Var.r -= scrollY;
                                 }
@@ -191,10 +191,10 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
                         v32Var.r = f9;
                         if (v32Var.y != null && f9 < (-v32Var.f) + v32Var.e) {
                             float scrollY2 = r1.getScrollY() - ((v32Var.r + v32Var.f) - v32Var.e);
-                            v32Var.y.setScrollY((int) i2f.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), v32Var.y.getHeight()) - v32Var.e));
+                            v32Var.y.setScrollY((int) c4f.a(scrollY2, 0.0f, Math.max(r3.getContentHeight(), v32Var.y.getHeight()) - v32Var.e));
                         }
                     }
-                    float a = i2f.a(v32Var.r, (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
+                    float a = c4f.a(v32Var.r, (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
                     v32Var.r = a;
                     if (v32Var.K && !v32Var.M) {
                         v32Var.r = Math.min(a, (-v32Var.f) + v32Var.e);
@@ -203,44 +203,44 @@ public final class t32 extends GestureDetector.SimpleOnGestureListener {
                 }
                 return true;
             case 1:
-                r73 r73Var = (r73) viewGroup;
-                if (r73Var.n || r73Var.f) {
+                f83 f83Var = (f83) viewGroup;
+                if (f83Var.n || f83Var.f) {
                     float f10 = i;
                     if (Math.abs(f) >= f10 || Math.abs(f2) >= f10) {
-                        r73Var.n = false;
-                        r73Var.f = false;
-                        r73Var.removeCallbacks(r73Var.r);
-                        r73Var.removeCallbacks(r73Var.h);
+                        f83Var.n = false;
+                        f83Var.f = false;
+                        f83Var.removeCallbacks(f83Var.r);
+                        f83Var.removeCallbacks(f83Var.h);
                     }
                 }
                 return false;
             default:
-                xq8 xq8Var = (xq8) viewGroup;
-                if (xq8Var.e || xq8Var.h) {
+                xr8 xr8Var = (xr8) viewGroup;
+                if (xr8Var.e || xr8Var.h) {
                     motionEvent3 = motionEvent2;
                 } else {
-                    if (xq8Var.E || xq8Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
+                    if (xr8Var.E || xr8Var.b != 1.0f || f > (-i) || Math.abs(f) < Math.abs(1.5f * f2)) {
                         motionEvent3 = motionEvent2;
                     } else {
                         motionEvent3 = motionEvent2;
-                        if (!xq8Var.d(xq8Var.getChildAt(xq8Var.b > 0.5f ? 1 : 0), motionEvent3)) {
-                            xq8Var.e = true;
+                        if (!xr8Var.d(xr8Var.getChildAt(xr8Var.b > 0.5f ? 1 : 0), motionEvent3)) {
+                            xr8Var.e = true;
                             MotionEvent obtain2 = MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0);
-                            while (i2 < xq8Var.getChildCount()) {
-                                xq8Var.getChildAt(i2).dispatchTouchEvent(obtain2);
+                            while (i2 < xr8Var.getChildCount()) {
+                                xr8Var.getChildAt(i2).dispatchTouchEvent(obtain2);
                                 i2++;
                             }
                             obtain2.recycle();
                         }
                     }
-                    xq8Var.h = true;
+                    xr8Var.h = true;
                 }
-                if (xq8Var.e) {
-                    xq8Var.c = -1.0f;
-                    xq8Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / xq8Var.getWidth()));
-                    xq8Var.c(true);
+                if (xr8Var.e) {
+                    xr8Var.c = -1.0f;
+                    xr8Var.b = 1.0f - Math.max(0.0f, Math.min(1.0f, (motionEvent3.getX() - motionEvent.getX()) / xr8Var.getWidth()));
+                    xr8Var.c(true);
                 }
-                return xq8Var.e;
+                return xr8Var.e;
         }
     }
 }

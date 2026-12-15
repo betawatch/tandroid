@@ -1,46 +1,42 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.zip.CRC32;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class jrd implements ai1 {
+    public final bod a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public abstract class jrd {
-    public static final byte[] a = {-119, 80, 78, 71, 13, 10, 26, 10};
-
-    public static long a(int i, byte[] bArr) {
-        return ((bArr[i] & 255) << 24) | ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+    public jrd(bod bodVar) {
+        this.a = bodVar;
     }
 
-    public static void b(long j, byte[] bArr, int i) {
-        bArr[i] = (byte) (j >>> 24);
-        bArr[i + 1] = (byte) (j >>> 16);
-        bArr[i + 2] = (byte) (j >>> 8);
-        bArr[i + 3] = (byte) j;
+    @Override // ai1
+    public final void a(wtd wtdVar) {
+        z6f.i(wtdVar, "channel must not be null");
     }
 
-    public static boolean c(int i, String str, byte[] bArr) {
-        for (int i2 = 0; i2 < 4; i2++) {
-            if (bArr[i + i2] != str.charAt(i2)) {
-                return false;
-            }
+    @Override // ai1
+    public final void b(wtd wtdVar) {
+        z6f.i(wtdVar, "channel must not be null");
+    }
+
+    @Override // ai1
+    public final void c(wtd wtdVar) {
+        z6f.i(wtdVar, "channel must not be null");
+    }
+
+    @Override // ai1
+    public final void d(wtd wtdVar) {
+        z6f.i(wtdVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return true;
+        return obj != null && jrd.class == obj.getClass() && this.a == ((jrd) obj).a;
     }
 
-    public static void d(ByteArrayOutputStream byteArrayOutputStream, String str, byte[] bArr, CRC32 crc32) {
-        byte[] bArr2 = new byte[8];
-        b(bArr.length, bArr2, 0);
-        for (int i = 0; i < 4; i++) {
-            bArr2[i + 4] = (byte) str.charAt(i);
-        }
-        byteArrayOutputStream.write(bArr2, 0, 8);
-        byteArrayOutputStream.write(bArr, 0, bArr.length);
-        crc32.reset();
-        crc32.update(bArr2, 4, 4);
-        crc32.update(bArr, 0, bArr.length);
-        byte[] bArr3 = new byte[4];
-        b(crc32.getValue(), bArr3, 0);
-        byteArrayOutputStream.write(bArr3, 0, 4);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

@@ -1,56 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class kja extends fgc {
-    static {
-        fgc.h(new kja());
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class kja extends c4 {
+    public static final Parcelable.Creator<kja> CREATOR = new y4e((byte) 4);
+    public final mz6 a;
+    public String b;
+    public final JSONObject c;
+
+    public kja(mz6 mz6Var, JSONObject jSONObject) {
+        this.a = mz6Var;
+        this.c = jSONObject;
     }
 
-    public static ggc i(String str, CharSequence charSequence, String str2, View.OnClickListener onClickListener, CharSequence charSequence2, View.OnClickListener onClickListener2) {
-        ggc L = ggc.L(kja.class);
-        L.m = str;
-        L.n = charSequence;
-        L.o = str2;
-        L.E = onClickListener;
-        L.p = charSequence2;
-        L.F = onClickListener2;
-        return L;
-    }
-
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        lja ljaVar = (lja) view;
-        CharSequence charSequence = ggcVar.m;
-        CharSequence charSequence2 = ggcVar.n;
-        CharSequence charSequence3 = ggcVar.o;
-        View.OnClickListener onClickListener = ggcVar.E;
-        CharSequence charSequence4 = ggcVar.p;
-        View.OnClickListener onClickListener2 = ggcVar.F;
-        l61 l61Var = ljaVar.e;
-        hc6 hc6Var = ljaVar.b;
-        hc6Var.setText(ay3.m(charSequence, hc6Var.getPaint().getFontMetricsInt(), false, null, 0));
-        hc6 hc6Var2 = ljaVar.c;
-        hc6Var2.setText(ay3.m(charSequence2, hc6Var2.getPaint().getFontMetricsInt(), false, null, 0));
-        l61 l61Var2 = ljaVar.d;
-        l61Var2.setVisibility(TextUtils.isEmpty(charSequence3) ? 8 : 0);
-        l61Var2.setText(charSequence3);
-        l61Var2.setOnClickListener(onClickListener);
-        l61Var.setText(charSequence4);
-        l61Var.setOnClickListener(onClickListener2);
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new lja(context, ewbVar);
-    }
-
-    @Override // fgc
-    public final boolean f() {
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof kja)) {
+            return false;
+        }
+        kja kjaVar = (kja) obj;
+        if (k36.a(this.c, kjaVar.c)) {
+            return x5f.a(this.a, kjaVar.a);
+        }
         return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, String.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.c;
+        this.b = jSONObject == null ? null : jSONObject.toString();
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 2, this.a, i);
+        c9f.l(parcel, 3, this.b);
+        c9f.s(parcel, r);
     }
 }

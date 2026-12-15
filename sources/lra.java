@@ -1,25 +1,11 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface lra {
+    c8 B0(String str);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class lra extends ez2 {
-    public mra a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ mra c;
-    public int d;
+    c8 e2(int i, Runnable runnable, String str, boolean z, boolean z2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lra(mra mraVar, ez2 ez2Var) {
-        super(ez2Var);
-        this.c = mraVar;
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.a(null, this);
-    }
+    void w0();
 }

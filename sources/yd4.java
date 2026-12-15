@@ -1,64 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yd4 extends y1 {
-    public final xd4 a;
-    public String b;
-    public final StringBuilder c;
+public final /* synthetic */ class yd4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wf b;
 
-    public yd4(char c, int i, int i2) {
-        xd4 xd4Var = new xd4();
-        this.a = xd4Var;
-        this.c = new StringBuilder();
-        xd4Var.g = c;
-        xd4Var.h = i;
-        xd4Var.i = i2;
+    public /* synthetic */ yd4(wf wfVar, byte b) {
+        this.a = b;
+        this.b = wfVar;
     }
 
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        if (this.b == null) {
-            this.b = charSequence.toString();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        wf wfVar = this.b;
+        switch (b) {
+            case 0:
+                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
+            case 1:
+                ((ge4) wfVar.c).a(wfVar.b, -3, (ArrayList) wfVar.d);
+                break;
+            default:
+                ((ge4) wfVar.c).a(wfVar.b, -4, (ArrayList) wfVar.d);
+                break;
         }
-        StringBuilder sb = this.c;
-        sb.append(charSequence);
-        sb.append('\n');
-    }
-
-    @Override // y1
-    public final void d() {
-        String a = d74.a(this.b.trim());
-        xd4 xd4Var = this.a;
-        xd4Var.j = a;
-        xd4Var.k = this.c.toString();
-    }
-
-    @Override // y1
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final qm2 h(vr3 vr3Var) {
-        int i = vr3Var.e;
-        int i2 = vr3Var.b;
-        String str = vr3Var.a;
-        int i3 = vr3Var.g;
-        xd4 xd4Var = this.a;
-        if (i3 < 4) {
-            char c = xd4Var.g;
-            int i4 = xd4Var.h;
-            int b = n4f.b(c, str, i, str.length()) - i;
-            if (b >= i4 && n4f.c(i + b, str.length(), str) == str.length()) {
-                return new qm2(-1, -1, true);
-            }
-        }
-        int length = str.length();
-        for (int i5 = xd4Var.i; i5 > 0 && i2 < length && str.charAt(i2) == ' '; i5--) {
-            i2++;
-        }
-        return qm2.a(i2);
     }
 }

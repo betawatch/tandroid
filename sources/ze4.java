@@ -1,39 +1,65 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ze4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gf4 b;
+    public final /* synthetic */ ef4 b;
+    public final /* synthetic */ boolean c;
 
-    public /* synthetic */ ze4(gf4 gf4Var, byte b) {
+    public /* synthetic */ ze4(ef4 ef4Var, boolean z, byte b) {
         this.a = b;
-        this.b = gf4Var;
+        this.b = ef4Var;
+        this.c = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        gf4 gf4Var = this.b;
+        boolean z = this.c;
+        ef4 ef4Var = this.b;
         switch (b) {
             case 0:
-                if4[] if4VarArr = gf4Var.c;
-                if4[] if4VarArr2 = gf4Var.b;
-                for (int i = 0; i < if4VarArr2.length; i++) {
-                    if (((ArrayList) if4VarArr2[i].d).size() > 0 || ((ArrayList) if4VarArr[i].d).size() > 0) {
-                        lf4.b("download queue: dc" + (i + 1) + " account=" + gf4Var.currentAccount + " small_operations=" + ((ArrayList) if4VarArr2[i].d).size() + " large_operations=" + ((ArrayList) if4VarArr[i].d).size());
+                try {
+                    ef4Var.i(0, z, false);
+                    break;
+                } catch (Exception unused) {
+                    ef4Var.h(0, false);
+                    return;
+                }
+            case 1:
+                String str = ef4Var.P0;
+                if (o21.a) {
+                    zf4.b("finished downloading file to " + ef4Var.L0 + " time = " + (System.currentTimeMillis() - ef4Var.d1) + " dc = " + ef4Var.T + " size = " + bm.j0(ef4Var.b0, false, false));
+                }
+                if (z) {
+                    int i = ef4Var.b1;
+                    if (i == 50331648) {
+                        tbb.c(ef4Var.R).g(a.f(), 3, 1);
+                    } else if (i == 33554432) {
+                        tbb.c(ef4Var.R).g(a.f(), 2, 1);
+                    } else if (i == 16777216) {
+                        tbb.c(ef4Var.R).g(a.f(), 4, 1);
+                    } else if (i == 67108864) {
+                        if (str == null || !(str.toLowerCase().endsWith("mp3") || str.toLowerCase().endsWith("m4a"))) {
+                            tbb.c(ef4Var.R).g(a.f(), 5, 1);
+                        } else {
+                            tbb.c(ef4Var.R).g(a.f(), 7, 1);
+                        }
                     }
                 }
-                if (o21.a) {
-                    gf4.K.a(gf4Var.I);
-                    gf4.K.c(gf4Var.I, 10000L);
-                    break;
-                }
+                ef4Var.g0.c(ef4Var, ef4Var.L0);
                 break;
             default:
-                gf4Var.getNotificationCenter().k(ru7.g5, new Object[0]);
+                ef4Var.Q = 0L;
+                ef4Var.c(null, true, true);
+                ef4Var.y = z;
+                if (ef4Var.j0 != 0 && !ef4Var.e && !ef4Var.j && !ef4Var.r0) {
+                    ef4Var.r();
+                }
+                ef4Var.q(-1);
                 break;
         }
     }

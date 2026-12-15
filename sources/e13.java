@@ -1,40 +1,36 @@
 // default package
 
-import android.util.Log;
-import java.util.concurrent.atomic.AtomicReference;
+import j$.util.function.BiConsumer$-CC;
+import java.util.List;
+import java.util.function.BiConsumer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class e13 {
-    public static final rje c = new rje();
-    public final h18 a;
-    public final AtomicReference b = new AtomicReference(null);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e13 implements BiConsumer {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wz0 b;
 
-    public e13(h18 h18Var) {
-        this.a = h18Var;
-        h18Var.a(new lv2(this, (byte) 3));
+    public /* synthetic */ e13(wz0 wz0Var, byte b) {
+        this.a = b;
+        this.b = wz0Var;
     }
 
-    public final rje a() {
-        e13 e13Var = (e13) this.b.get();
-        return e13Var == null ? c : e13Var.a();
-    }
-
-    public final boolean b() {
-        e13 e13Var = (e13) this.b.get();
-        return e13Var != null && e13Var.b();
-    }
-
-    public final boolean c() {
-        e13 e13Var = (e13) this.b.get();
-        return e13Var != null && e13Var.c();
-    }
-
-    public final void d(String str, long j, wb0 wb0Var) {
-        String i = j10.i("Deferring native open session: ", str);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", i, null);
+    @Override // java.util.function.BiConsumer
+    public final void accept(Object obj, Object obj2) {
+        byte b = this.a;
+        wz0 wz0Var = this.b;
+        switch (b) {
+            case 0:
+                ((i13) wz0Var).S1.addAll((List) obj2);
+                break;
+            default:
+                ((oba) wz0Var).b2.addAll((List) obj2);
+                break;
         }
-        this.a.a(new yt0((Object) str, j, (Object) wb0Var, (byte) 1));
+    }
+
+    public final /* synthetic */ BiConsumer andThen(BiConsumer biConsumer) {
+        byte b = this.a;
+        return BiConsumer$-CC.$default$andThen(this, biConsumer);
     }
 }

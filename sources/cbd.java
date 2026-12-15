@@ -1,46 +1,33 @@
 // default package
 
-import android.view.WindowInsets;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class cbd extends bbd {
-    public xv5 n;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class cbd {
+    public final ArrayList a = new ArrayList();
 
-    public cbd(kbd kbdVar, WindowInsets windowInsets) {
-        super(kbdVar, windowInsets);
-        this.n = null;
-    }
-
-    @Override // hbd
-    public kbd b() {
-        return kbd.h(null, this.c.consumeStableInsets());
-    }
-
-    @Override // hbd
-    public kbd c() {
-        return kbd.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // hbd
-    public final xv5 i() {
-        xv5 xv5Var = this.n;
-        if (xv5Var != null) {
-            return xv5Var;
+    public final synchronized boolean a(int i, int i2, boolean z) {
+        int i3 = 0;
+        while (true) {
+            if (i3 >= this.a.size()) {
+                break;
+            }
+            int[] iArr = (int[]) this.a.get(i3);
+            if (iArr[0] != i) {
+                i3++;
+            } else {
+                if (iArr[1] == i2 && iArr[2] == z && i3 == 0) {
+                    return false;
+                }
+                this.a.remove(i3);
+            }
         }
-        WindowInsets windowInsets = this.c;
-        xv5 b = xv5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
-    }
-
-    @Override // hbd
-    public boolean n() {
-        return this.c.isConsumed();
-    }
-
-    @Override // hbd
-    public void s(xv5 xv5Var) {
-        this.n = xv5Var;
+        this.a.add(0, new int[]{i, i2, z ? 1 : 0});
+        while (this.a.size() > 4) {
+            ArrayList arrayList = this.a;
+            arrayList.remove(arrayList.size() - 1);
+        }
+        return true;
     }
 }

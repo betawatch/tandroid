@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class l extends zw0 {
     public final /* synthetic */ m U0;
@@ -20,28 +20,28 @@ public final class l extends zw0 {
         m mVar = this.U0;
         if (z) {
             if (mVar.r == null) {
-                ex exVar = mVar.e;
-                yw ywVar = new yw(mVar.getContext());
-                mVar.r = ywVar;
-                exVar.addView(ywVar, b1f.c(-1.0f, -1));
+                fx fxVar = mVar.e;
+                zw zwVar = new zw(mVar.getContext());
+                mVar.r = zwVar;
+                fxVar.addView(zwVar, x2f.c(-1.0f, -1));
                 mVar.r.h.setOnClickListener(new k1(mVar, (byte) 12));
-                am.W3(mVar.r, mVar.n, 1.0f, true, false);
+                bm.W3(mVar.r, mVar.n, 1.0f, true, false);
             }
-            yw ywVar2 = mVar.r;
+            zw zwVar2 = mVar.r;
             String url = getWebView() != null ? getWebView().getUrl() : null;
-            TextView textView = ywVar2.e;
-            ywVar2.d.setText(jh6.M0(2131742399, null));
+            TextView textView = zwVar2.e;
+            zwVar2.d.setText(fi6.M0(2131742379, null));
             String r = zw0.r(url);
-            textView.setText(ay3.m(am.V2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? jh6.M0(2131742402, null) : jh6.a0(null, null, 2131742400, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
-            ywVar2.f.setText(str);
-            yw ywVar3 = mVar.r;
-            int i = jwb.El;
-            ywVar3.b(am.B(jwb.x0(null, i, false)) <= 0.721f, false);
-            hxb.h(i, null, mVar.r);
+            textView.setText(oy3.m(bm.V2((r == null || Uri.parse(r) == null || Uri.parse(r).getAuthority() == null) ? fi6.M0(2131742382, null) : fi6.a0(null, null, 2131742380, Uri.parse(r).getAuthority())), textView.getPaint().getFontMetricsInt(), false, null, 0));
+            zwVar2.f.setText(str);
+            zw zwVar3 = mVar.r;
+            int i = vxb.yl;
+            zwVar3.b(bm.B(vxb.v0(null, i, false)) <= 0.721f, false);
+            xyb.h(i, null, mVar.r);
         }
-        yw ywVar4 = mVar.r;
+        zw zwVar4 = mVar.r;
         mVar.n = z;
-        am.W3(ywVar4, z, 1.0f, true, false);
+        bm.W3(zwVar4, z, 1.0f, true, false);
         invalidate();
     }
 
@@ -58,8 +58,8 @@ public final class l extends zw0 {
         o oVar = mVar.M;
         oVar.g0(true);
         if (mVar == oVar.v0[0]) {
-            su suVar = oVar.i0;
-            if (suVar.a0 || suVar.U) {
+            tu tuVar = oVar.i0;
+            if (tuVar.a0 || tuVar.U) {
                 return;
             }
             ArticleViewer$WindowView articleViewer$WindowView = oVar.g0;
@@ -75,12 +75,12 @@ public final class l extends zw0 {
                 oVar.i0.Q.a();
             }
             oVar.i0.setHasForward(mVar.w);
-            su suVar2 = oVar.i0;
+            tu tuVar2 = oVar.i0;
             m mVar2 = oVar.v0[0];
-            suVar2.setIsTonsite(mVar2 != null && mVar2.d());
-            su suVar3 = oVar.i0;
+            tuVar2.setIsTonsite(mVar2 != null && mVar2.d());
+            tu tuVar3 = oVar.i0;
             m mVar3 = oVar.v0[0];
-            suVar3.setIsLocal(mVar3 != null && mVar3.c());
+            tuVar3.setIsLocal(mVar3 != null && mVar3.c());
         }
     }
 
@@ -91,10 +91,10 @@ public final class l extends zw0 {
 
     @Override // zw0
     public final void S(String str, boolean z) {
-        n6d n6dVar;
+        j8d j8dVar;
         m mVar = this.U0;
         o oVar = mVar.M;
-        if (oVar.i0 != null && mVar == oVar.v0[0] && (n6dVar = mVar.F) != null && n6dVar.b() == null) {
+        if (oVar.i0 != null && mVar == oVar.v0[0] && (j8dVar = mVar.F) != null && j8dVar.b() == null) {
             mVar.F.d(getWebView());
         }
         super.S(str, z);

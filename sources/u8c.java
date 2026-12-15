@@ -1,60 +1,79 @@
 // default package
 
-import android.content.Context;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class u8c implements Callable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class u8c implements e6, ti7, v02, sz7, rf9 {
+    public final /* synthetic */ s9c a;
 
-    public /* synthetic */ u8c(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
-        this.e = obj4;
-        this.f = obj5;
-        this.g = obj6;
+    public /* synthetic */ u8c(s9c s9cVar) {
+        this.a = s9cVar;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        t8c t8cVar;
-        Void lambda$emulateSendNFT$23;
-        switch (this.a) {
-            case 0:
-                Context context = (Context) this.b;
-                ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = (ScheduledThreadPoolExecutor) this.c;
-                jl7 jl7Var = (jl7) this.d;
-                sl4 sl4Var = (sl4) this.e;
-                FirebaseMessaging firebaseMessaging = (FirebaseMessaging) this.f;
-                bm4 bm4Var = (bm4) this.g;
-                synchronized (t8c.class) {
-                    WeakReference weakReference = t8c.d;
-                    t8cVar = weakReference != null ? (t8c) weakReference.get() : null;
-                    if (t8cVar == null) {
-                        t8c t8cVar2 = new t8c(context.getSharedPreferences("com.google.android.gms.appid", 0), scheduledThreadPoolExecutor);
-                        t8cVar2.b();
-                        t8c.d = new WeakReference(t8cVar2);
-                        t8cVar = t8cVar2;
-                    }
-                }
-                return new v8c(jl7Var, t8cVar, new op9(sl4Var, firebaseMessaging, bm4Var), context, scheduledThreadPoolExecutor);
-            default:
-                lambda$emulateSendNFT$23 = ((WalletEngine2) this.b).lambda$emulateSendNFT$23((AtomicBoolean) this.c, (String) this.d, (String) this.e, (String) this.f, (qkc) this.g);
-                return lambda$emulateSendNFT$23;
+    @Override // ti7
+    public final boolean b(TLRPC.TL_error tL_error) {
+        return this.a.L0(tL_error);
+    }
+
+    @Override // v02
+    public final void d(boolean z, boolean z2) {
+        s9c s9cVar = this.a;
+        s9cVar.V0.j(s9cVar.S0.b(), z, z2);
+    }
+
+    @Override // rf9
+    public final boolean g(float f, float f2, int i, View view) {
+        return this.a.K0(view, f);
+    }
+
+    @Override // e6
+    public final void i(Canvas canvas, float f, Rect rect, Paint paint) {
+        if (doa.f()) {
+            s9c s9cVar = this.a;
+            if (s9cVar.j1 != null) {
+                canvas.save();
+                canvas.translate(0.0f, -f);
+                s9cVar.j1.J(rect.left, rect.top + f, rect.right, rect.bottom + f, canvas);
+                canvas.restore();
+                int alpha = paint.getAlpha();
+                paint.setAlpha(ov7.H2);
+                canvas.drawRect(rect, paint);
+                paint.setAlpha(alpha);
+                return;
+            }
         }
+        canvas.drawRect(rect, paint);
+    }
+
+    @Override // sz7
+    public final edd r1(View view, edd eddVar) {
+        int i = eddVar.a.f(519).d;
+        s9c s9cVar = this.a;
+        s9cVar.h1 = i;
+        o9c o9cVar = s9cVar.s0;
+        if (o9cVar != null) {
+            o9cVar.setPadding(0, 0, 0, i);
+        }
+        w7c w7cVar = s9cVar.n;
+        if (w7cVar != null) {
+            ((TextView) w7cVar.d).setTranslationY((-s9cVar.h1) - s9cVar.g1);
+        }
+        s9cVar.h.setTranslationY(((-s9cVar.Y0) - s9cVar.h1) - s9cVar.g1);
+        s9cVar.D0();
+        return edd.b;
+    }
+
+    @Override // rf9
+    public final void e() {
+    }
+
+    @Override // rf9
+    public final void h(float f) {
     }
 }

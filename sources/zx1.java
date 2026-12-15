@@ -12,7 +12,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class zx1 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -49,34 +49,34 @@ public final class zx1 extends FrameLayout {
                         float i = Utilities.i(f3 * 1.25f, 1.0f, 0.0f);
                         float i2 = Utilities.i((f3 - 0.18f) * 1.25f, 1.0f, 0.0f);
                         float height = getHeight();
-                        float min = Math.min(height - am.M(44.0f), chatActivityEnterView.d1(this));
-                        float width = getWidth() - am.M(2.5f);
+                        float min = Math.min(height - bm.M(44.0f), chatActivityEnterView.d1(this));
+                        float width = getWidth() - bm.M(2.5f);
                         jy1 jy1Var = chatActivityEnterView.K0;
                         int i3 = 0;
                         if (jy1Var == null || jy1Var.getVisibility() != 0) {
                             f = 44.0f;
                         } else {
                             f = 44.0f;
-                            RectF rectF2 = am.P;
+                            RectF rectF2 = bm.P;
                             jy1Var.d(rectF2);
                             jy1Var.getLocationInWindow(iArr2);
                             getLocationInWindow(iArr);
                             float f6 = (iArr2[0] - iArr[0]) + rectF2.left;
-                            if (f6 > am.M(120.0f)) {
-                                width = f6 - am.M(6.0f);
+                            if (f6 > bm.M(120.0f)) {
+                                width = f6 - bm.M(6.0f);
                             }
                         }
                         float f7 = 22.0f;
                         if (chatActivityEnterView.L1 == null && chatActivityEnterView.K1 != null) {
-                            wb2 F0 = chatActivityEnterView.F0();
+                            ac2 F0 = chatActivityEnterView.F0();
                             jm0 jm0Var = (F0 == null || (rm0Var = F0.r) == null) ? null : rm0Var.w;
                             if (jm0Var != null) {
                                 rm0 c = chatActivityEnterView.K1.c(this, jm0Var, false);
                                 chatActivityEnterView.L1 = c;
-                                c.s(am.M(22.0f));
+                                c.s(bm.M(22.0f));
                                 rm0 c2 = chatActivityEnterView.K1.c(this, jm0Var, false);
                                 chatActivityEnterView.M1 = c2;
-                                c2.s(am.M(22.0f));
+                                c2.s(bm.M(22.0f));
                             }
                         }
                         while (i3 < 2) {
@@ -85,25 +85,25 @@ public final class zx1 extends FrameLayout {
                                 f2 = f7;
                             } else {
                                 if (i3 == 0) {
-                                    rectF = am.P;
+                                    rectF = bm.P;
                                     f2 = f7;
-                                    rectF.set(f4, height - am.M(f), am.M(f), height);
+                                    rectF.set(f4, height - bm.M(f), bm.M(f), height);
                                 } else {
                                     f2 = f7;
-                                    rectF = am.P;
-                                    rectF.set(am.M(48.0f), min, width, height);
+                                    rectF = bm.P;
+                                    rectF.set(bm.M(48.0f), min, width, height);
                                 }
-                                float U1 = am.U1(0.92f, f5, f8);
+                                float U1 = bm.U1(0.92f, f5, f8);
                                 canvas.save();
-                                canvas.scale(U1, U1, rectF.centerX(), height - (am.M(f) / 2.0f));
+                                canvas.scale(U1, U1, rectF.centerX(), height - (bm.M(f) / 2.0f));
                                 rm0 rm0Var2 = i3 == 0 ? chatActivityEnterView.L1 : chatActivityEnterView.M1;
                                 if (rm0Var2 != null) {
                                     rm0Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                                     rm0Var2.setAlpha((int) (f8 * 255.0f));
                                     rm0Var2.draw(canvas);
                                 } else {
-                                    paint.setColor(jwb.r1(f8, chatActivityEnterView.I0(jwb.Je)));
-                                    canvas.drawRoundRect(rectF, am.M(f2), am.M(f2), paint);
+                                    paint.setColor(vxb.p1(f8, chatActivityEnterView.I0(vxb.De)));
+                                    canvas.drawRoundRect(rectF, bm.M(f2), bm.M(f2), paint);
                                 }
                                 canvas.restore();
                             }
@@ -157,7 +157,7 @@ public final class zx1 extends FrameLayout {
             default:
                 return super.dispatchTouchEvent(motionEvent);
             case 2:
-                if (!chatActivityEnterView.K || chatActivityEnterView.U7 == 2) {
+                if (!chatActivityEnterView.K || chatActivityEnterView.S7 == 2) {
                     return false;
                 }
                 return super.dispatchTouchEvent(motionEvent);
@@ -171,8 +171,8 @@ public final class zx1 extends FrameLayout {
         switch (b) {
             case 1:
                 if (view != null && view == chatActivityEnterView.F0) {
-                    return chatActivityEnterView.x0(canvas, new pkc() { // from class: ay1
-                        @Override // pkc
+                    return chatActivityEnterView.x0(canvas, new imc() { // from class: ay1
+                        @Override // imc
                         public final Object run() {
                             return zx1.this.a(canvas, view, j);
                         }
@@ -214,7 +214,7 @@ public final class zx1 extends FrameLayout {
                         Float f = (Float) hashMap.get(childAt);
                         if (f != null) {
                             childAt.setTranslationX(f.floatValue() - childAt.getLeft());
-                            childAt.animate().translationX(0.0f).setDuration(150L).setInterpolator(r63.f).start();
+                            childAt.animate().translationX(0.0f).setDuration(150L).setInterpolator(f73.f).start();
                         }
                     }
                     hashMap.clear();
@@ -229,31 +229,31 @@ public final class zx1 extends FrameLayout {
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        r63 r63Var;
+        f73 f73Var;
         switch (this.a) {
             case 1:
                 super.onMeasure(i, i2);
-                int max = Math.max(am.M(44.0f), getMeasuredHeight());
+                int max = Math.max(bm.M(44.0f), getMeasuredHeight());
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                ab4 ab4Var = chatActivityEnterView.J7;
-                float f = ab4Var.f;
+                ob4 ob4Var = chatActivityEnterView.H7;
+                float f = ob4Var.f;
                 if (f > 0.0f) {
-                    if (ab4Var.h) {
-                        f = ab4Var.g;
+                    if (ob4Var.h) {
+                        f = ob4Var.g;
                     }
                     float f2 = max;
                     if (f != f2) {
-                        ab4Var.d = chatActivityEnterView.G0();
-                        ab4Var.e = (byte) 0;
-                        r63 r63Var2 = xc2.V;
-                        if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (r63Var = chatActivityEnterView.G1) != null) {
-                            r63Var2 = r63Var;
+                        ob4Var.d = chatActivityEnterView.G0();
+                        ob4Var.e = (byte) 0;
+                        f73 f73Var2 = cd2.V;
+                        if (chatActivityEnterView.F1 > 0 && SystemClock.uptimeMillis() < chatActivityEnterView.F1 && (f73Var = chatActivityEnterView.G1) != null) {
+                            f73Var2 = f73Var;
                         }
-                        ab4Var.c = r63Var2;
+                        ob4Var.c = f73Var2;
                     }
-                    ab4Var.a(f2);
+                    ob4Var.a(f2);
                 } else {
-                    ab4Var.c(max);
+                    ob4Var.c(max);
                 }
                 chatActivityEnterView.T();
                 break;
@@ -268,8 +268,8 @@ public final class zx1 extends FrameLayout {
         switch (this.a) {
             case 2:
                 super.onSizeChanged(i, i2, i3, i4);
-                setPivotX(i - am.M(22.0f));
-                setPivotY(i2 - am.M(22.0f));
+                setPivotX(i - bm.M(22.0f));
+                setPivotY(i2 - bm.M(22.0f));
                 break;
             default:
                 super.onSizeChanged(i, i2, i3, i4);
@@ -282,7 +282,7 @@ public final class zx1 extends FrameLayout {
         switch (this.a) {
             case 2:
                 ChatActivityEnterView chatActivityEnterView = this.b;
-                if (!chatActivityEnterView.K || chatActivityEnterView.U7 == 2) {
+                if (!chatActivityEnterView.K || chatActivityEnterView.S7 == 2) {
                     return false;
                 }
                 return super.onTouchEvent(motionEvent);
@@ -296,7 +296,7 @@ public final class zx1 extends FrameLayout {
         switch (this.a) {
             case 3:
                 super.setVisibility(i);
-                this.b.G2(true);
+                this.b.F2(true);
                 break;
             default:
                 super.setVisibility(i);

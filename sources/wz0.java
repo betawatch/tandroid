@@ -17,17 +17,17 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class wz0 extends vy0 {
     public static final /* synthetic */ int N1 = 0;
     public int A1;
     public boolean B1;
     public boolean C1;
-    public fn D1;
+    public gn D1;
     public boolean E1;
     public boolean F1;
-    public vv3 G1;
+    public jw3 G1;
     public boolean H1;
     public boolean I1;
     public float J1;
@@ -35,8 +35,8 @@ public abstract class wz0 extends vy0 {
     public int L1;
     public int M1;
     public final Drawable h1;
-    public final xs i1;
-    public final ye9 j1;
+    public final ys i1;
+    public final ag9 j1;
     public final sz0 k1;
     public boolean l1;
     public int m1;
@@ -56,7 +56,7 @@ public abstract class wz0 extends vy0 {
 
     public wz0(Context context, e eVar, vz0 vz0Var) {
         super(vz0Var.b, vz0Var.g, context, vz0Var.a);
-        bva bvaVar;
+        jwa jwaVar;
         this.q1 = 0.4f;
         byte b = 1;
         this.r1 = true;
@@ -83,18 +83,18 @@ public abstract class wz0 extends vy0 {
         if (z2) {
             qz0 qz0Var = new qz0(this, context, z3, z);
             this.p1 = qz0Var;
-            bvaVar = qz0Var;
+            jwaVar = qz0Var;
         } else {
-            bvaVar = new rz0(this, context, z3, z);
+            jwaVar = new rz0(this, context, z3, z);
         }
-        ye9 C0 = C0(context);
+        ag9 C0 = C0(context);
         this.j1 = C0;
-        xs xsVar = new xs(b);
-        this.i1 = xsVar;
+        ys ysVar = new ys(b);
+        this.i1 = ysVar;
         if (z3) {
-            xsVar.k1(true);
+            ysVar.k1(true);
         }
-        C0.setLayoutManager(xsVar);
+        C0.setLayoutManager(ysVar);
         qz0 qz0Var2 = this.p1;
         if (qz0Var2 != null) {
             qz0Var2.setBottomSheetContainerView(this.c);
@@ -103,29 +103,29 @@ public abstract class wz0 extends vy0 {
         if (z) {
             C0.setHasFixedSize(true);
             C0.setAdapter(B0(C0));
-            this.N = bvaVar;
-            bvaVar.addView(C0, b1f.c(-2.0f, -1));
+            this.N = jwaVar;
+            jwaVar.addView(C0, x2f.c(-2.0f, -1));
         } else {
             C0.setAdapter(new uz0(this, B0(C0), context));
-            this.b = bvaVar;
-            sz0 sz0Var = new sz0(this, context, bvaVar);
+            this.b = jwaVar;
+            sz0 sz0Var = new sz0(this, context, jwaVar);
             this.k1 = sz0Var;
-            hxb.h(jwb.h5, this.H0, sz0Var);
-            hxb.l(sz0Var, 5, jwb.G6, this.H0);
-            hxb.l(sz0Var, 3, jwb.z8, this.H0);
+            xyb.h(vxb.b5, this.H0, sz0Var);
+            xyb.l(sz0Var, 5, vxb.A6, this.H0);
+            xyb.l(sz0Var, 3, vxb.t8, this.H0);
             sz0Var.setBackButtonImage(R.drawable.ic_ab_back);
-            hxb.l(sz0Var, 1, jwb.y8, this.H0);
+            xyb.l(sz0Var, 1, vxb.s8, this.H0);
             sz0Var.setCastShadows(true);
             sz0Var.setTitle(E0());
-            sz0Var.setActionBarMenuOnItemClick(new t8(this, (byte) 12));
-            bvaVar.addView(C0);
-            bvaVar.addView(sz0Var, b1f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
-            C0.j(new y(bvaVar, (byte) 9));
+            sz0Var.setActionBarMenuOnItemClick(new u8(this, (byte) 12));
+            jwaVar.addView(C0);
+            jwaVar.addView(sz0Var, x2f.d(-1, -2.0f, 0, 6.0f, 0.0f, 6.0f, 0.0f));
+            C0.k(new y(jwaVar, (byte) 9));
         }
         if (i == 2) {
             O0();
         }
-        K0(bvaVar);
+        K0(jwaVar);
         Q0();
     }
 
@@ -135,36 +135,36 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void A0() {
-        rc rcVar = this.Y;
-        if (rcVar == null || this.b == null || this.q0 == null || !P0() || this.o1) {
+        sc scVar = this.Y;
+        if (scVar == null || this.b == null || this.q0 == null || !P0() || this.o1) {
             return;
         }
         Rect bounds = this.q0.getBounds();
         if (this.b.getMeasuredWidth() >= this.c.getMeasuredWidth()) {
-            rcVar.c(((this.b.getMeasuredHeight() - bounds.top) - am.M(30.0f)) - ((int) this.b.getTranslationY()));
+            scVar.c(((this.b.getMeasuredHeight() - bounds.top) - bm.M(30.0f)) - ((int) this.b.getTranslationY()));
         } else {
-            rcVar.c(0);
+            scVar.c(0);
         }
     }
 
-    public xe9 B0(ye9 ye9Var) {
-        return new wy0(this, (byte) 0);
+    public zf9 B0(ag9 ag9Var) {
+        return new wy0(this, (byte) 7);
     }
 
-    public ye9 C0(Context context) {
-        return new bv(this, context, this.H0, (byte) 2);
+    public ag9 C0(Context context) {
+        return new cv(this, context, this.H0, (byte) 2);
     }
 
     public int D0() {
-        return am.M(56.0f);
+        return bm.M(56.0f);
     }
 
     public CharSequence E0() {
-        return null;
+        return fi6.M0(2131743787, null);
     }
 
     public final boolean F0() {
-        return vo2.h(jwb.w0(jwb.h5, this.H0)) > 0.699999988079071d;
+        return hp2.h(vxb.u0(vxb.b5, this.H0)) > 0.699999988079071d;
     }
 
     public final void L0(Canvas canvas, FrameLayout frameLayout) {
@@ -211,23 +211,23 @@ public abstract class wz0 extends vy0 {
             return;
         }
         boolean z = this.F1;
-        ye9 ye9Var = this.j1;
+        ag9 ag9Var = this.j1;
         if (z) {
-            int height = ye9Var.getHeight();
-            for (int i2 = 0; i2 < ye9Var.getChildCount(); i2++) {
-                View childAt = ye9Var.getChildAt(i2);
-                int S = RecyclerView.S(childAt);
-                if (S != -1 && S != ye9Var.getAdapter().b() - 1) {
+            int height = ag9Var.getHeight();
+            for (int i2 = 0; i2 < ag9Var.getChildCount(); i2++) {
+                View childAt = ag9Var.getChildAt(i2);
+                int T = RecyclerView.T(childAt);
+                if (T != -1 && T != ag9Var.getAdapter().b() - 1) {
                     height = Math.min(height, childAt.getTop() + (this.E1 ? (int) childAt.getTranslationY() : 0));
                 }
             }
-            i = height - am.M(16.0f);
+            i = height - bm.M(16.0f);
         } else {
-            zf9 L = ye9Var.L(0);
-            int i3 = -am.M(16.0f);
-            if (L != null) {
-                View view2 = L.a;
-                i3 = view2.getBottom() - am.M(16.0f);
+            bh9 M = ag9Var.M(0);
+            int i3 = -bm.M(16.0f);
+            if (M != null) {
+                View view2 = M.a;
+                i3 = view2.getBottom() - bm.M(16.0f);
                 if (this.E1) {
                     i = ((int) view2.getTranslationY()) + i3;
                 }
@@ -236,7 +236,7 @@ public abstract class wz0 extends vy0 {
         }
         int i4 = (i - ((this.x1 + this.y1) + this.z1)) + this.A1;
         if (this.t1 && this.u1) {
-            i4 -= am.M(this.M1 == 2 ? 8.0f : 16.0f);
+            i4 -= bm.M(this.M1 == 2 ? 8.0f : 16.0f);
         }
         float f = i4;
         this.J1 = f;
@@ -245,13 +245,13 @@ public abstract class wz0 extends vy0 {
         float f2 = 1.0f;
         sz0 sz0Var = this.k1;
         if (i5 == 1) {
-            float M = 1.0f - ((am.M(16.0f) + i4) / D0());
-            if (M < 0.0f) {
-                M = 0.0f;
+            float M2 = 1.0f - ((bm.M(16.0f) + i4) / D0());
+            if (M2 < 0.0f) {
+                M2 = 0.0f;
             }
-            am.W3(sz0Var, M != 0.0f, 1.0f, true, this.l1);
+            bm.W3(sz0Var, M2 != 0.0f, 1.0f, true, this.l1);
         } else if (i5 == 2) {
-            float max = Math.max(((am.M(8.0f) + (i4 - this.A1)) + this.y1) - am.m, 0.0f);
+            float max = Math.max(((bm.M(8.0f) + (i4 - this.A1)) + this.y1) - bm.m, 0.0f);
             float e = this.D1.e(false, max == 0.0f ? 1.0f : 0.0f);
             if (e != 0.0f && e != 1.0f) {
                 canvas.save();
@@ -259,20 +259,20 @@ public abstract class wz0 extends vy0 {
                 this.I1 = true;
             }
             this.s1 = e;
-            f2 = am.U1(1.0f, 0.5f, e);
+            f2 = bm.U1(1.0f, 0.5f, e);
             sz0Var.e.setAlpha(e);
             G0(e);
             sz0Var.e.setScaleX(e);
             sz0Var.e.setPivotY(r6.getMeasuredHeight() / 2.0f);
             sz0Var.e.setScaleY(e);
-            kua titleTextView = sz0Var.getTitleTextView();
-            titleTextView.setTranslationX(am.U1(am.M(21.0f) - titleTextView.getLeft(), 0.0f, e) + 0.0f);
+            sva titleTextView = sz0Var.getTitleTextView();
+            titleTextView.setTranslationX(bm.U1(bm.M(21.0f) - titleTextView.getLeft(), 0.0f, e) + 0.0f);
             if (this.H1) {
                 titleTextView.setTranslationX(((sz0Var.getMeasuredWidth() - titleTextView.getTextWidth()) / 2.0f) - titleTextView.getLeft());
             }
             sz0Var.setTranslationY(max);
-            i4 -= am.X1(e, 0, am.M(13.0f) + (((this.w1 - this.x1) - this.y1) - this.z1));
-            sz0Var.getBackground().setBounds(0, am.X1(e, sz0Var.getHeight(), 0), sz0Var.getWidth(), sz0Var.getHeight());
+            i4 -= bm.X1(e, 0, bm.M(13.0f) + (((this.w1 - this.x1) - this.y1) - this.z1));
+            sz0Var.getBackground().setBounds(0, bm.X1(e, sz0Var.getHeight(), 0), sz0Var.getWidth(), sz0Var.getHeight());
             boolean z2 = this.C1;
             if (e > 0.5f) {
                 if (z2) {
@@ -288,44 +288,44 @@ public abstract class wz0 extends vy0 {
             boolean z3 = this instanceof jp0;
             Drawable drawable = this.q0;
             if (z3) {
-                drawable.setBounds(-am.M(6.0f), i4, am.M(6.0f) + view.getMeasuredWidth(), view.getMeasuredHeight());
+                drawable.setBounds(-bm.M(6.0f), i4, bm.M(6.0f) + view.getMeasuredWidth(), view.getMeasuredHeight());
             } else {
                 drawable.setBounds(0, i4, view.getMeasuredWidth(), view.getMeasuredHeight());
             }
             A0();
             this.q0.draw(canvas);
             if (this.t1 && f2 > 0.0f) {
-                int M2 = am.M(36.0f);
-                int M3 = am.M(20.0f) + i4;
-                float measuredWidth = (view.getMeasuredWidth() - M2) / 2.0f;
-                float f3 = M3;
-                float measuredWidth2 = (view.getMeasuredWidth() + M2) / 2.0f;
-                float M4 = am.M(4.0f) + M3;
+                int M3 = bm.M(36.0f);
+                int M4 = bm.M(20.0f) + i4;
+                float measuredWidth = (view.getMeasuredWidth() - M3) / 2.0f;
+                float f3 = M4;
+                float measuredWidth2 = (view.getMeasuredWidth() + M3) / 2.0f;
+                float M5 = bm.M(4.0f) + M4;
                 RectF rectF = this.v1;
-                rectF.set(measuredWidth, f3, measuredWidth2, M4);
-                jwb.s0.setColor(jwb.w0(jwb.xj, this.H0));
-                jwb.s0.setAlpha((int) (r15.getAlpha() * f2));
-                canvas.drawRoundRect(rectF, am.M(2.0f), am.M(2.0f), jwb.s0);
+                rectF.set(measuredWidth, f3, measuredWidth2, M5);
+                vxb.q0.setColor(vxb.u0(vxb.rj, this.H0));
+                vxb.q0.setAlpha((int) (r15.getAlpha() * f2));
+                canvas.drawRoundRect(rectF, bm.M(2.0f), bm.M(2.0f), vxb.q0);
             }
         }
         H0(canvas, i4);
     }
 
     public final void N0() {
-        ye9 ye9Var = this.j1;
-        if (ye9Var == null || this.i1 == null || ye9Var.getChildCount() <= 0) {
+        ag9 ag9Var = this.j1;
+        if (ag9Var == null || this.i1 == null || ag9Var.getChildCount() <= 0) {
             return;
         }
         View view = null;
         int i = -1;
         int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (int i3 = 0; i3 < ye9Var.getChildCount(); i3++) {
-            View childAt = ye9Var.getChildAt(i3);
-            int S = RecyclerView.S(childAt);
-            if (S >= 0 && childAt.getTop() < i2) {
+        for (int i3 = 0; i3 < ag9Var.getChildCount(); i3++) {
+            View childAt = ag9Var.getChildAt(i3);
+            int T = RecyclerView.T(childAt);
+            if (T >= 0 && childAt.getTop() < i2) {
                 i2 = childAt.getTop();
                 view = childAt;
-                i = S;
+                i = T;
             }
         }
         if (view != null) {
@@ -342,10 +342,10 @@ public abstract class wz0 extends vy0 {
         this.M1 = 2;
         int currentActionBarHeight = a.getCurrentActionBarHeight();
         this.x1 = currentActionBarHeight;
-        this.w1 = currentActionBarHeight + am.m;
-        this.y1 = am.M(16.0f);
-        this.z1 = am.M(-20.0f);
-        this.D1 = new fn(this.b, 0L, 350L, r63.h);
+        this.w1 = currentActionBarHeight + bm.m;
+        this.y1 = bm.M(16.0f);
+        this.z1 = bm.M(-20.0f);
+        this.D1 = new gn(this.b, 0L, 350L, f73.h);
         this.k1.e.setPivotX(0.0f);
         this.j1.setClipToPadding(true);
     }
@@ -361,12 +361,12 @@ public abstract class wz0 extends vy0 {
         }
         sz0 sz0Var = this.k1;
         if (sz0Var != null && sz0Var.getTag() != null) {
-            am.o3(this, F0());
+            bm.o3(this, F0());
             return;
         }
         e eVar = this.n1;
         if (eVar != null) {
-            am.o3(this, eVar.isLightStatusBar());
+            bm.o3(this, eVar.isLightStatusBar());
         }
     }
 
@@ -382,7 +382,7 @@ public abstract class wz0 extends vy0 {
         if (sz0Var == null || TextUtils.equals(E0(), sz0Var.getTitle())) {
             return;
         }
-        sz0Var.R(E0(), false, 350L, r63.h);
+        sz0Var.R(E0(), false, 350L, f73.h);
     }
 
     @Override // vy0
@@ -402,13 +402,13 @@ public abstract class wz0 extends vy0 {
     }
 
     public final void y0() {
-        ye9 ye9Var = this.j1;
-        if (ye9Var == null || ye9Var.getLayoutManager() == null || this.K1 < 0) {
+        ag9 ag9Var = this.j1;
+        if (ag9Var == null || ag9Var.getLayoutManager() == null || this.K1 < 0) {
             return;
         }
-        int top = (this.L1 - this.b.getTop()) - ye9Var.getPaddingTop();
-        if (ye9Var.getLayoutManager() instanceof pa6) {
-            ((pa6) ye9Var.getLayoutManager()).g1(this.K1, top);
+        int top = (this.L1 - this.b.getTop()) - ag9Var.getPaddingTop();
+        if (ag9Var.getLayoutManager() instanceof lb6) {
+            ((lb6) ag9Var.getLayoutManager()).g1(this.K1, top);
         }
         this.K1 = -1;
     }
@@ -423,7 +423,7 @@ public abstract class wz0 extends vy0 {
     public void J0(float f) {
     }
 
-    public void K0(bva bvaVar) {
+    public void K0(jwa jwaVar) {
     }
 
     public void H0(Canvas canvas, int i) {
@@ -436,48 +436,48 @@ public abstract class wz0 extends vy0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wz0(e eVar, boolean z, boolean z2, ewb ewbVar) {
+    public wz0(e eVar, boolean z, boolean z2, rxb rxbVar) {
         this(r0, eVar, new vz0(r1));
         Activity parentActivity = eVar.getParentActivity();
         vz0 vz0Var = new vz0();
         vz0Var.a = z;
         vz0Var.c = false;
         vz0Var.d = z2;
-        vz0Var.g = ewbVar;
+        vz0Var.g = rxbVar;
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wz0(Context context, e eVar, boolean z, boolean z2, ewb ewbVar) {
+    public wz0(Context context, e eVar, boolean z, boolean z2, rxb rxbVar) {
         this(context, eVar, new vz0(r0));
         vz0 vz0Var = new vz0();
         vz0Var.a = z;
         vz0Var.c = z2;
         vz0Var.d = false;
-        vz0Var.g = ewbVar;
+        vz0Var.g = rxbVar;
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wz0(int i, ewb ewbVar, Context context, boolean z) {
+    public wz0(int i, rxb rxbVar, Context context, boolean z) {
         this(context, (e) null, new vz0(r0));
         vz0 vz0Var = new vz0();
         vz0Var.a = z;
         vz0Var.c = false;
         vz0Var.d = false;
         vz0Var.f = i;
-        vz0Var.g = ewbVar;
+        vz0Var.g = rxbVar;
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wz0(Context context, e eVar, boolean z, boolean z2, int i, ewb ewbVar) {
+    public wz0(Context context, e eVar, boolean z, boolean z2, int i, rxb rxbVar) {
         this(context, eVar, new vz0(r0));
         vz0 vz0Var = new vz0();
         vz0Var.a = z;
@@ -485,14 +485,14 @@ public abstract class wz0 extends vy0 {
         vz0Var.d = false;
         vz0Var.e = z2;
         vz0Var.f = i;
-        vz0Var.g = ewbVar;
+        vz0Var.g = rxbVar;
     }
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public wz0(ewb ewbVar, Context context, boolean z) {
+    public wz0(rxb rxbVar, Context context, boolean z) {
         this(context, (e) null, new vz0(r0));
         vz0 vz0Var = new vz0();
         vz0Var.a = z;
@@ -501,7 +501,7 @@ public abstract class wz0 extends vy0 {
         vz0Var.d = false;
         vz0Var.e = false;
         vz0Var.f = 2;
-        vz0Var.g = ewbVar;
+        vz0Var.g = rxbVar;
     }
 
     /* JADX WARN: Illegal instructions before constructor call */

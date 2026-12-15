@@ -1,20 +1,68 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum q2c extends a5c {
-    public q2c() {
-        super("RawtextEndTagOpen", 14);
+public final class q2c {
+    public final String b;
+    public int a = 0;
+    public final ArrayList d = new ArrayList();
+    public final long c = System.currentTimeMillis();
+
+    public q2c(String str) {
+        this.b = str;
     }
 
-    @Override // a5c
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        if (rl1Var.o()) {
-            k2cVar.d(false);
-            k2cVar.c = a5c.F;
-        } else {
-            k2cVar.h("</");
-            k2cVar.c = a5c.e;
+    public static void a(p2c p2cVar) {
+        if (p2cVar != null) {
+            if (p2cVar.b < 0) {
+                q2c q2cVar = p2cVar.e;
+                int i = q2cVar.a;
+                q2cVar.a = i - 1;
+                p2cVar.d = i;
+            }
+            p2cVar.b = System.currentTimeMillis();
         }
+    }
+
+    public static void b(q2c q2cVar) {
+        if (q2cVar != null) {
+            ArrayList arrayList = q2cVar.d;
+            long currentTimeMillis = System.currentTimeMillis() - q2cVar.c;
+            StringBuilder sb = new StringBuilder(q2cVar.b);
+            sb.append(" total=");
+            sb.append(currentTimeMillis);
+            sb.append("ms\n");
+            for (int i = 0; i < arrayList.size(); i++) {
+                if (arrayList.get(i) != null) {
+                    sb.append("#");
+                    sb.append(i);
+                    int i2 = ((p2c) arrayList.get(i)).d;
+                    for (int i3 = 0; i3 < i2; i3++) {
+                        sb.append(" ");
+                    }
+                    sb.append(" ");
+                    sb.append(arrayList.get(i));
+                    sb.append("\n");
+                }
+            }
+            zf4.b(sb.toString());
+        }
+    }
+
+    public static void c(q2c q2cVar, String str) {
+        if (q2cVar != null) {
+            q2cVar.d.add(new o2c(q2cVar, str));
+        }
+    }
+
+    public static p2c d(q2c q2cVar, String str) {
+        if (q2cVar == null) {
+            return null;
+        }
+        p2c p2cVar = new p2c(q2cVar, str);
+        q2cVar.d.add(p2cVar);
+        return p2cVar;
     }
 }

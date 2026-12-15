@@ -12,10 +12,10 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class eq0 extends e {
-    public whc a;
+    public pjc a;
     public final ArrayList b;
     public final HashMap c;
 
@@ -30,7 +30,7 @@ public final class eq0 extends e {
         while (true) {
             ArrayList arrayList2 = this.b;
             if (i >= arrayList2.size()) {
-                arrayList.add(ggc.D(jh6.M0(2131746521, null)));
+                arrayList.add(zhc.E(fi6.M0(2131746505, null)));
                 return;
             }
             cq0 cq0Var = (cq0) arrayList2.get(i);
@@ -39,28 +39,28 @@ public final class eq0 extends e {
             if (spannableStringBuilder == null) {
                 spannableStringBuilder = new SpannableStringBuilder();
                 spannableStringBuilder.append((CharSequence) "a   ");
-                od0 od0Var = new od0(24.0f, this.currentAccount, null);
-                od0Var.e(cq0Var.a);
-                spannableStringBuilder.setSpan(od0Var, 0, 1, 33);
-                spannableStringBuilder.append((CharSequence) rjc.r(cq0Var.a));
+                pd0 pd0Var = new pd0(24.0f, this.currentAccount, null);
+                pd0Var.e(cq0Var.a);
+                spannableStringBuilder.setSpan(pd0Var, 0, 1, 33);
+                spannableStringBuilder.append((CharSequence) klc.r(cq0Var.a));
                 hashMap.put(cq0Var, spannableStringBuilder);
             }
-            ggc i2 = ggc.i(i, spannableStringBuilder);
-            i2.M(!cq0Var.b);
+            zhc i2 = zhc.i(i, spannableStringBuilder);
+            i2.N(!cq0Var.b);
             arrayList.add(i2);
             i++;
         }
     }
 
-    public final void b0(ggc ggcVar) {
+    public final void b0(zhc zhcVar) {
         int i;
-        rhc rhcVar;
-        if (ggcVar.a != 4 || (i = ggcVar.d) < 0) {
+        kjc kjcVar;
+        if (zhcVar.a != 4 || (i = zhcVar.d) < 0) {
             return;
         }
         ArrayList arrayList = this.b;
         if (i < arrayList.size()) {
-            cq0 cq0Var = (cq0) arrayList.get(ggcVar.d);
+            cq0 cq0Var = (cq0) arrayList.get(zhcVar.d);
             cq0Var.b = !cq0Var.b;
             Activity parentActivity = getParentActivity();
             int i2 = this.currentAccount;
@@ -74,11 +74,11 @@ public final class eq0 extends e {
                 edit.putString(String.valueOf(j), "");
             }
             edit.apply();
-            whc whcVar = this.a;
-            if (whcVar == null || (rhcVar = whcVar.h3) == null) {
+            pjc pjcVar = this.a;
+            if (pjcVar == null || (kjcVar = pjcVar.h3) == null) {
                 return;
             }
-            rhcVar.O(true);
+            kjcVar.O(true);
         }
     }
 
@@ -86,21 +86,21 @@ public final class eq0 extends e {
     public final View createView(Context context) {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(jh6.M0(2131746523, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new t8(this, (byte) 9));
+        this.simpleActionBar.setTitle(fi6.M0(2131746507, null));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new u8(this, (byte) 9));
         FrameLayout frameLayout = new FrameLayout(context);
-        hxb.h(jwb.a7, this.resourceProvider, frameLayout);
-        whc whcVar = new whc(this, new c(this, (byte) 15), new mh0(this, (byte) 9), new ao0(this, (byte) 3));
-        this.a = whcVar;
-        whcVar.y1();
-        frameLayout.addView(this.a, b1f.e(-1, -1, ru7.D1));
-        dq0.c(getParentActivity(), this.currentAccount, new rg2(this, (byte) 7));
+        xyb.h(vxb.U6, this.resourceProvider, frameLayout);
+        pjc pjcVar = new pjc(this, new c(this, (byte) 15), new mh0(this, (byte) 9), new ao0(this, (byte) 3));
+        this.a = pjcVar;
+        pjcVar.y1();
+        frameLayout.addView(this.a, x2f.e(-1, -1, ov7.D1));
+        dq0.c(getParentActivity(), this.currentAccount, new ah2(this, (byte) 7));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final ye9 getListViewForSimpleGlass() {
+    public final ag9 getListViewForSimpleGlass() {
         return this.a;
     }
 

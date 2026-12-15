@@ -1,208 +1,116 @@
 // default package
 
-import android.os.AsyncTask;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Locale;
-import java.util.Scanner;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-import org.telegram.ui.p;
+import android.graphics.Path;
+import android.util.Log;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class da8 extends AsyncTask {
-    public final /* synthetic */ je1 a;
-    public final /* synthetic */ p b;
+public final class da8 {
+    public char a;
+    public final float[] b;
 
-    public da8(p pVar, je1 je1Var) {
-        this.b = pVar;
-        this.a = je1Var;
+    public da8(da8 da8Var) {
+        this.a = da8Var.a;
+        float[] fArr = da8Var.b;
+        this.b = l6f.b(fArr.length, fArr);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(20:0|1|2|3|(15:52|53|(3:55|56|(1:58))|(1:7)(2:48|(1:50)(1:51))|8|9|10|11|12|13|14|15|(1:23)(1:19)|20|21)|5|(0)(0)|8|9|10|11|12|13|14|15|(1:17)|23|20|21|(1:(0))) */
-    /* JADX WARN: Code restructure failed: missing block: B:33:0x0150, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x013e, code lost:
-    
-        r15 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:36:0x0158, code lost:
-    
-        lf4.g(r14, true);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x015b, code lost:
-    
-        if (r15 != null) goto L50;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x015d, code lost:
-    
-        r15.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:40:0x0161, code lost:
-    
-        r14 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:41:0x0162, code lost:
-    
-        r4 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:42:0x0163, code lost:
-    
-        if (r4 != null) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:43:0x0165, code lost:
-    
-        r4.disconnect();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0168, code lost:
-    
-        throw r14;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:45:0x014e, code lost:
-    
-        r15 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:46:0x013b, code lost:
-    
-        r4 = r14;
-        r14 = r15;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:59:0x0079, code lost:
-    
-        if (r14.endsWith(".smart-glocal.com/cds/v1/tokenize/card") == false) goto L11;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0165  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0084 A[Catch: all -> 0x0154, Exception -> 0x0156, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x007e A[Catch: all -> 0x0154, Exception -> 0x0156, TRY_ENTER, TryCatch #4 {all -> 0x0154, blocks: (B:3:0x000c, B:53:0x0058, B:56:0x006b, B:58:0x0073, B:7:0x007e, B:8:0x009b, B:48:0x0084, B:50:0x008c, B:51:0x0094), top: B:2:0x000c }] */
-    @Override // android.os.AsyncTask
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object doInBackground(Object[] objArr) {
-        JSONObject jSONObject;
-        String string;
-        HttpURLConnection httpURLConnection;
-        OutputStream outputStream;
-        int responseCode;
-        p pVar = this.b;
-        je1 je1Var = this.a;
-        HttpURLConnection httpURLConnection2 = null;
-        r4 = null;
-        r4 = null;
-        String str = null;
-        try {
-            try {
-                jSONObject = new JSONObject();
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("number", (String) je1Var.a);
-                jSONObject2.put("expiration_month", String.format(Locale.US, "%02d", (Integer) je1Var.m));
-                jSONObject2.put("expiration_year", String.valueOf((Integer) je1Var.n));
-                jSONObject2.put("security_code", String.valueOf((String) je1Var.b));
-                jSONObject.put("card", jSONObject2);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-            HttpURLConnection httpURLConnection3 = null;
-        }
-        try {
-            if (pVar.D0.native_params != null) {
-                try {
-                    string = new JSONObject(pVar.D0.native_params.data).getString("tokenize_url");
-                    if (string != null) {
-                        try {
-                            if (string.startsWith("https://")) {
-                            }
-                        } catch (Exception unused) {
-                        }
-                    }
-                } catch (Exception unused2) {
-                }
-                httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-                httpURLConnection.setConnectTimeout(30000);
-                httpURLConnection.setReadTimeout(80000);
-                httpURLConnection.setUseCaches(false);
-                httpURLConnection.setDoOutput(true);
-                httpURLConnection.setRequestMethod("POST");
-                httpURLConnection.setRequestProperty("Content-Type", "application/json");
-                httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-                outputStream = httpURLConnection.getOutputStream();
-                outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-                outputStream.close();
-                responseCode = httpURLConnection.getResponseCode();
-                if (responseCode >= 200 || responseCode >= 300) {
-                    boolean z = o21.a;
-                    InputStream errorStream = httpURLConnection.getErrorStream();
-                    String next = new Scanner(errorStream, "UTF-8").useDelimiter("\\A").next();
-                    errorStream.close();
-                    lf4.d(String.valueOf(next));
-                } else {
-                    JSONObject jSONObject3 = new JSONObject();
-                    InputStream inputStream = httpURLConnection.getInputStream();
-                    String next2 = new Scanner(inputStream, "UTF-8").useDelimiter("\\A").next();
-                    inputStream.close();
-                    jSONObject3.put("token", new JSONObject(next2).getJSONObject("data").getString("token"));
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "card");
-                    str = jSONObject3.toString();
-                }
-                httpURLConnection.disconnect();
-                return str;
-            }
-            outputStream.write(jSONObject.toString().getBytes("UTF-8"));
-            outputStream.close();
-            responseCode = httpURLConnection.getResponseCode();
-            if (responseCode >= 200) {
-            }
-            boolean z2 = o21.a;
-            InputStream errorStream2 = httpURLConnection.getErrorStream();
-            String next3 = new Scanner(errorStream2, "UTF-8").useDelimiter("\\A").next();
-            errorStream2.close();
-            lf4.d(String.valueOf(next3));
-            httpURLConnection.disconnect();
-            return str;
-        } catch (Throwable th2) {
-            if (outputStream != null) {
-                try {
-                    outputStream.close();
-                } catch (Throwable th3) {
-                    th2.addSuppressed(th3);
-                }
-            }
-            throw th2;
-        }
-        string = null;
-        httpURLConnection = (HttpURLConnection) (string == null ? new URL(string) : pVar.D0.invoice.test ? new URL("https://tgb-playground.smart-glocal.com/cds/v1/tokenize/card") : new URL("https://tgb.smart-glocal.com/cds/v1/tokenize/card")).openConnection();
-        httpURLConnection.setConnectTimeout(30000);
-        httpURLConnection.setReadTimeout(80000);
-        httpURLConnection.setUseCaches(false);
-        httpURLConnection.setDoOutput(true);
-        httpURLConnection.setRequestMethod("POST");
-        httpURLConnection.setRequestProperty("Content-Type", "application/json");
-        httpURLConnection.setRequestProperty("X-PUBLIC-TOKEN", pVar.k0);
-        outputStream = httpURLConnection.getOutputStream();
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        String str = (String) obj;
-        p pVar = this.b;
-        if (pVar.R0) {
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
             return;
         }
-        if (str == null) {
-            ck.t0(jh6.M0(2131747062, null), pVar);
-        } else {
-            pVar.x0 = str;
-            pVar.j0();
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
+            return;
         }
-        pVar.O0(true, false);
-        pVar.K0(false);
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
+        }
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        if (z2 != (atan22 >= 0.0d)) {
+            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
+        }
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i = 0;
+        double d34 = atan2;
+        while (i < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i2 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i2;
+            d27 = d38;
+            d30 = d30;
+        }
+    }
+
+    public da8(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

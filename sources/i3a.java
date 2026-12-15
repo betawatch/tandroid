@@ -1,79 +1,24 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.ScrollFeedbackProvider;
+import androidx.core.widget.NestedScrollView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class i3a implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ p3a b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ ArrayList e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class i3a implements j3a {
+    public final ScrollFeedbackProvider a;
 
-    public /* synthetic */ i3a(p3a p3aVar, String str, ArrayList arrayList, ArrayList arrayList2) {
-        this.b = p3aVar;
-        this.c = str;
-        this.d = arrayList;
-        this.e = arrayList2;
+    public i3a(NestedScrollView nestedScrollView) {
+        this.a = ScrollFeedbackProvider.createProvider(nestedScrollView);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.d;
-        String str = this.c;
-        p3a p3aVar = this.b;
-        switch (b) {
-            case 0:
-                int i = p3aVar.d;
-                ArrayList arrayList3 = new ArrayList();
-                ArrayList arrayList4 = new ArrayList();
-                for (int i2 = 0; i2 < arrayList2.size(); i2++) {
-                    String C = gf4.C(((ca7) arrayList2.get(i2)).F0());
-                    if (C != null && C.toLowerCase().contains(str)) {
-                        ca7 ca7Var = new ca7(i, ((ca7) arrayList2.get(i2)).k, false, false);
-                        ca7Var.z0 = ((ca7) arrayList2.get(i2)).z0;
-                        ca7Var.M5(p3aVar.L, true);
-                        arrayList3.add(ca7Var);
-                    }
-                }
-                for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                    String C2 = gf4.C(((ca7) arrayList.get(i3)).F0());
-                    if (C2 != null && C2.toLowerCase().contains(str)) {
-                        ca7 ca7Var2 = new ca7(i, ((ca7) arrayList.get(i3)).k, false, false);
-                        ca7Var2.z0 = ((ca7) arrayList.get(i3)).z0;
-                        ca7Var2.M5(p3aVar.L, true);
-                        arrayList4.add(ca7Var2);
-                    }
-                }
-                am.f3(new i3a(p3aVar, str, arrayList3, arrayList4));
-                break;
-            default:
-                gbb gbbVar = p3aVar.a;
-                if (str.equals(p3aVar.M)) {
-                    if (p3aVar.r == 0) {
-                        p3aVar.O.b(0);
-                    }
-                    p3aVar.e(arrayList2, arrayList, true);
-                    if (p3aVar.r == 0) {
-                        gbbVar.e(false, true);
-                        hc6 hc6Var = gbbVar.e;
-                        gbbVar.d.setText(jh6.M0(2131745456, null));
-                        hc6Var.setVisibility(0);
-                        hc6Var.setText(jh6.M0(2131745463, null));
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // j3a
+    public final void onScrollLimit(int i, int i2, int i3, boolean z) {
+        this.a.onScrollLimit(i, i2, i3, z);
     }
 
-    public /* synthetic */ i3a(p3a p3aVar, ArrayList arrayList, String str, ArrayList arrayList2) {
-        this.b = p3aVar;
-        this.d = arrayList;
-        this.c = str;
-        this.e = arrayList2;
+    @Override // j3a
+    public final void onScrollProgress(int i, int i2, int i3, int i4) {
+        this.a.onScrollProgress(i, i2, i3, i4);
     }
 }

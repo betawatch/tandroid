@@ -1,12 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class vz9 extends dw4 implements tv4 {
-    public static final vz9 a = new vz9(3, vp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-    @Override // tv4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        return ((vp4) obj).c(obj2, (dz2) obj3);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class vz9 extends rm0 {
+    public final RectF l0;
+
+    public vz9(wz9 wz9Var) {
+        super(wz9Var, wz9Var, wz9Var);
+        this.l0 = new RectF();
+    }
+
+    @Override // rm0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.T.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
+        }
+        RectF rectF = this.l0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        f89.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

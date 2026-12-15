@@ -1,140 +1,83 @@
 // default package
 
-import j$.util.Objects;
+import java.io.OutputStream;
 import java.util.Arrays;
-import java.util.Collection;
-import java.util.Set;
-import java.util.SortedSet;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class nu5 extends vt5 implements Set, j$.util.Set {
-    public static final /* synthetic */ int c = 0;
-    public transient bu5 b;
+public final class nu5 extends OutputStream {
+    public byte[] a;
+    public int b;
 
-    public static int o(int i) {
-        int max = Math.max(i, 2);
-        if (max >= 751619276) {
-            g5f.e("collection too large", max < 1073741824);
-            return TLObject.FLAG_30;
-        }
-        int highestOneBit = Integer.highestOneBit(max - 1) << 1;
-        while (highestOneBit * 0.7d < max) {
-            highestOneBit <<= 1;
-        }
-        return highestOneBit;
+    public nu5(int i) {
+        this.a = new byte[i];
     }
 
-    public static nu5 p(int i, Object... objArr) {
-        if (i == 0) {
-            return kh9.s;
-        }
-        if (i == 1) {
-            Object obj = objArr[0];
-            Objects.requireNonNull(obj);
-            return new uua(obj);
-        }
-        int o = o(i);
-        Object[] objArr2 = new Object[o];
-        int i2 = o - 1;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < i; i5++) {
-            Object obj2 = objArr[i5];
-            if (obj2 == null) {
-                t8d.i(gp9.k(i5, "at index "));
-                return null;
+    public final void a(int i) {
+        byte[] bArr = this.a;
+        if (i - bArr.length > 0) {
+            int length = bArr.length << 1;
+            if (length - i < 0) {
+                length = i;
             }
-            int hashCode = obj2.hashCode();
-            int a = fxe.a(hashCode);
-            while (true) {
-                int i6 = a & i2;
-                Object obj3 = objArr2[i6];
-                if (obj3 == null) {
-                    objArr[i4] = obj2;
-                    objArr2[i6] = obj2;
-                    i3 += hashCode;
-                    i4++;
-                    break;
+            if (length - 2147483639 > 0) {
+                if (i < 0) {
+                    throw new OutOfMemoryError();
                 }
-                if (obj3.equals(obj2)) {
-                    break;
-                }
-                a++;
+                length = i > 2147483639 ? Integer.MAX_VALUE : 2147483639;
+            }
+            this.a = Arrays.copyOf(bArr, length);
+        }
+    }
+
+    public final synchronized void b() {
+        this.b = 0;
+    }
+
+    public final void c(int i) {
+        a(this.b + 4);
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        bArr[i2] = (byte) (i >>> 24);
+        bArr[i2 + 1] = (byte) (i >>> 16);
+        bArr[i2 + 2] = (byte) (i >>> 8);
+        bArr[i2 + 3] = (byte) i;
+        this.b = i2 + 4;
+    }
+
+    public final void d(long j) {
+        a(this.b + 8);
+        byte[] bArr = this.a;
+        int i = this.b;
+        bArr[i] = (byte) (j >>> 56);
+        bArr[i + 1] = (byte) (j >>> 48);
+        bArr[i + 2] = (byte) (j >>> 40);
+        bArr[i + 3] = (byte) (j >>> 32);
+        bArr[i + 4] = (byte) (j >>> 24);
+        bArr[i + 5] = (byte) (j >>> 16);
+        bArr[i + 6] = (byte) (j >>> 8);
+        bArr[i + 7] = (byte) j;
+        this.b = i + 8;
+    }
+
+    @Override // java.io.OutputStream
+    public final synchronized void write(byte[] bArr, int i, int i2) {
+        if (i >= 0) {
+            if (i <= bArr.length && i2 >= 0 && (i + i2) - bArr.length <= 0) {
+                a(this.b + i2);
+                System.arraycopy(bArr, i, this.a, this.b, i2);
+                this.b += i2;
             }
         }
-        Arrays.fill(objArr, i4, i, (Object) null);
-        if (i4 == 1) {
-            Object obj4 = objArr[0];
-            Objects.requireNonNull(obj4);
-            return new uua(obj4);
-        }
-        if (o(i4) < o / 2) {
-            return p(i4, objArr);
-        }
-        int length = objArr.length;
-        if (i4 < (length >> 1) + (length >> 2)) {
-            objArr = Arrays.copyOf(objArr, i4);
-        }
-        return new kh9(i3, i2, i4, objArr, objArr2);
+        throw new IndexOutOfBoundsException();
     }
 
-    public static nu5 q(Collection collection) {
-        if ((collection instanceof nu5) && !(collection instanceof SortedSet)) {
-            nu5 nu5Var = (nu5) collection;
-            if (!nu5Var.m()) {
-                return nu5Var;
-            }
-        }
-        Object[] array = collection.toArray();
-        return p(array.length, array);
-    }
-
-    public static nu5 s(Object obj, Object obj2, Object obj3, Object obj4, Object obj5, Object obj6, Object... objArr) {
-        g5f.e("the total number of elements must fit in an int", objArr.length <= 2147483641);
-        int length = objArr.length + 6;
-        Object[] objArr2 = new Object[length];
-        objArr2[0] = obj;
-        objArr2[1] = obj2;
-        objArr2[2] = obj3;
-        objArr2[3] = obj4;
-        objArr2[4] = obj5;
-        objArr2[5] = obj6;
-        System.arraycopy(objArr, 0, objArr2, 6, objArr.length);
-        return p(length, objArr2);
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if ((obj instanceof nu5) && (this instanceof kh9) && (((nu5) obj) instanceof kh9) && ((kh9) this).e != obj.hashCode()) {
-            return false;
-        }
-        return v7f.a(this, obj);
-    }
-
-    @Override // vt5
-    public bu5 h() {
-        bu5 bu5Var = this.b;
-        if (bu5Var != null) {
-            return bu5Var;
-        }
-        bu5 r = r();
-        this.b = r;
-        return r;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public int hashCode() {
-        return v7f.c(this);
-    }
-
-    public bu5 r() {
-        Object[] array = toArray(vt5.a);
-        zt5 zt5Var = bu5.b;
-        return bu5.o(array.length, array);
+    @Override // java.io.OutputStream
+    public final synchronized void write(int i) {
+        a(this.b + 1);
+        byte[] bArr = this.a;
+        int i2 = this.b;
+        bArr[i2] = (byte) i;
+        this.b = i2 + 1;
     }
 }

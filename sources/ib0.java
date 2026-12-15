@@ -1,40 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class ib0 {
     public final String a;
-    public final String b;
+    public final long b;
+    public final long c;
 
-    public ib0(String str, String str2) {
+    public ib0(long j, long j2, String str) {
         this.a = str;
-        if (str2 != null) {
-            this.b = str2;
-        } else {
-            t8d.i("Null version");
-            throw null;
-        }
+        this.b = j;
+        this.c = j2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ib0)) {
-            return false;
+        if (obj instanceof ib0) {
+            ib0 ib0Var = (ib0) obj;
+            if (this.a.equals(ib0Var.a) && this.b == ib0Var.b && this.c == ib0Var.c) {
+                return true;
+            }
         }
-        ib0 ib0Var = (ib0) obj;
-        return this.a.equals(ib0Var.a) && this.b.equals(ib0Var.b);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
+        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
+        long j = this.b;
+        long j2 = this.c;
+        return ((hashCode ^ ((int) ((j >>> 32) ^ j))) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2));
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("LibraryVersion{libraryName=");
+        StringBuilder sb = new StringBuilder("InstallationTokenResult{token=");
         sb.append(this.a);
-        sb.append(", version=");
-        return j10.k(sb, this.b, "}");
+        sb.append(", tokenExpirationTimestamp=");
+        sb.append(this.b);
+        sb.append(", tokenCreationTimestamp=");
+        return a37.p(sb, this.c, "}");
     }
 }

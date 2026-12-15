@@ -1,37 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vjf extends isf {
+public final class vjf extends buf {
     private static final vjf zzb;
     private int zzd;
-    private String zze = "";
-    private String zzf = "";
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
     static {
         vjf vjfVar = new vjf();
         zzb = vjfVar;
-        isf.e(vjf.class, vjfVar);
+        buf.e(vjf.class, vjfVar);
     }
 
     public static tjf l() {
         return (tjf) zzb.j();
     }
 
-    public static /* synthetic */ void m(vjf vjfVar, String str) {
-        str.getClass();
-        vjfVar.zzd |= 1;
-        vjfVar.zze = str;
+    public static /* synthetic */ void m(vjf vjfVar, int i) {
+        vjfVar.zzd |= 2;
+        vjfVar.zzf = i;
     }
 
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
+    public static /* synthetic */ void n(vjf vjfVar, int i) {
+        vjfVar.zzd |= 4;
+        vjfVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(vjf vjfVar, int i) {
+        vjfVar.zzd |= 8;
+        vjfVar.zzh = i;
+    }
+
+    public static /* synthetic */ void p(vjf vjfVar, int i) {
+        vjfVar.zze = i - 1;
+        vjfVar.zzd |= 1;
+    }
+
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0001", new Object[]{"zzd", "zze", "zzf"});
+            return new yvf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", xl5.x, "zzf", "zzg", "zzh"});
         }
         if (i2 == 3) {
             return new vjf();

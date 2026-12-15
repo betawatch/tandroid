@@ -1,13 +1,76 @@
 // default package
 
-import android.content.AttributionSource;
+import java.util.Arrays;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class pz {
-    public final AttributionSource a;
+public final class pz implements Iterable, Cloneable {
+    public static final String[] d = new String[0];
+    public int a = 0;
+    public String[] b;
+    public String[] c;
 
-    public pz(AttributionSource attributionSource) {
-        this.a = attributionSource;
+    public pz() {
+        String[] strArr = d;
+        this.b = strArr;
+        this.c = strArr;
+    }
+
+    public final Object clone() {
+        try {
+            pz pzVar = (pz) super.clone();
+            pzVar.a = this.a;
+            String[] strArr = this.b;
+            int i = this.a;
+            String[] strArr2 = new String[i];
+            System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i));
+            this.b = strArr2;
+            String[] strArr3 = this.c;
+            int i2 = this.a;
+            String[] strArr4 = new String[i2];
+            System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
+            this.c = strArr4;
+            return pzVar;
+        } catch (CloneNotSupportedException e) {
+            irb.c(e);
+            return null;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || pz.class != obj.getClass()) {
+            return false;
+        }
+        pz pzVar = (pz) obj;
+        if (this.a == pzVar.a && Arrays.equals(this.b, pzVar.b)) {
+            return Arrays.equals(this.c, pzVar.c);
+        }
+        return false;
+    }
+
+    public final int h(String str) {
+        if (str == null) {
+            ei6.j("Object must not be null");
+            return 0;
+        }
+        for (int i = 0; i < this.a; i++) {
+            if (str.equals(this.b[i])) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    public final int hashCode() {
+        return (((this.a * 31) + Arrays.hashCode(this.b)) * 31) + Arrays.hashCode(this.c);
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new w2(this);
     }
 }

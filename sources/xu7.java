@@ -1,20 +1,17 @@
 // default package
 
-import android.app.Notification;
-import android.graphics.drawable.Icon;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class xu7 {
-    public static void a(Notification.BigPictureStyle bigPictureStyle, Icon icon) {
-        bigPictureStyle.bigPicture(icon);
+public final class xu7 extends zd9 {
+    public static final xu7 c;
+
+    static {
+        xu7 xu7Var = new xu7();
+        c = xu7Var;
+        xu7Var.setStackTrace(zd9.b);
     }
 
-    public static void b(Notification.BigPictureStyle bigPictureStyle, CharSequence charSequence) {
-        bigPictureStyle.setContentDescription(charSequence);
-    }
-
-    public static void c(Notification.BigPictureStyle bigPictureStyle, boolean z) {
-        bigPictureStyle.showBigPictureWhenCollapsed(z);
+    public static xu7 a() {
+        return zd9.a ? new xu7() : c;
     }
 }

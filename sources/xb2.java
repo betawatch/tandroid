@@ -1,35 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class xb2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kc2 b;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ xb2(kc2 kc2Var, byte b) {
-        this.a = b;
-        this.b = kc2Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class xb2 implements vt5 {
+    public boolean a;
+    public final /* synthetic */ i51 b;
+    public final /* synthetic */ k51 c;
+
+    public xb2(k51 k51Var, i51 i51Var) {
+        this.c = k51Var;
+        this.b = i51Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kc2 kc2Var = this.b;
-        switch (b) {
-            case 0:
-                ce ceVar = kc2Var.r;
-                if (ceVar != null) {
-                    ceVar.setOnCancelListener(new lt0(kc2Var, (byte) 7));
-                    kc2Var.showDialog(kc2Var.r);
-                    break;
-                }
-                break;
-            case 1:
-                kc2Var.getMessagesController().e3(0, kc2Var.F, true);
-                break;
-            default:
-                kc2Var.getMessagesController().e3(0, kc2Var.F, true);
-                break;
+    @Override // vt5
+    public final void x(int i, Drawable drawable) {
+        ab9 ab9Var;
+        ol0 ol0Var;
+        if (this.a) {
+            return;
         }
+        if ((i == 0 || i == 3) && drawable != null) {
+            this.a = true;
+            boolean z = drawable instanceof ab9;
+            i51 i51Var = this.b;
+            if (z && (ol0Var = (ab9Var = (ab9) drawable).C0) != null && ol0Var.h()) {
+                ab9Var.B0 = new kz1(this, i51Var, (byte) 26);
+            } else {
+                this.c.d();
+                i51Var.run();
+            }
+        }
+    }
+
+    @Override // vt5
+    public final void q(ImageReceiver imageReceiver) {
+    }
+
+    @Override // vt5
+    public final void t(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
     }
 }

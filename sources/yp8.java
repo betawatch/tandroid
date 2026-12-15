@@ -1,76 +1,56 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.text.TextUtils;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yp8 extends td2 {
-    private final Path Yd;
-    public final Paint Zd;
-    public final /* synthetic */ byte[] ae;
-    public final /* synthetic */ int be;
-    public final /* synthetic */ int ce;
-    public final /* synthetic */ aq8 de;
+public final class yp8 extends qp8 {
+    public final xa7 b;
+    public final RadialProgress2 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yp8(aq8 aq8Var, Context context, int i, ewb ewbVar, byte[] bArr, int i2, int i3) {
-        super(context, i, false, null, ewbVar);
-        this.de = aq8Var;
-        this.ae = bArr;
-        this.be = i2;
-        this.ce = i3;
-        this.Yd = new Path();
-        this.Zd = new Paint(1);
-    }
-
-    @Override // td2
-    public final void k1(Canvas canvas) {
-        this.U4 = 0;
-        this.V4 = this.S4.size() - 1;
-        this.W4 = (-am.M(7.0f)) * this.de.E;
-        super.k1(canvas);
-    }
-
-    @Override // td2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.save();
-        int a2 = a2(this.ae);
-        float Z1 = Z1(a2);
-        float Y1 = Y1(a2);
-        RectF rectF = am.P;
-        rectF.set(getPollButtonsLeft(), Z1, getPollButtonsRight(), Y1);
-        float f = rectF.top;
-        float M = am.M(3.0f);
-        aq8 aq8Var = this.de;
-        rectF.top = am.U1(M, aq8Var.W ? -am.M(3.0f) : 0.0f, aq8Var.E) + f;
-        float f2 = rectF.bottom;
-        boolean z = aq8Var.W;
-        float M2 = am.M(3.0f);
-        if (!z) {
-            M2 = am.U1(M2, 0.0f, aq8Var.E);
+    public yp8(xa7 xa7Var) {
+        this.b = xa7Var;
+        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
+        this.c = radialProgress2;
+        TLRPC.Document F0 = xa7Var.F0();
+        if (xa7.Y2(F0)) {
+            TLRPC.PhotoSize x = uf4.x(F0.thumbs, bm.M(22.0f), true, null, false);
+            radialProgress2.i(uf4.x(F0.thumbs, bm.M(44.0f), true, x, true), x, F0, xa7Var);
+        } else {
+            String t0 = xa7.t0(F0, true);
+            if (TextUtils.isEmpty(t0)) {
+                radialProgress2.h(null, null, null);
+            } else {
+                radialProgress2.g(t0);
+            }
         }
-        rectF.bottom = f2 + M2;
-        this.Yd.rewind();
-        this.Yd.addRoundRect(rectF, am.M(8.0f), am.M(8.0f), Path.Direction.CW);
-        Paint paint = this.Zd;
-        paint.setColor(0);
-        paint.setShadowLayer(am.M(2.0f), 0.0f, am.M(0.66f), jwb.r1(aq8Var.E * 0.2f, -16777216));
-        canvas.drawRoundRect(rectF, am.M(8.0f), am.M(8.0f), paint);
-        canvas.clipPath(this.Yd);
-        e1(canvas);
-        canvas.restore();
+        radialProgress2.f(vxb.Te, vxb.Ue, vxb.fd, vxb.gd);
     }
 
-    @Override // td2, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(this.be, this.ce);
+    @Override // qp8
+    public final void a(View view) {
+        super.a(view);
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.l(view);
+        radialProgress2.d();
+        radialProgress2.setIcon(0, false, false);
     }
 
-    @Override // td2, android.view.View
-    public final void setPressed(boolean z) {
+    @Override // qp8
+    public final void b() {
+        super.b();
+        this.c.e();
+    }
+
+    @Override // qp8
+    public final void c(Canvas canvas, int i, int i2) {
+        RadialProgress2 radialProgress2 = this.c;
+        radialProgress2.setCircleRadius(i / 2);
+        radialProgress2.o(0, 0, i, i2);
+        radialProgress2.draw(canvas);
     }
 }

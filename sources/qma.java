@@ -1,56 +1,85 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qma extends fgc {
-    public static final /* synthetic */ int b = 0;
+public final class qma extends ag9 {
+    public final /* synthetic */ byte g3;
+    public final /* synthetic */ qna h3;
 
-    static {
-        fgc.h(new qma());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ qma(qna qnaVar, Context context, rxb rxbVar, byte b) {
+        super(context, rxbVar);
+        this.g3 = b;
+        this.h3 = qnaVar;
     }
 
-    public static ggc i(mt6 mt6Var, ykc ykcVar) {
-        ggc L = ggc.L(qma.class);
-        L.H = mt6Var;
-        L.I = ykcVar;
-        return L;
-    }
-
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        rma rmaVar = (rma) view;
-        Object obj = ggcVar.H;
-        if (obj instanceof ca7) {
-            rmaVar.f((ca7) obj, z);
-        } else if (obj instanceof mt6) {
-            mt6 mt6Var = (mt6) obj;
-            rmaVar.setTag(mt6Var);
-            rmaVar.f(mt6Var.e, z);
+    @Override // ag9
+    public final boolean K0(float f) {
+        byte b = this.g3;
+        float f2 = 58.0f;
+        qna qnaVar = this.h3;
+        switch (b) {
+            case 0:
+                if (qnaVar.Y1 && qnaVar.f2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= bm.M(f2) + qnaVar.x2.b) {
+                    break;
+                }
+                break;
+            default:
+                if (qnaVar.Y1 && qnaVar.f2[1] != null) {
+                    f2 = 111.0f;
+                }
+                if (f >= bm.M(f2) + qnaVar.x2.b) {
+                    break;
+                }
+                break;
         }
-        Object obj2 = ggcVar.I;
-        if (obj2 instanceof ykc) {
-            rmaVar.setNeedPlayMessageListener((ykc) obj2);
+        return true;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void draw(Canvas canvas) {
+        byte b = this.g3;
+        float f = 58.0f;
+        qna qnaVar = this.h3;
+        switch (b) {
+            case 0:
+                ag9 ag9Var = qnaVar.v1;
+                if (ag9Var.getVisibility() != 8) {
+                    canvas.save();
+                    int i = qnaVar.g2;
+                    if (qnaVar.Y1 && qnaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (ag9Var.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
+            default:
+                ag9 ag9Var2 = qnaVar.v1;
+                if (ag9Var2.getVisibility() != 8) {
+                    canvas.save();
+                    int i2 = qnaVar.g2;
+                    if (qnaVar.Y1 && qnaVar.f2[1] != null) {
+                        f = 111.0f;
+                    }
+                    canvas.clipRect(0, bm.M(f) + i2, getWidth(), getHeight());
+                }
+                super.draw(canvas);
+                if (ag9Var2.getVisibility() != 8) {
+                    canvas.restore();
+                    break;
+                }
+                break;
         }
-        rmaVar.e(ggcVar.e, false);
-    }
-
-    @Override // fgc
-    public final boolean c(ggc ggcVar, ggc ggcVar2) {
-        return ggcVar.d == ggcVar2.d && ggcVar.H == ggcVar2.H;
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        rma rmaVar = new rma(0, ewbVar, context);
-        rmaVar.setCheckForButtonPress(true);
-        return rmaVar;
-    }
-
-    @Override // fgc
-    public final boolean e(ggc ggcVar, ggc ggcVar2) {
-        return ggcVar.d == ggcVar2.d && ggcVar.H == ggcVar2.H;
     }
 }

@@ -1,88 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class fef {
-    public static final pef a;
-
-    static {
-        a = (xdf.e && xdf.d && !wre.a()) ? new pef((byte) 1) : new pef((byte) 0);
+    public static final lha a(lha lhaVar, iuf iufVar) {
+        lhaVar.getClass();
+        iufVar.getClass();
+        if (!by5.a(lhaVar.e(), nha.b)) {
+            return lhaVar.isInline() ? a(lhaVar.i(0), iufVar) : lhaVar;
+        }
+        coe.a(lhaVar);
+        return lhaVar;
     }
 
-    public static int a(String str) {
-        int length = str.length();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < length && str.charAt(i2) < 128) {
-            i2++;
+    public static final bed b(a36 a36Var, lha lhaVar) {
+        lhaVar.getClass();
+        n9f e = lhaVar.e();
+        if (e instanceof nr8) {
+            return bed.f;
         }
-        int i3 = length;
-        while (true) {
-            if (i2 >= length) {
-                break;
-            }
-            char charAt = str.charAt(i2);
-            if (charAt < 2048) {
-                i3 += (127 - charAt) >>> 31;
-                i2++;
-            } else {
-                int length2 = str.length();
-                while (i2 < length2) {
-                    char charAt2 = str.charAt(i2);
-                    if (charAt2 < 2048) {
-                        i += (127 - charAt2) >>> 31;
-                    } else {
-                        i += 2;
-                        if (55296 <= charAt2 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i2) < 65536) {
-                                throw new nef(i2, length2);
-                            }
-                            i2++;
-                        }
-                    }
-                    i2++;
-                }
-                i3 += i;
-            }
+        if (by5.a(e, onb.c)) {
+            return bed.d;
         }
-        if (i3 >= length) {
-            return i3;
+        if (!by5.a(e, onb.d)) {
+            return bed.c;
         }
-        StringBuilder sb = new StringBuilder(54);
-        sb.append("UTF-8 length does not fit in int: ");
-        sb.append(i3 + 4294967296L);
-        throw new IllegalArgumentException(sb.toString());
-    }
-
-    public static int b(int i, int i2, byte[] bArr) {
-        int i3;
-        int i4 = bArr[i - 1];
-        int i5 = i2 - i;
-        if (i5 == 0) {
-            if (i4 > -12) {
-                return -1;
-            }
-            return i4;
+        lha a = a(lhaVar.i(0), a36Var.b);
+        n9f e2 = a.e();
+        if ((e2 instanceof hv8) || by5.a(e2, nha.c)) {
+            return bed.e;
         }
-        if (i5 == 1) {
-            int i6 = bArr[i];
-            if (i4 > -12 || i6 > -65) {
-                return -1;
-            }
-            i3 = i6 << 8;
-        } else {
-            if (i5 != 2) {
-                pb5.h();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i4 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i4 ^= i7 << 8;
-            i3 = i8 << 16;
-        }
-        return i4 ^ i3;
+        throw new g36("Value of type '" + a.a() + "' can't be used in JSON as a key in the map. It should have either primitive or enum kind, but its kind is '" + a.e() + "'.\nUse 'allowStructuredMapKeys = true' in 'Json {}' builder to convert such maps to [key1, value1, key2, value2,...] arrays.");
     }
 }

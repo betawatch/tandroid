@@ -1,115 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jl7 {
-    public byte a;
-    public int b;
-    public String c;
-    public Object d;
-    public Object e;
+public final /* synthetic */ class jl7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wl7 b;
+    public final /* synthetic */ byte c;
 
-    public static String b(sl4 sl4Var) {
-        sl4Var.a();
-        hm4 hm4Var = sl4Var.c;
-        String str = hm4Var.e;
-        if (str != null) {
-            return str;
-        }
-        sl4Var.a();
-        String str2 = hm4Var.b;
-        if (!str2.startsWith("1:")) {
-            return str2;
-        }
-        String[] split = str2.split(":");
-        if (split.length < 2) {
-            return null;
-        }
-        String str3 = split[1];
-        if (str3.isEmpty()) {
-            return null;
-        }
-        return str3;
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ jl7(wl7 wl7Var, int i, byte b) {
+        this.a = b;
+        this.b = wl7Var;
+        this.c = i;
     }
 
-    public final synchronized String a() {
-        if (this.c == null) {
-            f();
-        }
-        return this.c;
-    }
-
-    public final synchronized int c() {
-        PackageInfo d;
-        if (this.b == 0 && (d = d("com.google.android.gms")) != null) {
-            this.b = d.versionCode;
-        }
-        return this.b;
-    }
-
-    public final PackageInfo d(String str) {
-        try {
-            return ((Context) this.d).getPackageManager().getPackageInfo(str, 0);
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w("FirebaseMessaging", "Failed to find package " + e);
-            return null;
-        }
-    }
-
-    public final boolean e() {
-        byte b;
-        synchronized (this) {
-            b = this.a;
-            if (b == 0) {
-                PackageManager packageManager = ((Context) this.d).getPackageManager();
-                if (packageManager.checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-                    Log.e("FirebaseMessaging", "Google Play services missing or without correct permission.");
-                    b = 0;
-                } else {
-                    if (!a5f.a()) {
-                        Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-                        intent.setPackage("com.google.android.gms");
-                        List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-                        if (queryIntentServices != null && queryIntentServices.size() > 0) {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
-                    }
-                    Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-                    intent2.setPackage("com.google.android.gms");
-                    List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-                    if (queryBroadcastReceivers == null || queryBroadcastReceivers.size() <= 0) {
-                        Log.w("FirebaseMessaging", "Failed to resolve IID implementation package, falling back");
-                        if (a5f.a()) {
-                            this.a = (byte) 2;
-                            b = 2;
-                        } else {
-                            this.a = (byte) 1;
-                            b = 1;
-                        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        byte b2 = this.c;
+        wl7 wl7Var = this.b;
+        switch (b) {
+            case 0:
+                try {
+                    SQLiteDatabase sQLiteDatabase = wl7Var.b;
+                    if (b2 == 0) {
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE 1").stepThis().dispose();
                     } else {
-                        this.a = (byte) 2;
-                        b = 2;
+                        Locale locale = Locale.US;
+                        sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE type = " + ((int) b2)).stepThis().dispose();
                     }
+                    return;
+                } catch (Exception e) {
+                    wl7Var.p(e, true);
+                    return;
                 }
-            }
-        }
-        return b != 0;
-    }
-
-    public final synchronized void f() {
-        PackageInfo d = d(((Context) this.d).getPackageName());
-        if (d != null) {
-            this.c = Integer.toString(d.versionCode);
-            this.e = d.versionName;
+            default:
+                SQLiteCursor sQLiteCursor = null;
+                try {
+                    try {
+                        ArrayList arrayList = new ArrayList();
+                        SQLiteDatabase sQLiteDatabase2 = wl7Var.b;
+                        Locale locale2 = Locale.US;
+                        try {
+                            SQLiteCursor queryFinalized = sQLiteDatabase2.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + ((int) b2) + " ORDER BY date DESC LIMIT 3", new Object[0]);
+                            while (queryFinalized.next()) {
+                                try {
+                                    jt3 jt3Var = new jt3();
+                                    jt3Var.b = queryFinalized.intValue(1);
+                                    jt3Var.c = queryFinalized.longValue(0);
+                                    jt3Var.f = queryFinalized.stringValue(3);
+                                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
+                                    if (byteBufferValue != null) {
+                                        TLRPC.MessageMedia TLdeserialize = TLRPC.MessageMedia.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                                        byteBufferValue.reuse();
+                                        TLRPC.Document document = TLdeserialize.document;
+                                        if (document != null) {
+                                            jt3Var.a = document;
+                                            jt3Var.d = (xa7.M4(document) || xa7.S4(TLdeserialize.document) || xa7.j4(TLdeserialize.document)) && (((i = TLdeserialize.ttl_seconds) > 0 && i <= 60) || i == Integer.MAX_VALUE);
+                                        } else {
+                                            TLRPC.Photo photo = TLdeserialize.photo;
+                                            if (photo != null) {
+                                                jt3Var.a = photo;
+                                                int i2 = TLdeserialize.ttl_seconds;
+                                                jt3Var.d = (i2 > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE;
+                                            }
+                                        }
+                                        jt3Var.e = (TLdeserialize.flags & TLObject.FLAG_31) != 0;
+                                    }
+                                    arrayList.add(jt3Var);
+                                } catch (Exception e2) {
+                                    e = e2;
+                                    sQLiteCursor = queryFinalized;
+                                    wl7Var.p(e, true);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    return;
+                                } catch (Throwable th) {
+                                    th = th;
+                                    sQLiteCursor = queryFinalized;
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    throw th;
+                                }
+                            }
+                            queryFinalized.dispose();
+                            bm.f3(new pf4((Object) wl7Var, (int) b2, (Object) arrayList, (byte) 12));
+                        } catch (Exception e3) {
+                            e = e3;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                } catch (Exception e4) {
+                    e = e4;
+                }
+                return;
         }
     }
 }

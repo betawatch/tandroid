@@ -1,37 +1,77 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.json.JSONObject;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qxb implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zyb b;
+public final class qxb {
+    public String a = "";
+    public String b = "";
+    public String c = "";
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public boolean j;
+    public float k;
+    public long l;
+    public long m;
+    public long n;
+    public boolean o;
+    public uxb p;
+    public txb q;
+    public float r;
+    public ArrayList s;
+    public TLRPC.WallPaper t;
 
-    public /* synthetic */ qxb(zyb zybVar, byte b) {
-        this.a = b;
-        this.b = zybVar;
+    public final void a() {
+        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
+        t5d.e(this.a).delete();
+        t5d.e(this.b).delete();
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        zyb zybVar = this.b;
-        switch (b) {
-            case 0:
-                zybVar.p1 = ((Float) obj).floatValue();
-                zybVar.z0.invalidate();
-                zybVar.Y0();
-                break;
-            case 1:
-                zybVar.X1 = (TL_stories.TL_premium_boostsStatus) obj;
-                zybVar.W1 = true;
-                zybVar.n1(true);
-                zybVar.V1 = false;
-                break;
-            default:
-                zybVar.Z0((fi1) obj);
-                break;
+    public final String b() {
+        txb txbVar = this.q;
+        uxb uxbVar = this.p;
+        if (txbVar == null) {
+            return o40.l(new StringBuilder(), uxbVar.a, "_owp");
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(uxbVar.a);
+        sb.append("_");
+        return ms9.k(sb, this.q.a, "_owp");
+    }
+
+    public final void c() {
+        try {
+            String b = b();
+            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
+            JSONObject jSONObject = new JSONObject();
+            jSONObject.put("wall", this.a);
+            jSONObject.put("owall", this.b);
+            jSONObject.put("pColor", this.d);
+            jSONObject.put("pGrColor", this.e);
+            jSONObject.put("pGrColor2", this.f);
+            jSONObject.put("pGrColor3", this.g);
+            jSONObject.put("pGrAngle", this.h);
+            String str = this.c;
+            if (str == null) {
+                str = "";
+            }
+            jSONObject.put("wallSlug", str);
+            jSONObject.put("wBlur", this.i);
+            jSONObject.put("wMotion", this.j);
+            jSONObject.put("pIntensity", this.k);
+            edit.putString(b, jSONObject.toString());
+            edit.commit();
+        } catch (Throwable th) {
+            zf4.g(th, true);
         }
     }
 }

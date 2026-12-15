@@ -1,42 +1,80 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
+import java.util.ListIterator;
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class rld extends wjd {
-    public final Object i;
-    public String j;
-    public toe k;
+public final class rld extends ujc implements ListIterator {
+    public final int b;
+    public int c;
+    public final kmd d;
 
-    public rld(op9 op9Var, String str, toe toeVar) {
-        super(op9Var, str, toeVar);
-        this.i = new Object();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rld(kmd kmdVar, int i) {
+        super((byte) 5);
+        int size = kmdVar.size();
+        if (i < 0 || i > size) {
+            tu3.g(xjf.c(i, size, "index"));
+            throw null;
+        }
+        this.b = size;
+        this.c = i;
+        this.d = kmdVar;
     }
 
-    @Override // wjd
-    public final Object d(String str) {
-        toe toeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    toe g = toe.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                toeVar = this.k;
-            }
-            return toeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
+    public final Object a(int i) {
+        return this.d.get(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final boolean hasNext() {
+        return this.c < this.b;
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        return this.c > 0;
+    }
+
+    @Override // java.util.Iterator, java.util.ListIterator
+    public final Object next() {
+        if (!hasNext()) {
+            e95.p();
             return null;
         }
+        int i = this.c;
+        this.c = i + 1;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        return this.c;
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        if (!hasPrevious()) {
+            e95.p();
+            return null;
+        }
+        int i = this.c - 1;
+        this.c = i;
+        return a(i);
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        return this.c - 1;
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        throw new UnsupportedOperationException();
     }
 }

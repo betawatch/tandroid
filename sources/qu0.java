@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class qu0 {
     public final int a;
@@ -43,15 +43,15 @@ public final class qu0 {
         this.g = true;
         TL_payments.getConnectedStarRefBots getconnectedstarrefbots = new TL_payments.getConnectedStarRefBots();
         int i = this.a;
-        getconnectedstarrefbots.peer = li7.s1(i).j1(this.b);
+        getconnectedstarrefbots.peer = ij7.s1(i).j1(this.b);
         getconnectedstarrefbots.limit = 20;
         ArrayList arrayList = this.e;
         if (!arrayList.isEmpty()) {
-            TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) j10.g(1, arrayList);
+            TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) o40.h(1, arrayList);
             getconnectedstarrefbots.flags |= 4;
             getconnectedstarrefbots.offset_date = connectedbotstarref.date;
             getconnectedstarrefbots.offset_link = connectedbotstarref.url;
         }
-        this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new sf(this, (byte) 6));
+        this.i = ConnectionsManager.getInstance(i).sendRequest(getconnectedstarrefbots, new tf(this, (byte) 6));
     }
 }

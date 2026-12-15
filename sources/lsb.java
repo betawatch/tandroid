@@ -1,184 +1,502 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
+import android.util.Pair;
+import android.view.View;
+import java.lang.reflect.Array;
 import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class lsb extends j27 {
-    public final /* synthetic */ msb g;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class lsb {
+    public final boolean a;
+    public ym9 d;
+    public ym9 f;
+    public ym9 h;
+    public int[] j;
+    public int[] l;
+    public jsb[] n;
+    public int[] p;
+    public boolean r;
+    public int[] t;
+    public final /* synthetic */ vsb x;
+    public int b = TLObject.FLAG_31;
+    public int c = TLObject.FLAG_31;
+    public boolean e = false;
+    public boolean g = false;
+    public boolean i = false;
+    public boolean k = false;
+    public boolean m = false;
+    public boolean o = false;
+    public boolean q = false;
+    public boolean s = false;
+    public boolean u = true;
+    public final rsb v = new rsb(0);
+    public final rsb w = new rsb(-100000);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lsb(msb msbVar) {
-        super((byte) 1);
-        this.g = msbVar;
+    public lsb(vsb vsbVar, boolean z) {
+        this.x = vsbVar;
+        this.a = z;
     }
 
-    @Override // j27
-    public final void A(String str, Bundle bundle) {
-        t(str);
-    }
-
-    @Override // j27
-    public final void G(long j) {
-        ca7 ca7Var = MediaController.y().v0;
-        if (ca7Var != null) {
-            MediaController.y().g0(ca7Var, (float) ((j / 1000.0d) / ca7Var.M0()));
-        }
-    }
-
-    @Override // j27
-    public final void M(int i) {
-        uma.D(i != 1 ? (i == 2 || i == 3) ? 1 : 0 : 2);
-        this.g.f();
-        am.f3(new lab(this, (byte) 28));
-    }
-
-    @Override // j27
-    public final void P(int i) {
-        boolean z = true;
-        if (i != 1 && i != 2) {
-            z = false;
-        }
-        if (z != uma.I0) {
-            MediaController.y().k0(z ? 2 : 0);
-        }
-        this.g.b.u0(uma.I0 ? 1 : 0);
-        am.f3(new lab(this, (byte) 28));
-    }
-
-    @Override // j27
-    public final void S() {
-        ca7 ca7Var = MediaController.y().v0;
-        if (ca7Var == null || !ca7Var.J3()) {
-            return;
-        }
-        MediaController.y().T(false);
-    }
-
-    @Override // j27
-    public final void V() {
-        ca7 ca7Var = MediaController.y().v0;
-        if (ca7Var == null || !ca7Var.J3()) {
-            return;
-        }
-        MediaController.y().U();
-    }
-
-    @Override // j27
-    public final void Y(long j) {
-        MediaController.y().S((int) j);
-    }
-
-    @Override // j27
-    public final void f(String str) {
-        boolean equals = "org.telegram.android.musicplayer.repeat".equals(str);
-        msb msbVar = this.g;
-        if (equals) {
-            uma.D((uma.N0 + 1) % 3);
-            msbVar.f();
-        } else if ("org.telegram.android.musicplayer.shuffle".equals(str)) {
-            MediaController.y().k0(uma.I0 ? 0 : 2);
-            msbVar.b.u0(uma.I0 ? 1 : 0);
-        }
-    }
-
-    @Override // j27
-    public final void k() {
-        MediaController.y().Q(MediaController.y().v0, true);
-    }
-
-    @Override // j27
-    public final void n() {
-        ca7 ca7Var = MediaController.y().v0;
-        if (ca7Var != null) {
-            MediaController.y().R(ca7Var);
-            return;
-        }
-        msb msbVar = this.g;
-        if (msbVar.d != 0) {
-            q(xz6.p(new StringBuilder(), msbVar.d, "_0"), null);
-        }
-    }
-
-    @Override // j27
-    public final void q(String str, Bundle bundle) {
-        msb msbVar = this.g;
-        x27 x27Var = msbVar.b;
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        String[] split = str.split("_");
-        if (split.length == 2) {
-            try {
-                long parseLong = Long.parseLong(split[0]);
-                int parseInt = Integer.parseInt(split[1]);
-                ArrayList arrayList = (ArrayList) msbVar.j.f(parseLong);
-                if (arrayList == null) {
-                    msbVar.e(new j0b(this, str, bundle, (byte) 28), parseLong);
-                    return;
-                }
-                ArrayList arrayList2 = (ArrayList) msbVar.k.f(parseLong);
-                if (parseInt < 0 || parseInt >= arrayList.size()) {
-                    return;
-                }
-                msbVar.d = parseLong;
-                li7.s1(msbVar.c).Z3.edit().putLong("auto_lastSelectedDialog", parseLong).apply();
-                MediaController.y().n0(arrayList, (ca7) arrayList.get(parseInt), 0L, false, null, 0L);
-                x27Var.s0(arrayList2);
-                if (fi3.D(parseLong)) {
-                    TLRPC.User user = (TLRPC.User) msbVar.h.f(parseLong);
-                    ((k27) x27Var.b).a.setQueueTitle(user != null ? px2.m(0, user.first_name, user.last_name) : "DELETED USER");
-                } else {
-                    TLRPC.Chat chat = (TLRPC.Chat) msbVar.i.f(-parseLong);
-                    ((k27) x27Var.b).a.setQueueTitle(chat != null ? chat.title : "DELETED CHAT");
-                }
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-        }
-    }
-
-    @Override // j27
-    public final void t(String str) {
-        String str2;
-        msb msbVar = this.g;
-        ArrayList arrayList = msbVar.g;
-        if (str == null || str.length() == 0) {
-            return;
-        }
-        String lowerCase = str.toLowerCase();
-        for (int i = 0; i < arrayList.size(); i++) {
-            long longValue = ((Long) arrayList.get(i)).longValue();
-            if (fi3.D(longValue)) {
-                TLRPC.User user = (TLRPC.User) msbVar.h.f(longValue);
-                if (user == null) {
-                    continue;
-                } else {
-                    String str3 = user.first_name;
-                    String lowerCase2 = str3 != null ? str3.toLowerCase() : null;
-                    String str4 = user.last_name;
-                    String lowerCase3 = str4 != null ? str4.toLowerCase() : null;
-                    if ((lowerCase2 != null && lowerCase2.contains(lowerCase)) || (lowerCase3 != null && lowerCase3.contains(lowerCase))) {
-                        q(longValue + "_0", null);
+    public static void j(ArrayList arrayList, psb psbVar, rsb rsbVar, boolean z) {
+        if (psbVar.a() != 0) {
+            if (z) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (((jsb) obj).a.equals(psbVar)) {
                         return;
                     }
                 }
+            }
+            arrayList.add(new jsb(psbVar, rsbVar));
+        }
+    }
+
+    public static boolean m(int[] iArr, jsb jsbVar) {
+        if (!jsbVar.c) {
+            return false;
+        }
+        psb psbVar = jsbVar.a;
+        int i = psbVar.a;
+        int i2 = psbVar.b;
+        int i3 = iArr[i] + jsbVar.b.a;
+        if (i3 <= iArr[i2]) {
+            return false;
+        }
+        iArr[i2] = i3;
+        return true;
+    }
+
+    public final void a(ym9 ym9Var, boolean z) {
+        for (rsb rsbVar : (rsb[]) ((Object[]) ym9Var.d)) {
+            rsbVar.a = TLObject.FLAG_31;
+        }
+        msb[] msbVarArr = (msb[]) ((Object[]) f().d);
+        for (int i = 0; i < msbVarArr.length; i++) {
+            int d = msbVarArr[i].d(z);
+            rsb rsbVar2 = (rsb) ((Object[]) ym9Var.d)[((int[]) ym9Var.b)[i]];
+            int i2 = rsbVar2.a;
+            if (!z) {
+                d = -d;
+            }
+            rsbVar2.a = Math.max(i2, d);
+        }
+    }
+
+    public final void b(boolean z) {
+        int[] iArr = z ? this.j : this.l;
+        vsb vsbVar = this.x;
+        int childCount = vsbVar.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            osb e = vsbVar.e(i);
+            qsb qsbVar = e.a;
+            boolean z2 = this.a;
+            psb psbVar = (z2 ? qsbVar.b : qsbVar.a).b;
+            int i2 = z ? psbVar.a : psbVar.b;
+            iArr[i2] = Math.max(iArr[i2], vsbVar.g(e, z2, z));
+        }
+    }
+
+    public final ym9 c(boolean z) {
+        psb psbVar;
+        ksb ksbVar = new ksb(psb.class, rsb.class);
+        ssb[] ssbVarArr = (ssb[]) ((Object[]) f().c);
+        int length = ssbVarArr.length;
+        for (int i = 0; i < length; i++) {
+            if (z) {
+                psbVar = ssbVarArr[i].b;
             } else {
-                TLRPC.Chat chat = (TLRPC.Chat) msbVar.i.f(-longValue);
-                if (chat != null && (str2 = chat.title) != null && str2.toLowerCase().contains(lowerCase)) {
-                    q(longValue + "_0", null);
-                    return;
+                psb psbVar2 = ssbVarArr[i].b;
+                psbVar = new psb(psbVar2.b, psbVar2.a);
+            }
+            rsb rsbVar = new rsb();
+            rsbVar.a = TLObject.FLAG_31;
+            ksbVar.add(Pair.create(psbVar, rsbVar));
+        }
+        return ksbVar.h();
+    }
+
+    public final jsb[] d() {
+        if (this.n == null) {
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            ym9 ym9Var = this.f;
+            if (ym9Var == null) {
+                ym9Var = c(true);
+                this.f = ym9Var;
+            }
+            if (!this.g) {
+                a(ym9Var, true);
+                this.g = true;
+            }
+            ym9 ym9Var2 = this.f;
+            int i = 0;
+            while (true) {
+                psb[] psbVarArr = (psb[]) ((Object[]) ym9Var2.c);
+                if (i >= psbVarArr.length) {
+                    break;
                 }
+                j(arrayList, psbVarArr[i], ((rsb[]) ((Object[]) ym9Var2.d))[i], false);
+                i++;
+            }
+            ym9 ym9Var3 = this.h;
+            if (ym9Var3 == null) {
+                ym9Var3 = c(false);
+                this.h = ym9Var3;
+            }
+            if (!this.i) {
+                a(ym9Var3, false);
+                this.i = true;
+            }
+            ym9 ym9Var4 = this.h;
+            int i2 = 0;
+            while (true) {
+                psb[] psbVarArr2 = (psb[]) ((Object[]) ym9Var4.c);
+                if (i2 >= psbVarArr2.length) {
+                    break;
+                }
+                j(arrayList2, psbVarArr2[i2], ((rsb[]) ((Object[]) ym9Var4.d))[i2], false);
+                i2++;
+            }
+            if (this.u) {
+                int i3 = 0;
+                while (i3 < e()) {
+                    int i4 = i3 + 1;
+                    j(arrayList, new psb(i3, i4), new rsb(0), true);
+                    i3 = i4;
+                }
+            }
+            int e = e();
+            j(arrayList, new psb(0, e), this.v, false);
+            j(arrayList2, new psb(e, 0), this.w, false);
+            jsb[] q = q(arrayList);
+            jsb[] q2 = q(arrayList2);
+            Object[] objArr = (Object[]) Array.newInstance(jsb[].class.getComponentType(), q.length + q2.length);
+            System.arraycopy(q, 0, objArr, 0, q.length);
+            System.arraycopy(q2, 0, objArr, q.length, q2.length);
+            this.n = (jsb[]) objArr;
+        }
+        if (!this.o) {
+            ym9 ym9Var5 = this.f;
+            if (ym9Var5 == null) {
+                ym9Var5 = c(true);
+                this.f = ym9Var5;
+            }
+            if (!this.g) {
+                a(ym9Var5, true);
+                this.g = true;
+            }
+            ym9 ym9Var6 = this.h;
+            if (ym9Var6 == null) {
+                ym9Var6 = c(false);
+                this.h = ym9Var6;
+            }
+            if (!this.i) {
+                a(ym9Var6, false);
+                this.i = true;
+            }
+            this.o = true;
+        }
+        return this.n;
+    }
+
+    public final int e() {
+        int max = Math.max(this.b, h());
+        if (max <= 1024) {
+            return max;
+        }
+        vsb.h("Table grid count out of bounds");
+        throw null;
+    }
+
+    public final ym9 f() {
+        ssb ssbVar;
+        int i;
+        Object isbVar;
+        ym9 ym9Var = this.d;
+        boolean z = this.a;
+        vsb vsbVar = this.x;
+        if (ym9Var == null) {
+            ksb ksbVar = new ksb(ssb.class, msb.class);
+            int childCount = vsbVar.getChildCount();
+            for (int i2 = 0; i2 < childCount; i2++) {
+                qsb qsbVar = vsbVar.e(i2).a;
+                ssb ssbVar2 = z ? qsbVar.b : qsbVar.a;
+                ssb ssbVar3 = ssb.e;
+                switch (ssbVar2.a(z).a) {
+                    case 3:
+                        isbVar = new isb();
+                        break;
+                    default:
+                        isbVar = new msb();
+                        break;
+                }
+                ksbVar.add(Pair.create(ssbVar2, isbVar));
+            }
+            ym9Var = ksbVar.h();
+            this.d = ym9Var;
+        }
+        if (!this.e) {
+            for (msb msbVar : (msb[]) ((Object[]) ym9Var.d)) {
+                msbVar.c();
+            }
+            int childCount2 = vsbVar.getChildCount();
+            for (int i3 = 0; i3 < childCount2; i3++) {
+                osb e = vsbVar.e(i3);
+                qsb qsbVar2 = e.a;
+                if (z) {
+                    ssbVar = qsbVar2.b;
+                    i = e.k;
+                } else {
+                    ssbVar = qsbVar2.a;
+                    i = e.l;
+                }
+                int f = vsbVar.f(e, z, false) + vsbVar.f(e, z, true) + i;
+                float f2 = ssbVar.d;
+                int i4 = f + (f2 == 0.0f ? 0 : this.t[i3]);
+                ym9 ym9Var2 = this.d;
+                msb msbVar2 = (msb) ((Object[]) ym9Var2.d)[((int[]) ym9Var2.b)[i3]];
+                msbVar2.c &= (ssbVar.c == vsb.U && f2 == 0.0f) ? 0 : 2;
+                int a = ssbVar.a(z).a(e, i4);
+                msbVar2.b(a, i4 - a);
+            }
+            this.e = true;
+        }
+        return this.d;
+    }
+
+    public final int[] g() {
+        boolean z;
+        int[] iArr = this.p;
+        if (iArr == null) {
+            iArr = new int[e() + 1];
+            this.p = iArr;
+        }
+        if (!this.q) {
+            boolean z2 = this.s;
+            float f = 0.0f;
+            boolean z3 = this.a;
+            vsb vsbVar = this.x;
+            if (!z2) {
+                int childCount = vsbVar.getChildCount();
+                int i = 0;
+                while (true) {
+                    if (i >= childCount) {
+                        z = false;
+                        break;
+                    }
+                    qsb qsbVar = vsbVar.e(i).a;
+                    if ((z3 ? qsbVar.b : qsbVar.a).d != 0.0f) {
+                        z = true;
+                        break;
+                    }
+                    i++;
+                }
+                this.r = z;
+                this.s = true;
+            }
+            if (this.r) {
+                int[] iArr2 = this.t;
+                if (iArr2 == null) {
+                    iArr2 = new int[vsbVar.getChildCount()];
+                    this.t = iArr2;
+                }
+                Arrays.fill(iArr2, 0);
+                p(d(), iArr, true);
+                int childCount2 = (vsbVar.getChildCount() * this.v.a) + 1;
+                if (childCount2 >= 2) {
+                    int childCount3 = vsbVar.getChildCount();
+                    for (int i2 = 0; i2 < childCount3; i2++) {
+                        qsb qsbVar2 = vsbVar.e(i2).a;
+                        f += (z3 ? qsbVar2.b : qsbVar2.a).d;
+                    }
+                    int i3 = -1;
+                    boolean z4 = true;
+                    int i4 = 0;
+                    while (i4 < childCount2) {
+                        int i5 = (int) ((i4 + childCount2) / 2);
+                        l();
+                        o(f, i5);
+                        boolean p = p(d(), iArr, false);
+                        if (p) {
+                            i4 = i5 + 1;
+                            i3 = i5;
+                        } else {
+                            childCount2 = i5;
+                        }
+                        z4 = p;
+                    }
+                    if (i3 > 0 && !z4) {
+                        l();
+                        o(f, i3);
+                        p(d(), iArr, true);
+                    }
+                }
+            } else {
+                p(d(), iArr, true);
+            }
+            if (!this.u) {
+                int i6 = iArr[0];
+                int length = iArr.length;
+                for (int i7 = 0; i7 < length; i7++) {
+                    iArr[i7] = iArr[i7] - i6;
+                }
+            }
+            this.q = true;
+        }
+        return this.p;
+    }
+
+    public final int h() {
+        int i = this.c;
+        int i2 = TLObject.FLAG_31;
+        if (i != Integer.MIN_VALUE) {
+            return i;
+        }
+        vsb vsbVar = this.x;
+        int childCount = vsbVar.getChildCount();
+        int i3 = -1;
+        for (int i4 = 0; i4 < childCount; i4++) {
+            qsb qsbVar = vsbVar.e(i4).a;
+            psb psbVar = (this.a ? qsbVar.b : qsbVar.a).b;
+            i3 = Math.max(Math.max(Math.max(i3, psbVar.a), psbVar.b), psbVar.a());
+        }
+        if (i3 != -1) {
+            i2 = i3;
+        }
+        int max = Math.max(0, i2);
+        this.c = max;
+        return max;
+    }
+
+    public final int i(int i) {
+        int mode = View.MeasureSpec.getMode(i);
+        int size = View.MeasureSpec.getSize(i);
+        rsb rsbVar = this.w;
+        rsb rsbVar2 = this.v;
+        if (mode == Integer.MIN_VALUE) {
+            rsbVar2.a = 0;
+            rsbVar.a = -size;
+            this.q = false;
+            return g()[e()];
+        }
+        if (mode == 0) {
+            rsbVar2.a = 0;
+            rsbVar.a = -100000;
+            this.q = false;
+            return g()[e()];
+        }
+        if (mode != 1073741824) {
+            return 0;
+        }
+        rsbVar2.a = size;
+        rsbVar.a = -size;
+        this.q = false;
+        return g()[e()];
+    }
+
+    public final void k() {
+        this.c = TLObject.FLAG_31;
+        this.d = null;
+        this.f = null;
+        this.h = null;
+        this.j = null;
+        this.l = null;
+        this.n = null;
+        this.p = null;
+        this.t = null;
+        this.s = false;
+        l();
+    }
+
+    public final void l() {
+        this.e = false;
+        this.g = false;
+        this.i = false;
+        this.k = false;
+        this.m = false;
+        this.o = false;
+        this.q = false;
+    }
+
+    public final void n(int i) {
+        if (i == Integer.MIN_VALUE || i >= h()) {
+            this.b = i;
+        } else {
+            vsb.h((this.a ? "column" : "row").concat("Count must be greater than or equal to the maximum of all grid indices (and spans) defined in the LayoutParams of each child"));
+            throw null;
+        }
+    }
+
+    public final void o(float f, int i) {
+        Arrays.fill(this.t, 0);
+        vsb vsbVar = this.x;
+        int childCount = vsbVar.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            qsb qsbVar = vsbVar.e(i2).a;
+            float f2 = (this.a ? qsbVar.b : qsbVar.a).d;
+            if (f2 != 0.0f) {
+                int round = Math.round((i * f2) / f);
+                this.t[i2] = round;
+                i -= round;
+                f -= f2;
             }
         }
     }
 
-    @Override // j27
-    public final void x(String str, Bundle bundle) {
-        q(str, bundle);
+    public final boolean p(jsb[] jsbVarArr, int[] iArr, boolean z) {
+        int e = e() + 1;
+        loop0: for (int i = 0; i < jsbVarArr.length; i++) {
+            Arrays.fill(iArr, 0);
+            for (int i2 = 0; i2 < e; i2++) {
+                boolean z2 = false;
+                for (jsb jsbVar : jsbVarArr) {
+                    z2 |= m(iArr, jsbVar);
+                }
+                if (!z2) {
+                    break loop0;
+                }
+            }
+            if (!z) {
+                return false;
+            }
+            boolean[] zArr = new boolean[jsbVarArr.length];
+            for (int i3 = 0; i3 < e; i3++) {
+                int length = jsbVarArr.length;
+                for (int i4 = 0; i4 < length; i4++) {
+                    zArr[i4] = zArr[i4] | m(iArr, jsbVarArr[i4]);
+                }
+            }
+            int i5 = 0;
+            while (true) {
+                if (i5 >= jsbVarArr.length) {
+                    break;
+                }
+                if (zArr[i5]) {
+                    jsb jsbVar2 = jsbVarArr[i5];
+                    psb psbVar = jsbVar2.a;
+                    if (psbVar.a >= psbVar.b) {
+                        jsbVar2.c = false;
+                        break;
+                    }
+                }
+                i5++;
+            }
+        }
+        return true;
+    }
+
+    public final jsb[] q(ArrayList arrayList) {
+        ccc cccVar = new ccc(this, (jsb[]) arrayList.toArray(new jsb[0]));
+        int length = ((jsb[][]) cccVar.d).length;
+        for (int i = 0; i < length; i++) {
+            cccVar.w(i);
+        }
+        return (jsb[]) cccVar.c;
     }
 }

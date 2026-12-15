@@ -1,461 +1,204 @@
 // default package
 
-import android.content.DialogInterface;
-import android.graphics.Typeface;
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class v9b {
-    public TLRPC.User a;
-    public String b;
+    public int a;
+    public final RectF b = new RectF();
+    public final gn c;
+    public final gn d;
+    public final gn e;
+    public LinearGradient f;
+    public final Matrix g;
+    public final Paint h;
+    public final boolean i;
+    public long j;
+    public final ImageReceiver k;
+    public final ad0 l;
+    public final ad0 m;
+    public mub n;
+    public mub o;
+    public boolean p;
+    public final e61 q;
+    public int r;
+    public Drawable s;
+    public Drawable t;
+    public mub u;
+    public int v;
+    public final /* synthetic */ w9b w;
 
-    public static TLRPC.User a(ArrayList arrayList, long j) {
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.User user = (TLRPC.User) obj;
-            if (user.id == j) {
-                return user;
-            }
-        }
-        return null;
-    }
-
-    public final void b(e eVar) {
-        Bundle bundle = new Bundle();
-        bundle.putLong("user_id", this.a.id);
-        li7.s1(djc.t0).j4(this.a, false, false);
-        eVar.presentFragment(new ProfileActivity(bundle, null));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:71:0x01be A[LOOP:1: B:70:0x01bc->B:71:0x01be, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(final TLRPC.ChatFull chatFull, final cab cabVar, final ce[] ceVarArr, boolean z) {
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant2;
-        boolean z2;
-        int size;
+    public v9b(w9b w9bVar, boolean z, long j) {
         String str;
-        int i;
-        ArrayList<TLRPC.ChatParticipant> arrayList;
-        li7.s1(djc.t0).j4(this.a, false, false);
-        ArrayList arrayList2 = new ArrayList();
-        final ArrayList arrayList3 = new ArrayList();
-        ArrayList arrayList4 = new ArrayList();
-        if (!z || (arrayList = chatFull.participants.participants) == null) {
-            tL_chatChannelParticipant = null;
-            tL_chatChannelParticipant2 = null;
+        this.w = w9bVar;
+        f73 f73Var = f73.h;
+        this.c = new gn(w9bVar, 0L, 600L, f73Var);
+        this.d = new gn(w9bVar, 0L, 200L, f73Var);
+        this.e = new gn(w9bVar, 0L, 350L, f73Var);
+        this.f = null;
+        this.g = new Matrix();
+        this.h = new Paint(1);
+        ImageReceiver imageReceiver = new ImageReceiver(w9bVar);
+        this.k = imageReceiver;
+        ad0 ad0Var = new ad0((rxb) null);
+        this.l = ad0Var;
+        ad0 ad0Var2 = new ad0((rxb) null);
+        this.m = ad0Var2;
+        this.q = new e61(w9bVar);
+        this.i = z;
+        this.j = j;
+        x9b x9bVar = w9bVar.w;
+        if (j >= 0) {
+            TLRPC.User X1 = ij7.s1(x9bVar.i1).X1(Long.valueOf(j));
+            str = klc.l(X1);
+            ad0Var.q(X1);
+            imageReceiver.U(X1, ad0Var, null);
         } else {
-            int size2 = arrayList.size();
-            tL_chatChannelParticipant = null;
-            tL_chatChannelParticipant2 = null;
-            for (int i2 = 0; i2 < size2; i2++) {
-                TLRPC.ChatParticipant chatParticipant = chatFull.participants.participants.get(i2);
-                long j = chatParticipant.user_id;
-                if (j == this.a.id && (chatParticipant instanceof TLRPC.TL_chatChannelParticipant)) {
-                    tL_chatChannelParticipant = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                }
-                if (j == djc.h(djc.t0).n && (chatParticipant instanceof TLRPC.TL_chatChannelParticipant)) {
-                    tL_chatChannelParticipant2 = (TLRPC.TL_chatChannelParticipant) chatParticipant;
-                }
-            }
+            TLRPC.Chat M0 = ij7.s1(x9bVar.i1).M0(Long.valueOf(-j));
+            str = M0 == null ? "" : M0.title;
+            ad0Var.p(M0);
+            imageReceiver.U(M0, ad0Var, null);
         }
-        j10.s("StatisticOpenProfile", 2131744472, arrayList2, R.drawable.msg_openprofile, arrayList4);
-        arrayList3.add(2);
-        arrayList2.add(jh6.M0(2131744470, "StatisticSearchUserHistory"));
-        arrayList4.add(Integer.valueOf(R.drawable.msg_msgbubble3));
-        arrayList3.add(1);
-        if (z) {
-            if (tL_chatChannelParticipant == null) {
-                if (ceVarArr[0] == null) {
-                    ce ceVar = new ce(3, null, cabVar.getFragmentView().getContext());
-                    ceVarArr[0] = ceVar;
-                    ceVar.r(300L);
-                }
-                TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
-                tL_channels_getParticipant.channel = li7.s1(djc.t0).h1(chatFull.id);
-                tL_channels_getParticipant.participant = li7.n1(this.a);
-                final byte b = 0;
-                ConnectionsManager.getInstance(djc.t0).sendRequest(tL_channels_getParticipant, new RequestDelegate(this) { // from class: q9b
-                    public final /* synthetic */ v9b b;
+        imageReceiver.q0(bm.M(56.0f));
+        imageReceiver.I();
+        imageReceiver.B0 = true;
+        ad0Var2.f(21);
+        ad0Var2.g(vxb.u0(vxb.W7, x9bVar.h1));
+        this.n = new mub(str, 12.0f, null);
+    }
 
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-                        switch (b) {
-                            case 0:
-                                final byte b2 = 0;
-                                final v9b v9bVar = this.b;
-                                final cab cabVar2 = cabVar;
-                                final ce[] ceVarArr2 = ceVarArr;
-                                final TLRPC.ChatFull chatFull2 = chatFull;
-                                am.f3(new Runnable() { // from class: s9b
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b3 = b2;
-                                        TLRPC.ChatFull chatFull3 = chatFull2;
-                                        TLObject tLObject2 = tLObject;
-                                        TLRPC.TL_error tL_error2 = tL_error;
-                                        ce[] ceVarArr3 = ceVarArr2;
-                                        cab cabVar3 = cabVar2;
-                                        v9b v9bVar2 = v9bVar;
-                                        switch (b3) {
-                                            case 0:
-                                                if (!cabVar3.isFinishing() && cabVar3.getFragmentView() != null && ceVarArr3[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar2.c(chatFull3, cabVar3, ceVarArr3, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant3.user_id = v9bVar2.a.id;
-                                                        chatFull3.participants.participants.add(0, tL_chatChannelParticipant3);
-                                                        v9bVar2.c(chatFull3, cabVar3, ceVarArr3, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                            default:
-                                                if (!cabVar3.isFinishing() && cabVar3.getFragmentView() != null && ceVarArr3[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar2.c(chatFull3, cabVar3, ceVarArr3, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant4.user_id = djc.h(djc.t0).n;
-                                                        chatFull3.participants.participants.add(0, tL_chatChannelParticipant4);
-                                                        v9bVar2.c(chatFull3, cabVar3, ceVarArr3, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                            default:
-                                final byte b3 = 1;
-                                final v9b v9bVar2 = this.b;
-                                final cab cabVar3 = cabVar;
-                                final ce[] ceVarArr3 = ceVarArr;
-                                final TLRPC.ChatFull chatFull3 = chatFull;
-                                am.f3(new Runnable() { // from class: s9b
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b32 = b3;
-                                        TLRPC.ChatFull chatFull32 = chatFull3;
-                                        TLObject tLObject2 = tLObject;
-                                        TLRPC.TL_error tL_error2 = tL_error;
-                                        ce[] ceVarArr32 = ceVarArr3;
-                                        cab cabVar32 = cabVar3;
-                                        v9b v9bVar22 = v9bVar2;
-                                        switch (b32) {
-                                            case 0:
-                                                if (!cabVar32.isFinishing() && cabVar32.getFragmentView() != null && ceVarArr32[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant3.user_id = v9bVar22.a.id;
-                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant3);
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                            default:
-                                                if (!cabVar32.isFinishing() && cabVar32.getFragmentView() != null && ceVarArr32[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant4.user_id = djc.h(djc.t0).n;
-                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant4);
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                        }
-                    }
-                });
-                return;
-            }
-            if (tL_chatChannelParticipant2 == null) {
-                if (ceVarArr[0] == null) {
-                    ce ceVar2 = new ce(3, null, cabVar.getFragmentView().getContext());
-                    ceVarArr[0] = ceVar2;
-                    ceVar2.r(300L);
-                }
-                TLRPC.TL_channels_getParticipant tL_channels_getParticipant2 = new TLRPC.TL_channels_getParticipant();
-                tL_channels_getParticipant2.channel = li7.s1(djc.t0).h1(chatFull.id);
-                tL_channels_getParticipant2.participant = li7.s1(djc.t0).j1(djc.h(djc.t0).n);
-                final byte b2 = 1;
-                ConnectionsManager.getInstance(djc.t0).sendRequest(tL_channels_getParticipant2, new RequestDelegate(this) { // from class: q9b
-                    public final /* synthetic */ v9b b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
-                        switch (b2) {
-                            case 0:
-                                final byte b22 = 0;
-                                final v9b v9bVar = this.b;
-                                final cab cabVar2 = cabVar;
-                                final ce[] ceVarArr2 = ceVarArr;
-                                final TLRPC.ChatFull chatFull2 = chatFull;
-                                am.f3(new Runnable() { // from class: s9b
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b32 = b22;
-                                        TLRPC.ChatFull chatFull32 = chatFull2;
-                                        TLObject tLObject2 = tLObject;
-                                        TLRPC.TL_error tL_error2 = tL_error;
-                                        ce[] ceVarArr32 = ceVarArr2;
-                                        cab cabVar32 = cabVar2;
-                                        v9b v9bVar22 = v9bVar;
-                                        switch (b32) {
-                                            case 0:
-                                                if (!cabVar32.isFinishing() && cabVar32.getFragmentView() != null && ceVarArr32[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant3.user_id = v9bVar22.a.id;
-                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant3);
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                            default:
-                                                if (!cabVar32.isFinishing() && cabVar32.getFragmentView() != null && ceVarArr32[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant4.user_id = djc.h(djc.t0).n;
-                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant4);
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                            default:
-                                final byte b3 = 1;
-                                final v9b v9bVar2 = this.b;
-                                final cab cabVar3 = cabVar;
-                                final ce[] ceVarArr3 = ceVarArr;
-                                final TLRPC.ChatFull chatFull3 = chatFull;
-                                am.f3(new Runnable() { // from class: s9b
-                                    @Override // java.lang.Runnable
-                                    public final void run() {
-                                        byte b32 = b3;
-                                        TLRPC.ChatFull chatFull32 = chatFull3;
-                                        TLObject tLObject2 = tLObject;
-                                        TLRPC.TL_error tL_error2 = tL_error;
-                                        ce[] ceVarArr32 = ceVarArr3;
-                                        cab cabVar32 = cabVar3;
-                                        v9b v9bVar22 = v9bVar2;
-                                        switch (b32) {
-                                            case 0:
-                                                if (!cabVar32.isFinishing() && cabVar32.getFragmentView() != null && ceVarArr32[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant3.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant3.user_id = v9bVar22.a.id;
-                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant3);
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                            default:
-                                                if (!cabVar32.isFinishing() && cabVar32.getFragmentView() != null && ceVarArr32[0] != null) {
-                                                    if (tL_error2 != null) {
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, false);
-                                                        break;
-                                                    } else {
-                                                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = new TLRPC.TL_chatChannelParticipant();
-                                                        tL_chatChannelParticipant4.channelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject2).participant;
-                                                        tL_chatChannelParticipant4.user_id = djc.h(djc.t0).n;
-                                                        chatFull32.participants.participants.add(0, tL_chatChannelParticipant4);
-                                                        v9bVar22.c(chatFull32, cabVar32, ceVarArr32, true);
-                                                        break;
-                                                    }
-                                                }
-                                                break;
-                                        }
-                                    }
-                                });
-                                break;
-                        }
-                    }
-                });
-                return;
-            }
+    public final void a(Canvas canvas) {
+        float f;
+        float f2;
+        float f3;
+        boolean z = false;
+        float e = this.c.e(false, this.a);
+        int i = this.a;
+        w9b w9bVar = this.w;
+        if (i >= 0 && i < w9bVar.d.size()) {
+            z = true;
         }
-        ce ceVar3 = ceVarArr[0];
-        if (ceVar3 != null) {
-            ceVar3.dismiss();
-            ceVarArr[0] = null;
-        }
-        if (tL_chatChannelParticipant2 != null && tL_chatChannelParticipant != null && tL_chatChannelParticipant2.user_id != tL_chatChannelParticipant.user_id) {
-            TLRPC.ChannelParticipant channelParticipant = tL_chatChannelParticipant.channelParticipant;
-            TLRPC.TL_chatAdminRights tL_chatAdminRights = tL_chatChannelParticipant2.channelParticipant.admin_rights;
-            boolean z3 = tL_chatAdminRights != null && tL_chatAdminRights.add_admins;
-            if (z3 && ((channelParticipant instanceof TLRPC.TL_channelParticipantCreator) || ((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) && !channelParticipant.can_edit))) {
-                z3 = false;
+        float d = this.d.d(z);
+        canvas.save();
+        float width = (w9bVar.getWidth() - bm.M(80.0f)) / Math.max(1.0f, w9bVar.n);
+        float M = ((w9bVar.n - (e + 0.5f)) * width) + bm.M(40.0f);
+        float M2 = bm.M(40.0f);
+        float f4 = width / 2.0f;
+        this.b.set(M - f4, M2 - bm.M(50.0f), f4 + M, bm.M(50.0f) + M2);
+        float f5 = (0.3f * d) + 0.7f;
+        canvas.scale(f5, f5, M, M2);
+        float a = this.q.a(0.04f);
+        canvas.scale(a, a, M, M2);
+        if (d > 0.0f) {
+            float d2 = this.e.d(this.p);
+            if (d2 < 1.0f) {
+                f3 = 255.0f;
+                float M3 = bm.M(56.0f);
+                f = 40.0f;
+                float M4 = bm.M(56.0f);
+                f2 = 2.0f;
+                ImageReceiver imageReceiver = this.k;
+                imageReceiver.i0(M - (bm.M(56.0f) / 2.0f), M2 - (bm.M(56.0f) / 2.0f), M3, M4);
+                imageReceiver.setAlpha(d);
+                imageReceiver.h(canvas, null);
+                imageReceiver.setAlpha(1.0f);
+            } else {
+                f = 40.0f;
+                f2 = 2.0f;
+                f3 = 255.0f;
             }
-            if (z3) {
-                z2 = channelParticipant.admin_rights == null;
-                if (z2) {
-                    str = "SetAsAdmin";
-                    i = 2131745197;
+            if (d2 > 0.0f) {
+                int i2 = (int) M;
+                int M5 = i2 - (bm.M(56.0f) / 2);
+                int i3 = (int) M2;
+                int M6 = i3 - (bm.M(56.0f) / 2);
+                int M7 = (bm.M(56.0f) / 2) + i2;
+                int M8 = (bm.M(56.0f) / 2) + i3;
+                ad0 ad0Var = this.m;
+                ad0Var.setBounds(M5, M6, M7, M8);
+                ad0Var.y = (int) (d * f3 * d2);
+                ad0Var.draw(canvas);
+                ad0Var.y = ov7.d4;
+            }
+        } else {
+            f = 40.0f;
+            f2 = 2.0f;
+            f3 = 255.0f;
+        }
+        RectF rectF = bm.P;
+        rectF.set((M - (this.o.c / f2)) - bm.M(5.66f), (bm.M(23.0f) + M2) - (bm.M(16.0f) / f2), (this.o.c / f2) + M + bm.M(5.66f), (bm.M(16.0f) / f2) + bm.M(23.0f) + M2);
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, w9bVar.f);
+        int i4 = (int) (d * f3);
+        Paint paint = this.h;
+        paint.setAlpha(i4);
+        if (this.f != null) {
+            Matrix matrix = this.g;
+            matrix.reset();
+            matrix.postTranslate(0.0f, rectF.top);
+            this.f.setLocalMatrix(matrix);
+        }
+        canvas.drawRoundRect(rectF, rectF.height() / f2, rectF.height() / f2, paint);
+        mub mubVar = this.o;
+        mubVar.c(M - (mubVar.c / f2), bm.M(23.0f) + M2, d, -1, canvas);
+        mub mubVar2 = this.n;
+        mubVar2.p = width - bm.M(4.0f);
+        mubVar2.c(M - (this.n.j() / f2), bm.M(42.0f) + M2, d, vxb.u0(vxb.A6, w9bVar.w.h1), canvas);
+        if (this.v > 0) {
+            int i5 = (int) M;
+            int i6 = (int) M2;
+            this.t.setBounds(i5 - bm.M(12.0f), i6 - bm.M(f), bm.M(12.0f) + i5, i6 - bm.M(16.0f));
+            this.s.setBounds(i5 - bm.M(12.0f), i6 - bm.M(f), bm.M(12.0f) + i5, i6 - bm.M(16.0f));
+            this.t.setAlpha(i4);
+            this.s.setAlpha(i4);
+            this.t.draw(canvas);
+            this.s.draw(canvas);
+            mub mubVar3 = this.u;
+            mubVar3.c(M - (mubVar3.c / f2), M2 - bm.M(27.0f), d, -1, canvas);
+        }
+        canvas.restore();
+    }
+
+    public final void b(long j) {
+        String str;
+        String str2;
+        w9b w9bVar = this.w;
+        x9b x9bVar = w9bVar.w;
+        if (this.i) {
+            if ((this.p ? 2666000L : this.j == wkc.h(x9bVar.i1).e() ? 0L : this.j) != j) {
+                this.p = j == 2666000;
+                if (j == 0 || j == 2666000) {
+                    j = wkc.h(x9bVar.i1).e();
+                }
+                this.j = j;
+                if (this.p) {
+                    str2 = fi6.M0(2131744608, null);
                 } else {
-                    str = "EditAdminRights";
-                    i = 2131751263;
-                }
-                arrayList2.add(jh6.M0(i, str));
-                arrayList4.add(Integer.valueOf(z2 ? R.drawable.msg_admins : R.drawable.msg_permissions));
-                arrayList3.add(0);
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(cabVar.getParentActivity());
-                CharSequence[] charSequenceArr = (CharSequence[]) arrayList2.toArray(new CharSequence[arrayList3.size()]);
-                Typeface typeface = am.a;
-                size = arrayList4.size();
-                int[] iArr = new int[size];
-                for (int i3 = 0; i3 < size; i3++) {
-                    iArr[i3] = ((Integer) arrayList4.get(i3)).intValue();
-                }
-                final boolean z4 = z2;
-                final TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant3 = tL_chatChannelParticipant;
-                DialogInterface.OnClickListener onClickListener = new DialogInterface.OnClickListener() { // from class: r9b
-                    @Override // android.content.DialogInterface.OnClickListener
-                    public final void onClick(DialogInterface dialogInterface, int i4) {
-                        ArrayList arrayList5 = arrayList3;
-                        int intValue = ((Integer) arrayList5.get(i4)).intValue();
-                        v9b v9bVar = v9b.this;
-                        TLRPC.ChatFull chatFull2 = chatFull;
-                        cab cabVar2 = cabVar;
-                        if (intValue != 0) {
-                            if (((Integer) arrayList5.get(i4)).intValue() == 2) {
-                                v9bVar.b(cabVar2);
-                                return;
-                            }
-                            Bundle bundle = new Bundle();
-                            bundle.putLong("chat_id", chatFull2.id);
-                            bundle.putLong("search_from_user_id", v9bVar.a.id);
-                            cabVar2.presentFragment(new hw1(bundle));
-                            return;
-                        }
-                        boolean[] zArr = new boolean[1];
-                        long j2 = v9bVar.a.id;
-                        long j3 = chatFull2.id;
-                        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = tL_chatChannelParticipant3;
-                        TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant4.channelParticipant;
-                        TLRPC.TL_chatAdminRights tL_chatAdminRights2 = channelParticipant2.admin_rights;
-                        TLRPC.TL_chatBannedRights tL_chatBannedRights = channelParticipant2.banned_rights;
-                        String str2 = channelParticipant2.rank;
-                        boolean z5 = z4;
-                        t9b t9bVar = new t9b(v9bVar, j2, j3, tL_chatAdminRights2, tL_chatBannedRights, str2, z5, zArr, cabVar2);
-                        t9bVar.Y0 = new u9b(tL_chatChannelParticipant4, z5, zArr);
-                        cabVar2.presentFragment(t9bVar);
+                    ImageReceiver imageReceiver = this.k;
+                    ad0 ad0Var = this.l;
+                    if (j >= 0) {
+                        TLRPC.User X1 = ij7.s1(x9bVar.i1).X1(Long.valueOf(this.j));
+                        str = klc.l(X1);
+                        ad0Var.q(X1);
+                        imageReceiver.U(X1, ad0Var, null);
+                    } else {
+                        TLRPC.Chat M0 = ij7.s1(x9bVar.i1).M0(Long.valueOf(-this.j));
+                        str = M0 == null ? "" : M0.title;
+                        ad0Var.p(M0);
+                        imageReceiver.U(M0, ad0Var, null);
                     }
-                };
-                ce ceVar4 = alertDialog$Builder.a;
-                ceVar4.Q = charSequenceArr;
-                ceVar4.R = iArr;
-                ceVar4.N = onClickListener;
-                cabVar.showDialog(ceVar4);
+                    str2 = str;
+                }
+                this.n = new mub(str2, 12.0f, null);
+                w9bVar.invalidate();
             }
         }
-        z2 = false;
-        AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(cabVar.getParentActivity());
-        CharSequence[] charSequenceArr2 = (CharSequence[]) arrayList2.toArray(new CharSequence[arrayList3.size()]);
-        Typeface typeface2 = am.a;
-        size = arrayList4.size();
-        int[] iArr2 = new int[size];
-        while (i3 < size) {
-        }
-        final boolean z42 = z2;
-        final TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant32 = tL_chatChannelParticipant;
-        DialogInterface.OnClickListener onClickListener2 = new DialogInterface.OnClickListener() { // from class: r9b
-            @Override // android.content.DialogInterface.OnClickListener
-            public final void onClick(DialogInterface dialogInterface, int i4) {
-                ArrayList arrayList5 = arrayList3;
-                int intValue = ((Integer) arrayList5.get(i4)).intValue();
-                v9b v9bVar = v9b.this;
-                TLRPC.ChatFull chatFull2 = chatFull;
-                cab cabVar2 = cabVar;
-                if (intValue != 0) {
-                    if (((Integer) arrayList5.get(i4)).intValue() == 2) {
-                        v9bVar.b(cabVar2);
-                        return;
-                    }
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", chatFull2.id);
-                    bundle.putLong("search_from_user_id", v9bVar.a.id);
-                    cabVar2.presentFragment(new hw1(bundle));
-                    return;
-                }
-                boolean[] zArr = new boolean[1];
-                long j2 = v9bVar.a.id;
-                long j3 = chatFull2.id;
-                TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant4 = tL_chatChannelParticipant32;
-                TLRPC.ChannelParticipant channelParticipant2 = tL_chatChannelParticipant4.channelParticipant;
-                TLRPC.TL_chatAdminRights tL_chatAdminRights2 = channelParticipant2.admin_rights;
-                TLRPC.TL_chatBannedRights tL_chatBannedRights = channelParticipant2.banned_rights;
-                String str2 = channelParticipant2.rank;
-                boolean z5 = z42;
-                t9b t9bVar = new t9b(v9bVar, j2, j3, tL_chatAdminRights2, tL_chatBannedRights, str2, z5, zArr, cabVar2);
-                t9bVar.Y0 = new u9b(tL_chatChannelParticipant4, z5, zArr);
-                cabVar2.presentFragment(t9bVar);
-            }
-        };
-        ce ceVar42 = alertDialog$Builder2.a;
-        ceVar42.Q = charSequenceArr2;
-        ceVar42.R = iArr2;
-        ceVar42.N = onClickListener2;
-        cabVar.showDialog(ceVar42);
     }
 }

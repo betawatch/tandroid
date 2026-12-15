@@ -1,97 +1,35 @@
 // default package
 
-import android.os.Bundle;
+import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vz implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ Context b;
+    public final /* synthetic */ rxb c;
 
-    public /* synthetic */ vz(Object obj, long j, byte b) {
+    public /* synthetic */ vz(Context context, rxb rxbVar, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = j;
+        this.b = context;
+        this.c = rxbVar;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.c;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                d00 d00Var = (d00) obj;
-                e S = LaunchActivity.S();
-                if (S != null) {
-                    if (!rjc.C(j)) {
-                        Bundle bundle = new Bundle();
-                        if (j > 0) {
-                            bundle.putLong("user_id", j);
-                            if (j == djc.h(d00Var.a).e()) {
-                                bundle.putBoolean("my_profile", true);
-                            }
-                        } else {
-                            bundle.putLong("chat_id", -j);
-                        }
-                        bundle.putBoolean("open_gifts", true);
-                        S.presentFragment(new ProfileActivity(bundle, null));
-                    }
-                }
-                Runnable runnable = d00Var.e2;
-                if (runnable != null) {
-                    runnable.run();
-                }
-                d00Var.dismiss();
+                new w8b(this.b, this.c).show();
                 break;
             case 1:
-                am3 am3Var = (am3) obj;
-                li7 messagesController = am3Var.getMessagesController();
-                long j2 = this.b;
-                boolean p2 = messagesController.p2(j2, 0L, null);
-                if (p2) {
-                    am3Var.getNotificationsController().T(j2, 4, 0L);
-                } else {
-                    am3Var.getNotificationsController().T(j2, 3, 0L);
-                }
-                m41.A(am3Var, !p2, null).j();
-                am3Var.finishPreviewFragment();
+                new w8b(this.b, this.c).show();
                 break;
             case 2:
-                a35 a35Var = (a35) obj;
-                e S2 = LaunchActivity.S();
-                if (S2 != null) {
-                    a35Var.dismiss();
-                    S2.presentFragment(ProfileActivity.b3(j));
-                    break;
-                }
-                break;
-            case 3:
-                x16 x16Var = (x16) obj;
-                x16Var.dismiss();
-                TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite = new TLRPC.TL_messages_importChatInvite();
-                tL_messages_importChatInvite.hash = x16Var.i1;
-                ConnectionsManager.getInstance(x16Var.a).sendRequestTyped(tL_messages_importChatInvite, null, new iz4((Object) x16Var, this.b, (Object) tL_messages_importChatInvite, (byte) 1), 2);
-                break;
-            case 4:
-                zd8 zd8Var = (zd8) obj;
-                Bundle bundle2 = new Bundle();
-                if (j >= 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
-                zd8Var.j0.L(new ProfileActivity(bundle2, null));
+                new w8b(this.b, this.c).show();
                 break;
             default:
-                ((md9) obj).f.a(Long.valueOf(j));
+                new w8b(this.b, this.c).show();
                 break;
         }
     }

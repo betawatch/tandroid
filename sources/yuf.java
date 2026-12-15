@@ -1,37 +1,13 @@
 // default package
 
-import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yuf extends gqf {
-    public final transient ovf h;
-    public final transient hvf n;
+public interface yuf extends List {
+    Object b(int i);
 
-    public yuf(ovf ovfVar, hvf hvfVar) {
-        super((byte) 2);
-        this.h = ovfVar;
-        this.n = hvfVar;
-    }
+    yuf zzd();
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
-    }
-
-    @Override // pmd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
-    }
+    List zzh();
 }

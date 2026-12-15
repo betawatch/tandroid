@@ -1,35 +1,18 @@
 // default package
 
-import org.webrtc.SurfaceTextureHelper;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class gob implements Comparable {
+    public final long a;
+    public final byte[] b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gob implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SurfaceTextureHelper b;
-
-    public /* synthetic */ gob(SurfaceTextureHelper surfaceTextureHelper, byte b) {
-        this.a = b;
-        this.b = surfaceTextureHelper;
+    public gob(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        SurfaceTextureHelper surfaceTextureHelper = this.b;
-        switch (b) {
-            case 0:
-                surfaceTextureHelper.lambda$stopListening$1();
-                break;
-            case 1:
-                surfaceTextureHelper.lambda$dispose$6();
-                break;
-            case 2:
-                surfaceTextureHelper.lambda$returnTextureFrame$5();
-                break;
-            default:
-                surfaceTextureHelper.lambda$forceFrame$3();
-                break;
-        }
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((gob) obj).a);
     }
 }

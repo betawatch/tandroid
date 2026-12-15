@@ -1,71 +1,24 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tva implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final /* synthetic */ sva c;
+public final class tva extends y3c {
+    public final short c;
+    public final short d;
 
-    public tva(sva svaVar, Comparable comparable, Object obj) {
-        this.c = svaVar;
-        this.a = comparable;
-        this.b = obj;
+    public tva(y3c y3cVar, int i, int i2) {
+        super(y3cVar);
+        this.c = (short) i;
+        this.d = (short) i2;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((tva) obj).a);
-    }
-
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null ? key == null : comparable.equals(key)) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null ? value == null : obj2.equals(value)) {
-                    }
-                }
-            }
-            return false;
-        }
-        return true;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
-    }
-
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        Comparable comparable = this.a;
-        int hashCode = comparable == null ? 0 : comparable.hashCode();
-        Object obj = this.b;
-        return hashCode ^ (obj != null ? obj.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
+    @Override // y3c
+    public final void a(al0 al0Var, byte[] bArr) {
+        al0Var.b(this.c, this.d);
     }
 
     public final String toString() {
-        return this.a + "=" + this.b;
+        short s = this.d;
+        return "<" + Integer.toBinaryString((this.c & ((1 << s) - 1)) | (1 << s) | (1 << s)).substring(1) + '>';
     }
 }

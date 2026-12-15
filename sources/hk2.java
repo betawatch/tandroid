@@ -1,29 +1,48 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.RemoteException;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class hk2 {
-    public static final hk2 a;
-    public static final /* synthetic */ hk2[] b;
+    public final obf a;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    hk2 EF0;
-
-    static {
-        hk2 hk2Var = new hk2("NONE", 0);
-        hk2 hk2Var2 = new hk2("ALL_JSON_OBJECTS", 1);
-        hk2 hk2Var3 = new hk2("POLYMORPHIC", 2);
-        a = hk2Var3;
-        b = new hk2[]{hk2Var, hk2Var2, hk2Var3};
+    public hk2(obf obfVar) {
+        z6f.h(obfVar);
+        this.a = obfVar;
     }
 
-    public static hk2 valueOf(String str) {
-        return (hk2) Enum.valueOf(hk2.class, str);
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof hk2)) {
+            return false;
+        }
+        try {
+            obf obfVar = this.a;
+            obf obfVar2 = ((hk2) obj).a;
+            u1f u1fVar = (u1f) obfVar;
+            Parcel R = u1fVar.R();
+            zvd.c(R, obfVar2);
+            Parcel Q = u1fVar.Q(R, 17);
+            boolean z = Q.readInt() != 0;
+            Q.recycle();
+            return z;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return false;
+        }
     }
 
-    public static hk2[] values() {
-        return (hk2[]) b.clone();
+    public final int hashCode() {
+        try {
+            u1f u1fVar = (u1f) this.a;
+            Parcel Q = u1fVar.Q(u1fVar.R(), 18);
+            int readInt = Q.readInt();
+            Q.recycle();
+            return readInt;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return 0;
+        }
     }
 }

@@ -2,50 +2,48 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ju1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ca7 b;
+public final class ju1 extends ol8 {
+    public final /* synthetic */ xa7 a;
+    public final /* synthetic */ qu6 b;
+    public final /* synthetic */ ku1 c;
 
-    public /* synthetic */ ju1(ifa ifaVar, ca7 ca7Var) {
-        this.a = (byte) 2;
-        this.b = ca7Var;
+    public ju1(ku1 ku1Var, xa7 xa7Var, qu6 qu6Var) {
+        this.c = ku1Var;
+        this.a = xa7Var;
+        this.b = qu6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        TLRPC.Message message;
-        byte b = this.a;
-        ca7 ca7Var = this.b;
-        switch (b) {
-            case 0:
-                ca7Var.q = false;
-                break;
-            case 1:
-                abc.f(ca7Var);
-                break;
-            case 2:
-                if (ca7Var != null && (message = ca7Var.k) != null) {
-                    message.reqId = 0;
-                    break;
-                }
-                break;
-            case 3:
-                w50 w50Var = (w50) jwb.e5.remove(ca7Var);
-                if (w50Var != null) {
-                    w50Var.i = null;
-                    break;
-                }
-                break;
-            default:
-                ru7.f(ca7Var.K1).k(ru7.C1, ca7Var);
-                break;
+    @Override // ol8, ul8
+    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
+        pu1 pu1Var = this.c.a;
+        xa7 xa7Var = this.a;
+        xa7Var.q = true;
+        qu6 qu6Var = this.b;
+        if (qu6Var.h != null || qu6Var.b) {
+            gw1 gw1Var = pu1Var.R;
+            iu1 iu1Var = new iu1(xa7Var, (byte) 0);
+            dr5 parentLayout = gw1Var.getParentLayout();
+            int currentAccount = gw1Var.getCurrentAccount();
+            gu5 gu5Var = new gu5(0, true, true);
+            gu5Var.a = gw1Var;
+            gu5Var.s(qu6Var);
+            gu5Var.b = new ao(currentAccount, iu1Var, parentLayout, gu5Var);
+            return;
         }
+        TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        tL_photos_updateProfilePhoto.id = tL_inputPhoto;
+        TLRPC.Photo photo = xa7Var.k.action.photo;
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        pu1Var.R.getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new km(this, xa7Var, (byte) 17));
     }
 
-    public /* synthetic */ ju1(ca7 ca7Var, byte b) {
-        this.a = b;
-        this.b = ca7Var;
+    @Override // ol8, ul8
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        return this.c.a.R.ib.M(this.a, fileLocation, i, z, false);
     }
 }

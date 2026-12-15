@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class b0c {
-    public static final b0c a = new b0c();
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-    public static xzb a() {
-        return new xzb(System.currentTimeMillis());
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class b0c extends p7 {
+    @Override // p7
+    public final void h() {
+    }
+
+    @Override // p7
+    public final void i() {
+    }
+
+    @Override // p7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

@@ -1,65 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class jf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Throwable b;
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ jf4(Throwable th, byte b) {
-        this.a = b;
-        this.b = th;
+    public /* synthetic */ jf4(int i, ArrayList arrayList) {
+        this.b = i;
+        this.c = arrayList;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        int i = 0;
-        Throwable th = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                try {
-                    lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace = th.getStackTrace();
-                    for (int i2 = 0; i2 < stackTrace.length; i2++) {
-                        lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace[i2] + "\n");
-                    }
-                    Throwable cause = th.getCause();
-                    if (cause != null) {
-                        lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause + "\n");
-                        StackTraceElement[] stackTrace2 = cause.getStackTrace();
-                        while (i < stackTrace2.length) {
-                            lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace2[i] + "\n");
-                            i++;
+                ArrayList arrayList = this.c;
+                int i = this.b;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    File file = (File) arrayList.get(i2);
+                    File file2 = new File(file.getAbsolutePath() + ".enc");
+                    if (file2.exists()) {
+                        try {
+                            if (!file2.delete()) {
+                                file2.deleteOnExit();
+                            }
+                        } catch (Exception e) {
+                            zf4.g(e, true);
+                        }
+                        try {
+                            File file3 = new File(a.b.getCacheDir(), file.getName() + ".enc.key");
+                            if (!file3.delete()) {
+                                file3.deleteOnExit();
+                            }
+                        } catch (Exception e2) {
+                            zf4.g(e2, true);
+                        }
+                    } else if (file.exists()) {
+                        try {
+                            if (!file.delete()) {
+                                file.deleteOnExit();
+                            }
+                        } catch (Exception e3) {
+                            zf4.g(e3, true);
                         }
                     }
-                    lf4.j().a.flush();
+                    try {
+                        File file4 = new File(file.getParentFile(), "q_" + file.getName());
+                        if (file4.exists() && !file4.delete()) {
+                            file4.deleteOnExit();
+                        }
+                    } catch (Exception e4) {
+                        zf4.g(e4, true);
+                    }
+                }
+                if (i == 2) {
+                    pt5.z().f();
                     break;
-                } catch (Exception e) {
-                    e.printStackTrace();
                 }
+                break;
             default:
-                try {
-                    lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: " + th + "\n");
-                    StackTraceElement[] stackTrace3 = th.getStackTrace();
-                    for (int i3 = 0; i3 < stackTrace3.length; i3++) {
-                        lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " FATAL/tmessages: \tat " + stackTrace3[i3] + "\n");
-                    }
-                    Throwable cause2 = th.getCause();
-                    if (cause2 != null) {
-                        lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: Caused by " + cause2 + "\n");
-                        StackTraceElement[] stackTrace4 = cause2.getStackTrace();
-                        while (i < stackTrace4.length) {
-                            lf4.j().a.write(lf4.j().b.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTrace4[i] + "\n");
-                            i++;
-                        }
-                    }
-                    lf4.j().a.flush();
-                } catch (Exception e2) {
-                    e2.printStackTrace();
-                }
-                boolean z = o21.a;
+                ij7.s1(this.b).k4(this.c, true);
                 break;
         }
+    }
+
+    public /* synthetic */ jf4(ArrayList arrayList, int i) {
+        this.c = arrayList;
+        this.b = i;
     }
 }

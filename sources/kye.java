@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kye {
-    public final Long a;
-    public final bye b;
-    public final axe c;
-    public final Integer d;
-    public final Integer e;
-    public final Integer f;
-    public final Integer g;
+public final class kye implements cz7 {
+    public static final kye a = new kye();
 
-    public /* synthetic */ kye(ws2 ws2Var) {
-        this.a = (Long) ws2Var.a;
-        this.b = (bye) ws2Var.b;
-        this.c = (axe) ws2Var.c;
-        this.d = (Integer) ws2Var.d;
-        this.e = (Integer) ws2Var.e;
-        this.f = (Integer) ws2Var.f;
-        this.g = (Integer) ws2Var.h;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

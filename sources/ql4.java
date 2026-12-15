@@ -1,36 +1,14 @@
 // default package
 
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ql4 implements xe0 {
-    public static final AtomicReference a = new AtomicReference();
+public final class ql4 extends bab {
+    public final Throwable b;
 
-    @Override // xe0
-    public final void a(boolean z) {
-        synchronized (sl4.k) {
-            ArrayList arrayList = new ArrayList(sl4.l.values());
-            int size = arrayList.size();
-            int i = 0;
-            while (i < size) {
-                Object obj = arrayList.get(i);
-                i++;
-                sl4 sl4Var = (sl4) obj;
-                if (sl4Var.e.get()) {
-                    Log.d("FirebaseApp", "Notifying background state change listeners.");
-                    Iterator it = sl4Var.i.iterator();
-                    while (it.hasNext()) {
-                        sl4 sl4Var2 = ((pl4) it.next()).a;
-                        if (!z) {
-                            ((pd3) sl4Var2.h.get()).c();
-                        }
-                    }
-                }
-            }
-        }
+    public ql4(Throwable th) {
+        super(ConnectionsManager.DEFAULT_DATACENTER_ID);
+        this.b = th;
     }
 }

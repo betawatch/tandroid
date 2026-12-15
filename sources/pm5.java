@@ -1,42 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class pm5 implements Comparable {
-    public final String a;
-    public final om5 b;
-    public final long c;
-    public final int d;
-    public final long e;
-    public final qt3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public pm5(String str, om5 om5Var, long j, int i, long j2, qt3 qt3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = om5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = qt3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pm5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ tm5 b;
+
+    public /* synthetic */ pm5(tm5 tm5Var, byte b) {
+        this.a = b;
+        this.b = tm5Var;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        tm5 tm5Var = this.b;
+        switch (b) {
+            case 0:
+                tm5Var.d = null;
+                ub5 ub5Var = new ub5(this, (byte) 13);
+                tm5Var.e = ub5Var;
+                bm.g3(ub5Var, tm5Var.w);
+                break;
+            default:
+                tm5Var.setVisibility(4);
+                tm5Var.c = null;
+                tm5Var.d = null;
+                break;
         }
-        return j < l.longValue() ? -1 : 0;
     }
 }

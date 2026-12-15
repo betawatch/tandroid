@@ -1,116 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.Layout;
-import android.text.Spannable;
-import android.text.Spanned;
-import android.text.style.CharacterStyle;
-import android.text.style.ClickableSpan;
-import android.view.MotionEvent;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ub1 extends TextView {
-    public xb6 a;
-    public ic6 b;
-    public final ec6 c;
-    public final /* synthetic */ Paint d;
+public final class ub1 extends zb1 {
+    public final /* synthetic */ vb1 i0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ub1(Context context, Paint paint) {
-        super(context);
-        this.d = paint;
-        this.c = new ec6(this);
+    public ub1(vb1 vb1Var, int i) {
+        super(i);
+        this.i0 = vb1Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        xb6 xb6Var = this.a;
-        if (xb6Var != null) {
-            canvas.drawPath(xb6Var, this.d);
-        }
-        if (this.c.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void finishFragment() {
+        setFinishing(true);
+        this.i0.dismiss();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        if (getText() instanceof Spanned) {
-            Spanned spanned = (Spanned) getText();
-            kgc[] kgcVarArr = (kgc[]) spanned.getSpans(0, spanned.length(), kgc.class);
-            if (kgcVarArr == null || kgcVarArr.length <= 0) {
-                return;
-            }
-            xb6 xb6Var = new xb6(true);
-            this.a = xb6Var;
-            xb6Var.n = false;
-            for (int i3 = 0; i3 < kgcVarArr.length; i3++) {
-                int spanStart = spanned.getSpanStart(kgcVarArr[i3]);
-                int spanEnd = spanned.getSpanEnd(kgcVarArr[i3]);
-                this.a.d(getLayout(), spanStart, 0.0f);
-                int i4 = getText() != null ? getPaint().baselineShift : 0;
-                xb6 xb6Var2 = this.a;
-                xb6Var2.o = i4 != 0 ? am.M(i4 > 0 ? 5.0f : -2.0f) + i4 : 0;
-                getLayout().getSelectionPath(spanStart, spanEnd, this.a);
-            }
-            this.a.n = true;
-        }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        Layout layout = getLayout();
-        int x = (int) (motionEvent.getX() - 0.0f);
-        int y = (int) (motionEvent.getY() - 0.0f);
-        int action = motionEvent.getAction();
-        ec6 ec6Var = this.c;
-        if (action == 0 || motionEvent.getAction() == 1) {
-            int lineForVertical = layout.getLineForVertical(y);
-            float f = x;
-            int offsetForHorizontal = layout.getOffsetForHorizontal(lineForVertical, f);
-            float lineLeft = layout.getLineLeft(lineForVertical);
-            if (lineLeft <= f && layout.getLineWidth(lineForVertical) + lineLeft >= f && y >= 0 && y <= layout.getHeight()) {
-                Spannable spannable = (Spannable) layout.getText();
-                ClickableSpan[] clickableSpanArr = (ClickableSpan[]) spannable.getSpans(offsetForHorizontal, offsetForHorizontal, ClickableSpan.class);
-                if (clickableSpanArr.length != 0) {
-                    ec6Var.e(true);
-                    if (motionEvent.getAction() != 0) {
-                        if (motionEvent.getAction() == 1) {
-                            ic6 ic6Var = this.b;
-                            if (ic6Var != null) {
-                                CharacterStyle characterStyle = ic6Var.i;
-                                ClickableSpan clickableSpan = clickableSpanArr[0];
-                                if (characterStyle == clickableSpan) {
-                                    clickableSpan.onClick(this);
-                                }
-                            }
-                            this.b = null;
-                        }
-                        return true;
-                    }
-                    ic6 ic6Var2 = new ic6(clickableSpanArr[0], null, motionEvent.getX(), motionEvent.getY(), 0);
-                    this.b = ic6Var2;
-                    ic6Var2.d(771751935);
-                    ec6Var.a(this.b, null);
-                    int spanStart = spannable.getSpanStart(this.b.i);
-                    int spanEnd = spannable.getSpanEnd(this.b.i);
-                    xb6 b = this.b.b();
-                    b.d(layout, spanStart, 0.0f);
-                    layout.getSelectionPath(spanStart, spanEnd, b);
-                    return true;
-                }
-            }
-        }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            ec6Var.e(true);
-            this.b = null;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // org.telegram.ui.ActionBar.e
+    public final void removeSelfFromStack() {
+        this.i0.dismiss();
     }
 }

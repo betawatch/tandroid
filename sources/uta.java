@@ -1,48 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class uta implements pc6, o7 {
-    public final /* synthetic */ wta a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class uta {
+    public final String a;
+    public final String b;
+    public final ota c;
 
-    public /* synthetic */ uta(wta wtaVar) {
-        this.a = wtaVar;
-    }
-
-    @Override // o7
-    public final void j(int i) {
-        d6 d6Var = this.a.a.k0;
-        if (d6Var != null) {
-            d6Var.b(i);
-        }
-    }
-
-    @Override // pc6
-    public final void p0() {
-        wta wtaVar = this.a;
-        wtaVar.d();
-        wtaVar.a.invalidate();
-    }
-
-    @Override // pc6
-    public final boolean t() {
-        return false;
-    }
-
-    @Override // pc6
-    public final boolean u(float f) {
-        return false;
-    }
-
-    @Override // pc6
-    public final void a() {
-    }
-
-    @Override // pc6
-    public final void r(boolean z) {
-    }
-
-    @Override // pc6
-    public final void y() {
+    public uta(ota otaVar, String str, String str2) {
+        this.c = otaVar;
+        this.a = str;
+        this.b = str2;
     }
 }

@@ -1,23 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class lf1 extends xmb implements Comparable {
-    public long s;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.TLObject;
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        lf1 lf1Var = (lf1) obj;
-        if (isEndOfStream() != lf1Var.isEndOfStream()) {
-            return isEndOfStream() ? 1 : -1;
-        }
-        long j = this.e - lf1Var.e;
-        if (j == 0) {
-            j = this.s - lf1Var.s;
-            if (j == 0) {
-                return 0;
-            }
-        }
-        return j > 0 ? 1 : -1;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class lf1 {
+    public static final wa c = new wa((byte) 18);
+    public final h73 a;
+    public final int b;
+
+    public lf1(SpannableStringBuilder spannableStringBuilder, Layout.Alignment alignment, float f, int i, float f2, int i2, boolean z, int i3, int i4) {
+        this.a = new h73(spannableStringBuilder, alignment, null, null, f, 0, i, f2, i2, TLObject.FLAG_31, -3.4028235E38f, -3.4028235E38f, -3.4028235E38f, z, z ? i3 : -16777216, TLObject.FLAG_31, 0.0f, 0);
+        this.b = i4;
     }
 }

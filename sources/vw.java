@@ -1,33 +1,35 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.ui.l;
-import org.telegram.ui.m;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.view.Surface;
+import android.view.TextureView;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class vw extends gz0 {
-    @Override // gz0
-    public final String b() {
-        uw0 uw0Var = this.b;
-        return (uw0Var == null || TextUtils.isEmpty(uw0Var.getTitle())) ? super.b() : this.b.getTitle();
-    }
+public final class vw {
+    public long a;
+    public Bitmap b;
 
-    public final void c(m mVar) {
-        if (mVar != null) {
-            l lVar = mVar.f;
-            lVar.J();
-            this.b = lVar.getWebView();
-            this.d = lVar.getProxy();
-            uw0 uw0Var = this.b;
-            if (uw0Var != null) {
-                uw0Var.onPause();
-                this.E = this.b.getTitle();
-                this.F = this.b.getFavicon();
-                this.x = this.b.getUrl();
-                this.q = mVar.x;
-                this.r = mVar.y;
+    public static vw a(VideoPlayerHolderBase videoPlayerHolderBase, uw uwVar) {
+        vw vwVar = new vw();
+        vwVar.a = videoPlayerHolderBase.getCurrentPosition();
+        if (videoPlayerHolderBase.firstFrameRendered) {
+            TextureView textureView = uwVar.n;
+            TextureView textureView2 = uwVar.n;
+            if (textureView != null && textureView.getSurfaceTexture() != null) {
+                if (Build.VERSION.SDK_INT >= 24) {
+                    Surface surface = new Surface(textureView2.getSurfaceTexture());
+                    Bitmap createBitmap = Bitmap.createBitmap(textureView2.getMeasuredWidth(), textureView2.getMeasuredHeight(), Bitmap.Config.ARGB_8888);
+                    bm.y0(surface, createBitmap);
+                    surface.release();
+                    vwVar.b = createBitmap;
+                    return vwVar;
+                }
+                vwVar.b = textureView2.getBitmap();
             }
         }
+        return vwVar;
     }
 }

@@ -1,67 +1,53 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class c71 implements Parcelable {
-    public static final Parcelable.Creator<c71> CREATOR = new qdf(15);
-    public final dk a;
+public final class c71 {
+    public static final String c;
+    public static final Set d;
+    public static final c71 e;
+    public static final c71 f;
+    public final String a;
+    public final String b;
 
-    public c71(dk dkVar) {
-        this.a = dkVar;
+    static {
+        String a = daf.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
+        c = a;
+        String a2 = daf.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
+        String a3 = daf.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
+        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new l64("proto"), new l64("json"))));
+        e = new c71(a, null);
+        f = new c71(a2, a3);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static c71 a(int i) {
-        da9 da9Var;
-        if (i == -262) {
-            da9Var = da9.b;
-        } else {
-            da9[] values = da9.values();
-            int length = values.length;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= length) {
-                    for (gv3 gv3Var : gv3.values()) {
-                        if (gv3Var.a == i) {
-                            da9Var = gv3Var;
-                        }
-                    }
-                    throw new b71(ah4.n(i, "Algorithm with COSE value ", " not supported"));
-                }
-                da9 da9Var2 = values[i2];
-                if (da9Var2.a == i) {
-                    da9Var = da9Var2;
-                    break;
-                }
-                i2++;
-            }
+    public c71(String str, String str2) {
+        this.a = str;
+        this.b = str2;
+    }
+
+    public static c71 a(byte[] bArr) {
+        String str = new String(bArr, Charset.forName("UTF-8"));
+        if (!str.startsWith("1$")) {
+            ei6.j("Version marker missing from extras");
+            return null;
         }
-        return new c71(da9Var);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof c71) && this.a.a() == ((c71) obj).a.a();
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
-    }
-
-    public final String toString() {
-        return ah4.y("COSEAlgorithmIdentifier{algorithm=", String.valueOf(this.a), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeInt(this.a.a());
+        String[] split = str.substring(2).split("\\Q\\\\E", 2);
+        if (split.length != 2) {
+            ei6.j("Extra is not a valid encoded LegacyFlgDestination");
+            return null;
+        }
+        String str2 = split[0];
+        if (str2.isEmpty()) {
+            ei6.j("Missing endpoint in CCTDestination extras");
+            return null;
+        }
+        String str3 = split[1];
+        return new c71(str2, str3.isEmpty() ? null : str3);
     }
 }

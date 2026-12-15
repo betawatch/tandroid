@@ -1,69 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class v25 extends View {
-    public final x25 a;
-    public String b;
+public final /* synthetic */ class v25 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e b;
 
-    public v25(Context context) {
-        super(context);
-        x25 x25Var = new x25(this, 1.0f);
-        this.a = x25Var;
-        x25Var.setCallback(this);
+    public /* synthetic */ v25(e eVar, byte b) {
+        this.a = b;
+        this.b = eVar;
     }
 
-    public final void a(int i, int i2) {
-        ((Paint) this.a.b).setShader(new LinearGradient(0.0f, 0.0f, am.M(48.0f), am.M(48.0f), new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-    }
-
-    public final void b(String str, boolean z) {
-        this.b = str;
-        this.a.h(z ? 10 : 11, str, z);
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int width = getWidth();
-        int height = getHeight();
-        x25 x25Var = this.a;
-        x25Var.setBounds(0, 0, width, height);
-        x25Var.draw(canvas);
-    }
-
-    public CharSequence getText() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(am.M(50.0f), am.M(50.0f));
-    }
-
-    public void setBackdrop(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        this.a.e(stargiftattributebackdrop, false, false);
-        invalidate();
-    }
-
-    public void setColor(int i) {
-        this.a.f(i);
-    }
-
-    public void setStrokeColor(int i) {
-        this.a.r.setColor(i);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.a == drawable || super.verifyDrawable(drawable);
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        e eVar = this.b;
+        switch (b) {
+            case 0:
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                eVar.showAsSheet((e) obj, kh0Var);
+                break;
+            default:
+                Long l = (Long) obj;
+                if (!eVar.isFinished) {
+                    if (l != null && l.longValue() != Long.MAX_VALUE) {
+                        eVar.presentFragment(ProfileActivity.b3(l.longValue()), true);
+                        break;
+                    } else {
+                        bm.f3(new in6((byte) 17));
+                        break;
+                    }
+                }
+                break;
+        }
     }
 }

@@ -1,45 +1,19 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.os.Parcel;
-import android.os.RemoteException;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class d2e {
-    public static cve a;
+public final class d2e implements cz7 {
+    public static final d2e a = new d2e();
 
-    public static el0 a(Bitmap bitmap) {
-        try {
-            cve cveVar = a;
-            f5f.i(cveVar, "IBitmapDescriptorFactory is not initialized");
-            mje mjeVar = (mje) cveVar;
-            Parcel R = mjeVar.R();
-            iud.b(R, bitmap);
-            Parcel Q = mjeVar.Q(R, 6);
-            mq5 T = hy7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new el0(T, (byte) 0);
-        } catch (RemoteException e) {
-            t8d.j(e);
-            return null;
-        }
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)), 6)));
     }
 
-    public static el0 b(int i) {
-        try {
-            cve cveVar = a;
-            f5f.i(cveVar, "IBitmapDescriptorFactory is not initialized");
-            mje mjeVar = (mje) cveVar;
-            Parcel R = mjeVar.R();
-            R.writeInt(i);
-            Parcel Q = mjeVar.Q(R, 1);
-            mq5 T = hy7.T(Q.readStrongBinder());
-            Q.recycle();
-            return new el0(T, (byte) 0);
-        } catch (RemoteException e) {
-            t8d.j(e);
-            return null;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

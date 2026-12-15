@@ -5,7 +5,7 @@ import android.os.SystemClock;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class ly1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,57 +25,57 @@ public final class ly1 implements Runnable {
         switch (b) {
             case 0:
                 ly1 ly1Var = chatActivityEnterView.g4;
-                if ((chatActivityEnterView.J0() && chatActivityEnterView.A()) || e.hasSheets(chatActivityEnterView.E3) || chatActivityEnterView.N2 || chatActivityEnterView.F0 == null || !chatActivityEnterView.Z3 || chatActivityEnterView.o3 || am.D || am.E) {
+                if ((chatActivityEnterView.J0() && chatActivityEnterView.A()) || e.hasSheets(chatActivityEnterView.E3) || chatActivityEnterView.N2 || chatActivityEnterView.F0 == null || !chatActivityEnterView.Z3 || chatActivityEnterView.o3 || bm.D || bm.E) {
                     return;
                 }
                 e02 e02Var = chatActivityEnterView.O3;
                 if (e02Var != null) {
-                    e02Var.a1();
+                    e02Var.O0();
                 }
                 chatActivityEnterView.F0.requestFocus();
-                am.H3(chatActivityEnterView.F0);
-                am.r(ly1Var);
-                am.g3(ly1Var, 100L);
+                bm.H3(chatActivityEnterView.F0);
+                bm.r(ly1Var);
+                bm.g3(ly1Var, 100L);
                 return;
             case 1:
-                aq3 aq3Var = chatActivityEnterView.y6;
-                if (aq3Var == null || !aq3Var.d) {
+                nq3 nq3Var = chatActivityEnterView.y6;
+                if (nq3Var == null || !nq3Var.d) {
                     j = 0;
                 } else {
-                    long j3 = aq3Var.e;
+                    long j3 = nq3Var.e;
                     if (j3 == 0) {
                         j2 = 0;
                     } else {
-                        j2 = j3 + aq3Var.a + (aq3Var.C ? 180L : 0L);
+                        j2 = j3 + nq3Var.a + (nq3Var.C ? 180L : 0L);
                     }
                     j = j2 - SystemClock.uptimeMillis();
                 }
                 if (j > 0) {
-                    am.g3(this, j + 16);
+                    bm.g3(this, j + 16);
                     return;
                 }
                 chatActivityEnterView.C6 = null;
                 chatActivityEnterView.A6 = false;
                 chatActivityEnterView.B6 = true;
                 chatActivityEnterView.D6 = SystemClock.uptimeMillis();
-                aq3 aq3Var2 = chatActivityEnterView.y6;
-                if (aq3Var2 != null) {
-                    aq3Var2.c();
+                nq3 nq3Var2 = chatActivityEnterView.y6;
+                if (nq3Var2 != null) {
+                    nq3Var2.c();
                 }
                 try {
                     chatActivityEnterView.D1();
                     return;
                 } finally {
                     chatActivityEnterView.B6 = false;
-                    am.g3(new mx1(chatActivityEnterView, (byte) 26), 450L);
+                    bm.g3(new mx1(chatActivityEnterView, (byte) 26), 450L);
                 }
             case 2:
                 jy1 jy1Var = chatActivityEnterView.K0;
                 if (chatActivityEnterView.N2 || chatActivityEnterView.u3 || chatActivityEnterView.F0 == null || jy1Var == null) {
                     return;
                 }
-                kp3 kp3Var = chatActivityEnterView.j1;
-                if (kp3Var == null || !kp3Var.s()) {
+                xp3 xp3Var = chatActivityEnterView.j1;
+                if (xp3Var == null || !xp3Var.s()) {
                     if (chatActivityEnterView.F0.length() == 0) {
                         return;
                     }
@@ -84,10 +84,10 @@ public final class ly1 implements Runnable {
                         return;
                     }
                 }
-                int i = chatActivityEnterView.X6 + 1;
-                chatActivityEnterView.X6 = i;
+                int i = chatActivityEnterView.V6 + 1;
+                chatActivityEnterView.V6 = i;
                 if (i < 40) {
-                    am.g3(this, 50L);
+                    bm.g3(this, 50L);
                     return;
                 }
                 return;

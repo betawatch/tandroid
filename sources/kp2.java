@@ -1,55 +1,115 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class kp2 extends View {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final RectF d;
-    public final /* synthetic */ ewb e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class kp2 implements d03, Serializable {
+    public final d03 a;
+    public final b03 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kp2(Context context, ewb ewbVar) {
-        super(context);
-        this.e = ewbVar;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        Paint paint3 = new Paint(1);
-        this.c = paint3;
-        this.d = new RectF();
-        paint2.setColor(-1);
-        paint.setColor(jwb.w0(jwb.d6, ewbVar));
-        paint3.setColor(jwb.w0(jwb.lk, ewbVar));
+    public kp2(b03 b03Var, d03 d03Var) {
+        d03Var.getClass();
+        this.a = d03Var;
+        this.b = b03Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        int i = jwb.d6;
-        ewb ewbVar = this.e;
-        int w0 = jwb.w0(i, ewbVar);
-        Paint paint = this.a;
-        paint.setColor(w0);
-        int w02 = jwb.w0(jwb.lk, ewbVar);
-        Paint paint2 = this.c;
-        paint2.setColor(w02);
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.d;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint);
-        rectF.inset(am.M(1.33f), am.M(1.33f));
-        canvas.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, paint2);
-        rectF.inset(am.O(4.67f), am.O(9.066f));
-        canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, this.b);
+    public final boolean equals(Object obj) {
+        boolean z;
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof kp2) {
+            kp2 kp2Var = (kp2) obj;
+            int i = 2;
+            kp2 kp2Var2 = kp2Var;
+            int i2 = 2;
+            while (true) {
+                d03 d03Var = kp2Var2.a;
+                kp2Var2 = d03Var instanceof kp2 ? (kp2) d03Var : null;
+                if (kp2Var2 == null) {
+                    break;
+                }
+                i2++;
+            }
+            kp2 kp2Var3 = this;
+            while (true) {
+                d03 d03Var2 = kp2Var3.a;
+                kp2Var3 = d03Var2 instanceof kp2 ? (kp2) d03Var2 : null;
+                if (kp2Var3 == null) {
+                    break;
+                }
+                i++;
+            }
+            if (i2 == i) {
+                while (true) {
+                    b03 b03Var = this.b;
+                    if (!by5.a(kp2Var.get(b03Var.getKey()), b03Var)) {
+                        z = false;
+                        break;
+                    }
+                    d03 d03Var3 = this.a;
+                    if (!(d03Var3 instanceof kp2)) {
+                        d03Var3.getClass();
+                        b03 b03Var2 = (b03) d03Var3;
+                        z = by5.a(kp2Var.get(b03Var2.getKey()), b03Var2);
+                        break;
+                    }
+                    this = (kp2) d03Var3;
+                }
+                if (z) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // d03
+    public final Object fold(Object obj, ew4 ew4Var) {
+        return ew4Var.invoke(this.a.fold(obj, ew4Var), this.b);
+    }
+
+    @Override // d03
+    public final b03 get(c03 c03Var) {
+        c03Var.getClass();
+        while (true) {
+            b03 b03Var = this.b.get(c03Var);
+            if (b03Var != null) {
+                return b03Var;
+            }
+            d03 d03Var = this.a;
+            if (!(d03Var instanceof kp2)) {
+                return d03Var.get(c03Var);
+            }
+            this = (kp2) d03Var;
+        }
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + this.a.hashCode();
+    }
+
+    @Override // d03
+    public final d03 minusKey(c03 c03Var) {
+        c03Var.getClass();
+        b03 b03Var = this.b;
+        b03 b03Var2 = b03Var.get(c03Var);
+        d03 d03Var = this.a;
+        if (b03Var2 != null) {
+            return d03Var;
+        }
+        d03 minusKey = d03Var.minusKey(c03Var);
+        return minusKey == d03Var ? this : minusKey == s54.a ? b03Var : new kp2(b03Var, minusKey);
+    }
+
+    @Override // d03
+    public final d03 plus(d03 d03Var) {
+        d03Var.getClass();
+        return d03Var == s54.a ? this : (d03) d03Var.fold(this, new jp2((byte) 1));
+    }
+
+    public final String toString() {
+        return "[" + ((String) fold("", new jp2((byte) 0))) + ']';
     }
 }

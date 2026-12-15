@@ -6,7 +6,7 @@ import android.graphics.Canvas;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class my0 extends ty0 {
     public final /* synthetic */ vy0 I;
@@ -28,7 +28,7 @@ public final class my0 extends ty0 {
         try {
             return super.drawChild(canvas, view, j);
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return true;
         }
     }
@@ -36,7 +36,7 @@ public final class my0 extends ty0 {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        setTag(R.id.bulletin_delegate_tag, new yz((byte) 3));
+        setTag(R.id.bulletin_delegate_tag, new zz((byte) 3));
     }
 
     @Override // android.view.View

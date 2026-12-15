@@ -1,15 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class vrd {
-    public static final hb4 a;
-    public static final hb4[] b;
-
-    static {
-        hb4 hb4Var = new hb4("auth_api_credentials_begin_sign_in", 9L);
-        hb4 hb4Var2 = new hb4("auth_api_credentials_sign_out", 2L);
-        a = hb4Var2;
-        b = new hb4[]{hb4Var, hb4Var2, new hb4("auth_api_credentials_authorize", 1L), new hb4("auth_api_credentials_revoke_access", 1L), new hb4("auth_api_credentials_save_password", 4L), new hb4("auth_api_credentials_get_sign_in_intent", 6L), new hb4("auth_api_credentials_save_account_linking_token", 3L), new hb4("auth_api_credentials_get_phone_number_hint_intent", 3L)};
-    }
+    public static final byte[] a = {48, 49, 53, 0};
+    public static final byte[] b = {48, 49, 48, 0};
+    public static final byte[] c = {48, 48, 57, 0};
+    public static final byte[] d = {48, 48, 53, 0};
+    public static final byte[] e = {48, 48, 49, 0};
+    public static final byte[] f = {48, 48, 49, 0};
+    public static final byte[] g = {48, 48, 50, 0};
 }

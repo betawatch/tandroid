@@ -1,29 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jne extends c4 {
-    public static final Parcelable.Creator<jne> CREATOR = new fce((byte) 15);
-    public final String a;
-    public final String b;
-    public final long c;
+public final class jne implements cz7 {
+    public static final jne a = new jne();
 
-    public jne(long j, String str, String str2) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.l(parcel, 3, this.b);
-        i7f.q(parcel, 4, 8);
-        parcel.writeLong(this.c);
-        i7f.s(parcel, r);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

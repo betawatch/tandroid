@@ -5,7 +5,7 @@ import java.nio.charset.Charset;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class zzqm implements Iterable, Serializable {
     public static final zzqm zzb = new zzqk(zzsv.zzb);
@@ -21,14 +21,14 @@ public abstract class zzqm implements Iterable, Serializable {
             return i4;
         }
         if (i < 0) {
-            fu3.g(ah4.n(i, "Beginning index: ", " < 0"));
+            tu3.g(go4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         if (i2 < i) {
-            fu3.g(j10.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            tu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
             return 0;
         }
-        fu3.g(j10.h(i2, i3, "End index: ", " >= "));
+        tu3.g(o40.i(i2, i3, "End index: ", " >= "));
         return 0;
     }
 
@@ -69,7 +69,7 @@ public abstract class zzqm implements Iterable, Serializable {
         sb.append(" size=");
         sb.append(zzd);
         sb.append(" contents=\"");
-        return j10.k(sb, zza, "\">");
+        return o40.l(sb, zza, "\">");
     }
 
     public abstract byte zza(int i);

@@ -1,117 +1,84 @@
 // default package
 
-import java.util.Iterator;
-import org.telegram.tgnet.ConnectionsManager;
+import java.net.InetAddress;
+import java.net.Socket;
+import java.net.UnknownHostException;
+import java.util.Arrays;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kxa implements Iterator {
-    public String b;
-    public final CharSequence c;
-    public final il1 d;
-    public final /* synthetic */ fu8 h;
-    public int a = 2;
-    public int e = 0;
-    public int f = ConnectionsManager.DEFAULT_DATACENTER_ID;
+public final class kxa {
+    public final SocketFactory a;
+    public final ua b;
+    public final short c;
+    public int d = 1;
+    public short e = 250;
+    public boolean f;
+    public Socket g;
 
-    public kxa(fu8 fu8Var, bq4 bq4Var, CharSequence charSequence) {
-        this.h = fu8Var;
-        this.d = (il1) bq4Var.b;
-        this.c = charSequence;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kxa(SocketFactory socketFactory, ua uaVar, int i, r7f r7fVar, SSLSocketFactory sSLSocketFactory) {
+        this.a = socketFactory;
+        this.b = uaVar;
+        this.c = i;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        String str;
-        int i;
-        g5f.p(this.a != 4);
-        int F = zr8.F(this.a);
-        if (F == 0) {
-            return true;
-        }
-        if (F != 2) {
-            this.a = 4;
-            int i2 = this.e;
-            while (true) {
-                int i3 = this.e;
-                if (i3 == -1) {
-                    this.a = 3;
-                    str = null;
-                    break;
+    /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a() {
+        InetAddress[] inetAddressArr;
+        String str = "";
+        int i = this.d;
+        short s = this.e;
+        SocketFactory socketFactory = this.a;
+        ua uaVar = this.b;
+        mxa mxaVar = new mxa(socketFactory, uaVar, this.c, i, s);
+        UnknownHostException unknownHostException = null;
+        try {
+            inetAddressArr = InetAddress.getAllByName(uaVar.a);
+            try {
+                Arrays.sort(inetAddressArr, new p07((byte) 9));
+            } catch (UnknownHostException e) {
+                e = e;
+                unknownHostException = e;
+                if (inetAddressArr != null) {
                 }
-                ll1 ll1Var = (ll1) this.h.b;
-                CharSequence charSequence = this.c;
-                int length = charSequence.length();
-                g5f.m(i3, length);
-                while (true) {
-                    if (i3 >= length) {
-                        i3 = -1;
-                        break;
-                    }
-                    if (ll1Var.b(charSequence.charAt(i3))) {
-                        break;
-                    }
-                    i3++;
+                if (unknownHostException == null) {
                 }
-                if (i3 == -1) {
-                    i3 = charSequence.length();
-                    this.e = -1;
-                    i = -1;
-                } else {
-                    i = i3 + 1;
-                    this.e = i;
-                }
-                if (i == i2) {
-                    int i4 = i + 1;
-                    this.e = i4;
-                    if (i4 > charSequence.length()) {
-                        this.e = -1;
-                    }
-                } else {
-                    il1 il1Var = this.d;
-                    if (i2 < i3) {
-                        charSequence.charAt(i2);
-                        il1Var.getClass();
-                        charSequence.charAt(i3 - 1);
-                        il1Var.getClass();
-                    }
-                    int i5 = this.f;
-                    if (i5 == 1) {
-                        i3 = charSequence.length();
-                        this.e = -1;
-                        if (i3 > i2) {
-                            charSequence.charAt(i3 - 1);
-                            il1Var.getClass();
-                        }
-                    } else {
-                        this.f = i5 - 1;
-                    }
-                    str = charSequence.subSequence(i2, i3).toString();
-                }
+                throw new l9d(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
             }
-            this.b = str;
-            if (this.a != 3) {
-                this.a = 1;
-                return true;
+        } catch (UnknownHostException e2) {
+            e = e2;
+            inetAddressArr = null;
+        }
+        if (inetAddressArr != null || inetAddressArr.length <= 0) {
+            if (unknownHostException == null) {
+                unknownHostException = new UnknownHostException("No IP addresses found");
             }
+            throw new l9d(44, "Failed to resolve hostname " + uaVar + ": " + unknownHostException.getMessage(), unknownHostException);
         }
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (!hasNext()) {
-            pb5.n();
-            return null;
+        try {
+            Socket a = mxaVar.a(inetAddressArr);
+            this.g = a;
+            if (a instanceof SSLSocket) {
+                SSLSocket sSLSocket = (SSLSocket) a;
+                String str2 = uaVar.a;
+                if (!this.f || rz7.a.verify(str2, sSLSocket.getSession())) {
+                    return;
+                }
+                try {
+                    str = " (" + sSLSocket.getSession().getPeerPrincipal().toString() + ")";
+                } catch (Exception unused) {
+                }
+                throw new jo5(49, o40.k("The certificate of the peer", str, " does not match the expected hostname (", str2, ")"));
+            }
+        } catch (Exception e3) {
+            throw new l9d(44, "Failed to connect to '" + uaVar + "': " + e3.getMessage(), e3);
         }
-        this.a = 2;
-        String str = this.b;
-        this.b = null;
-        return str;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException();
     }
 }

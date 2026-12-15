@@ -1,23 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class aic extends tz2 {
-    public static final aic c = new aic();
+import android.text.TextPaint;
 
-    @Override // tz2
-    public final void c(qz2 qz2Var, Runnable runnable) {
-        ye3.d.c.b(runnable, true);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class aic extends dic {
+    public static boolean h = true;
+    public final int e;
+    public final owb f;
+
+    public aic(String str, int i, owb owbVar) {
+        super(str, (owb) null);
+        this.e = i;
+        this.f = owbVar;
     }
 
-    @Override // tz2
-    public final tz2 e(int i) {
-        m1f.a(i);
-        return i >= hsb.d ? this : super.e(i);
-    }
-
-    @Override // tz2
-    public final String toString() {
-        return "Dispatchers.IO";
+    @Override // dic, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        super.updateDrawState(textPaint);
+        int i = this.e;
+        if (i == 2) {
+            textPaint.setColor(-1);
+        } else {
+            boolean z = h;
+            if (i == 1) {
+                textPaint.setColor(vxb.v0(null, z ? vxb.Sc : vxb.Qc, false));
+            } else {
+                textPaint.setColor(vxb.v0(null, z ? vxb.Rc : vxb.Pc, false));
+            }
+        }
+        owb owbVar = this.f;
+        if (owbVar != null) {
+            owbVar.a(textPaint);
+        } else {
+            textPaint.setUnderlineText(false);
+        }
     }
 }

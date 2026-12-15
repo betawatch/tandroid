@@ -1,38 +1,12 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gda implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ifa b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ ArrayList d;
-
-    public /* synthetic */ gda(ifa ifaVar, long j, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = ifaVar;
-        this.c = j;
-        this.d = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        long j = this.c;
-        ifa ifaVar = this.b;
-        switch (b) {
-            case 0:
-                ifaVar.getMessagesController().t3(arrayList, j);
-                break;
-            case 1:
-                ifaVar.getMessagesController().t3(arrayList, j);
-                break;
-            default:
-                ifaVar.getMessagesController().t3(arrayList, j);
-                break;
-        }
-    }
+public abstract class gda {
+    public static final int a = paf.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
+    public static final vk9 b = new vk9("PERMIT", (byte) 1);
+    public static final vk9 c = new vk9("TAKEN", (byte) 1);
+    public static final vk9 d = new vk9("BROKEN", (byte) 1);
+    public static final vk9 e = new vk9("CANCELLED", (byte) 1);
+    public static final int f = paf.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
 }

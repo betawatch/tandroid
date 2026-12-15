@@ -1,31 +1,39 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.text.TextUtils;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eu implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class eu implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ o b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ eu(o oVar, byte b) {
+    public /* synthetic */ eu(o oVar, String str, byte b) {
         this.a = b;
         this.b = oVar;
+        this.c = str;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
+        String str = this.c;
         o oVar = this.b;
         switch (b) {
             case 0:
-                oVar.V(((Integer) valueAnimator.getAnimatedValue()).intValue());
+                gu0 gu0Var = oVar.i0.c0;
+                if (TextUtils.isEmpty(str)) {
+                    str = "about:blank";
+                }
+                gu0Var.setText(str);
+                gu0 gu0Var2 = oVar.i0.c0;
+                gu0Var2.setSelection(gu0Var2.getText().length());
+                bm.H3(oVar.i0.c0);
                 break;
             default:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oVar.a1 = floatValue;
-                oVar.r0.setTranslationY(((1.0f - floatValue) * am.M(51.0f)) + oVar.q0);
+                v11.o(oVar.M, str, false, null);
                 break;
         }
     }

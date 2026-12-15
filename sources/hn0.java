@@ -10,7 +10,7 @@ import java.nio.FloatBuffer;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class hn0 {
     public FloatBuffer e;
@@ -33,7 +33,7 @@ public final class hn0 {
     public final Object n = new Object();
     public final int[] r = new int[3];
     public final int[] s = new int[3];
-    public final tz u = new tz(this, 14);
+    public final uz u = new uz(this, 14);
     public final Matrix v = new Matrix();
 
     public final void a(int i, int i2, int i3, float[] fArr) {
@@ -65,8 +65,8 @@ public final class hn0 {
                 GLES20.glUniformMatrix4fv(dn0Var.l, 1, false, fArr, 0);
             }
             GLES20.glUniform1f(dn0Var.m, c == 0 ? 0.0f : 1.0f);
-            jka.a(dn0Var.h, this.l);
-            jka.a(dn0Var.i, this.m);
+            tla.a(dn0Var.h, this.l);
+            tla.a(dn0Var.i, this.m);
             synchronized (this.k) {
                 GLES20.glUniformMatrix4fv(dn0Var.d, 1, false, this.j, 0);
             }
@@ -84,8 +84,8 @@ public final class hn0 {
                 GLES20.glUniform2f(dn0Var.f, this.a, this.b);
                 GLES20.glUniform2f(dn0Var.g, f, f2);
                 GLES20.glUniform1i(dn0Var.j, 0);
-                jka.a(dn0Var.h, this.l);
-                jka.a(dn0Var.i, this.m);
+                tla.a(dn0Var.h, this.l);
+                tla.a(dn0Var.i, this.m);
                 GLES20.glUniform1f(dn0Var.k, 0.0f);
                 synchronized (this.k) {
                     GLES20.glUniformMatrix4fv(dn0Var.d, 1, false, this.j, 0);
@@ -129,8 +129,8 @@ public final class hn0 {
                 }
                 GLES20.glBindFramebuffer(36160, 0);
             }
-            am.r(this.u);
-            am.f3(this.u);
+            bm.r(this.u);
+            bm.f3(this.u);
         }
     }
 
@@ -180,8 +180,8 @@ public final class hn0 {
         this.g = asFloatBuffer3;
         asFloatBuffer3.put(new float[]{0.0f, 1.0f, 1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f});
         this.g.position(0);
-        String y2 = am.y2(null, R.raw.blur_vrt);
-        String y22 = am.y2(null, R.raw.blur_frg);
+        String y2 = bm.y2(null, R.raw.blur_vrt);
+        String y22 = bm.y2(null, R.raw.blur_frg);
         if (y2 != null && y22 != null) {
             int i5 = 0;
             while (true) {
@@ -213,8 +213,8 @@ public final class hn0 {
                 if (i5 == 1) {
                     y22 = "#extension GL_OES_EGL_image_external : require\n" + y22.replace("sampler2D tex", "samplerExternalOES tex");
                 }
-                int h = gj4.h(35633, y2);
-                int h2 = gj4.h(35632, y22);
+                int h = sj4.h(35633, y2);
+                int h2 = sj4.h(35632, y22);
                 if (h == 0 || h2 == 0) {
                     break;
                 }

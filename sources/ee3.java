@@ -1,77 +1,68 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
-import android.view.ViewPropertyAnimator;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ee3 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fe3 b;
-    public final /* synthetic */ ViewPropertyAnimator c;
-    public final /* synthetic */ View d;
-    public final /* synthetic */ he3 e;
+public final class ee3 implements ctc {
+    public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
+    public boolean a;
+    public byte b;
+    public Object c;
 
-    public /* synthetic */ ee3(he3 he3Var, fe3 fe3Var, ViewPropertyAnimator viewPropertyAnimator, View view, byte b) {
-        this.a = b;
-        this.e = he3Var;
-        this.b = fe3Var;
-        this.c = viewPropertyAnimator;
-        this.d = view;
+    public static void d(int i, ArrayList arrayList) {
+        int i2 = 0;
+        while (true) {
+            if (i2 >= 7) {
+                i2 = -1;
+                break;
+            } else if (d[i2] == i) {
+                break;
+            } else {
+                i2++;
+            }
+        }
+        if (i2 == -1 || arrayList.contains(Integer.valueOf(i))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        he3 he3Var = this.e;
-        View view = this.d;
-        ViewPropertyAnimator viewPropertyAnimator = this.c;
-        fe3 fe3Var = this.b;
-        switch (b) {
-            case 0:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (he3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zf9 zf9Var = fe3Var.a;
-                he3Var.O();
-                he3Var.d(fe3Var.a);
-                he3Var.B.remove(fe3Var.a);
-                he3Var.G();
-                break;
-            default:
-                viewPropertyAnimator.setListener(null);
-                view.setAlpha(1.0f);
-                if (he3Var.A(view) > 0.0f) {
-                    view.setScaleX(1.0f);
-                    view.setScaleY(1.0f);
-                }
-                view.setTranslationX(0.0f);
-                view.setTranslationY(0.0f);
-                zf9 zf9Var2 = fe3Var.b;
-                he3Var.O();
-                he3Var.d(fe3Var.b);
-                he3Var.B.remove(fe3Var.b);
-                he3Var.G();
-                break;
-        }
+    @Override // ctc
+    public final void a() {
+        this.a = true;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                zf9 zf9Var = this.b.a;
-                break;
-            default:
-                zf9 zf9Var2 = this.b.b;
-                break;
+    @Override // ctc
+    public final void b() {
+        super/*android.view.ViewGroup*/.setVisibility(0);
+        this.a = false;
+    }
+
+    @Override // ctc
+    public final void c() {
+        if (this.a) {
+            return;
         }
+        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
+        actionBarContextView.f = null;
+        super/*android.view.ViewGroup*/.setVisibility(this.b);
+    }
+
+    public final fs4 e(fs4 fs4Var) {
+        if (!this.a || !((ktf) this.c).g(fs4Var)) {
+            return fs4Var;
+        }
+        es4 a = fs4Var.a();
+        String str = fs4Var.l;
+        a.s = qm7.n("application/x-media3-cues");
+        a.T = ((ktf) this.c).y(fs4Var);
+        StringBuilder sb = new StringBuilder();
+        sb.append(fs4Var.t);
+        sb.append(str != null ? " ".concat(str) : "");
+        a.k = sb.toString();
+        a.x = Long.MAX_VALUE;
+        return new fs4(a);
     }
 }

@@ -1,32 +1,16 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class r2e {
-    public final l6f a;
-    public final Boolean b;
-    public final yaf c;
+    public final r8e a;
+    public final m84 b;
+    public final gjf c;
 
-    public /* synthetic */ r2e(r0e r0eVar) {
-        this.a = (l6f) r0eVar.b;
-        this.b = (Boolean) r0eVar.c;
-        this.c = (yaf) r0eVar.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof r2e)) {
-            return false;
-        }
-        r2e r2eVar = (r2e) obj;
-        return d4f.a(this.a, r2eVar.a) && d4f.a(this.b, r2eVar.b) && d4f.a(null, null) && d4f.a(this.c, r2eVar.c);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, this.c});
+    public r2e(r8e r8eVar, m84 m84Var) {
+        gjf c = rkf.c();
+        this.a = r8eVar;
+        this.b = m84Var;
+        this.c = c;
     }
 }

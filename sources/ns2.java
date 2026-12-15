@@ -1,56 +1,69 @@
 // default package
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.KeyEvent;
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class ns2 extends Activity implements z86, d36 {
-    public final b96 a = new b96(this);
+public final class ns2 extends c4 {
+    public static final Parcelable.Creator<ns2> CREATOR = new pvd(6);
+    public final int a;
+    public final int b;
+    public final int c;
+    public final boolean d;
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (qpc.d(decorView, keyEvent)) {
-            return true;
+    public ns2(int i, int i2, int i3, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = z;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof ns2)) {
+            return false;
         }
-        return a0f.a(this, decorView, this, keyEvent);
+        ns2 ns2Var = (ns2) obj;
+        return this.a == ns2Var.a && this.b == ns2Var.b && this.c == ns2Var.c && this.d == ns2Var.d;
     }
 
-    @Override // android.app.Activity, android.view.Window.Callback
-    public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        View decorView = getWindow().getDecorView();
-        decorView.getClass();
-        if (qpc.d(decorView, keyEvent)) {
-            return true;
-        }
-        return super.dispatchKeyShortcutEvent(keyEvent);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Integer.valueOf(this.b), Integer.valueOf(this.c), Boolean.valueOf(this.d)});
     }
 
-    @Override // d36
-    public final boolean i(KeyEvent keyEvent) {
-        keyEvent.getClass();
-        return super.dispatchKeyEvent(keyEvent);
+    public final String toString() {
+        int i = this.a;
+        int length = String.valueOf(i).length();
+        int i2 = this.b;
+        int length2 = String.valueOf(i2).length();
+        int i3 = this.c;
+        int length3 = String.valueOf(i3).length();
+        boolean z = this.d;
+        StringBuilder sb = new StringBuilder(length + 55 + length2 + 19 + length3 + 13 + String.valueOf(z).length() + 1);
+        sb.append("ComplianceOptions{callerProductId=");
+        sb.append(i);
+        sb.append(", dataOwnerProductId=");
+        sb.append(i2);
+        sb.append(", processingReason=");
+        sb.append(i3);
+        sb.append(", isUserData=");
+        sb.append(z);
+        sb.append("}");
+        return sb.toString();
     }
 
-    @Override // android.app.Activity
-    public void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        int i = nj9.b;
-        lj9.b(this);
-    }
-
-    @Override // android.app.Activity
-    public void onSaveInstanceState(Bundle bundle) {
-        bundle.getClass();
-        b96 b96Var = this.a;
-        b96Var.d("setCurrentState");
-        b96Var.f(q86.c);
-        super.onSaveInstanceState(bundle);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

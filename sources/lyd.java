@@ -1,14 +1,11 @@
 // default package
 
-import java.io.IOException;
-
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lyd extends IOException {
-    public static lyd a() {
-        return new lyd("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
-    }
+public interface lyd {
+    public static final /* synthetic */ int D = 0;
 
-    public static lyd b() {
-        return new lyd("Failed to parse the message.");
+    static {
+        yxd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", jze.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", jze.d, "com.android.vending.billing.ALTERNATIVE_BILLING", jze.e}, null);
     }
 }

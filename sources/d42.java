@@ -4,20 +4,20 @@ import android.graphics.Rect;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class d42 extends dh4 {
+public final class d42 extends qh4 {
     public final /* synthetic */ byte U;
     public final /* synthetic */ p22 V;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d42(i62 i62Var, bv bvVar) {
-        super(0, 0, bvVar);
+    public d42(i62 i62Var, cv cvVar) {
+        super(0, 0, cvVar);
         this.U = (byte) 2;
         this.V = i62Var;
     }
 
-    @Override // kf9
+    @Override // mg9
     public final int[] t(View view, Rect rect) {
         switch (this.U) {
             case 3:
@@ -35,8 +35,8 @@ public final class d42 extends dh4 {
         }
     }
 
-    @Override // kf9
-    public final void u0(RecyclerView recyclerView, wf9 wf9Var, int i) {
+    @Override // mg9
+    public final void u0(RecyclerView recyclerView, yg9 yg9Var, int i) {
         switch (this.U) {
             case 0:
                 c42 c42Var = new c42(this, recyclerView.getContext());
@@ -66,22 +66,22 @@ public final class d42 extends dh4 {
         }
     }
 
-    @Override // pa6
-    public final void y0(wf9 wf9Var, int[] iArr) {
+    @Override // lb6
+    public final void y0(yg9 yg9Var, int[] iArr) {
         switch (this.U) {
             case 2:
-                super.y0(wf9Var, iArr);
+                super.y0(yg9Var, iArr);
                 iArr[1] = Math.max(iArr[1], ((i62) this.V).g0.getHeight());
                 break;
             default:
-                super.y0(wf9Var, iArr);
+                super.y0(yg9Var, iArr);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ d42(p22 p22Var, int i, ye9 ye9Var, byte b) {
-        super(i, 0, ye9Var);
+    public /* synthetic */ d42(p22 p22Var, int i, ag9 ag9Var, byte b) {
+        super(i, 0, ag9Var);
         this.U = b;
         this.V = p22Var;
     }

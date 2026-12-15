@@ -1,37 +1,23 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d0f extends c4 {
-    public static final Parcelable.Creator<d0f> CREATOR = new eve((byte) 14);
-    public final int a;
-    public final float b;
-    public final int c;
+public final class d0f {
+    public final Long a;
+    public final uze b;
+    public final tye c;
+    public final Integer d;
+    public final Integer e;
+    public final Integer f;
+    public final Integer g;
 
-    public d0f(int i, int i2, float f, int i3) {
-        if (i != 1) {
-            ih6.i("Unknown language.");
-            throw null;
-        }
-        this.a = i2;
-        this.b = f;
-        this.c = i3;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(1);
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(this.a);
-        i7f.q(parcel, 4, 4);
-        parcel.writeFloat(this.b);
-        i7f.q(parcel, 5, 4);
-        parcel.writeInt(this.c);
-        i7f.s(parcel, r);
+    public /* synthetic */ d0f(it2 it2Var) {
+        this.a = (Long) it2Var.a;
+        this.b = (uze) it2Var.b;
+        this.c = (tye) it2Var.c;
+        this.d = (Integer) it2Var.d;
+        this.e = (Integer) it2Var.e;
+        this.f = (Integer) it2Var.f;
+        this.g = (Integer) it2Var.h;
     }
 }

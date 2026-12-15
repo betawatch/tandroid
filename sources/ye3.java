@@ -1,33 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ye3 extends w74 {
-    public static final ye3 d;
-    public xz2 c;
+public final class ye3 {
+    public final long a;
+    public final long b;
+    public long c = -9223372036854775807L;
+    public long d = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public float j = 0.97f;
+    public float i = 1.03f;
+    public float k = 1.0f;
+    public long l = -9223372036854775807L;
+    public long e = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public long m = -9223372036854775807L;
+    public long n = -9223372036854775807L;
 
-    static {
-        int i = hsb.c;
-        int i2 = hsb.d;
-        long j = hsb.e;
-        String str = hsb.a;
-        ye3 ye3Var = new ye3();
-        ye3Var.c = new xz2(i, j, str, i2);
-        d = ye3Var;
+    public ye3(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // tz2
-    public final void c(qz2 qz2Var, Runnable runnable) {
-        this.c.b(runnable, false);
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        throw new UnsupportedOperationException("Dispatchers.Default cannot be closed");
-    }
-
-    @Override // tz2
-    public final String toString() {
-        return "Dispatchers.Default";
+    public final void a() {
+        long j;
+        long j2 = this.c;
+        if (j2 != -9223372036854775807L) {
+            j = this.d;
+            if (j == -9223372036854775807L) {
+                long j3 = this.f;
+                if (j3 != -9223372036854775807L && j2 < j3) {
+                    j2 = j3;
+                }
+                j = this.g;
+                if (j == -9223372036854775807L || j2 <= j) {
+                    j = j2;
+                }
+            }
+        } else {
+            j = -9223372036854775807L;
+        }
+        if (this.e == j) {
+            return;
+        }
+        this.e = j;
+        this.h = j;
+        this.m = -9223372036854775807L;
+        this.n = -9223372036854775807L;
+        this.l = -9223372036854775807L;
     }
 }

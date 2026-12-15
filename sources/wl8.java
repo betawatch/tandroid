@@ -1,32 +1,119 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.text.TextPaint;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wl8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yl8 b;
+public final class wl8 extends View {
+    public final Paint a;
+    public final TextPaint b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public final String h;
+    public final String n;
+    public int r;
+    public final /* synthetic */ PhotoViewer s;
 
-    public /* synthetic */ wl8(yl8 yl8Var, byte b) {
-        this.a = b;
-        this.b = yl8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wl8(Context context, PhotoViewer photoViewer) {
+        super(context);
+        this.s = photoViewer;
+        this.a = new Paint(1);
+        TextPaint textPaint = new TextPaint(1);
+        this.b = textPaint;
+        textPaint.setTextSize(bm.M(14.0f));
+        textPaint.setColor(-3289651);
+        this.h = fi6.M0(2131754732, "AccDescrVideoCompressLow");
+        this.n = fi6.M0(2131754733, "AccDescrVideoCompressHigh");
+        setImportantForAccessibility(1);
+        setFocusable(true);
+        setAccessibilityDelegate(new af6(this, (byte) 1));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        yl8 yl8Var = this.b;
-        switch (b) {
-            case 0:
-                yl8Var.getClass();
-                yl8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yl8Var.invalidate();
-                break;
-            default:
-                yl8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                yl8Var.invalidate();
-                break;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.s.g8 != 1) {
+            this.f = (((getMeasuredWidth() - (this.c * this.s.g8)) - (((this.s.g8 << 1) - 2) * this.d)) - (this.e << 1)) / (this.s.g8 - 1);
+        } else {
+            this.f = ((getMeasuredWidth() - (this.c * this.s.g8)) - (this.d << 1)) - (this.e << 1);
         }
+        int M = bm.M(6.0f) + (getMeasuredHeight() / 2);
+        int i = 0;
+        while (i < this.s.g8) {
+            int i2 = this.e;
+            int i3 = this.f + (this.d << 1);
+            int i4 = this.c;
+            int i5 = (i4 / 2) + ((i3 + i4) * i) + i2;
+            int i6 = this.s.f8;
+            Paint paint = this.a;
+            if (i <= i6) {
+                paint.setColor(-11292945);
+            } else {
+                paint.setColor(1728053247);
+            }
+            canvas.drawCircle(i5, M, i == this.s.f8 ? bm.M(6.0f) : this.c / 2, this.a);
+            if (i != 0) {
+                canvas.drawRect((i == this.s.f8 + 1 ? bm.O(2.0f) : 0.0f) + (((i5 - (this.c / 2)) - this.d) - this.f), M - bm.M(1.0f), (r4 + this.f) - (i == this.s.f8 ? bm.O(2.0f) : 0.0f), bm.M(2.0f) + M, this.a);
+            }
+            i++;
+        }
+        canvas.drawText(this.h, this.e, M - bm.M(16.0f), this.b);
+        canvas.drawText(this.n, (getMeasuredWidth() - this.e) - this.b.measureText(this.n), M - bm.M(16.0f), this.b);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.c = bm.M(8.0f);
+        this.d = bm.M(2.0f);
+        this.e = bm.M(18.0f);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        if (motionEvent.getAction() == 0) {
+            this.r = this.s.f8;
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        int i = 0;
+        if (motionEvent.getAction() == 0 || motionEvent.getAction() == 2) {
+            while (true) {
+                if (i >= this.s.g8) {
+                    break;
+                }
+                int i2 = this.e;
+                int i3 = this.f;
+                int i4 = this.d;
+                int i5 = this.c;
+                int i6 = (((i4 << 1) + i3 + i5) * i) + i2;
+                int i7 = i5 / 2;
+                int i8 = i6 + i7;
+                int i9 = (i3 / 2) + i7 + i4;
+                if (x <= i8 - i9 || x >= i8 + i9) {
+                    i++;
+                } else if (this.s.f8 != i) {
+                    this.s.f8 = i;
+                    this.s.O();
+                    invalidate();
+                    return true;
+                }
+            }
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+            if (this.s.f8 != this.r) {
+                this.s.x1(1);
+            }
+            this.s.K6 = false;
+            return true;
+        }
+        return true;
     }
 }

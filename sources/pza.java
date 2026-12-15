@@ -1,72 +1,81 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pza implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d3b b;
-    public final /* synthetic */ long c;
+import android.graphics.Color;
 
-    public /* synthetic */ pza(d3b d3bVar, long j, byte b) {
-        this.a = b;
-        this.b = d3bVar;
-        this.c = j;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class pza {
+    public final String a;
+    public final int b;
+    public final Integer c;
+    public final Integer d;
+    public final float e;
+    public final boolean f;
+    public final boolean g;
+    public final boolean h;
+    public final boolean i;
+    public final int j;
+
+    public pza(String str, int i, Integer num, Integer num2, float f, boolean z, boolean z2, boolean z3, boolean z4, int i2) {
+        this.a = str;
+        this.b = i;
+        this.c = num;
+        this.d = num2;
+        this.e = f;
+        this.f = z;
+        this.g = z2;
+        this.h = z3;
+        this.i = z4;
+        this.j = i2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        long j = this.c;
-        d3b d3bVar = this.b;
-        switch (b) {
-            case 0:
-                d3bVar.V1(j);
-                break;
-            case 1:
-                d3bVar.V1(j);
-                break;
-            case 2:
-                nza nzaVar = d3bVar.s3;
-                d3bVar.x2(1, true, null);
-                if (j > 0) {
-                    am.r(nzaVar);
-                    am.f3(nzaVar);
+    public static int a(String str) {
+        boolean z;
+        try {
+            int parseInt = Integer.parseInt(str.trim());
+            switch (parseInt) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                    z = true;
                     break;
-                }
-                break;
-            case 3:
-                d3bVar.V1(j);
-                break;
-            case 4:
-                d3bVar.V1(j);
-                break;
-            case 5:
-                d3bVar.R1(j);
-                break;
-            case 6:
-                i7b i7bVar = new i7b(d3bVar.getContext(), d3bVar.H0, this.c, 10, null, new zpa(d3bVar, new boolean[]{false}, (byte) 14), 0L);
-                i7bVar.setOnDismissListener(new l0b(d3bVar, b2));
-                i7bVar.show();
-                break;
-            case 7:
-                d3bVar.V1(j);
-                break;
-            case 8:
-                d3bVar.R1(j);
-                break;
-            case 9:
-                d3bVar.V1(j);
-                break;
-            case 10:
-                d3bVar.R1(j);
-                break;
-            case 11:
-                d3bVar.V1(j);
-                break;
-            default:
-                d3bVar.R1(j);
-                break;
+                default:
+                    z = false;
+                    break;
+            }
+            if (z) {
+                return parseInt;
+            }
+        } catch (NumberFormatException unused) {
+        }
+        ds1.t("Ignoring unknown alignment: ", str, "SsaStyle");
+        return -1;
+    }
+
+    public static boolean b(String str) {
+        try {
+            int parseInt = Integer.parseInt(str);
+            return parseInt == 1 || parseInt == -1;
+        } catch (NumberFormatException e) {
+            zpd.g("SsaStyle", "Failed to parse boolean value: '" + str + "'", e);
+            return false;
+        }
+    }
+
+    public static Integer c(String str) {
+        try {
+            long parseLong = str.startsWith("&H") ? Long.parseLong(str.substring(2), 16) : Long.parseLong(str);
+            a7f.f(parseLong <= 4294967295L);
+            return Integer.valueOf(Color.argb(v0f.b(((parseLong >> 24) & 255) ^ 255), v0f.b(parseLong & 255), v0f.b((parseLong >> 8) & 255), v0f.b((parseLong >> 16) & 255)));
+        } catch (IllegalArgumentException e) {
+            zpd.g("SsaStyle", "Failed to parse color expression: '" + str + "'", e);
+            return null;
         }
     }
 }

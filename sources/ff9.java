@@ -1,21 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class ff9 {
-    public abstract void a();
+public final class ff9 extends Drawable {
+    public int a = ov7.d4;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ omc c;
+    public final /* synthetic */ RectF d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ float f;
 
-    public void c(int i, int i2, Object obj) {
-        b(i, i2);
+    public ff9(View view, omc omcVar, RectF rectF, float f, float f2) {
+        this.b = view;
+        this.c = omcVar;
+        this.d = rectF;
+        this.e = f;
+        this.f = f2;
     }
 
-    public abstract void d(int i, int i2);
-
-    public abstract void f(int i, int i2);
-
-    public void b(int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        View view = this.b;
+        canvas.translate(-view.getX(), -view.getY());
+        this.c.j(canvas, this.d, Float.valueOf(this.e), Float.valueOf(this.f), Float.valueOf(this.a / 255.0f));
+        canvas.restore();
     }
 
-    public void e(int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a = i;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

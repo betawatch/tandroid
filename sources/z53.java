@@ -1,17 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public interface z53 {
-    boolean a();
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    void b();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class z53 extends c4 {
+    public static final Parcelable.Creator<z53> CREATOR = new p41((byte) 14);
+    public final Bundle a;
 
-    void c();
+    public z53(Bundle bundle) {
+        bundle.getClass();
+        this.a = bundle;
+    }
 
-    boolean d();
-
-    void e();
-
-    void f(float f);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.b(parcel, 1, this.a);
+        c9f.s(parcel, r);
+    }
 }

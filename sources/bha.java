@@ -1,87 +1,122 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class bha implements ky4 {
-    public static final bha a;
-    private static final gga descriptor;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
 
-    static {
-        bha bhaVar = new bha();
-        a = bhaVar;
-        lo8 lo8Var = new lo8("com.google.firebase.sessions.settings.SessionConfigs", bhaVar, 5);
-        lo8Var.j("sessionsEnabled", false);
-        lo8Var.j("sessionSamplingRate", false);
-        lo8Var.j("sessionTimeoutSeconds", false);
-        lo8Var.j("cacheDurationSeconds", false);
-        lo8Var.j("cacheUpdatedTimeSeconds", false);
-        descriptor = lo8Var;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class bha extends wbb {
+    public boolean a = false;
+    public long b = 0;
+    public boolean c = false;
+    public float d;
+    public final Paint e;
 
-    @Override // ky4
-    public final v26[] a() {
-        v26 a2 = r3e.a(qn0.a);
-        v26 a3 = r3e.a(es3.a);
-        uw5 uw5Var = uw5.a;
-        return new v26[]{a2, a3, r3e.a(uw5Var), r3e.a(uw5Var), r3e.a(un6.a)};
-    }
-
-    @Override // v26
-    public final void b(k40 k40Var, Object obj) {
-        dha dhaVar = (dha) obj;
-        dhaVar.getClass();
-        gga ggaVar = descriptor;
-        k40 a2 = k40Var.a(ggaVar);
-        a2.h(ggaVar, 0, qn0.a, dhaVar.a);
-        a2.h(ggaVar, 1, es3.a, dhaVar.b);
-        uw5 uw5Var = uw5.a;
-        a2.h(ggaVar, 2, uw5Var, dhaVar.c);
-        a2.h(ggaVar, 3, uw5Var, dhaVar.d);
-        a2.h(ggaVar, 4, un6.a, dhaVar.e);
-        a2.l(ggaVar);
-    }
-
-    @Override // v26
-    public final Object c(vtf vtfVar) {
-        gga ggaVar = descriptor;
-        vtf b = vtfVar.b(ggaVar);
-        int i = 0;
-        Boolean bool = null;
-        Double d = null;
-        Integer num = null;
-        Integer num2 = null;
-        Long l = null;
-        boolean z = true;
-        while (z) {
-            int c = b.c(ggaVar);
-            if (c == -1) {
-                z = false;
-            } else if (c == 0) {
-                bool = (Boolean) b.j(ggaVar, 0, qn0.a, bool);
-                i |= 1;
-            } else if (c == 1) {
-                d = (Double) b.j(ggaVar, 1, es3.a, d);
-                i |= 2;
-            } else if (c == 2) {
-                num = (Integer) b.j(ggaVar, 2, uw5.a, num);
-                i |= 4;
-            } else if (c == 3) {
-                num2 = (Integer) b.j(ggaVar, 3, uw5.a, num2);
-                i |= 8;
-            } else {
-                if (c != 4) {
-                    throw new m26(c);
-                }
-                l = (Long) b.j(ggaVar, 4, un6.a, l);
-                i |= 16;
-            }
+    public bha(boolean z) {
+        if (z) {
+            Paint paint = new Paint(1);
+            this.e = paint;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeWidth(bm.M(2.0f));
         }
-        b.o(ggaVar);
-        return new dha(i, bool, d, num, num2, l);
     }
 
-    @Override // v26
-    public final gga d() {
-        return descriptor;
+    @Override // wbb
+    public final void b(int i) {
+        Paint paint = this.e;
+        if (paint != null) {
+            paint.setColor(i);
+        }
+    }
+
+    @Override // wbb
+    public final void c(boolean z) {
+        this.a = z;
+    }
+
+    @Override // wbb
+    public final void d() {
+        this.b = System.currentTimeMillis();
+        this.c = true;
+        invalidateSelf();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.e;
+        if (paint == null) {
+            paint = vxb.b2;
+        }
+        Paint paint2 = paint;
+        int i = 0;
+        while (i < 3) {
+            if (i == 0) {
+                paint2.setAlpha((int) (this.d * 255.0f));
+            } else if (i == 2) {
+                paint2.setAlpha((int) ((1.0f - this.d) * 255.0f));
+            } else {
+                paint2.setAlpha(ov7.d4);
+            }
+            float M = (bm.M(5.0f) * i) + (bm.M(5.0f) * this.d);
+            float f = 8.0f;
+            Canvas canvas2 = canvas;
+            canvas2.drawLine(M, bm.M(this.a ? 3.0f : 4.0f), M + bm.M(4.0f), bm.M(this.a ? 7.0f : 8.0f), paint2);
+            float M2 = bm.M(this.a ? 11.0f : 12.0f);
+            float M3 = M + bm.M(4.0f);
+            if (this.a) {
+                f = 7.0f;
+            }
+            canvas2.drawLine(M, M2, M3, bm.M(f), paint2);
+            i++;
+            canvas = canvas2;
+        }
+        if (!this.c) {
+            return;
+        }
+        long currentTimeMillis = System.currentTimeMillis();
+        long j = currentTimeMillis - this.b;
+        this.b = currentTimeMillis;
+        if (j > 50) {
+            j = 50;
+        }
+        this.d = (j / 500.0f) + this.d;
+        while (true) {
+            float f2 = this.d;
+            if (f2 <= 1.0f) {
+                a();
+                return;
+            }
+            this.d = f2 - 1.0f;
+        }
+    }
+
+    @Override // wbb
+    public final void e() {
+        this.c = false;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(14.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

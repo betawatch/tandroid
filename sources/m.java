@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m implements xkc {
+public final /* synthetic */ class m implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
     public final /* synthetic */ a1 c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class m implements xkc {
         this.c = a1Var;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         a1 a1Var = this.c;

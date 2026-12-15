@@ -1,122 +1,70 @@
 // default package
 
+import android.app.Dialog;
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
+import android.content.res.Configuration;
+import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class r07 extends df9 {
-    public final ArrayList c = new ArrayList();
-    public final LayoutInflater d;
-    public final Drawable e;
-    public final Drawable f;
-    public final Drawable h;
-    public final Drawable n;
-    public final /* synthetic */ s07 r;
+public class r07 extends oi3 {
+    public boolean B0 = false;
+    public dq C0;
+    public d27 D0;
 
-    public r07(s07 s07Var) {
-        this.r = s07Var;
-        Context context = s07Var.n;
-        this.d = LayoutInflater.from(context);
-        this.e = p2f.d(context, R.attr.mediaRouteDefaultIconDrawable);
-        this.f = p2f.d(context, R.attr.mediaRouteTvIconDrawable);
-        this.h = p2f.d(context, R.attr.mediaRouteSpeakerIconDrawable);
-        this.n = p2f.d(context, R.attr.mediaRouteSpeakerGroupIconDrawable);
-        D();
-    }
-
-    public final void D() {
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        s07 s07Var = this.r;
-        arrayList.add(new p07(s07Var.n.getString(R.string.mr_chooser_title)));
-        ArrayList arrayList2 = s07Var.s;
-        int size = arrayList2.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList2.get(i);
-            i++;
-            arrayList.add(new p07((p17) obj));
+    public r07() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
-        f();
     }
 
-    @Override // df9
-    public final int b() {
-        return this.c.size();
-    }
-
-    @Override // df9
-    public final int d(int i) {
-        return ((p07) this.c.get(i)).b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x0054, code lost:
-    
-        if (r1 != null) goto L25;
-     */
-    @Override // df9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(zf9 zf9Var, int i) {
-        Drawable createFromStream;
-        int d = d(i);
-        p07 p07Var = (p07) this.c.get(i);
-        byte b = 1;
-        if (d == 1) {
-            ((o07) zf9Var).v.setText(p07Var.a.toString());
-            return;
+    @Override // oi3
+    public final Dialog P() {
+        if (this.B0) {
+            m17 m17Var = new m17(n());
+            this.C0 = m17Var;
+            Q();
+            m17Var.f(this.D0);
+        } else {
+            q07 q07Var = new q07(n());
+            this.C0 = q07Var;
+            Q();
+            q07Var.h(this.D0);
         }
-        if (d != 2) {
-            Log.w("RecyclerAdapter", "Cannot bind item to ViewHolder because of wrong view type");
-            return;
-        }
-        q07 q07Var = (q07) zf9Var;
-        p17 p17Var = (p17) p07Var.a;
-        View view = q07Var.v;
-        view.setVisibility(0);
-        q07Var.x.setVisibility(4);
-        view.setOnClickListener(new gf3(q07Var, p17Var, b));
-        q07Var.y.setText(p17Var.d);
-        ImageView imageView = q07Var.w;
-        r07 r07Var = q07Var.z;
-        Uri uri = p17Var.f;
-        if (uri != null) {
-            try {
-                createFromStream = Drawable.createFromStream(r07Var.r.n.getContentResolver().openInputStream(uri), null);
-            } catch (IOException e) {
-                Log.w("RecyclerAdapter", "Failed to load " + uri, e);
+        return this.C0;
+    }
+
+    public final void Q() {
+        d27 d27Var = this.D0;
+        if (d27Var == null) {
+            Bundle bundle = this.f;
+            if (bundle != null) {
+                d27Var = d27.b(bundle.getBundle("selector"));
+                this.D0 = d27Var;
+            }
+            if (d27Var == null) {
+                this.D0 = d27.c;
             }
         }
-        int i2 = p17Var.n;
-        createFromStream = i2 != 1 ? i2 != 2 ? p17Var.e() ? r07Var.n : r07Var.e : r07Var.h : r07Var.f;
-        imageView.setImageDrawable(createFromStream);
     }
 
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        LayoutInflater layoutInflater = this.d;
-        if (i != 1) {
-            if (i == 2) {
-                return new q07(this, layoutInflater.inflate(R.layout.mr_picker_route_item, viewGroup, false));
-            }
-            xpb.b();
-            return null;
+    @Override // bt4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        dq dqVar = this.C0;
+        if (dqVar == null) {
+            return;
         }
-        View inflate = layoutInflater.inflate(R.layout.mr_picker_header_item, viewGroup, false);
-        o07 o07Var = new o07(inflate);
-        o07Var.v = (TextView) inflate.findViewById(R.id.mr_picker_header_name);
-        return o07Var;
+        if (!this.B0) {
+            q07 q07Var = (q07) dqVar;
+            q07Var.getWindow().setLayout(i4f.a(q07Var.getContext()), -2);
+        } else {
+            m17 m17Var = (m17) dqVar;
+            Context context = m17Var.n;
+            m17Var.getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : i4f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
+        }
     }
 }

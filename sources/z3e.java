@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class z3e implements fy7 {
-    public static final z3e a = new z3e();
-
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)));
+public abstract class z3e {
+    public static boolean a(int i, int i2) {
+        return (i & i2) != 0;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static int b(int i, int i2, boolean z) {
+        return z ? i | i2 : i & (~i2);
     }
 }

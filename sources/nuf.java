@@ -1,42 +1,31 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class nuf extends h55 {
-    @Override // rh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
-        return queryLocalInterface instanceof zpe ? (zpe) queryLocalInterface : new zpe(iBinder);
+public final class nuf extends c4 {
+    public static final Parcelable.Creator<nuf> CREATOR = new dvf((byte) 4);
+
+    public final boolean equals(Object obj) {
+        return obj instanceof nuf;
     }
 
-    @Override // rh0
-    public final hb4[] f() {
-        return yrd.b;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.FALSE});
     }
 
-    @Override // rh0
-    public final int i() {
-        return 12451000;
+    public final String toString() {
+        return "DevicePublicKeyExtension{devicePublicKey=false}";
     }
 
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(0);
+        c9f.s(parcel, r);
     }
 }

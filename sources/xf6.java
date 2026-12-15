@@ -1,77 +1,31 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.Surface;
-import android.view.TextureView;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class xf6 implements fz9, TextureView.SurfaceTextureListener {
-    public final em8 a;
-    public volatile Surface b;
-    public boolean c;
+public final class xf6 extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    public xf6(em8 em8Var) {
-        this.a = em8Var;
-        em8Var.setSurfaceTextureListener(this);
-        SurfaceTexture surfaceTexture = em8Var.getSurfaceTexture();
-        if (surfaceTexture != null) {
-            this.b = new Surface(surfaceTexture);
-        }
+    static {
+        yhc.h(new xf6());
     }
 
-    @Override // fz9
-    public final boolean b() {
-        return true;
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        ((yf6) view).set((dg6) zhcVar.H);
     }
 
-    public final void c(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            if (surfaceTexture != null) {
-                ay9.I(this, new s76(surfaceTexture, (byte) 7));
-            }
-        } else {
-            this.c = true;
-            Surface surface = this.b;
-            this.b = null;
-            ay9.I(this, new wf6(surface, surfaceTexture, (byte) 1));
-        }
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        yf6 yf6Var = new yf6(i, context, false);
+        yf6Var.setLayoutParams(new ng9(-2, -2));
+        return yf6Var;
     }
 
-    @Override // fz9
-    public final Surface getSurface() {
-        return this.b;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (this.c) {
-            return;
-        }
-        this.b = new Surface(surfaceTexture);
-        ay9.I(this, null);
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.c) {
-            return false;
-        }
-        Surface surface = this.b;
-        this.b = null;
-        ay9.I(this, new wf6(surface, surfaceTexture, (byte) 0));
-        return false;
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // fz9
-    public final void a(int i, int i2) {
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+    @Override // yhc
+    public final boolean e(zhc zhcVar, zhc zhcVar2) {
+        return zhcVar.H == zhcVar2.H;
     }
 }

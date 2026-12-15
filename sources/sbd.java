@@ -1,51 +1,30 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-import java.util.WeakHashMap;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sbd implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tbd b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class sbd implements ds4 {
+    public final /* synthetic */ Context a;
 
-    public /* synthetic */ sbd(tbd tbdVar, byte b) {
-        this.a = b;
-        this.b = tbdVar;
+    public sbd(Context context) {
+        this.a = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        kbd a;
-        byte b = this.a;
-        tbd tbdVar = this.b;
-        switch (b) {
-            case 0:
-                if (tbdVar.w != 0) {
-                    tbdVar.i(false);
-                    break;
-                }
-                break;
-            default:
-                int i = tbdVar.H;
-                if (i != 0) {
-                    int i2 = i - 1;
-                    tbdVar.H = i2;
-                    if (i2 == 0) {
-                        if (tbdVar.I) {
-                            a = tbdVar.r;
-                        } else {
-                            View view = tbdVar.F;
-                            RectF rectF = iad.e;
-                            WeakHashMap weakHashMap = qpc.a;
-                            a = iad.a(jpc.a(view), view, view.getRootView());
-                        }
-                        tbdVar.k(a, false);
-                        break;
-                    }
-                }
-                break;
+    @Override // ds4
+    public final void a() {
+        x xVar = x.w;
+        synchronized (xVar.a) {
+            xVar.l = false;
         }
+        xVar.b.removeCallbacks(xVar.v);
+        xVar.b.postDelayed(xVar.v, 30000L);
+    }
+
+    @Override // ds4
+    public final void b() {
+        Utilities.e.b(new jh1(this.a, (byte) 29));
     }
 }

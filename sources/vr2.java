@@ -1,70 +1,72 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vr2 {
-    public final Object a;
-    public final cc1 b;
-    public final tv4 c;
-    public final Object d;
-    public final Throwable e;
+public final class vr2 extends n3 {
+    public final Object b;
+    public int c;
+    public final /* synthetic */ wr2 d;
 
-    public /* synthetic */ vr2(Object obj, cc1 cc1Var, tv4 tv4Var, CancellationException cancellationException, int i) {
-        this(obj, (i & 2) != 0 ? null : cc1Var, (i & 4) != 0 ? null : tv4Var, (Object) null, (i & 16) != 0 ? null : cancellationException);
+    public vr2(wr2 wr2Var, int i) {
+        super((byte) 0, false);
+        this.d = wr2Var;
+        Object obj = wr2.w;
+        this.b = wr2Var.g(i);
+        this.c = i;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v2, types: [java.lang.Throwable] */
-    public static vr2 a(vr2 vr2Var, cc1 cc1Var, CancellationException cancellationException, int i) {
-        Object obj = vr2Var.a;
-        if ((i & 2) != 0) {
-            cc1Var = vr2Var.b;
+    public final void a() {
+        int i = this.c;
+        Object obj = this.b;
+        wr2 wr2Var = this.d;
+        if (i == -1 || i >= wr2Var.size() || !w5f.a(obj, wr2Var.g(this.c))) {
+            Object obj2 = wr2.w;
+            this.c = wr2Var.f(obj);
         }
-        cc1 cc1Var2 = cc1Var;
-        tv4 tv4Var = vr2Var.c;
-        Object obj2 = vr2Var.d;
-        CancellationException cancellationException2 = cancellationException;
-        if ((i & 16) != 0) {
-            cancellationException2 = vr2Var.e;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        return this.b;
+    }
+
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        wr2 wr2Var = this.d;
+        Map d = wr2Var.d();
+        if (d != null) {
+            return d.get(this.b);
         }
-        return new vr2(obj, cc1Var2, tv4Var, obj2, cancellationException2);
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        a();
+        int i = this.c;
+        if (i == -1) {
+            return null;
         }
-        if (!(obj instanceof vr2)) {
-            return false;
+        return wr2Var.l(i);
+    }
+
+    @Override // n3, java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        wr2 wr2Var = this.d;
+        Map d = wr2Var.d();
+        Object obj2 = this.b;
+        if (d != null) {
+            return d.put(obj2, obj);
         }
-        vr2 vr2Var = (vr2) obj;
-        return fx5.a(this.a, vr2Var.a) && fx5.a(this.b, vr2Var.b) && fx5.a(this.c, vr2Var.c) && fx5.a(this.d, vr2Var.d) && fx5.a(this.e, vr2Var.e);
-    }
-
-    public final int hashCode() {
-        Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
-        cc1 cc1Var = this.b;
-        int hashCode2 = (hashCode + (cc1Var == null ? 0 : cc1Var.hashCode())) * 31;
-        tv4 tv4Var = this.c;
-        int hashCode3 = (hashCode2 + (tv4Var == null ? 0 : tv4Var.hashCode())) * 31;
-        Object obj2 = this.d;
-        int hashCode4 = (hashCode3 + (obj2 == null ? 0 : obj2.hashCode())) * 31;
-        Throwable th = this.e;
-        return hashCode4 + (th != null ? th.hashCode() : 0);
-    }
-
-    public final String toString() {
-        return "CompletedContinuation(result=" + this.a + ", cancelHandler=" + this.b + ", onCancellation=" + this.c + ", idempotentResume=" + this.d + ", cancelCause=" + this.e + ')';
-    }
-
-    public vr2(Object obj, cc1 cc1Var, tv4 tv4Var, Object obj2, Throwable th) {
-        this.a = obj;
-        this.b = cc1Var;
-        this.c = tv4Var;
-        this.d = obj2;
-        this.e = th;
+        a();
+        int i = this.c;
+        if (i == -1) {
+            wr2Var.put(obj2, obj);
+            return null;
+        }
+        Object l = wr2Var.l(i);
+        int i2 = this.c;
+        Object[] objArr = wr2Var.e;
+        Objects.requireNonNull(objArr);
+        objArr[i2] = obj;
+        return l;
     }
 }

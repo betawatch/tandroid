@@ -1,28 +1,36 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.view.View;
+import android.view.ViewPropertyAnimator;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class m7c extends x7c {
-    public final /* synthetic */ z7c q3;
+public final class m7c extends TextView {
+    public View a;
+    public ViewPropertyAnimator b;
+    public boolean c;
+    public vtb d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m7c(z7c z7cVar, Context context) {
-        super(z7cVar, context);
-        this.q3 = z7cVar;
+    public final void a() {
+        if (this.a == null) {
+            return;
+        }
+        View view = (View) getParent();
+        int i = 0;
+        int i2 = 0;
+        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
+            i2 += view2.getTop();
+            i += view2.getLeft();
+        }
+        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
+        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - bm.M(16.0f) : width : 0);
+        setTranslationY(i2 - getMeasuredHeight());
     }
 
-    @Override // ye9
-    public final boolean X0() {
-        ArrayList arrayList = this.q3.b;
-        return (getAdapter() == null || this.W1 || (arrayList == null || arrayList.size() != 1 || arrayList.get(0) == null || ((s7c) arrayList.get(0)).c == null || ((s7c) arrayList.get(0)).c.id != 1 ? getAdapter().b() > 1 : getAdapter().b() > 2)) ? false : true;
-    }
-
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // android.widget.TextView, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        this.q3.A0();
+        a();
     }
 }

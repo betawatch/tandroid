@@ -1,101 +1,186 @@
 // default package
 
-import android.app.Activity;
-import android.text.SpannableStringBuilder;
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.SystemClock;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oo1 implements xkc {
+public final /* synthetic */ class oo1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ gw1 b;
 
-    public /* synthetic */ oo1(Object obj, long j, long j2, byte b) {
+    public /* synthetic */ oo1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.d = obj;
-        this.b = j;
-        this.c = j2;
+        this.b = gw1Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:21:0x0086 A[LOOP:1: B:19:0x0082->B:21:0x0086, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
-    @Override // xkc
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(Object obj) {
-        ewb ewbVar;
-        SpannableStringBuilder spannableStringBuilder;
-        int size;
-        int i;
+    @Override // java.lang.Runnable
+    public final void run() {
+        c8 c8Var;
+        sm5 sm5Var;
         byte b = this.a;
-        Object obj2 = this.d;
+        byte b2 = 8;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                ((hw1) obj2).U9(this.b, this.c, (Long) obj);
+                gw1Var.getClass();
+                de deVar = new de(3, gw1Var.Ga, gw1Var.getParentActivity());
+                gw1Var.qc = deVar;
+                deVar.setOnShowListener(new an1(gw1Var, (byte) 1));
+                gw1Var.qc.setOnCancelListener(gw1Var.Oa);
+                gw1Var.qc.r(500L);
                 break;
             case 1:
-                yr1 yr1Var = (yr1) obj2;
-                Long l = (Long) obj;
-                hw1 hw1Var = yr1Var.b;
-                if (hw1Var.getParentActivity() != null) {
-                    Activity parentActivity = hw1Var.getParentActivity();
-                    String M0 = jh6.M0(2131745949, null);
-                    int i2 = ve2.p0(hw1Var.e) ? 2131745953 : 2131745954;
-                    long j = this.b;
-                    SpannableStringBuilder V2 = am.V2(jh6.a0(null, null, i2, fi3.s(j)));
-                    String H = l.longValue() > 0 ? jh6.H(',', "RemoveMessageFeeRefund", (int) l.longValue()) : null;
-                    String M02 = jh6.M0(2131751776, null);
-                    gp1 gp1Var = new gp1(yr1Var, j, this.c, l, (byte) 1);
-                    ewbVar = ((e) hw1Var).resourceProvider;
-                    ck.f0(parentActivity, M0, V2, H, M02, gp1Var, ewbVar, true);
+                gw1Var.w9();
+                break;
+            case 2:
+                gw1Var.y1.d(true);
+                break;
+            case 3:
+                gw1Var.Y4();
+                break;
+            case 4:
+                gw1Var.Y5 = null;
+                gw1Var.C6();
+                break;
+            case 5:
+                gw1Var.Y5 = null;
+                gw1Var.C6();
+                break;
+            case 6:
+                gw1Var.Oc(false);
+                break;
+            case 7:
+                gw1Var.a = (gw1Var.a + 1) % 3;
+                break;
+            case 8:
+                gw1Var.b = !gw1Var.b;
+                break;
+            case 9:
+                gw1Var.Gc(true);
+                gw1Var.zd(true);
+                m41.z(gw1Var, 4, 0, gw1Var.Ga).j();
+                break;
+            case 10:
+                gw1Var.ic = null;
+                break;
+            case 11:
+                ws1 ws1Var = gw1Var.a0;
+                if (ws1Var != null && gw1Var.Nd != null) {
+                    boolean T0 = ws1Var.T0();
+                    ws1 ws1Var2 = gw1Var.a0;
+                    if (!T0) {
+                        ws1Var2.F1(false, false, false);
+                        gw1Var.a0.g2();
+                        ((on0) gw1Var.Nd.b.b).a(true, true);
+                        break;
+                    } else {
+                        ws1Var2.M0(false);
+                        bm.H3(gw1Var.Nd.a);
+                        ((on0) gw1Var.Nd.b.b).a(false, true);
+                        break;
+                    }
+                }
+                break;
+            case 12:
+                gw1Var.Ga();
+                break;
+            case 13:
+                gw1Var.L5(true);
+                break;
+            case 14:
+                gw1Var.L5(true);
+                break;
+            case 15:
+                gw1Var.L5(false);
+                ot8 ot8Var = new ot8((e) gw1Var, 24, true);
+                ot8Var.n0 = false;
+                ot8Var.G0 = new rm1(gw1Var, b2);
+                ot8Var.show();
+                break;
+            case 16:
+                gw1Var.x6(false, true, 0.0f);
+                break;
+            case 17:
+                gw1Var.x6(false, true, 0.0f);
+                break;
+            case 18:
+                gw1Var.D0.N.clear();
+                pu1 pu1Var = gw1Var.D0;
+                pu1Var.M = false;
+                pu1Var.J(true);
+                gw1Var.rc(false);
+                break;
+            case 19:
+                gw1Var.x6(false, true, 0.0f);
+                break;
+            case 20:
+                gw1Var.K7();
+                gw1Var.M7();
+                gw1Var.C5();
+                gw1Var.E5();
+                break;
+            case 21:
+                gw1Var.ab = false;
+                gw1Var.dd();
+                break;
+            case 22:
+                c8[] c8VarArr = gw1Var.m9;
+                if (c8VarArr != null && c8VarArr.length > 0 && (c8Var = c8VarArr[0]) != null) {
+                    c8Var.requestFocus();
+                    gw1Var.m9[0].performAccessibilityAction(64, null);
+                    gw1Var.m9[0].sendAccessibilityEvent(8);
                     break;
                 }
                 break;
+            case 23:
+                gw1Var.L5(true);
+                zu2.u(null, 2131743528, m41.b0(gw1Var), R.raw.chats_infotip, 36);
+                break;
+            case 24:
+                gw1Var.D0.N.clear();
+                pu1 pu1Var2 = gw1Var.D0;
+                pu1Var2.M = false;
+                pu1Var2.J(true);
+                gw1Var.rc(false);
+                break;
+            case 25:
+                gw1Var.pd = 0;
+                gw1Var.qd = false;
+                gw1Var.A0.m1();
+                break;
+            case 26:
+                zs1 zs1Var = gw1Var.g3;
+                if ((zs1Var == null || zs1Var.getVisibility() != 0) && (sm5Var = gw1Var.L1) != null) {
+                    sm5Var.w();
+                    break;
+                }
+                break;
+            case 27:
+                gw1Var.v5();
+                break;
+            case 28:
+                gw1Var.hd(0, gw1Var.h6 != 0 && SystemClock.elapsedRealtime() >= gw1Var.h6 + 150);
+                break;
             default:
-                b2b b2bVar = (b2b) obj2;
-                ArrayList arrayList = (ArrayList) obj;
-                zm zmVar = b2bVar.F;
-                if (this.b == this.c) {
-                    b2bVar.e0 = arrayList;
-                    zmVar.animate().alpha(b2bVar.s ? 0.0f : b2bVar.e0 != null ? 1.0f : 0.25f).setInterpolator(r63.h).setDuration(420L).start();
-                    ArrayList arrayList2 = new ArrayList();
-                    for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                        if ((arrayList.get(i3) instanceof TL_stars.starGiftAttributeModel) && !(((TL_stars.StarGiftAttribute) arrayList.get(i3)).rarity instanceof TL_stars.TL_starGiftAttributeRarity)) {
-                            arrayList2.add((TL_stars.starGiftAttributeModel) arrayList.get(i3));
-                            if (arrayList2.size() >= 3) {
-                                spannableStringBuilder = new SpannableStringBuilder();
-                                size = arrayList2.size();
-                                i = 0;
-                                while (i < size) {
-                                    Object obj3 = arrayList2.get(i);
-                                    i++;
-                                    spannableStringBuilder.append((CharSequence) "x");
-                                    spannableStringBuilder.setSpan(new an(((TL_stars.starGiftAttributeModel) obj3).document, zmVar.getPaint().getFontMetricsInt()), spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                if (spannableStringBuilder.length() > 0) {
-                                    spannableStringBuilder.append((CharSequence) " ");
-                                }
-                                spannableStringBuilder.append((CharSequence) am.H2(jh6.M0(2131749695, null), false, am.M(1.0f), am.M(1.0f)));
-                                zmVar.setText(spannableStringBuilder);
-                                break;
-                            }
-                        }
+                gw1Var.d6 = null;
+                if (gw1Var.getParentActivity() != null) {
+                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, gw1Var.Ga, gw1Var.getParentActivity());
+                    boolean T = bf2.T(gw1Var.e);
+                    de deVar2 = alertDialog$Builder.a;
+                    if (!T || gw1Var.e.megagroup) {
+                        deVar2.U = fi6.M0(2131748804, null);
+                        deVar2.S = fi6.M0(2131748803, null);
+                    } else {
+                        deVar2.U = fi6.M0(2131748806, null);
+                        deVar2.S = fi6.M0(2131748805, null);
                     }
-                    spannableStringBuilder = new SpannableStringBuilder();
-                    size = arrayList2.size();
-                    i = 0;
-                    while (i < size) {
-                    }
-                    if (spannableStringBuilder.length() > 0) {
-                    }
-                    spannableStringBuilder.append((CharSequence) am.H2(jh6.M0(2131749695, null), false, am.M(1.0f), am.M(1.0f)));
-                    zmVar.setText(spannableStringBuilder);
+                    alertDialog$Builder.j(fi6.M0(2131748802, null), new om1(gw1Var, (byte) 5));
+                    alertDialog$Builder.g(fi6.M0(2131752564, null), new om1(gw1Var, (byte) 6));
+                    gw1Var.showDialog(deVar2);
+                    break;
                 }
                 break;
         }

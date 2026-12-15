@@ -1,110 +1,98 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import android.content.Context;
+import android.graphics.Rect;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class fo6 {
-    public final byte a;
-    public final fj4 b;
-    public final hm7 c;
-    public int d;
-    public int e;
-    public int f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class fo6 extends AnimatedPhoneNumberEditText {
+    public final /* synthetic */ byte d2;
+    public final /* synthetic */ ho6 e2;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fo6(int i) {
-        this.a = i;
-        if (i <= 0) {
-            ih6.i("maxSize <= 0");
-            throw null;
-        }
-        this.b = new fj4((byte) 15);
-        this.c = new hm7((byte) 21);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ fo6(ho6 ho6Var, Context context, byte b) {
+        super(context);
+        this.d2 = b;
+        this.e2 = ho6Var;
     }
 
-    public final Object a(Object obj) {
-        synchronized (this.c) {
-            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
-            if (obj2 != null) {
-                this.e++;
-                return obj2;
-            }
-            this.f++;
-            return null;
-        }
-    }
-
-    public final Object b(Object obj, Object obj2) {
-        Object put;
-        synchronized (this.c) {
-            this.d++;
-            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
-            if (put != null) {
-                this.d--;
-            }
-        }
-        c(this.a);
-        return put;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
-    
-        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(int i) {
-        while (true) {
-            synchronized (this.c) {
-                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final void onFocusChanged(boolean z, int i, Rect rect) {
+        byte b = this.d2;
+        float f = 1.0f;
+        ho6 ho6Var = this.e2;
+        switch (b) {
+            case 0:
+                super.onFocusChanged(z, i, rect);
+                t28 t28Var = ho6Var.f;
+                if (!z && !ho6Var.b.isFocused()) {
+                    f = 0.0f;
+                }
+                t28Var.b(f, f, true);
+                if (z) {
+                    ho6Var.h0.c.setEditText(this);
                     break;
                 }
-                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
-                    break;
+                break;
+            default:
+                super.onFocusChanged(z, i, rect);
+                io6 io6Var = ho6Var.h0;
+                t28 t28Var2 = ho6Var.f;
+                if (!z && !ho6Var.a.isFocused()) {
+                    f = 0.0f;
                 }
-                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
-                entrySet.getClass();
-                Object obj = null;
-                if (entrySet instanceof List) {
-                    List list = (List) entrySet;
-                    if (!list.isEmpty()) {
-                        obj = list.get(0);
+                t28Var2.b(f, f, true);
+                if (!z) {
+                    if (ho6Var.F == 2) {
+                        ho6Var.setCountryButtonText(null);
+                        break;
                     }
                 } else {
-                    Iterator it = entrySet.iterator();
-                    if (it.hasNext()) {
-                        obj = it.next();
+                    io6Var.c.setEditText(this);
+                    io6Var.c.setDispatchBackWhenEmpty(true);
+                    if (ho6Var.F == 2) {
+                        ho6Var.setCountryButtonText(fi6.M0(2131742316, null));
+                        break;
                     }
                 }
-                Map.Entry entry = (Map.Entry) obj;
-                if (entry == null) {
-                    return;
-                }
-                Object key = entry.getKey();
-                Object value = entry.getValue();
-                fj4 fj4Var = this.b;
-                key.getClass();
-                ((LinkedHashMap) fj4Var.b).remove(key);
-                int i2 = this.d;
-                value.getClass();
-                this.d = i2 - 1;
-            }
+                break;
         }
     }
 
-    public final String toString() {
-        String str;
-        synchronized (this.c) {
-            int i = this.e;
-            int i2 = this.f + i;
-            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
+    @Override // android.widget.TextView, android.view.View, android.view.KeyEvent.Callback
+    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
+        switch (this.d2) {
+            case 1:
+                ho6 ho6Var = this.e2;
+                fo6 fo6Var = ho6Var.a;
+                if (i == 67 && ho6Var.b.length() == 0) {
+                    fo6Var.requestFocus();
+                    fo6Var.setSelection(fo6Var.length());
+                    fo6Var.dispatchKeyEvent(keyEvent);
+                }
+                return super.onKeyDown(i, keyEvent);
+            default:
+                return super.onKeyDown(i, keyEvent);
         }
-        return str;
+    }
+
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.d2) {
+            case 1:
+                if (motionEvent.getAction() == 0) {
+                    io6 io6Var = this.e2.h0;
+                    short s = io6.C0;
+                    if (!io6Var.O1(this)) {
+                        clearFocus();
+                        requestFocus();
+                    }
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
     }
 }

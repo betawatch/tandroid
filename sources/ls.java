@@ -1,62 +1,17 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import android.util.DisplayMetrics;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class ls extends ImageView {
-    public Drawable a;
-    private Path b;
-    public int c;
-    public int d;
-
-    public ls(Context context) {
-        super(context);
-        this.b = new Path();
-        this.c = am.M(5.0f);
-        this.d = am.M(42.0f);
+public final class ls extends mb6 {
+    @Override // mb6
+    public final int i(int i, int i2, int i3, int i4, int i5) {
+        return bm.M(16.0f) + (i3 - i);
     }
 
-    @Override // android.view.View
-    public void draw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.b);
-        canvas.scale((this.d / getWidth()) + 1.0f, (this.d / getHeight()) + 1.0f, getWidth() / 2.0f, getHeight() / 2.0f);
-        super.draw(canvas);
-        canvas.restore();
-        Drawable drawable = this.a;
-        if (drawable != null) {
-            int i = this.c;
-            drawable.setBounds(-i, -i, getWidth() + this.c, getHeight() + this.c);
-            this.a.draw(canvas);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        this.b.rewind();
-        this.b.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min((getWidth() - getPaddingLeft()) - getPaddingRight(), (getHeight() - getPaddingTop()) - getPaddingBottom()) / 2.0f, Path.Direction.CW);
-    }
-
-    public void setBackgroundOuterPadding(int i) {
-        this.d = i;
-    }
-
-    public void setForeground(int i) {
-        this.a = getContext().getDrawable(i);
-        invalidate();
-    }
-
-    public void setOuterPadding(int i) {
-        this.c = i;
-    }
-
-    public void setPadding(int i) {
-        setPadding(i, i, i, i);
+    @Override // mb6
+    public final float l(DisplayMetrics displayMetrics) {
+        return super.l(displayMetrics) * 3.0f;
     }
 }

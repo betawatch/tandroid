@@ -1,95 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.regex.Pattern;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import java.nio.ByteBuffer;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class pg3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vg3 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class pg3 {
+    public static final vk9 a = new vk9("CLOSED", (byte) 1);
 
-    public /* synthetic */ pg3(vg3 vg3Var, byte b) {
-        this.a = b;
-        this.b = vg3Var;
+    public static void a(qd qdVar, qd qdVar2) {
+        boolean i0;
+        int[] iArr = {0};
+        do {
+            i0 = qdVar.i0(iArr[0]);
+            iArr[0] = iArr[0] + 1;
+            int o0 = qdVar.o0(iArr, 2);
+            if (o0 == 0) {
+                int i = ((iArr[0] + 7) & (-8)) / 8;
+                int e0 = (qdVar.e0(i) & 255) + ((qdVar.e0(i + 1) & 255) << 8);
+                int i2 = i + 4;
+                qdVar2.getClass();
+                byte[] array = ((ByteBuffer) qdVar.c).array();
+                int capacity = ((ByteBuffer) qdVar2.c).capacity();
+                int i3 = qdVar2.b + e0;
+                if (capacity < i3) {
+                    qdVar2.b0(i3 + 1024);
+                }
+                ((ByteBuffer) qdVar2.c).put(array, i2, e0);
+                qdVar2.b += e0;
+                iArr[0] = (i2 + e0) << 3;
+            } else if (o0 == 1) {
+                c(qdVar, iArr, qdVar2, wn4.e, rn4.e);
+            } else {
+                if (o0 != 2) {
+                    throw new e50(String.format("[%s] Bad compression type '11' at the bit index '%d'.", pg3.class.getSimpleName(), Integer.valueOf(iArr[0])));
+                }
+                ir[] irVarArr = new ir[2];
+                qg3.d(qdVar, iArr, irVarArr);
+                c(qdVar, iArr, qdVar2, irVarArr[0], irVarArr[1]);
+            }
+            if (qdVar.b <= iArr[0] / 8) {
+                i0 = true;
+            }
+        } while (!i0);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        Context context;
-        boolean z;
-        CharSequence charSequence;
-        byte b = this.a;
-        vg3 vg3Var = this.b;
-        boolean z2 = false;
-        switch (b) {
-            case 0:
-                vg3Var.Y0(false);
-                break;
-            default:
-                Context context2 = vg3Var.getContext();
-                ewb ewbVar = vg3Var.H0;
-                int i = vg3Var.a;
-                long j = vg3Var.h2;
-                ArrayList<Long> arrayList = vg3Var.i2.joined_chat_ids;
-                qg3 qg3Var = new qg3(vg3Var, (byte) 5);
-                Pattern pattern = ck.a;
-                LinearLayout j2 = gp9.j(context2, 1);
-                ce[] ceVarArr = new ce[1];
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ewbVar, context2);
-                String M0 = jh6.M0(2131751918, null);
-                ce ceVar = alertDialog$Builder.a;
-                ceVar.S = M0;
-                ceVar.U = am.V2(jh6.G(arrayList.size(), "CommunityBanWillRemoveFromChats", fi3.r(i, j)));
-                alertDialog$Builder.j(jh6.M0(2131747489, null), null);
-                alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-                alertDialog$Builder.n(j2);
-                int size = arrayList.size();
-                int i2 = 0;
-                while (i2 < size) {
-                    Long l = arrayList.get(i2);
-                    i2++;
-                    Long l2 = l;
-                    ce ceVar2 = ceVar;
-                    long longValue = l2.longValue();
-                    TLRPC.Chat M02 = li7.s1(i).M0(l2);
-                    TLRPC.ChatFull N0 = li7.s1(i).N0(longValue);
-                    if (M02 == null) {
-                        ceVar = ceVar2;
-                    } else {
-                        m91 m91Var = new m91(ewbVar, context2, z2);
-                        int i3 = size;
-                        ((TextView) m91Var.c).setText(fi3.l(M02));
-                        TextView textView = (TextView) m91Var.d;
-                        if (N0 != null) {
-                            context = context2;
-                            z = false;
-                            charSequence = jh6.G(N0.participants_count, "Members", new Object[0]);
-                        } else {
-                            context = context2;
-                            z = false;
-                            charSequence = null;
+    public static final Object b(c8a c8aVar, long j, ew4 ew4Var) {
+        while (true) {
+            c8a c8aVar2 = c8aVar;
+            while (true) {
+                if (c8aVar2.d >= j && !c8aVar2.d()) {
+                    return c8aVar2;
+                }
+                Object objectVolatile = cy.a.getObjectVolatile(c8aVar2, du2.a);
+                vk9 vk9Var = a;
+                if (objectVolatile == vk9Var) {
+                    return vk9Var;
+                }
+                c8aVar = (c8a) ((du2) objectVolatile);
+                if (c8aVar == null) {
+                    c8a c8aVar3 = (c8a) ew4Var.invoke(Long.valueOf(c8aVar2.d + 1), c8aVar2);
+                    while (true) {
+                        Unsafe unsafe = cy.a;
+                        long j2 = du2.a;
+                        if (unsafe.compareAndSwapObject(c8aVar2, j2, (Object) null, c8aVar3)) {
+                            if (c8aVar2.d()) {
+                                c8aVar2.e();
+                            }
+                            c8aVar2 = c8aVar3;
+                        } else if (unsafe.getObjectVolatile(c8aVar2, j2) != null) {
+                            break;
                         }
-                        textView.setText(charSequence);
-                        ((lf0) m91Var.b).g(M02, new zc0(M02));
-                        m91Var.setBackground(jwb.M0(z));
-                        m91Var.setOnClickListener(new wg(ceVarArr, qg3Var, longValue, (byte) 1));
-                        j2.addView(m91Var, b1f.o(-1, -2));
-                        ceVar = ceVar2;
-                        z2 = z;
-                        context2 = context;
-                        size = i3;
                     }
                 }
-                ce ceVar3 = ceVar;
-                ceVarArr[z2 ? 1 : 0] = ceVar3;
-                ceVar3.show();
-                break;
+            }
+        }
+    }
+
+    public static void c(qd qdVar, int[] iArr, qd qdVar2, ir irVar, ir irVar2) {
+        while (true) {
+            int p = irVar.p(qdVar, iArr);
+            if (p == 256) {
+                return;
+            }
+            if (p < 0 || p > 255) {
+                int e = qg3.e(qdVar, iArr, p);
+                int c = qg3.c(qdVar, iArr, irVar2);
+                int i = qdVar2.b;
+                byte[] bArr = new byte[e];
+                int i2 = i - c;
+                int i3 = 0;
+                int i4 = i2;
+                while (i3 < e) {
+                    if (i <= i4) {
+                        i4 = i2;
+                    }
+                    bArr[i3] = qdVar2.e0(i4);
+                    i3++;
+                    i4++;
+                }
+                qdVar2.n0(bArr);
+            } else {
+                qdVar2.m0(p);
+            }
         }
     }
 }

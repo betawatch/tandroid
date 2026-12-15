@@ -1,35 +1,37 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class p5f extends bkd {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public enum p5f implements gzd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(7),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(8),
+    b(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF69(5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF78(6),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF91(9);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p5f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    p5f(int i) {
+        this.a = i;
     }
 
-    @Override // bkd
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                break;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                break;
-            default:
-                taskCompletionSource.setResult(bundle);
-                break;
-        }
+    @Override // gzd
+    public final int zza() {
+        return this.a;
     }
 }

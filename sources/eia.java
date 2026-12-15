@@ -1,38 +1,26 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.SessionsActivity;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eia implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ SessionsActivity b;
+public final class eia implements View.OnClickListener {
+    public final /* synthetic */ j02 a;
+    public final /* synthetic */ TLRPC.TL_authorization b;
+    public final /* synthetic */ hia c;
 
-    public /* synthetic */ eia(SessionsActivity sessionsActivity, byte b) {
-        this.a = b;
-        this.b = sessionsActivity;
+    public eia(hia hiaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
+        this.c = hiaVar;
+        this.a = j02Var;
+        this.b = tL_authorization;
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        SessionsActivity sessionsActivity = this.b;
-        switch (b) {
-            case 0:
-                TL_account.connectedBots connectedbots = (TL_account.connectedBots) obj;
-                if (connectedbots != null) {
-                    sessionsActivity.f = connectedbots.connected_bots;
-                    if (sessionsActivity.a != null) {
-                        sessionsActivity.s0();
-                        sessionsActivity.a.f();
-                        break;
-                    }
-                }
-                break;
-            default:
-                sessionsActivity.o0((Boolean) obj);
-                break;
-        }
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        ((Switch) this.a.f).c(!r3.h, true);
+        this.b.encrypted_requests_disabled = !r3.h;
+        this.c.z0();
     }
 }

@@ -1,20 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class m65 extends rs8 {
-    public final /* synthetic */ byte r;
+import com.google.android.gms.location.LocationRequest;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m65(int i, int i2, int i3, int i4, ewb ewbVar, byte b) {
-        super(i, i2, i3, i4, ewbVar);
-        this.r = b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class m65 implements xp5 {
+    public LocationRequest a;
+
+    public final void a() {
+        this.a.c = 1000L;
     }
 
-    @Override // rs8
-    public final int c(int i) {
-        switch (this.r) {
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
-        return jwb.E0(i);
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
+    }
+
+    public final void c() {
+        this.a.a = 100;
     }
 }

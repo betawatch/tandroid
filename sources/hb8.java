@@ -1,62 +1,75 @@
 // default package
 
+import android.app.Activity;
 import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class hb8 extends e9a {
-    public final /* synthetic */ kb8 f2;
-    public final /* synthetic */ u8a[] g2;
-    public final /* synthetic */ lb8 h2;
+public final class hb8 extends WebView {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hb8(lb8 lb8Var, e eVar, Context context, Integer num, int i, ewb ewbVar, int i2, int i3, kb8 kb8Var, u8a[] u8aVarArr) {
-        super(eVar, context, true, num, i, true, ewbVar, i2, i3);
-        this.h2 = lb8Var;
-        this.f2 = kb8Var;
-        this.g2 = u8aVarArr;
+    public hb8(p pVar, Context context) {
+        super(context);
+        this.b = pVar;
     }
 
-    @Override // e9a
-    public final float getScrimDrawableTranslationY() {
-        return 0.0f;
+    @Override // android.webkit.WebView, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 1:
+                bm.u((Activity) this.b, true);
+                super.onAttachedToWindow();
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
     }
 
-    @Override // e9a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        lb8 lb8Var = this.h2;
-        if (tL_starGiftUnique != null) {
-            if (lb8Var.n0) {
-                lb8Var.s = null;
-                lb8Var.r = li7.p0(tL_starGiftUnique);
-            } else {
-                TLRPC.PeerColor peerColor = tL_starGiftUnique.peer_color;
-                if (!(peerColor instanceof TLRPC.TL_peerColorCollectible)) {
-                    return;
-                }
-                lb8Var.s = (TLRPC.TL_peerColorCollectible) peerColor;
-                lb8Var.r = null;
-            }
-            lb8Var.J = null;
-            lb8Var.h = -1;
-        } else {
-            lb8Var.n = l == null ? 0L : l.longValue();
-            lb8Var.r = null;
-            lb8Var.s = null;
-            lb8Var.J = null;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 1:
+                bm.u((Activity) this.b, false);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
         }
-        this.f2.b(true);
-        lb8Var.j(true);
-        lb8Var.i();
-        lb8Var.f(true);
-        u8a u8aVar = this.g2[0];
-        if (u8aVar != null) {
-            lb8Var.p0 = null;
-            u8aVar.dismiss();
+    }
+
+    @Override // android.webkit.WebView, android.widget.AbsoluteLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
+    }
+
+    @Override // android.webkit.WebView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ((ViewGroup) ((p) this.b).fragmentView).requestDisallowInterceptTouchEvent(true);
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hb8(Activity activity, Activity activity2) {
+        super(activity);
+        this.b = activity2;
     }
 }

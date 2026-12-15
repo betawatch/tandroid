@@ -1,51 +1,36 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.text.style.ReplacementSpan;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class j03 {
+    public static final j03 a;
+    public static final j03 b;
+    public static final j03 c;
+    public static final j03 d;
+    public static final j03 e;
+    public static final /* synthetic */ j03[] f;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class j03 extends ReplacementSpan {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ j03(byte b) {
-        this.a = b;
+    static {
+        j03 j03Var = new j03("CPU_ACQUIRED", 0);
+        a = j03Var;
+        j03 j03Var2 = new j03("BLOCKING", 1);
+        b = j03Var2;
+        j03 j03Var3 = new j03("PARKING", 2);
+        c = j03Var3;
+        j03 j03Var4 = new j03("DORMANT", 3);
+        d = j03Var4;
+        j03 j03Var5 = new j03("TERMINATED", 4);
+        e = j03Var5;
+        f = new j03[]{j03Var, j03Var2, j03Var3, j03Var4, j03Var5};
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        byte b = this.a;
+    public static j03 valueOf(String str) {
+        return (j03) Enum.valueOf(j03.class, str);
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                return am.M(16.0f);
-            case 1:
-                return (int) paint.measureText(charSequence, i, i2);
-            case 2:
-                return am.M(12.0f);
-            case 3:
-                return am.M(12.0f);
-            default:
-                return am.M(16.0f);
-        }
-    }
-
-    private final void a(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void b(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void c(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void d(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-    }
-
-    private final void e(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+    public static j03[] values() {
+        return (j03[]) f.clone();
     }
 }

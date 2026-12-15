@@ -1,12 +1,7 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class bs5 extends hr {
-    @Override // hr
-    public final int t(Object obj) {
-        return us5.a0((BitmapDrawable) obj);
-    }
+public interface bs5 {
+    boolean b(int i, int i2, int i3, int i4, int i5);
 }

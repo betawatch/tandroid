@@ -1,61 +1,40 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d6b implements View.OnClickListener {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ qkc c;
-    public final /* synthetic */ l61 d;
-    public final /* synthetic */ EditTextBoldCursor e;
-    public final /* synthetic */ vy0[] f;
+public final /* synthetic */ class d6b implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a7b b;
 
-    public /* synthetic */ d6b(boolean[] zArr, qkc qkcVar, l61 l61Var, EditTextBoldCursor editTextBoldCursor, vy0[] vy0VarArr) {
-        this.b = zArr;
-        this.c = qkcVar;
-        this.d = l61Var;
-        this.e = editTextBoldCursor;
-        this.f = vy0VarArr;
+    public /* synthetic */ d6b(a7b a7bVar, byte b) {
+        this.a = b;
+        this.b = a7bVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        vy0[] vy0VarArr = this.f;
-        EditTextBoldCursor editTextBoldCursor = this.e;
-        l61 l61Var = this.d;
-        qkc qkcVar = this.c;
-        boolean[] zArr = this.b;
+        a7b a7bVar = this.b;
         switch (b) {
             case 0:
-                if (!zArr[0]) {
-                    String obj = editTextBoldCursor.getText().toString();
-                    zArr[0] = true;
-                    l61Var.setLoading(true);
-                    qkcVar.a(Long.valueOf(TextUtils.isEmpty(obj) ? 0L : Long.parseLong(obj)), new f6b(editTextBoldCursor, vy0VarArr, (byte) 2));
-                    break;
-                }
+                bm.f3(new g5b(a7bVar, tLObject, (byte) 1));
+                break;
+            case 1:
+                bm.f3(new g5b(a7bVar, tLObject, (byte) 2));
+                break;
+            case 2:
+                bm.f3(new g5b(a7bVar, tLObject, (byte) 3));
+                break;
+            case 3:
+                bm.f3(new g5b(a7bVar, tLObject, (byte) 4));
                 break;
             default:
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    l61Var.setLoading(true);
-                    qkcVar.a(0L, new j0b(zArr, editTextBoldCursor, vy0VarArr, (byte) 10));
-                    break;
-                }
+                bm.f3(new g5b(a7bVar, tLObject, (byte) 0));
                 break;
         }
-    }
-
-    public /* synthetic */ d6b(boolean[] zArr, qkc qkcVar, EditTextBoldCursor editTextBoldCursor, l61 l61Var, vy0[] vy0VarArr) {
-        this.b = zArr;
-        this.c = qkcVar;
-        this.e = editTextBoldCursor;
-        this.d = l61Var;
-        this.f = vy0VarArr;
     }
 }

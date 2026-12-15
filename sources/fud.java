@@ -1,21 +1,7 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class fud {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        fud.class.getClassLoader();
-    }
-
-    public static Parcelable a(Parcel parcel, Parcelable.Creator creator) {
-        if (parcel.readInt() == 0) {
-            return null;
-        }
-        return (Parcelable) creator.createFromParcel(parcel);
-    }
+    public static final vb4[] a = {new vb4("app_client", 4), new vb4("carrier_auth", 1), new vb4("wear3_oem_companion", 1), new vb4("wear_consent", 2), new vb4("wear_consent_recordoptin", 1), new vb4("wear_consent_supervised", 1), new vb4("wear_fast_pair_account_key_sync", 1), new vb4("wear_get_related_configs", 1), new vb4("wear_get_node_id", 1), new vb4("wear_retry_connection", 1), new vb4("wear_set_cloud_sync_setting_by_node", 1), new vb4("wear_update_config", 1), new vb4("wear_update_connection_retry_strategy", 1), new vb4("wearable_services", 1)};
 }

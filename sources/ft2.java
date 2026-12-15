@@ -1,15 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ft2 {
-    public final bi0 a;
-    public final dt2 b;
-    public final et2 c;
+import com.google.firebase.components.ComponentRegistrar;
+import java.util.List;
 
-    public ft2(bi0 bi0Var, dt2 dt2Var, et2 et2Var) {
-        this.a = bi0Var;
-        this.b = dt2Var;
-        this.c = et2Var;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface ft2 {
+    public static final p32 q = new p32((byte) 29);
+
+    List e(ComponentRegistrar componentRegistrar);
 }

@@ -1,68 +1,34 @@
 // default package
 
-import java.util.AbstractMap;
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
+import android.content.Context;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class pq6 extends AbstractMap {
-    public final Map a;
-    public final oq6 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pq6 extends qna {
+    public final /* synthetic */ qq6 Q2;
 
-    public pq6(Map map, oq6 oq6Var) {
-        map.getClass();
-        this.a = map;
-        this.b = oq6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pq6(qq6 qq6Var, Context context, String str, String str2, rxb rxbVar) {
+        super(context, null, str, false, str2, false, rxbVar);
+        this.Q2 = qq6Var;
     }
 
-    @Override // java.util.AbstractMap, java.util.Map
-    public final void clear() {
-        this.a.clear();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final boolean containsKey(Object obj) {
-        return this.a.containsKey(obj);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set entrySet() {
-        return new c3(this, (byte) 1);
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object get(Object obj) {
-        Map map = this.a;
-        Object obj2 = map.get(obj);
-        if (obj2 != null || map.containsKey(obj)) {
-            return this.b.c(obj, obj2);
+    @Override // qna
+    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        String a0;
+        tq6 tq6Var = this.Q2.L;
+        if (z) {
+            if (ro6Var == null || ro6Var.m() != 1) {
+                a0 = fi6.a0(null, null, 2131748908, fi6.G(i, "Chats", new Object[0]));
+            } else {
+                long j = ((TLRPC.Dialog) ro6Var.n(0)).id;
+                a0 = (j == 0 || j == tq6Var.getUserConfig().e()) ? fi6.M0(2131748906, null) : fi6.a0(null, null, 2131748905, tq6Var.getMessagesController().A1(j, true));
+            }
+            e41 Q = m41.b0(tq6Var).Q(R.raw.forward, 36, bm.V2(a0));
+            Q.s = false;
+            Q.k(true);
         }
-        return null;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Set keySet() {
-        return this.a.keySet();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Object remove(Object obj) {
-        Map map = this.a;
-        if (map.containsKey(obj)) {
-            return this.b.c(obj, map.remove(obj));
-        }
-        return null;
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final int size() {
-        return this.a.size();
-    }
-
-    @Override // java.util.AbstractMap, java.util.Map
-    public final Collection values() {
-        return new q3((AbstractMap) this, (byte) 3);
     }
 }

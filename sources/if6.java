@@ -1,71 +1,23 @@
 // default package
 
-import android.graphics.Typeface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class if6 {
-    public int a;
-    public long b;
-    public int c;
-    public long d;
-    public int e;
-    public ArrayList f;
+    public final xd5 a;
+    public boolean c;
+    public volatile boolean d;
+    public Thread e;
+    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
+    public long f = 1;
 
-    public final float a() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = currentTime;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            hf6 hf6Var = (hf6) obj;
-            if (hf6Var.g > 0) {
-                i = Math.min(i, hf6Var.d);
-                i2 = Math.max(i2, ql5.b(this.a, (int) hf6Var.g, 0) + hf6Var.d);
-            }
-        }
-        Typeface typeface = am.a;
-        return (currentTime - i2) / (i - i2);
+    public if6(xd5 xd5Var) {
+        this.a = xd5Var;
     }
 
-    public final int b() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            hf6 hf6Var = (hf6) obj;
-            long j = hf6Var.g;
-            if (j > 0 && currentTime - hf6Var.d <= ql5.b(this.a, (int) j, 0)) {
-                i += (int) hf6Var.g;
-            }
-        }
-        this.d = Math.max(this.d, i);
-        return i;
-    }
-
-    public final void c() {
-        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
-        ArrayList arrayList = this.f;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            hf6 hf6Var = (hf6) obj;
-            if (hf6Var.g > 0) {
-                currentTime = Math.min(currentTime, hf6Var.d);
-            }
-        }
-        this.c = currentTime;
+    public static boolean a() {
+        return DictationAsr.O() && ij7.e1().getBoolean("asr_live_captions", false);
     }
 }

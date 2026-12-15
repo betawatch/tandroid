@@ -1,49 +1,66 @@
 // default package
 
-import j$.util.Objects;
+import android.os.DeadObjectException;
+import android.os.RemoteException;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vhd extends thd {
-    public static final vhd w = new vhd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+public final class vhd extends eid {
+    public final th0 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vhd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public vhd(int i, th0 th0Var) {
+        super(i);
+        this.b = th0Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ycf.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
+    @Override // eid
+    public final void a(Status status) {
+        try {
+            this.b.o(status);
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
-    @Override // thd, zcd
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
+    @Override // eid
+    public final void b(RuntimeException runtimeException) {
+        String simpleName = runtimeException.getClass().getSimpleName();
+        String localizedMessage = runtimeException.getLocalizedMessage();
+        try {
+            this.b.o(new Status(10, a37.o(simpleName, ": ", localizedMessage, new StringBuilder(simpleName.length() + 2 + String.valueOf(localizedMessage).length())), null, null));
+        } catch (IllegalStateException e) {
+            Log.w("ApiCallRunner", "Exception reporting failure", e);
+        }
     }
 
-    @Override // zcd
-    public final int m() {
-        return this.s ? 1 : 0;
+    @Override // eid
+    public final void c(bza bzaVar, boolean z) {
+        Boolean valueOf = Boolean.valueOf(z);
+        Map map = (Map) bzaVar.b;
+        th0 th0Var = this.b;
+        map.put(th0Var, valueOf);
+        th0Var.b(new vid(bzaVar, th0Var));
     }
 
-    @Override // zcd
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s ? 1 : 0;
+    @Override // eid
+    public final void d(bhd bhdVar) {
+        try {
+            th0 th0Var = this.b;
+            try {
+                try {
+                    th0Var.n(bhdVar.b);
+                } catch (DeadObjectException e) {
+                    th0Var.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    throw e;
+                }
+            } catch (RemoteException e2) {
+                th0Var.o(new Status(8, e2.getLocalizedMessage(), null, null));
+            }
+        } catch (RuntimeException e3) {
+            b(e3);
+        }
     }
 }

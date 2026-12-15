@@ -1,304 +1,176 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.util.SparseBooleanArray;
+import android.view.KeyEvent;
+import android.view.View;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ea7 {
-    public final Boolean a;
-    public final byte b;
-    public final long c;
-    public final ArrayList e;
-    public final SparseBooleanArray g;
-    public final boolean i;
-    public final boolean j;
-    public final /* synthetic */ ga7 k;
-    public final LongSparseArray d = new LongSparseArray();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList h = new ArrayList();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ea7 extends zb5 {
+    public final /* synthetic */ byte S;
+    public final /* synthetic */ KeyEvent.Callback T;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0147  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0155  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ea7(ga7 ga7Var, Boolean bool, int i, ArrayList arrayList, long j, SparseBooleanArray sparseBooleanArray) {
-        LongSparseArray longSparseArray;
-        int i2;
-        long j2;
-        TLRPC.MessageFwdHeader messageFwdHeader;
-        ca7 ca7Var;
-        this.k = ga7Var;
-        this.g = new SparseBooleanArray();
-        this.a = bool;
-        this.b = i;
-        this.c = j;
-        this.e = arrayList;
-        if (sparseBooleanArray != null) {
-            this.g = sparseBooleanArray;
-        }
-        int i3 = 0;
-        while (i3 < arrayList.size()) {
-            ca7 ca7Var2 = (ca7) arrayList.get(i3);
-            if (i == 0 && sparseBooleanArray == null) {
-                this.g.put(ca7Var2.f1(), true);
-            }
-            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            if (i != 1) {
-                tL_message.date = ConnectionsManager.getInstance(ca7Var2.K1).getCurrentTime();
-            } else {
-                tL_message.date = ca7Var2.k.date;
-            }
-            TLRPC.Message message = ca7Var2.k;
-            int i4 = ca7Var2.K1;
-            tL_message.id = message.id;
-            int i5 = i3;
-            tL_message.grouped_id = message.grouped_id;
-            tL_message.peer_id = message.peer_id;
-            tL_message.from_id = message.from_id;
-            tL_message.message = message.message;
-            tL_message.rich_message = message.rich_message;
-            tL_message.media = message.media;
-            tL_message.action = message.action;
-            tL_message.edit_date = 0;
-            ArrayList<TLRPC.MessageEntity> arrayList2 = message.entities;
-            if (arrayList2 != null) {
-                tL_message.entities.addAll(arrayList2);
-            }
-            boolean booleanValue = bool == null ? ca7Var2.k.out : bool.booleanValue();
-            tL_message.out = booleanValue;
-            if (booleanValue) {
-                TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-                tL_message.from_id = tL_peerUser;
-                tL_peerUser.user_id = djc.h(i4).e();
-            }
-            tL_message.unread = false;
-            TLRPC.Message message2 = ca7Var2.k;
-            tL_message.via_bot_id = message2.via_bot_id;
-            tL_message.reply_markup = message2.reply_markup;
-            tL_message.post = message2.post;
-            tL_message.legacy = message2.legacy;
-            tL_message.restriction_reason = message2.restriction_reason;
-            TLRPC.Message message3 = message2.replyMessage;
-            tL_message.replyMessage = message3;
-            if (message3 == null && (ca7Var = ca7Var2.C) != null) {
-                tL_message.replyMessage = ca7Var.k;
-            }
-            tL_message.reply_to = message2.reply_to;
-            tL_message.invert_media = message2.invert_media;
-            if (i == 0) {
-                long e = djc.h(i4).e();
-                j2 = 0;
-                if (ga7Var.i) {
-                    i2 = i4;
-                } else {
-                    TLRPC.Message message4 = ca7Var2.k;
-                    messageFwdHeader = message4.fwd_from;
-                    if (messageFwdHeader != null) {
-                        if (ca7Var2.U2()) {
-                            ga7Var.m = true;
-                        } else {
-                            ga7Var.h = true;
-                        }
-                        i2 = i4;
-                    } else {
-                        i2 = i4;
-                        long j3 = message4.from_id.user_id;
-                        if (j3 == 0 || message4.dialog_id != e || j3 != e) {
-                            messageFwdHeader = new TLRPC.TL_messageFwdHeader();
-                            messageFwdHeader.from_id = ca7Var2.k.from_id;
-                            if (ca7Var2.U2()) {
-                                ga7Var.m = true;
-                            } else {
-                                ga7Var.h = true;
-                            }
-                        }
-                    }
-                    if (messageFwdHeader != null) {
-                        tL_message.fwd_from = messageFwdHeader;
-                        tL_message.flags |= 4;
-                    }
-                    if (ca7Var2.b5()) {
-                        tL_message.id = ca7Var2.Q0();
-                        TLRPC.MessageFwdHeader messageFwdHeader2 = tL_message.fwd_from;
-                        if (messageFwdHeader2 != null && messageFwdHeader2.from_id != null) {
-                            messageFwdHeader2.from_id = (TLRPC.Peer) TLObject.deepCopy(ca7Var2.k.peer_id, new k47((byte) 21));
-                            long n = fi3.n(ca7Var2.k.from_id);
-                            if (n > 0) {
-                                tL_message.via_bot_id = n;
-                            }
-                        }
-                    }
-                }
-                messageFwdHeader = null;
-                if (messageFwdHeader != null) {
-                }
-                if (ca7Var2.b5()) {
-                }
-            } else {
-                i2 = i4;
-                j2 = 0;
-            }
-            da7 da7Var = new da7(ga7Var, i2, tL_message, i);
-            da7Var.u1 = i == 0;
-            da7Var.t1 = true;
-            if (!this.i) {
-                ArrayList<TLRPC.MessageEntity> arrayList3 = da7Var.k.entities;
-                int size = arrayList3.size();
-                int i6 = 0;
-                while (true) {
-                    if (i6 >= size) {
-                        break;
-                    }
-                    TLRPC.MessageEntity messageEntity = arrayList3.get(i6);
-                    i6++;
-                    if (messageEntity instanceof TLRPC.TL_messageEntitySpoiler) {
-                        this.i = true;
-                        break;
-                    }
-                }
-            }
-            da7Var.k.dialog_id = j;
-            if (da7Var.d1() != j2) {
-                x97 x97Var = (x97) this.d.get(da7Var.d1(), null);
-                if (x97Var == null) {
-                    x97Var = new x97();
-                    this.d.put(da7Var.d1(), x97Var);
-                }
-                x97Var.d.add(da7Var);
-            }
-            this.f.add(0, da7Var);
-            if (ca7Var2.T3()) {
-                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) ca7Var2.k.media;
-                fa7 fa7Var = new fa7();
-                fa7Var.poll = tL_messageMediaPoll.poll;
-                fa7Var.provider = tL_messageMediaPoll.provider;
-                TLRPC.TL_pollResults tL_pollResults = new TLRPC.TL_pollResults();
-                fa7Var.results = tL_pollResults;
-                int i7 = tL_messageMediaPoll.results.total_voters;
-                tL_pollResults.total_voters = i7;
-                fa7Var.a = i7;
-                da7Var.k.media = fa7Var;
-                if (ca7Var2.C()) {
-                    int size2 = tL_messageMediaPoll.results.results.size();
-                    for (int i8 = 0; i8 < size2; i8++) {
-                        TLRPC.PollAnswerVoters pollAnswerVoters = tL_messageMediaPoll.results.results.get(i8);
-                        if (pollAnswerVoters.chosen) {
-                            TLRPC.PollAnswerVoters pollAnswerVoters2 = new TLRPC.PollAnswerVoters();
-                            pollAnswerVoters2.chosen = pollAnswerVoters.chosen;
-                            pollAnswerVoters2.correct = pollAnswerVoters.correct;
-                            pollAnswerVoters2.flags = pollAnswerVoters.flags;
-                            pollAnswerVoters2.option = pollAnswerVoters.option;
-                            pollAnswerVoters2.voters = pollAnswerVoters.voters;
-                            this.h.add(pollAnswerVoters2);
-                            fa7Var.results.results.add(pollAnswerVoters2);
-                        } else {
-                            fa7Var.results.results.add(pollAnswerVoters);
-                        }
-                    }
-                }
-            }
-            i3 = i5 + 1;
-        }
-        ca7 ca7Var3 = null;
-        int i9 = 0;
-        while (true) {
-            int size3 = this.d.size();
-            longSparseArray = this.d;
-            if (i9 >= size3) {
-                break;
-            }
-            ((x97) longSparseArray.valueAt(i9)).a();
-            i9++;
-        }
-        if (longSparseArray == null || longSparseArray.size() <= 0) {
-            if (arrayList.size() == 1) {
-                int i10 = ((ca7) arrayList.get(0)).D;
-                if (i10 == 0 || i10 == 19) {
-                    this.j = !TextUtils.isEmpty(r1.v);
-                    return;
-                } else {
-                    this.j = !TextUtils.isEmpty(r1.z);
-                    return;
-                }
-            }
-            return;
-        }
-        x97 x97Var2 = (x97) this.d.valueAt(0);
-        ArrayList arrayList4 = x97Var2.d;
-        if (!arrayList4.isEmpty() && x97Var2.f.isEmpty()) {
-            x97Var2.a();
-        }
-        ca7 ca7Var4 = null;
-        int i11 = 0;
-        while (true) {
-            if (i11 >= arrayList4.size()) {
-                ca7Var3 = ca7Var4;
-                break;
-            }
-            ca7 ca7Var5 = (ca7) arrayList4.get(i11);
-            if (!TextUtils.isEmpty(ca7Var5.z)) {
-                if (ca7Var4 != null) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ea7(KeyEvent.Callback callback, byte b) {
+        super(true);
+        this.S = b;
+        this.T = callback;
+    }
+
+    @Override // zb5
+    public final boolean A1(View view) {
+        switch (this.S) {
+            case 0:
+                if (view instanceof yd2) {
                     break;
-                } else {
-                    ca7Var4 = ca7Var5;
                 }
-            }
-            i11++;
+                break;
+            case 1:
+                break;
+            default:
+                if (view instanceof yd2) {
+                    break;
+                }
+                break;
         }
-        this.j = ca7Var3 != null;
+        return !((yd2) view).getMessageObject().Q3();
     }
 
-    public final ea7 a(ArrayList arrayList) {
-        ArrayList arrayList2 = this.e;
-        if (arrayList2 == null || arrayList2.size() > 1 || arrayList == null) {
-            return null;
-        }
-        boolean z = false;
-        for (int i = 0; i < arrayList2.size(); i++) {
-            ca7 ca7Var = (ca7) arrayList2.get(i);
-            if (ca7Var != null) {
-                int i2 = 0;
-                while (true) {
-                    if (i2 >= arrayList.size()) {
-                        break;
-                    }
-                    ca7 ca7Var2 = (ca7) arrayList.get(i2);
-                    if (ca7Var2 != null && ca7Var.f1() == ca7Var2.f1() && ca7.B0(ca7Var.k) == ca7.B0(ca7Var2.k)) {
-                        arrayList2.set(i, ca7Var2);
-                        z = true;
-                        break;
-                    }
-                    i2++;
+    @Override // yb5, lb6, mg9
+    public final void a0(yj2 yj2Var, yg9 yg9Var) {
+        switch (this.S) {
+            case 1:
+                boolean z = o21.a;
+                try {
+                    super.a0(yj2Var, yg9Var);
+                    break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    bm.f3(new z97(this, (byte) 1));
+                    return;
                 }
-            }
+            default:
+                super.a0(yj2Var, yg9Var);
+                break;
         }
-        if (!z) {
-            return null;
-        }
-        return new ea7(this.k, this.a, this.b, arrayList2, this.c, null);
     }
 
-    public final void b(ArrayList arrayList) {
-        arrayList.clear();
-        int i = 0;
-        while (true) {
-            ArrayList arrayList2 = this.e;
-            if (i >= arrayList2.size()) {
-                return;
-            }
-            ca7 ca7Var = (ca7) arrayList2.get(i);
-            if (this.g.get(ca7Var.f1(), false)) {
-                arrayList.add(ca7Var);
-            }
-            i++;
+    @Override // lb6, mg9
+    public final int j(yg9 yg9Var) {
+        switch (this.S) {
+            case 2:
+                return A0(yg9Var);
+            default:
+                return super.j(yg9Var);
         }
+    }
+
+    @Override // yb5, lb6, mg9
+    public final int k(yg9 yg9Var) {
+        switch (this.S) {
+            case 2:
+                return B0(yg9Var);
+            default:
+                return super.k(yg9Var);
+        }
+    }
+
+    @Override // yb5, lb6, mg9
+    public final int l(yg9 yg9Var) {
+        switch (this.S) {
+            case 2:
+                return C0(yg9Var);
+            default:
+                return super.l(yg9Var);
+        }
+    }
+
+    @Override // yb5, lb6, mg9
+    public final boolean x0() {
+        switch (this.S) {
+            case 0:
+                return false;
+            case 1:
+            default:
+                return super.x0();
+            case 2:
+                return true;
+        }
+    }
+
+    @Override // zb5
+    public final boolean z1(int i) {
+        pa7 d;
+        byte b;
+        byte b2;
+        byte b3;
+        byte b4 = this.S;
+        KeyEvent.Callback callback = this.T;
+        switch (b4) {
+            case 0:
+                f58 f58Var = (f58) callback;
+                ArrayList arrayList = f58Var.u0;
+                int size = (arrayList.size() - 1) - i;
+                sa7 sa7Var = f58Var.v0;
+                if (sa7Var != null && size >= 0 && size < arrayList.size() && (d = sa7Var.d((xa7) arrayList.get(size))) != null && d.a != d.b && (b = d.c) == d.d && b != 0) {
+                    int size2 = sa7Var.e.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        pa7 pa7Var = (pa7) sa7Var.e.get(i2);
+                        if (pa7Var != d) {
+                            byte b5 = pa7Var.c;
+                            byte b6 = d.c;
+                            if (b5 <= b6 && pa7Var.d >= b6) {
+                                break;
+                            }
+                        }
+                    }
+                }
+                break;
+            case 1:
+                sb7 sb7Var = (sb7) callback;
+                xa7 xa7Var = (xa7) sb7Var.r.f.get(i);
+                sa7 c = sb7Var.c(xa7Var);
+                if (c != null) {
+                    ArrayList arrayList2 = c.e;
+                    pa7 d2 = c.d(xa7Var);
+                    if (d2.a != d2.b && (b2 = d2.c) == d2.d && b2 != 0) {
+                        int size3 = arrayList2.size();
+                        for (int i3 = 0; i3 < size3; i3++) {
+                            pa7 pa7Var2 = (pa7) arrayList2.get(i3);
+                            if (pa7Var2 != d2) {
+                                byte b7 = pa7Var2.c;
+                                byte b8 = d2.c;
+                                if (b7 <= b8 && pa7Var2.d >= b8) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+            default:
+                yc7 yc7Var = (yc7) callback;
+                xa7 xa7Var2 = (xa7) yc7Var.N.get((A() - 1) - i);
+                sa7 j = yc7Var.j(xa7Var2);
+                if (j != null) {
+                    ArrayList arrayList3 = j.e;
+                    pa7 d3 = j.d(xa7Var2);
+                    if (d3.a != d3.b && (b3 = d3.c) == d3.d && b3 != 0) {
+                        int size4 = arrayList3.size();
+                        for (int i4 = 0; i4 < size4; i4++) {
+                            pa7 pa7Var3 = (pa7) arrayList3.get(i4);
+                            if (pa7Var3 != d3) {
+                                byte b9 = pa7Var3.c;
+                                byte b10 = d3.c;
+                                if (b9 <= b10 && pa7Var3.d >= b10) {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                break;
+        }
+        return false;
     }
 }

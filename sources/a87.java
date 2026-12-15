@@ -1,16 +1,18 @@
 // default package
 
-import android.transition.Transition;
-import android.widget.PopupWindow;
+import android.graphics.Paint;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class a87 {
-    public static void a(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setEnterTransition(transition);
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface a87 {
+    void E(TLRPC.TL_document tL_document, String str, Object obj);
 
-    public static void b(PopupWindow popupWindow, Transition transition) {
-        popupWindow.setExitTransition(transition);
-    }
+    void J(int i, int i2, CharSequence charSequence, boolean z);
+
+    void L(String str);
+
+    void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i);
+
+    Paint.FontMetricsInt u();
 }

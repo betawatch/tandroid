@@ -1,40 +1,28 @@
 // default package
 
-import android.os.Binder;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zl9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dm9 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class zl9 extends Binder implements oq5 {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ am9 a;
-
-    public zl9(am9 am9Var) {
-        this.a = am9Var;
-        attachInterface(this, oq5.h);
+    public /* synthetic */ zl9(dm9 dm9Var, byte b) {
+        this.a = b;
+        this.b = dm9Var;
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        String str = oq5.h;
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface(str);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dm9 dm9Var = this.b;
+        switch (b) {
+            case 0:
+                dm9Var.T0();
+                break;
+            default:
+                dm9Var.d2.O(true);
+                bm.g3(new zl9(dm9Var, (byte) 0), 150L);
+                break;
         }
-        if (i == 1598968902) {
-            parcel2.writeString(str);
-            return true;
-        }
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
-        return true;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
     }
 }

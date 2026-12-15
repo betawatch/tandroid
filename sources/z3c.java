@@ -1,30 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum z3c extends a5c {
-    public z3c() {
-        super("Comment", 46);
+public enum z3c implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<z3c> CREATOR = new tod((byte) 8);
+    public final String a;
+
+    z3c(String str) {
+        this.a = str;
     }
 
-    @Override // a5c
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        a2c a2cVar = k2cVar.n;
-        char i = rl1Var.i();
-        if (i == 0) {
-            k2cVar.m(this);
-            rl1Var.a();
-            a2cVar.e.append((char) 65533);
-        } else if (i == '-') {
-            k2cVar.a(a5c.l0);
-        } else {
-            if (i != 65535) {
-                a2cVar.e.append(rl1Var.g('-', 0));
-                return;
+    public static z3c a(String str) {
+        for (z3c z3cVar : values()) {
+            if (str.equals(z3cVar.a)) {
+                return z3cVar;
             }
-            k2cVar.l(this);
-            k2cVar.i();
-            k2cVar.c = a5c.a;
         }
+        throw new a4c(go4.x("TokenBindingStatus ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

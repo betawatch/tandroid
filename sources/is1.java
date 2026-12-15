@@ -1,267 +1,173 @@
 // default package
 
-import android.animation.Animator;
-import android.util.SparseArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.TextUtils;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class is1 extends hb5 {
-    public boolean S;
-    public final /* synthetic */ hw1 T;
+public final class is1 extends yp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public is1(hw1 hw1Var, boolean z) {
-        super(z);
-        this.T = hw1Var;
+    public /* synthetic */ is1(Object obj, byte b) {
+        this.c = b;
+        this.d = obj;
     }
 
-    @Override // hb5
-    public final boolean A1(View view) {
-        if (view instanceof td2) {
-            return !((td2) view).getMessageObject().P3();
-        }
-        return false;
-    }
-
-    @Override // kf9
-    public final int F() {
-        if (this.S) {
-            return (int) this.T.R9;
-        }
-        return 0;
-    }
-
-    @Override // kf9
-    public final int I() {
-        return this.S ? (int) this.T.R9 : E();
-    }
-
-    @Override // kf9
-    public final int J() {
-        return this.S ? (int) ((this.n - this.T.R9) - B()) : super.J();
-    }
-
-    @Override // pa6
-    public final int W0() {
-        return (int) this.T.R9;
-    }
-
-    @Override // gb5, pa6, kf9
-    public final void a0(mj2 mj2Var, wf9 wf9Var) {
-        fs1 fs1Var;
-        qu1 qu1Var;
-        hw1 hw1Var = this.T;
-        int i = hw1Var.Hb;
-        if (i != 0 && hw1Var.Ib != Integer.MIN_VALUE && (fs1Var = hw1Var.A0) != null && (qu1Var = hw1Var.D0) != null && !qu1Var.O && !fs1Var.W1) {
-            ca7 ca7Var = (ca7) hw1Var.G6[0].get(i);
-            int indexOf = ca7Var != null ? hw1Var.M6.indexOf(ca7Var) : -1;
-            if (indexOf >= 0) {
-                int i2 = hw1Var.D0.K + indexOf;
-                int paddingTop = hw1Var.Ib - hw1Var.A0.getPaddingTop();
-                this.y = i2;
-                this.A = paddingTop;
-                this.z = false;
-                oa6 oa6Var = this.B;
-                if (oa6Var != null) {
-                    oa6Var.a = -1;
-                }
-            }
-        }
-        boolean z = o21.a;
-        try {
-            super.a0(mj2Var, wf9Var);
-        } catch (Exception e) {
-            lf4.g(e, true);
-            am.f3(new jp1(this, (byte) 7));
-        }
-    }
-
-    @Override // pa6
-    public final void h1(int i, int i2, boolean z) {
-        if (!z) {
-            i2 = (int) ((i2 - E()) + this.T.R9);
-        }
-        super.h1(i, i2, z);
-    }
-
-    @Override // pa6, kf9
-    public final int j(wf9 wf9Var) {
-        this.S = true;
-        int A0 = A0(wf9Var);
-        this.S = false;
-        return A0;
-    }
-
-    @Override // gb5, pa6, kf9
-    public final int k(wf9 wf9Var) {
-        this.S = true;
-        int B0 = B0(wf9Var);
-        this.S = false;
-        return B0;
-    }
-
-    @Override // gb5, pa6, kf9
-    public final int l(wf9 wf9Var) {
-        this.S = true;
-        int C0 = C0(wf9Var);
-        this.S = false;
-        return C0;
-    }
-
-    @Override // gb5, pa6, kf9
-    public final int n0(int i, mj2 mj2Var, wf9 wf9Var) {
+    @Override // yp
+    public final int i(int i) {
         int i2;
-        boolean z;
+        xa7 xa7Var;
+        sa7 r7;
         int i3;
-        float f;
-        boolean z2 = false;
-        hw1 hw1Var = this.T;
-        if (i < 0) {
-            float f2 = hw1Var.qa;
-            if (f2 != 0.0f) {
-                float f3 = f2 + i;
-                hw1Var.qa = f3;
-                if (f3 < 0.0f) {
-                    i = (int) f3;
-                    hw1Var.qa = 0.0f;
-                    hw1Var.A0.invalidate();
-                } else {
-                    i = 0;
+        pa7 d;
+        xa7 xa7Var2;
+        sa7 c;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        byte b = this.c;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                gw1 gw1Var = (gw1) obj;
+                pu1 pu1Var = gw1Var.D0;
+                int i8 = pu1Var.K;
+                if (i < i8 || i >= pu1Var.L || (i2 = i - i8) < 0 || i2 >= pu1Var.G().size() || (r7 = gw1Var.r7((xa7Var = (xa7) gw1Var.D0.G().get(i2)))) == null) {
+                    return 1000;
                 }
-            }
-        }
-        int childCount = hw1Var.A0.getChildCount();
-        int i4 = 0;
-        while (true) {
-            if (i4 >= childCount) {
-                i2 = 0;
-                z = false;
-                break;
-            }
-            View childAt = hw1Var.A0.getChildAt(i4);
-            float f4 = hw1Var.R9;
-            hw1Var.A0.getClass();
-            if (RecyclerView.S(childAt) == (hw1Var.tb ? 0 : hw1Var.D0.b() - 1)) {
-                i2 = super.n0(((float) (childAt.getTop() - i)) > f4 ? (int) (childAt.getTop() - f4) : i, mj2Var, wf9Var);
-                z = true;
-            } else {
-                i4++;
-            }
-        }
-        if (!z) {
-            i2 = super.n0(i, mj2Var, wf9Var);
-        }
-        if (!hw1Var.Fd.f) {
-            SparseArray[] sparseArrayArr = hw1Var.o6;
-            if (sparseArrayArr[0].size() <= 0 && sparseArrayArr[1].size() <= 0 && i > 0 && i2 == 0 && (((ve2.T(hw1Var.e) && !hw1Var.e.megagroup) || (hw1Var.x4 && !rjc.w(hw1Var.f))) && (i3 = hw1Var.g4) != 3 && i3 != 9 && i3 != 1 && hw1Var.A0.getScrollState() == 1)) {
-                fs1 fs1Var = hw1Var.A0;
-                if (!fs1Var.W1 && !fs1Var.c2 && !hw1Var.c8()) {
-                    if (hw1Var.qa == 0.0f && hw1Var.sa != null) {
-                        ArrayList arrayList = hw1Var.dc;
-                        if (arrayList == null || arrayList.isEmpty()) {
-                            boolean z3 = hw1Var.x4;
-                            ye2 ye2Var = hw1Var.sa;
-                            if (z3) {
-                                ye2Var.h();
-                            } else {
-                                ye2Var.f();
-                            }
-                        } else {
-                            hw1Var.sa.g((TLRPC.Chat) hw1Var.dc.get(0));
-                        }
-                    }
-                    Animator animator = hw1Var.ta;
-                    if (animator != null) {
-                        animator.removeAllListeners();
-                        hw1Var.ta.cancel();
-                    }
-                    float f5 = hw1Var.qa;
-                    float M = am.M(110.0f);
-                    float f6 = hw1Var.qa;
-                    if (f5 < M) {
-                        float M2 = f6 / am.M(110.0f);
-                        f = (M2 * 0.45f) + ((1.0f - M2) * 0.65f);
-                    } else {
-                        f = 0.05f;
-                        if (f6 < am.M(160.0f)) {
-                            float M3 = (hw1Var.qa - am.M(110.0f)) / am.M(50.0f);
-                            f = (M3 * 0.05f) + ((1.0f - M3) * 0.45f);
-                        }
-                    }
-                    float f7 = i * f;
-                    hw1Var.qa += f7;
-                    int i5 = (int) f7;
-                    oc9 oc9Var = oc9.B;
-                    if (oc9Var != null) {
-                        oc9Var.r -= i5;
-                        if (i5 != 0) {
-                            oc9Var.u = true;
-                        }
-                    }
-                    hw1Var.A0.invalidate();
+                return r7.d(xa7Var).i;
+            case 1:
+                z32 z32Var = (z32) obj;
+                int i9 = z32Var.K;
+                byte b2 = z32Var.N;
+                return i9 + (i % b2 != b2 - 1 ? bm.M(5.0f) : 0);
+            case 2:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj;
+                int d2 = chatAttachAlertPhotoLayout.S.d(i);
+                if (d2 == 2 || d2 == 7 || d2 == 8) {
+                    return chatAttachAlertPhotoLayout.R.J;
                 }
-            }
-        }
-        float f8 = hw1Var.qa;
-        fs1 fs1Var2 = hw1Var.A0;
-        if (f8 == 0.0f) {
-            fs1Var2.setOverScrollMode(0);
-        } else {
-            fs1Var2.setOverScrollMode(2);
-        }
-        if (hw1Var.sa != null) {
-            on0 on0Var = hw1Var.Dd;
-            if (hw1Var.qa > 0.0f && hw1Var.A0.getScrollState() == 1) {
-                z2 = true;
-            }
-            on0Var.a(z2, true);
-        }
-        return i2;
-    }
-
-    @Override // kf9
-    public final void u0(RecyclerView recyclerView, wf9 wf9Var, int i) {
-        this.T.Va = false;
-        ra6 ra6Var = new ra6(recyclerView.getContext(), 0);
-        ra6Var.a = i;
-        v0(ra6Var);
-    }
-
-    @Override // gb5, pa6, kf9
-    public final boolean x0() {
-        return true;
-    }
-
-    @Override // hb5
-    public final boolean z1(int i) {
-        int i2;
-        ca7 ca7Var;
-        x97 v7;
-        byte b;
-        hw1 hw1Var = this.T;
-        qu1 qu1Var = hw1Var.D0;
-        int i3 = qu1Var.K;
-        if (i >= i3 && i < qu1Var.L && (i2 = i - i3) >= 0 && i2 < qu1Var.G().size() && (v7 = hw1Var.v7((ca7Var = (ca7) hw1Var.D0.G().get(i2)))) != null) {
-            ArrayList arrayList = v7.e;
-            u97 d = v7.d(ca7Var);
-            if (d.a != d.b && (b = d.c) == d.d && b != 0) {
-                int size = arrayList.size();
-                for (int i4 = 0; i4 < size; i4++) {
-                    u97 u97Var = (u97) arrayList.get(i4);
-                    if (u97Var != d) {
-                        byte b2 = u97Var.c;
-                        byte b3 = d.c;
-                        if (b2 <= b3 && u97Var.d >= b3) {
-                            return true;
-                        }
-                    }
+                return 1;
+            case 3:
+                gz3 gz3Var = (gz3) obj;
+                if (gz3Var.Y.c.E(i) == null) {
+                    return gz3Var.J;
                 }
-            }
+                gz3Var.z1();
+                return gz3Var.R.get(i);
+            case 4:
+                nz3 nz3Var = (nz3) obj;
+                if (nz3Var.c.d(i) != 2) {
+                    return nz3Var.h;
+                }
+                return 1;
+            case 5:
+                s44 s44Var = (s44) obj;
+                m54 m54Var = s44Var.Y;
+                if (i == 0) {
+                    m54Var.o0.getClass();
+                }
+                fg9 adapter = m54Var.i0.getAdapter();
+                r44 r44Var = m54Var.k0;
+                if (adapter == r44Var && r44Var.y.isEmpty()) {
+                    return s44Var.J;
+                }
+                m54Var.o0.getClass();
+                s44Var.z1();
+                return s44Var.R.get(i);
+            case 6:
+                return (i == 0 || i == 1 || i == ((yx4) obj).f.b() - 1) ? 3 : 1;
+            case 7:
+                n35 n35Var = (n35) obj;
+                ma4 ma4Var = n35Var.Y1;
+                kjc kjcVar = n35Var.P1;
+                if (kjcVar == null || i == 0) {
+                    return ma4Var.J;
+                }
+                zhc G = kjcVar.G(i - 1);
+                return (G == null || (i3 = G.v) == -1) ? ma4Var.J : i3;
+            case 8:
+                f58 f58Var = (f58) obj;
+                int size = (f58Var.u0.size() - 1) - i;
+                sa7 sa7Var = f58Var.v0;
+                if (sa7Var == null || size < 0 || size >= sa7Var.d.size() || (d = sa7Var.d((xa7) sa7Var.d.get(size))) == null) {
+                    return 1000;
+                }
+                return d.i;
+            case 9:
+                sb7 sb7Var = (sb7) obj;
+                if (i < 0 || i >= sb7Var.r.f.size() || (c = sb7Var.c((xa7Var2 = (xa7) sb7Var.r.f.get(i)))) == null) {
+                    return 1000;
+                }
+                return c.d(xa7Var2).i;
+            case 10:
+                yc7 yc7Var = (yc7) obj;
+                ArrayList arrayList = yc7Var.N;
+                xa7 xa7Var3 = (xa7) arrayList.get((arrayList.size() - 1) - i);
+                sa7 j = yc7Var.j(xa7Var3);
+                if (j != null) {
+                    return j.d(xa7Var3).i;
+                }
+                return 1000;
+            case 11:
+                nc8 nc8Var = (nc8) obj;
+                return ((i < nc8Var.c0 || i >= nc8Var.d0) && (i < nc8Var.e0 || i >= nc8Var.f0)) ? 3 : 1;
+            case 12:
+                wh8 wh8Var = (wh8) obj;
+                if (wh8Var.M.d(i) == 1 || wh8Var.Z || (wh8Var.K == null && TextUtils.isEmpty(wh8Var.w))) {
+                    return wh8Var.N.J;
+                }
+                int i10 = wh8Var.S;
+                byte b3 = wh8Var.h0;
+                return i10 + (i % b3 != b3 - 1 ? bm.M(2.0f) : 0);
+            case 13:
+                q89 q89Var = (q89) obj;
+                if (q89Var.e.d(i) == 0) {
+                    return q89Var.r;
+                }
+                return 1;
+            case 14:
+                zhc G2 = ((dm9) obj).d2.G(i - 1);
+                if (G2 == null || (i4 = G2.v) == -1) {
+                    return 3;
+                }
+                return i4;
+            case 15:
+                cba cbaVar = (cba) obj;
+                ma4 ma4Var2 = cbaVar.R1;
+                kjc kjcVar2 = cbaVar.X1;
+                if (kjcVar2 == null) {
+                    return ma4Var2.J;
+                }
+                zhc G3 = kjcVar2.G(i - 1);
+                return (G3 == null || (i5 = G3.v) == -1) ? ma4Var2.J : i5;
+            case 16:
+                fba fbaVar = (fba) obj;
+                ma4 ma4Var3 = fbaVar.O1;
+                kjc kjcVar3 = fbaVar.U1;
+                if (kjcVar3 == null) {
+                    return ma4Var3.J;
+                }
+                zhc G4 = kjcVar3.G(i - 1);
+                return (G4 == null || (i6 = G4.v) == -1) ? ma4Var3.J : i6;
+            case 17:
+                u0b u0bVar = (u0b) obj;
+                ma4 ma4Var4 = u0bVar.Y1;
+                p0b p0bVar = u0bVar.b2;
+                if (p0bVar == null || i == 0) {
+                    return ma4Var4.J;
+                }
+                zhc G5 = p0bVar.G(i - 1);
+                return (G5 == null || (i7 = G5.v) == -1) ? ma4Var4.J : i7;
+            default:
+                meb mebVar = (meb) obj;
+                if ((mebVar.M1 == null || !(mebVar.j1.e.get(i) instanceof Integer)) && i != mebVar.j1.h) {
+                    return 1;
+                }
+                return mebVar.j1.d;
         }
-        return false;
     }
 }

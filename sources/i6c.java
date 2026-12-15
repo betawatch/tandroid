@@ -1,96 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class i6c extends FrameLayout implements bwb {
-    public final lf0 a;
-    public final TextView b;
-    public TLRPC.TL_forumTopic c;
-    public boolean d;
-
-    public i6c(Context context) {
-        super(context);
-        lf0 lf0Var = new lf0(context);
-        this.a = lf0Var;
-        TextView textView = new TextView(context);
-        this.b = textView;
-        ah4.w(textView, jwb.G6, null, 1, 16.0f);
-        if (jh6.a0) {
-            addView(lf0Var, b1f.d(30, 30.0f, 21, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, b1f.d(-1, -2.0f, 21, 12.0f, 0.0f, 56.0f, 0.0f));
-        } else {
-            addView(lf0Var, b1f.d(30, 30.0f, 16, 12.0f, 0.0f, 12.0f, 0.0f));
-            addView(textView, b1f.d(-1, -2.0f, 16, 56.0f, 0.0f, 12.0f, 0.0f));
-        }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public enum i6c extends t6c {
+    public i6c() {
+        super("AfterDoctypeSystemKeyword", 60);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        if (this.d) {
-            int M = am.M(56.0f);
-            if (jh6.a0) {
-                canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth() - M, getMeasuredHeight() - 1, jwb.j0);
-            } else {
-                canvas.drawLine(M, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, jwb.j0);
-            }
-        }
-    }
-
-    public TLRPC.TL_forumTopic getTopic() {
-        return this.c;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(48.0f), TLObject.FLAG_30));
-    }
-
-    public void setTopic(TLRPC.TL_forumTopic tL_forumTopic) {
-        this.c = tL_forumTopic;
-        boolean isEmpty = TextUtils.isEmpty(tL_forumTopic.searchQuery);
-        String str = tL_forumTopic.title;
-        TextView textView = this.b;
-        if (isEmpty) {
-            textView.setText(am.D2(str));
-        } else {
-            textView.setText(am.x1(am.D2(str), tL_forumTopic.searchQuery, null));
-        }
-        lf0 lf0Var = this.a;
-        zr4.q(lf0Var, tL_forumTopic, false, false, null);
-        if (lf0Var == null || lf0Var.getImageReceiver() == null || !(lf0Var.getImageReceiver().t() instanceof yr4)) {
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            d4cVar.c = t6c.z0;
             return;
         }
-        ((yr4) lf0Var.getImageReceiver().t()).a(jwb.x0(null, jwb.c9, false));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        lf0 lf0Var = this.a;
-        if (lf0Var != null) {
-            try {
-                if (lf0Var.getImageReceiver() == null || !(lf0Var.getImageReceiver().t() instanceof yr4)) {
-                    return;
-                }
-                ((yr4) lf0Var.getImageReceiver().t()).a(jwb.x0(null, jwb.c9, false));
-                lf0Var.invalidate();
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
+        if (d == '\"') {
+            d4cVar.m(this);
+            d4cVar.c = t6c.A0;
+            return;
         }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+        if (d == '\'') {
+            d4cVar.m(this);
+            d4cVar.c = t6c.B0;
+            return;
+        }
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.m(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+        } else if (d != 65535) {
+            d4cVar.m(this);
+            d4cVar.j();
+        } else {
+            d4cVar.l(this);
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+        }
     }
 }

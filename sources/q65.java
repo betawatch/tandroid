@@ -1,152 +1,265 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
-import android.view.animation.PathInterpolator;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.RemoteException;
+import com.google.android.gms.maps.model.CameraPosition;
+import com.google.android.gms.maps.model.LatLng;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class q65 extends Drawable {
-    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
-    public final PathInterpolator a;
-    public final GradientDrawable b;
-    public final byte e;
-    public final int[] f;
-    public int g;
-    public final Paint c = new Paint(1);
-    public final Rect d = new Rect();
-    public int h = ru7.d4;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class q65 {
+    public vt4 a;
+    public HashMap b;
+    public HashMap c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public q65(int i2) {
-        GradientDrawable gradientDrawable = new GradientDrawable();
-        this.b = gradientDrawable;
-        this.a = i;
-        this.f = new int[8];
-        this.e = i2;
-        if (i2 == 1) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
-        } else if (i2 == 2) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
-        } else if (i2 == 4) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
-        } else if (i2 == 8) {
-            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
-        }
-        b(0);
-    }
-
-    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
-        int length = iArr.length - 1;
-        int alpha = Color.alpha(i2);
-        for (int i3 = length; i3 >= 0; i3--) {
-            iArr[i3] = vo2.o(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
-        }
-    }
-
-    public final void b(int i2) {
-        if (this.g == i2) {
-            return;
-        }
-        this.g = i2;
-        PathInterpolator pathInterpolator = this.a;
-        int[] iArr = this.f;
-        a(pathInterpolator, i2, iArr);
-        this.b.setColors(iArr);
-        this.c.setColor(jwb.r1(this.h / 255.0f, this.g));
-    }
-
-    public final void c(int i2, int i3) {
-        Rect rect = this.d;
-        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
-            return;
-        }
-        rect.set(0, i2, 0, i3);
-        onBoundsChange(getBounds());
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        GradientDrawable gradientDrawable;
-        int i2;
-        int i3;
-        int i4;
-        int i5;
-        Rect bounds = getBounds();
-        if (!bounds.isEmpty()) {
-            Paint paint = this.c;
-            Rect rect = this.d;
-            byte b = this.e;
-            if (b == 1 && (i5 = rect.left) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
-            } else if (b == 2 && (i4 = rect.top) > 0) {
-                float f = bounds.left;
-                int i6 = bounds.top;
-                float f2 = i6;
-                float f3 = bounds.right;
-                float min = Math.min(bounds.bottom, i6 + i4);
-                canvas2 = canvas;
-                canvas2.drawRect(f, f2, f3, min, paint);
-            } else if (b == 4 && (i3 = rect.right) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
-            } else if (b == 8 && (i2 = rect.bottom) > 0) {
-                canvas2 = canvas;
-                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
+    public final p65 a(vl4 vl4Var) {
+        skd xwfVar;
+        vt4 vt4Var = this.a;
+        ur6 ur6Var = (ur6) vl4Var.b;
+        vt4Var.getClass();
+        try {
+            z6f.i(ur6Var, "MarkerOptions must not be null.");
+            ile ileVar = (ile) vt4Var.b;
+            Parcel R = ileVar.R();
+            zvd.b(R, ur6Var);
+            Parcel Q = ileVar.Q(R, 11);
+            IBinder readStrongBinder = Q.readStrongBinder();
+            int i = exf.b;
+            if (readStrongBinder == null) {
+                xwfVar = null;
+            } else {
+                IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.model.internal.IMarkerDelegate");
+                xwfVar = queryLocalInterface instanceof skd ? (skd) queryLocalInterface : new xwf(readStrongBinder, "com.google.android.gms.maps.model.internal.IMarkerDelegate", (byte) 6);
             }
-            gradientDrawable = this.b;
-            if (gradientDrawable.getBounds().isEmpty()) {
-                gradientDrawable.draw(canvas2);
+            Q.recycle();
+            tr6 tr6Var = xwfVar != null ? new tr6(xwfVar) : null;
+            p65 p65Var = new p65(tr6Var);
+            this.b.put(tr6Var, p65Var);
+            return p65Var;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return null;
+        }
+    }
+
+    public final void b(zp5 zp5Var) {
+        vt4 vt4Var = this.a;
+        el0 el0Var = ((n65) zp5Var).a;
+        vt4Var.getClass();
+        try {
+            z6f.i(el0Var, "CameraUpdate must not be null.");
+            ile ileVar = (ile) vt4Var.b;
+            hr5 hr5Var = el0Var.a;
+            Parcel R = ileVar.R();
+            zvd.c(R, hr5Var);
+            ileVar.V(R, 5);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
+    }
+
+    public final void c(zp5 zp5Var) {
+        vt4 vt4Var = this.a;
+        el0 el0Var = ((n65) zp5Var).a;
+        vt4Var.getClass();
+        try {
+            z6f.i(el0Var, "CameraUpdate must not be null.");
+            ile ileVar = (ile) vt4Var.b;
+            hr5 hr5Var = el0Var.a;
+            Parcel R = ileVar.R();
+            zvd.c(R, hr5Var);
+            R.writeInt(500);
+            zvd.c(R, null);
+            ileVar.V(R, 7);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
+    }
+
+    public final f15 d() {
+        vt4 vt4Var = this.a;
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            Parcel Q = ileVar.Q(ileVar.R(), 1);
+            Parcelable.Creator<CameraPosition> creator = CameraPosition.CREATOR;
+            int i = zvd.a;
+            CameraPosition createFromParcel = Q.readInt() == 0 ? null : creator.createFromParcel(Q);
+            Q.recycle();
+            LatLng latLng = createFromParcel.a;
+            return new f15(new hq5(latLng.a, latLng.b), createFromParcel.b);
+        } catch (RemoteException e) {
+            oad.g(e);
+            return null;
+        }
+    }
+
+    public final float e() {
+        vt4 vt4Var = this.a;
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            Parcel Q = ileVar.Q(ileVar.R(), 2);
+            float readFloat = Q.readFloat();
+            Q.recycle();
+            return readFloat;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return 0.0f;
+        }
+    }
+
+    public final float f() {
+        vt4 vt4Var = this.a;
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            Parcel Q = ileVar.Q(ileVar.R(), 3);
+            float readFloat = Q.readFloat();
+            Q.recycle();
+            return readFloat;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return 0.0f;
+        }
+    }
+
+    public final t64 g() {
+        ovd ovdVar;
+        vt4 vt4Var = this.a;
+        vt4Var.getClass();
+        try {
+            o89 o89Var = (o89) vt4Var.c;
+            if (o89Var == null) {
+                ile ileVar = (ile) vt4Var.b;
+                Parcel Q = ileVar.Q(ileVar.R(), 25);
+                IBinder readStrongBinder = Q.readStrongBinder();
+                if (readStrongBinder == null) {
+                    ovdVar = null;
+                } else {
+                    IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.maps.internal.IUiSettingsDelegate");
+                    ovdVar = queryLocalInterface instanceof ovd ? (ovd) queryLocalInterface : new ovd(readStrongBinder, "com.google.android.gms.maps.internal.IUiSettingsDelegate", (byte) 6);
+                }
+                Q.recycle();
+                o89Var = new o89((Object) ovdVar, (byte) 19);
+                vt4Var.c = o89Var;
+            }
+            t64 t64Var = new t64();
+            t64Var.a = o89Var;
+            return t64Var;
+        } catch (RemoteException e) {
+            oad.g(e);
+            return null;
+        }
+    }
+
+    public final void h(zp5 zp5Var) {
+        vt4 vt4Var = this.a;
+        el0 el0Var = ((n65) zp5Var).a;
+        vt4Var.getClass();
+        try {
+            z6f.i(el0Var, "CameraUpdate must not be null.");
+            ile ileVar = (ile) vt4Var.b;
+            hr5 hr5Var = el0Var.a;
+            Parcel R = ileVar.R();
+            zvd.c(R, hr5Var);
+            ileVar.V(R, 4);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
+    }
+
+    public final void i(dq5 dq5Var) {
+        vt4 vt4Var = this.a;
+        br6 br6Var = dq5Var == null ? null : ((r65) dq5Var).a;
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            Parcel R = ileVar.R();
+            zvd.b(R, br6Var);
+            Parcel Q = ileVar.Q(R, 91);
+            Q.readInt();
+            Q.recycle();
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
+    }
+
+    public final void j(int i) {
+        vt4 vt4Var = this.a;
+        if (i == 0) {
+            vt4Var.j0(1);
+        } else if (i == 1) {
+            vt4Var.j0(2);
+        } else {
+            if (i != 2) {
                 return;
             }
-            return;
-        }
-        canvas2 = canvas;
-        gradientDrawable = this.b;
-        if (gradientDrawable.getBounds().isEmpty()) {
+            vt4Var.j0(4);
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getAlpha() {
-        return this.h;
+    public final void k(boolean z) {
+        vt4 vt4Var = this.a;
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            Parcel R = ileVar.R();
+            int i = zvd.a;
+            R.writeInt(z ? 1 : 0);
+            ileVar.V(R, 22);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
+    public final void l(iq5 iq5Var) {
+        vt4 vt4Var = this.a;
+        x55 x55Var = new x55((Object) iq5Var, (byte) 6);
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            bkd bkdVar = new bkd(x55Var, 0);
+            Parcel R = ileVar.R();
+            zvd.c(R, bkdVar);
+            ileVar.V(R, 96);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void onBoundsChange(Rect rect) {
-        super.onBoundsChange(rect);
-        int i2 = rect.left;
-        Rect rect2 = this.d;
-        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
+    public final void m(p32 p32Var) {
+        vt4 vt4Var = this.a;
+        x55 x55Var = new x55(this, p32Var);
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            bkd bkdVar = new bkd(x55Var);
+            Parcel R = ileVar.R();
+            zvd.c(R, bkdVar);
+            ileVar.V(R, 30);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i2) {
-        this.h = i2;
-        this.b.setAlpha(i2);
-        this.c.setColor(jwb.r1(this.h / 255.0f, this.g));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.b.setColorFilter(colorFilter);
-        this.c.setColorFilter(colorFilter);
+    public final void n(int i, int i2, int i3, int i4) {
+        vt4 vt4Var = this.a;
+        vt4Var.getClass();
+        try {
+            ile ileVar = (ile) vt4Var.b;
+            Parcel R = ileVar.R();
+            R.writeInt(i);
+            R.writeInt(i2);
+            R.writeInt(i3);
+            R.writeInt(i4);
+            ileVar.V(R, 39);
+        } catch (RemoteException e) {
+            oad.g(e);
+        }
     }
 }

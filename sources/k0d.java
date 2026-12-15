@@ -1,53 +1,32 @@
 // default package
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.drawable.ShapeDrawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class k0d extends rw4 {
-    public final /* synthetic */ m0d j0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class k0d extends qm3 {
+    public final ShapeDrawable H;
+    public final /* synthetic */ z0d I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k0d(m0d m0dVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = m0dVar;
+    public k0d(z0d z0dVar, Context context) {
+        super(context);
+        this.I = z0dVar;
+        this.H = vxb.Y(bm.M(22.0f), z0dVar.getThemedColor(vxb.X5));
     }
 
-    @Override // rw4
-    public final void h() {
-        m0d m0dVar = this.j0;
-        if (m0dVar.e == this) {
-            m0dVar.h();
+    @Override // qm3, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int ceil = (int) Math.ceil(getMetadata().g.a);
+        if (ceil > 0) {
+            ShapeDrawable shapeDrawable = this.H;
+            shapeDrawable.getPaint().setColor(this.I.getThemedColor(vxb.X5));
+            shapeDrawable.setBounds(0, 0, getWidth(), ceil);
+            shapeDrawable.setAlpha((int) (getMetadata().c.a * 255.0f));
+            shapeDrawable.draw(canvas);
         }
-    }
-
-    @Override // rw4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override // rw4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override // rw4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override // rw4, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.j0.y && super.onTouchEvent(motionEvent);
+        super.dispatchDraw(canvas);
     }
 }

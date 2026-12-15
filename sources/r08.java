@@ -1,221 +1,688 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.HashMap;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class r08 {
-    public final byte a;
-    public final int b;
-    public final boolean c;
-    public final int d;
-    public final long e;
-    public final long f;
-    public final long g;
-    public final long h;
-    public long i;
-    public final int j;
-    public boolean k;
-    public final String l;
-    public final int m;
+public final class r08 extends yy0 {
+    public static final /* synthetic */ int u2 = 0;
+    public final c R1;
+    public final TextView S1;
+    public final dd6 T1;
+    public final ctb U1;
+    public final dd6 V1;
+    public final TextView W1;
+    public final o61 X1;
+    public final o61 Y1;
+    public u85 Z1;
+    public Runnable a2;
+    public long b2;
+    public boolean c2;
+    public boolean d2;
+    public boolean e2;
+    public boolean f2;
+    public boolean g2;
+    public final n08 h2;
+    public int i2;
+    public in6 j2;
+    public final n08 k2;
+    public int l2;
+    public Runnable m2;
+    public qmc n2;
+    public tc5 o2;
+    public qmc p2;
+    public final ImageView q2;
+    public final FrameLayout r2;
+    public m18 s2;
+    public boolean t2;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public r08(int i, int i2, boolean z, int i3, long j, long j2, long j3, long j4, int i4, String str, int i5) {
+    /* JADX WARN: Type inference failed for: r12v1 */
+    /* JADX WARN: Type inference failed for: r12v2, types: [boolean, byte, int] */
+    /* JADX WARN: Type inference failed for: r12v3 */
+    /* JADX WARN: Type inference failed for: r13v1 */
+    /* JADX WARN: Type inference failed for: r13v2, types: [java.lang.String, rxb] */
+    /* JADX WARN: Type inference failed for: r13v3 */
+    public r08(Context context, int i, TL_stars.StarGift starGift, rxb rxbVar) {
+        super(context, rxbVar);
+        int i2;
+        final ?? r12;
+        ?? r13;
+        Object obj;
+        boolean z;
+        final byte b = 0;
+        this.h2 = new n08(this, (byte) 0);
+        this.k2 = new n08(this, (byte) 2);
+        this.l2 = 2131749543;
         this.a = i;
-        this.b = i2;
-        this.c = z;
-        this.d = i3;
-        this.e = j;
-        this.f = j2;
-        this.g = j3;
-        this.h = j4;
-        this.j = i4;
-        this.l = TextUtils.isEmpty(str) ? null : str;
-        this.m = i5;
+        this.R1 = c.D(i);
+        G();
+        this.O1.setLayoutParams(new ng9(-1, -2));
+        this.q1 = 0.1f;
+        float f = this.s0 / bm.p;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.O1.addView(frameLayout, x2f.o(-1, -2));
+        ImageView imageView = new ImageView(context);
+        this.q2 = imageView;
+        imageView.setScaleType(ImageView.ScaleType.CENTER);
+        imageView.setImageResource(R.drawable.msg_close);
+        xyb.s(imageView, vxb.g6, rxbVar, PorterDuff.Mode.SRC_IN);
+        imageView.setBackground(vxb.c0(vxb.u0(vxb.c6, rxbVar), 1, -1));
+        imageView.setContentDescription(fi6.M0(2131752000, null));
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: p08
+            public final /* synthetic */ r08 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b2 = b;
+                r08 r08Var = this.b;
+                switch (b2) {
+                    case 0:
+                        r08Var.dismiss();
+                        break;
+                    case 1:
+                        if (!r08Var.c2) {
+                            r08Var.dismiss();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!r08Var.c2 && !r08Var.g2 && r08Var.Z1 != null) {
+                            if (r08Var.a2 == null) {
+                                r08Var.V0();
+                                break;
+                            } else {
+                                r08Var.g2 = true;
+                                r08Var.Y1.setLoading(true);
+                                bm.g3(r08Var.h2, 5000L);
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        imageView.setVisibility(8);
+        frameLayout.addView(imageView, x2f.d(40, 40.0f, 51, f + 8.0f, 8.0f, 0.0f, 0.0f));
+        if (starGift != null) {
+            q08 q08Var = new q08(i, rxbVar, context);
+            if (a7b.i(starGift.attributes, TL_stars.starGiftAttributeBackdrop.class) != null) {
+                obj = null;
+                z = true;
+            } else {
+                obj = null;
+                z = false;
+            }
+            r12 = 1;
+            r13 = obj;
+            i2 = 8;
+            q08Var.h(starGift, false, false, false, z, false);
+            q08Var.setImageSize(bm.M(90.0f));
+            q08Var.K.setVisibility(8);
+            frameLayout.addView(q08Var, x2f.d(ov7.E1, 120.0f, 49, 0.0f, 20.0f, 0.0f, 12.0f));
+        } else {
+            i2 = 8;
+            r12 = 1;
+            r13 = 0;
+        }
+        int i3 = vxb.A6;
+        TextView b2 = abf.b(context, 20.0f, i3, r12, r13);
+        this.S1 = b2;
+        b2.setGravity(17);
+        this.O1.addView(b2, x2f.t(-1, -2, 17, 32, starGift == null ? 20 : 0, 32, 0));
+        dd6 dd6Var = new dd6(context, rxbVar);
+        this.T1 = dd6Var;
+        dd6Var.setTextSize(r12, 15.0f);
+        dd6Var.setGravity(17);
+        xyb.X(dd6Var, i3, rxbVar);
+        xyb.G(dd6Var, vxb.D6, rxbVar);
+        this.O1.addView(dd6Var, x2f.t(-1, -2, 17, 32, 8, 32, 0));
+        ctb ctbVar = new ctb(context, rxbVar);
+        this.U1 = ctbVar;
+        float f2 = f + 14.0f;
+        this.O1.addView(ctbVar, x2f.s(-1, -2, 7, f2, 18.0f, f2, 0.0f));
+        dd6 dd6Var2 = new dd6(context, rxbVar);
+        this.V1 = dd6Var2;
+        dd6Var2.setTextSize(r12, 15.0f);
+        dd6Var2.setGravity(17);
+        xyb.X(dd6Var2, i3, rxbVar);
+        dd6Var2.setVisibility(i2);
+        this.O1.addView(dd6Var2, x2f.t(-1, -2, 17, 32, 16, 32, 0));
+        TextView b3 = abf.b(context, 14.0f, vxb.s6, false, r13);
+        this.W1 = b3;
+        b3.setGravity(17);
+        this.O1.addView(b3, x2f.t(-1, -2, 17, 32, 14, 32, 12));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        xyb.h(vxb.b5, rxbVar, frameLayout2);
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        o61 o61Var = new o61(rxbVar, context, false);
+        this.X1 = o61Var;
+        o61Var.f();
+        o61Var.setBackground(vxb.Y(bm.M(24.0f), vxb.p1(0.07f, vxb.u0(i3, rxbVar))));
+        o61Var.setTextColorKey(i3);
+        o61Var.i(fi6.M0(2131752564, r13), false, r12);
+        o61Var.setOnClickListener(new View.OnClickListener(this) { // from class: p08
+            public final /* synthetic */ r08 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b22 = r12;
+                r08 r08Var = this.b;
+                switch (b22) {
+                    case 0:
+                        r08Var.dismiss();
+                        break;
+                    case 1:
+                        if (!r08Var.c2) {
+                            r08Var.dismiss();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!r08Var.c2 && !r08Var.g2 && r08Var.Z1 != null) {
+                            if (r08Var.a2 == null) {
+                                r08Var.V0();
+                                break;
+                            } else {
+                                r08Var.g2 = true;
+                                r08Var.Y1.setLoading(true);
+                                bm.g3(r08Var.h2, 5000L);
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        linearLayout.addView(o61Var, x2f.m(1.0f, 0, 48, 0, 6, 0));
+        o61 o61Var2 = new o61(rxbVar, context, r12);
+        this.Y1 = o61Var2;
+        o61Var2.f();
+        o61Var2.i(fi6.M0(2131751776, r13), false, r12);
+        final byte b4 = 2;
+        o61Var2.setOnClickListener(new View.OnClickListener(this) { // from class: p08
+            public final /* synthetic */ r08 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b22 = b4;
+                r08 r08Var = this.b;
+                switch (b22) {
+                    case 0:
+                        r08Var.dismiss();
+                        break;
+                    case 1:
+                        if (!r08Var.c2) {
+                            r08Var.dismiss();
+                            break;
+                        }
+                        break;
+                    default:
+                        if (!r08Var.c2 && !r08Var.g2 && r08Var.Z1 != null) {
+                            if (r08Var.a2 == null) {
+                                r08Var.V0();
+                                break;
+                            } else {
+                                r08Var.g2 = true;
+                                r08Var.Y1.setLoading(true);
+                                bm.g3(r08Var.h2, 5000L);
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+        linearLayout.addView(o61Var2, x2f.m(1.0f, 0, 48, 6, 0, 0));
+        float f3 = f + 16.0f;
+        frameLayout2.addView(linearLayout, x2f.d(-1, 48.0f, ov7.D1, f3, 8.0f, f3, 16.0f));
+        this.b.addView(frameLayout2, x2f.e(-1, -2, 87));
+        FrameLayout frameLayout3 = new FrameLayout(context);
+        this.r2 = frameLayout3;
+        frameLayout3.setPadding(bm.M(6.0f) + this.s0, 0, bm.M(6.0f) + this.s0, 0);
+        this.b.addView(frameLayout3, x2f.d(-1, 200.0f, 87, 0.0f, 0.0f, 0.0f, 72.0f));
+        ag9 ag9Var = this.j1;
+        ag9Var.setPadding(ag9Var.getPaddingLeft(), this.j1.getPaddingTop(), this.j1.getPaddingRight(), bm.M(72.0f) + this.j1.getPaddingBottom());
     }
 
-    public static String a(TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction) {
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction).counterparty_address;
+    public static boolean T0(Context context, int i, rxb rxbVar, long j, int i2) {
+        if (c.D(i).A() >= j) {
+            return true;
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            return ((TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            return ((TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            return ((TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction).counterparty_address;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire) {
-            return ((TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction).counterparty_address;
-        }
-        return null;
+        String a0 = fi6.a0(null, null, i2, c.r(j, false));
+        HashMap hashMap = s18.a;
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+        String M0 = fi6.M0(2131742618, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = a0;
+        alertDialog$Builder.g(fi6.M0(2131742616, null), null);
+        alertDialog$Builder.j(fi6.M0(2131742461, null), new wf(context, i, rxbVar, (byte) 11));
+        alertDialog$Builder.o();
+        return false;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0081  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0090  */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x008b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static r08 c(TL_wallet.walletTransaction wallettransaction) {
-        int i;
-        long j;
-        TL_wallet.nftItem nftitem;
-        if (wallettransaction == null) {
-            return null;
+    public final void U0() {
+        if (this.c2 || this.e2) {
+            return;
         }
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        if (!(walletTransactionPeer instanceof TL_wallet.walletTransactionPeerOnchainGift)) {
-            return null;
+        if (this.i2 <= 0 || ConnectionsManager.getInstance(this.a).getCurrentTime() < this.i2) {
+            W0();
+            return;
         }
-        TL_wallet.WalletOnchainGiftAction walletOnchainGiftAction = ((TL_wallet.walletTransactionPeerOnchainGift) walletTransactionPeer).action;
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionBuy) {
-            long j2 = wallettransaction.amount;
-            int i2 = (j2 > 0 || (j2 == 0 && !wallettransaction.incoming)) ? 1 : 0;
-            long abs = Math.abs(j2);
-            if (i2 != 0 && wallettransaction.amount > 0 && (nftitem = wallettransaction.nft) != null) {
-                TL_stars.StarGift starGift = nftitem.gift;
-                if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    i = q08.h((TL_stars.TL_starGiftUnique) starGift);
-                    if (i > 0 || i >= 10000) {
-                        j = 0;
-                    } else {
-                        abs = new BigDecimal(wallettransaction.amount).multiply(BigDecimal.valueOf(10000L)).divide(BigDecimal.valueOf(10000 - i), 0, RoundingMode.HALF_UP).longValue();
-                        j = abs - wallettransaction.amount;
+        dismiss();
+        in6 in6Var = this.j2;
+        if (in6Var != null) {
+            in6Var.run();
+        }
+    }
+
+    public final void V0() {
+        if (this.c2 || this.Z1 == null) {
+            return;
+        }
+        if (this.i2 > 0 && ConnectionsManager.getInstance(this.a).getCurrentTime() >= this.i2) {
+            U0();
+            return;
+        }
+        m18 m18Var = this.s2;
+        o61 o61Var = this.Y1;
+        final byte b = 1;
+        if (m18Var != null && !this.t2) {
+            this.c2 = true;
+            o61Var.setLoading(true);
+            final byte b2 = 2;
+            this.s2.a(new qmc(this) { // from class: o08
+                public final /* synthetic */ r08 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // qmc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    r08 r08Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            String str = (String) obj;
+                            if (str == null) {
+                                r08Var.d2 = true;
+                                break;
+                            } else {
+                                r08Var.c2 = false;
+                                r08Var.Y1.setLoading(false);
+                                if (r08Var.p2 != null && !c.N(str)) {
+                                    r08Var.p2.a(str);
+                                    break;
+                                }
+                            }
+                            break;
+                        case 1:
+                            Boolean bool = (Boolean) obj;
+                            if (r08Var.d2) {
+                                if (!bool.booleanValue()) {
+                                    r08Var.d2 = false;
+                                    r08Var.c2 = false;
+                                    r08Var.Y1.setLoading(false);
+                                    if (!r08Var.Z1.m) {
+                                        qmc qmcVar = r08Var.p2;
+                                        if (qmcVar != null) {
+                                            qmcVar.a("WALLET_SEND_FAILED");
+                                            break;
+                                        }
+                                    } else {
+                                        r08Var.e2 = true;
+                                        r08Var.dismiss();
+                                        qmc qmcVar2 = r08Var.p2;
+                                        if (qmcVar2 != null) {
+                                            qmcVar2.a("WALLET_SEND_UNCERTAIN");
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    if (!r08Var.e2) {
+                                        r08Var.e2 = true;
+                                        r08Var.d2 = false;
+                                        r08Var.c2 = false;
+                                        r08Var.dismiss();
+                                        Runnable runnable = r08Var.m2;
+                                        if (runnable != null) {
+                                            runnable.run();
+                                        }
+                                    }
+                                    if (!r08Var.f2) {
+                                        r08Var.f2 = true;
+                                        tc5 tc5Var = r08Var.o2;
+                                        if (tc5Var != null) {
+                                            tc5Var.run();
+                                        }
+                                    }
+                                }
+                            }
+                            qmc qmcVar3 = r08Var.n2;
+                            if (qmcVar3 != null) {
+                                qmcVar3.a(bool);
+                                break;
+                            }
+                            break;
+                        default:
+                            u85 u85Var = (u85) obj;
+                            r08Var.c2 = false;
+                            r08Var.Y1.setLoading(false);
+                            if (u85Var != null && !r08Var.e2 && !r08Var.I) {
+                                r08Var.Z1 = u85Var;
+                                r08Var.t2 = true;
+                                r08Var.V0();
+                                r08Var.t2 = false;
+                                break;
+                            }
+                            break;
                     }
-                    return new r08(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749479 : 2131749471);
                 }
-            }
-            i = -1;
-            if (i > 0) {
-            }
-            j = 0;
-            return new r08(i2, R.drawable.wallet_transaction_swap, true, i2 == 0 ? wallettransaction.amount > 0 ? 0 : -1 : 1, wallettransaction.amount, abs, j, 0L, 0, null, i2 == 0 ? 2131749479 : 2131749471);
+            });
+            return;
         }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionChangePrice) {
-            TL_wallet.walletOnchainGiftActionChangePrice walletonchaingiftactionchangeprice = (TL_wallet.walletOnchainGiftActionChangePrice) walletOnchainGiftAction;
-            boolean hasOldPrice = walletonchaingiftactionchangeprice.hasOldPrice();
-            long j3 = wallettransaction.amount;
-            if (!hasOldPrice) {
-                return new r08(3, R.drawable.wallet_transaction_out, false, -1, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
-            }
-            r08 r08Var = new r08(9, R.drawable.wallet_transaction_reprice, true, 0, j3, walletonchaingiftactionchangeprice.new_price, 0L, 0L, 0, null, 0);
-            r08Var.i = walletonchaingiftactionchangeprice.old_price;
-            return r08Var;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionDelist) {
-            return new r08(4, R.drawable.wallet_transaction_in, true, 1, wallettransaction.amount, 0L, 0L, 0L, 0, null, 0);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCreate) {
-            TL_wallet.walletOnchainGiftActionOfferCreate walletonchaingiftactionoffercreate = (TL_wallet.walletOnchainGiftActionOfferCreate) walletOnchainGiftAction;
-            long j4 = wallettransaction.amount;
-            return new r08(5, R.drawable.wallet_transaction_out, false, 0, -(j4 != 0 ? Math.abs(j4) : walletonchaingiftactionoffercreate.amount), walletonchaingiftactionoffercreate.price, walletonchaingiftactionoffercreate.service_fee, 0L, walletonchaingiftactionoffercreate.expires_at, walletonchaingiftactionoffercreate.counterparty_address, 2131742590);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferAccept) {
-            TL_wallet.walletOnchainGiftActionOfferAccept walletonchaingiftactionofferaccept = (TL_wallet.walletOnchainGiftActionOfferAccept) walletOnchainGiftAction;
-            boolean z = walletonchaingiftactionofferaccept.buyer;
-            long j5 = wallettransaction.amount;
-            if (z) {
-                return new r08(0, R.drawable.wallet_transaction_swap, true, 1, -(j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price + walletonchaingiftactionofferaccept.service_fee), walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749471);
-            }
-            return new r08(2, R.drawable.wallet_transaction_swap, true, 0, j5 != 0 ? Math.abs(j5) : walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.price, walletonchaingiftactionofferaccept.service_fee, 0L, 0, walletonchaingiftactionofferaccept.counterparty_address, 2131749479);
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferCancel) {
-            TL_wallet.walletOnchainGiftActionOfferCancel walletonchaingiftactionoffercancel = (TL_wallet.walletOnchainGiftActionOfferCancel) walletOnchainGiftAction;
-            r08 d = d(6, wallettransaction, walletonchaingiftactionoffercancel.refund_amount, walletonchaingiftactionoffercancel.price, walletonchaingiftactionoffercancel.fine, walletonchaingiftactionoffercancel.counterparty_address);
-            d.k = (walletonchaingiftactionoffercancel.flags & 4) != 0;
-            return d;
-        }
-        if (walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferDecline) {
-            TL_wallet.walletOnchainGiftActionOfferDecline walletonchaingiftactionofferdecline = (TL_wallet.walletOnchainGiftActionOfferDecline) walletOnchainGiftAction;
-            return d(7, wallettransaction, walletonchaingiftactionofferdecline.refund_amount, walletonchaingiftactionofferdecline.price, 0L, walletonchaingiftactionofferdecline.counterparty_address);
-        }
-        if (!(walletOnchainGiftAction instanceof TL_wallet.walletOnchainGiftActionOfferExpire)) {
-            return null;
-        }
-        TL_wallet.walletOnchainGiftActionOfferExpire walletonchaingiftactionofferexpire = (TL_wallet.walletOnchainGiftActionOfferExpire) walletOnchainGiftAction;
-        return d(8, wallettransaction, walletonchaingiftactionofferexpire.refund_amount, walletonchaingiftactionofferexpire.price, 0L, walletonchaingiftactionofferexpire.counterparty_address);
-    }
+        u85 u85Var = this.Z1.f;
+        c cVar = this.R1;
+        long j = (u85Var == null || !cVar.O()) ? this.Z1.b + this.b2 : this.Z1.f.b;
+        final byte b3 = 0;
+        if (cVar.A() >= j) {
+            this.c2 = true;
+            o61Var.setLoading(true);
+            cVar.t0(this.Z1, new qmc(this) { // from class: o08
+                public final /* synthetic */ r08 b;
 
-    public static r08 d(int i, TL_wallet.walletTransaction wallettransaction, long j, long j2, long j3, String str) {
-        long j4 = wallettransaction.amount;
-        return new r08(i, R.drawable.wallet_transaction_in, true, 0, j4 != 0 ? Math.abs(j4) : j, j2, 0L, j3, 0, str, 2131742590);
-    }
-
-    public static SpannableStringBuilder f(int i, long j) {
-        return t7b.c1(true, jh6.a0(null, null, i, "⭐️ " + c.s(j, false)), 0.7f, null);
-    }
-
-    public final CharSequence b() {
-        byte b = this.a;
-        long j = this.e;
-        long j2 = this.f;
-        switch (b) {
-            case 0:
-                if (j2 == 0) {
-                    j2 = Math.abs(j);
+                {
+                    this.b = this;
                 }
-                return f(2131742630, j2);
-            case 1:
-                if (j != 0) {
-                    j2 = Math.abs(j);
+
+                @Override // qmc
+                public final void a(Object obj) {
+                    byte b32 = b3;
+                    r08 r08Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            String str = (String) obj;
+                            if (str == null) {
+                                r08Var.d2 = true;
+                                break;
+                            } else {
+                                r08Var.c2 = false;
+                                r08Var.Y1.setLoading(false);
+                                if (r08Var.p2 != null && !c.N(str)) {
+                                    r08Var.p2.a(str);
+                                    break;
+                                }
+                            }
+                            break;
+                        case 1:
+                            Boolean bool = (Boolean) obj;
+                            if (r08Var.d2) {
+                                if (!bool.booleanValue()) {
+                                    r08Var.d2 = false;
+                                    r08Var.c2 = false;
+                                    r08Var.Y1.setLoading(false);
+                                    if (!r08Var.Z1.m) {
+                                        qmc qmcVar = r08Var.p2;
+                                        if (qmcVar != null) {
+                                            qmcVar.a("WALLET_SEND_FAILED");
+                                            break;
+                                        }
+                                    } else {
+                                        r08Var.e2 = true;
+                                        r08Var.dismiss();
+                                        qmc qmcVar2 = r08Var.p2;
+                                        if (qmcVar2 != null) {
+                                            qmcVar2.a("WALLET_SEND_UNCERTAIN");
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    if (!r08Var.e2) {
+                                        r08Var.e2 = true;
+                                        r08Var.d2 = false;
+                                        r08Var.c2 = false;
+                                        r08Var.dismiss();
+                                        Runnable runnable = r08Var.m2;
+                                        if (runnable != null) {
+                                            runnable.run();
+                                        }
+                                    }
+                                    if (!r08Var.f2) {
+                                        r08Var.f2 = true;
+                                        tc5 tc5Var = r08Var.o2;
+                                        if (tc5Var != null) {
+                                            tc5Var.run();
+                                        }
+                                    }
+                                }
+                            }
+                            qmc qmcVar3 = r08Var.n2;
+                            if (qmcVar3 != null) {
+                                qmcVar3.a(bool);
+                                break;
+                            }
+                            break;
+                        default:
+                            u85 u85Var2 = (u85) obj;
+                            r08Var.c2 = false;
+                            r08Var.Y1.setLoading(false);
+                            if (u85Var2 != null && !r08Var.e2 && !r08Var.I) {
+                                r08Var.Z1 = u85Var2;
+                                r08Var.t2 = true;
+                                r08Var.V0();
+                                r08Var.t2 = false;
+                                break;
+                            }
+                            break;
+                    }
                 }
-                return f(2131742619, j2);
-            case 2:
-                return f(2131742629, Math.abs(j));
-            case 3:
-                return j2 != 0 ? f(2131742623, j2) : jh6.M0(2131742624, null);
-            case 4:
-                return jh6.M0(2131742622, null);
-            case 5:
-                return jh6.M0(2131742625, null);
-            case 6:
-                return jh6.M0(2131742628, null);
-            case 7:
-                return jh6.M0(2131742627, null);
-            case 8:
-                return jh6.M0(2131742626, null);
-            case 9:
-                return f(2131742621, j2);
-            default:
-                return "";
+            }, new qmc(this) { // from class: o08
+                public final /* synthetic */ r08 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // qmc
+                public final void a(Object obj) {
+                    byte b32 = b;
+                    r08 r08Var = this.b;
+                    switch (b32) {
+                        case 0:
+                            String str = (String) obj;
+                            if (str == null) {
+                                r08Var.d2 = true;
+                                break;
+                            } else {
+                                r08Var.c2 = false;
+                                r08Var.Y1.setLoading(false);
+                                if (r08Var.p2 != null && !c.N(str)) {
+                                    r08Var.p2.a(str);
+                                    break;
+                                }
+                            }
+                            break;
+                        case 1:
+                            Boolean bool = (Boolean) obj;
+                            if (r08Var.d2) {
+                                if (!bool.booleanValue()) {
+                                    r08Var.d2 = false;
+                                    r08Var.c2 = false;
+                                    r08Var.Y1.setLoading(false);
+                                    if (!r08Var.Z1.m) {
+                                        qmc qmcVar = r08Var.p2;
+                                        if (qmcVar != null) {
+                                            qmcVar.a("WALLET_SEND_FAILED");
+                                            break;
+                                        }
+                                    } else {
+                                        r08Var.e2 = true;
+                                        r08Var.dismiss();
+                                        qmc qmcVar2 = r08Var.p2;
+                                        if (qmcVar2 != null) {
+                                            qmcVar2.a("WALLET_SEND_UNCERTAIN");
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    if (!r08Var.e2) {
+                                        r08Var.e2 = true;
+                                        r08Var.d2 = false;
+                                        r08Var.c2 = false;
+                                        r08Var.dismiss();
+                                        Runnable runnable = r08Var.m2;
+                                        if (runnable != null) {
+                                            runnable.run();
+                                        }
+                                    }
+                                    if (!r08Var.f2) {
+                                        r08Var.f2 = true;
+                                        tc5 tc5Var = r08Var.o2;
+                                        if (tc5Var != null) {
+                                            tc5Var.run();
+                                        }
+                                    }
+                                }
+                            }
+                            qmc qmcVar3 = r08Var.n2;
+                            if (qmcVar3 != null) {
+                                qmcVar3.a(bool);
+                                break;
+                            }
+                            break;
+                        default:
+                            u85 u85Var2 = (u85) obj;
+                            r08Var.c2 = false;
+                            r08Var.Y1.setLoading(false);
+                            if (u85Var2 != null && !r08Var.e2 && !r08Var.I) {
+                                r08Var.Z1 = u85Var2;
+                                r08Var.t2 = true;
+                                r08Var.V0();
+                                r08Var.t2 = false;
+                                break;
+                            }
+                            break;
+                    }
+                }
+            }, new n08(this, (byte) 1));
+            return;
         }
+        Context context = getContext();
+        int i = this.a;
+        rxb rxbVar = this.H0;
+        String a0 = fi6.a0(null, null, this.l2, c.r(j, false));
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rxbVar, context);
+        String M0 = fi6.M0(2131742618, null);
+        de deVar = alertDialog$Builder.a;
+        deVar.S = M0;
+        deVar.U = a0;
+        alertDialog$Builder.g(fi6.M0(2131742616, null), null);
+        alertDialog$Builder.j(fi6.M0(2131742461, null), new wf(context, i, rxbVar, (byte) 11));
+        alertDialog$Builder.o();
     }
 
-    public final String e() {
-        switch (this.a) {
-            case 0:
-                return jh6.M0(2131742616, null);
-            case 1:
-                return jh6.M0(2131742613, null);
-            case 2:
-                return jh6.M0(2131742618, null);
-            case 3:
-                return jh6.M0(2131742615, null);
-            case 4:
-                return jh6.M0(2131742614, null);
-            case 5:
-                return jh6.M0(2131742625, null);
-            case 6:
-                return jh6.M0(2131742628, null);
-            case 7:
-                return jh6.M0(2131742627, null);
-            case 8:
-                return jh6.M0(2131742626, null);
-            case 9:
-                return jh6.M0(2131742617, null);
-            default:
-                return "";
+    public final void W0() {
+        n08 n08Var = this.k2;
+        bm.r(n08Var);
+        int i = this.i2;
+        if (i <= 0) {
+            return;
         }
+        bm.g3(n08Var, Math.max(0L, (i - ConnectionsManager.getInstance(this.a).getCurrentTime()) * 1000));
+    }
+
+    public final void X0(Runnable runnable, qmc qmcVar, qmc qmcVar2) {
+        this.m2 = runnable;
+        this.n2 = qmcVar;
+        this.p2 = qmcVar2;
+    }
+
+    public final void Y0(String str) {
+        this.Y1.i(str, false, true);
+    }
+
+    public final void Z0(u85 u85Var) {
+        this.Z1 = u85Var;
+        Runnable runnable = this.a2;
+        if (runnable != null) {
+            runnable.run();
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(" ");
+        int M = bm.M(140.0f);
+        TextView textView = this.W1;
+        spannableStringBuilder.setSpan(new oh6(M, textView), 0, spannableStringBuilder.length(), 33);
+        textView.setText(spannableStringBuilder);
+        textView.setVisibility(0);
+        this.b2 = 0L;
+        this.a2 = this.R1.k(u85Var, new ey4((Object) this, (byte) 24));
+    }
+
+    public final void a1(CharSequence charSequence) {
+        dd6 dd6Var = this.V1;
+        dd6Var.setText(charSequence);
+        dd6Var.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
+    }
+
+    public final void b1(CharSequence charSequence, String str) {
+        this.S1.setText(str);
+        setTitle(str);
+        dd6 dd6Var = this.T1;
+        dd6Var.setText(charSequence);
+        dd6Var.setVisibility(TextUtils.isEmpty(charSequence) ? 8 : 0);
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        if (this.d2 && !this.e2) {
+            this.e2 = true;
+            this.d2 = false;
+            Runnable runnable = this.m2;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+        this.g2 = false;
+        bm.r(this.h2);
+        bm.r(this.k2);
+        Runnable runnable2 = this.a2;
+        if (runnable2 != null) {
+            runnable2.run();
+            this.a2 = null;
+        }
+        super.dismiss();
+    }
+
+    @Override // vy0, jh0
+    public final m41 j() {
+        return new m41(this.r2, this.H0);
     }
 }

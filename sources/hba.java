@@ -1,165 +1,116 @@
 // default package
 
-import android.content.Context;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class hba extends h9 {
-    public final /* synthetic */ iba c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class hba extends na {
+    public TLRPC.User c;
+    public TLRPC.InputPeer d;
+    public TLRPC.TL_help_country e;
+    public String f;
+    public String g;
+    public byte h;
+    public int i;
+    public boolean j;
+    public int k;
+    public yrb l;
+    public yrb m;
+    public nlc n;
+    public nlc o;
+    public View p;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hba(iba ibaVar, Context context, e83 e83Var) {
-        super(context, e83Var, false);
-        this.c = ibaVar;
+    public hba(int i, boolean z) {
+        super(i, z);
+        this.k = -1;
     }
 
-    @Override // h9
-    public final void j(ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        final byte b = 1;
-        actionBarPopupWindow$ActionBarPopupWindowLayout.setBackgroundColor(vo2.f(0.18f, -16777216, -1));
-        iba ibaVar = this.c;
-        qba qbaVar = ibaVar.y;
-        pba pbaVar = qbaVar.F;
-        final byte b2 = 0;
-        boolean z = pbaVar != null && pbaVar.f;
-        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, z ? R.drawable.menu_views_reposts : qbaVar.P.a ? R.drawable.menu_views_reactions2 : R.drawable.menu_views_reactions, jh6.M0(z ? 2131744939 : 2131744940, null), false, qbaVar.s);
-        if (!qbaVar.P.a) {
-            c.setAlpha(0.5f);
-        }
-        c.setOnClickListener(new View.OnClickListener(this) { // from class: gba
-            public final /* synthetic */ hba b;
+    public static hba b(String str) {
+        hba hbaVar = new hba(8, false);
+        hbaVar.f = str;
+        return hbaVar;
+    }
 
-            {
-                this.b = this;
-            }
+    public static hba c(TLRPC.User user, boolean z) {
+        hba hbaVar = new hba(3, true);
+        hbaVar.c = user;
+        hbaVar.d = null;
+        hbaVar.j = z;
+        return hbaVar;
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                hba hbaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        qba qbaVar2 = hbaVar.c.y;
-                        eba ebaVar = qbaVar2.P;
-                        if (!ebaVar.a) {
-                            eba ebaVar2 = qbaVar2.N;
-                            if (ebaVar2 != null) {
-                                ebaVar.a = true;
-                                ebaVar2.a = true;
-                            } else {
-                                ebaVar.a = true;
+    @Override // na
+    public final boolean a(na naVar) {
+        if (this != naVar) {
+            if (hba.class == naVar.getClass()) {
+                hba hbaVar = (hba) naVar;
+                if (this.j == hbaVar.j) {
+                    if (this.a == 8) {
+                        if (TextUtils.equals(this.g, hbaVar.g)) {
+                            if ((this.l == null) != (hbaVar.l == null)) {
                             }
-                            qbaVar2.g(true);
-                            qbaVar2.e();
-                            qbaVar2.O.a(qbaVar2);
                         }
-                        hba hbaVar2 = qbaVar2.f;
-                        if (hbaVar2 != null) {
-                            hbaVar2.a();
-                            break;
-                        }
-                        break;
-                    default:
-                        qba qbaVar3 = hbaVar.c.y;
-                        eba ebaVar3 = qbaVar3.P;
-                        if (ebaVar3.a) {
-                            eba ebaVar4 = qbaVar3.N;
-                            if (ebaVar4 != null) {
-                                ebaVar3.a = false;
-                                ebaVar4.a = false;
-                            } else {
-                                ebaVar3.a = false;
-                            }
-                            qbaVar3.g(true);
-                            qbaVar3.e();
-                            qbaVar3.O.a(qbaVar3);
-                        }
-                        hba hbaVar3 = qbaVar3.f;
-                        if (hbaVar3 != null) {
-                            hbaVar3.a();
-                            break;
-                        }
-                        break;
+                    }
                 }
             }
-        });
-        c8 c2 = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, !qbaVar.P.a ? R.drawable.menu_views_recent2 : R.drawable.menu_views_recent, jh6.M0(2131744938, null), false, qbaVar.s);
-        if (qbaVar.P.a) {
-            c2.setAlpha(0.5f);
+            return false;
         }
-        c2.setOnClickListener(new View.OnClickListener(this) { // from class: gba
-            public final /* synthetic */ hba b;
+        return true;
+    }
 
-            {
-                this.b = this;
+    public final boolean equals(Object obj) {
+        long m;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || hba.class != obj.getClass()) {
+            return false;
+        }
+        hba hbaVar = (hba) obj;
+        int i = this.a;
+        if (i != hbaVar.a) {
+            return false;
+        }
+        if (i == -1 && this.k != hbaVar.k) {
+            return false;
+        }
+        if (i == 3) {
+            TLRPC.User user = this.c;
+            long j = 0;
+            if (user != null) {
+                m = user.id;
+            } else {
+                TLRPC.InputPeer inputPeer = this.d;
+                m = inputPeer != null ? ri3.m(inputPeer) : 0L;
             }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                hba hbaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        qba qbaVar2 = hbaVar.c.y;
-                        eba ebaVar = qbaVar2.P;
-                        if (!ebaVar.a) {
-                            eba ebaVar2 = qbaVar2.N;
-                            if (ebaVar2 != null) {
-                                ebaVar.a = true;
-                                ebaVar2.a = true;
-                            } else {
-                                ebaVar.a = true;
-                            }
-                            qbaVar2.g(true);
-                            qbaVar2.e();
-                            qbaVar2.O.a(qbaVar2);
-                        }
-                        hba hbaVar2 = qbaVar2.f;
-                        if (hbaVar2 != null) {
-                            hbaVar2.a();
-                            break;
-                        }
-                        break;
-                    default:
-                        qba qbaVar3 = hbaVar.c.y;
-                        eba ebaVar3 = qbaVar3.P;
-                        if (ebaVar3.a) {
-                            eba ebaVar4 = qbaVar3.N;
-                            if (ebaVar4 != null) {
-                                ebaVar3.a = false;
-                                ebaVar4.a = false;
-                            } else {
-                                ebaVar3.a = false;
-                            }
-                            qbaVar3.g(true);
-                            qbaVar3.e();
-                            qbaVar3.O.a(qbaVar3);
-                        }
-                        hba hbaVar3 = qbaVar3.f;
-                        if (hbaVar3 != null) {
-                            hbaVar3.a();
-                            break;
-                        }
-                        break;
+            TLRPC.User user2 = hbaVar.c;
+            if (user2 != null) {
+                j = user2.id;
+            } else {
+                TLRPC.InputPeer inputPeer2 = hbaVar.d;
+                if (inputPeer2 != null) {
+                    j = ri3.m(inputPeer2);
                 }
             }
-        });
-        View l8Var = new l8(jwb.H8, qbaVar.s, ibaVar.getContext());
-        l8Var.setTag(R.id.fit_width_tag, 1);
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(l8Var, b1f.o(-1, 8));
-        String M0 = jh6.M0(z ? 2131744075 : 2131744018, null);
-        e83 e83Var = qbaVar.s;
-        TextView textView = new TextView(actionBarPopupWindow$ActionBarPopupWindowLayout.getContext());
-        textView.setTextSize(1, 13.0f);
-        hxb.X(textView, jwb.j5, e83Var);
-        textView.setPadding(am.M(13.0f), am.M(8.0f), am.M(13.0f), am.M(8.0f));
-        textView.setText(M0);
-        textView.setTag(R.id.fit_width_tag, 1);
-        textView.setMaxWidth(am.M(200.0f));
-        actionBarPopupWindow$ActionBarPopupWindowLayout.a(textView, b1f.o(-1, -2));
+            if (m != j) {
+                return false;
+            }
+        }
+        int i2 = this.a;
+        if (i2 == 6 && this.e != hbaVar.e) {
+            return false;
+        }
+        if (i2 == 7 && !TextUtils.equals(this.f, hbaVar.f)) {
+            return false;
+        }
+        if (this.a == 8 && !TextUtils.equals(this.f, hbaVar.f)) {
+            return false;
+        }
+        if (this.a != 9 || (TextUtils.equals(this.f, hbaVar.f) && this.h == hbaVar.h && this.i == hbaVar.i)) {
+            return this.a != 10 || this.p == hbaVar.p;
+        }
+        return false;
     }
 }

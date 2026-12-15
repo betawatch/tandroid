@@ -1,332 +1,111 @@
 // default package
 
-import android.content.Context;
-import android.view.Surface;
+import android.animation.ObjectAnimator;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.p;
-import org.webrtc.AudioSource;
-import org.webrtc.AudioTrack;
-import org.webrtc.IceCandidate;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.PeerConnection;
-import org.webrtc.PeerConnectionFactory;
-import org.webrtc.RtpSender;
-import org.webrtc.RtpTransceiver;
-import org.webrtc.SdpObserver;
-import org.webrtc.StatsObserver;
-import org.webrtc.VideoSource;
-import org.webrtc.VideoTrack;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ms6 implements qs6, jy, sv2, v47, ud, wh7, ne9, zf3, n03, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeRunnable, nhb {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public abstract class ms6 extends FrameLayout {
+    public TextView a;
+    public TextView b;
+    public k01 c;
+    public long d;
 
-    public /* synthetic */ ms6(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, Context context) {
-        this.a = (byte) 10;
-        this.c = notificationsCustomSettingsActivity;
-        this.b = context;
-    }
-
-    @Override // n03
-    public final void D(k03 k03Var) {
-        m88 m88Var = (m88) this.b;
-        int intValue = ((Integer) ((View) this.c).getTag()).intValue();
-        EditTextBoldCursor editTextBoldCursor = m88Var.Z[intValue];
-        String str = k03Var.d;
-        if (intValue == 5) {
-            m88Var.s = str;
+    public final void a(ArrayList arrayList, boolean z) {
+        TextView textView = this.b;
+        k01 k01Var = this.c;
+        super.setEnabled(z);
+        TextView textView2 = this.a;
+        if (arrayList != null) {
+            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(k01Var, "alpha", z ? 1.0f : 0.5f));
+            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
         } else {
-            m88Var.w = str;
+            textView2.setAlpha(z ? 1.0f : 0.5f);
+            k01Var.setAlpha(z ? 1.0f : 0.5f);
+            textView.setAlpha(z ? 1.0f : 0.5f);
         }
-        editTextBoldCursor.setText(k03Var.a);
     }
 
-    @Override // qs6
-    public final int a(Object obj) {
-        Context context = (Context) this.b;
-        sr4 sr4Var = (sr4) this.c;
-        is6 is6Var = (is6) obj;
-        String str = is6Var.b;
-        return ((str.equals(sr4Var.t) || str.equals(rs6.c(sr4Var))) && is6Var.c(context, sr4Var, false) && is6Var.d(sr4Var)) ? 1 : 0;
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        return true;
     }
 
-    @Override // sv2
-    public final void accept(Object obj) {
-        byte b = this.a;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
-        switch (b) {
-            case 2:
-                y47 y47Var = (y47) obj3;
-                iac iacVar = (iac) obj2;
-                fo8 fo8Var = (fo8) obj;
-                fu5 fu5Var = iacVar.H;
-                if (!fu5Var.isEmpty()) {
-                    hac c = iacVar.a().c();
-                    bic it = fu5Var.values().iterator();
-                    while (it.hasNext()) {
-                        fac facVar = (fac) it.next();
-                        z9c z9cVar = (z9c) y47Var.d.n.get(facVar.a.b);
-                        if (z9cVar == null || facVar.a.a != z9cVar.a) {
-                            c.a(facVar);
-                        } else {
-                            c.a(new fac(z9cVar, facVar.b));
-                        }
-                    }
-                    iacVar = c.b();
-                }
-                fo8Var.M(iacVar);
-                break;
-            case 3:
-                y47 y47Var2 = (y47) obj3;
-                Surface surface = (Surface) obj2;
-                fo8 fo8Var2 = (fo8) obj;
-                ((e37) y47Var2.a.get()).getClass();
-                if (surface != null) {
-                    w47 w47Var = new w47(surface);
-                    y47Var2.n = w47Var;
-                    fo8Var2.Q(w47Var);
-                    break;
+    public long getSize() {
+        return this.d;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        canvas.drawLine(fi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, vxb.h0);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onInterceptTouchEvent(motionEvent);
+        }
+        return true;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(80.0f), TLObject.FLAG_30));
+        setMeasuredDimension(View.MeasureSpec.getSize(i), bm.M(80.0f));
+        int measuredWidth = getMeasuredWidth() - bm.M(42.0f);
+        TextView textView = this.b;
+        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
+        this.a.measure(View.MeasureSpec.makeMeasureSpec(o40.d(8.0f, measuredWidth - textView.getMeasuredWidth(), bm.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
+        this.c.measure(zs8.f(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(30.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (isEnabled()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        return true;
+    }
+
+    public void setSize(long j) {
+        float max;
+        float f;
+        float f2;
+        this.d = j;
+        this.b.setText(fi6.a0("AutodownloadSizeLimitUpTo", null, 2131753758, bm.j0(j, false, false)));
+        long j2 = j - 512000;
+        if (j2 < 536576) {
+            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
+        } else {
+            long j3 = j - 1048576;
+            if (j3 < 9437184) {
+                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
+            } else {
+                long j4 = j - 10485760;
+                if (j4 < 94371840) {
+                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
+                    f = 0.5f;
                 } else {
-                    fo8Var2.Q(null);
-                    y47Var2.n = null;
-                    break;
+                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
+                    f = 0.75f;
                 }
-            case 4:
-            case 5:
-            default:
-                jq jqVar = (jq) obj3;
-                ((f57) obj).j(jqVar.b, (b57) jqVar.c, (qy6) obj2);
-                break;
-            case 6:
-                d27 d27Var = (d27) obj2;
-                e37 e37Var = (e37) ((y47) obj3).a.get();
-                if (e37Var != null && !e37Var.i()) {
-                    pt5 c2 = jwe.c(Boolean.TRUE);
-                    a37 a37Var = new a37(e37Var, d27Var, false);
-                    c2.b(new gw4((Object) c2, (Object) a37Var, (byte) 0), new ng2(e37Var, (byte) 3));
-                    break;
-                }
-                break;
+                f2 = max + f;
+            }
         }
+        this.c.setProgress(Math.min(1.0f, f2));
     }
 
-    @Override // jy
-    public final pd6 apply(Object obj) {
-        b27 b27Var = (b27) obj;
-        ((e37) this.b).s((d27) this.c, b27Var);
-        return jwe.c(b27Var);
-    }
-
-    @Override // wh7
-    public final boolean b(TLRPC.TL_error tL_error) {
-        tv2 tv2Var = (tv2) this.b;
-        TLRPC.User user = (TLRPC.User) this.c;
-        if (tv2Var != null) {
-            tv2Var.accept(user);
-        }
-        return tL_error == null || !"USER_PRIVACY_RESTRICTED".equals(tL_error.text);
-    }
-
-    @Override // ne9
-    public final void c(float f, float f2, int i, View view) {
-        ((NotificationsCustomSettingsActivity) this.c).l0((Context) this.b, view, i, f, f2);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
-    public final Object call(long j) {
-        Boolean lambda$getStats$31;
-        RtpSender lambda$addTrack$24;
-        RtpTransceiver lambda$addTransceiver$28;
-        AudioTrack lambda$createAudioTrack$7;
-        VideoTrack lambda$createVideoTrack$4;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 19:
-                lambda$getStats$31 = ((PeerConnection) obj2).lambda$getStats$31((StatsObserver) obj, j);
-                return lambda$getStats$31;
-            case 21:
-                lambda$addTrack$24 = ((PeerConnection) obj2).lambda$addTrack$24((List) obj, j);
-                return lambda$addTrack$24;
-            case 24:
-                lambda$addTransceiver$28 = ((PeerConnection) obj2).lambda$addTransceiver$28((RtpTransceiver.RtpTransceiverInit) obj, j);
-                return lambda$addTransceiver$28;
-            case 26:
-                lambda$createAudioTrack$7 = PeerConnectionFactory.lambda$createAudioTrack$7((AudioSource) obj2, (String) obj, j);
-                return lambda$createAudioTrack$7;
-            default:
-                lambda$createVideoTrack$4 = PeerConnectionFactory.lambda$createVideoTrack$4((VideoSource) obj2, (String) obj, j);
-                return lambda$createVideoTrack$4;
-        }
-    }
-
-    @Override // nhb
-    public final void d(cib cibVar, boolean z, boolean z2, boolean z3, boolean z4, TLRPC.InputPeer inputPeer, int i, sdb sdbVar, lab labVar) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 28:
-                zd8 zd8Var = (zd8) obj2;
-                TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj;
-                TL_stories.TL_stories_editStory tL_stories_editStory = new TL_stories.TL_stories_editStory();
-                tL_stories_editStory.peer = li7.s1(zd8Var.c2).j1(storyItem.dialogId);
-                tL_stories_editStory.id = storyItem.id;
-                tL_stories_editStory.flags |= 4;
-                tL_stories_editStory.privacy_rules = cibVar.b;
-                ConnectionsManager.getInstance(zd8Var.c2).sendRequest(tL_stories_editStory, new jv0((Object) zd8Var, (Object) sdbVar, (Object) storyItem, (Object) cibVar, (byte) 15));
-                break;
-            default:
-                ud8 ud8Var = (ud8) obj2;
-                eib eibVar = (eib) obj;
-                zd8 zd8Var2 = ud8Var.x;
-                yd8 yd8Var = zd8Var2.o1;
-                TL_stories.StoryItem storyItem2 = yd8Var.a;
-                if ((storyItem2 != null && storyItem2.pinned) != z3) {
-                    li7.s1(zd8Var2.c2).O1().r0(zd8Var2.b1, zd8Var2.V0, z3, null);
-                }
-                TL_stories.StoryItem storyItem3 = yd8Var.a;
-                if (storyItem3 != null) {
-                    TLRPC.MessageMedia messageMedia = storyItem3.media;
-                    if (messageMedia instanceof TLRPC.TL_messageMediaVideoStream) {
-                        TLRPC.InputGroupCall inputGroupCall = ((TLRPC.TL_messageMediaVideoStream) messageMedia).call;
-                        TL_phone.toggleGroupCallSettings togglegroupcallsettings = new TL_phone.toggleGroupCallSettings();
-                        togglegroupcallsettings.call = inputGroupCall;
-                        togglegroupcallsettings.messages_enabled = Boolean.valueOf(z);
-                        togglegroupcallsettings.send_paid_messages_stars = Long.valueOf(i);
-                        ConnectionsManager.getInstance(zd8Var2.c2).sendRequest(togglegroupcallsettings, new dr7(ud8Var, eibVar, (byte) 7));
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // zf3
-    public final void e(v49 v49Var) {
-        zf3 zf3Var = (zf3) this.b;
-        zf3 zf3Var2 = (zf3) this.c;
-        zf3Var.e(v49Var);
-        zf3Var2.e(v49Var);
-    }
-
-    @Override // v47
-    public final Object n(e37 e37Var, d27 d27Var, int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        v47 v47Var = (v47) this.b;
-        switch (b) {
-            case 4:
-                return e37Var.i() ? jwe.c(new yha(-100)) : nkc.h0((pd6) v47Var.n(e37Var, d27Var, i), new jw2((Object) e37Var, (Object) d27Var, obj, (byte) 16));
-            default:
-                return e37Var.i() ? jwe.c(new yha(-100)) : nkc.h0((pd6) v47Var.n(e37Var, d27Var, i), new jw2((Object) e37Var, (Object) d27Var, obj, (byte) 17));
-        }
-    }
-
-    @Override // ne9
-    public final boolean o0(View view) {
-        return false;
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 8:
-                ((boolean[]) obj)[0] = true;
-                ((y67) obj2).Q();
-                break;
-            case 9:
-            case 10:
-            case 12:
-            case 15:
-            default:
-                p pVar = (p) obj2;
-                pVar.c0 = true;
-                pVar.b0.email_unconfirmed_pattern = (String) obj;
-                pVar.Q0();
-                break;
-            case 11:
-                ((e08) obj2).a((TL_stars.TL_starGiftUnique) obj);
-                break;
-            case 13:
-                m88 m88Var = (m88) obj2;
-                boolean[] zArr = (boolean[]) obj;
-                if (!m88Var.w0) {
-                    m88Var.t1.clear();
-                }
-                m88Var.u1.clear();
-                t78 t78Var = m88Var.C1;
-                t78Var.d.d1(m88Var.F, m88Var.G, m88Var.H, zArr[0], null, null, t78Var.b);
-                m88Var.finishFragment();
-                break;
-            case 14:
-                int[] iArr = ((m88) obj2).y;
-                iArr[2] = 0;
-                iArr[1] = 0;
-                iArr[0] = 0;
-                ((EditTextBoldCursor) obj).setText(jh6.M0(2131747152, null));
-                break;
-            case 16:
-                ((m88) obj2).v1((TLRPC.TL_auth_passwordRecovery) obj);
-                break;
-        }
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
-    public final void run() {
-        ((PeerConnection) this.b).lambda$setLocalDescription$6((SdpObserver) this.c);
-    }
-
-    public /* synthetic */ ms6(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeCallable
-    public final Object call() {
-        Boolean lambda$removeTrack$27;
-        Boolean lambda$setConfiguration$12;
-        Boolean lambda$removeIceCandidates$15;
-        Boolean lambda$addIceCandidate$13;
-        byte b = this.a;
-        Object obj = this.c;
-        PeerConnection peerConnection = (PeerConnection) this.b;
-        switch (b) {
-            case 18:
-                lambda$removeTrack$27 = peerConnection.lambda$removeTrack$27((RtpSender) obj);
-                return lambda$removeTrack$27;
-            case 19:
-            case 21:
-            default:
-                lambda$addIceCandidate$13 = peerConnection.lambda$addIceCandidate$13((IceCandidate) obj);
-                return lambda$addIceCandidate$13;
-            case 20:
-                lambda$setConfiguration$12 = peerConnection.lambda$setConfiguration$12((PeerConnection.RTCConfiguration) obj);
-                return lambda$setConfiguration$12;
-            case 22:
-                lambda$removeIceCandidates$15 = peerConnection.lambda$removeIceCandidates$15((IceCandidate[]) obj);
-                return lambda$removeIceCandidates$15;
-        }
-    }
-
-    @Override // ne9
-    public final void O(View view, float f, float f2) {
+    public void setText(String str) {
+        this.a.setText(str);
     }
 }

@@ -1,36 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class zg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jh6 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ y46 d;
+import android.net.Uri;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-    public /* synthetic */ zg6(jh6 jh6Var, String str, y46 y46Var, byte b) {
-        this.a = b;
-        this.b = jh6Var;
-        this.c = str;
-        this.d = y46Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class zg6 {
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final ia3 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
+
+    public zg6(yg6 yg6Var) {
+        this.a = yg6Var.a;
+        this.b = yg6Var.b;
+        this.c = yg6Var.d;
+        this.d = yg6Var.e;
+        this.e = yg6Var.c;
+        this.f = yg6Var.f;
+        this.g = yg6Var.g;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        y46 y46Var = this.d;
-        String str = this.c;
-        jh6 jh6Var = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new zg6(jh6Var, str, y46Var, b2));
-                break;
-            default:
-                li7.e1().edit().putBoolean("langpack_patched" + str, true).apply();
-                y46Var.run();
-                jh6Var.Q = false;
-                break;
-        }
+    public final yg6 a() {
+        yg6 yg6Var = new yg6();
+        yg6Var.a = this.a;
+        yg6Var.b = this.b;
+        yg6Var.d = this.c;
+        yg6Var.e = this.d;
+        yg6Var.c = this.e;
+        yg6Var.f = this.f;
+        yg6Var.g = this.g;
+        return yg6Var;
     }
 }

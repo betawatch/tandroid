@@ -1,38 +1,60 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class uz7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
+public final class uz7 extends l56 implements ov4 {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ a08 c;
 
-    public /* synthetic */ uz7(int i, String str) {
-        this.c = i;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ uz7(a08 a08Var, byte b) {
+        super(0);
+        this.b = b;
+        this.c = a08Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r3v2 */
+    /* JADX WARN: Type inference failed for: r3v3 */
+    /* JADX WARN: Type inference failed for: r3v4, types: [java.lang.Object] */
+    @Override // ov4
+    public final Object invoke() {
+        xt4 xt4Var;
+        byte b = this.b;
+        fjc fjcVar = fjc.a;
+        a08 a08Var = this.c;
         switch (b) {
             case 0:
-                e41 t = b08.h().t(jh6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                a08Var.a();
+                break;
+            case 1:
+                xt4 xt4Var2 = a08Var.c;
+                if (xt4Var2 == null) {
+                    kt ktVar = a08Var.b;
+                    ListIterator listIterator = ktVar.listIterator(ktVar.c);
+                    while (true) {
+                        if (listIterator.hasPrevious()) {
+                            xt4Var = listIterator.previous();
+                            if (((xt4) xt4Var).a) {
+                            }
+                        } else {
+                            xt4Var = 0;
+                        }
+                    }
+                    xt4Var2 = xt4Var;
+                }
+                a08Var.c = null;
+                if (xt4Var2 != null) {
+                    xt4Var2.a();
+                    break;
+                }
                 break;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                a08Var.a();
                 break;
         }
-    }
-
-    public /* synthetic */ uz7(String str, int i) {
-        this.b = str;
-        this.c = i;
+        return fjcVar;
     }
 }

@@ -1,136 +1,241 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.view.ViewGroup;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class beb {
-    public final int a;
-    public final long b;
-    public final boolean c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public final ArrayList g = new ArrayList();
-    public final ArrayList h = new ArrayList();
-    public boolean i;
-    public final /* synthetic */ meb j;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class beb implements gz2 {
+    public final /* synthetic */ meb a;
 
-    public beb(int i, long j, meb mebVar) {
-        this.j = mebVar;
-        this.a = i;
-        this.b = j;
-        this.c = j == djc.h(i).e();
-        d();
+    public beb(meb mebVar) {
+        this.a = mebVar;
     }
 
-    public final boolean a() {
-        return (this.c || this.j.h(this.b)) && this.f && this.h.size() < li7.s1(this.a).n4.C.f();
+    @Override // gz2
+    public final boolean A() {
+        return true;
     }
 
-    public final geb b(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                return null;
-            }
-            geb gebVar = (geb) arrayList.get(i2);
-            if (i == gebVar.a) {
-                return gebVar;
-            }
-            i2++;
+    @Override // gz2
+    public final boolean B(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final void C(TLRPC.Document document) {
+        meb mebVar = this.a;
+        mebVar.I1.documents.remove(document);
+        boolean isEmpty = mebVar.I1.documents.isEmpty();
+        if (isEmpty) {
+            mebVar.dismiss();
         }
+        mebVar.j1.f();
+        de deVar = new de(3, mebVar.H0, mebVar.getContext());
+        deVar.r(350L);
+        TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
+        tL_stickers_removeStickerFromSet.sticker = my6.c0(document, "").document;
+        ConnectionsManager.getInstance(mebVar.a).sendRequest(tL_stickers_removeStickerFromSet, new ik1((Object) this, isEmpty, (Object) deVar, (byte) 15));
     }
 
-    public final int c(int i) {
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.h;
-            if (i2 >= arrayList.size()) {
-                return -1;
-            }
-            if (i == ((geb) arrayList.get(i2)).a) {
-                return i2;
-            }
-            i2++;
+    @Override // gz2
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean F() {
+        return true;
+    }
+
+    @Override // gz2
+    public final q06 G(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // gz2
+    public final void J(gga ggaVar) {
+        this.a.H0(ggaVar);
+    }
+
+    @Override // gz2
+    public final boolean L() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean Q(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final Boolean S(TLRPC.Document document) {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean T() {
+        return false;
+    }
+
+    @Override // gz2
+    public final long a() {
+        e eVar = this.a.B1;
+        if (eVar instanceof gw1) {
+            return ((gw1) eVar).a();
         }
+        return 0L;
     }
 
-    public final void d() {
-        if (this.e || this.f) {
+    @Override // gz2
+    public final boolean b() {
+        jeb jebVar = this.a.R1;
+        return jebVar != null && jebVar.b();
+    }
+
+    @Override // gz2
+    public final boolean c() {
+        jeb jebVar = this.a.R1;
+        return jebVar != null && jebVar.c();
+    }
+
+    @Override // gz2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean f() {
+        return this.a.N1 != null;
+    }
+
+    @Override // gz2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean h() {
+        TLRPC.StickerSet stickerSet;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.a.I1;
+        return tL_messages_stickerSet == null || (stickerSet = tL_messages_stickerSet.set) == null || !stickerSet.emojis;
+    }
+
+    @Override // gz2
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean j(int i) {
+        return this.a.R1 != null;
+    }
+
+    @Override // gz2
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
+        meb mebVar = this.a;
+        jeb jebVar = mebVar.R1;
+        if (jebVar == null) {
             return;
         }
-        byte b = 1;
-        this.e = true;
-        boolean z = this.d;
-        long j = this.b;
-        int i = this.a;
-        if (z) {
-            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
-            tL_getAlbums.peer = li7.s1(i).j1(j);
-            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new lu9(this, (byte) 12));
-        } else {
-            zk7 a0 = zk7.a0(i);
-            a0.a.b(new jv6((Object) a0, j, (Object) new lx8(this, b), (byte) 15));
-        }
+        jebVar.e(document, str, obj, null, mebVar.Y1, z, i, 0);
+        mebVar.dismiss();
     }
 
-    public final void e(ArrayList arrayList) {
-        HashMap hashMap = new HashMap();
-        ArrayList arrayList2 = this.h;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            geb gebVar = (geb) obj;
-            hashMap.put(Integer.valueOf(gebVar.a), gebVar);
-        }
-        ArrayList arrayList3 = new ArrayList();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj2;
-            num.intValue();
-            geb gebVar2 = (geb) hashMap.get(num);
-            if (gebVar2 != null) {
-                arrayList3.add(gebVar2);
-            }
-        }
-        arrayList2.clear();
-        arrayList2.addAll(arrayList3);
+    @Override // gz2
+    public final void m(TLRPC.Document document) {
+        meb mebVar = this.a;
+        meb.B0(mebVar.B1, mebVar.I1, document);
     }
 
-    public final void f() {
-        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
-        int i = this.a;
-        tL_reorderAlbums.peer = li7.s1(i).j1(this.b);
-        tL_reorderAlbums.order = new ArrayList<>();
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            tL_reorderAlbums.order.add(Integer.valueOf(((geb) obj).a));
-        }
-        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
+    @Override // gz2
+    public final boolean n() {
+        return false;
     }
 
-    public final void g(boolean z) {
-        int i = this.a;
-        zk7 a0 = zk7.a0(i);
-        cr3 cr3Var = a0.a;
-        long j = this.b;
-        cr3Var.b(new hk7(a0, j, this.h, (byte) 3));
-        if (z) {
-            ru7.f(i).k(ru7.m3, Long.valueOf(j), this);
-        }
+    @Override // gz2
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // gz2
+    public final xa7 x() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean y() {
+        return false;
+    }
+
+    @Override // gz2
+    public final void E(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void M() {
+    }
+
+    @Override // gz2
+    public final void O() {
+    }
+
+    @Override // gz2
+    public final void R(String str) {
+    }
+
+    @Override // gz2
+    public final void l(String str) {
+    }
+
+    @Override // gz2
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void p() {
+    }
+
+    @Override // gz2
+    public final void q() {
+    }
+
+    @Override // gz2
+    public final void r(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void v(String str) {
+    }
+
+    @Override // gz2
+    public final void z(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void K(Object obj, Object obj2) {
+    }
+
+    @Override // gz2
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // gz2
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // gz2
+    public final void w(CharSequence charSequence, String str, tx1 tx1Var) {
+    }
+
+    @Override // gz2
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
     }
 }

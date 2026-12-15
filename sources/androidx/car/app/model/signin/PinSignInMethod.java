@@ -3,9 +3,9 @@ package androidx.car.app.model.signin;
 import androidx.car.app.model.CarText;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class PinSignInMethod implements ata {
+public final class PinSignInMethod implements jua {
     private static final int MAX_PIN_LENGTH = 12;
     private final CarText mPinCode;
 
@@ -13,13 +13,13 @@ public final class PinSignInMethod implements ata {
         Objects.requireNonNull(charSequence);
         int length = charSequence.length();
         if (length == 0) {
-            ih6.i("PIN must not be empty");
+            ei6.j("PIN must not be empty");
             throw null;
         }
         if (length <= 12) {
             this.mPinCode = CarText.create(charSequence);
         } else {
-            ih6.i("PIN must not be longer than 12 characters");
+            ei6.j("PIN must not be longer than 12 characters");
             throw null;
         }
     }

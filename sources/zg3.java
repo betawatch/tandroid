@@ -1,64 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zg3 {
-    public final i89 a;
-    public final byte b;
-    public final byte c;
+public final class zg3 extends mva implements dob {
+    public final String r;
+    public final mob s;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zg3(i89 i89Var, int i, int i2) {
-        h5f.a(i89Var, "Null dependency anInterface.");
-        this.a = i89Var;
-        this.b = i;
-        this.c = i2;
+    public zg3(String str, mob mobVar) {
+        super(new iob[2], new job[2]);
+        this.r = str;
+        q(1024);
+        this.s = mobVar;
     }
 
-    public static zg3 a(i89 i89Var) {
-        return new zg3(i89Var, 1, 0);
+    @Override // mva
+    public final nc3 f() {
+        return new iob();
     }
 
-    public static zg3 b(Class cls) {
-        return new zg3(1, 0, cls);
+    @Override // mva
+    public final pc3 g() {
+        return new rva(this);
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof zg3)) {
-            return false;
-        }
-        zg3 zg3Var = (zg3) obj;
-        return this.a.equals(zg3Var.a) && this.b == zg3Var.b && this.c == zg3Var.c;
+    @Override // ic3
+    public final String getName() {
+        return this.r;
     }
 
-    public final int hashCode() {
-        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c;
+    @Override // mva
+    public final lc3 h(Throwable th) {
+        return new eob("Unexpected decode error", th);
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder sb = new StringBuilder("Dependency{anInterface=");
-        sb.append(this.a);
-        sb.append(", type=");
-        byte b = this.b;
-        sb.append(b == 1 ? "required" : b == 0 ? "optional" : "set");
-        sb.append(", injection=");
-        byte b2 = this.c;
-        if (b2 == 0) {
-            str = "direct";
-        } else if (b2 == 1) {
-            str = "provider";
-        } else {
-            if (b2 != 2) {
-                k47.b(gp9.k(b2, "Unsupported injection: "));
-                return null;
+    @Override // mva
+    public final lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z) {
+        iob iobVar = (iob) nc3Var;
+        job jobVar = (job) pc3Var;
+        try {
+            ByteBuffer byteBuffer = iobVar.c;
+            byteBuffer.getClass();
+            byte[] array = byteBuffer.array();
+            int limit = byteBuffer.limit();
+            mob mobVar = this.s;
+            if (z) {
+                mobVar.reset();
             }
-            str = "deferred";
+            cob i = mobVar.i(0, limit, array);
+            long j = iobVar.e;
+            long j2 = iobVar.r;
+            jobVar.timeUs = j;
+            jobVar.a = i;
+            if (j2 != Long.MAX_VALUE) {
+                j = j2;
+            }
+            jobVar.b = j;
+            jobVar.shouldBeSkipped = false;
+            return null;
+        } catch (eob e) {
+            return e;
         }
-        return j10.k(sb, str, "}");
     }
 
-    public zg3(int i, int i2, Class cls) {
-        this(i89.a(cls), i, i2);
+    @Override // dob
+    public final void b(long j) {
     }
 }

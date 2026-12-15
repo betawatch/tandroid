@@ -1,16 +1,9 @@
 // default package
 
-import android.os.Looper;
+import android.graphics.Paint;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class j55 {
-    public static final j55 c = new j55(new rrf(13), Looper.getMainLooper());
-    public final rrf a;
-    public final Looper b;
-
-    public j55(rrf rrfVar, Looper looper) {
-        this.a = rrfVar;
-        this.b = looper;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface j55 extends b55 {
+    void t(Paint paint, float f, float f2, float f3, float f4, float f5);
 }

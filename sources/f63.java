@@ -1,32 +1,322 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class f63 extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ i63 e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class f63 extends View {
+    public final Paint a;
+    private final Path b;
+    public final RectF c;
+    public final Matrix d;
+    public final Matrix e;
+    public final Matrix f;
+    public final Matrix h;
+    public final Matrix n;
+    public final Matrix r;
+    public final /* synthetic */ g63 s;
 
-    public f63(i63 i63Var, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.e = i63Var;
-        this.a = z;
-        this.b = z2;
-        this.c = z3;
-        this.d = z4;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f63(g63 g63Var, Context context) {
+        super(context);
+        this.s = g63Var;
+        this.a = new Paint(1);
+        this.b = new Path();
+        this.c = new RectF();
+        this.d = new Matrix();
+        this.e = new Matrix();
+        this.f = new Matrix();
+        this.h = new Matrix();
+        this.n = new Matrix();
+        this.r = new Matrix();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        i63 i63Var = this.e;
-        i63Var.G = false;
-        if (this.a) {
+    private float getContainerHeight() {
+        return ((getHeight() - (!(getContext() instanceof BubbleActivity) ? bm.m : 0.0f)) - this.s.f.E) - bm.M(32.0f);
+    }
+
+    private float getContainerWidth() {
+        return getWidth() - bm.M(32.0f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x00a0, code lost:
+    
+        if (r15 != false) goto L47;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:45:0x0060, code lost:
+    
+        if (r15 == false) goto L24;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(Matrix matrix, boolean z) {
+        int currentWidth;
+        int currentHeight;
+        iu6 iu6Var;
+        g63 g63Var = this.s;
+        currentWidth = g63Var.getCurrentWidth();
+        currentHeight = g63Var.getCurrentHeight();
+        p63 p63Var = g63Var.x;
+        int i = p63Var.i;
+        if (i == 90 || i == 270) {
+            currentHeight = currentWidth;
+            currentWidth = currentHeight;
+        }
+        float f = 1.0f;
+        float f2 = 0.0f;
+        float f3 = ((p63Var.l - 1.0f) * (z ? 1.0f : 0.0f)) + 1.0f;
+        float f4 = currentWidth;
+        float containerWidth = getContainerWidth() / f4;
+        float f5 = currentHeight;
+        if (containerWidth * f5 > getContainerHeight()) {
+            containerWidth = getContainerHeight() / f5;
+        }
+        boolean z2 = (g63Var.y.Q / 90) % 2 == 1;
+        matrix.preTranslate(p63Var.d, p63Var.e);
+        float f6 = (p63Var.f / f3) * containerWidth;
+        whb whbVar = g63Var.y;
+        if (whbVar != null && (iu6Var = whbVar.m0) != null) {
+            if (z) {
+                f = iu6Var.c;
+            }
+            f = f6;
+        }
+        matrix.preScale(f, f);
+        float f7 = p63Var.b;
+        float f8 = p63Var.c;
+        if (g63Var.E && z) {
+            iu6 iu6Var2 = g63Var.y.m0;
+            float f9 = iu6Var2 == null ? 0.0f : !z2 ? iu6Var2.a : iu6Var2.b;
+            f8 = iu6Var2 == null ? 0.0f : !z2 ? iu6Var2.b : iu6Var2.a;
+            f7 = f9;
+        }
+        matrix.preTranslate(f7 * f4, f8 * f5);
+        whb whbVar2 = g63Var.y;
+        float f10 = whbVar2.Q + p63Var.g + i;
+        iu6 iu6Var3 = whbVar2.m0;
+        if (iu6Var3 != null) {
+            if (z) {
+                f2 = iu6Var3.d + iu6Var3.k;
+            }
+            f2 = f10;
+        }
+        matrix.preRotate(f2);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x01da, code lost:
+    
+        if (r9.l != false) goto L50;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x01d2  */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x024a  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x02ab  */
+    /* JADX WARN: Removed duplicated region for block: B:50:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0274  */
+    /* JADX WARN: Removed duplicated region for block: B:57:0x01de  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(Canvas canvas, boolean z) {
+        float f;
+        float f2;
+        Canvas canvas2;
+        float f3;
+        boolean z2;
+        boolean z3;
+        float f4;
+        float f5;
+        g63 g63Var = this.s;
+        int[] iArr = g63Var.s;
+        int[] iArr2 = g63Var.w;
+        clb clbVar = g63Var.a;
+        if (!z) {
+            f = 255.0f;
+            f2 = 2.0f;
+            canvas2 = canvas;
+        } else {
+            if (g63Var.r >= 1.0f) {
+                return;
+            }
+            f = 255.0f;
+            f2 = 2.0f;
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, clbVar.getWidth(), clbVar.getHeight(), (int) (Math.min(1.0f, (1.0f - g63Var.r) * 2.0f) * 255.0f), 31);
+            canvas2.translate(iArr[0] - iArr2[0], iArr[1] - iArr2[1]);
+        }
+        canvas2.save();
+        Paint paint = this.a;
+        paint.setColor(-16777216);
+        paint.setAlpha((int) (g63Var.r * f));
+        canvas2.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
+        if (g63Var.r < 1.0f && !z) {
+            this.b.rewind();
+            float width = clbVar.getWidth();
+            float height = clbVar.getHeight();
+            RectF rectF = this.c;
+            rectF.set(0.0f, 0.0f, width, height);
+            rectF.offset(iArr2[0], iArr2[1]);
+            RectF rectF2 = bm.P;
+            rectF2.set(0.0f, 0.0f, getWidth(), getHeight());
+            bm.Y1(g63Var.r, rectF, rectF2, rectF);
+            float X1 = bm.X1(g63Var.r, bm.M(12.0f), 0);
+            this.b.addRoundRect(rectF, X1, X1, Path.Direction.CW);
+            canvas2.clipPath(this.b);
+        }
+        float f6 = g63Var.r;
+        Matrix matrix = this.f;
+        matrix.reset();
+        Matrix matrix2 = this.h;
+        matrix2.reset();
+        matrix.preTranslate(-iArr[0], -iArr[1]);
+        matrix.preTranslate(iArr2[0], iArr2[1]);
+        matrix.preScale(clbVar.getWidth() / g63Var.y.i0, clbVar.getHeight() / g63Var.y.j0);
+        matrix.preConcat(g63Var.y.n0);
+        matrix.preTranslate(clbVar.getContentWidth() / f2, clbVar.getContentHeight() / f2);
+        matrix2.preTranslate((getContainerWidth() / f2) + bm.M(16.0f), go4.f(getContainerHeight(), bm.M(32.0f), f2, !(getContext() instanceof BubbleActivity) ? bm.m : 0.0f));
+        if (z) {
+            float f7 = g63Var.r;
+            Matrix matrix3 = this.n;
+            Matrix matrix4 = this.d;
+            f3 = f2;
+            if (matrix4 != null) {
+                float[] fArr = bm.i0;
+                matrix.getValues(fArr);
+                float[] fArr2 = bm.j0;
+                matrix4.getValues(fArr2);
+                bm.b2(fArr, fArr2, f7, fArr2);
+                matrix3.setValues(fArr2);
+            }
+            matrix3.preRotate(-g63Var.y.Q);
+            Matrix matrix5 = this.r;
+            if (matrix3.invert(matrix5)) {
+                whb whbVar = g63Var.y;
+                int i = whbVar.Q;
+                iu6 iu6Var = whbVar.m0;
+                boolean z4 = ((i + (iu6Var != null ? iu6Var.k : 0)) / 90) % 2 == 1;
+                float contentWidth = clbVar.getContentWidth();
+                float contentHeight = clbVar.getContentHeight();
+                iu6 iu6Var2 = g63Var.y.m0;
+                if (iu6Var2 != null) {
+                    f4 = iu6Var2.e;
+                    f5 = iu6Var2.f;
+                } else {
+                    f4 = 1.0f;
+                    f5 = 1.0f;
+                }
+                float f8 = ((z4 ? contentHeight : contentWidth) * f4) / f3;
+                if (!z4) {
+                    contentWidth = contentHeight;
+                }
+                float f9 = (contentWidth * f5) / f3;
+                float U1 = bm.U1(1.0f, 4.0f, f6);
+                canvas2.concat(matrix3);
+                canvas2.clipRect((-f8) * U1, (-f9) * U1, f8 * U1, f9 * U1);
+                canvas2.concat(matrix5);
+                z2 = true;
+                a(matrix, z2);
+                a(matrix2, false);
+                gn gnVar = g63Var.b;
+                if (g63Var.E) {
+                    u63 u63Var = g63Var.f.M;
+                    if (u63Var != null) {
+                        z2 = u63Var.j;
+                        z3 = z2;
+                    }
+                    z3 = false;
+                } else {
+                    iu6 iu6Var3 = g63Var.y.m0;
+                    if (iu6Var3 != null) {
+                    }
+                    z3 = false;
+                }
+                float d = gnVar.d(z3);
+                float f10 = 1.0f - (d * f3);
+                matrix2.preScale(f10, 1.0f);
+                matrix.preScale(f10, 1.0f);
+                float y = go4.y(1.0f, d, 4.0f * d, 0.25f);
+                matrix2.preSkew(0.0f, y);
+                matrix.preSkew(0.0f, y);
+                matrix2.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
+                matrix.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
+                float f11 = g63Var.r;
+                float[] fArr3 = bm.i0;
+                matrix.getValues(fArr3);
+                float[] fArr4 = bm.j0;
+                matrix2.getValues(fArr4);
+                bm.b2(fArr3, fArr4, f11, fArr4);
+                Matrix matrix6 = this.e;
+                matrix6.setValues(fArr4);
+                canvas2.concat(matrix6);
+                Paint paint2 = clbVar.R;
+                Matrix matrix7 = clbVar.a0;
+                if (clbVar.n == null) {
+                    canvas2.save();
+                    canvas2.scale(clbVar.getContentWidth() / clbVar.getWidth(), clbVar.getContentHeight() / clbVar.getHeight());
+                    canvas2.concat(clbVar.k0);
+                    clbVar.n.draw(canvas2);
+                    canvas2.restore();
+                } else if (clbVar.a != null && clbVar.d != null) {
+                    matrix7.reset();
+                    matrix7.preScale(clbVar.d.k0 / clbVar.a.getWidth(), clbVar.d.l0 / clbVar.a.getHeight());
+                    paint2.setAlpha(ov7.d4);
+                    canvas2.drawBitmap(clbVar.a, matrix7, paint2);
+                }
+                canvas2.restore();
+                if (z) {
+                    return;
+                }
+                canvas2.restore();
+                return;
+            }
+        } else {
+            f3 = f2;
+        }
+        z2 = true;
+        a(matrix, z2);
+        a(matrix2, false);
+        gn gnVar2 = g63Var.b;
+        if (g63Var.E) {
+        }
+        float d2 = gnVar2.d(z3);
+        float f102 = 1.0f - (d2 * f3);
+        matrix2.preScale(f102, 1.0f);
+        matrix.preScale(f102, 1.0f);
+        float y2 = go4.y(1.0f, d2, 4.0f * d2, 0.25f);
+        matrix2.preSkew(0.0f, y2);
+        matrix.preSkew(0.0f, y2);
+        matrix2.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
+        matrix.preTranslate((-clbVar.getContentWidth()) / f3, (-clbVar.getContentHeight()) / f3);
+        float f112 = g63Var.r;
+        float[] fArr32 = bm.i0;
+        matrix.getValues(fArr32);
+        float[] fArr42 = bm.j0;
+        matrix2.getValues(fArr42);
+        bm.b2(fArr32, fArr42, f112, fArr42);
+        Matrix matrix62 = this.e;
+        matrix62.setValues(fArr42);
+        canvas2.concat(matrix62);
+        Paint paint22 = clbVar.R;
+        Matrix matrix72 = clbVar.a0;
+        if (clbVar.n == null) {
+        }
+        canvas2.restore();
+        if (z) {
+        }
+    }
+
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        if (this.s.y == null) {
             return;
         }
-        i63Var.d(this.b, this.c, this.d, true);
+        b(canvas, false);
     }
 }

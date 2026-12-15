@@ -1,68 +1,81 @@
 // default package
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import android.database.DataSetObserver;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class p73 extends ImageView {
+public final class p73 extends DataSetObserver {
     public final /* synthetic */ byte a;
-    public Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ p73(Object obj, Context context, Object obj2, byte b) {
-        super(context);
+    public /* synthetic */ p73(Object obj, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = obj2;
+        this.b = obj;
     }
 
-    @Override // android.widget.ImageView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                FrameLayout frameLayout = (FrameLayout) this.b;
-                int min = Math.min(View.MeasureSpec.getSize(i), am.M(360.0f));
-                mr5 mr5Var = (mr5) this.c;
-                if (mr5Var.a.getHeight() > 0) {
-                    min = Math.min(min, Math.max(am.M(120.0f), ((((mr5Var.a.getHeight() - mr5Var.a.getPaddingTop()) - mr5Var.a.getPaddingBottom()) - frameLayout.getPaddingTop()) - frameLayout.getPaddingBottom()) - am.M(16.0f)));
-                }
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(min, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
+    @Override // android.database.DataSetObserver
+    public final void onChanged() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
             case 0:
-                r73 r73Var = (r73) this.c;
-                if ((motionEvent.getAction() == 1 || motionEvent.getAction() == 3) && (r73Var.n || r73Var.f)) {
-                    r73Var.n = false;
-                    r73Var.f = false;
-                    removeCallbacks(r73Var.r);
-                    removeCallbacks(r73Var.h);
+                apb apbVar = (apb) obj;
+                apbVar.a = true;
+                apbVar.notifyDataSetChanged();
+                break;
+            case 1:
+                ge6 ge6Var = (ge6) obj;
+                if (ge6Var.P.isShowing()) {
+                    ge6Var.f();
+                    break;
                 }
-                super.onTouchEvent(motionEvent);
-                return ((GestureDetector) ((dd3) this.b).b).onTouchEvent(motionEvent);
+                break;
+            case 2:
+                y09 y09Var = (y09) obj;
+                ProfileActivity profileActivity = y09Var.n;
+                int realCount = profileActivity.o0.getRealCount();
+                if (profileActivity.B0 == 0 && realCount > 1 && realCount <= 20 && profileActivity.N.F) {
+                    profileActivity.B0 = (byte) 1;
+                }
+                y09Var.a(false);
+                y09Var.b(1.0f);
+                if (profileActivity.r0 != null) {
+                    if (!profileActivity.T0.y()) {
+                        y09Var.c();
+                        break;
+                    } else {
+                        bm.g3(new dl8(y09Var, (byte) 24), 500L);
+                        break;
+                    }
+                }
+                break;
             default:
-                return super.onTouchEvent(motionEvent);
+                ((fsc) obj).f();
+                break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p73(ec9 ec9Var, Context context) {
-        super(context);
-        this.a = (byte) 2;
-        this.c = ec9Var;
+    @Override // android.database.DataSetObserver
+    public final void onInvalidated() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                apb apbVar = (apb) obj;
+                apbVar.a = false;
+                apbVar.notifyDataSetInvalidated();
+                break;
+            case 1:
+                ((ge6) obj).dismiss();
+                break;
+            case 2:
+            default:
+                super.onInvalidated();
+                break;
+            case 3:
+                ((fsc) obj).f();
+                break;
+        }
     }
 }

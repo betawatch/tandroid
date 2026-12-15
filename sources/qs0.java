@@ -3,21 +3,21 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class qs0 extends fgc {
+public final class qs0 extends yhc {
     public static final /* synthetic */ int b = 0;
 
     static {
-        fgc.h(new qs0());
+        yhc.h(new qs0());
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
         rs0 rs0Var = (rs0) view;
-        zcc zccVar = (zcc) ggcVar.H;
-        rs0Var.a.setText(zccVar.b);
-        rs0Var.b.setText(zccVar.c);
+        sec secVar = (sec) zhcVar.H;
+        rs0Var.a.setText(secVar.b);
+        rs0Var.b.setText(secVar.c);
         if (rs0Var.c != z) {
             rs0Var.invalidate();
         }
@@ -25,8 +25,8 @@ public final class qs0 extends fgc {
         rs0Var.setWillNotDraw(!z);
     }
 
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
         return new rs0(context);
     }
 }

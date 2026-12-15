@@ -1,64 +1,61 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.widget.Toast;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mka extends View {
-    public int a;
-    public final int b;
-    public boolean c;
-    public boolean d;
+public final /* synthetic */ class mka implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wka b;
 
-    public mka(Context context, gp9 gp9Var) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.a = 12;
-        int i = this.b;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
-        }
+    public /* synthetic */ mka(wka wkaVar, byte b) {
+        this.a = b;
+        this.b = wkaVar;
     }
 
-    private int getBackgroundResId() {
-        boolean z = this.c;
-        boolean z2 = this.d;
-        return z ? z2 ? R.drawable.greydivider : R.drawable.greydivider_bottom : z2 ? R.drawable.greydivider_top : R.drawable.transparent;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(this.a), TLObject.FLAG_30));
-    }
-
-    public void setSize(int i) {
-        this.a = i;
-    }
-
-    public mka(Context context, Object obj) {
-        this(context, (gp9) null);
-    }
-
-    public mka(Context context) {
-        this(context, (gp9) null);
-    }
-
-    public mka(Context context, int i, int i2) {
-        super(context);
-        this.c = true;
-        this.d = true;
-        this.b = i;
-        this.a = 12;
-        if (i == 0) {
-            setBackground(null);
-        } else {
-            setBackgroundColor(i);
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        wka wkaVar = this.b;
+        switch (b) {
+            case 0:
+                v11.u(wkaVar.getParentActivity(), wkaVar.getMessagesController().n4.x2.f);
+                wkaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
+                break;
+            case 1:
+                wkaVar.getClass();
+                wkaVar.presentFragment(new x8(3));
+                break;
+            case 2:
+                wkaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
+                break;
+            case 3:
+                wkaVar.getClass();
+                wkaVar.presentFragment(new mhc(8, null));
+                break;
+            case 4:
+                wkaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                break;
+            case 5:
+                wkaVar.e0();
+                break;
+            default:
+                int i = wkaVar.R + 1;
+                wkaVar.R = i;
+                if (i >= 2) {
+                    wkaVar.presentFragment(new fc3());
+                    break;
+                } else {
+                    boolean z = o21.a;
+                    try {
+                        Toast.makeText(wkaVar.getParentActivity(), fi6.M0(2131751584, null), 0).show();
+                        break;
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                        return;
+                    }
+                }
         }
     }
 }

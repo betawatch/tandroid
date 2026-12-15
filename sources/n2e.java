@@ -1,19 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class n2e implements fy7 {
-    public static final n2e a = new n2e();
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class n2e extends c4 {
+    public static final Parcelable.Creator<n2e> CREATOR = new y4e((byte) 15);
+    public final long a;
+    public final vk5[] b;
+    public final int c;
+    public final boolean d;
+
+    public n2e(long j, vk5[] vk5VarArr, int i, boolean z) {
+        this.a = j;
+        this.b = vk5VarArr;
+        this.d = z;
+        if (z) {
+            this.c = i;
+        } else {
+            this.c = -1;
+        }
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        c9f.o(parcel, 3, this.b, i);
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

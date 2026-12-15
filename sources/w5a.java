@@ -1,48 +1,16 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class w5a implements ty7, ud {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z5a b;
+public final class w5a extends ve3 {
+    public final /* synthetic */ ul3 F;
 
-    public /* synthetic */ w5a(z5a z5aVar, byte b) {
-        this.a = b;
-        this.b = z5aVar;
+    public w5a(ul3 ul3Var) {
+        this.F = ul3Var;
     }
 
-    @Override // ty7
-    public final kbd F0(View view, kbd kbdVar) {
-        xv5 I0 = am.I0(kbdVar, false);
-        z5a z5aVar = this.b;
-        z5aVar.e = I0;
-        z5aVar.c.setPadding(I0.a, I0.b, I0.c, I0.d);
-        z5aVar.b.requestLayout();
-        return kbd.b;
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        z5a z5aVar = this.b;
-        switch (b) {
-            case 1:
-                ce ceVar2 = z5aVar.d0;
-                if (ceVar2 != null) {
-                    ceVar2.dismiss();
-                    break;
-                }
-                break;
-            default:
-                ce ceVar3 = z5aVar.d0;
-                if (ceVar3 != null) {
-                    ceVar3.dismiss();
-                    z5aVar.d0 = null;
-                }
-                z5aVar.dismiss();
-                break;
-        }
+    @Override // ve3
+    public final void P(bh9 bh9Var) {
+        this.F.invalidate();
     }
 }

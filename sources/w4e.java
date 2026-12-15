@@ -1,19 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class w4e implements fy7 {
-    public static final w4e a = new w4e();
+import android.util.LongSparseArray;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public abstract class w4e {
+    public static boolean a;
+    public static boolean b;
+    public static ArrayList c;
+    public static LongSparseArray d;
+    public static ArrayList e;
+
+    public static ArrayList a(qmc qmcVar) {
+        boolean z;
+        if (qmcVar == null || b) {
+            z = false;
+        } else {
+            ArrayList arrayList = e;
+            if (arrayList == null) {
+                arrayList = new ArrayList();
+                e = arrayList;
+            }
+            arrayList.add(qmcVar);
+            z = true;
+        }
+        b();
+        if (z) {
+            return null;
+        }
+        return c;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b() {
+        if (a || b) {
+            return;
         }
-        throw null;
+        a = true;
+        c = new ArrayList();
+        d = new LongSparseArray();
+        Utilities.e.b(new vc((byte) 12));
+    }
+
+    public static void c(w11 w11Var) {
+        if (w11Var == null || w11Var.d == null) {
+            return;
+        }
+        b();
+        w11 w11Var2 = (w11) d.get(w11Var.a);
+        if (w11Var2 != null) {
+            w11Var2.d = w11Var.d;
+        } else {
+            c.add(w11Var);
+            d.put(w11Var.a, w11Var);
+        }
+        byte b2 = 11;
+        bm.r(new vc(b2));
+        bm.g3(new vc(b2), 1000L);
     }
 }

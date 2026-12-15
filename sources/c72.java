@@ -1,63 +1,48 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.camera.CameraView;
+import android.content.Context;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class c72 implements CameraView.CameraViewDelegate {
-    public final /* synthetic */ ChatAttachAlertPhotoLayout a;
+public final class c72 extends t7 {
+    public final /* synthetic */ byte C0;
+    public final /* synthetic */ kv7 D0;
 
-    public c72(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout) {
-        this.a = chatAttachAlertPhotoLayout;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public /* synthetic */ c72(FrameLayout frameLayout, Context context, s6 s6Var, rxb rxbVar, byte b) {
+        super(context, s6Var, 0, 0, false, rxbVar);
+        this.C0 = b;
+        this.D0 = (kv7) frameLayout;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView.CameraViewDelegate
-    public final void onCameraInit() {
-        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.a;
-        ImageView imageView = chatAttachAlertPhotoLayout.D0;
-        ImageView[] imageViewArr = chatAttachAlertPhotoLayout.h0;
-        i72 i72Var = chatAttachAlertPhotoLayout.e0;
-        if (i72Var == null || i72Var.getCameraSession() == null) {
-            return;
+    @Override // t7, android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        byte b = this.C0;
+        kv7 kv7Var = this.D0;
+        switch (b) {
+            case 0:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((ChatAttachAlertPhotoLayout) kv7Var).O.getText());
+                break;
+            case 1:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((yx4) kv7Var).E.getText());
+                break;
+            default:
+                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                accessibilityNodeInfo.setText(((p0c) kv7Var).h.getText());
+                break;
         }
-        String currentFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode();
-        String nextFlashMode = chatAttachAlertPhotoLayout.e0.getCameraSession().getNextFlashMode();
-        if (currentFlashMode == null || nextFlashMode == null) {
-            return;
-        }
-        if (currentFlashMode.equals(nextFlashMode)) {
-            for (int i = 0; i < 2; i++) {
-                imageViewArr[i].setVisibility(4);
-                imageViewArr[i].setAlpha(0.0f);
-                imageViewArr[i].setTranslationY(0.0f);
-            }
-        } else {
-            ChatAttachAlertPhotoLayout.H0(imageViewArr[0], chatAttachAlertPhotoLayout.e0.getCameraSession().getCurrentFlashMode());
-            int i2 = 0;
-            while (i2 < 2) {
-                imageViewArr[i2].setVisibility(i2 == 0 ? 0 : 4);
-                imageViewArr[i2].setAlpha((i2 == 0 && chatAttachAlertPhotoLayout.n0) ? 1.0f : 0.0f);
-                imageViewArr[i2].setTranslationY(0.0f);
-                i2++;
-            }
-        }
-        imageView.setImageResource(chatAttachAlertPhotoLayout.e0.isFrontface() ? R.drawable.camera_revert1 : R.drawable.camera_revert2);
-        imageView.setVisibility(chatAttachAlertPhotoLayout.e0.hasFrontFaceCamera() ? 0 : 4);
-        if (chatAttachAlertPhotoLayout.n0) {
-            return;
-        }
-        AnimatorSet animatorSet = new AnimatorSet();
-        chatAttachAlertPhotoLayout.d0 = animatorSet;
-        animatorSet.playTogether(ObjectAnimator.ofFloat(chatAttachAlertPhotoLayout.e0, (Property<i72, Float>) View.ALPHA, 0.0f, 1.0f));
-        chatAttachAlertPhotoLayout.d0.setDuration(180L);
-        chatAttachAlertPhotoLayout.d0.addListener(new l91(this, (byte) 18));
-        chatAttachAlertPhotoLayout.d0.start();
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c72(p0c p0cVar, Context context, s6 s6Var) {
+        super(context, s6Var, 0);
+        this.C0 = (byte) 2;
+        this.D0 = p0cVar;
     }
 }

@@ -1,33 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import org.webrtc.MediaStreamTrack;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+import org.webrtc.RtpCapabilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class dd8 extends chb {
-    public final /* synthetic */ ukb I;
-    public final /* synthetic */ zd8 J;
+public final /* synthetic */ class dd8 implements NativeLifecycleLock.NativePointerCallable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ MediaStreamTrack.MediaType b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dd8(zd8 zd8Var, Context context, fd8 fd8Var, e83 e83Var, ukb ukbVar) {
-        super(context, fd8Var, e83Var);
-        this.J = zd8Var;
-        this.I = ukbVar;
+    public /* synthetic */ dd8(MediaStreamTrack.MediaType mediaType, byte b) {
+        this.a = b;
+        this.b = mediaType;
     }
 
-    @Override // chb
-    public final void b(boolean z) {
-        vd8 vd8Var = this.J.q1;
-        if (vd8Var != null) {
-            ukb ukbVar = ((lkb) vd8Var).d;
-            ukbVar.i1 = z;
-            ukbVar.U();
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        RtpCapabilities lambda$getRtpReceiverCapabilities$8;
+        RtpCapabilities lambda$getRtpSenderCapabilities$9;
+        byte b = this.a;
+        MediaStreamTrack.MediaType mediaType = this.b;
+        switch (b) {
+            case 0:
+                lambda$getRtpReceiverCapabilities$8 = PeerConnectionFactory.lambda$getRtpReceiverCapabilities$8(mediaType, j);
+                return lambda$getRtpReceiverCapabilities$8;
+            default:
+                lambda$getRtpSenderCapabilities$9 = PeerConnectionFactory.lambda$getRtpSenderCapabilities$9(mediaType, j);
+                return lambda$getRtpSenderCapabilities$9;
         }
-    }
-
-    @Override // chb
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
     }
 }

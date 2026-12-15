@@ -1,17 +1,53 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class yy7 {
-    public static final yy7 a = new yy7();
+    public final Object a;
+    public int b;
+    public final /* synthetic */ zy7 c;
 
-    public final OnBackInvokedCallback a(dv4 dv4Var, dv4 dv4Var2, bv4 bv4Var, bv4 bv4Var2) {
-        dv4Var.getClass();
-        dv4Var2.getClass();
-        bv4Var.getClass();
-        bv4Var2.getClass();
-        return new xy7(dv4Var, dv4Var2, bv4Var, bv4Var2);
+    public yy7(zy7 zy7Var, int i) {
+        this.c = zy7Var;
+        this.a = zy7Var.a[i];
+        this.b = i;
+    }
+
+    public final int a() {
+        int i = this.b;
+        Object obj = this.a;
+        zy7 zy7Var = this.c;
+        if (i == -1 || i >= zy7Var.c || !w5f.a(obj, zy7Var.a[i])) {
+            this.b = zy7Var.c(obj);
+        }
+        int i2 = this.b;
+        if (i2 == -1) {
+            return 0;
+        }
+        return zy7Var.b[i2];
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof yy7) {
+            yy7 yy7Var = (yy7) obj;
+            if (a() == yy7Var.a() && w5f.a(this.a, yy7Var.a)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        return (obj == null ? 0 : obj.hashCode()) ^ a();
+    }
+
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int a = a();
+        if (a == 1) {
+            return valueOf;
+        }
+        return valueOf + " x " + a;
     }
 }

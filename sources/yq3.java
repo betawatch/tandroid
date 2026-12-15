@@ -1,50 +1,17 @@
 // default package
 
-import java.io.EOFException;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface yq3 {
+    void a(String str, String str2);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class yq3 implements dac {
-    public final byte[] a = new byte[TLObject.FLAG_12];
+    void d(String[] strArr, float[] fArr, int i);
 
-    @Override // dac
-    public final void b(o58 o58Var, int i, int i2) {
-        o58Var.O(i);
-    }
+    void e(float f);
 
-    @Override // dac
-    public final int c(g93 g93Var, int i, boolean z) {
-        byte[] bArr = this.a;
-        int read = g93Var.read(bArr, 0, Math.min(bArr.length, i));
-        if (read != -1) {
-            return read;
-        }
-        if (z) {
-            return -1;
-        }
-        throw new EOFException();
-    }
+    void f(String str);
 
-    @Override // dac
-    public final /* synthetic */ void e(int i, o58 o58Var) {
-        gwb.b(this, o58Var, i);
-    }
+    void i(int i, String str);
 
-    @Override // dac
-    public final int f(g93 g93Var, int i, boolean z) {
-        return c(g93Var, i, z);
-    }
-
-    @Override // dac
-    public final void d(long j) {
-    }
-
-    @Override // dac
-    public final void g(sr4 sr4Var) {
-    }
-
-    @Override // dac
-    public final void a(long j, int i, int i2, int i3, cac cacVar) {
-    }
+    void j(String str);
 }

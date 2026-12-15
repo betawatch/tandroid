@@ -1,62 +1,47 @@
 // default package
 
-import j$.util.Objects;
-import java.util.concurrent.CopyOnWriteArrayList;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class mx9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ tx9 b;
+    public final /* synthetic */ cy9 b;
+    public final /* synthetic */ yx9 c;
 
-    public /* synthetic */ mx9(tx9 tx9Var, byte b) {
-        this.a = b;
-        this.b = tx9Var;
+    public /* synthetic */ mx9(cy9 cy9Var, yx9 yx9Var, Exception exc) {
+        this.a = (byte) 2;
+        this.b = cy9Var;
+        this.c = yx9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        tx9 tx9Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                gz9 gz9Var = tx9Var.V;
-                if (gz9Var != null && tx9Var.X) {
-                    tx9Var.X = false;
-                    g11 g11Var = gz9Var.e;
-                    Objects.requireNonNull(g11Var);
-                    gz9Var.b.post(new p01(g11Var, (byte) 7));
-                    break;
-                } else if (!tx9Var.w && tx9Var.P != null && gz9Var == null) {
-                    tx9Var.V = new gz9(tx9Var.e, tx9Var.f, tx9Var.k(), new sx9(tx9Var));
-                    hz9 hz9Var = new hz9();
-                    tx9Var.W = hz9Var;
-                    qx9 qx9Var = tx9Var.Q;
-                    if (qx9Var != null) {
-                        CopyOnWriteArrayList copyOnWriteArrayList = hz9Var.a;
-                        if (!copyOnWriteArrayList.contains(qx9Var)) {
-                            copyOnWriteArrayList.add(qx9Var);
-                        }
-                    }
-                    tx9Var.V.l(tx9Var.W, null);
-                    gz9 gz9Var2 = tx9Var.V;
-                    float f = tx9Var.H;
-                    gz9Var2.getClass();
-                    gz9Var2.b.post(new fu(gz9Var2, f, (byte) 5));
-                    tx9Var.V.k(a.o());
-                    gz9 gz9Var3 = tx9Var.V;
-                    gz9Var3.getClass();
-                    gz9Var3.b.post(new xx9(gz9Var3, (byte) 3));
-                    break;
-                }
-                break;
+                cy9 cy9Var = this.b;
+                yx9 yx9Var = this.c;
+                ((eub) cy9Var.e).c(yx9Var.a);
+                return;
             case 1:
-                tx9Var.C(true);
-                break;
+                cy9 cy9Var2 = this.b;
+                yx9 yx9Var2 = this.c;
+                ((eub) cy9Var2.e).c(yx9Var2.a);
+                return;
             default:
-                tx9Var.C(true);
-                break;
+                cy9 cy9Var3 = this.b;
+                yx9 yx9Var3 = this.c;
+                zx9 zx9Var = cy9Var3.e;
+                long j = yx9Var3.a;
+                eub eubVar = (eub) zx9Var;
+                synchronized (eubVar) {
+                    eubVar.c(j);
+                }
+                return;
         }
+    }
+
+    public /* synthetic */ mx9(cy9 cy9Var, yx9 yx9Var, int i, byte b) {
+        this.a = b;
+        this.b = cy9Var;
+        this.c = yx9Var;
     }
 }

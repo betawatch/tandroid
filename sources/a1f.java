@@ -1,133 +1,449 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.Map;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class a1f extends dre {
-    private static Map<Object, a1f> zzd = new ConcurrentHashMap();
-    protected edf zzb;
-    private int zzc;
+public enum a1f implements gmd {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(0),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF3(3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF4(4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF5(11),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF6(12),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7(13),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF9(14),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF11(21),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF13(22),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF14(23),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF8(24),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF10(ov7.W1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.X1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.Y1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF12(ov7.Z1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.g2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.h2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.i2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.j2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.k2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.q2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.r2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.t2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.s2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.A2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.B2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.C2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.D2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.E2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.P3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.Q3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.R3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.S3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.T3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.U2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.V2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.W2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.X2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.h5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.i5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.j5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.k5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.l5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.r5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.s5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.t5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.u5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.v5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.B5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.C5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.D5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.E5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.L5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.M5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.N5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.O5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.V5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.W5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.X5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.Y5),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(31),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(32),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(33),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(41),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(42),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(43),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(51),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(52),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(53),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(61),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(62),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(63),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(71),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(72),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(73),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(81),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(82),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(83),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(91),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(92),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(93),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.v1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.w1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.x1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.F1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.G1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(123),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(ov7.O1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.P1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.Q1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.m1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.n1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.o1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.p1),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.K2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.L2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.M2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.N2),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(100),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2(101),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.Z3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.a4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.i4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.j4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.d3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.e3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.f3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(203),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.h3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.i3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.j3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.k3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.l3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.m3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.n3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.o3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(212),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.p3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.q3),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.t4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.u4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.v4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.D4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.N4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.O4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.P4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0(ov7.X4),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1(ov7.Y4),
+    b(361),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1663(371),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1676(381),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1689(391),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1702(401),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1715(402),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1728(403),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1741(404),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1754(405),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1767(411),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1780(412),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1793(413),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1806(414),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1819(415),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1832(421),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1845(422),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1858(423),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1871(424),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1884(441),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1897(461),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1910(462),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1923(463),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1936(464),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1949(431),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1962(432),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1975(442),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1988(443),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2001(471),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2014(472),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2027(473),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2040(474),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2053(475),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2066(451),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2079(452),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2092(453),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2105(454),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2118(481),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2131(482),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2144(483),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2157(484),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2170(491),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2183(492),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2196(501),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2209(502),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2222(503),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2235(504),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2248(511),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2261(512),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2274(513),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2287(514),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2300(521),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2313(522),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2326(523),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2339(524),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2352(531),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2365(532),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2378(533),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2391(534),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2404(541),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2417(542),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2430(543),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2443(544),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2456(551),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2469(552),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2482(553),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2495(554),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2508(561),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2521(562),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2534(563),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2547(564),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2560(571),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2573(572),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2586(573),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2599(574),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2612(581),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2625(582),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2638(583),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2651(584),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2664(591),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2677(592),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2690(593),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2703(594),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2716(601),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2729(602),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2742(603),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF2755(604);
 
-    public a1f() {
-        this.zza = 0;
-        this.zzb = edf.f;
-        this.zzc = -1;
+    public final short a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    a1f(int i) {
+        this.a = i;
     }
 
-    public static Object e(Method method, a1f a1fVar, Object... objArr) {
-        try {
-            return method.invoke(a1fVar, objArr);
-        } catch (IllegalAccessException e) {
-            odc.g("Couldn't use Java reflection to implement protocol message reflection.", e);
-            return null;
-        } catch (InvocationTargetException e2) {
-            Throwable cause = e2.getCause();
-            if (cause instanceof RuntimeException) {
-                throw ((RuntimeException) cause);
-            }
-            if (cause instanceof Error) {
-                throw ((Error) cause);
-            }
-            odc.g("Unexpected exception thrown by generated accessor method.", cause);
-            return null;
-        }
-    }
-
-    public static a1f f(Class cls) {
-        a1f a1fVar = zzd.get(cls);
-        if (a1fVar == null) {
-            try {
-                Class.forName(cls.getName(), true, cls.getClassLoader());
-                a1fVar = zzd.get(cls);
-            } catch (ClassNotFoundException e) {
-                fu3.e("Class initialization cannot fail.", e);
-                return null;
-            }
-        }
-        if (a1fVar != null) {
-            return a1fVar;
-        }
-        try {
-            a1f a1fVar2 = (a1f) ((a1f) xdf.a.allocateInstance(cls)).d(6);
-            if (a1fVar2 != null) {
-                zzd.put(cls, a1fVar2);
-                return a1fVar2;
-            }
-            xpb.b();
-            return null;
-        } catch (InstantiationException e2) {
-            sma.l(e2);
-            return null;
-        }
-    }
-
-    public static void g(Class cls, a1f a1fVar) {
-        zzd.put(cls, a1fVar);
-    }
-
-    /* JADX WARN: Type inference failed for: r0v0, types: [j1f, m2f] */
-    public static m2f i() {
-        return j1f.d;
-    }
-
-    @Override // dre
-    public final void b(int i) {
-        this.zzc = i;
-    }
-
-    @Override // dre
-    public final int c() {
-        return this.zzc;
-    }
-
-    public abstract Object d(int i);
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        s9f s9fVar = s9f.c;
-        s9fVar.getClass();
-        return s9fVar.a(getClass()).f(this, (a1f) obj);
-    }
-
-    public final int h() {
-        int i = this.zzc;
-        if (i != -1) {
-            return i;
-        }
-        s9f s9fVar = s9f.c;
-        s9fVar.getClass();
-        int zzb = s9fVar.a(getClass()).zzb(this);
-        this.zzc = zzb;
-        return zzb;
-    }
-
-    public final int hashCode() {
-        int i = this.zza;
-        if (i != 0) {
-            return i;
-        }
-        s9f s9fVar = s9f.c;
-        s9fVar.getClass();
-        int g = s9fVar.a(getClass()).g(this);
-        this.zza = g;
-        return g;
-    }
-
-    public final String toString() {
-        String obj = super.toString();
-        StringBuilder sb = new StringBuilder();
-        sb.append("# ");
-        sb.append(obj);
-        gyd.c(this, sb, 0);
-        return sb.toString();
+    @Override // gmd
+    public final int zza() {
+        return this.a;
     }
 }

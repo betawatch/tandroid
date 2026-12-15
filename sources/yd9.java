@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yd9 {
-    public final /* synthetic */ n17 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+public final class yd9 extends bab {
+    public final Throwable b;
 
-    public /* synthetic */ yd9(n17 n17Var, int i, int i2, boolean z) {
-        this.a = n17Var;
-        this.b = i;
-        this.c = i2;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public yd9(int i, Throwable th) {
+        super(i);
+        th.getClass();
+        this.b = th;
     }
 }

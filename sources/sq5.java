@@ -1,25 +1,14 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class sq5 extends scd {
-    public sq5() {
-        super("com.google.android.gms.common.api.internal.IStatusCallback", (byte) 1);
-    }
+public final class sq5 implements uq5 {
+    public IBinder a;
 
-    public abstract void T(Status status);
-
-    @Override // scd
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        if (i != 1) {
-            return false;
-        }
-        Status status = (Status) tfd.a(parcel, Status.CREATOR);
-        tfd.d(parcel);
-        T(status);
-        return true;
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

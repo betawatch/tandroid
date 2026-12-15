@@ -5,7 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class g72 extends TextView {
     public float a;
@@ -42,7 +42,7 @@ public final class g72 extends TextView {
             }
         }
         super.onDraw(canvas);
-        canvas.drawCircle(am.M(14.0f), getMeasuredHeight() / 2, am.M(4.0f), paint);
+        canvas.drawCircle(bm.M(14.0f), getMeasuredHeight() / 2, bm.M(4.0f), paint);
         invalidate();
     }
 }

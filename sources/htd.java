@@ -1,57 +1,36 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class htd extends sqd {
-    public final transient vkd h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class htd extends zsd {
+    public final z69 a;
 
-    public htd(vkd vkdVar, Object[] objArr) {
-        super((byte) 1);
-        this.h = vkdVar;
-        this.n = objArr;
-        this.r = true;
+    public htd(z69 z69Var) {
+        this.a = z69Var;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+    @Override // zsd
+    public final Object a() {
+        return this.a;
+    }
+
+    @Override // zsd
+    public final boolean b() {
+        return true;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof htd) {
+            return this.a.equals(((htd) obj).a);
         }
         return false;
     }
 
-    @Override // pmd
-    public final int h(Object[] objArr) {
-        fqd fqdVar = this.f;
-        if (fqdVar == null) {
-            fqdVar = new dtd(this);
-            this.f = fqdVar;
-        }
-        return fqdVar.h(objArr);
+    public final int hashCode() {
+        return this.a.hashCode() + 1502476572;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        fqd fqdVar = this.f;
-        if (fqdVar == null) {
-            fqdVar = new dtd(this);
-            this.f = fqdVar;
-        }
-        return fqdVar.listIterator(0);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final String toString() {
+        return go4.x("Optional.of(", this.a.toString(), ")");
     }
 }

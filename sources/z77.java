@@ -1,92 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.Display;
-import android.view.Gravity;
 import android.view.View;
-import android.view.WindowManager;
-import java.util.WeakHashMap;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class z77 {
-    public final Context a;
-    public final m77 b;
-    public final boolean c;
-    public final int d;
-    public View e;
-    public boolean g;
-    public f87 h;
-    public w77 i;
-    public x77 j;
-    public int f = 8388611;
-    public final x77 k = new x77(this);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class z77 extends ol8 {
+    public final /* synthetic */ d87 a;
 
-    public z77(Context context, m77 m77Var, View view, boolean z, int i, int i2) {
-        this.a = context;
-        this.b = m77Var;
-        this.e = view;
-        this.c = z;
-        this.d = i;
+    public z77(d87 d87Var) {
+        this.a = d87Var;
     }
 
-    public final w77 a() {
-        w77 w77Var = this.i;
-        if (w77Var == null) {
-            Context context = this.a;
-            Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
-            Point point = new Point();
-            y77.a(defaultDisplay, point);
-            int min = Math.min(point.x, point.y);
-            int dimensionPixelSize = context.getResources().getDimensionPixelSize(R.dimen.abc_cascading_menus_min_smallest_width);
-            Context context2 = this.a;
-            if (min >= dimensionPixelSize) {
-                w77Var = new pe1(context2, this.e, this.d, this.c);
-            } else {
-                w77Var = new zya(context2, this.b, this.e, this.d, this.c);
+    @Override // ol8, ul8
+    public final void L(int i, qoc qocVar, boolean z, int i2, int i3, boolean z2) {
+        if (i >= 0) {
+            d87 d87Var = this.a;
+            if (i < d87Var.R.size()) {
+                d87Var.y.f((TLRPC.BotInlineResult) d87Var.R.get(i), z, i2);
             }
-            w77Var.l(this.b);
-            w77Var.r(this.k);
-            w77Var.n(this.e);
-            w77Var.h(this.h);
-            w77Var.o(this.g);
-            w77Var.p(this.f);
-            this.i = w77Var;
-        }
-        return w77Var;
-    }
-
-    public final boolean b() {
-        w77 w77Var = this.i;
-        return w77Var != null && w77Var.a();
-    }
-
-    public void c() {
-        this.i = null;
-        x77 x77Var = this.j;
-        if (x77Var != null) {
-            x77Var.onDismiss();
         }
     }
 
-    public final void d(int i, int i2, boolean z, boolean z2) {
-        w77 a = a();
-        a.s(z2);
-        if (z) {
-            int i3 = this.f;
-            View view = this.e;
-            WeakHashMap weakHashMap = qpc.a;
-            if ((Gravity.getAbsoluteGravity(i3, view.getLayoutDirection()) & 7) == 5) {
-                i -= this.e.getWidth();
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0065 A[LOOP:0: B:6:0x001d->B:13:0x0065, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:14:0x003c A[SYNTHETIC] */
+    @Override // ol8, ul8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        ImageReceiver imageReceiver;
+        if (i >= 0) {
+            d87 d87Var = this.a;
+            if (i < d87Var.R.size()) {
+                int childCount = d87Var.getListView().getChildCount();
+                Object obj = d87Var.R.get(i);
+                for (int i2 = 0; i2 < childCount; i2++) {
+                    View childAt = d87Var.getListView().getChildAt(i2);
+                    if (childAt instanceof mz2) {
+                        mz2 mz2Var = (mz2) childAt;
+                        if (mz2Var.getResult() == obj) {
+                            imageReceiver = mz2Var.getPhotoImage();
+                            if (imageReceiver == null) {
+                                int[] iArr = new int[2];
+                                childAt.getLocationInWindow(iArr);
+                                vl8 vl8Var = new vl8();
+                                vl8Var.b = iArr[0];
+                                vl8Var.c = iArr[1];
+                                vl8Var.d = d87Var.getListView();
+                                vl8Var.a = imageReceiver;
+                                vl8Var.e = imageReceiver.p();
+                                vl8Var.h = imageReceiver.z();
+                                return vl8Var;
+                            }
+                        }
+                    }
+                    imageReceiver = null;
+                    if (imageReceiver == null) {
+                    }
+                }
             }
-            a.q(i);
-            a.t(i2);
-            int i4 = (int) ((this.a.getResources().getDisplayMetrics().density * 48.0f) / 2.0f);
-            a.a = new Rect(i - i4, i2 - i4, i + i4, i2 + i4);
         }
-        a.f();
+        return null;
     }
 }

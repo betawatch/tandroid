@@ -1,55 +1,44 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pe implements Runnable {
+public final /* synthetic */ class pe implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ce b;
-    public final /* synthetic */ Context c;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ pe(ce ceVar, Context context) {
-        this.a = (byte) 2;
-        this.c = context;
-        this.b = ceVar;
+    public /* synthetic */ pe(Runnable runnable, byte b) {
+        this.a = b;
+        this.b = runnable;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        ce ceVar = this.b;
-        Context context = this.c;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                if (ceVar != null) {
-                    ceVar.dismiss();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
-                v11.u(context, jh6.M0(2131752870, null));
                 break;
             case 1:
-                if (ceVar != null) {
-                    ceVar.dismiss();
-                }
-                v11.u(context, jh6.M0(2131752870, null));
+                runnable.run();
+                break;
+            case 2:
+                Drawable[] drawableArr = PhotoViewer.f9;
+                runnable.run();
                 break;
             default:
-                if (!((Activity) context).isFinishing()) {
-                    try {
-                        ceVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        lf4.g(e, true);
-                    }
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ pe(ce ceVar, Context context, byte b) {
-        this.a = b;
-        this.b = ceVar;
-        this.c = context;
     }
 }

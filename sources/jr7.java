@@ -1,31 +1,25 @@
 // default package
 
+import android.os.Parcel;
+import android.os.Parcelable;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jr7 implements be9, ty7 {
-    public final /* synthetic */ ms7 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class jr7 extends View.BaseSavedState {
+    public static final Parcelable.Creator<jr7> CREATOR = new n37((byte) 4);
+    public int a;
 
-    public /* synthetic */ jr7(ms7 ms7Var) {
-        this.a = ms7Var;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("HorizontalScrollView.SavedState{");
+        sb.append(Integer.toHexString(System.identityHashCode(this)));
+        sb.append(" scrollPosition=");
+        return ms9.k(sb, this.a, "}");
     }
 
-    @Override // ty7
-    public final kbd F0(View view, kbd kbdVar) {
-        xv5 I0 = am.I0(kbdVar, false);
-        int i = I0.d;
-        ms7 ms7Var = this.a;
-        ms7Var.H = i;
-        ms7Var.Q = kbdVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        ms7Var.b2(false);
-        view.post(new mr7(ms7Var, (byte) 2));
-        return kbd.b;
-    }
-
-    @Override // be9
-    public final void e() {
-        this.a.g2();
+    @Override // android.view.View.BaseSavedState, android.view.AbsSavedState, android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        super.writeToParcel(parcel, i);
+        parcel.writeInt(this.a);
     }
 }

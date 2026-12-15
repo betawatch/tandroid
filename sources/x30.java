@@ -3,7 +3,7 @@
 import android.os.SystemClock;
 import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final class x30 {
     public static final AtomicLong d = new AtomicLong(1);
@@ -16,7 +16,7 @@ public final class x30 {
     }
 
     public final void a(String str, Throwable th) {
-        this.c.r("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
+        this.c.n("AudioRecorder[" + this.a + "] t+" + (SystemClock.elapsedRealtime() - this.b) + "ms [" + Thread.currentThread().getName() + "] " + str, th);
     }
 
     public final void b(String str) {

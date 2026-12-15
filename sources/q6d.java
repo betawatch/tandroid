@@ -1,33 +1,19 @@
 // default package
 
-import org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface;
+import java.io.File;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class q6d implements WebMessagePayloadBoundaryInterface {
-    public final byte[] a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class q6d {
+    public String a;
+    public int b;
+    public int c;
+    public File d;
+    public final File e;
 
-    public q6d(byte[] bArr) {
-        this.a = bArr;
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final byte[] getAsArrayBuffer() {
-        return this.a;
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final String getAsString() {
-        throw new IllegalStateException("Expected 0, but type is 1");
-    }
-
-    @Override // org.chromium.support_lib_boundary.FeatureFlagHolderBoundaryInterface
-    public final String[] getSupportedFeatures() {
-        return new String[0];
-    }
-
-    @Override // org.chromium.support_lib_boundary.WebMessagePayloadBoundaryInterface
-    public final int getType() {
-        return 1;
+    public q6d(File file, File file2, String str) {
+        this.a = str;
+        this.d = file;
+        this.e = file2;
     }
 }

@@ -1,28 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.media.MediaRouter;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class ao8 {
-    public static final String a;
-    public static final String b;
+    public final j27 a;
+    public final MediaRouter.UserRouteInfo b;
 
-    static {
-        String str = nkc.a;
-        a = "0";
-        b = "1";
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof ao8) {
-            throw null;
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        throw null;
+    public ao8(j27 j27Var, MediaRouter.UserRouteInfo userRouteInfo) {
+        this.a = j27Var;
+        this.b = userRouteInfo;
     }
 }

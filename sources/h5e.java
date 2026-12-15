@@ -1,33 +1,19 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class h5e {
-    protected int zza;
+public final class h5e implements cz7 {
+    public static final h5e a = new h5e();
 
-    public final byte[] a() {
-        try {
-            rfe rfeVar = (rfe) this;
-            int e = rfeVar.e();
-            byte[] bArr = new byte[e];
-            r9e r9eVar = new r9e(e, bArr);
-            ooe a = wne.c.a(rfeVar.getClass());
-            r6d r6dVar = r9eVar.a;
-            if (r6dVar == null) {
-                r6dVar = new r6d(r9eVar);
-            }
-            a.a(rfeVar, r6dVar);
-            if (e - r9eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            odc.g(ah4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)));
     }
 
-    public abstract int b(ooe ooeVar);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

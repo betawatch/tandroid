@@ -1,161 +1,45 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.voip.OpusDred;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class je7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ li7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ Runnable[] c;
 
-    public /* synthetic */ je7(li7 li7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
+    public /* synthetic */ je7(boolean[] zArr, Runnable[] runnableArr, byte b) {
         this.a = b;
-        this.b = li7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = arrayList;
+        this.b = zArr;
+        this.c = runnableArr;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ArrayList arrayList = this.f;
-        li7 li7Var = this.b;
+        Runnable[] runnableArr = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                long j = this.c;
-                long j2 = this.d;
-                int i = this.e;
-                if (j != 0) {
-                    int B = li7Var.getMessagesController().j4.B(i, j2, j, true);
-                    if (B >= 0) {
-                        li7Var.getMessagesStorage().k2(B, j2, j, true);
-                        li7Var.getNotificationCenter().k(ru7.e5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
-                        break;
-                    }
-                } else {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) li7Var.T.f(j2);
-                    if (dialog != null) {
-                        int i2 = dialog.unread_poll_votes_count + i;
-                        dialog.unread_poll_votes_count = i2;
-                        if (i2 < 0) {
-                            dialog.unread_poll_votes_count = 0;
-                        }
-                        li7Var.getMessagesStorage().k2(dialog.unread_poll_votes_count, j2, 0L, false);
-                        li7Var.getNotificationCenter().k(ru7.e5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
-                        break;
-                    } else {
-                        li7Var.getMessagesStorage().T1(j2, i, true, false);
-                        break;
-                    }
+                zArr[0] = true;
+                Runnable runnable = runnableArr[0];
+                if (runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
             case 1:
-                long j3 = this.c;
-                long j4 = this.d;
-                int i3 = this.e;
-                if (j3 != 0) {
-                    int C = li7Var.getMessagesController().j4.C(i3, j4, j3, true);
-                    if (C >= 0) {
-                        li7Var.getMessagesStorage().l2(C, j4, j3, true);
-                        if (li7Var.v2(j4) || li7Var.B2(j4) || j4 > 0) {
-                            li7Var.getNotificationCenter().k(ru7.d5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) li7Var.T.f(j4);
-                    if (dialog2 != null) {
-                        int i4 = dialog2.unread_reactions_count + i3;
-                        dialog2.unread_reactions_count = i4;
-                        if (i4 < 0) {
-                            dialog2.unread_reactions_count = 0;
-                        }
-                        li7Var.getMessagesStorage().l2(dialog2.unread_reactions_count, j4, 0L, false);
-                        if (li7Var.v2(j4) || li7Var.B2(j4) || j4 > 0) {
-                            li7Var.getNotificationCenter().k(ru7.d5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                            break;
-                        }
-                    } else {
-                        li7Var.getMessagesStorage().T1(j4, i3, true, true);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                z6c z6cVar = li7Var.getMessagesController().j4;
-                int i5 = this.e;
-                long j5 = this.c;
-                long j6 = this.d;
-                z6cVar.B(i5, j5, j6, false);
-                li7Var.getMessagesStorage().k2(i5, j5, j6, false);
-                li7Var.getNotificationCenter().k(ru7.e5, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i5), arrayList);
-                break;
-            case 3:
-                vn6 vn6Var = li7Var.T;
-                long j7 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) vn6Var.f(j7);
-                int i6 = this.e;
-                if (dialog3 != null) {
-                    dialog3.unread_reactions_count = i6;
-                    zk7 messagesStorage = li7Var.getMessagesStorage();
-                    long j8 = this.d;
-                    messagesStorage.l2(i6, j7, j8, false);
-                    li7Var.getNotificationCenter().k(ru7.d5, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i6), arrayList);
-                    break;
-                } else {
-                    li7Var.getMessagesStorage().T1(j7, i6, false, true);
-                    break;
-                }
-            case 4:
-                vn6 vn6Var2 = li7Var.T;
-                long j9 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) vn6Var2.f(j9);
-                int i7 = this.e;
-                if (dialog4 != null) {
-                    dialog4.unread_poll_votes_count = i7;
-                    zk7 messagesStorage2 = li7Var.getMessagesStorage();
-                    long j10 = this.d;
-                    messagesStorage2.k2(i7, j9, j10, false);
-                    li7Var.getNotificationCenter().k(ru7.e5, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i7), arrayList);
-                    break;
-                } else {
-                    li7Var.getMessagesStorage().T1(j9, i7, false, false);
-                    break;
-                }
-            case 5:
-                z6c z6cVar2 = li7Var.getMessagesController().j4;
-                int i8 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                z6cVar2.C(i8, j11, j12, false);
-                li7Var.getMessagesStorage().l2(i8, j11, j12, false);
-                li7Var.getNotificationCenter().k(ru7.d5, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i8), arrayList);
+                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
                 break;
             default:
-                z6c z6cVar3 = li7Var.getMessagesController().j4;
-                int i9 = this.e;
-                long j13 = this.c;
-                long j14 = this.d;
-                z6cVar3.C(i9, j13, j14, false);
-                li7Var.getMessagesStorage().l2(i9, j13, j14, false);
-                li7Var.getNotificationCenter().k(ru7.d5, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i9), arrayList);
+                zArr[0] = true;
+                Runnable runnable2 = runnableArr[0];
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ je7(li7 li7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = li7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
     }
 }

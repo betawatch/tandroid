@@ -1,24 +1,28 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class xb4 {
-    public boolean a = true;
-    public byte b = 0;
-    public String c = "Ad";
-    public boolean d = true;
+public final class xb4 extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof xb4)) {
-            return false;
-        }
-        xb4 xb4Var = (xb4) obj;
-        return this.a == xb4Var.a && this.b == xb4Var.b && this.d == xb4Var.d && TextUtils.equals(this.c, xb4Var.c);
+    static {
+        yhc.h(new xb4());
     }
 
-    public final int hashCode() {
-        return this.c.hashCode() + (this.b * 7) + ((this.a ? 1 : 0) * 31) + (this.d ? 1 : 0) + 2;
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        yb4 yb4Var = (yb4) view;
+        yb4Var.a((TLRPC.StickerSetCovered) zhcVar.H, z, zhcVar.u, false);
+        yb4Var.f.a(zhcVar.u, false);
+        yb4Var.setAddOnClickListener(zhcVar.E);
+    }
+
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new yb4(context, rxbVar);
     }
 }

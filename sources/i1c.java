@@ -1,12 +1,16 @@
 // default package
 
-import android.content.res.ColorStateList;
-import android.graphics.PorterDuff;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface i1c {
-    void setSupportCompoundDrawablesTintList(ColorStateList colorStateList);
+public final class i1c implements iq4 {
+    public final Throwable a;
 
-    void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode);
+    public i1c(Throwable th) {
+        this.a = th;
+    }
+
+    @Override // iq4
+    public final Object c(Object obj, qz2 qz2Var) {
+        throw this.a;
+    }
 }

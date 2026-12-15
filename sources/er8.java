@@ -1,104 +1,89 @@
 // default package
 
-import android.os.Build;
-import android.text.PrecomputedText;
-import android.text.TextDirectionHeuristic;
-import android.text.TextPaint;
+import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
-import j$.util.Objects;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class er8 {
-    public final TextPaint a;
-    public final TextDirectionHeuristic b;
-    public final int c;
-    public final int d;
-
-    public er8(TextPaint textPaint, TextDirectionHeuristic textDirectionHeuristic, int i, int i2) {
-        if (Build.VERSION.SDK_INT >= 29) {
-            new PrecomputedText.Params.Builder(textPaint).setBreakStrategy(i).setHyphenationFrequency(i2).setTextDirection(textDirectionHeuristic).build();
-        }
-        this.a = textPaint;
-        this.b = textDirectionHeuristic;
-        this.c = i;
-        this.d = i2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof er8)) {
-            return false;
-        }
-        er8 er8Var = (er8) obj;
-        int i = er8Var.c;
-        TextPaint textPaint = er8Var.a;
-        if (this.c != i || this.d != er8Var.d) {
-            return false;
-        }
-        TextPaint textPaint2 = this.a;
-        if (textPaint2.getTextSize() != textPaint.getTextSize() || textPaint2.getTextScaleX() != textPaint.getTextScaleX() || textPaint2.getTextSkewX() != textPaint.getTextSkewX() || textPaint2.getLetterSpacing() != textPaint.getLetterSpacing() || !TextUtils.equals(textPaint2.getFontFeatureSettings(), textPaint.getFontFeatureSettings()) || textPaint2.getFlags() != textPaint.getFlags()) {
-            return false;
-        }
-        if (Build.VERSION.SDK_INT >= 24) {
-            if (!textPaint2.getTextLocales().equals(textPaint.getTextLocales())) {
-                return false;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class er8 {
+    public static int a(xa7 xa7Var) {
+        if (xa7Var.D == 17) {
+            TLRPC.Message message = xa7Var.k;
+            int i = xa7Var.K1;
+            TLRPC.MessageMedia o1 = xa7.o1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(o1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1) : null);
+            if (tL_messageMediaPoll != null) {
+                TLRPC.Poll poll = tL_messageMediaPoll.poll;
+                int i2 = poll.closed ? 8 : 0;
+                if (poll.subscribers_only) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    TLRPC.Chat M0 = ij7.s1(i).M0(Long.valueOf(-(messageFwdHeader != null ? ri3.n(messageFwdHeader.from_id) : xa7.B0(xa7Var.k))));
+                    if (M0 != null) {
+                        if (M0.left || M0.kicked) {
+                            i2 |= 1;
+                        }
+                        TLRPC.MessageFwdHeader messageFwdHeader2 = message.fwd_from;
+                        if ((messageFwdHeader2 != null ? messageFwdHeader2.date : message.date) - M0.date < 86400) {
+                            i2 |= 2;
+                        }
+                    }
+                }
+                ArrayList<String> arrayList = tL_messageMediaPoll.poll.countries_iso2;
+                if (arrayList == null || arrayList.isEmpty()) {
+                    return i2;
+                }
+                return !tL_messageMediaPoll.poll.countries_iso2.contains(ij7.s1(i).n4.b0.f) ? i2 | 4 : i2;
             }
-        } else if (!textPaint2.getTextLocale().equals(textPaint.getTextLocale())) {
-            return false;
         }
-        if (textPaint2.getTypeface() == null) {
-            if (textPaint.getTypeface() != null) {
-                return false;
+        return 0;
+    }
+
+    public static SpannableStringBuilder b(int i, xa7 xa7Var) {
+        if (xa7Var.D == 17) {
+            TLRPC.Message message = xa7Var.k;
+            int i2 = xa7Var.K1;
+            TLRPC.MessageMedia o1 = xa7.o1(message);
+            TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) (TLRPC.TL_messageMediaPoll.class.isInstance(o1) ? (TLRPC.MessageMedia) TLRPC.TL_messageMediaPoll.class.cast(o1) : null);
+            if (tL_messageMediaPoll != null) {
+                if (z3e.a(i, 4)) {
+                    ArrayList arrayList = new ArrayList(tL_messageMediaPoll.poll.countries_iso2.size());
+                    ArrayList<String> arrayList2 = tL_messageMediaPoll.poll.countries_iso2;
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        String str = arrayList2.get(i3);
+                        i3++;
+                        String str2 = str;
+                        String i0 = fi6.i0(2131750475, str2);
+                        if (!TextUtils.isEmpty(i0)) {
+                            str2 = i0;
+                        }
+                        arrayList.add(str2);
+                    }
+                    boolean z = tL_messageMediaPoll.poll.subscribers_only;
+                    if (arrayList.size() == 1) {
+                        return bm.V2(fi6.a0(null, null, z ? 2131746759 : 2131746756, arrayList.get(0)));
+                    }
+                    StringBuffer stringBuffer = new StringBuffer();
+                    for (int i4 = 0; i4 < arrayList.size() - 1; i4++) {
+                        if (stringBuffer.length() > 0) {
+                            stringBuffer.append(", ");
+                        }
+                        stringBuffer.append((String) arrayList.get(i4));
+                    }
+                    return bm.V2(fi6.a0(null, null, z ? 2131746758 : 2131746755, stringBuffer, o40.h(1, arrayList)));
+                }
+                if (z3e.a(i, 1)) {
+                    TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
+                    return bm.V2(fi6.a0(null, null, 2131746760, ri3.t(ij7.s1(i2).M0(Long.valueOf(-(messageFwdHeader != null ? ri3.n(messageFwdHeader.from_id) : xa7.B0(xa7Var.k)))))));
+                }
+                if (z3e.a(i, 2)) {
+                    return bm.V2(fi6.M0(2131746757, null));
+                }
             }
-        } else if (!textPaint2.getTypeface().equals(textPaint.getTypeface())) {
-            return false;
         }
-        return this.b == er8Var.b;
-    }
-
-    public final int hashCode() {
-        int i = Build.VERSION.SDK_INT;
-        TextDirectionHeuristic textDirectionHeuristic = this.b;
-        int i2 = this.d;
-        int i3 = this.c;
-        TextPaint textPaint = this.a;
-        return i >= 24 ? Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocales(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2)) : Objects.hash(Float.valueOf(textPaint.getTextSize()), Float.valueOf(textPaint.getTextScaleX()), Float.valueOf(textPaint.getTextSkewX()), Float.valueOf(textPaint.getLetterSpacing()), Integer.valueOf(textPaint.getFlags()), textPaint.getTextLocale(), textPaint.getTypeface(), Boolean.valueOf(textPaint.isElegantTextHeight()), textDirectionHeuristic, Integer.valueOf(i3), Integer.valueOf(i2));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("{");
-        StringBuilder sb2 = new StringBuilder("textSize=");
-        TextPaint textPaint = this.a;
-        sb2.append(textPaint.getTextSize());
-        sb.append(sb2.toString());
-        sb.append(", textScaleX=" + textPaint.getTextScaleX());
-        sb.append(", textSkewX=" + textPaint.getTextSkewX());
-        sb.append(", letterSpacing=" + textPaint.getLetterSpacing());
-        sb.append(", elegantTextHeight=" + textPaint.isElegantTextHeight());
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 24) {
-            sb.append(", textLocale=" + textPaint.getTextLocales());
-        } else {
-            sb.append(", textLocale=" + textPaint.getTextLocale());
-        }
-        sb.append(", typeface=" + textPaint.getTypeface());
-        if (i >= 26) {
-            sb.append(", variationSettings=" + textPaint.getFontVariationSettings());
-        }
-        sb.append(", textDir=" + this.b);
-        sb.append(", breakStrategy=" + this.c);
-        sb.append(", hyphenationFrequency=" + this.d);
-        sb.append("}");
-        return sb.toString();
-    }
-
-    public er8(PrecomputedText.Params params) {
-        this.a = params.getTextPaint();
-        this.b = params.getTextDirection();
-        this.c = params.getBreakStrategy();
-        this.d = params.getHyphenationFrequency();
+        return null;
     }
 }

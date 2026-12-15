@@ -1,29 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class wm7 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public boolean f;
+import android.content.Context;
+import com.google.android.gms.tasks.TaskExecutors;
+import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
+import java.util.ArrayList;
+import java.util.concurrent.Executor;
 
-    public final void a(float f, float f2, float f3, float f4) {
-        this.a = f;
-        this.d = f3;
-        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
-        this.c = Math.max(f, f3);
-        this.f = this.b <= f4 + 0.5f;
-        this.e = 0.0f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class wm7 {
+    public static final Object b = new Object();
+    public static wm7 c;
+    public it2 a;
+
+    public static wm7 c() {
+        wm7 wm7Var;
+        synchronized (b) {
+            z6f.j("MlKitContext has not been initialized", c != null);
+            wm7Var = c;
+            z6f.h(wm7Var);
+        }
+        return wm7Var;
     }
 
-    public final float b() {
-        if (this.f) {
-            return this.c;
+    public static void d(Context context) {
+        synchronized (b) {
+            e(context, TaskExecutors.MAIN_THREAD);
         }
-        float f = this.b;
-        return ((this.c - f) * this.e) + f;
+    }
+
+    public static wm7 e(Context context, Executor executor) {
+        wm7 wm7Var;
+        synchronized (b) {
+            boolean z = false;
+            z6f.j("MlKitContext is already initialized", c == null);
+            wm7 wm7Var2 = new wm7();
+            c = wm7Var2;
+            Context applicationContext = context.getApplicationContext();
+            if (applicationContext != null) {
+                context = applicationContext;
+            }
+            ArrayList A = new r37(context, new pv2(MlKitComponentDiscoveryService.class), z, (byte) 15).A();
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            p32 p32Var = ft2.q;
+            arrayList.addAll(A);
+            arrayList2.add(qs2.c(context, Context.class, new Class[0]));
+            arrayList2.add(qs2.c(wm7Var2, wm7.class, new Class[0]));
+            it2 it2Var = new it2(executor, arrayList, arrayList2, p32Var);
+            wm7Var2.a = it2Var;
+            it2Var.n(true);
+            wm7Var = c;
+        }
+        return wm7Var;
+    }
+
+    public final Object a(Class cls) {
+        z6f.j("MlKitContext has been deleted", c == this);
+        z6f.h(this.a);
+        return this.a.a(cls);
+    }
+
+    public final Context b() {
+        return (Context) a(Context.class);
     }
 }

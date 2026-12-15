@@ -1,61 +1,43 @@
 // default package
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kn3 implements View.OnClickListener {
+public final class kn3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Runnable b;
+    public final /* synthetic */ ln3 b;
 
-    public /* synthetic */ kn3(Runnable runnable, byte b) {
+    public /* synthetic */ kn3(ln3 ln3Var, byte b) {
         this.a = b;
-        this.b = runnable;
+        this.b = ln3Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        Runnable runnable = this.b;
+        ln3 ln3Var = this.b;
         switch (b) {
             case 0:
-                runnable.run();
-                break;
-            case 1:
-                runnable.run();
-                break;
-            case 2:
-                runnable.run();
-                break;
-            case 3:
+                Runnable runnable = ln3Var.b;
                 if (runnable != null) {
                     runnable.run();
+                }
+                if (animator == ln3Var.e) {
+                    ln3Var.e = null;
                     break;
                 }
                 break;
-            case 4:
-                runnable.run();
-                break;
-            case 5:
-                runnable.run();
-                break;
-            case 6:
-                runnable.run();
-                break;
-            case 7:
-                runnable.run();
-                break;
-            case 8:
-                runnable.run();
-                break;
-            case 9:
-                runnable.run();
-                break;
-            case 10:
-                runnable.run();
-                break;
             default:
-                runnable.run();
+                Runnable runnable2 = ln3Var.b;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (animator == ln3Var.e) {
+                    ln3Var.e = null;
+                    break;
+                }
                 break;
         }
     }

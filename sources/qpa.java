@@ -1,137 +1,287 @@
 // default package
 
 import android.content.Context;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.util.SparseArray;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qpa extends xe9 {
-    public final Context c;
-    public TLRPC.ChatFull d;
-    public ArrayList e;
-    public final /* synthetic */ era f;
+public final class qpa extends dsa {
+    public final /* synthetic */ nsa A3;
+    public float w3;
+    public float x3;
+    public final /* synthetic */ npa y3;
+    public final /* synthetic */ opa z3;
 
-    public qpa(era eraVar, Context context) {
-        this.f = eraVar;
-        this.c = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qpa(nsa nsaVar, Context context, rxb rxbVar, npa npaVar, opa opaVar) {
+        super(context, rxbVar);
+        this.A3 = nsaVar;
+        this.y3 = npaVar;
+        this.z3 = opaVar;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
+    @Override // dsa
+    public final void G1(qsa qsaVar) {
+        int messageId = qsaVar.getMessageId();
+        npa npaVar = this.y3;
+        if (messageId != npaVar.J || !qsaVar.c.B()) {
+            qsaVar.setHighlightProgress(0.0f);
+            return;
+        }
+        if (!npaVar.K) {
+            npaVar.L = 0.0f;
+            npaVar.K = true;
+        }
+        float f = npaVar.L;
+        qsaVar.setHighlightProgress(f < 0.3f ? f / 0.3f : f > 0.7f ? (1.0f - f) / 0.3f : 1.0f);
+    }
+
+    @Override // dsa
+    public final boolean H1() {
+        return this.A3.r1;
+    }
+
+    @Override // dsa
+    public final boolean I1() {
+        return nsa.m0(this.A3.s1);
+    }
+
+    @Override // dsa
+    public final boolean J1() {
+        return this == this.y3.h;
+    }
+
+    public final View K1() {
+        try {
+            for (Object parent = getParent(); parent instanceof View; parent = ((View) parent).getParent()) {
+                if (parent != this && (parent instanceof RecyclerView)) {
+                    return (View) parent;
+                }
+            }
+            return null;
+        } catch (Exception e) {
+            zf4.g(e, true);
+            return null;
+        }
+    }
+
+    @Override // ag9
+    public final Integer c1(int i) {
+        fg9 adapter = getAdapter();
+        xqa xqaVar = this.A3.T;
+        if (adapter == xqaVar && xqaVar.e > 0 && i == xqaVar.d.size() - 1) {
+            return 0;
+        }
+        return super.c1(i);
+    }
+
+    @Override // dsa, ag9, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        View childAt;
+        View childAt2;
+        fg9 adapter = getAdapter();
+        nsa nsaVar = this.A3;
+        e eVar = nsaVar.y1;
+        vqa vqaVar = nsaVar.f0;
+        gpa gpaVar = nsaVar.h0;
+        npa npaVar = this.y3;
+        if ((adapter == gpaVar || getAdapter() == vqaVar) && getChildCount() > 0 && (childAt = getChildAt(0)) != null && RecyclerView.T(childAt) == 0) {
+            int top = childAt.getTop();
+            if (nsaVar.r1) {
+                if (nsaVar.s1 == (getAdapter() == vqaVar ? 8 : 9) && npaVar.n.getChildCount() > 0 && (childAt2 = npaVar.n.getChildAt(0)) != null) {
+                    npaVar.n.getClass();
+                    if (RecyclerView.T(childAt2) == 0) {
+                        top = bm.X1(nsaVar.q1, top, childAt2.getTop());
+                    }
+                }
+            }
+            if (getAdapter() != vqaVar && getMeasuredWidth() > bm.M(60.0f)) {
+                if (this.p3 == null) {
+                    TextPaint textPaint = new TextPaint(1);
+                    this.p3 = textPaint;
+                    textPaint.setTextSize(bm.M(14.0f));
+                }
+                this.p3.setColor(vxb.u0(vxb.t6, this.o2));
+                int measuredWidth = getMeasuredWidth() - bm.M(60.0f);
+                StaticLayout staticLayout = this.q3;
+                if (staticLayout == null || staticLayout.getWidth() != measuredWidth) {
+                    this.q3 = new StaticLayout(fi6.M0(nsaVar.n0() ? eVar != null && bf2.V(eVar.getMessagesController().M0(Long.valueOf(-nsaVar.m1))) ? 2131746275 : 2131746271 : 2131746270, null), this.p3, measuredWidth, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+                    this.r3 = 0.0f;
+                    this.s3 = measuredWidth;
+                    for (int i = 0; i < this.q3.getLineCount(); i++) {
+                        this.r3 = Math.max(this.r3, this.q3.getLineWidth(i));
+                        this.s3 = Math.min(this.s3, this.q3.getLineLeft(i));
+                    }
+                }
+                canvas.save();
+                ms9.m(this.q3.getHeight() + bm.M(64.0f), 2.0f, top, ((getWidth() - this.r3) / 2.0f) - this.s3, canvas);
+                this.q3.draw(canvas);
+                canvas.restore();
+            }
+        }
+        super.dispatchDraw(canvas);
+        if (npaVar.K) {
+            float f = npaVar.L + 0.010666667f;
+            npaVar.L = f;
+            if (f >= 1.0f) {
+                npaVar.L = 0.0f;
+                npaVar.K = false;
+                npaVar.J = 0;
+            }
+            invalidate();
+        }
+        hlc hlcVar = this.t3;
+        if (hlcVar == null) {
+            int currentAccount = eVar.getCurrentAccount();
+            hlc[] hlcVarArr = hlc.f;
+            if (hlcVarArr[currentAccount] == null) {
+                hlcVarArr[currentAccount] = new hlc(currentAccount);
+            }
+            hlcVar = hlcVarArr[currentAccount];
+            this.t3 = hlcVar;
+        }
+        hlcVar.a(this);
+        if (nsaVar.r1) {
+            return;
+        }
+        nsaVar.s1 = -1;
+    }
+
+    @Override // ag9, android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        e eVar = this.A3.y1;
+        if (eVar == null || !eVar.isInPreviewMode()) {
+            return super.dispatchTouchEvent(motionEvent);
+        }
+        this.w3 = motionEvent.getY();
+        if (motionEvent.getAction() == 1) {
+            eVar.finishPreviewFragment();
+            return true;
+        }
+        if (motionEvent.getAction() == 2) {
+            float f = this.x3 - this.w3;
+            eVar.movePreviewFragment(f);
+            if (f < 0.0f) {
+                this.x3 = this.w3;
+            }
+        }
         return true;
     }
 
-    @Override // df9
-    public final int b() {
-        TLRPC.ChatFull chatFull = this.d;
-        if (chatFull != null && chatFull.participants.participants.isEmpty()) {
-            return 1;
-        }
-        TLRPC.ChatFull chatFull2 = this.d;
-        if (chatFull2 != null) {
-            return chatFull2.participants.participants.size();
-        }
-        return 0;
+    @Override // dsa
+    public final int getAnimateToColumnsCount() {
+        return this.A3.t1;
     }
 
-    @Override // df9
-    public final int d(int i) {
-        TLRPC.ChatFull chatFull = this.d;
-        return (chatFull == null || !chatFull.participants.participants.isEmpty()) ? 21 : 20;
+    @Override // dsa
+    public final float getChangeColumnsProgress() {
+        return this.A3.q1;
     }
 
-    @Override // df9
-    public final void t(zf9 zf9Var, int i) {
-        String str;
-        boolean z;
-        boolean z2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        era eraVar = this.f;
-        e eVar = eraVar.y1;
-        View view = zf9Var.a;
-        if (view instanceof ajc) {
-            ajc ajcVar = (ajc) view;
-            boolean isEmpty = this.e.isEmpty();
-            TLRPC.ChatFull chatFull = this.d;
-            TLRPC.ChatParticipant chatParticipant = !isEmpty ? chatFull.participants.participants.get(((Integer) this.e.get(i)).intValue()) : chatFull.participants.participants.get(i);
-            if (chatParticipant != null) {
-                if (chatParticipant instanceof TLRPC.TL_chatChannelParticipant) {
-                    TLRPC.ChannelParticipant channelParticipant = ((TLRPC.TL_chatChannelParticipant) chatParticipant).channelParticipant;
-                    String str2 = channelParticipant.rank;
-                    if (channelParticipant instanceof TLRPC.TL_channelParticipantCreator) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = jh6.M0(2131752391, "ChannelCreator");
-                        }
-                        z5 = true;
-                        z6 = true;
-                        z4 = false;
-                    } else if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) {
-                        if (TextUtils.isEmpty(str2)) {
-                            str2 = jh6.M0(2131752489, "ChannelAdmin");
-                        }
-                        z4 = channelParticipant.promoted_by == eVar.getUserConfig().e();
-                        z5 = true;
-                        z6 = false;
-                    } else {
-                        z4 = false;
-                        z5 = false;
-                        z6 = false;
-                    }
-                    boolean z7 = z6;
-                    z3 = z4;
-                    z = z5;
-                    z2 = z7;
-                    str = str2;
-                } else {
-                    String str3 = chatParticipant.rank;
-                    if (chatParticipant instanceof TLRPC.TL_chatParticipantCreator) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = jh6.M0(2131752391, "ChannelCreator");
-                        }
-                        str = str3;
-                        z = true;
-                        z2 = true;
-                        z3 = false;
-                    } else if (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin) {
-                        if (TextUtils.isEmpty(str3)) {
-                            str3 = jh6.M0(2131752489, "ChannelAdmin");
-                        }
-                        z3 = chatParticipant.inviter_id == eVar.getUserConfig().e();
-                        str = str3;
-                        z = true;
-                        z2 = false;
-                    } else {
-                        str = str3;
-                        z = false;
-                        z2 = false;
-                        z3 = false;
+    @Override // dsa
+    public final int getColumnsCount() {
+        nsa nsaVar = this.A3;
+        boolean m0 = nsa.m0(nsaVar.s1);
+        int[] iArr = nsaVar.p1;
+        return m0 ? iArr[1] : iArr[0];
+    }
+
+    @Override // dsa
+    public final SparseArray getMessageAlphaEnter() {
+        return this.A3.U1;
+    }
+
+    @Override // dsa
+    public final if9 getMovingAdapter() {
+        nsa nsaVar = this.A3;
+        return nsa.m0(nsaVar.s1) ? nsaVar.A1(nsaVar.s1) : nsaVar.K;
+    }
+
+    @Override // dsa
+    public final if9 getSupportingAdapter() {
+        nsa nsaVar = this.A3;
+        return nsa.m0(nsaVar.s1) ? nsaVar.B1(nsaVar.s1) : nsaVar.L;
+    }
+
+    @Override // dsa
+    public final fra getSupportingListView() {
+        return this.y3.n;
+    }
+
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        npa npaVar = this.y3;
+        this.A3.A(npaVar, npaVar.h, this.z3);
+        if (npaVar.F == 0) {
+            PhotoViewer.r0().r();
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void p0(int i) {
+        e eVar;
+        boolean z = this.J1;
+        nsa nsaVar = this.A3;
+        if (z && nsaVar.getSelectedTab() == 11 && (eVar = nsaVar.y1) != null) {
+            bm.w1(eVar.getParentActivity().getCurrentFocus());
+        }
+        nsaVar.D();
+        fg9 adapter = getAdapter();
+        wra wraVar = nsaVar.Q;
+        if (adapter == wraVar) {
+            ArrayList arrayList = wraVar.h;
+            arrayList.clear();
+            for (int i2 = 0; i2 < getChildCount(); i2++) {
+                View childAt = getChildAt(i2);
+                if (childAt instanceof yd2) {
+                    arrayList.add(((yd2) childAt).getMessageObject());
+                }
+            }
+            ij7.s1(wraVar.d).i(arrayList, wraVar.s.m1);
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0033, code lost:
+    
+        if (r2.performAccessibilityAction(r4, r5) != false) goto L26;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        try {
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+        if (i == 4096) {
+            View K1 = K1();
+            if (K1 != null && K1.canScrollVertically(1) && K1.performAccessibilityAction(i, bundle)) {
+            }
+            return super.performAccessibilityAction(i, bundle);
+        }
+        if (i == 8192) {
+            if (!canScrollVertically(-1)) {
+                View K12 = K1();
+                if (K12 != null) {
+                    if (K12.canScrollVertically(-1)) {
                     }
                 }
-                TLRPC.User X1 = eVar.getMessagesController().X1(Long.valueOf(chatParticipant.user_id));
-                ajcVar.a(str, z, z2, rjc.D(X1) && ve2.h(eVar.getMessagesController().M0(Long.valueOf(-eraVar.m1))), new dy5(this, X1, str, z, z2, z3, (byte) 2));
-                ajcVar.d(X1, null, null, i != this.d.participants.participants.size() - 1);
             }
         }
-    }
-
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        era eraVar = this.f;
-        if (i == 20) {
-            vi H = era.H(7, eraVar.m1, eraVar.I1, this.c);
-            H.setLayoutParams(new lf9(-1, -1));
-            return new ie9(H);
-        }
-        ajc ajcVar = new ajc(9, 0, eraVar.I1, this.c, true, false);
-        ajcVar.setLayoutParams(new lf9(-1, -2));
-        return new ie9(ajcVar);
+        return super.performAccessibilityAction(i, bundle);
+        return true;
     }
 }

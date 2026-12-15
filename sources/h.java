@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements xkc {
+public final /* synthetic */ class h implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements xkc {
         this.b = b1Var;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -24,9 +24,9 @@ public final /* synthetic */ class h implements xkc {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.q2;
-                xl5 xl5Var = b1Var.u2;
-                if (xl5Var != null) {
-                    xl5Var.f(true);
+                sm5 sm5Var = b1Var.u2;
+                if (sm5Var != null) {
+                    sm5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
@@ -44,8 +44,8 @@ public final /* synthetic */ class h implements xkc {
                             b1Var.U1 = null;
                             b1Var.V1 = null;
                             b1Var.U2[1] = null;
-                            if (b1Var.c1() && pc.b(b1Var.a, b1Var.c2) != null) {
-                                pc.e(b1Var.a, b1Var.c2, null);
+                            if (b1Var.c1() && qc.b(b1Var.a, b1Var.c2) != null) {
+                                qc.e(b1Var.a, b1Var.c2, null);
                                 mx1 mx1Var = b1Var.P2;
                                 if (mx1Var != null) {
                                     mx1Var.run();
@@ -66,9 +66,9 @@ public final /* synthetic */ class h implements xkc {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = djc.h(b1Var.a).p();
+                        boolean p = wkc.h(b1Var.a).p();
                         int i4 = b1Var.a;
-                        if (i3 <= (p ? li7.s1(i4).n4.g0.f() : li7.s1(i4).n4.f0.f())) {
+                        if (i3 <= (p ? ij7.s1(i4).n4.g0.f() : ij7.s1(i4).n4.f0.f())) {
                             s0 s0Var = new s0(b1Var.getContext(), b1Var.H0);
                             s0Var.b2 = new h(b1Var, b2);
                             s0Var.show();
@@ -81,7 +81,7 @@ public final /* synthetic */ class h implements xkc {
                 } else {
                     a1Var.d(aiComposeTone, true);
                     b1Var.M2.O(true);
-                    am.g3(new a(b1Var, (byte) 3), 150L);
+                    bm.g3(new a(b1Var, (byte) 3), 150L);
                     break;
                 }
                 break;
@@ -89,19 +89,19 @@ public final /* synthetic */ class h implements xkc {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.n2.b.add(0, aiComposeTone2);
                 b1Var.q1();
-                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, jh6.a0(null, null, 2131754953, aiComposeTone2.title), jh6.M0(2131754954, null)).j();
+                new m41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, fi6.a0(null, null, 2131754953, aiComposeTone2.title), fi6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
                 if (aiComposeTone3 instanceof TL_aicompose.TL_aiComposeTone) {
-                    tc tcVar = b1Var.n2;
+                    uc ucVar = b1Var.n2;
                     TL_aicompose.TL_aiComposeTone tL_aiComposeTone = (TL_aicompose.TL_aiComposeTone) aiComposeTone3;
-                    ArrayList arrayList2 = tcVar.b;
+                    ArrayList arrayList2 = ucVar.b;
                     while (true) {
                         if (i < arrayList2.size()) {
                             if ((arrayList2.get(i) instanceof TL_aicompose.TL_aiComposeTone) && ((TL_aicompose.TL_aiComposeTone) arrayList2.get(i)).id == tL_aiComposeTone.id) {
                                 arrayList2.set(i, tL_aiComposeTone);
-                                tcVar.c();
+                                ucVar.c();
                             } else {
                                 i++;
                             }
@@ -114,9 +114,9 @@ public final /* synthetic */ class h implements xkc {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    xl5 xl5Var2 = b1Var.u2;
-                    if (xl5Var2 != null) {
-                        xl5Var2.f(true);
+                    sm5 sm5Var2 = b1Var.u2;
+                    if (sm5Var2 != null) {
+                        sm5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.g1();

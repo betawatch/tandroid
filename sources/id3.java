@@ -1,152 +1,82 @@
 // default package
 
-import java.util.concurrent.RejectedExecutionException;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.locks.LockSupport;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class id3 extends m74 implements Runnable {
-    private static volatile Thread _thread;
-    private static volatile int debugStatus;
-    public static final id3 w;
-    public static final long x;
+public final class id3 {
+    public final x41 a;
+    public final sk9 b;
+    public final gi0 c;
+    public final e93 d;
+    public final long e;
+    public final long f;
 
-    static {
-        Long l;
-        id3 id3Var = new id3();
-        w = id3Var;
-        id3Var.g(false);
-        try {
-            l = Long.getLong("kotlinx.coroutines.DefaultExecutor.keepAlive", 1000L);
-        } catch (SecurityException unused) {
-            l = 1000L;
-        }
-        x = TimeUnit.MILLISECONDS.toNanos(l.longValue());
+    public id3(long j, sk9 sk9Var, gi0 gi0Var, x41 x41Var, long j2, e93 e93Var) {
+        this.e = j;
+        this.b = sk9Var;
+        this.c = gi0Var;
+        this.f = j2;
+        this.a = x41Var;
+        this.d = e93Var;
     }
 
-    @Override // m74, eg3
-    public final nr3 a(long j, w0c w0cVar, qz2 qz2Var) {
-        long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
-        if (j2 >= 4611686018427387903L) {
-            return zt7.a;
+    public final id3 a(long j, sk9 sk9Var) {
+        long A0;
+        e93 b = this.b.b();
+        e93 b2 = sk9Var.b();
+        if (b == null || b2 == null || !b.i1() || b.Z1(j) == 0 || b2.Z1(j) == 0) {
+            return new id3(j, sk9Var, this.c, this.a, this.f, b2);
         }
-        long nanoTime = System.nanoTime();
-        j74 j74Var = new j74(j2 + nanoTime, w0cVar);
-        p(nanoTime, j74Var);
-        return j74Var;
-    }
-
-    @Override // m74
-    public final void j(Runnable runnable) {
-        if (debugStatus == 4) {
-            throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
-        }
-        super.j(runnable);
-    }
-
-    @Override // m74
-    public final Thread m() {
-        Thread thread;
-        Thread thread2 = _thread;
-        if (thread2 != null) {
-            return thread2;
-        }
-        synchronized (this) {
-            thread = _thread;
-            if (thread == null) {
-                thread = new Thread(this, "kotlinx.coroutines.DefaultExecutor");
-                _thread = thread;
-                thread.setContextClassLoader(w.getClass().getClassLoader());
-                thread.setDaemon(true);
-                thread.start();
+        long Z1 = b.Z1(j);
+        long P1 = b.P1();
+        long c = b.c(P1);
+        long j2 = Z1 + P1;
+        long j3 = j2 - 1;
+        long y = b.y(j3, j) + b.c(j3);
+        long P12 = b2.P1();
+        long c2 = b2.c(P12);
+        long j4 = this.f;
+        if (y == c2) {
+            A0 = (j2 - P12) + j4;
+        } else {
+            if (y < c2) {
+                throw new ti0();
             }
+            A0 = c2 < c ? j4 - (b2.A0(c, j) - P1) : (b.A0(c2, j) - P12) + j4;
         }
-        return thread;
+        return new id3(j, sk9Var, this.c, this.a, A0, b2);
     }
 
-    @Override // m74
-    public final void o(long j, k74 k74Var) {
-        throw new RejectedExecutionException("DefaultExecutor was shut down. This error indicates that Dispatchers.shutdown() was invoked prior to completion of exiting coroutines, leaving coroutines in incomplete state. Please refer to Dispatchers.shutdown documentation for more details");
+    public final long b(long j) {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        long j2 = this.e;
+        long F = e93Var.F(j2, j) + this.f;
+        e93Var.getClass();
+        return (e93Var.g2(j2, j) + F) - 1;
     }
 
-    public final synchronized void q() {
-        int i = debugStatus;
-        if (i == 2 || i == 3) {
-            debugStatus = 3;
-            Unsafe unsafe = ay.a;
-            unsafe.putObjectVolatile(this, m74.r, (Object) null);
-            unsafe.putObjectVolatile(this, m74.h, (Object) null);
-            notifyAll();
-        }
+    public final long c() {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.Z1(this.e);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        boolean n;
-        mzb.a.set(this);
-        try {
-            synchronized (this) {
-                int i = debugStatus;
-                if (i == 2 || i == 3) {
-                    _thread = null;
-                    q();
-                    if (n()) {
-                    }
-                } else {
-                    debugStatus = 1;
-                    notifyAll();
-                    long j = Long.MAX_VALUE;
-                    while (true) {
-                        Thread.interrupted();
-                        long h = h();
-                        if (h == Long.MAX_VALUE) {
-                            long nanoTime = System.nanoTime();
-                            if (j == Long.MAX_VALUE) {
-                                j = x + nanoTime;
-                            }
-                            long j2 = j - nanoTime;
-                            if (j2 <= 0) {
-                                _thread = null;
-                                q();
-                                if (n()) {
-                                    return;
-                                }
-                            } else if (h > j2) {
-                                h = j2;
-                            }
-                        } else {
-                            j = Long.MAX_VALUE;
-                        }
-                        if (h > 0) {
-                            int i2 = debugStatus;
-                            if (!(i2 == 2 || i2 == 3)) {
-                                LockSupport.parkNanos(this, h);
-                            } else if (n) {
-                                return;
-                            }
-                        }
-                    }
-                }
-            }
-        } finally {
-            _thread = null;
-            q();
-            if (!n()) {
-                m();
-            }
-        }
+    public final long d(long j) {
+        long e = e(j);
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.y(j - this.f, this.e) + e;
     }
 
-    @Override // m74, h74
-    public final void shutdown() {
-        debugStatus = 4;
-        super.shutdown();
+    public final long e(long j) {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.c(j - this.f);
     }
 
-    @Override // tz2
-    public final String toString() {
-        return "DefaultExecutor";
+    public final boolean f(long j, long j2) {
+        e93 e93Var = this.d;
+        e93Var.getClass();
+        return e93Var.i1() || j2 == -9223372036854775807L || d(j) <= j2;
     }
 }

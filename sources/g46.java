@@ -1,35 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class g46 implements Comparable {
+    public static final g46 b = new g46();
+    public final int a = 131594;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class g46 extends m28 {
-    private Path p3;
-    public final /* synthetic */ vj8 q3;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public g46(vj8 vj8Var, Context context) {
-        super(context);
-        this.q3 = vj8Var;
-        this.p3 = new Path();
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        g46 g46Var = (g46) obj;
+        g46Var.getClass();
+        return this.a - g46Var.a;
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        ViewGroup barView;
-        barView = this.q3.getBarView();
-        RectF rectF = am.P;
-        rectF.set(am.X1(r0.n1, barView.getLeft() - getLeft(), 0), am.X1(r0.n1, barView.getTop() - getTop(), 0), am.X1(r0.n1, barView.getRight() - getLeft(), getWidth()), am.X1(r0.n1, barView.getBottom() - getTop(), getHeight()));
-        this.p3.rewind();
-        this.p3.addRoundRect(rectF, am.M(32.0f), am.M(32.0f), Path.Direction.CW);
-        canvas.save();
-        canvas.clipPath(this.p3);
-        super.draw(canvas);
-        canvas.restore();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        g46 g46Var = obj instanceof g46 ? (g46) obj : null;
+        return g46Var != null && this.a == g46Var.a;
+    }
+
+    public final int hashCode() {
+        return this.a;
+    }
+
+    public final String toString() {
+        return "2.2.10";
     }
 }

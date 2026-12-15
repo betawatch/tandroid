@@ -6,28 +6,28 @@ import android.os.Build;
 import android.os.Handler;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class n10 {
     public final byte a;
     public final AudioManager.OnAudioFocusChangeListener b;
     public final Handler c;
-    public final x00 d;
+    public final y00 d;
     public final boolean e;
     public final Object f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, x00 x00Var, boolean z, boolean z2) {
+    public n10(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, y00 y00Var, boolean z, boolean z2) {
         this.a = i;
         this.c = handler;
-        this.d = x00Var;
+        this.d = y00Var;
         this.e = z;
         if (Build.VERSION.SDK_INT < 26) {
             this.b = new m10(onAudioFocusChangeListener, handler);
             this.f = null;
         } else {
             this.b = onAudioFocusChangeListener;
-            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(x00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
+            this.f = new AudioFocusRequest.Builder(i).setAudioAttributes(y00Var.b()).setWillPauseWhenDucked(z).setOnAudioFocusChangeListener(onAudioFocusChangeListener, handler).setAcceptsDelayedFocusGain(z2).build();
         }
     }
 

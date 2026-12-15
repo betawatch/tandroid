@@ -1,40 +1,23 @@
 // default package
 
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public abstract class ubf {
-    public static bqc a(View view, dqc dqcVar) {
-        bqc bqcVar = dqcVar.b;
-        if (bqcVar != null) {
-            return bqcVar;
-        }
-        View rootView = view.getRootView();
-        if (view == rootView) {
-            ih6.i("Cannot add OnPostDrawListener to root view");
-            return null;
-        }
-        if (!(rootView instanceof ViewGroup)) {
-            return null;
-        }
-        ViewGroup viewGroup = (ViewGroup) rootView;
-        bqc bqcVar2 = (bqc) viewGroup.getTag(R.id.tag_view_on_post_draw_root_state);
-        if (bqcVar2 == null) {
-            cp4 cp4Var = new cp4(viewGroup.getContext());
-            bqc bqcVar3 = new bqc(cp4Var);
-            viewGroup.setTag(R.id.tag_view_on_post_draw_root_state, bqcVar3);
-            if (viewGroup instanceof FrameLayout) {
-                viewGroup.addView(cp4Var, new FrameLayout.LayoutParams(1, 1, 17));
-            } else {
-                viewGroup.addView(cp4Var, new ViewGroup.LayoutParams(1, 1));
-            }
-            bqcVar2 = bqcVar3;
-        }
-        dqcVar.b = bqcVar2;
-        return bqcVar2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ubf extends c4 {
+    public static final Parcelable.Creator<ubf> CREATOR = new iff((byte) 3);
+    public final int a;
+
+    public ubf(int i) {
+        this.a = i;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        c9f.s(parcel, r);
     }
 }

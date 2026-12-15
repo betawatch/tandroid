@@ -1,40 +1,21 @@
 // default package
 
-import android.text.Layout;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class is9 implements fo7 {
-    public final js9 a;
-    public final crb b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface is9 {
+    void a();
 
-    public is9(js9 js9Var, crb crbVar) {
-        this.a = js9Var;
-        this.b = crbVar;
-    }
+    void b(int i, int i2);
 
-    @Override // fo7
-    public final Layout a() {
-        brb brbVar = this.b.b;
-        if (brbVar == null) {
-            return null;
-        }
-        return brbVar.a();
-    }
+    void c(TLRPC.Photo photo);
 
-    @Override // fo7
-    public final boolean e() {
-        return this.a.N;
-    }
+    void d(TLRPC.Document document);
 
-    @Override // fo7
-    public final View f() {
-        return null;
-    }
+    void e(TLRPC.Document document);
 
-    @Override // fo7
-    public final String g() {
-        return this.a.M;
-    }
+    void f(TLRPC.Document document);
+
+    void g(float f);
 }

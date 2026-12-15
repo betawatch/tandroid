@@ -1,31 +1,31 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzfz extends hob implements rv4 {
+final class zzfz extends spb implements ew4 {
     int zza;
     final /* synthetic */ zzgb zzb;
-    final /* synthetic */ tr2 zzc;
+    final /* synthetic */ fs2 zzc;
     final /* synthetic */ zzhk zzd;
     final /* synthetic */ long zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfz(zzgb zzgbVar, tr2 tr2Var, zzhk zzhkVar, long j, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzfz(zzgb zzgbVar, fs2 fs2Var, zzhk zzhkVar, long j, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzb = zzgbVar;
-        this.zzc = tr2Var;
+        this.zzc = fs2Var;
         this.zzd = zzhkVar;
         this.zze = j;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        return new zzfz(this.zzb, this.zzc, this.zzd, this.zze, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        return new zzfz(this.zzb, this.zzc, this.zzd, this.zze, qz2Var);
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfz) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzfz) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     @Override // yg0
@@ -39,7 +39,7 @@ final class zzfz extends hob implements rv4 {
         zzfy zzfyVar;
         if (this.zza != 0) {
             try {
-                w6f.b(obj);
+                q8f.b(obj);
                 zzfzVar = this;
             } catch (zzcg e2) {
                 zzcgVar = e2;
@@ -47,11 +47,11 @@ final class zzfz extends hob implements rv4 {
                 zzgb zzgbVar = zzfzVar.zzb;
                 zzdrVar = zzdv.zzd;
                 zzgbVar.zzf = zzdrVar;
-                ((ur2) zzfzVar.zzc).P(zzcgVar);
-                return mhc.a;
+                ((gs2) zzfzVar.zzc).P(zzcgVar);
+                return fjc.a;
             }
         } else {
-            w6f.b(obj);
+            q8f.b(obj);
             try {
                 zzcxVar = zzcx.zza;
                 zzgb zzgbVar2 = this.zzb;
@@ -66,14 +66,14 @@ final class zzfz extends hob implements rv4 {
                 zzgb zzgbVar3 = zzfzVar.zzb;
                 zzdrVar = zzdv.zzd;
                 zzgbVar3.zzf = zzdrVar;
-                ((ur2) zzfzVar.zzc).P(zzcgVar);
-                return mhc.a;
+                ((gs2) zzfzVar.zzc).P(zzcgVar);
+                return fjc.a;
             }
             try {
                 obj = zzcxVar.zzb(zzfwVar, 100L, 1000L, 2.0d, zzfyVar, zzfzVar);
-                zz2 zz2Var = zz2.a;
-                if (obj == zz2Var) {
-                    return zz2Var;
+                m03 m03Var = m03.a;
+                if (obj == m03Var) {
+                    return m03Var;
                 }
             } catch (zzcg e4) {
                 e = e4;
@@ -81,11 +81,11 @@ final class zzfz extends hob implements rv4 {
                 zzgb zzgbVar32 = zzfzVar.zzb;
                 zzdrVar = zzdv.zzd;
                 zzgbVar32.zzf = zzdrVar;
-                ((ur2) zzfzVar.zzc).P(zzcgVar);
-                return mhc.a;
+                ((gs2) zzfzVar.zzc).P(zzcgVar);
+                return fjc.a;
             }
         }
         ((Boolean) obj).getClass();
-        return mhc.a;
+        return fjc.a;
     }
 }

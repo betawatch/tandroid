@@ -1,34 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class x54 {
-    public final String a;
-
-    public x54(String str) {
-        if (str != null) {
-            this.a = str;
-        } else {
-            t8d.i("name is null");
-            throw null;
-        }
+public final class x54 implements u1a {
+    @Override // u1a
+    public final int a() {
+        return 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof x54)) {
-            return false;
-        }
-        return this.a.equals(((x54) obj).a);
+    @Override // u1a
+    public final boolean j() {
+        return true;
     }
 
-    public final int hashCode() {
-        return this.a.hashCode() ^ 1000003;
+    @Override // u1a
+    public final int o(long j) {
+        return 0;
     }
 
-    public final String toString() {
-        return j10.k(new StringBuilder("Encoding{name=\""), this.a, "\"}");
+    @Override // u1a
+    public final int t(oq4 oq4Var, nc3 nc3Var, int i) {
+        nc3Var.setFlags(4);
+        return -4;
+    }
+
+    @Override // u1a
+    public final void b() {
     }
 }

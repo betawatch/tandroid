@@ -1,101 +1,213 @@
 // default package
 
-import android.util.SparseArray;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* JADX WARN: Enum visitor error
-jadx.core.utils.exceptions.JadxRuntimeException: Can't remove SSA var: r0v0 tq7, still in use, count: 1, list:
-  (r0v0 tq7) from 0x0128: INVOKE (r2v11 android.util.SparseArray), (0 int), (r0v0 tq7) VIRTUAL call: android.util.SparseArray.put(int, java.lang.Object):void A[MD:(int, E):void (c)] (LINE:297)
-	at jadx.core.utils.InsnRemover.removeSsaVar(InsnRemover.java:162)
-	at jadx.core.utils.InsnRemover.unbindResult(InsnRemover.java:127)
-	at jadx.core.utils.InsnRemover.lambda$unbindInsns$1(InsnRemover.java:99)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
-	at jadx.core.utils.InsnRemover.unbindInsns(InsnRemover.java:98)
-	at jadx.core.utils.InsnRemover.removeAllAndUnbind(InsnRemover.java:252)
-	at jadx.core.dex.visitors.EnumVisitor.convertToEnum(EnumVisitor.java:180)
-	at jadx.core.dex.visitors.EnumVisitor.visit(EnumVisitor.java:100)
- */
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tq7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF11(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF13(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF15(8),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF14(9),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF12(10),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF10(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF8(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(15),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(16),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF4(17),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF2(18),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF6(19),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF236(100);
+public final class tq7 implements j73 {
+    public final /* synthetic */ byte a;
+    public final ArrayList b;
 
-    public static final SparseArray a;
-
-    static {
-        SparseArray sparseArray = new SparseArray();
-        a = sparseArray;
-        sparseArray.put(0, r0);
-        sparseArray.put(1, r1);
-        sparseArray.put(2, r3);
-        sparseArray.put(3, r5);
-        sparseArray.put(4, r7);
-        sparseArray.put(5, r9);
-        sparseArray.put(6, r11);
-        sparseArray.put(7, r13);
-        sparseArray.put(8, r15);
-        sparseArray.put(9, r14);
-        sparseArray.put(10, r12);
-        sparseArray.put(11, r10);
-        sparseArray.put(12, r8);
-        sparseArray.put(13, r6);
-        sparseArray.put(14, r4);
-        sparseArray.put(15, r2);
-        sparseArray.put(16, r6);
-        sparseArray.put(17, r4);
-        sparseArray.put(18, r2);
-        sparseArray.put(19, r6);
+    public tq7(byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = new ArrayList();
+                break;
+            case 3:
+                this.b = new ArrayList();
+                break;
+            default:
+                File file = new File(System.getProperty("java.io.tmpdir"));
+                if (!file.exists()) {
+                    file.mkdirs();
+                }
+                this.b = new ArrayList();
+                break;
+        }
     }
 
-    public tq7(int i) {
+    @Override // j73
+    public final long a(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty()) {
+            return Long.MIN_VALUE;
+        }
+        if (j < ((k73) arrayList.get(0)).b) {
+            return ((k73) arrayList.get(0)).b;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j < j2) {
+                long j3 = ((k73) arrayList.get(i - 1)).d;
+                return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
+            }
+        }
+        long j4 = ((k73) b1f.b(arrayList)).d;
+        if (j4 == -9223372036854775807L || j >= j4) {
+            return Long.MIN_VALUE;
+        }
+        return j4;
     }
 
-    public static tq7 valueOf(String str) {
-        return (tq7) Enum.valueOf(tq7.class, str);
+    /* JADX WARN: Removed duplicated region for block: B:13:0x002d  */
+    @Override // j73
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean b(k73 k73Var, long j) {
+        boolean z;
+        int size;
+        long j2 = k73Var.b;
+        a7f.f(j2 != -9223372036854775807L);
+        if (j2 <= j) {
+            long j3 = k73Var.d;
+            if (j3 == -9223372036854775807L || j < j3) {
+                z = true;
+                ArrayList arrayList = this.b;
+                for (size = arrayList.size() - 1; size >= 0; size--) {
+                    if (j2 >= ((k73) arrayList.get(size)).b) {
+                        arrayList.add(size + 1, k73Var);
+                        return z;
+                    }
+                    if (((k73) arrayList.get(size)).b <= j) {
+                        z = false;
+                    }
+                }
+                arrayList.add(0, k73Var);
+                return z;
+            }
+        }
+        z = false;
+        ArrayList arrayList2 = this.b;
+        while (size >= 0) {
+        }
+        arrayList2.add(0, k73Var);
+        return z;
     }
 
-    public static tq7[] values() {
-        return (tq7[]) b.clone();
+    @Override // j73
+    public final wu5 c(long j) {
+        int f = f(j);
+        if (f == 0) {
+            uu5 uu5Var = wu5.b;
+            return fi9.e;
+        }
+        k73 k73Var = (k73) this.b.get(f - 1);
+        long j2 = k73Var.d;
+        if (j2 == -9223372036854775807L || j < j2) {
+            return k73Var.a;
+        }
+        uu5 uu5Var2 = wu5.b;
+        return fi9.e;
+    }
+
+    @Override // j73
+    public final void clear() {
+        byte b = this.a;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    if (obj != null) {
+                        gfc.e();
+                        return;
+                    }
+                    try {
+                        throw null;
+                        break;
+                    } catch (Exception e) {
+                        yq7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                    }
+                }
+                arrayList.clear();
+                return;
+            default:
+                arrayList.clear();
+                return;
+        }
+    }
+
+    @Override // j73
+    public final long d(long j) {
+        ArrayList arrayList = this.b;
+        if (arrayList.isEmpty() || j < ((k73) arrayList.get(0)).b) {
+            return -9223372036854775807L;
+        }
+        for (int i = 1; i < arrayList.size(); i++) {
+            long j2 = ((k73) arrayList.get(i)).b;
+            if (j == j2) {
+                return j2;
+            }
+            if (j < j2) {
+                k73 k73Var = (k73) arrayList.get(i - 1);
+                long j3 = k73Var.d;
+                return (j3 == -9223372036854775807L || j3 > j) ? k73Var.b : j3;
+            }
+        }
+        k73 k73Var2 = (k73) b1f.b(arrayList);
+        long j4 = k73Var2.d;
+        return (j4 == -9223372036854775807L || j < j4) ? k73Var2.b : j4;
+    }
+
+    @Override // j73
+    public final void e(long j) {
+        int f = f(j);
+        if (f == 0) {
+            return;
+        }
+        ArrayList arrayList = this.b;
+        long j2 = ((k73) arrayList.get(f - 1)).d;
+        if (j2 == -9223372036854775807L || j2 >= j) {
+            f--;
+        }
+        arrayList.subList(0, f).clear();
+    }
+
+    public final int f(long j) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.b;
+            if (i >= arrayList.size()) {
+                return arrayList.size();
+            }
+            if (j < ((k73) arrayList.get(i)).b) {
+                return i;
+            }
+            i++;
+        }
+    }
+
+    public final synchronized List g() {
+        return DesugarCollections.unmodifiableList(new ArrayList(this.b));
+    }
+
+    public tq7(JSONArray jSONArray) {
+        this.a = (byte) 1;
+        ArrayList arrayList = new ArrayList();
+        if (jSONArray != null) {
+            for (int i = 0; i < jSONArray.length(); i++) {
+                JSONObject optJSONObject = jSONArray.optJSONObject(i);
+                if (optJSONObject != null) {
+                    arrayList.add(new mx8(optJSONObject));
+                }
+            }
+        }
+        this.b = arrayList;
+    }
+
+    public tq7(ArrayList arrayList) {
+        this.a = (byte) 4;
+        this.b = arrayList;
     }
 }

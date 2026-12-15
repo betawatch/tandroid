@@ -1,44 +1,11 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class np6 extends u61 {
+    public int d;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class np6 implements oe9, ud {
-    public final /* synthetic */ zp6 a;
-
-    public /* synthetic */ np6(zp6 zp6Var) {
-        this.a = zp6Var;
-    }
-
-    @Override // oe9
-    public final boolean d(int i, View view) {
-        zp6 zp6Var = this.a;
-        if ((i < zp6Var.E || i >= zp6Var.F) && (i < zp6Var.I || i >= zp6Var.J)) {
-            return false;
-        }
-        ((wp6) view).y.callOnClick();
-        try {
-            view.performHapticFeedback(0, 2);
-            return true;
-        } catch (Exception unused) {
-            return true;
-        }
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        TLRPC.TL_messages_deleteRevokedExportedChatInvites tL_messages_deleteRevokedExportedChatInvites = new TLRPC.TL_messages_deleteRevokedExportedChatInvites();
-        zp6 zp6Var = this.a;
-        tL_messages_deleteRevokedExportedChatInvites.peer = zp6Var.getMessagesController().j1(-zp6Var.n);
-        long j = zp6Var.f;
-        if (j == zp6Var.getUserConfig().e()) {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = zp6Var.getMessagesController().q1(zp6Var.getUserConfig().f());
-        } else {
-            tL_messages_deleteRevokedExportedChatInvites.admin_id = zp6Var.getMessagesController().o1(j);
-        }
-        zp6Var.d0 = true;
-        zp6Var.getConnectionsManager().sendRequest(tL_messages_deleteRevokedExportedChatInvites, new kp6(zp6Var, (byte) 0));
+    public final String toString() {
+        return a37.p(new StringBuilder("mp3[pos="), this.b, "]");
     }
 }

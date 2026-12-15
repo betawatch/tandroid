@@ -1,51 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gvf extends wsf {
-    public static final gvf r = new gvf(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class gvf implements jvf {
+    public final jvf[] a;
 
-    public gvf(int i, Object[] objArr) {
-        super((byte) 3);
-        this.h = objArr;
-        this.n = i;
+    public gvf(jvf... jvfVarArr) {
+        this.a = jvfVarArr;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        fhf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
+    @Override // jvf
+    public final yvf zzb(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            jvf jvfVar = this.a[i];
+            if (jvfVar.zzc(cls)) {
+                return jvfVar.zzb(cls);
+            }
+        }
+        gfc.g("No factory is available for message type: ".concat(cls.getName()));
+        return null;
     }
 
-    @Override // wsf, pmd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // pmd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // pmd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // pmd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    @Override // jvf
+    public final boolean zzc(Class cls) {
+        for (int i = 0; i < 2; i++) {
+            if (this.a[i].zzc(cls)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

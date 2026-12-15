@@ -1,5 +1,6 @@
 package com.google.android.gms.common.api.internal;
 
+import an9;
 import android.os.Looper;
 import android.util.Log;
 import android.util.Pair;
@@ -9,16 +10,15 @@ import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicReference;
-import wl9;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class BasePendingResult<R extends wl9> {
-    public static final cb4 n = new cb4((byte) 3);
+public abstract class BasePendingResult<R extends an9> {
+    public static final qb4 n = new qb4((byte) 3);
     public final ci0 b;
     public final WeakReference c;
-    public yif f;
-    public wl9 h;
+    public qkf f;
+    public an9 h;
     public Status i;
     public volatile boolean j;
     public boolean k;
@@ -29,28 +29,28 @@ public abstract class BasePendingResult<R extends wl9> {
     public final AtomicReference g = new AtomicReference();
     public boolean m = false;
 
-    public BasePendingResult(mfd mfdVar) {
-        this.b = new ci0(mfdVar != null ? mfdVar.b.g : Looper.getMainLooper(), (byte) 1);
-        this.c = new WeakReference(mfdVar);
+    public BasePendingResult(ehd ehdVar) {
+        this.b = new ci0(ehdVar != null ? ehdVar.b.g : Looper.getMainLooper(), (byte) 1);
+        this.c = new WeakReference(ehdVar);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public static void m(wl9 wl9Var) {
-        if (wl9Var instanceof e2) {
+    public static void m(an9 an9Var) {
+        if (an9Var instanceof e2) {
             try {
-                ((e2) wl9Var).h();
+                ((e2) an9Var).h();
             } catch (RuntimeException e) {
-                Log.w("BasePendingResult", "Unable to release ".concat(String.valueOf(wl9Var)), e);
+                Log.w("BasePendingResult", "Unable to release ".concat(String.valueOf(an9Var)), e);
             }
         }
     }
 
-    public final void b(ce8 ce8Var) {
+    public final void b(ef8 ef8Var) {
         synchronized (this.a) {
             if (g()) {
-                ce8Var.a(this.i);
+                ef8Var.a(this.i);
             } else {
-                this.e.add(ce8Var);
+                this.e.add(ef8Var);
             }
         }
     }
@@ -89,70 +89,70 @@ public abstract class BasePendingResult<R extends wl9> {
 
     @Override // uh0
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public final void a(wl9 wl9Var) {
+    public final void a(an9 an9Var) {
         synchronized (this.a) {
             if (this.l || this.k) {
-                m(wl9Var);
+                m(an9Var);
                 return;
             }
             g();
-            f5f.j("Results have already been set", !g());
-            f5f.j("Result has already been consumed", !this.j);
-            k(wl9Var);
+            z6f.j("Results have already been set", !g());
+            z6f.j("Result has already been consumed", !this.j);
+            k(an9Var);
         }
     }
 
-    public final void i(yif yifVar) {
+    public final void i(qkf qkfVar) {
         synchronized (this.a) {
-            f5f.j("Result has already been consumed.", !this.j);
+            z6f.j("Result has already been consumed.", !this.j);
             if (f()) {
                 return;
             }
             if (g()) {
                 ci0 ci0Var = this.b;
-                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(yifVar, j())));
+                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(qkfVar, j())));
             } else {
-                this.f = yifVar;
+                this.f = qkfVar;
             }
         }
     }
 
-    public final wl9 j() {
-        wl9 wl9Var;
+    public final an9 j() {
+        an9 an9Var;
         synchronized (this.a) {
-            f5f.j("Result has already been consumed.", !this.j);
-            f5f.j("Result is not ready.", g());
-            wl9Var = this.h;
+            z6f.j("Result has already been consumed.", !this.j);
+            z6f.j("Result is not ready.", g());
+            an9Var = this.h;
             this.h = null;
             this.f = null;
             this.j = true;
         }
-        zfd zfdVar = (zfd) this.g.getAndSet(null);
-        if (zfdVar != null) {
-            ((Set) zfdVar.a.b).remove(this);
+        rhd rhdVar = (rhd) this.g.getAndSet(null);
+        if (rhdVar != null) {
+            ((Set) rhdVar.a.b).remove(this);
         }
-        f5f.h(wl9Var);
-        return wl9Var;
+        z6f.h(an9Var);
+        return an9Var;
     }
 
-    public final void k(wl9 wl9Var) {
-        this.h = wl9Var;
-        this.i = wl9Var.a();
+    public final void k(an9 an9Var) {
+        this.h = an9Var;
+        this.i = an9Var.a();
         this.d.countDown();
         if (this.k) {
             this.f = null;
         } else {
-            yif yifVar = this.f;
-            if (yifVar != null) {
+            qkf qkfVar = this.f;
+            if (qkfVar != null) {
                 ci0 ci0Var = this.b;
                 ci0Var.removeMessages(2);
-                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(yifVar, j())));
+                ci0Var.sendMessage(ci0Var.obtainMessage(1, new Pair(qkfVar, j())));
             }
         }
         ArrayList arrayList = this.e;
         int size = arrayList.size();
         for (int i = 0; i < size; i++) {
-            ((ce8) arrayList.get(i)).a(this.i);
+            ((ef8) arrayList.get(i)).a(this.i);
         }
         arrayList.clear();
     }
@@ -165,7 +165,7 @@ public abstract class BasePendingResult<R extends wl9> {
         this.m = z;
     }
 
-    public /* synthetic */ wl9 d(Status status) {
+    public /* synthetic */ an9 d(Status status) {
         return status;
     }
 }

@@ -1,142 +1,268 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Wallet.WalletEngine2;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.widget.Toast;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.ContactsActivity;
+import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mj3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ nm3 b;
 
-    public /* synthetic */ mj3(am3 am3Var, ce ceVar, TLObject tLObject, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_error tL_error, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.a = (byte) 0;
-        this.c = am3Var;
-        this.d = ceVar;
-        this.e = tLObject;
-        this.f = user;
-        this.h = chat;
-        this.b = j;
-        this.n = tL_error;
-        this.r = tL_messages_checkHistoryImportPeer;
+    public /* synthetic */ mj3(nm3 nm3Var, byte b) {
+        this.a = b;
+        this.b = nm3Var;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:75:0x01a5  */
+    /* JADX WARN: Removed duplicated region for block: B:78:0x01b3  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0218  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x01aa  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        Object obj = this.r;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        Object obj6 = this.d;
-        Object obj7 = this.c;
-        switch (b) {
+        t7 t7Var;
+        int i;
+        byte b = 1;
+        int i2 = 0;
+        switch (this.a) {
             case 0:
-                ((am3) obj7).T3((ce) obj6, (TLObject) obj5, (TLRPC.User) obj4, (TLRPC.Chat) obj3, this.b, (TLRPC.TL_error) obj2, (TLRPC.TL_messages_checkHistoryImportPeer) obj);
+                this.b.f0[0].d.f();
                 break;
             case 1:
-                Context context = (Context) obj6;
-                ewb ewbVar = (ewb) obj5;
-                kj9 kj9Var = new kj9(context, ewbVar, this.b, (byte[]) obj4);
-                kj9Var.D0((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj7);
-                kj9Var.q1 = new dj9((Runnable) obj3, (m41) obj2, context, ewbVar, (Runnable) obj);
-                kj9Var.show();
+                nm3 nm3Var = this.b;
+                SharedPreferences e1 = ij7.e1();
+                long j = e1.getLong("cache_hint_period", 604800000L);
+                if (j <= 604800000) {
+                    j = 2592000000L;
+                }
+                e1.edit().putLong("cache_hint_showafter", System.currentTimeMillis() + j).putLong("cache_hint_period", j).apply();
+                nm3Var.r5();
                 break;
             case 2:
-                d3b d3bVar = (d3b) obj7;
-                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                CharSequence charSequence = (CharSequence) obj;
-                d3bVar.getClass();
-                ((u11) obj4).c(false);
-                ((ce) obj6).dismiss();
-                if (!(((TLObject) obj5) instanceof TLRPC.TL_payments_paymentResult)) {
-                    if (tL_error != null) {
-                        if (!"BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
-                            d3bVar.j().g0(tL_error, false);
-                            break;
-                        } else {
-                            new i7b(d3bVar.getContext(), d3bVar.H0, this.b, 16, null, new zpa((Object) d3bVar, (Object) charSequence, (byte) 18), 0L).show();
-                            break;
-                        }
-                    }
-                } else {
-                    int i = 0;
-                    while (i < tL_starGiftUnique.attributes.size()) {
-                        if (tL_starGiftUnique.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
-                            tL_starGiftUnique.attributes.remove(i);
-                            i--;
-                        }
-                        i++;
-                    }
-                    TL_stars.SavedStarGift savedStarGift = d3bVar.z2;
-                    d3bVar.l2(tL_starGiftUnique, savedStarGift != null ? savedStarGift.refunded : false, null, null);
-                    am.f3(new zpa((Object) d3bVar, (Object) tL_starGiftUnique, (byte) 17));
+                nm3 nm3Var2 = this.b;
+                UndoView w3 = nm3Var2.w3();
+                if (w3 != null) {
+                    w3.l(0L, 15, null, new mj3(nm3Var2, (byte) 25));
                     break;
                 }
                 break;
             case 3:
-                hdc hdcVar = (hdc) obj7;
-                ca7 ca7Var = (ca7) obj6;
-                e31 e31Var = (e31) obj2;
-                hdcVar.getClass();
-                TLRPC.Message message = ca7Var.k;
-                message.translatedToLanguage = (String) obj5;
-                message.translatedText = xbc.H0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                hdcVar.getMessagesStorage().a2(e31Var.a, ca7Var.k);
-                hdcVar.N.remove(e31Var);
-                am.g3((ai8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+                this.b.v4();
+                break;
+            case 4:
+                nm3 nm3Var3 = this.b;
+                nm3Var3.getClass();
+                nm3Var3.presentFragment(new UserInfoActivity());
+                break;
+            case 5:
+                this.b.X3();
+                break;
+            case 6:
+                nm3 nm3Var4 = this.b;
+                kh0 kh0Var = new kh0();
+                kh0Var.a = true;
+                nm3Var4.showAsSheet(new PrivacyControlActivity(11, false), kh0Var);
+                break;
+            case 7:
+                nm3 nm3Var5 = this.b;
+                nm3Var5.V4(false, true);
+                if (nm3Var5.f0 != null) {
+                    int i3 = 0;
+                    while (true) {
+                        mm3[] mm3VarArr = nm3Var5.f0;
+                        if (i3 >= mm3VarArr.length) {
+                            break;
+                        } else {
+                            if (mm3VarArr[i3].getVisibility() == 0) {
+                                mm3 mm3Var = nm3Var5.f0[i3];
+                                if (!mm3Var.d.H) {
+                                    mm3Var.b(false);
+                                }
+                            }
+                            i3++;
+                        }
+                    }
+                }
+                break;
+            case 8:
+                nm3 nm3Var6 = this.b;
+                Bundle bundle = new Bundle();
+                bundle.putLong("community_id", nm3Var6.a3);
+                nm3Var6.presentFragment(new iq2(bundle));
+                break;
+            case 9:
+                this.b.presentFragment(new z0d());
+                break;
+            case 10:
+                this.b.presentFragment(new wka(null));
+                break;
+            case 11:
+                nm3 nm3Var7 = this.b;
+                if (!nm3Var7.b3.collapsed_in_dialogs) {
+                    nm3Var7.getMessagesController().t5(nm3Var7.a3, true);
+                    nm3Var7.finishFragment();
+                    break;
+                }
+                break;
+            case 12:
+                nm3 nm3Var8 = this.b;
+                if (nm3Var8.b3.collapsed_in_dialogs) {
+                    nm3Var8.getMessagesController().t5(nm3Var8.a3, false);
+                    nm3Var8.finishFragment();
+                    break;
+                }
+                break;
+            case 13:
+                this.b.presentFragment(new bt());
+                break;
+            case 14:
+                this.b.c5();
+                break;
+            case 15:
+                nm3 nm3Var9 = this.b;
+                if (!nm3.F4) {
+                    nm3.F4 = true;
+                    SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
+                    String str = "Blue";
+                    String string = sharedPreferences.getString("lastDayTheme", "Blue");
+                    if (vxb.O0(string) == null || vxb.O0(string).o()) {
+                        string = "Blue";
+                    }
+                    String str2 = "Dark Blue";
+                    String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
+                    if (vxb.O0(string2) == null || !vxb.O0(string2).o()) {
+                        string2 = "Dark Blue";
+                    }
+                    uxb uxbVar = vxb.I;
+                    if (!string.equals(string2)) {
+                        str2 = string2;
+                    } else if (uxbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                        str2 = string2;
+                        boolean equals = str.equals(uxbVar.k());
+                        uxb O0 = !equals ? vxb.O0(str2) : vxb.O0(str);
+                        t7Var = nm3Var9.l0;
+                        if (t7Var != null) {
+                            int[] iArr = {(nm3Var9.l0.getIconView().getMeasuredWidth() / 2) + r3, (nm3Var9.l0.getIconView().getMeasuredHeight() / 2) + r3};
+                            t7Var.getLocationInWindow(iArr);
+                            int i4 = iArr[0];
+                            int i5 = iArr[1];
+                            ov7.e().k(ov7.y4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
+                        }
+                        m41 b0 = m41.b0(nm3Var9);
+                        xj3 xj3Var = new xj3(nm3Var9, b);
+                        i = vxb.o;
+                        if (i == 0) {
+                            if (b0 != null) {
+                                try {
+                                    b0.J(R.raw.auto_night_off, i == 3 ? fi6.M0(2131753771, "AutoNightSystemModeOff") : fi6.M0(2131753776, "AutoNightModeOff"), fi6.M0(2131745129, "Settings"), 5000, false, xj3Var).j();
+                                } catch (Exception e) {
+                                    zf4.g(e, true);
+                                }
+                            }
+                            vxb.o = 0;
+                            vxb.u1();
+                            vxb.x();
+                            break;
+                        }
+                    }
+                    str = string;
+                    boolean equals2 = str.equals(uxbVar.k());
+                    if (!equals2) {
+                    }
+                    t7Var = nm3Var9.l0;
+                    if (t7Var != null) {
+                    }
+                    m41 b02 = m41.b0(nm3Var9);
+                    xj3 xj3Var2 = new xj3(nm3Var9, b);
+                    i = vxb.o;
+                    if (i == 0) {
+                    }
+                }
+                break;
+            case 16:
+                this.b.presentFragment(new ContactsActivity(null));
+                break;
+            case 17:
+                this.b.presentFragment(new wa1(null));
+                break;
+            case 18:
+                this.b.presentFragment(new zi5(new Bundle()));
+                break;
+            case 19:
+                this.b.b4();
+                break;
+            case 20:
+                this.b.u4();
+                break;
+            case 21:
+                this.b.r5();
+                break;
+            case 22:
+                nm3 nm3Var10 = this.b;
+                ArrayList arrayList = nm3Var10.K2;
+                nm3Var10.O2 = true;
+                if (nm3Var10.E2 != null && !arrayList.isEmpty()) {
+                    ArrayList arrayList2 = new ArrayList();
+                    while (i2 < arrayList.size()) {
+                        arrayList2.add(vl7.a(((Long) arrayList.get(i2)).longValue(), 0L));
+                        i2++;
+                    }
+                    nm3Var10.E2.r(nm3Var10, arrayList2, nm3Var10.D1.getFieldText(), false, nm3Var10.L2, nm3Var10.M2, nm3Var10.N2, null);
+                    break;
+                }
+                break;
+            case 23:
+                nm3 nm3Var11 = this.b;
+                ArrayList arrayList3 = nm3Var11.K2;
+                nm3Var11.L2 = false;
+                nm3Var11.O2 = false;
+                if (nm3Var11.E2 != null && !arrayList3.isEmpty()) {
+                    ArrayList arrayList4 = new ArrayList();
+                    while (i2 < arrayList3.size()) {
+                        arrayList4.add(vl7.a(((Long) arrayList3.get(i2)).longValue(), 0L));
+                        i2++;
+                    }
+                    nm3Var11.E2.r(nm3Var11, arrayList4, nm3Var11.D1.getFieldText(), false, nm3Var11.L2, nm3Var11.M2, nm3Var11.N2, null);
+                    break;
+                }
+                break;
+            case 24:
+                nm3 nm3Var12 = this.b;
+                nm3Var12.Y.r.requestFocus();
+                bm.H3(nm3Var12.Y.r);
+                break;
+            case 25:
+                this.b.presentFragment(new FiltersSetupActivity());
+                break;
+            case 26:
+                this.b.V4(false, true);
+                break;
+            case 27:
+                this.b.presentFragment(new bt());
+                break;
+            case 28:
+                nm3 nm3Var13 = this.b;
+                wl7 messagesStorage = nm3Var13.getMessagesStorage();
+                messagesStorage.a.b(new uj7(messagesStorage, (byte) 22));
+                Toast.makeText(nm3Var13.getParentActivity(), fi6.M0(2131751610, null), 0).show();
                 break;
             default:
-                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (skc) obj);
+                ij7 messagesController = this.b.getMessagesController();
+                messagesController.w1.b();
+                messagesController.x1.b();
                 break;
         }
-    }
-
-    public /* synthetic */ mj3(d3b d3bVar, u11 u11Var, ce ceVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
-        this.a = (byte) 2;
-        this.c = d3bVar;
-        this.f = u11Var;
-        this.d = ceVar;
-        this.e = tLObject;
-        this.h = tL_starGiftUnique;
-        this.n = tL_error;
-        this.b = j;
-        this.r = charSequence;
-    }
-
-    public /* synthetic */ mj3(hdc hdcVar, ca7 ca7Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, e31 e31Var, ai8 ai8Var, long j) {
-        this.a = (byte) 3;
-        this.c = hdcVar;
-        this.d = ca7Var;
-        this.e = str;
-        this.f = tL_textWithEntities;
-        this.h = tL_textWithEntities2;
-        this.n = e31Var;
-        this.r = ai8Var;
-        this.b = j;
-    }
-
-    public /* synthetic */ mj3(Object obj, Object obj2, Object obj3, long j, byte[] bArr, Object obj4, Object obj5, Object obj6, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.d = obj2;
-        this.e = obj3;
-        this.b = j;
-        this.f = bArr;
-        this.h = obj4;
-        this.n = obj5;
-        this.r = obj6;
     }
 }

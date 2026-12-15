@@ -1,42 +1,45 @@
 // default package
 
-import java.io.Serializable;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gm9 extends l18 implements Serializable {
-    public final l18 a;
+public enum gm9 implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF0("discouraged"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF1("preferred"),
+    b("required");
 
-    public gm9(l18 l18Var) {
-        this.a = l18Var;
+    public static final Parcelable.Creator<gm9> CREATOR = new tod((byte) 5);
+    public final String a;
+
+    gm9(String str) {
+        this.a = str;
     }
 
-    @Override // l18
-    public final l18 a() {
+    public static gm9 a(String str) {
+        for (gm9 gm9Var : values()) {
+            if (str.equals(gm9Var.a)) {
+                return gm9Var;
+            }
+        }
+        throw new fm9(go4.x("Resident key requirement ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
         return this.a;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj2, obj);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof gm9) {
-            return this.a.equals(((gm9) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return -this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a + ".reverse()";
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
     }
 }

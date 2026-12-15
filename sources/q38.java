@@ -1,30 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class q38 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m48 b;
-    public final /* synthetic */ ex9 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 
-    public /* synthetic */ q38(m48 m48Var, ex9 ex9Var, byte b) {
-        this.a = b;
-        this.b = m48Var;
-        this.c = ex9Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class q38 extends View {
+    public final Paint a;
+    public float b;
+
+    public q38(Context context) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(bm.M(2.0f));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ex9 ex9Var = this.c;
-        m48 m48Var = this.b;
-        switch (b) {
-            case 0:
-                m48Var.x0(ex9Var, true);
-                break;
-            default:
-                m48Var.v0(ex9Var);
-                break;
-        }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        Paint paint = this.a;
+        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-6.7f, -7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(0.71f, 0.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 7.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 0.0f, this.b)), paint);
+        canvas.drawLine((getWidth() / 2.0f) + bm.M(bm.U1(-2.45f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(4.79f, 7.0f, this.b)), (getWidth() / 2.0f) + bm.M(bm.U1(6.59f, 0.0f, this.b)), (getHeight() / 2.0f) + bm.M(bm.U1(-4.27f, -7.0f, this.b)), paint);
+    }
+
+    public void setProgress(float f) {
+        this.b = f;
+        invalidate();
     }
 }

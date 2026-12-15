@@ -1,74 +1,32 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class xg5 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yf5 b;
-    public final /* synthetic */ zg5 c;
+public final class xg5 implements Runnable {
+    public final /* synthetic */ yg5 a;
 
-    public /* synthetic */ xg5(zg5 zg5Var, yf5 yf5Var, byte b) {
-        this.a = b;
-        this.c = zg5Var;
-        this.b = yf5Var;
+    public xg5(yg5 yg5Var) {
+        this.a = yg5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        zg5 zg5Var = this.c;
-        yf5 yf5Var = this.b;
-        switch (b) {
-            case 0:
-                zg5Var.O0 = null;
-                yf5Var.F = false;
-                yf5 yf5Var2 = zg5Var.F;
-                if (yf5Var2 != null) {
-                    if (yf5Var2.getParent() != null) {
-                        zg5Var.removeView(zg5Var.F);
-                        zg5Var.F.e();
-                    }
-                    zg5Var.F = null;
-                    break;
-                }
-                break;
-            case 1:
-                zg5Var.y.e();
-                zg5Var.r = null;
-                yf5Var.r = false;
-                if (!zg5Var.b) {
-                    zg5Var.d();
-                    zg5Var.E = null;
-                    zg5Var.d = 0L;
-                }
-                zg5Var.c = zg5Var.b ? 1.0f : 0.0f;
-                zg5Var.j();
-                zg5Var.g(false);
-                if (!zg5Var.b) {
-                    zg5Var.l0.setVisibility(8);
-                    zg5Var.m0.setVisibility(8);
-                    zg5Var.f0.setVisibility(8);
-                    zg5Var.g0.setVisibility(8);
-                    break;
-                }
-                break;
-            case 2:
-                if (yf5Var.getParent() != null) {
-                    zg5Var.removeView(yf5Var);
-                    yf5Var.e();
-                    break;
-                }
-                break;
-            default:
-                if (yf5Var.getParent() != null) {
-                    zg5Var.removeView(yf5Var);
-                    yf5Var.e();
-                    break;
-                }
-                break;
+    @Override // java.lang.Runnable
+    public final void run() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || !sharedInstance.isMicMute()) {
+            return;
+        }
+        TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) sharedInstance.groupCall.d.f(sharedInstance.getSelfId());
+        if (groupCallParticipant == null || groupCallParticipant.can_self_unmute || !groupCallParticipant.muted || bf2.w(14, sharedInstance.getChat())) {
+            yg5 yg5Var = this.a;
+            bm.g3(yg5Var.f, 90L);
+            try {
+                yg5Var.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+            yg5Var.c = true;
         }
     }
 }

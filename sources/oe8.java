@@ -1,201 +1,102 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class oe8 implements uec {
-    public final lx3 a;
-    public final jf1 b = new jf1(10, new byte[10]);
-    public byte c = 0;
-    public int d;
-    public d1c e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public int j;
-    public boolean k;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oe8 implements nmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ we8 b;
+    public final /* synthetic */ ze8 c;
 
-    public oe8(lx3 lx3Var) {
-        this.a = lx3Var;
+    public /* synthetic */ oe8(we8 we8Var, ze8 ze8Var, byte b) {
+        this.a = b;
+        this.b = we8Var;
+        this.c = ze8Var;
     }
 
-    @Override // uec
-    public final void a(int i, o58 o58Var) {
-        int i2;
-        byte b;
-        long j;
-        this.e.getClass();
-        int i3 = i & 1;
-        int i4 = -1;
-        byte b2 = 2;
-        int i5 = 0;
-        byte b3 = 3;
-        lx3 lx3Var = this.a;
-        if (i3 != 0) {
-            byte b4 = this.c;
-            if (b4 != 0 && b4 != 1) {
-                if (b4 == 2) {
-                    hod.f("PesReader", "Unexpected start indicator reading extended header");
-                } else {
-                    if (b4 != 3) {
-                        xpb.b();
-                        return;
+    @Override // nmc
+    public final void a(Object obj, Object obj2, Object obj3, Object obj4) {
+        byte b = this.a;
+        ze8 ze8Var = this.c;
+        we8 we8Var = this.b;
+        switch (b) {
+            case 0:
+                Long l = (Long) obj;
+                Runnable runnable = (Runnable) obj2;
+                Boolean bool = (Boolean) obj3;
+                long currentTimeMillis = System.currentTimeMillis();
+                bf8 bf8Var = we8Var.x;
+                k40 k40Var = bf8Var.n2;
+                fmb fmbVar = (fmb) k40Var.c;
+                if (fmbVar != null) {
+                    fmbVar.firstFrameRendered = false;
+                    k40Var.a = false;
+                    fmbVar.setOnReadyListener(new nd8(runnable, currentTimeMillis, (byte) 1));
+                    ((xlb) bf8Var.r1).g(false);
+                    db9 db9Var = bf8Var.a0;
+                    if (db9Var != null) {
+                        db9Var.setAnimation(ze8Var.u);
                     }
-                    if (this.j != -1) {
-                        hod.f("PesReader", "Unexpected start indicator: expected " + this.j + " more bytes");
+                    if (bf8Var.s2 > 0 && l.longValue() > bf8Var.s2 - 1400) {
+                        l = 0L;
                     }
-                    lx3Var.e();
-                }
-            }
-            if (o58Var.c == 0) {
-                lx3Var.f();
-            }
-            this.c = (byte) 1;
-            this.d = 0;
-        }
-        int i6 = i;
-        while (o58Var.a() > 0) {
-            byte b5 = this.c;
-            if (b5 != 0) {
-                jf1 jf1Var = this.b;
-                if (b5 == 1) {
-                    b = b3;
-                    if (b(o58Var, jf1Var.b, 9)) {
-                        this.c = e() ? (byte) 2 : (byte) 0;
-                        i2 = 0;
-                        this.d = 0;
-                    } else {
-                        i2 = 0;
-                    }
-                } else if (b5 == b2) {
-                    if (b(o58Var, jf1Var.b, Math.min(10, this.i)) && b(o58Var, null, this.i)) {
-                        jf1Var.l(i5);
-                        if (this.f) {
-                            jf1Var.n(4);
-                            jf1Var.n(1);
-                            jf1Var.n(1);
-                            long f = (jf1Var.f(b3) << 30) | (jf1Var.f(15) << 15) | jf1Var.f(15);
-                            jf1Var.n(1);
-                            if (!this.h && this.g) {
-                                jf1Var.n(4);
-                                jf1Var.n(1);
-                                jf1Var.n(1);
-                                jf1Var.n(1);
-                                this.e.b((jf1Var.f(b3) << 30) | (jf1Var.f(15) << 15) | jf1Var.f(15));
-                                this.h = true;
-                            }
-                            j = this.e.b(f);
-                        } else {
-                            j = -9223372036854775807L;
-                        }
-                        i6 |= this.k ? 4 : 0;
-                        lx3Var.g(i6, j);
-                        this.c = (byte) 3;
-                        this.d = 0;
-                        b3 = 3;
-                        i4 = -1;
-                        b2 = 2;
-                        i5 = 0;
-                    } else {
-                        b = b3;
-                        i2 = i5;
+                    bf8Var.I0(l.longValue(), true);
+                    bf8Var.u3 = false;
+                    bm.g3(runnable, 400L);
+                    if (bool.booleanValue()) {
+                        bf8Var.W0(false);
+                        break;
                     }
                 } else {
-                    if (b5 != b3) {
-                        xpb.b();
-                        return;
+                    ((xlb) bf8Var.r1).g(false);
+                    bf8Var.setActive(true);
+                    bf8Var.u3 = false;
+                    bf8Var.J0 = new uv2(runnable, (byte) 5);
+                    if (bool.booleanValue()) {
+                        bf8Var.W0(false);
                     }
-                    int a = o58Var.a();
-                    int i7 = this.j;
-                    int i8 = i7 == i4 ? i5 : a - i7;
-                    if (i8 > 0) {
-                        a -= i8;
-                        o58Var.M(o58Var.b + a);
-                    }
-                    lx3Var.b(o58Var);
-                    int i9 = this.j;
-                    if (i9 != i4) {
-                        int i10 = i9 - a;
-                        this.j = i10;
-                        if (i10 == 0) {
-                            lx3Var.e();
-                            this.c = (byte) 1;
-                            this.d = i5;
-                        }
-                    }
-                    i2 = i5;
-                    b = b3;
+                    bm.g3(runnable, 400L);
+                    break;
                 }
-            } else {
-                i2 = i5;
-                b = b3;
-                o58Var.O(o58Var.a());
-            }
-            b3 = b;
-            i5 = i2;
-            i4 = -1;
-            b2 = 2;
+                break;
+            default:
+                Long l2 = (Long) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                Boolean bool2 = (Boolean) obj3;
+                long currentTimeMillis2 = System.currentTimeMillis();
+                bf8 bf8Var2 = we8Var.x;
+                k40 k40Var2 = bf8Var2.n2;
+                fmb fmbVar2 = (fmb) k40Var2.c;
+                if (fmbVar2 != null) {
+                    fmbVar2.firstFrameRendered = false;
+                    k40Var2.a = false;
+                    fmbVar2.setOnReadyListener(new nd8(runnable2, currentTimeMillis2, (byte) 2));
+                    ((xlb) bf8Var2.r1).g(false);
+                    db9 db9Var2 = bf8Var2.a0;
+                    if (db9Var2 != null) {
+                        db9Var2.setAnimation(ze8Var.u);
+                    }
+                    if (bf8Var2.s2 > 0 && l2.longValue() > bf8Var2.s2 - 1400) {
+                        l2 = 0L;
+                    }
+                    bf8Var2.I0(l2.longValue(), true);
+                    bf8Var2.u3 = false;
+                    bm.g3(runnable2, 400L);
+                    if (bool2.booleanValue()) {
+                        bf8Var2.W0(false);
+                        break;
+                    }
+                } else {
+                    ((xlb) bf8Var2.r1).g(false);
+                    bf8Var2.setActive(true);
+                    bf8Var2.u3 = false;
+                    bf8Var2.J0 = new uv2(runnable2, (byte) 6);
+                    if (bool2.booleanValue()) {
+                        bf8Var2.W0(false);
+                    }
+                    bm.g3(runnable2, 400L);
+                    break;
+                }
+                break;
         }
-    }
-
-    public final boolean b(o58 o58Var, byte[] bArr, int i) {
-        int min = Math.min(o58Var.a(), i - this.d);
-        if (min <= 0) {
-            return true;
-        }
-        if (bArr == null) {
-            o58Var.O(min);
-        } else {
-            o58Var.k(this.d, min, bArr);
-        }
-        int i2 = this.d + min;
-        this.d = i2;
-        return i2 == i;
-    }
-
-    @Override // uec
-    public final void c(d1c d1cVar, na4 na4Var, tec tecVar) {
-        this.e = d1cVar;
-        this.a.h(na4Var, tecVar);
-    }
-
-    @Override // uec
-    public final void d() {
-        this.c = (byte) 0;
-        this.d = 0;
-        this.h = false;
-        this.a.d();
-    }
-
-    public final boolean e() {
-        jf1 jf1Var = this.b;
-        jf1Var.l(0);
-        int f = jf1Var.f(24);
-        if (f != 1) {
-            j10.p(f, "Unexpected start code prefix: ", "PesReader");
-            this.j = -1;
-            return false;
-        }
-        jf1Var.n(8);
-        int f2 = jf1Var.f(16);
-        jf1Var.n(5);
-        this.k = jf1Var.e();
-        jf1Var.n(2);
-        this.f = jf1Var.e();
-        this.g = jf1Var.e();
-        jf1Var.n(6);
-        int f3 = jf1Var.f(8);
-        this.i = f3;
-        if (f2 == 0) {
-            this.j = -1;
-            return true;
-        }
-        int i = (f2 - 3) - f3;
-        this.j = i;
-        if (i < 0) {
-            hod.f("PesReader", "Found negative packet payload size: " + this.j);
-            this.j = -1;
-        }
-        return true;
     }
 }

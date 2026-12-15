@@ -1,19 +1,146 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.SparseArray;
 import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class csa extends c4 {
-    public static final Parcelable.Creator<csa> CREATOR = new jid((byte) 22);
-    public ArrayList a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class csa {
+    public boolean g;
+    public boolean h;
+    public int k;
+    public int m;
+    public int n;
+    public boolean o;
+    public int p;
+    public boolean r;
+    public int t;
+    public int u;
+    public boolean v;
+    public boolean w;
+    public final ArrayList a = new ArrayList();
+    public final SparseArray[] b = {new SparseArray(), new SparseArray()};
+    public final ArrayList c = new ArrayList();
+    public final HashMap d = new HashMap();
+    public final ArrayList e = new ArrayList();
+    public final int[] f = {0, 0};
+    public final boolean[] i = {false, true};
+    public final int[] j = {0, 0};
+    public boolean l = true;
+    public byte q = 0;
+    public final ArrayList s = new ArrayList();
+    public final tg9 x = new tg9();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.n(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public final boolean a(xa7 xa7Var, int i, boolean z, boolean z2) {
+        SparseArray[] sparseArrayArr = this.b;
+        SparseArray sparseArray = sparseArrayArr[i];
+        int f1 = xa7Var.f1();
+        String str = xa7Var.Y;
+        if (sparseArray.indexOfKey(f1) >= 0) {
+            return false;
+        }
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            hashMap.put(str, arrayList);
+            ArrayList arrayList2 = this.c;
+            if (z) {
+                arrayList2.add(0, str);
+            } else {
+                arrayList2.add(str);
+            }
+        }
+        ArrayList arrayList3 = this.a;
+        if (z) {
+            arrayList.add(0, xa7Var);
+            arrayList3.add(0, xa7Var);
+        } else {
+            arrayList.add(xa7Var);
+            arrayList3.add(xa7Var);
+        }
+        sparseArrayArr[i].put(xa7Var.f1(), xa7Var);
+        int[] iArr = this.j;
+        if (z2) {
+            iArr[i] = Math.max(xa7Var.f1(), iArr[i]);
+            this.k = Math.min(xa7Var.f1(), this.k);
+        } else if (xa7Var.f1() > 0) {
+            iArr[i] = Math.min(xa7Var.f1(), iArr[i]);
+            this.k = Math.max(xa7Var.f1(), this.k);
+        }
+        if (!this.v && xa7.N4(xa7Var.k)) {
+            this.v = true;
+        }
+        if (!this.w && xa7.T3(xa7Var.k)) {
+            this.w = true;
+        }
+        return true;
+    }
+
+    public final xa7 b(int i, int i2) {
+        SparseArray[] sparseArrayArr = this.b;
+        xa7 xa7Var = (xa7) sparseArrayArr[i2].get(i);
+        if (xa7Var == null) {
+            return null;
+        }
+        String str = xa7Var.Y;
+        HashMap hashMap = this.d;
+        ArrayList arrayList = (ArrayList) hashMap.get(str);
+        if (arrayList == null) {
+            return null;
+        }
+        arrayList.remove(xa7Var);
+        this.a.remove(xa7Var);
+        sparseArrayArr[i2].remove(xa7Var.f1());
+        if (arrayList.isEmpty()) {
+            hashMap.remove(str);
+            this.c.remove(str);
+        }
+        int[] iArr = this.f;
+        int i3 = iArr[i2] - 1;
+        iArr[i2] = i3;
+        if (i3 < 0) {
+            iArr[i2] = 0;
+        }
+        return xa7Var;
+    }
+
+    public final ArrayList c() {
+        return this.r ? this.s : this.a;
+    }
+
+    public final int d() {
+        return this.r ? this.t : this.m;
+    }
+
+    public final int e() {
+        int[] iArr = this.f;
+        return iArr[0] + iArr[1];
+    }
+
+    public final void f(int i, int i2, int i3) {
+        SparseArray[] sparseArrayArr = this.b;
+        xa7 xa7Var = (xa7) sparseArrayArr[i].get(i2);
+        if (xa7Var != null) {
+            sparseArrayArr[i].remove(i2);
+            sparseArrayArr[i].put(i3, xa7Var);
+            xa7Var.k.id = i3;
+            int[] iArr = this.j;
+            iArr[i] = Math.min(i3, iArr[i]);
+        }
+    }
+
+    public final void g(boolean z) {
+        if (this.r != z) {
+            this.r = z;
+            if (z) {
+                this.t = this.m;
+                this.u = this.n;
+                ArrayList arrayList = this.s;
+                arrayList.clear();
+                arrayList.addAll(this.a);
+            }
+        }
     }
 }

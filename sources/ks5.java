@@ -1,38 +1,38 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ks5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ls5 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
+public final class ks5 {
+    public static final qs8 c = new qs8("|S||P|");
+    public static final qs8 d = new qs8("|S|id");
+    public static final String[] e = {"*", "FCM", "GCM", ""};
+    public final l16 a;
+    public final String b;
 
-    public /* synthetic */ ks5(ls5 ls5Var, long j, long j2, byte b) {
-        this.a = b;
-        this.b = ls5Var;
-        this.c = j;
-        this.d = j2;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ls5 ls5Var = this.b;
-                ConcurrentHashMap concurrentHashMap = ls5Var.i.u;
-                String str = ls5Var.a;
-                long j = this.c;
-                long j2 = this.d;
-                concurrentHashMap.put(str, new long[]{j, j2});
-                am.f3(new ks5(ls5Var, j, j2, (byte) 1));
-                break;
-            default:
-                ls5 ls5Var2 = this.b;
-                ru7.f(ls5Var2.h).k(ru7.Z1, ls5Var2.a, Long.valueOf(this.c), Long.valueOf(this.d));
-                break;
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
+    
+        if (r1.isEmpty() != false) goto L12;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ks5(gm4 gm4Var) {
+        gm4Var.a();
+        this.a = new l16(gm4Var.a, "com.google.android.gms.appid");
+        gm4Var.a();
+        vm4 vm4Var = gm4Var.c;
+        String str = vm4Var.e;
+        if (str == null) {
+            gm4Var.a();
+            str = vm4Var.b;
+            if (str.startsWith("1:") || str.startsWith("2:")) {
+                String[] split = str.split(":");
+                if (split.length == 4) {
+                    str = split[1];
+                }
+                str = null;
+            }
         }
+        this.b = str;
     }
 }

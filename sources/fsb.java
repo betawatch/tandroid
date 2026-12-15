@@ -1,31 +1,56 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class fsb {
-    public final hb4[] a;
-    public final boolean b;
-    public final char c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class fsb {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public float[] f;
+    public boolean g;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public fsb(hb4[] hb4VarArr, boolean z, int i) {
-        this.a = hb4VarArr;
-        boolean z2 = false;
-        if (hb4VarArr != null && z) {
-            z2 = true;
+    public final int a(int i) {
+        if (i <= 0) {
+            return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        this.b = z2;
-        this.c = i;
+        int i2 = 0;
+        for (float f : this.f) {
+            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
+        }
+        return Math.max(1, i2);
     }
 
-    public static esb b() {
-        esb esbVar = new esb();
-        esbVar.b = true;
-        esbVar.d = (char) 0;
-        return esbVar;
+    public final int b(int i) {
+        int i2;
+        int i3;
+        if (!this.g && i > 1 && this.f != null) {
+            int i4 = this.d;
+            int i5 = this.e;
+            if (i4 < i5) {
+                if (a(i5) > i) {
+                    i2 = this.c;
+                    i3 = this.e;
+                    return i2 + i3;
+                }
+                int i6 = this.d;
+                int i7 = this.e;
+                while (i6 < i7) {
+                    int i8 = (i6 + i7) >>> 1;
+                    if (a(i8) <= i) {
+                        i7 = i8;
+                    } else {
+                        i6 = i8 + 1;
+                    }
+                }
+                return this.c + i6;
+            }
+        }
+        i2 = this.c;
+        i3 = this.e;
+        return i2 + i3;
     }
-
-    public abstract void c(h55 h55Var, TaskCompletionSource taskCompletionSource);
 }

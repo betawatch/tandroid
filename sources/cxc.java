@@ -1,25 +1,39 @@
 // default package
 
-import java.util.Arrays;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class cxc implements wo {
-    public final byte a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class cxc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fxc b;
 
-    public cxc(l10 l10Var) {
-        this.a = l10Var.a;
+    public /* synthetic */ cxc(fxc fxcVar, byte b) {
+        this.a = b;
+        this.b = fxcVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof cxc) || !d4f.a(Integer.valueOf(this.a), Integer.valueOf(((cxc) obj).a)) || !d4f.a(1, 1) || !d4f.a(null, null)) {
-            return false;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        fxc fxcVar = this.b;
+        switch (b) {
+            case 0:
+                fxcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                fxcVar.invalidate();
+                break;
+            case 1:
+                fxcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fxcVar.invalidate();
+                break;
+            case 2:
+                fxcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fxcVar.invalidate();
+                break;
+            default:
+                fxcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                fxcVar.invalidate();
+                break;
         }
-        Boolean bool = Boolean.TRUE;
-        return d4f.a(bool, bool);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), 1, null, Boolean.TRUE});
     }
 }

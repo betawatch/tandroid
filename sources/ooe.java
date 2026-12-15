@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface ooe {
-    void a(Object obj, r6d r6dVar);
+public final class ooe implements cz7 {
+    public static final ooe a = new ooe();
 
-    void b(Object obj, byte[] bArr, int i, int i2, lr6 lr6Var);
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
 
-    boolean c(rfe rfeVar, rfe rfeVar2);
-
-    int d(rfe rfeVar);
-
-    boolean e(Object obj);
-
-    int f(rfe rfeVar);
-
-    rfe zze();
-
-    void zzf(Object obj);
-
-    void zzg(Object obj, Object obj2);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

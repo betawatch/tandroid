@@ -1,42 +1,71 @@
 // default package
 
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class az8 implements Runnable {
+public final class az8 extends rg9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ bz8 b;
+    public final /* synthetic */ ProfileActivity b;
 
-    public /* synthetic */ az8(bz8 bz8Var, byte b) {
+    public /* synthetic */ az8(ProfileActivity profileActivity, byte b) {
         this.a = b;
-        this.b = bz8Var;
+        this.b = profileActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // rg9
+    public final void a(RecyclerView recyclerView, int i) {
+        View m;
         byte b = this.a;
-        bz8 bz8Var = this.b;
+        ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                ProfileActivity profileActivity = bz8Var.d0;
-                oy8 oy8Var = profileActivity.k6;
-                if (oy8Var != null) {
-                    oy8Var.dismiss();
-                    profileActivity.k6 = null;
+                if (i == 1) {
+                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
                     break;
                 }
                 break;
             default:
-                try {
-                    ye9 currentListView = bz8Var.U.O.getCurrentListView();
-                    if (currentListView != null && currentListView.getAdapter() != null) {
-                        currentListView.getAdapter().f();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
+                if (i == 1) {
+                    bm.w1(profileActivity.getParentActivity().getCurrentFocus());
                 }
+                if (profileActivity.G0 && i != 2) {
+                    profileActivity.G0 = false;
+                }
+                if (i == 0 && !profileActivity.G1 && (m = profileActivity.c.m(0)) != null) {
+                    profileActivity.L3(m, 0.0f);
+                }
+                fva fvaVar = profileActivity.U0;
+                if (fvaVar != null) {
+                    boolean z = i != 0;
+                    profileActivity.z1 = z;
+                    fvaVar.setEnabled((z || profileActivity.q2) ? false : true);
+                }
+                sy8 sy8Var = profileActivity.O;
+                boolean z2 = profileActivity.a.J1;
+                sy8Var.getClass();
+                break;
+        }
+    }
+
+    @Override // rg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ProfileActivity profileActivity = this.b;
+                sm5 sm5Var = profileActivity.X;
+                if (sm5Var != null) {
+                    sm5Var.f(true);
+                }
+                profileActivity.M1();
+                if (profileActivity.C1 != null && !profileActivity.D1 && profileActivity.c.M0() > profileActivity.y4 - 8) {
+                    profileActivity.i2(false);
+                }
+                sy8 sy8Var = profileActivity.O;
+                sy8Var.setPinnedToTop(sy8Var.getY() <= 0.0f);
+                profileActivity.U3();
                 break;
         }
     }

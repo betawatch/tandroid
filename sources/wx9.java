@@ -1,36 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wx9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int[] b;
-    public final /* synthetic */ Runnable c;
+public final class wx9 {
+    public static final wx9 a;
+    public static final wx9 b;
+    public static final wx9 c;
+    public static final /* synthetic */ wx9[] d;
 
-    public /* synthetic */ wx9(int[] iArr, Runnable runnable, byte b) {
-        this.a = b;
-        this.b = iArr;
-        this.c = runnable;
+    static {
+        wx9 wx9Var = new wx9("HIGH", 0);
+        a = wx9Var;
+        wx9 wx9Var2 = new wx9("MEDIUM", 1);
+        b = wx9Var2;
+        wx9 wx9Var3 = new wx9("LOW", 2);
+        c = wx9Var3;
+        d = new wx9[]{wx9Var, wx9Var2, wx9Var3};
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Runnable runnable = this.c;
-        int[] iArr = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new wx9(iArr, runnable, b2));
-                break;
-            default:
-                int i = iArr[0] - 1;
-                iArr[0] = i;
-                if (i == 0 && runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-        }
+    public static wx9 valueOf(String str) {
+        return (wx9) Enum.valueOf(wx9.class, str);
+    }
+
+    public static wx9[] values() {
+        return (wx9[]) d.clone();
     }
 }

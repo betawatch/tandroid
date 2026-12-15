@@ -14,49 +14,49 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class s7 extends FrameLayout implements za4, bwb {
+public final class s7 extends FrameLayout implements nb4, oxb {
     public int E;
     public int F;
-    public zo2 G;
+    public lp2 G;
     public int H;
     public int I;
     public ColorFilter J;
     public int K;
     public final on0 a;
-    public zo2 b;
-    public final lf0 c;
+    public lp2 b;
+    public final mf0 c;
     public final ImageView d;
     public final TextView e;
-    public bl4 f;
+    public nl4 f;
     public final c1 h;
-    public final ewb n;
+    public final rxb n;
     public boolean r;
     public boolean s;
     public int w;
     public int x;
-    public zo2 y;
+    public lp2 y;
 
-    public s7(Context context, ewb ewbVar) {
+    public s7(Context context, rxb rxbVar) {
         super(context);
-        this.a = new on0(0, this, r63.h, 380L, false);
+        this.a = new on0(0, this, f73.h, 380L, false);
         this.h = new c1(this, (byte) 4);
-        this.n = ewbVar;
-        lf0 lf0Var = new lf0(context);
-        this.c = lf0Var;
-        addView(lf0Var, b1f.c(32.0f, 32));
+        this.n = rxbVar;
+        mf0 mf0Var = new mf0(context);
+        this.c = mf0Var;
+        addView(mf0Var, x2f.c(32.0f, 32));
         ImageView imageView = new ImageView(context);
         this.d = imageView;
         imageView.setImageResource(R.drawable.ic_close_white);
-        addView(imageView, b1f.d(24, 24.0f, 16, 8.0f, 0.0f, 0.0f, 0.0f));
+        addView(imageView, x2f.d(24, 24.0f, 16, 8.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         this.e = textView;
         textView.setSingleLine();
         textView.setEllipsize(TextUtils.TruncateAt.END);
         textView.setTextSize(1, 14.0f);
-        addView(textView, b1f.d(-2, -2.0f, 16, 38.0f, 0.0f, 12.0f, 0.0f));
-        this.x = am.M(28.0f);
+        addView(textView, x2f.d(-2, -2.0f, 16, 38.0f, 0.0f, 12.0f, 0.0f));
+        this.x = bm.M(28.0f);
         updateColors();
     }
 
@@ -65,95 +65,87 @@ public final class s7 extends FrameLayout implements za4, bwb {
         float width = getWidth();
         float height = getHeight();
         int i = this.x;
-        canvas.drawRoundRect(0.0f, 0.0f, width, height, i, i, jwb.l0(this.w));
+        canvas.drawRoundRect(0.0f, 0.0f, width, height, i, i, vxb.j0(this.w));
         super.dispatchDraw(canvas);
     }
 
-    public bl4 getFilter() {
+    public nl4 getFilter() {
         return this.f;
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         if (this.s) {
-            super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(135.0f), TLObject.FLAG_31), i2);
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(bm.M(135.0f), TLObject.FLAG_31), i2);
         } else {
             super.onMeasure(i, i2);
         }
     }
 
-    @Override // za4
-    public final void q(int i, float f, float f2, ab4 ab4Var) {
-        if (i == 0) {
-            updateColors();
-            invalidate();
-        }
-    }
-
-    public void setData(bl4 bl4Var) {
-        this.f = bl4Var;
+    public void setData(nl4 nl4Var) {
+        this.f = nl4Var;
         this.s = false;
-        String str = bl4Var.c;
+        String str = nl4Var.c;
         if (str == null) {
-            str = jh6.M0(bl4Var.b, null);
+            str = fi6.M0(nl4Var.b, null);
         }
         this.e.setText(str);
-        zo2 M = jwb.M(am.M(32.0f), bl4Var.a);
-        this.b = M;
-        int i = jwb.Di;
-        ewb ewbVar = this.n;
-        jwb.B1(M, jwb.w0(i, ewbVar), false);
-        zo2 zo2Var = this.b;
-        int i2 = jwb.Hi;
-        jwb.B1(zo2Var, jwb.w0(i2, ewbVar), true);
-        byte b = bl4Var.d;
-        lf0 lf0Var = this.c;
+        lp2 J = vxb.J(bm.M(32.0f), nl4Var.a);
+        this.b = J;
+        int i = vxb.xi;
+        rxb rxbVar = this.n;
+        vxb.z1(J, vxb.u0(i, rxbVar), false);
+        lp2 lp2Var = this.b;
+        int i2 = vxb.Bi;
+        vxb.z1(lp2Var, vxb.u0(i2, rxbVar), true);
+        byte b = nl4Var.d;
+        mf0 mf0Var = this.c;
         if (b != 4) {
             if (b != 7) {
-                lf0Var.setImageDrawable(this.b);
+                mf0Var.setImageDrawable(this.b);
                 return;
             }
-            zo2 M2 = jwb.M(am.M(32.0f), R.drawable.chats_archive);
-            int M3 = am.M(16.0f);
-            int M4 = am.M(16.0f);
-            M2.e = M3;
-            M2.f = M4;
-            jwb.B1(M2, jwb.w0(i, ewbVar), false);
-            jwb.B1(M2, jwb.w0(i2, ewbVar), true);
-            lf0Var.setImageDrawable(M2);
-            this.y = M2;
-            this.E = jwb.w0(i, ewbVar);
-            this.F = jwb.w0(i2, ewbVar);
+            lp2 J2 = vxb.J(bm.M(32.0f), R.drawable.chats_archive);
+            int M = bm.M(16.0f);
+            int M2 = bm.M(16.0f);
+            J2.e = M;
+            J2.f = M2;
+            vxb.z1(J2, vxb.u0(i, rxbVar), false);
+            vxb.z1(J2, vxb.u0(i2, rxbVar), true);
+            mf0Var.setImageDrawable(J2);
+            this.y = J2;
+            this.E = vxb.u0(i, rxbVar);
+            this.F = vxb.u0(i2, rxbVar);
             return;
         }
-        TLObject tLObject = bl4Var.f;
+        TLObject tLObject = nl4Var.f;
         if (!(tLObject instanceof TLRPC.User)) {
             if (tLObject instanceof TLRPC.Chat) {
                 TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                this.s = ve2.Y(chat);
-                ImageReceiver imageReceiver = lf0Var.getImageReceiver();
-                int M5 = am.M(this.s ? 10.0f : 16.0f);
-                this.x = M5;
-                imageReceiver.q0(M5);
-                lf0Var.getImageReceiver().U(chat, this.b, null);
+                this.s = bf2.Y(chat);
+                ImageReceiver imageReceiver = mf0Var.getImageReceiver();
+                int M3 = bm.M(this.s ? 10.0f : 16.0f);
+                this.x = M3;
+                imageReceiver.q0(M3);
+                mf0Var.getImageReceiver().U(chat, this.b, null);
                 return;
             }
             return;
         }
         TLRPC.User user = (TLRPC.User) tLObject;
-        if (djc.h(djc.t0).f().id != user.id) {
-            lf0Var.getImageReceiver().q0(am.M(16.0f));
-            lf0Var.getImageReceiver().U(user, this.b, null);
+        if (wkc.h(wkc.t0).f().id != user.id) {
+            mf0Var.getImageReceiver().q0(bm.M(16.0f));
+            mf0Var.getImageReceiver().U(user, this.b, null);
             return;
         }
-        zo2 M6 = jwb.M(am.M(32.0f), R.drawable.chats_saved);
-        int M7 = am.M(16.0f);
-        int M8 = am.M(16.0f);
-        M6.e = M7;
-        M6.f = M8;
-        jwb.B1(M6, jwb.w0(i, ewbVar), false);
-        jwb.B1(M6, jwb.w0(i2, ewbVar), true);
-        lf0Var.setImageDrawable(M6);
+        lp2 J3 = vxb.J(bm.M(32.0f), R.drawable.chats_saved);
+        int M4 = bm.M(16.0f);
+        int M5 = bm.M(16.0f);
+        J3.e = M4;
+        J3.f = M5;
+        vxb.z1(J3, vxb.u0(i, rxbVar), false);
+        vxb.z1(J3, vxb.u0(i2, rxbVar), true);
+        mf0Var.setImageDrawable(J3);
     }
 
     public void setExpanded(boolean z) {
@@ -170,71 +162,79 @@ public final class s7 extends FrameLayout implements za4, bwb {
         on0 on0Var = this.a;
         if (on0Var.f != z) {
             c1 c1Var = this.h;
-            am.r(c1Var);
+            bm.r(c1Var);
             on0Var.a(z, true);
             if (z) {
-                am.g3(c1Var, 2000L);
+                bm.g3(c1Var, 2000L);
             }
         }
     }
 
-    @Override // bwb
+    @Override // oxb
     public final void updateColors() {
         float f = this.a.e;
         boolean z = this.r;
-        ewb ewbVar = this.n;
-        int r1 = z ? jwb.r1(0.075f, jwb.w0(jwb.G6, ewbVar)) : jwb.w0(jwb.Ri, ewbVar);
-        int i = jwb.Di;
-        int w0 = jwb.w0(i, ewbVar);
-        int w02 = jwb.w0(jwb.G6, ewbVar);
-        int i2 = jwb.Hi;
-        int w03 = jwb.w0(i2, ewbVar);
-        this.w = vo2.f(f, r1, w0);
-        this.e.setTextColor(vo2.f(f, w02, w03));
+        rxb rxbVar = this.n;
+        int p1 = z ? vxb.p1(0.075f, vxb.u0(vxb.A6, rxbVar)) : vxb.u0(vxb.Li, rxbVar);
+        int i = vxb.xi;
+        int u0 = vxb.u0(i, rxbVar);
+        int u02 = vxb.u0(vxb.A6, rxbVar);
+        int i2 = vxb.Bi;
+        int u03 = vxb.u0(i2, rxbVar);
+        this.w = hp2.f(f, p1, u0);
+        this.e.setTextColor(hp2.f(f, u02, u03));
         ImageView imageView = this.d;
-        if (imageView.getColorFilter() != this.J || this.K != w03) {
-            imageView.setColorFilter(w03);
+        if (imageView.getColorFilter() != this.J || this.K != u03) {
+            imageView.setColorFilter(u03);
             this.J = imageView.getColorFilter();
-            this.K = w03;
+            this.K = u03;
         }
         imageView.setAlpha(f);
         float f2 = 0.82f * f;
         imageView.setScaleX(f2);
         imageView.setScaleY(f2);
-        int w04 = jwb.w0(i, ewbVar);
-        int w05 = jwb.w0(i2, ewbVar);
-        zo2 zo2Var = this.b;
-        if (zo2Var != null && (zo2Var != this.G || w04 != this.H || w05 != this.I)) {
-            jwb.B1(zo2Var, w04, false);
-            jwb.B1(this.b, w05, true);
+        int u04 = vxb.u0(i, rxbVar);
+        int u05 = vxb.u0(i2, rxbVar);
+        lp2 lp2Var = this.b;
+        if (lp2Var != null && (lp2Var != this.G || u04 != this.H || u05 != this.I)) {
+            vxb.z1(lp2Var, u04, false);
+            vxb.z1(this.b, u05, true);
             this.G = this.b;
-            this.H = w04;
-            this.I = w05;
+            this.H = u04;
+            this.I = u05;
         }
         float f3 = 1.0f - f;
-        lf0 lf0Var = this.c;
-        lf0Var.setAlpha(f3);
-        bl4 bl4Var = this.f;
-        if (bl4Var != null && bl4Var.d == 7) {
-            zo2 zo2Var2 = this.y;
-            if (zo2Var2 == null) {
-                setData(bl4Var);
-            } else if (w04 != this.E || w05 != this.F) {
-                jwb.B1(zo2Var2, w04, false);
-                jwb.B1(this.y, w05, true);
-                this.E = w04;
-                this.F = w05;
-                lf0Var.invalidate();
+        mf0 mf0Var = this.c;
+        mf0Var.setAlpha(f3);
+        nl4 nl4Var = this.f;
+        if (nl4Var != null && nl4Var.d == 7) {
+            lp2 lp2Var2 = this.y;
+            if (lp2Var2 == null) {
+                setData(nl4Var);
+            } else if (u04 != this.E || u05 != this.F) {
+                vxb.z1(lp2Var2, u04, false);
+                vxb.z1(this.y, u05, true);
+                this.E = u04;
+                this.F = u05;
+                mf0Var.invalidate();
             }
         }
         invalidate();
     }
 
-    @Override // bwb
+    @Override // nb4
+    public final void w(int i, float f, float f2, ob4 ob4Var) {
+        if (i == 0) {
+            updateColors();
+            invalidate();
+        }
+    }
+
+    @Override // oxb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override // za4
-    public final void I(float f, int i) {
+    @Override // nb4
+    public final void F(float f, int i) {
     }
 }

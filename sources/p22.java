@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class p22 extends FrameLayout {
     public boolean E;
@@ -22,9 +22,9 @@ public abstract class p22 extends FrameLayout {
     public final o22 I;
     public CharSequence a;
     public int b;
-    public final ewb c;
+    public final rxb c;
     public final b32 d;
-    public ye9 e;
+    public ag9 e;
     public int f;
     public int h;
     public boolean n;
@@ -34,7 +34,7 @@ public abstract class p22 extends FrameLayout {
     public final RectF x;
     public View y;
 
-    public p22(b32 b32Var, ewb ewbVar, Context context) {
+    public p22(b32 b32Var, rxb rxbVar, Context context) {
         super(context);
         this.s = new ArrayList();
         this.w = new ArrayList();
@@ -42,45 +42,49 @@ public abstract class p22 extends FrameLayout {
         this.G = new o22(this, (byte) 0);
         this.H = new o22(this, (byte) 1);
         this.I = new o22(this, (byte) 2);
-        this.c = ewbVar;
+        this.c = rxbVar;
         this.d = b32Var;
     }
 
-    public abstract void N(int i, int i2);
-
-    public boolean Q(int i) {
-        return false;
-    }
-
-    public boolean W(boolean z, int i, int i2, long j, boolean z2) {
-        return false;
-    }
-
-    public boolean X() {
-        return !(this instanceof i62);
-    }
-
-    public boolean Y() {
+    public boolean A() {
         return true;
     }
 
-    public boolean Z() {
-        return !(this instanceof a92);
+    public abstract void O(int i, int i2);
+
+    public boolean R(int i) {
+        return false;
     }
 
-    public final void a(ye9 ye9Var) {
+    public boolean X(boolean z, int i, int i2, long j, boolean z2) {
+        return false;
+    }
+
+    public boolean Y() {
+        return !(this instanceof i62);
+    }
+
+    public boolean Z() {
+        return true;
+    }
+
+    public final void a(ag9 ag9Var) {
         b32 b32Var = this.d;
         if (b32Var.H4 != null) {
-            b32Var.e.b(ye9Var);
+            b32Var.e.b(ag9Var);
         }
     }
 
     public boolean a0() {
-        return !(this instanceof u52);
+        return !(this instanceof a92);
     }
 
     public boolean b() {
         return getImeMode() == 0;
+    }
+
+    public boolean b0() {
+        return !(this instanceof u52);
     }
 
     public boolean d() {
@@ -129,7 +133,7 @@ public abstract class p22 extends FrameLayout {
     }
 
     public int getButtonsHideOffset() {
-        return am.M(r() != 0 ? 12.0f : 17.0f);
+        return bm.M(r() != 0 ? 12.0f : 17.0f);
     }
 
     public int getCurrentItemTop() {
@@ -153,7 +157,7 @@ public abstract class p22 extends FrameLayout {
         w22Var.a = this.a;
         w22Var.f = this.b;
         w22Var.j = this instanceof v82;
-        w22Var.k = o();
+        w22Var.k = p();
         return w22Var;
     }
 
@@ -190,10 +194,10 @@ public abstract class p22 extends FrameLayout {
     }
 
     public int getSheetTopMoveDelta() {
-        return am.M(4.0f);
+        return bm.M(4.0f);
     }
 
-    public ArrayList<jxb> getThemeDescriptions() {
+    public ArrayList<zyb> getThemeDescriptions() {
         return null;
     }
 
@@ -225,9 +229,9 @@ public abstract class p22 extends FrameLayout {
     }
 
     public void j(ArrayList arrayList) {
-        ye9 ye9Var = this.e;
-        if (ye9Var != null) {
-            arrayList.add(ye9Var);
+        ag9 ag9Var = this.e;
+        if (ag9Var != null) {
+            arrayList.add(ag9Var);
         }
     }
 
@@ -243,11 +247,15 @@ public abstract class p22 extends FrameLayout {
         return false;
     }
 
-    public boolean o() {
-        return false;
+    public final void o() {
+        this.d.e.g();
     }
 
     public boolean p() {
+        return false;
+    }
+
+    public boolean q() {
         return false;
     }
 
@@ -259,12 +267,12 @@ public abstract class p22 extends FrameLayout {
         return false;
     }
 
-    public void setBlur3Capture(ye9 ye9Var) {
+    public void setBlur3Capture(ag9 ag9Var) {
         b32 b32Var = this.d;
         if (b32Var.H4 != null) {
-            b32Var.e.b(ye9Var);
+            b32Var.e.b(ag9Var);
         }
-        this.e = ye9Var;
+        this.e = ag9Var;
     }
 
     public final void setHeaderBackIcon(int i) {
@@ -281,69 +289,65 @@ public abstract class p22 extends FrameLayout {
         return false;
     }
 
-    public boolean x() {
+    public boolean y() {
         return false;
     }
 
-    public boolean z() {
-        return true;
-    }
-
-    public void A(boolean z) {
-    }
-
-    public void B() {
+    public void B(boolean z) {
     }
 
     public void C() {
     }
 
-    public void D(float f) {
+    public void D() {
     }
 
-    public void E() {
+    public void E(float f) {
     }
 
     public void G() {
     }
 
-    public void H(boolean z) {
+    public void I() {
     }
 
-    public void J(int i) {
+    public void J(boolean z) {
     }
 
-    public void K() {
+    public void K(int i) {
     }
 
     public void L() {
     }
 
-    public void O() {
+    public void N() {
     }
 
-    public void P(int i) {
+    public void P() {
     }
 
-    public void R(hz hzVar) {
+    public void Q(int i) {
     }
 
-    public void S() {
+    public void S(iz izVar) {
     }
 
-    public void T(p22 p22Var) {
+    public void T() {
     }
 
-    public void U() {
+    public void U(p22 p22Var) {
     }
 
     public void V() {
     }
 
-    public void b0(hr hrVar) {
+    public void W() {
     }
 
     public void c(Editable editable) {
+    }
+
+    public void c0(ir irVar) {
     }
 
     public void i() {
@@ -358,12 +362,12 @@ public abstract class p22 extends FrameLayout {
     public void u() {
     }
 
-    public void w() {
+    public void x() {
     }
 
-    public void y(int i) {
+    public void z(int i) {
     }
 
-    public void F(float f, float f2) {
+    public void H(float f, float f2) {
     }
 }

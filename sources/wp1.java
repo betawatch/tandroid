@@ -1,31 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wp1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zz b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ wp1(zz zzVar, byte b) {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wp1 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ TLRPC.User d;
+
+    public /* synthetic */ wp1(gw1 gw1Var, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
         this.a = b;
-        this.b = zzVar;
+        this.b = gw1Var;
+        this.c = tL_attachMenuBot;
+        this.d = user;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        zz zzVar = this.b;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                am.H3(zzVar);
+                bm.f3(new aq1(gw1Var, tL_error, tL_attachMenuBot, user));
                 break;
             default:
-                oo8 oo8Var = (oo8) zzVar.g2;
-                td2 td2Var = oo8Var.n;
-                if (td2Var != null && td2Var.getDelegate() != null) {
-                    oo8Var.n.getDelegate().p1(oo8Var.n, false);
-                    break;
-                }
+                bm.f3(new aq1(gw1Var, tL_attachMenuBot, tL_error, user));
                 break;
         }
     }

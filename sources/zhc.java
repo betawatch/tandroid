@@ -1,65 +1,397 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class zhc {
-    public static yhc a(Object obj) {
-        jy4 jy4Var = (jy4) obj;
-        yhc yhcVar = jy4Var.unknownFields;
-        if (yhcVar != yhc.f) {
-            return yhcVar;
-        }
-        yhc yhcVar2 = new yhc(0, new int[8], new Object[8], true);
-        jy4Var.unknownFields = yhcVar2;
-        return yhcVar2;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.view.View;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class zhc extends na {
+    public static int K = 10000;
+    public static LongSparseArray L;
+    public static HashMap M;
+    public int A;
+    public float B;
+    public long C;
+    public qmc D;
+    public View.OnClickListener E;
+    public View.OnClickListener F;
+    public qmc G;
+    public Object H;
+    public Object I;
+    public boolean J;
+    public View c;
+    public int d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public boolean j;
+    public int k;
+    public lp2 l;
+    public CharSequence m;
+    public CharSequence n;
+    public CharSequence o;
+    public CharSequence p;
+    public String[] q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public int v;
+    public int w;
+    public boolean x;
+    public long y;
+    public int z;
+
+    public zhc(int i) {
+        super(i, false);
+        this.g = true;
+        this.v = -1;
+        this.J = true;
     }
 
-    public static boolean b(int i, kg0 kg0Var, Object obj) {
-        vm2 vm2Var = (vm2) kg0Var.d;
-        int i2 = kg0Var.a;
-        int i3 = i2 >>> 3;
-        int i4 = i2 & 7;
-        if (i4 == 0) {
-            kg0Var.B(0);
-            ((yhc) obj).c(i3 << 3, Long.valueOf(vm2Var.n()));
-            return true;
+    public static zhc A(int i, CharSequence charSequence) {
+        zhc zhcVar = new zhc(35);
+        zhcVar.d = i;
+        zhcVar.m = charSequence;
+        return zhcVar;
+    }
+
+    public static zhc B(String str, CharSequence charSequence, int i) {
+        zhc zhcVar = new zhc(41);
+        zhcVar.d = i;
+        zhcVar.m = charSequence;
+        zhcVar.p = str;
+        return zhcVar;
+    }
+
+    public static zhc C(int i, int i2, String str, String str2) {
+        zhc zhcVar = new zhc(43);
+        zhcVar.d = i;
+        zhcVar.k = i2;
+        zhcVar.m = str;
+        zhcVar.n = str2;
+        return zhcVar;
+    }
+
+    public static zhc D(int i, CharSequence charSequence) {
+        zhc zhcVar = new zhc(7);
+        zhcVar.d = i;
+        zhcVar.m = charSequence;
+        return zhcVar;
+    }
+
+    public static zhc E(CharSequence charSequence) {
+        zhc zhcVar = new zhc(7);
+        zhcVar.m = charSequence;
+        return zhcVar;
+    }
+
+    public static zhc F(int i) {
+        zhc zhcVar = new zhc(28);
+        zhcVar.A = i;
+        return zhcVar;
+    }
+
+    public static zhc G(int i, int i2) {
+        zhc zhcVar = new zhc(28);
+        zhcVar.d = i;
+        zhcVar.A = i2;
+        return zhcVar;
+    }
+
+    public static zhc H(int i, String str) {
+        zhc zhcVar = new zhc(39);
+        zhcVar.d = i;
+        zhcVar.m = str;
+        zhcVar.A = 1;
+        return zhcVar;
+    }
+
+    public static yhc I(int i) {
+        LongSparseArray longSparseArray = L;
+        if (longSparseArray == null) {
+            return null;
         }
-        if (i4 == 1) {
-            kg0Var.B(1);
-            ((yhc) obj).c((i3 << 3) | 1, Long.valueOf(vm2Var.k()));
-            return true;
+        return (yhc) longSparseArray.get(i);
+    }
+
+    public static zhc M(Class cls) {
+        if (M == null) {
+            M = new HashMap();
         }
-        if (i4 == 2) {
-            ((yhc) obj).c((i3 << 3) | 2, kg0Var.h());
-            return true;
+        if (L == null) {
+            L = new LongSparseArray();
         }
-        if (i4 != 3) {
-            if (i4 == 4) {
+        yhc yhcVar = (yhc) M.get(cls);
+        if (yhcVar != null) {
+            return new zhc(yhcVar.a);
+        }
+        gfc.f(cls, "UItemFactory was not setuped: ");
+        return null;
+    }
+
+    public static zhc b(String str) {
+        zhc zhcVar = new zhc(1);
+        zhcVar.m = str;
+        return zhcVar;
+    }
+
+    public static zhc c(int i, int i2, String str) {
+        zhc zhcVar = new zhc(3);
+        zhcVar.d = i;
+        zhcVar.k = i2;
+        zhcVar.m = str;
+        return zhcVar;
+    }
+
+    public static zhc d(int i, int i2, String str, String str2) {
+        zhc zhcVar = new zhc(3);
+        zhcVar.d = i;
+        zhcVar.k = i2;
+        zhcVar.m = str;
+        zhcVar.o = str2;
+        return zhcVar;
+    }
+
+    public static zhc e(int i, String str) {
+        zhc zhcVar = new zhc(3);
+        zhcVar.d = i;
+        zhcVar.m = str;
+        return zhcVar;
+    }
+
+    public static zhc f(String str, CharSequence charSequence, int i) {
+        zhc zhcVar = new zhc(3);
+        zhcVar.d = i;
+        zhcVar.m = str;
+        zhcVar.o = charSequence;
+        return zhcVar;
+    }
+
+    public static zhc g(CharSequence charSequence) {
+        zhc zhcVar = new zhc(7);
+        zhcVar.m = charSequence;
+        zhcVar.r = true;
+        return zhcVar;
+    }
+
+    public static zhc h(int i, int i2, bbb bbbVar) {
+        zhc zhcVar = new zhc(i + 18);
+        zhcVar.A = i2;
+        zhcVar.H = bbbVar;
+        return zhcVar;
+    }
+
+    public static zhc i(int i, CharSequence charSequence) {
+        zhc zhcVar = new zhc(4);
+        zhcVar.d = i;
+        zhcVar.m = charSequence;
+        return zhcVar;
+    }
+
+    public static zhc j(int i, View view) {
+        zhc zhcVar = new zhc(-1);
+        zhcVar.d = i;
+        zhcVar.c = view;
+        zhcVar.A = -1;
+        return zhcVar;
+    }
+
+    public static zhc k(View view) {
+        zhc zhcVar = new zhc(-1);
+        zhcVar.c = view;
+        zhcVar.A = -1;
+        return zhcVar;
+    }
+
+    public static zhc l(int i, View view) {
+        zhc zhcVar = new zhc(-4);
+        zhcVar.d = i;
+        zhcVar.c = view;
+        zhcVar.A = -1;
+        return zhcVar;
+    }
+
+    public static zhc m(View view) {
+        zhc zhcVar = new zhc(-4);
+        zhcVar.c = view;
+        zhcVar.A = -1;
+        return zhcVar;
+    }
+
+    public static zhc n(View view, int i) {
+        zhc zhcVar = new zhc(-4);
+        zhcVar.c = view;
+        zhcVar.A = i;
+        return zhcVar;
+    }
+
+    public static zhc o(int i, String str, String str2) {
+        zhc zhcVar = new zhc(40);
+        zhcVar.d = i;
+        zhcVar.m = str;
+        zhcVar.p = str2;
+        return zhcVar;
+    }
+
+    public static zhc p(int i) {
+        zhc zhcVar = new zhc(34);
+        zhcVar.A = i;
+        return zhcVar;
+    }
+
+    public static zhc q(int i, int i2) {
+        zhc zhcVar = new zhc(34);
+        zhcVar.d = i;
+        zhcVar.A = i2;
+        return zhcVar;
+    }
+
+    public static zhc r(View view, boolean z) {
+        zhc zhcVar = new zhc(-3);
+        zhcVar.c = view;
+        zhcVar.A = 0;
+        zhcVar.z = z ? 1 : 0;
+        return zhcVar;
+    }
+
+    public static zhc s(String str) {
+        zhc zhcVar = new zhc(31);
+        zhcVar.m = str;
+        return zhcVar;
+    }
+
+    public static zhc t(String str, String str2, View.OnClickListener onClickListener) {
+        zhc zhcVar = new zhc(31);
+        zhcVar.m = str;
+        zhcVar.n = str2;
+        zhcVar.E = onClickListener;
+        return zhcVar;
+    }
+
+    public static zhc u(int i, String str) {
+        zhc zhcVar = new zhc(0);
+        zhcVar.d = i;
+        zhcVar.m = str;
+        return zhcVar;
+    }
+
+    public static zhc v(String str) {
+        zhc zhcVar = new zhc(0);
+        zhcVar.m = str;
+        return zhcVar;
+    }
+
+    public static zhc w(sk1 sk1Var) {
+        zhc zhcVar = new zhc(24);
+        zhcVar.H = sk1Var;
+        return zhcVar;
+    }
+
+    public static zhc x(TLObject tLObject) {
+        zhc zhcVar = new zhc(32);
+        zhcVar.H = tLObject;
+        return zhcVar;
+    }
+
+    public static zhc y(int i, CharSequence charSequence) {
+        zhc zhcVar = new zhc(10);
+        zhcVar.d = i;
+        zhcVar.m = charSequence;
+        return zhcVar;
+    }
+
+    public static zhc z(int i, String str, String str2) {
+        zhc zhcVar = new zhc(44);
+        zhcVar.d = i;
+        zhcVar.m = str;
+        zhcVar.o = str2;
+        return zhcVar;
+    }
+
+    public final boolean J(Class cls) {
+        HashMap hashMap;
+        yhc yhcVar;
+        return this.a >= 10000 && (hashMap = M) != null && (yhcVar = (yhc) hashMap.get(cls)) != null && yhcVar.a == this.a;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0032, code lost:
+    
+        if (r4.m == null) goto L39;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean K(zhc zhcVar) {
+        int i = this.a;
+        if (i != zhcVar.a || this.d != zhcVar.d || this.g != zhcVar.g) {
+            return false;
+        }
+        if (i != 0 && i != 1) {
+            if (i != 3) {
+                if (i != 7) {
+                    if (i != 26) {
+                        if (i != 34 || this.A != zhcVar.A) {
+                            return false;
+                        }
+                    }
+                } else if (this.m == null) {
+                }
+            } else if (this.H != zhcVar.H || !TextUtils.equals(this.m, zhcVar.m) || !TextUtils.equals(this.o, zhcVar.o) || this.k != zhcVar.k || this.r != zhcVar.r || this.s != zhcVar.s) {
                 return false;
             }
-            if (i4 != 5) {
-                throw nx5.b();
-            }
-            kg0Var.B(5);
-            ((yhc) obj).c((i3 << 3) | 5, Integer.valueOf(vm2Var.j()));
             return true;
         }
-        yhc yhcVar = new yhc(0, new int[8], new Object[8], true);
-        int i5 = i3 << 3;
-        int i6 = i5 | 4;
-        int i7 = i + 1;
-        if (i7 >= 100) {
-            throw new nx5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+        return TextUtils.equals(this.m, zhcVar.m);
+    }
+
+    public final boolean L(zhc zhcVar) {
+        return this.d == zhcVar.d && this.i == zhcVar.i && this.y == zhcVar.y && this.k == zhcVar.k && this.j == zhcVar.j && this.t == zhcVar.t && this.s == zhcVar.s && this.u == zhcVar.u && this.r == zhcVar.r && this.c == zhcVar.c && TextUtils.equals(this.m, zhcVar.m) && TextUtils.equals(this.n, zhcVar.n) && TextUtils.equals(this.o, zhcVar.o) && this.c == zhcVar.c && this.A == zhcVar.A && Math.abs(this.B - zhcVar.B) < 0.01f && this.C == zhcVar.C && this.l == zhcVar.l && Objects.equals(this.H, zhcVar.H) && Objects.equals(this.I, zhcVar.I);
+    }
+
+    public final void N(boolean z) {
+        this.e = z;
+        if (this.a == 11) {
+            this.a = 12;
         }
-        while (kg0Var.c() != Integer.MAX_VALUE && b(i7, kg0Var, yhcVar)) {
+    }
+
+    @Override // na
+    public final boolean a(na naVar) {
+        yhc I;
+        if (this == naVar) {
+            return true;
         }
-        if (i6 != kg0Var.a) {
-            throw new nx5("Protocol message end-group tag did not match expected tag.");
+        if (zhc.class != naVar.getClass()) {
+            return false;
         }
-        if (yhcVar.e) {
-            yhcVar.e = false;
+        zhc zhcVar = (zhc) naVar;
+        int i = this.a;
+        if (i == zhcVar.a) {
+            return i == 31 ? TextUtils.equals(this.m, zhcVar.m) && TextUtils.equals(this.n, zhcVar.n) : i == 28 ? this.A == zhcVar.A : (i == 35 || i == 37) ? this.d == zhcVar.d && TextUtils.equals(this.m, zhcVar.m) && this.e == zhcVar.e : (i < 10000 || (I = I(i)) == null) ? K(zhcVar) : I.c(this, zhcVar);
         }
-        ((yhc) obj).c(i5 | 3, yhcVar);
-        return true;
+        return false;
+    }
+
+    public final boolean equals(Object obj) {
+        yhc I;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || zhc.class != obj.getClass()) {
+            return false;
+        }
+        zhc zhcVar = (zhc) obj;
+        int i = this.a;
+        if (i == zhcVar.a) {
+            return (i == 36 || i == 35) ? this.d == zhcVar.d : i == 28 ? this.d == zhcVar.d : i == 31 ? TextUtils.equals(this.m, zhcVar.m) : (i < 10000 || (I = I(i)) == null) ? L(zhcVar) : I.e(this, zhcVar);
+        }
+        return false;
     }
 }

@@ -1,30 +1,43 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class g4f {
-    public final w3f a;
-    public final Integer b;
-
-    public /* synthetic */ g4f(sxa sxaVar) {
-        this.a = (w3f) sxaVar.b;
-        this.b = (Integer) sxaVar.c;
+public abstract class g4f {
+    public static Integer a(String str) {
+        if (str == null) {
+            return null;
+        }
+        switch (str.hashCode()) {
+            case -1118317585:
+                return str.equals("REPEAT_ALL_AND_SHUFFLE") ? 3 : null;
+            case -962896020:
+                return str.equals("REPEAT_SINGLE") ? 2 : null;
+            case 1645938909:
+                return str.equals("REPEAT_ALL") ? 1 : null;
+            case 1645952171:
+                return str.equals("REPEAT_OFF") ? 0 : null;
+            default:
+                return null;
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    public static String b(Integer num) {
+        if (num == null) {
+            return null;
         }
-        if (!(obj instanceof g4f)) {
-            return false;
+        int intValue = num.intValue();
+        if (intValue == 0) {
+            return "REPEAT_OFF";
         }
-        g4f g4fVar = (g4f) obj;
-        return d4f.a(this.a, g4fVar.a) && d4f.a(this.b, g4fVar.b) && d4f.a(null, null) && d4f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        if (intValue == 1) {
+            return "REPEAT_ALL";
+        }
+        if (intValue == 2) {
+            return "REPEAT_SINGLE";
+        }
+        if (intValue != 3) {
+            return null;
+        }
+        return "REPEAT_ALL_AND_SHUFFLE";
     }
 }

@@ -1,20 +1,9 @@
 // default package
 
-import java.util.AbstractCollection;
-import java.util.Collection;
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class yn2 extends xn2 {
-    public static void d(Iterable iterable, AbstractCollection abstractCollection) {
-        if (iterable instanceof Collection) {
-            abstractCollection.addAll((Collection) iterable);
-            return;
-        }
-        Iterator it = iterable.iterator();
-        while (it.hasNext()) {
-            abstractCollection.add(it.next());
-        }
-    }
+public interface yn2 {
+    void onActionViewCollapsed();
+
+    void onActionViewExpanded();
 }

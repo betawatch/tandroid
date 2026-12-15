@@ -1,28 +1,70 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.ClickableSpan;
-import android.view.View;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ja8 extends ClickableSpan {
-    public final /* synthetic */ p a;
+public final /* synthetic */ class ja8 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    public ja8(p pVar) {
-        this.a = pVar;
+    public /* synthetic */ ja8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
     }
 
-    @Override // android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        p pVar = this.a;
-        pVar.presentFragment(new tfc(6, pVar.b0));
-    }
-
-    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        super.updateDrawState(textPaint);
-        textPaint.setUnderlineText(false);
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final p pVar = this.b;
+        switch (b) {
+            case 0:
+                bm.f3(new Runnable() { // from class: qa8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b3) {
+                            case 0:
+                                pVar2.r0(tLObject2);
+                                break;
+                            default:
+                                pVar2.t0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                bm.f3(new pa8(pVar, tL_error, tLObject, b2));
+                break;
+            case 2:
+                bm.f3(new p48(pVar, tL_error, (byte) 12));
+                break;
+            default:
+                final byte b3 = 1;
+                bm.f3(new Runnable() { // from class: qa8
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b32) {
+                            case 0:
+                                pVar2.r0(tLObject2);
+                                break;
+                            default:
+                                pVar2.t0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

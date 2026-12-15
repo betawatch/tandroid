@@ -1,109 +1,131 @@
 // default package
 
+import android.R;
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.view.ActionMode;
+import android.view.Menu;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class kq8 extends FrameLayout {
-    public final zm a;
-    public final TextView b;
-    public final pi2 c;
-    public final /* synthetic */ mq8 d;
+public final class kq8 extends qq8 {
+    public final /* synthetic */ lq8 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kq8(mq8 mq8Var, Context context) {
-        super(context);
-        this.d = mq8Var;
-        hxb.h(jwb.i5, null, this);
-        zm zmVar = new zm(getContext());
-        this.a = zmVar;
-        zmVar.setTextSize(1, 14.0f);
-        zmVar.setTypeface(am.o());
-        int i = jwb.f7;
-        hxb.X(zmVar, i, null);
-        zmVar.setSingleLine(true);
-        zmVar.setEllipsize(TextUtils.TruncateAt.END);
-        zmVar.setGravity((jh6.a0 ? 5 : 3) | 16);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        textView.setTextSize(1, 14.0f);
-        hxb.X(textView, i, null);
-        textView.setGravity((jh6.a0 ? 5 : 3) | 16);
-        pi2 pi2Var = new pi2(this, getContext(), r7);
-        this.c = pi2Var;
-        pi2Var.setTextSize(am.M(14.0f));
-        hxb.U(pi2Var, i, null);
-        pi2Var.setGravity(jh6.a0 ? 3 : 5);
-        pi2Var.setOnClickListener(new fb7(this, (byte) 27));
-        boolean z = jh6.a0;
-        addView(zmVar, b1f.d(-2, -1.0f, (z ? 5 : 3) | 48, z ? 0 : 16, 0.0f, z ? 16 : 0, 0.0f));
-        addView(textView, b1f.d(-2, -1.0f, (jh6.a0 ? 5 : 3) | 48, 0.0f, 0.0f, 0.0f, 0.0f));
-        addView(pi2Var, b1f.d(-2, -1.0f, (jh6.a0 ? (byte) 3 : (byte) 5) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    public kq8(lq8 lq8Var, Context context, int i, zb7 zb7Var) {
+        super(context, i, zb7Var, null);
+        this.G = lq8Var;
     }
 
-    public final void a(String str, ArrayList arrayList, int i, int i2, int i3, boolean z) {
-        zm zmVar = this.a;
-        if (arrayList != null) {
-            ru7.i(zmVar);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
-            rx6.h(arrayList, str, spannableStringBuilder, -1);
-            CharSequence m = ay3.m(spannableStringBuilder, zmVar.getPaint().getFontMetricsInt(), false, null, 0);
-            ca7.D5(m, arrayList, zmVar.getPaint().getFontMetricsInt(), false);
-            zmVar.setText(m);
-        } else {
-            zmVar.setText(ay3.m(str, zmVar.getPaint().getFontMetricsInt(), false, null, 0));
-        }
-        String format = String.format("%d", Integer.valueOf(i));
-        SpannableStringBuilder spannableStringBuilder2 = jh6.a0 ? new SpannableStringBuilder(kq1.p(i, "% – ")) : new SpannableStringBuilder(ah4.n(i, " – ", "%"));
-        spannableStringBuilder2.setSpan(new dgc(am.o()), 3, format.length() + 3, 33);
-        this.b.setText(spannableStringBuilder2);
-        pi2 pi2Var = this.c;
-        if (i3 == 0) {
-            if (this.d.o1.quiz) {
-                pi2Var.c(jh6.G(i2, "Answer", new Object[0]), z, true);
-                return;
-            } else {
-                pi2Var.c(jh6.G(i2, "Vote", new Object[0]), z, true);
-                return;
+    @Override // qq8
+    public final boolean f() {
+        nq8 nq8Var = this.G.d;
+        lyb lybVar = nq8Var.c;
+        View H = lybVar.H(this);
+        bh9 V = H == null ? null : lybVar.V(H);
+        if (V != null) {
+            int b = V.b();
+            int i = nq8Var.E;
+            if (i == nq8Var.n && b == (nq8Var.o0 + i) - 1) {
+                return false;
             }
         }
-        if (i3 == 1) {
-            pi2Var.c(jh6.M0(2131746829, null), z, true);
-        } else {
-            pi2Var.c(jh6.M0(2131746833, null), z, true);
+        return true;
+    }
+
+    @Override // qq8
+    public final boolean g(qq8 qq8Var) {
+        int b;
+        nq8 nq8Var = this.G.d;
+        lyb lybVar = nq8Var.c;
+        View H = lybVar.H(qq8Var);
+        bh9 V = H == null ? null : lybVar.V(H);
+        if (V == null || (b = V.b()) == -1) {
+            return false;
+        }
+        return nq8Var.x[b - nq8Var.o0];
+    }
+
+    @Override // qq8
+    public final void h(a00 a00Var, ActionMode actionMode) {
+        if (a00Var.isFocused() && a00Var.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                gw1.D6(menu, this.G.d.f.h, false, true, true, true);
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = jh6.a0;
-        TextView textView = this.b;
-        zm zmVar = this.a;
-        if (z2) {
-            int left = zmVar.getLeft() - textView.getMeasuredWidth();
-            textView.layout(left, textView.getTop(), textView.getMeasuredWidth() + left, textView.getBottom());
-        } else {
-            int right = zmVar.getRight();
-            textView.layout(right, textView.getTop(), textView.getMeasuredWidth() + right, textView.getBottom());
+    @Override // qq8
+    public final void i(qq8 qq8Var, boolean z) {
+        int b;
+        nq8 nq8Var = this.G.d;
+        nq8Var.c.getChildCount();
+        if (z && nq8Var.M) {
+            Arrays.fill(nq8Var.x, false);
+            for (int i = nq8Var.o0; i < nq8Var.o0 + nq8Var.E; i++) {
+                bh9 M = nq8Var.c.M(i);
+                if (M != null) {
+                    View view = M.a;
+                    if (view instanceof qq8) {
+                        ((qq8) view).r.a(false, true);
+                    }
+                }
+            }
         }
+        super.i(qq8Var, z);
+        lyb lybVar = nq8Var.c;
+        View H = lybVar.H(qq8Var);
+        bh9 V = H == null ? null : lybVar.V(H);
+        if (V != null && (b = V.b()) != -1) {
+            nq8Var.x[b - nq8Var.o0] = z;
+        }
+        nq8Var.l0();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(am.M(32.0f), TLObject.FLAG_30);
-        TextView textView = this.b;
-        measureChildWithMargins(textView, i, 0, makeMeasureSpec, 0);
-        pi2 pi2Var = this.c;
-        measureChildWithMargins(pi2Var, i, 0, makeMeasureSpec, 0);
-        measureChildWithMargins(this.a, i, am.M(32.0f) + pi2Var.getMeasuredWidth() + textView.getMeasuredWidth(), makeMeasureSpec, 0);
-        setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(32.0f));
+    @Override // qq8
+    public final void j(boolean z) {
+        this.G.d.p0(this, z);
+    }
+
+    @Override // qq8
+    public final void k(qq8 qq8Var) {
+        this.G.d.q0(qq8Var);
+    }
+
+    @Override // qq8
+    public final boolean m(ArrayList arrayList) {
+        nq8 nq8Var = this.G.d;
+        if (!arrayList.isEmpty()) {
+            nq8Var.c.getClass();
+            int T = RecyclerView.T(this) - nq8Var.o0;
+            if (T >= 0) {
+                a00 a00Var = this.d;
+                a00Var.getText().replace(a00Var.getSelectionStart(), a00Var.getSelectionEnd(), (CharSequence) arrayList.remove(0));
+                int i = T + 1;
+                while (!arrayList.isEmpty() && i < nq8Var.n) {
+                    for (int length = nq8Var.w.length - 1; length > i; length--) {
+                        CharSequence[] charSequenceArr = nq8Var.w;
+                        charSequenceArr[length] = charSequenceArr[length - 1];
+                    }
+                    nq8Var.w[i] = (CharSequence) arrayList.remove(0);
+                    nq8Var.E++;
+                    i++;
+                }
+                nq8Var.w0();
+                nq8Var.h0 = (nq8Var.o0 + i) - 1;
+                nq8Var.b.f();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // qq8
+    public final boolean p() {
+        return this.G.d.M;
     }
 }

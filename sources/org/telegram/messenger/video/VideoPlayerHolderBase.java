@@ -13,7 +13,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.video.VideoPlayerHolderBase;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public class VideoPlayerHolderBase {
     private boolean allowMultipleInstances;
@@ -24,7 +24,7 @@ public class VideoPlayerHolderBase {
     public volatile long currentPosition;
     public float currentSeek;
     public volatile float currentSeekThread;
-    final dr3 dispatchQueue;
+    final rr3 dispatchQueue;
     public TLRPC.Document document;
     private volatile long duration;
     public boolean firstFrameRendered;
@@ -53,23 +53,23 @@ public class VideoPlayerHolderBase {
     private volatile int triesCount;
     private final Runnable updateSeek;
     public Uri uri;
-    tnc videoPlayer;
+    mpc videoPlayer;
 
     public VideoPlayerHolderBase() {
         if (Utilities.k == null) {
-            Utilities.k = new dr3("playerQueue", true);
+            Utilities.k = new rr3("playerQueue", true);
         }
         this.dispatchQueue = Utilities.k;
         this.progressRunnable = new Runnable() { // from class: org.telegram.messenger.video.VideoPlayerHolderBase.1
             @Override // java.lang.Runnable
             public void run() {
                 VideoPlayerHolderBase videoPlayerHolderBase = VideoPlayerHolderBase.this;
-                tnc tncVar = videoPlayerHolderBase.videoPlayer;
-                if (tncVar != null) {
+                mpc mpcVar = videoPlayerHolderBase.videoPlayer;
+                if (mpcVar != null) {
                     if (videoPlayerHolderBase.lastState == 4) {
                         videoPlayerHolderBase.progress = 1.0f;
                     } else {
-                        videoPlayerHolderBase.currentPosition = tncVar.S();
+                        videoPlayerHolderBase.currentPosition = mpcVar.S();
                         VideoPlayerHolderBase videoPlayerHolderBase2 = VideoPlayerHolderBase.this;
                         videoPlayerHolderBase2.playerDuration = videoPlayerHolderBase2.videoPlayer.U();
                     }
@@ -89,27 +89,27 @@ public class VideoPlayerHolderBase {
         this.lastBetterSeek = -1L;
         this.currentSeek = 0.0f;
         this.currentSeekThread = 0.0f;
-        this.betterSeek = new vnc(this, (byte) 0);
-        this.updateSeek = new vnc(this, (byte) 2);
+        this.betterSeek = new opc(this, (byte) 0);
+        this.updateSeek = new opc(this, (byte) 2);
     }
 
     private void ensurePlayerCreated(boolean z) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
-            tncVar.l0();
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
+            mpcVar.l0();
         }
-        tnc tncVar2 = new tnc(false, z);
-        this.videoPlayer = tncVar2;
-        tncVar2.E = this.allowMultipleInstances;
-        tncVar2.K = new 2();
+        mpc mpcVar2 = new mpc(false, z);
+        this.videoPlayer = mpcVar2;
+        mpcVar2.E = this.allowMultipleInstances;
+        mpcVar2.K = new 2();
         this.videoPlayer.c = true;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$loopBack$9() {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
-            tncVar.o0(0L);
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
+            mpcVar.o0(0L);
         }
         this.progress = 0.0f;
         this.currentPosition = 0L;
@@ -122,39 +122,39 @@ public class VideoPlayerHolderBase {
             if (this.lastSeek <= -1) {
                 this.lastSeek = j;
             }
-            if (Math.abs(j - this.lastSeek) >= (this.firstSeek ? ru7.U5 : 40)) {
+            if (Math.abs(j - this.lastSeek) >= (this.firstSeek ? ov7.U5 : 40)) {
                 this.firstSeek = false;
                 this.lastBetterSeek = j;
                 this.dispatchQueue.cancelRunnable(this.betterSeek);
                 this.dispatchQueue.postRunnable(this.betterSeek, 300L);
-                tnc tncVar = this.videoPlayer;
+                mpc mpcVar = this.videoPlayer;
                 this.lastSeek = j;
-                tncVar.p0(j, true);
+                mpcVar.p0(j, true);
             }
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$pause$4() {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
-            tncVar.f0();
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
+            mpcVar.f0();
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$play$6() {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
             Surface surface = this.surface;
             if (surface != null) {
-                tncVar.x0(surface);
+                mpcVar.x0(surface);
             } else {
                 SurfaceView surfaceView = this.surfaceView;
                 if (surfaceView != null) {
-                    tncVar.y0(surfaceView);
+                    mpcVar.y0(surfaceView);
                 } else {
-                    tncVar.z0(this.textureView);
+                    mpcVar.z0(this.textureView);
                 }
             }
             long j = this.pendingSeekTo;
@@ -168,17 +168,17 @@ public class VideoPlayerHolderBase {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$play$7(float f) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
             Surface surface = this.surface;
             if (surface != null) {
-                tncVar.x0(surface);
+                mpcVar.x0(surface);
             } else {
                 SurfaceView surfaceView = this.surfaceView;
                 if (surfaceView != null) {
-                    tncVar.y0(surfaceView);
+                    mpcVar.y0(surfaceView);
                 } else {
-                    tncVar.z0(this.textureView);
+                    mpcVar.z0(this.textureView);
                 }
             }
             long j = this.pendingSeekTo;
@@ -198,7 +198,7 @@ public class VideoPlayerHolderBase {
         }
         ensurePlayerCreated(z);
         this.videoPlayer.u0(f);
-        lf4.b("videoplayerholderbase.preparePlayer(): preparePlayer new player as preload uri=" + uri);
+        zf4.b("videoplayerholderbase.preparePlayer(): preparePlayer new player as preload uri=" + uri);
         this.videoPlayer.h0(0L, uri, "other");
         this.videoPlayer.t0(false);
         this.videoPlayer.B0(this.dispatchQueue);
@@ -206,18 +206,18 @@ public class VideoPlayerHolderBase {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$release$3(TLRPC.Document document, Runnable runnable) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
-            tncVar.x0(null);
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
+            mpcVar.x0(null);
             this.videoPlayer.z0(null);
             this.videoPlayer.y0(null);
             this.videoPlayer.l0();
         }
         if (document != null) {
-            gf4.H(this.currentAccount).g(document);
+            uf4.H(this.currentAccount).g(document);
         }
         if (runnable != null) {
-            am.f3(runnable);
+            bm.f3(runnable);
         }
         this.videoPlayer = null;
         this.dispatchQueue.cancelRunnable(this.progressRunnable);
@@ -225,35 +225,35 @@ public class VideoPlayerHolderBase {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$seekTo$11(long j) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             this.pendingSeekTo = j;
         } else {
-            tncVar.o0(j);
+            mpcVar.o0(j);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$seekTo$12(long j, boolean z, Runnable runnable) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             this.pendingSeekTo = j;
         } else {
-            tncVar.q0(j, z, runnable);
+            mpcVar.q0(j, z, runnable);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$setAudioEnabled$8(boolean z, boolean z2) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar == null) {
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar == null) {
             return;
         }
-        boolean c0 = tncVar.c0();
+        boolean c0 = mpcVar.c0();
         if (z) {
-            tnc tncVar2 = this.videoPlayer;
-            if (tncVar2.d0) {
-                tncVar2.f0();
+            mpc mpcVar2 = this.videoPlayer;
+            if (mpcVar2.d0) {
+                mpcVar2.f0();
                 long S = this.videoPlayer.S();
                 this.videoPlayer.l0();
                 this.videoPlayer = null;
@@ -262,7 +262,7 @@ public class VideoPlayerHolderBase {
                 if (uri == null) {
                     uri = this.contentUri;
                 }
-                lf4.b("videoplayerholderbase.setAudioEnabled(): repreparePlayer as audio track is enabled back uri=" + uri);
+                zf4.b("videoplayerholderbase.setAudioEnabled(): repreparePlayer as audio track is enabled back uri=" + uri);
                 this.videoPlayer.i0(uri, "other");
                 this.videoPlayer.B0(this.dispatchQueue);
                 if (!z2) {
@@ -271,11 +271,11 @@ public class VideoPlayerHolderBase {
                         this.videoPlayer.x0(surface);
                     } else {
                         SurfaceView surfaceView = this.surfaceView;
-                        tnc tncVar3 = this.videoPlayer;
+                        mpc mpcVar3 = this.videoPlayer;
                         if (surfaceView != null) {
-                            tncVar3.y0(surfaceView);
+                            mpcVar3.y0(surfaceView);
                         } else {
-                            tncVar3.z0(this.textureView);
+                            mpcVar3.z0(this.textureView);
                         }
                     }
                 }
@@ -296,17 +296,17 @@ public class VideoPlayerHolderBase {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$setSpeed$5(float f) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
-            tncVar.u0(f);
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
+            mpcVar.u0(f);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$setVolume$10(float f) {
-        tnc tncVar = this.videoPlayer;
-        if (tncVar != null) {
-            tncVar.A0(f);
+        mpc mpcVar = this.videoPlayer;
+        if (mpcVar != null) {
+            mpcVar.A0(f);
         }
     }
 
@@ -318,14 +318,14 @@ public class VideoPlayerHolderBase {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$start$2(boolean z, float f, Uri uri, boolean z2, boolean z3, long j) {
         if (this.released) {
-            lf4.b("videoplayerholderbase returned from start: released");
+            zf4.b("videoplayerholderbase returned from start: released");
             return;
         }
         byte b = 1;
         if (this.videoPlayer == null) {
             ensurePlayerCreated(z);
             this.videoPlayer.u0(f);
-            lf4.b("videoplayerholderbase.start(): preparePlayer new player uri=" + uri);
+            zf4.b("videoplayerholderbase.start(): preparePlayer new player uri=" + uri);
             this.videoPlayer.i0(uri, "other");
             this.videoPlayer.B0(this.dispatchQueue);
             if (!z2) {
@@ -334,11 +334,11 @@ public class VideoPlayerHolderBase {
                     this.videoPlayer.x0(surface);
                 } else {
                     SurfaceView surfaceView = this.surfaceView;
-                    tnc tncVar = this.videoPlayer;
+                    mpc mpcVar = this.videoPlayer;
                     if (surfaceView != null) {
-                        tncVar.y0(surfaceView);
+                        mpcVar.y0(surfaceView);
                     } else {
-                        tncVar.z0(this.textureView);
+                        mpcVar.z0(this.textureView);
                     }
                 }
                 this.videoPlayer.t0(true);
@@ -348,28 +348,28 @@ public class VideoPlayerHolderBase {
                     this.videoPlayer.x0(surface2);
                 } else {
                     SurfaceView surfaceView2 = this.surfaceView;
-                    tnc tncVar2 = this.videoPlayer;
+                    mpc mpcVar2 = this.videoPlayer;
                     if (surfaceView2 != null) {
-                        tncVar2.y0(surfaceView2);
+                        mpcVar2.y0(surfaceView2);
                     } else {
-                        tncVar2.z0(this.textureView);
+                        mpcVar2.z0(this.textureView);
                     }
                 }
                 this.videoPlayer.t0(false);
             }
         } else {
-            lf4.b("videoplayerholderbase.start(): player already exist");
+            zf4.b("videoplayerholderbase.start(): player already exist");
             if (!z2) {
                 Surface surface3 = this.surface;
                 if (surface3 != null) {
                     this.videoPlayer.x0(surface3);
                 } else {
                     SurfaceView surfaceView3 = this.surfaceView;
-                    tnc tncVar3 = this.videoPlayer;
+                    mpc mpcVar3 = this.videoPlayer;
                     if (surfaceView3 != null) {
-                        tncVar3.y0(surfaceView3);
+                        mpcVar3.y0(surfaceView3);
                     } else {
-                        tncVar3.z0(this.textureView);
+                        mpcVar3.z0(this.textureView);
                     }
                 }
                 this.videoPlayer.g0();
@@ -379,11 +379,11 @@ public class VideoPlayerHolderBase {
                     this.videoPlayer.x0(surface4);
                 } else {
                     SurfaceView surfaceView4 = this.surfaceView;
-                    tnc tncVar4 = this.videoPlayer;
+                    mpc mpcVar4 = this.videoPlayer;
                     if (surfaceView4 != null) {
-                        tncVar4.y0(surfaceView4);
+                        mpcVar4.y0(surfaceView4);
                     } else {
-                        tncVar4.z0(this.textureView);
+                        mpcVar4.z0(this.textureView);
                     }
                 }
                 this.videoPlayer.t0(false);
@@ -392,7 +392,7 @@ public class VideoPlayerHolderBase {
         if (j > 0) {
             this.videoPlayer.o0(j);
         }
-        am.f3(new vnc(this, b));
+        bm.f3(new opc(this, b));
     }
 
     public void allowMultipleInstances(boolean z) {
@@ -436,7 +436,7 @@ public class VideoPlayerHolderBase {
     public void loopBack() {
         this.progress = 0.0f;
         this.lastState = 1;
-        this.dispatchQueue.postRunnable(new vnc(this, (byte) 5));
+        this.dispatchQueue.postRunnable(new opc(this, (byte) 5));
     }
 
     public boolean needRepeat() {
@@ -449,7 +449,7 @@ public class VideoPlayerHolderBase {
         }
         this.paused = true;
         prepareStub();
-        this.dispatchQueue.postRunnable(new vnc(this, (byte) 4));
+        this.dispatchQueue.postRunnable(new opc(this, (byte) 4));
     }
 
     public void play() {
@@ -457,7 +457,7 @@ public class VideoPlayerHolderBase {
             return;
         }
         this.paused = false;
-        this.dispatchQueue.postRunnable(new vnc(this, (byte) 3));
+        this.dispatchQueue.postRunnable(new opc(this, (byte) 3));
     }
 
     public void preparePlayer(final Uri uri, final boolean z, final float f) {
@@ -469,15 +469,15 @@ public class VideoPlayerHolderBase {
         if (runnable != null) {
             this.dispatchQueue.cancelRunnable(runnable);
         }
-        dr3 dr3Var = this.dispatchQueue;
-        Runnable runnable2 = new Runnable() { // from class: xnc
+        rr3 rr3Var = this.dispatchQueue;
+        Runnable runnable2 = new Runnable() { // from class: qpc
             @Override // java.lang.Runnable
             public final void run() {
                 VideoPlayerHolderBase.this.lambda$preparePlayer$0(z, f, uri);
             }
         };
         this.initRunnable = runnable2;
-        dr3Var.postRunnable(runnable2);
+        rr3Var.postRunnable(runnable2);
     }
 
     public void prepareStub() {
@@ -489,7 +489,7 @@ public class VideoPlayerHolderBase {
                 this.playerStubPaint = new Paint(1);
             }
             if (Build.VERSION.SDK_INT >= 24) {
-                am.z0(this.surfaceView, this.playerStubBitmap);
+                bm.z0(this.surfaceView, this.playerStubBitmap);
                 if (this.playerStubBitmap.getPixel(0, 0) == 0) {
                     this.stubAvailable = false;
                 }
@@ -500,21 +500,21 @@ public class VideoPlayerHolderBase {
     public boolean release(Runnable runnable) {
         TLRPC.Document document = this.document;
         if (document != null) {
-            ConcurrentHashMap concurrentHashMap = rg4.J;
+            ConcurrentHashMap concurrentHashMap = fh4.J;
             Integer num = (Integer) concurrentHashMap.get(Long.valueOf(document.id));
             if ((num == null ? 3 : num.intValue()) != 0) {
                 concurrentHashMap.put(Long.valueOf(document.id), 0);
-                gf4.H(this.currentAccount).i(0, document, null, null, null, null);
+                uf4.H(this.currentAccount).i(0, document, null, null, null, null);
             }
         }
         this.released = true;
         this.dispatchQueue.cancelRunnable(this.initRunnable);
         this.dispatchQueue.cancelRunnable(this.progressRunnable);
         this.initRunnable = null;
-        this.dispatchQueue.postRunnable(new ezb(this, document, runnable, (byte) 17));
+        this.dispatchQueue.postRunnable(new ytb(this, document, runnable, (byte) 19));
         Bitmap bitmap = this.playerStubBitmap;
         if (bitmap != null) {
-            am.z2(bitmap);
+            bm.z2(bitmap);
             this.playerStubBitmap = null;
         }
         return true;
@@ -534,7 +534,7 @@ public class VideoPlayerHolderBase {
     }
 
     public void seekTo(long j, boolean z, Runnable runnable) {
-        this.dispatchQueue.postRunnable(new s71((Object) this, j, z, (Object) runnable, (byte) 10));
+        this.dispatchQueue.postRunnable(new v71((Object) this, j, z, (Object) runnable, (byte) 10));
     }
 
     public void setAudioEnabled(boolean z, boolean z2) {
@@ -544,7 +544,7 @@ public class VideoPlayerHolderBase {
         }
         this.audioDisabled = z3;
         this.triesCount = 3;
-        this.dispatchQueue.postRunnable(new x14(this, z, z2, (byte) 2));
+        this.dispatchQueue.postRunnable(new k24(this, z, z2, (byte) 2));
     }
 
     public void setOnErrorListener(Runnable runnable) {
@@ -574,11 +574,11 @@ public class VideoPlayerHolderBase {
         if (this.released) {
             return;
         }
-        this.dispatchQueue.postRunnable(new wnc(this, f, (byte) 0));
+        this.dispatchQueue.postRunnable(new ppc(this, f, (byte) 0));
     }
 
     public void setVolume(float f) {
-        this.dispatchQueue.postRunnable(new wnc(this, f, (byte) 2));
+        this.dispatchQueue.postRunnable(new ppc(this, f, (byte) 2));
     }
 
     public void start(final boolean z, final boolean z2, final Uri uri, final long j, final boolean z3, final float f) {
@@ -589,15 +589,15 @@ public class VideoPlayerHolderBase {
         if (j > 0) {
             this.currentPosition = j;
         }
-        dr3 dr3Var = this.dispatchQueue;
-        Runnable runnable = new Runnable() { // from class: ync
+        rr3 rr3Var = this.dispatchQueue;
+        Runnable runnable = new Runnable() { // from class: rpc
             @Override // java.lang.Runnable
             public final void run() {
                 VideoPlayerHolderBase.this.lambda$start$2(z3, f, uri, z2, z, j);
             }
         };
         this.initRunnable = runnable;
-        dr3Var.postRunnable(runnable);
+        rr3Var.postRunnable(runnable);
     }
 
     public VideoPlayerHolderBase with(SurfaceView surfaceView) {
@@ -622,7 +622,7 @@ public class VideoPlayerHolderBase {
     }
 
     public void seekTo(long j) {
-        this.dispatchQueue.postRunnable(new tya(this, j, (byte) 8));
+        this.dispatchQueue.postRunnable(new d0b(this, j, (byte) 8));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -637,11 +637,11 @@ public class VideoPlayerHolderBase {
             return;
         }
         this.paused = false;
-        this.dispatchQueue.postRunnable(new wnc(this, f, (byte) 1));
+        this.dispatchQueue.postRunnable(new ppc(this, f, (byte) 1));
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-    class 2 implements rnc {
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+    class 2 implements kpc {
         public 2() {
         }
 
@@ -676,18 +676,18 @@ public class VideoPlayerHolderBase {
             }
         }
 
-        @Override // rnc
-        public void onError(tnc tncVar, Exception exc) {
+        @Override // kpc
+        public void onError(mpc mpcVar, Exception exc) {
             byte b = 1;
-            lf4.g(exc, true);
+            zf4.g(exc, true);
             final long currentPosition = VideoPlayerHolderBase.this.getCurrentPosition();
             VideoPlayerHolderBase.this.triesCount--;
             if (VideoPlayerHolderBase.this.triesCount <= 0) {
-                am.f3(new b(this, b));
+                bm.f3(new b(this, b));
                 return;
             }
             VideoPlayerHolderBase videoPlayerHolderBase = VideoPlayerHolderBase.this;
-            dr3 dr3Var = videoPlayerHolderBase.dispatchQueue;
+            rr3 rr3Var = videoPlayerHolderBase.dispatchQueue;
             Runnable runnable = new Runnable() { // from class: org.telegram.messenger.video.c
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -695,15 +695,15 @@ public class VideoPlayerHolderBase {
                 }
             };
             videoPlayerHolderBase.initRunnable = runnable;
-            dr3Var.postRunnable(runnable);
+            rr3Var.postRunnable(runnable);
         }
 
-        @Override // rnc
+        @Override // kpc
         public void onRenderedFirstFrame() {
-            am.g3(new b(this, (byte) 0), VideoPlayerHolderBase.this.surface != null ? 0L : VideoPlayerHolderBase.this.surfaceView == null ? 16L : 32L);
+            bm.g3(new b(this, (byte) 0), VideoPlayerHolderBase.this.surface != null ? 0L : VideoPlayerHolderBase.this.surfaceView == null ? 16L : 32L);
         }
 
-        @Override // rnc
+        @Override // kpc
         public void onStateChanged(boolean z, int i) {
             VideoPlayerHolderBase videoPlayerHolderBase = VideoPlayerHolderBase.this;
             videoPlayerHolderBase.lastState = i;
@@ -729,30 +729,30 @@ public class VideoPlayerHolderBase {
             VideoPlayerHolderBase.this.onStateChanged(z, i);
         }
 
-        @Override // rnc
+        @Override // kpc
         public boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
             return false;
         }
 
-        @Override // rnc
+        @Override // kpc
         public void onVideoSizeChanged(int i, int i2, int i3, float f) {
             VideoPlayerHolderBase.this.onVideoSizeChanged(i, i2, i3, f);
         }
 
-        @Override // rnc
-        public void onSeekFinished(nk nkVar) {
+        @Override // kpc
+        public void onSeekFinished(ok okVar) {
         }
 
-        @Override // rnc
-        public void onSeekStarted(nk nkVar) {
+        @Override // kpc
+        public void onSeekStarted(ok okVar) {
         }
 
-        @Override // rnc
+        @Override // kpc
         public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
         }
 
-        @Override // rnc
-        public void onRenderedFirstFrame(nk nkVar) {
+        @Override // kpc
+        public void onRenderedFirstFrame(ok okVar) {
         }
     }
 

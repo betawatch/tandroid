@@ -1,27 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class a8b extends ProfileActivity {
-    public final /* synthetic */ boolean u7;
-    public final /* synthetic */ k8b v7;
+public final /* synthetic */ class a8b implements dua {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ e75 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a8b(k8b k8bVar, Bundle bundle, boolean z) {
-        super(bundle, null);
-        this.v7 = k8bVar;
-        this.u7 = z;
+    public /* synthetic */ a8b(e75 e75Var, byte b) {
+        this.a = b;
+        this.b = e75Var;
     }
 
-    @Override // org.telegram.ui.ProfileActivity, org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        super.onFragmentDestroy();
-        if (this.u7) {
-            return;
+    @Override // dua
+    public final void a(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
+        byte b = this.a;
+        e75 e75Var = this.b;
+        switch (b) {
+            case 0:
+                ag9 ag9Var = (ag9) recyclerView;
+                em0.a(ag9Var, canvas, rectF, ag9Var, e75Var);
+                break;
+            default:
+                ag9 ag9Var2 = (ag9) recyclerView;
+                em0.a(ag9Var2, canvas, rectF, ag9Var2, e75Var);
+                break;
         }
-        this.v7.show();
     }
 }

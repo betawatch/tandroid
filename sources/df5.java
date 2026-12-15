@@ -1,134 +1,81 @@
 // default package
 
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class df5 extends xe9 {
-    public te2 c;
-    public final int d;
-    public ArrayList h;
-    public tc5 n;
-    public final xe5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+public final class df5 implements fu5 {
+    public float a;
+    public TLRPC.FileLocation b;
+    public TLRPC.FileLocation c;
+    public qt5 d;
+    public final long e;
+    public final /* synthetic */ sf5 f;
 
-    public df5(te2 te2Var, int i, xe5 xe5Var) {
-        this.c = te2Var;
-        this.d = i;
-        this.r = xe5Var;
+    public df5(sf5 sf5Var, long j) {
+        this.f = sf5Var;
+        this.e = j;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
+    @Override // fu5
+    public final void J(float f) {
+        this.f.h1.O(this.d, f);
+        a(f);
+    }
+
+    @Override // fu5
+    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
+        bm.f3(new nj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
+    }
+
+    public final void a(float f) {
+        this.a = f;
+        bf5 bf5Var = this.f.F1;
+        if (bf5Var != null) {
+            for (int i = 0; i < bf5Var.getChildCount(); i++) {
+                View childAt = bf5Var.getChildAt(i);
+                if (childAt instanceof hi5) {
+                    hi5 hi5Var = (hi5) childAt;
+                    if (hi5Var.c()) {
+                        di5 di5Var = hi5Var.y;
+                        di5Var.setProgress(f);
+                        if (f < 1.0f) {
+                            bm.W3(di5Var, true, 1.0f, true, true);
+                        } else {
+                            bm.W3(di5Var, false, 1.0f, true, true);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // fu5
+    public final boolean e() {
+        return true;
+    }
+
+    @Override // fu5
+    public final vl8 getCloseIntoObject() {
+        return null;
+    }
+
+    @Override // fu5
+    public final String getInitialSearchString() {
+        return null;
+    }
+
+    @Override // fu5
+    public final boolean y() {
         return false;
     }
 
-    public final void E(ArrayList arrayList, tc5 tc5Var) {
-        this.h = arrayList;
-        this.n = tc5Var;
+    @Override // fu5
+    public final void U() {
     }
 
-    public final void F(pc5 pc5Var, boolean z) {
-        this.s = z;
-        for (int i = 0; i < pc5Var.getChildCount(); i++) {
-            View childAt = pc5Var.getChildAt(i);
-            if (childAt instanceof cf5) {
-                cf5 cf5Var = (cf5) childAt;
-                if (cf5Var.getVideoParticipant() != null) {
-                    cf5Var.b(z);
-                }
-            }
-        }
-    }
-
-    public final void G(ye9 ye9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (!z) {
-            arrayList2.clear();
-            te2 te2Var = this.c;
-            if (!te2Var.b.rtmp_stream) {
-                arrayList2.addAll(te2Var.g);
-            }
-            arrayList.clear();
-            te2 te2Var2 = this.c;
-            if (!te2Var2.b.rtmp_stream) {
-                arrayList.addAll(te2Var2.f);
-            }
-            f();
-            return;
-        }
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        ArrayList arrayList4 = new ArrayList(arrayList);
-        arrayList2.clear();
-        te2 te2Var3 = this.c;
-        if (!te2Var3.b.rtmp_stream) {
-            arrayList2.addAll(te2Var3.g);
-        }
-        arrayList.clear();
-        te2 te2Var4 = this.c;
-        if (!te2Var4.b.rtmp_stream) {
-            arrayList.addAll(te2Var4.f);
-        }
-        m58.a(new af5(this, arrayList4, arrayList3), true).c(this);
-        am.Y3(ye9Var);
-    }
-
-    @Override // df9
-    public final int b() {
-        return this.f.size() + this.e.size();
-    }
-
-    @Override // df9
-    public final void t(zf9 zf9Var, int i) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        ue2 ue2Var;
-        cf5 cf5Var = (cf5) zf9Var.a;
-        ue2 ue2Var2 = cf5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            ue2Var = (ue2) arrayList.get(i);
-            groupCallParticipant = ((ue2) arrayList.get(i)).a;
-        } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size >= arrayList2.size()) {
-                return;
-            }
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
-            ue2Var = null;
-        }
-        cf5Var.e(ue2Var, groupCallParticipant);
-        if (ue2Var2 != null && !ue2Var2.equals(ue2Var) && cf5Var.L && cf5Var.getRenderer() != null) {
-            cf5Var.b(false);
-            if (ue2Var != null) {
-                cf5Var.b(true);
-                return;
-            }
-            return;
-        }
-        if (cf5Var.L) {
-            if (cf5Var.getRenderer() == null && ue2Var != null && this.s) {
-                cf5Var.b(true);
-            } else {
-                if (cf5Var.getRenderer() == null || ue2Var != null) {
-                    return;
-                }
-                cf5Var.b(false);
-            }
-        }
-    }
-
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        return new ie9(new cf5(this, viewGroup.getContext()));
+    @Override // fu5
+    public final void P(boolean z, boolean z2) {
     }
 }

@@ -1,87 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.text.style.ClickableSpan;
+import java.util.ArrayList;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class vt8 extends FrameLayout {
-    public float a;
-    public final ut8 b;
-    public final ImageReceiver c;
-    public final ImageReceiver d;
-    public boolean e;
-    public boolean f;
-    public float h;
-    public float n;
-    public TLRPC.Document r;
-    public boolean s;
-    public final /* synthetic */ is8 w;
+public final /* synthetic */ class vt8 implements cd6 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wz0 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vt8(is8 is8Var, Context context) {
-        super(context);
-        this.w = is8Var;
-        this.f = true;
-        ut8 ut8Var = new ut8(this, context);
-        this.b = ut8Var;
-        ImageReceiver imageReceiver = new ImageReceiver(ut8Var);
-        this.c = imageReceiver;
-        ImageReceiver imageReceiver2 = new ImageReceiver(ut8Var);
-        this.d = imageReceiver2;
-        imageReceiver.u0 = false;
-        imageReceiver2.u0 = false;
-        setClipChildren(false);
-        addView(ut8Var, b1f.e(-1, -2, 21));
+    public /* synthetic */ vt8(wz0 wz0Var, byte b) {
+        this.a = b;
+        this.b = wz0Var;
     }
 
-    public final void a(boolean z, boolean z2, boolean z3) {
-        boolean z4 = this.e;
-        ut8 ut8Var = this.b;
-        if (z4 != z2) {
-            this.e = z2;
-            if (!z3) {
-                this.h = z2 ? 1.0f : 0.0f;
-            }
-            ut8Var.invalidate();
+    @Override // cd6
+    public final void a(ClickableSpan clickableSpan) {
+        byte b = this.a;
+        wz0 wz0Var = this.b;
+        switch (b) {
+            case 0:
+                bu8 bu8Var = (bu8) wz0Var;
+                ArrayList arrayList = new ArrayList();
+                arrayList.add(bu8Var.t2);
+                zv0 zv0Var = new zv0(bu8Var, (byte) 10);
+                e eVar = bu8Var.k2;
+                if (eVar != null) {
+                    zv0Var.setParentFragment(eVar);
+                }
+                new yt8(bu8Var, zv0Var, bu8Var.getContext(), bu8Var.H0, arrayList).show();
+                break;
+            default:
+                aec aecVar = (aec) wz0Var;
+                if (clickableSpan != null) {
+                    clickableSpan.onClick(aecVar.b);
+                    break;
+                }
+                break;
         }
-        if (this.f != z) {
-            this.f = z;
-            if (!z3) {
-                this.n = z ? 1.0f : 0.0f;
-            }
-            ut8Var.invalidate();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.c.I();
-        this.d.I();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.c.K();
-        this.d.K();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = (int) (this.w.t3 * 0.6f);
-        ut8 ut8Var = this.b;
-        ViewGroup.LayoutParams layoutParams = ut8Var.getLayoutParams();
-        ViewGroup.LayoutParams layoutParams2 = ut8Var.getLayoutParams();
-        int M = i3 - am.M(16.0f);
-        layoutParams2.height = M;
-        layoutParams.width = M;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (i3 * 0.7f), TLObject.FLAG_30));
     }
 }

@@ -1,21 +1,17 @@
 // default package
 
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface la4 {
-    la4 a();
+public final class la4 extends BitmapDrawable {
+    public final int a;
+    public final int b;
 
-    int b(ma4 ma4Var, e31 e31Var);
-
-    boolean c(ma4 ma4Var);
-
-    void d(long j, long j2);
-
-    List e();
-
-    void f(na4 na4Var);
-
-    void release();
+    public la4(Bitmap bitmap, int i, int i2) {
+        super(bitmap);
+        this.a = i2;
+        this.b = i;
+    }
 }

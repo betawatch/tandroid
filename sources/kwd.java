@@ -1,16 +1,7 @@
 // default package
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class kwd {
-    static {
-        int i = ssd.a;
-        Class cls = lsd.a;
-        if (cls != null) {
-            try {
-                return;
-            } catch (Exception unused) {
-            }
-        }
-        int i2 = ssd.a;
-    }
+    public int a;
 }

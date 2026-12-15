@@ -1,66 +1,43 @@
 // default package
 
-import android.graphics.Rect;
-import java.util.Arrays;
+import java.util.ArrayList;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ovc {
-    public boolean d;
-    public boolean e;
-    public int[] f;
-    public int g;
-    public int h;
-    public Rect i;
-    public long b = -9223372036854775807L;
-    public long c = -9223372036854775807L;
-    public final int[] a = new int[4];
-    public int j = -1;
-    public int k = -1;
+public final /* synthetic */ class ovc implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public static int a(int[] iArr, int i) {
-        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
+    public /* synthetic */ ovc(Object obj, Object obj2, Object obj3, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
-    public static int c(int i, int i2) {
-        return (i & 16777215) | ((i2 * 17) << 24);
-    }
-
-    public final void b(jf1 jf1Var, boolean z, Rect rect, int[] iArr) {
-        int i;
-        int i2;
-        int width = rect.width();
-        int height = rect.height();
-        int i3 = !z ? 1 : 0;
-        int i4 = i3 * width;
-        while (true) {
-            int i5 = 0;
-            do {
-                int i6 = 0;
-                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
-                    if (jf1Var.b() < 4) {
-                        i = -1;
-                        i2 = 0;
-                        break;
-                    }
-                    i6 = (i6 << 4) | jf1Var.f(4);
-                }
-                i = i6 & 3;
-                i2 = i6 < 4 ? width : i6 >> 2;
-                int min = Math.min(i2, width - i5);
-                if (min > 0) {
-                    int i8 = i4 + min;
-                    Arrays.fill(iArr, i4, i8, this.a[i]);
-                    i5 += min;
-                    i4 = i8;
-                }
-            } while (i5 < width);
-            i3 += 2;
-            if (i3 >= height) {
-                return;
-            }
-            i4 = i3 * width;
-            jf1Var.c();
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
+        switch (b) {
+            case 0:
+                ((VoIPService) obj3).lambda$startConferenceGroupCall$48((TL_phone.PhoneCall) obj2, (TL_phone.exportGroupCallInvite) obj, tLObject, tL_error);
+                break;
+            case 1:
+                VoIPService.lambda$startConferenceGroupCall$52((ArrayList) obj3, (ArrayList) obj2, (svc) obj, tLObject, tL_error);
+                break;
+            default:
+                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (svc) obj, tLObject, tL_error);
+                break;
         }
     }
 }

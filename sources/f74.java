@@ -1,29 +1,8 @@
 // default package
 
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.concurrent.Executor;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class f74 implements omb, d69 {
-    public final HashMap a = new HashMap();
-    public ArrayDeque b = new ArrayDeque();
-    public final Executor c;
-
-    public f74(Executor executor) {
-        this.c = executor;
-    }
-
-    public final void a(ul4 ul4Var) {
-        Executor executor = this.c;
-        synchronized (this) {
-            executor.getClass();
-            if (!this.a.containsKey(y83.class)) {
-                this.a.put(y83.class, new ConcurrentHashMap());
-            }
-            ((ConcurrentHashMap) this.a.get(y83.class)).put(ul4Var, executor);
-        }
-    }
+public interface f74 extends List {
 }

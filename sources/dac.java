@@ -1,19 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface dac {
-    void a(long j, int i, int i2, int i3, cac cacVar);
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    void b(o58 o58Var, int i, int i2);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class dac extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lac b;
 
-    int c(g93 g93Var, int i, boolean z);
+    public /* synthetic */ dac(lac lacVar, byte b) {
+        this.a = b;
+        this.b = lacVar;
+    }
 
-    void d(long j);
-
-    void e(int i, o58 o58Var);
-
-    int f(g93 g93Var, int i, boolean z);
-
-    void g(sr4 sr4Var);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        lac lacVar = this.b;
+        switch (b) {
+            case 0:
+                if (lacVar.b0 == animator) {
+                    lacVar.b0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                if (lacVar.k0 == animator) {
+                    lacVar.k0 = null;
+                }
+                lacVar.b(1.0f);
+                break;
+            default:
+                if (lacVar.K == animator) {
+                    lacVar.K = null;
+                    break;
+                }
+                break;
+        }
+    }
 }

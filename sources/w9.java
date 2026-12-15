@@ -1,55 +1,42 @@
 // default package
 
-import android.os.Bundle;
-import java.util.HashMap;
+import android.content.Intent;
+import java.util.ArrayList;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class w9 implements w86 {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ t9 b;
-    public final /* synthetic */ v9 c;
-    public final /* synthetic */ is2 d;
+public final class w9 {
+    public final /* synthetic */ byte a;
 
-    public w9(is2 is2Var, String str, t9 t9Var, v9 v9Var) {
-        this.d = is2Var;
-        this.a = str;
-        this.b = t9Var;
-        this.c = v9Var;
-    }
-
-    @Override // w86
-    public final void b(z86 z86Var, p86 p86Var) {
-        boolean equals = p86.ON_START.equals(p86Var);
-        String str = this.a;
-        is2 is2Var = this.d;
-        if (!equals) {
-            if (p86.ON_STOP.equals(p86Var)) {
-                is2Var.e.remove(str);
-                return;
-            } else {
-                if (p86.ON_DESTROY.equals(p86Var)) {
-                    is2Var.e(str);
-                    return;
+    public final Object a(Intent intent, int i) {
+        switch (this.a) {
+            case 0:
+                if (i == -1 && intent != null) {
+                    String[] stringArrayExtra = intent.getStringArrayExtra("androidx.activity.result.contract.extra.PERMISSIONS");
+                    int[] intArrayExtra = intent.getIntArrayExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS");
+                    if (intArrayExtra != null && stringArrayExtra != null) {
+                        ArrayList arrayList = new ArrayList(intArrayExtra.length);
+                        for (int i2 : intArrayExtra) {
+                            arrayList.add(Boolean.valueOf(i2 == 0));
+                        }
+                        ArrayList arrayList2 = new ArrayList();
+                        for (String str : stringArrayExtra) {
+                            if (str != null) {
+                                arrayList2.add(str);
+                            }
+                        }
+                        Iterator it = arrayList2.iterator();
+                        Iterator it2 = arrayList.iterator();
+                        ArrayList arrayList3 = new ArrayList(Math.min(go2.c(arrayList2, 10), go2.c(arrayList, 10)));
+                        while (it.hasNext() && it2.hasNext()) {
+                            arrayList3.add(new c68(it.next(), it2.next()));
+                        }
+                        break;
+                    }
                 }
-                return;
-            }
+                break;
         }
-        HashMap hashMap = is2Var.e;
-        Bundle bundle = is2Var.g;
-        HashMap hashMap2 = is2Var.f;
-        t9 t9Var = this.b;
-        v9 v9Var = this.c;
-        hashMap.put(str, new y9(t9Var, v9Var));
-        if (hashMap2.containsKey(str)) {
-            Object obj = hashMap2.get(str);
-            hashMap2.remove(str);
-            t9Var.n(obj);
-        }
-        s9 s9Var = (s9) bundle.getParcelable(str);
-        if (s9Var != null) {
-            bundle.remove(str);
-            t9Var.n(v9Var.a(s9Var.b, s9Var.a));
-        }
+        return new t9(intent, i);
     }
 }

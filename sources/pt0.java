@@ -1,10 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class pt0 extends td2 {
-    @Override // td2
-    public final boolean B2() {
+public final class pt0 extends yd2 {
+    @Override // yd2
+    public final boolean z2() {
         return false;
     }
 }

@@ -1,46 +1,35 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yub implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zub b;
+public final class yub extends dd6 {
+    public final /* synthetic */ byte M;
+    public final /* synthetic */ zub N;
 
-    public /* synthetic */ yub(zub zubVar, byte b) {
-        this.a = b;
-        this.b = zubVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ yub(zub zubVar, Context context, rxb rxbVar, byte b) {
+        super(context, rxbVar);
+        this.M = b;
+        this.N = zubVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        zub zubVar = this.b;
+    @Override // dd6
+    public final int c() {
+        byte b = this.M;
+        zub zubVar = this.N;
         switch (b) {
-            case 0:
-                zubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zubVar.invalidate();
-                break;
-            case 1:
-                zubVar.G = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zubVar.invalidate();
-                break;
-            case 2:
-                zubVar.f = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zubVar.invalidate();
-                break;
-            case 3:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zubVar.s = floatValue;
-                zubVar.x = (int) ((zubVar.h * floatValue) + 0.0f);
-                zubVar.invalidate();
-                break;
-            default:
-                zubVar.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                zubVar.y = zubVar.r + ((int) Math.ceil((zubVar.n - r0) * r4));
-                zubVar.invalidate();
-                break;
         }
+        return zubVar.a(super.c());
+    }
+
+    @Override // dd6
+    public final int d(int i) {
+        byte b = this.M;
+        zub zubVar = this.N;
+        switch (b) {
+        }
+        return zubVar.a(i);
     }
 }

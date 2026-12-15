@@ -1,20 +1,16 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class rn3 extends g3a {
-    public final /* synthetic */ v4a t;
+public final class rn3 {
+    public bh9 a;
+    public bh9 b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rn3(v4a v4aVar) {
-        super(false);
-        this.t = v4aVar;
-    }
-
-    @Override // g3a
-    public final boolean d(TLObject tLObject) {
-        return this.t.F(tLObject);
+    public final String toString() {
+        return "ChangeInfo{oldHolder=" + this.a + ", newHolder=" + this.b + ", fromX=" + this.c + ", fromY=" + this.d + ", toX=" + this.e + ", toY=" + this.f + '}';
     }
 }

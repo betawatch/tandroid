@@ -1,56 +1,12 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import android.content.Context;
+import android.media.MediaRouter2;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class tqb {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public int e;
-    public float[] f;
-    public boolean g;
-
-    public final int a(int i) {
-        if (i <= 0) {
-            return ConnectionsManager.DEFAULT_DATACENTER_ID;
-        }
-        int i2 = 0;
-        for (float f : this.f) {
-            i2 = f <= i ? i2 + 1 : i2 + ((int) Math.ceil((r3 * 1.12f) / r4));
-        }
-        return Math.max(1, i2);
-    }
-
-    public final int b(int i) {
-        int i2;
-        int i3;
-        if (!this.g && i > 1 && this.f != null) {
-            int i4 = this.d;
-            int i5 = this.e;
-            if (i4 < i5) {
-                if (a(i5) > i) {
-                    i2 = this.c;
-                    i3 = this.e;
-                    return i2 + i3;
-                }
-                int i6 = this.d;
-                int i7 = this.e;
-                while (i6 < i7) {
-                    int i8 = (i6 + i7) >>> 1;
-                    if (a(i8) <= i) {
-                        i7 = i8;
-                    } else {
-                        i6 = i8 + 1;
-                    }
-                }
-                return this.c + i6;
-            }
-        }
-        i2 = this.c;
-        i3 = this.e;
-        return i2 + i3;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class tqb {
+    public static MediaRouter2 a(Context context) {
+        return MediaRouter2.getInstance(context);
     }
 }

@@ -1,31 +1,15 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class rte {
-    public static String a(byte[] bArr) {
-        StringBuilder sb = new StringBuilder(bArr.length << 1);
-        for (byte b : bArr) {
-            sb.append(String.format("%02x", Byte.valueOf(b)));
-        }
-        return sb.toString();
+    public boolean a(int i, int i2) {
+        return true;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static long[] b(Serializable serializable) {
-        if (!(serializable instanceof int[])) {
-            if (serializable instanceof long[]) {
-                return (long[]) serializable;
-            }
-            return null;
-        }
-        int[] iArr = (int[]) serializable;
-        long[] jArr = new long[iArr.length];
-        for (int i = 0; i < iArr.length; i++) {
-            jArr[i] = iArr[i];
-        }
-        return jArr;
-    }
+    public abstract boolean b(int i, int i2);
+
+    public abstract int c();
+
+    public abstract int d();
 }

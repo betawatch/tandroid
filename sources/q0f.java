@@ -1,37 +1,19 @@
 // default package
 
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class q0f {
-    public static void a(String str, t46 t46Var, s46 s46Var) {
-        b(str, t46Var, s46Var, false);
+public final class q0f implements cz7 {
+    public static final q0f a = new q0f();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
     }
 
-    public static void b(String str, t46 t46Var, s46 s46Var, boolean z) {
-        if (z) {
-            try {
-                zl7.d(a.b);
-            } catch (IllegalStateException e) {
-                if (!z) {
-                    b(str, t46Var, s46Var, true);
-                    return;
-                } else {
-                    s46Var.r(e);
-                    lf4.g(e, false);
-                    return;
-                }
-            } catch (Exception e2) {
-                s46Var.r(e2);
-                lf4.g(e2, true);
-                return;
-            } catch (Throwable th) {
-                s46Var.r(null);
-                lf4.g(th, false);
-                return;
-            }
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        x0f.a().c(str).addOnSuccessListener(new c35((Object) t46Var, (byte) 21)).addOnFailureListener(new c35((Object) s46Var, (byte) 22));
+        throw null;
     }
 }

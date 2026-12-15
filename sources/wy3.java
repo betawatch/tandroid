@@ -1,67 +1,8 @@
 // default package
 
-import android.content.Context;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wy3 extends i14 {
-    public final /* synthetic */ zy3 g0;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wy3(zy3 zy3Var, Context context, ewb ewbVar) {
-        super(context, ewbVar, false, false, false, true, 0, null, jwb.w0(jwb.v6, ewbVar), false);
-        this.g0 = zy3Var;
-    }
-
-    @Override // i14
-    public final boolean h(int i) {
-        int i2;
-        int paddingTop;
-        cz3 cz3Var;
-        zy3 zy3Var = this.g0;
-        py3 py3Var = zy3Var.b;
-        yy3 yy3Var = zy3Var.c;
-        dz3 dz3Var = zy3Var.f;
-        int i3 = 0;
-        if (this.d) {
-            return false;
-        }
-        if (dz3Var != null && (cz3Var = dz3Var.h) != null) {
-            if (cz3Var.getSelectedCategory() != null) {
-                int i4 = py3.r3;
-                py3Var.G1(0, 0);
-                dz3Var.h.P1(null);
-            }
-            dz3Var.h.N1();
-            dz3Var.b();
-        }
-        if (yy3Var != null) {
-            yy3Var.D(null);
-        }
-        while (true) {
-            if (i3 >= yy3Var.E.size()) {
-                i2 = -1;
-                break;
-            }
-            i2 = yy3Var.E.keyAt(i3);
-            if (yy3Var.E.valueAt(i3) == i) {
-                break;
-            }
-            i3++;
-        }
-        if (i2 >= 0) {
-            float f = zy3Var.n;
-            if (f >= 0.0f) {
-                paddingTop = py3Var.getPaddingTop();
-            } else {
-                f = zy3Var.b();
-                zy3Var.n = f;
-                paddingTop = py3Var.getPaddingTop();
-            }
-            int M = ((int) (f + paddingTop)) - am.M(102.0f);
-            int i5 = py3.r3;
-            py3Var.G1(i2, M);
-        }
-        return true;
-    }
+public final class wy3 extends TLRPC.Document {
 }

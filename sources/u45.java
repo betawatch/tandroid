@@ -1,13 +1,18 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class u45 {
+    public static final u45 c = new u45(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class u45 implements q45 {
-    public static final u45 a = new u45();
-
-    @Override // q45
-    public final void P(float f, float f2, float f3, float f4, Canvas canvas) {
+    public u45(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            ei6.j("distance must be >= 0");
+            throw null;
+        }
+        this.a = f;
+        this.b = z;
     }
 }

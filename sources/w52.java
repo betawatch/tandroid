@@ -3,7 +3,7 @@
 import android.location.Location;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class w52 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,35 +22,36 @@ public final /* synthetic */ class w52 implements Runnable {
         switch (b) {
             case 0:
             case 3:
-                i62Var.d0();
+                i62Var.e0();
                 break;
             case 1:
-                i62Var.q0();
+                i62Var.r0();
                 break;
             case 2:
                 double[] dArr = i62Var.d.z4;
-                i62Var.v0(dArr[0], dArr[1]);
+                i62Var.w0(dArr[0], dArr[1]);
                 break;
             case 4:
                 i62Var.getClass();
-                am.f3(new w52(i62Var, (byte) 7));
+                bm.f3(new w52(i62Var, (byte) 7));
                 break;
             case 5:
-                qi6 qi6Var = i62Var.f0;
-                i62Var.r0();
+                mj6 mj6Var = i62Var.f0;
+                i62Var.s0();
                 if (!i62Var.C0) {
-                    a65 a65Var = i62Var.V;
-                    if (a65Var != null && (location = i62Var.A0) != null) {
-                        location.setLatitude(((mp5) a65Var.d().b).a);
-                        i62Var.A0.setLongitude(((mp5) i62Var.V.d().b).b);
+                    q65 q65Var = i62Var.V;
+                    if (q65Var != null && (location = i62Var.A0) != null) {
+                        location.setLatitude(((hq5) q65Var.d().b).a);
+                        i62Var.A0.setLongitude(((hq5) i62Var.V.d().b).b);
                     }
-                    qi6Var.L(i62Var.A0);
-                    qi6Var.H();
+                    mj6Var.L(i62Var.A0);
+                    mj6Var.H();
                     break;
                 } else {
                     i62Var.C0 = false;
                     break;
                 }
+                break;
             case 6:
                 View view = i62Var.d0;
                 if (view.getTag() == null) {
@@ -62,13 +63,13 @@ public final /* synthetic */ class w52 implements Runnable {
                 View view2 = i62Var.d0;
                 view2.setTag(1);
                 view2.animate().alpha(0.0f).setDuration(180L).start();
-                i62Var.r0();
+                i62Var.s0();
                 break;
             case 8:
-                i62Var.v0(0.0d, 0.0d);
+                i62Var.w0(0.0d, 0.0d);
                 break;
             default:
-                i62Var.d.e.g();
+                i62Var.o();
                 i62Var.invalidate();
                 break;
         }

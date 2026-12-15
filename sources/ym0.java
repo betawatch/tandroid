@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ym0 implements wm0 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ewb b;
+    public final /* synthetic */ rxb b;
 
-    public /* synthetic */ ym0(ewb ewbVar, byte b) {
+    public /* synthetic */ ym0(rxb rxbVar, byte b) {
         this.a = b;
-        this.b = ewbVar;
+        this.b = rxbVar;
     }
 
     @Override // wm0
-    public final int m(ewb ewbVar, boolean z) {
+    public final int m(rxb rxbVar, boolean z) {
         byte b = this.a;
-        ewb ewbVar2 = this.b;
+        rxb rxbVar2 = this.b;
         switch (b) {
             case 0:
-                if (o2e.d(djc.t0, ewbVar2)) {
-                    return jwb.r1(ae6.e(262144) ? 0.85f : 0.76f, jwb.w0(jwb.Je, ewbVar));
+                if (g4e.d(wkc.t0, rxbVar2)) {
+                    return vxb.p1(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.De, rxbVar));
                 }
-                return vo2.o(jwb.w0(jwb.Je, ewbVar), ru7.d4);
+                return hp2.o(vxb.u0(vxb.De, rxbVar), ov7.d4);
             case 1:
-                if (o2e.d(djc.t0, ewbVar2)) {
-                    return jwb.r1(ae6.e(262144) ? 0.85f : 0.76f, jwb.w0(jwb.Te, ewbVar));
+                if (g4e.d(wkc.t0, rxbVar2)) {
+                    return vxb.p1(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.Ne, rxbVar));
                 }
-                return vo2.o(jwb.w0(z ? jwb.s8 : jwb.Te, ewbVar), ru7.d4);
+                return hp2.o(vxb.u0(z ? vxb.m8 : vxb.Ne, rxbVar), ov7.d4);
             default:
-                if (o2e.d(djc.t0, ewbVar2)) {
-                    return jwb.r1(ae6.e(262144) ? 0.85f : 0.76f, jwb.w0(jwb.Te, ewbVar));
+                if (g4e.d(wkc.t0, rxbVar2)) {
+                    return vxb.p1(we6.e(262144) ? 0.85f : 0.76f, vxb.u0(vxb.Ne, rxbVar));
                 }
-                return vo2.o(jwb.w0(z ? jwb.s8 : jwb.Te, ewbVar), ru7.d4);
+                return hp2.o(vxb.u0(z ? vxb.m8 : vxb.Ne, rxbVar), ov7.d4);
         }
     }
 }

@@ -1,63 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lha {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+public interface lha {
+    String a();
 
-    static {
-        String str = nkc.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
+    boolean c();
 
-    public lha(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
-        }
-        g5f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
+    int d(String str);
 
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
-    }
+    n9f e();
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lha)) {
-            return false;
-        }
-        lha lhaVar = (lha) obj;
-        return this.a == lhaVar.a && Objects.equals(this.b, lhaVar.b);
-    }
+    int f();
 
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
-    }
+    String g(int i);
 
-    public lha(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
-    }
+    List getAnnotations();
+
+    List h(int i);
+
+    lha i(int i);
+
+    boolean isInline();
 }

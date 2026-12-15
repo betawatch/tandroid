@@ -1,62 +1,52 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mxb {
-    public final String a;
-    public final String b;
+public final class mxb extends Drawable {
+    public final RectF a = new RectF();
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ float f;
 
-    public mxb(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public mxb(int i, int i2, int i3, int i4, float f) {
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = f;
     }
 
-    public static boolean a(mxb mxbVar, mxb mxbVar2) {
-        if (mxbVar == mxbVar2) {
-            return true;
-        }
-        if (mxbVar == null || mxbVar2 == null) {
-            return false;
-        }
-        return mxbVar.equals(mxbVar2);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        RectF rectF = this.a;
+        rectF.set(bounds);
+        rectF.left += this.b;
+        rectF.top += this.c;
+        rectF.right -= this.d;
+        rectF.bottom -= this.e;
+        float f = this.f;
+        canvas.drawRoundRect(rectF, f, f, vxb.z);
     }
 
-    public static mxb c(TLRPC.ChatTheme chatTheme) {
-        if (chatTheme instanceof TLRPC.TL_chatTheme) {
-            return new mxb(((TLRPC.TL_chatTheme) chatTheme).emoticon, null);
-        }
-        if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
-            return new mxb(null, ((TLRPC.TL_chatThemeUniqueGift) chatTheme).gift.slug);
-        }
-        return null;
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
     }
 
-    public static mxb d(String str) {
-        return new mxb(str, null);
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
     }
 
-    public final boolean b() {
-        return TextUtils.isEmpty(this.a) && TextUtils.isEmpty(this.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof mxb)) {
-            return false;
-        }
-        mxb mxbVar = (mxb) obj;
-        String str = this.a;
-        String replace = str == null ? null : str.replace("️", "");
-        String str2 = mxbVar.a;
-        return TextUtils.equals(replace, str2 != null ? str2.replace("️", "") : null) && TextUtils.equals(this.b, mxbVar.b);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = str != null ? str.replace("️", "").hashCode() : 0;
-        String str2 = this.b;
-        return hashCode ^ (str2 != null ? str2.hashCode() : 0);
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

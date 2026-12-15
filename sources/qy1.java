@@ -13,88 +13,88 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qy1 extends sfa {
+public final class qy1 extends xga {
     public final /* synthetic */ ChatActivityEnterView I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final hw1 hw1Var, li7 li7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final bf bfVar, ewb ewbVar) {
+    public qy1(ChatActivityEnterView chatActivityEnterView, final Context context, final gw1 gw1Var, ij7 ij7Var, final boolean z, TLRPC.Peer peer, TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers, final cf cfVar, rxb rxbVar) {
         super(context);
         this.I = chatActivityEnterView;
         this.b = true;
         this.c = (short) 150;
         this.f = -1L;
-        this.j = new po((int[]) null);
+        this.j = new qo((int[]) null);
         e();
         this.A = new ArrayList();
         this.H = new ArrayList();
         this.s = peer;
         this.t = tL_channels_sendAsPeers;
-        u76 u76Var = new u76((byte) 22, context, this);
-        this.u = u76Var;
-        u76Var.setLayoutParams(b1f.c(-2.0f, -2));
-        setContentView(u76Var);
+        q86 q86Var = new q86((byte) 22, context, this);
+        this.u = q86Var;
+        q86Var.setLayoutParams(x2f.c(-2.0f, -2));
+        setContentView(q86Var);
         setWidth(-2);
         setHeight(-2);
         setBackgroundDrawable(null);
         Drawable mutate = context.getDrawable(R.drawable.popup_fixed_alert4).mutate();
-        hxb.x(u76Var, mutate, jwb.G8, ewbVar, PorterDuff.Mode.MULTIPLY);
-        u76Var.setBackground(mutate);
+        xyb.x(q86Var, mutate, vxb.A8, rxbVar, PorterDuff.Mode.MULTIPLY);
+        q86Var.setBackground(mutate);
         Rect rect = new Rect();
         mutate.getPadding(rect);
-        u76Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
-        int width = (int) ((hw1Var == null ? am.q.x : hw1Var.m1.getWidth()) * 0.75f);
-        mfa mfaVar = new mfa(context, width, am.M(450.0f));
-        this.p = mfaVar;
-        mfaVar.setOrientation(1);
+        q86Var.setPadding(rect.left, rect.top, rect.right, rect.bottom);
+        int width = (int) ((gw1Var == null ? bm.q.x : gw1Var.m1.getWidth()) * 0.75f);
+        rga rgaVar = new rga(context, width, bm.M(450.0f));
+        this.p = rgaVar;
+        rgaVar.setOrientation(1);
         TextView textView = new TextView(context);
         this.q = textView;
-        hxb.X(textView, jwb.m5, ewbVar);
+        xyb.X(textView, vxb.g5, rxbVar);
         textView.setTextSize(1, 16.0f);
-        textView.setText(jh6.M0(2131745250, null));
-        textView.setTypeface(am.o(), 1);
-        int M = am.M(18.0f);
-        textView.setPadding(M, am.M(12.0f), M, am.M(12.0f));
-        mfaVar.addView(textView);
+        textView.setText(fi6.M0(2131745234, null));
+        textView.setTypeface(bm.o(), 1);
+        int M = bm.M(18.0f);
+        textView.setPadding(M, bm.M(12.0f), M, bm.M(12.0f));
+        rgaVar.addView(textView);
         FrameLayout frameLayout = new FrameLayout(context);
         final ArrayList<TLRPC.TL_sendAsPeer> arrayList = tL_channels_sendAsPeers.peers;
-        ye9 ye9Var = new ye9(context, null);
-        this.w = ye9Var;
-        pa6 pa6Var = new pa6();
-        this.x = pa6Var;
-        ye9Var.setLayoutManager(pa6Var);
-        ye9Var.setAdapter(new nfa(ewbVar, arrayList, li7Var, width, peer));
-        ye9Var.j(new ofa(this));
-        ye9Var.setOnItemClickListener(new me9(arrayList, context, hw1Var, z, bfVar) { // from class: lfa
+        ag9 ag9Var = new ag9(context, null);
+        this.w = ag9Var;
+        lb6 lb6Var = new lb6();
+        this.x = lb6Var;
+        ag9Var.setLayoutManager(lb6Var);
+        ag9Var.setAdapter(new sga(rxbVar, arrayList, ij7Var, width, peer));
+        ag9Var.k(new tga(this));
+        ag9Var.setOnItemClickListener(new of9(arrayList, context, gw1Var, z, cfVar) { // from class: qga
             public final /* synthetic */ List b;
             public final /* synthetic */ Context c;
-            public final /* synthetic */ hw1 d;
-            public final /* synthetic */ bf e;
+            public final /* synthetic */ gw1 d;
+            public final /* synthetic */ cf e;
 
             {
-                this.e = bfVar;
+                this.e = cfVar;
             }
 
-            @Override // me9
-            public final void d(int i, View view) {
+            @Override // of9
+            public final void c(int i, View view) {
                 qy1.this.k(this.b, this.c, this.d, this.e, view, i);
             }
         });
-        ye9Var.setOverScrollMode(2);
-        frameLayout.addView(ye9Var);
+        ag9Var.setOverScrollMode(2);
+        frameLayout.addView(ag9Var);
         View view = new View(context);
         this.v = view;
         Drawable drawable = context.getDrawable(R.drawable.header_shadow);
-        drawable.setAlpha(ru7.i2);
+        drawable.setAlpha(ov7.i2);
         view.setBackground(drawable);
         view.setAlpha(0.0f);
-        frameLayout.addView(view, b1f.c(4.0f, -1));
-        mfaVar.addView(frameLayout, b1f.c(-2.0f, -1));
-        u76Var.addView(mfaVar);
+        frameLayout.addView(view, x2f.c(4.0f, -1));
+        rgaVar.addView(frameLayout, x2f.c(-2.0f, -1));
+        q86Var.addView(rgaVar);
     }
 
-    @Override // sfa, o8, android.widget.PopupWindow
+    @Override // xga, o8, android.widget.PopupWindow
     public final void dismiss() {
         ArrayList arrayList = this.A;
         ChatActivityEnterView chatActivityEnterView = this.I;
@@ -105,7 +105,7 @@ public final class qy1 extends sfa {
         chatActivityEnterView.r0 = null;
         int i = 0;
         if (!this.r) {
-            l(new zxa[0]);
+            l(new jza[0]);
             chatActivityEnterView.q0.a(true, true, 0.0f);
             return;
         }
@@ -113,7 +113,7 @@ public final class qy1 extends sfa {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((zxa) obj).d();
+            ((jza) obj).d();
         }
         arrayList.clear();
         super.dismiss();

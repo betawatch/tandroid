@@ -1,41 +1,56 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import org.telegram.messenger.beta.R;
+import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class d43 extends fgc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d43 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a53 b;
 
-    static {
-        fgc.h(new d43());
+    public /* synthetic */ d43(a53 a53Var, byte b) {
+        this.a = b;
+        this.b = a53Var;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        ltb ltbVar = (ltb) view;
-        ltbVar.c(ggcVar.m, ggcVar.o, !ggcVar.j);
-        xxa xxaVar = ltbVar.a;
-        if (ggcVar.m instanceof SpannableStringBuilder) {
-            xxaVar.setTextSize(1, 13.0f);
-            xxaVar.setTranslationY(am.M(2.0f));
-            xxaVar.setTypeface(am.q1("fonts/rmono.ttf"));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        a53 a53Var = this.b;
+        switch (b) {
+            case 0:
+                a53Var.M(new n33((CharSequence) null, (byte) 2));
+                break;
+            case 1:
+                a53Var.M(new n33((CharSequence) null, (byte) 2));
+                break;
+            case 2:
+                a53Var.onResult(null);
+                break;
+            case 3:
+                CredentialProviderPlayServicesImpl.onCreateCredential$lambda$5$lambda$4(a53Var);
+                break;
+            case 4:
+                CredentialProviderPlayServicesImpl.onGetCredential$lambda$3$lambda$2(a53Var);
+                break;
+            case 5:
+                CredentialProviderPlayServicesImpl.onGetCredential$lambda$1$lambda$0(a53Var);
+                break;
+            case 6:
+                a53Var.onResult(null);
+                break;
+            case 7:
+                CredentialProviderPlayServicesImpl.onClearCredential$lambda$7$lambda$6(a53Var);
+                break;
+            case 8:
+                a53Var.onResult(null);
+                break;
+            case 9:
+                a53Var.M(new lz4("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
+                break;
+            default:
+                a53Var.M(new lz4("No provider data returned.", (byte) 2));
+                break;
         }
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        ltb ltbVar = new ltb(ewbVar, context, true);
-        hxb.h(jwb.d6, ewbVar, ltbVar);
-        Drawable mutate = context.getDrawable(R.drawable.msg_copy).mutate();
-        hxb.x(ltbVar, mutate, jwb.L6, ewbVar, PorterDuff.Mode.MULTIPLY);
-        ltbVar.setImage(mutate);
-        ltbVar.setImageClickListener(new cd1(this, context, ltbVar));
-        return ltbVar;
     }
 }

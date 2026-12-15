@@ -1,31 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wk1 extends xk1 {
-    public final Throwable a;
+import android.view.View;
 
-    public wk1(Throwable th) {
-        this.a = th;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class wk1 extends e61 {
+    public final /* synthetic */ byte k;
+    public final /* synthetic */ Object l;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wk1(h19 h19Var) {
+        super((View) null);
+        this.k = (byte) 2;
+        this.l = h19Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof wk1) {
-            return fx5.a(this.a, ((wk1) obj).a);
+    @Override // e61
+    public final void b() {
+        byte b = this.k;
+        Object obj = this.l;
+        switch (b) {
+            case 0:
+                ((yd2) obj).r2();
+                break;
+            case 1:
+                ((yd2) obj).r2();
+                break;
+            default:
+                ((h19) obj).invalidateSelf();
+                break;
         }
-        return false;
     }
 
-    public final int hashCode() {
-        Throwable th = this.a;
-        if (th != null) {
-            return th.hashCode();
-        }
-        return 0;
-    }
-
-    @Override // xk1
-    public final String toString() {
-        return "Closed(" + this.a + ')';
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ wk1(yd2 yd2Var, yd2 yd2Var2, byte b) {
+        super(yd2Var);
+        this.k = b;
+        this.l = yd2Var2;
     }
 }

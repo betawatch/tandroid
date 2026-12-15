@@ -4,33 +4,29 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class ul extends ClickableSpan {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ewb c;
-    public final /* synthetic */ Runnable d;
+    public final /* synthetic */ int a;
+    public final /* synthetic */ Runnable b;
 
-    public ul(boolean z, int i, ewb ewbVar, Runnable runnable) {
-        this.a = z;
-        this.b = i;
-        this.c = ewbVar;
-        this.d = runnable;
+    public ul(int i, Runnable runnable) {
+        this.a = i;
+        this.b = runnable;
     }
 
     @Override // android.text.style.ClickableSpan
     public final void onClick(View view) {
-        this.d.run();
+        Runnable runnable = this.b;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 
     @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
         super.updateDrawState(textPaint);
         textPaint.setUnderlineText(false);
-        if (this.a) {
-            textPaint.setTypeface(am.o());
-        }
-        textPaint.setColor(jwb.w0(this.b, this.c));
+        textPaint.setColor(this.a);
     }
 }

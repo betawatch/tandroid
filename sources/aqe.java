@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class aqe {
-    public static u93 a(rj9 rj9Var, String str, la9 la9Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = lbf.d(str, la9Var.c);
-        long j = la9Var.a;
-        long j2 = la9Var.b;
-        String a = rj9Var.a();
-        if (a == null) {
-            a = lbf.d(((gi0) rj9Var.b.get(0)).a, la9Var.c).toString();
+public final class aqe implements cz7 {
+    public static final aqe a = new aqe();
+
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str2 = a;
-        g5f.l(d, "The uri must be set.");
-        return new u93(d, 1, null, ih9.h, j, j2, str2, i);
+        throw null;
     }
 }

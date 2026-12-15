@@ -1,33 +1,38 @@
 // default package
 
-import android.util.SparseArray;
+import java.util.Comparator;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zr2 {
-    public static final zr2 a;
-    public static final /* synthetic */ zr2[] b;
+public final class zr2 extends as2 {
+    public final int d;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    zr2 EF0;
-
-    static {
-        zr2 zr2Var = new zr2("NOT_SET", 0);
-        zr2 zr2Var2 = new zr2("EVENT_OVERRIDE", 1);
-        a = zr2Var2;
-        b = new zr2[]{zr2Var, zr2Var2};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, zr2Var);
-        sparseArray.put(5, zr2Var2);
+    public zr2(int i) {
+        this.d = i;
     }
 
-    public static zr2 valueOf(String str) {
-        return (zr2) Enum.valueOf(zr2.class, str);
+    @Override // as2
+    public final int e() {
+        return this.d;
     }
 
-    public static zr2[] values() {
-        return (zr2[]) b.clone();
+    @Override // as2
+    public final as2 a(int i, int i2) {
+        return this;
+    }
+
+    @Override // as2
+    public final as2 c(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // as2
+    public final as2 d(boolean z, boolean z2) {
+        return this;
+    }
+
+    @Override // as2
+    public final as2 b(Object obj, Object obj2, Comparator comparator) {
+        return this;
     }
 }

@@ -1,22 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum efe implements o1f {
-    b(0),
-    c(1),
-    d(2),
-    e(3);
+public final class efe implements cz7 {
+    public static final efe a = new efe();
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    efe(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)));
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + efe.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

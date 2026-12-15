@@ -1,11 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.animation.ValueAnimator;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public interface qkb {
-    void h(boolean z);
+public final class qkb implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nlb b;
 
-    boolean o(long j, int i, int i2, int i3, rkb rkbVar);
+    public /* synthetic */ qkb(nlb nlbVar, byte b) {
+        this.a = b;
+        this.b = nlbVar;
+    }
 
-    void x(long j, int i, id8 id8Var);
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nlb nlbVar = this.b;
+        switch (b) {
+            case 0:
+                nlbVar.d1.m();
+                break;
+            default:
+                nlbVar.n0();
+                break;
+        }
+    }
 }

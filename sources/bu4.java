@@ -1,33 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class bu4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ cu4 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class bu4 implements Parcelable {
+    public static final Parcelable.Creator<bu4> CREATOR = new p41((byte) 18);
+    public String a;
+    public int b;
 
-    public /* synthetic */ bu4(cu4 cu4Var, byte b) {
-        this.a = b;
-        this.b = cu4Var;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        cu4 cu4Var = this.b;
-        switch (b) {
-            case 0:
-                ru7.f(cu4Var.r.a).j(cu4Var.f);
-                cu4Var.requestLayout();
-                break;
-            default:
-                cu4Var.d = null;
-                cu4Var.a = null;
-                cu4Var.b = false;
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeInt(this.b);
     }
 }

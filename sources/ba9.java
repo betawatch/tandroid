@@ -1,50 +1,67 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ba9 extends Drawable {
+public final class ba9 extends TextView {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ca9 c;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ba9(ca9 ca9Var, int i, int i2) {
-        this.c = ca9Var;
-        this.a = i;
-        this.b = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ba9(Context context, byte b) {
+        super(context);
+        this.a = b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect rect = am.Q;
-        int centerX = getBounds().centerX();
-        float f = this.a;
-        int M = centerX - (am.M(f) / 2);
-        int centerY = getBounds().centerY();
-        float f2 = this.b;
-        rect.set(M, centerY - (am.M(f2) / 2), (am.M(f) / 2) + getBounds().centerX(), (am.M(f2) / 2) + getBounds().centerY());
-        ca9 ca9Var = this.c;
-        ca9Var.c.j0(rect);
-        ca9Var.c.h(canvas, null);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 0:
+                if (getPaddingLeft() > 0) {
+                    canvas.drawCircle((getPaddingLeft() - bm.M(2.5f)) / 2.0f, bm.M(10.0f), bm.M(2.5f), getPaint());
+                }
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 1:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(bm.M(26.0f)), TLObject.FLAG_30));
+                break;
+            case 2:
+            default:
+                super.onMeasure(i, i2);
+                break;
+            case 3:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(a.getCurrentActionBarHeight(), TLObject.FLAG_30));
+                break;
+        }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.c.c.setAlpha(i / 255.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.c.c.p1 = colorFilter;
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        switch (this.a) {
+            case 2:
+                super.setText(oy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+            case 3:
+            default:
+                super.setText(charSequence, bufferType);
+                break;
+            case 4:
+                super.setText(oy3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), bufferType);
+                break;
+        }
     }
 }

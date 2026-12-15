@@ -1,65 +1,186 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPPendingCall;
+import android.accounts.Account;
+import android.content.ContentResolver;
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.provider.ContactsContract;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class rx2 implements nu7 {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rx2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+    public final /* synthetic */ by2 b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ rx2(Object obj, byte b) {
+    public /* synthetic */ rx2(by2 by2Var, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = by2Var;
+        this.c = arrayList;
     }
 
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object[] objArr) {
-        ya yaVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x01a3, code lost:
+    
+        if (r12 != null) goto L83;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x01a5, code lost:
+    
+        r12.close();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
+    
+        zf4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
+    
+        return;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:92:0x018e, code lost:
+    
+        if (r12 != null) goto L83;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x01c3  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Cursor cursor;
+        long j;
+        int i = 0;
+        switch (this.a) {
             case 0:
-                k40 k40Var = (k40) obj;
-                if (i == 25) {
-                    k40Var.o(false);
-                    break;
+                by2 by2Var = this.b;
+                ArrayList arrayList = this.c;
+                long currentTimeMillis = System.currentTimeMillis();
+                try {
+                    try {
+                        Account account = by2Var.a;
+                        if (!by2.w() || account == null) {
+                            return;
+                        }
+                        if (!(a.b.checkSelfPermission("android.permission.WRITE_CONTACTS") == 0)) {
+                            return;
+                        }
+                        SharedPreferences sharedPreferences = ij7.s1(by2Var.currentAccount).a4;
+                        boolean z = sharedPreferences.getBoolean("contacts_updated_v7", false);
+                        boolean z2 = !z;
+                        if (!z) {
+                            sharedPreferences.edit().putBoolean("contacts_updated_v7", true).commit();
+                        }
+                        ContentResolver contentResolver = a.b.getContentResolver();
+                        Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
+                        try {
+                            try {
+                                ro6 ro6Var = new ro6();
+                                if (query == null) {
+                                    j = currentTimeMillis;
+                                    cursor = query;
+                                    break;
+                                } else {
+                                    ro6 ro6Var2 = new ro6();
+                                    ArrayList arrayList2 = new ArrayList();
+                                    while (query.moveToNext()) {
+                                        long j2 = query.getLong(i);
+                                        j = currentTimeMillis;
+                                        try {
+                                            long j3 = query.getLong(1);
+                                            if (j3 != 0) {
+                                                if (account.name.equals(query.getString(2))) {
+                                                    if (!z || ro6Var2.h(j3) >= 0) {
+                                                        arrayList2.add(Long.valueOf(j2));
+                                                    } else {
+                                                        ro6Var2.k(j3, Long.valueOf(j2));
+                                                    }
+                                                }
+                                                ro6Var.k(j3, Long.valueOf(j2));
+                                            }
+                                            currentTimeMillis = j;
+                                            i = 0;
+                                        } catch (Exception e) {
+                                            e = e;
+                                            cursor = query;
+                                            try {
+                                                zf4.g(e, true);
+                                                break;
+                                            } catch (Throwable th) {
+                                                th = th;
+                                                if (cursor != null) {
+                                                    cursor.close();
+                                                }
+                                                throw th;
+                                            }
+                                        }
+                                    }
+                                    j = currentTimeMillis;
+                                    query.close();
+                                    try {
+                                        zf4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + ro6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + by2Var.currentAccount);
+                                        if (!arrayList2.isEmpty()) {
+                                            by2Var.k(contentResolver, account, arrayList2, ro6Var2, ro6Var);
+                                        }
+                                        ArrayList arrayList3 = null;
+                                        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                                            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
+                                            if (!z || ro6Var.h(tL_contact.user_id) < 0) {
+                                                if (arrayList3 == null) {
+                                                    arrayList3 = new ArrayList();
+                                                }
+                                                by2Var.b(arrayList3, by2Var.getMessagesController().X1(Long.valueOf(tL_contact.user_id)));
+                                                if (arrayList3.size() > 450) {
+                                                    contentResolver.applyBatch("com.android.contacts", arrayList3);
+                                                    arrayList3.clear();
+                                                }
+                                            }
+                                        }
+                                        if (arrayList3 != null && !arrayList3.isEmpty()) {
+                                            contentResolver.applyBatch("com.android.contacts", arrayList3);
+                                            arrayList3.clear();
+                                        }
+                                        cursor = null;
+                                        break;
+                                    } catch (Exception e2) {
+                                        e = e2;
+                                        cursor = null;
+                                        zf4.g(e, true);
+                                    }
+                                }
+                            } catch (Throwable th2) {
+                                th = th2;
+                                cursor = query;
+                                if (cursor != null) {
+                                }
+                                throw th;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            j = currentTimeMillis;
+                        }
+                    } catch (Exception e4) {
+                        e = e4;
+                        j = currentTimeMillis;
+                    }
+                } catch (Throwable th3) {
+                    th = th3;
+                    cursor = null;
                 }
                 break;
             case 1:
-                avb avbVar = (avb) obj;
-                if (i == 265) {
-                    avbVar.getTextView().invalidate();
-                    break;
+                by2 by2Var2 = this.b;
+                ArrayList arrayList4 = this.c;
+                int size = arrayList4.size();
+                while (i < size) {
+                    Object obj = arrayList4.get(i);
+                    i++;
+                    by2Var2.j(((TLRPC.User) obj).id);
                 }
-                break;
-            case 2:
-                ((ny0) obj).invalidate();
-                break;
-            case 3:
-                f89 f89Var = (f89) obj;
-                if (objArr.length > 1 && objArr[1] == f89Var.k2) {
-                    f89Var.y0();
-                    break;
-                }
-                break;
-            case 4:
-                msb msbVar = (msb) obj;
-                if (i == 259) {
-                    am.f3(new lab((Object) msbVar, (byte) 27));
-                    break;
-                }
-                break;
-            case 5:
-                ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
-                break;
+                return;
             default:
-                x2d x2dVar = (x2d) obj;
-                if (!x2dVar.r && (yaVar = x2dVar.a) != null) {
-                    yaVar.h3.O(true);
-                    break;
-                }
-                break;
+                this.b.i(this.c, false);
+                return;
         }
     }
 }

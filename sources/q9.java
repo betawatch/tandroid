@@ -1,71 +1,39 @@
 // default package
 
 import android.app.Activity;
-import android.app.Application;
-import android.os.Bundle;
-import android.util.Log;
+import android.os.Build;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class q9 implements Application.ActivityLifecycleCallbacks {
-    public Object a;
-    public Activity b;
-    public final int c;
-    public boolean d = false;
-    public boolean e = false;
-    public boolean f = false;
-
-    public q9(Activity activity) {
-        this.b = activity;
-        this.c = activity.hashCode();
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityDestroyed(Activity activity) {
-        if (this.b == activity) {
-            this.b = null;
-            this.e = true;
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityPaused(Activity activity) {
-        if (!this.e || this.f || this.d) {
-            return;
-        }
-        Object obj = this.a;
-        try {
-            Object obj2 = r9.c.get(activity);
-            if (obj2 == obj && activity.hashCode() == this.c) {
-                r9.g.postAtFrontOfQueue(new jzd(r9.b.get(activity), obj2, (byte) 2));
-                this.f = true;
-                this.a = null;
+public abstract class q9 extends td {
+    public static void w(Activity activity, String[] strArr, int i) {
+        HashSet hashSet = new HashSet();
+        for (int i2 = 0; i2 < strArr.length; i2++) {
+            if (TextUtils.isEmpty(strArr[i2])) {
+                ei6.j(o40.l(new StringBuilder("Permission request for permissions "), Arrays.toString(strArr), " must not contain null or empty values"));
+                return;
             }
-        } catch (Throwable th) {
-            Log.e("ActivityRecreator", "Exception while fetching field values", th);
+            if (Build.VERSION.SDK_INT < 33 && TextUtils.equals(strArr[i2], "android.permission.POST_NOTIFICATIONS")) {
+                hashSet.add(Integer.valueOf(i2));
+            }
         }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStarted(Activity activity) {
-        if (this.b == activity) {
-            this.d = true;
+        int size = hashSet.size();
+        String[] strArr2 = size > 0 ? new String[strArr.length - size] : strArr;
+        if (size > 0) {
+            if (size == strArr.length) {
+                return;
+            }
+            int i3 = 0;
+            for (int i4 = 0; i4 < strArr.length; i4++) {
+                if (!hashSet.contains(Integer.valueOf(i4))) {
+                    strArr2[i3] = strArr[i4];
+                    i3++;
+                }
+            }
         }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityResumed(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityStopped(Activity activity) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivityCreated(Activity activity, Bundle bundle) {
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public final void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        activity.requestPermissions(strArr, i);
     }
 }

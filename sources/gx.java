@@ -1,39 +1,153 @@
 // default package
 
-import android.text.style.URLSpan;
-import android.view.View;
-import java.util.HashSet;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class gx extends URLSpan {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hx b;
+public final class gx implements cw0 {
+    public final /* synthetic */ m a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ gx(hx hxVar, String str, byte b) {
-        super(str);
-        this.a = b;
-        this.b = hxVar;
+    public gx(m mVar) {
+        this.a = mVar;
     }
 
-    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
-    public final void onClick(View view) {
-        byte b = this.a;
-        hx hxVar = this.b;
-        switch (b) {
-            case 0:
-                o oVar = hxVar.c;
-                String url = getURL();
-                ic6 ic6Var = oVar.b;
-                xw xwVar = oVar.d;
-                HashSet hashSet = o.d1;
-                oVar.O(url, null, ic6Var == null ? null : new ru(oVar, xwVar, ic6Var));
-                break;
-            default:
-                hxVar.c.O(getURL(), null, null);
-                break;
+    @Override // cw0
+    public final ft0 A() {
+        return null;
+    }
+
+    @Override // cw0
+    public final void b() {
+        px pxVar = this.a.M.L;
+        if (pxVar != null) {
+            pxVar.a(true);
         }
+    }
+
+    @Override // cw0
+    public final String g(boolean z, boolean z2) {
+        return "UNSUPPORTED";
+    }
+
+    @Override // cw0
+    public final boolean h() {
+        return false;
+    }
+
+    @Override // cw0
+    public final void j() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        px pxVar = oVar.L;
+        if (pxVar == null) {
+            if (oVar.v0[0] == mVar) {
+                oVar.D();
+            }
+        } else {
+            if (pxVar.h) {
+                return;
+            }
+            pxVar.h = true;
+            pxVar.release();
+            pxVar.L.p();
+        }
+    }
+
+    @Override // cw0
+    public final void o(int i, boolean z) {
+        this.a.g(i, z);
+    }
+
+    @Override // cw0
+    public final void z() {
+        m mVar = this.a;
+        o oVar = mVar.M;
+        if (oVar.v0[0] == mVar) {
+            oVar.D();
+        }
+    }
+
+    @Override // cw0
+    public final void a() {
+    }
+
+    @Override // cw0
+    public final void c() {
+    }
+
+    @Override // cw0
+    public final void d(TLRPC.Document document) {
+    }
+
+    @Override // cw0
+    public final void e(String str) {
+    }
+
+    @Override // cw0
+    public final void f(ArrayList arrayList) {
+    }
+
+    @Override // cw0
+    public final void i(boolean z) {
+    }
+
+    @Override // cw0
+    public final void k(boolean z) {
+    }
+
+    @Override // cw0
+    public final void m(int i) {
+    }
+
+    @Override // cw0
+    public final void p(boolean z) {
+    }
+
+    @Override // cw0
+    public final void r(int i) {
+    }
+
+    @Override // cw0
+    public final void s() {
+    }
+
+    @Override // cw0
+    public final void t(boolean z) {
+    }
+
+    @Override // cw0
+    public final void w(boolean z) {
+    }
+
+    @Override // cw0
+    public final void x(int i) {
+    }
+
+    @Override // cw0
+    public final void y(boolean z) {
+    }
+
+    @Override // cw0
+    public final void n(TLRPC.InputInvoice inputInvoice, String str, TLObject tLObject) {
+    }
+
+    @Override // cw0
+    public final void u(int i, int i2, boolean z) {
+    }
+
+    @Override // cw0
+    public final void v(TLRPC.User user, String str, ArrayList arrayList) {
+    }
+
+    @Override // cw0
+    public final void l(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4, String str2) {
+    }
+
+    @Override // cw0
+    public final void q(boolean z, boolean z2, String str, long j, int i, int i2, boolean z3, boolean z4) {
     }
 }

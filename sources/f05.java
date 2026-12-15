@@ -1,41 +1,31 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class f05 extends View {
-    public final Paint a;
-    public final RectF b;
-    public TL_stars.starGiftAttributeBackdrop c;
+public final /* synthetic */ class f05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ h05 b;
 
-    public f05(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new RectF();
+    public /* synthetic */ f05(h05 h05Var, byte b) {
+        this.a = b;
+        this.b = h05Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.c == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        h05 h05Var = this.b;
+        switch (b) {
+            case 0:
+                h05Var.E();
+                break;
+            default:
+                String str = "https://t.me/giftcode/" + h05Var.h;
+                nm3 nm3Var = new nm3(go4.j(3, "onlySelect", "dialogsType", true));
+                nm3Var.E2 = new s64(h05Var, str, (byte) 5);
+                h05Var.e.presentFragment(nm3Var);
+                ((i05) h05Var).r.dismiss();
+                break;
         }
-        Paint paint = this.a;
-        if (paint.getShader() == null && getWidth() > 0) {
-            TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.c;
-            paint.setShader(new RadialGradient(getWidth() / 2.0f, getHeight() / 2.0f, 0.7f * getWidth(), new int[]{stargiftattributebackdrop.center_color | (-16777216), stargiftattributebackdrop.edge_color | (-16777216)}, (float[]) null, Shader.TileMode.CLAMP));
-        }
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.b;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, am.M(6.0f), am.M(6.0f), paint);
     }
 }

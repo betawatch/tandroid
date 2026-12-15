@@ -1,34 +1,28 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bd1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ed1 b;
+public final class bd1 extends io {
+    public final /* synthetic */ byte e0;
+    public final /* synthetic */ cd1 f0;
 
-    public /* synthetic */ bd1(ed1 ed1Var, byte b) {
-        this.a = b;
-        this.b = ed1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ bd1(cd1 cd1Var, byte b) {
+        super(true, false, false);
+        this.e0 = b;
+        this.f0 = cd1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ed1 ed1Var = this.b;
+    @Override // android.graphics.drawable.Drawable
+    public final void invalidateSelf() {
+        byte b = this.e0;
+        cd1 cd1Var = this.f0;
         switch (b) {
             case 0:
-                if (ed1Var.o1) {
-                    ed1Var.o1 = false;
-                    ed1Var.invalidate();
-                    break;
-                }
+                cd1Var.invalidateSelf();
                 break;
             default:
-                Drawable[] drawableArr = PhotoViewer.f9;
-                ed1Var.setVisibility(8);
+                cd1Var.invalidateSelf();
                 break;
         }
     }

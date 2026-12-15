@@ -3,344 +3,183 @@
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.animation.LinearInterpolator;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import android.view.ViewParent;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
-import j$.util.Objects;
+import org.telegram.messenger.a;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class evc extends FrameLayout {
-    public final xm7 E;
-    public int F;
-    public int G;
-    public short H;
-    public int I;
-    public float J;
-    public boolean K;
-    private final Path L;
-    public int M;
-    public int N;
-    public ValueAnimator O;
-    public ValueAnimator P;
-    public AnimatorSet Q;
-    public final AnimatorSet R;
-    public boolean S;
-    public volatile boolean T;
-    public final rrc U;
-    public final boolean V;
-    public int W;
-    public final Drawable a;
-    public final Drawable b;
-    public final xm7 c;
-    public final xm7 d;
-    public final Drawable e;
-    public final Drawable f;
-    public final xm7 h;
-    public final xm7 n;
-    public final Drawable r;
-    public final Drawable s;
-    public final xm7 w;
-    public final xm7 x;
-    public final xm7 y;
+    public static final /* synthetic */ int h = 0;
+    public final float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public final /* synthetic */ fvc f;
 
-    public evc(Activity activity, boolean z, rrc rrcVar) {
-        super(activity);
-        this.F = 0;
-        this.G = 0;
-        this.H = (short) 0;
-        this.I = 0;
-        this.J = 0.0f;
-        this.K = false;
-        this.L = new Path();
-        this.M = 0;
-        this.N = 0;
-        this.S = false;
-        this.T = false;
-        this.U = rrcVar;
-        this.V = ae6.e(512);
-        Drawable dvcVar = z ? new dvc() : new xm7(true, -4958504, -8304404, -14637865, -12612630);
-        this.a = dvcVar;
-        Drawable dvcVar2 = z ? new dvc() : new xm7(true, -12224791, -12879119, -16207709, -15226140);
-        this.b = dvcVar2;
-        xm7 xm7Var = new xm7(true, -16275028, -16270749, -5649306, -10833593);
-        this.c = xm7Var;
-        xm7 xm7Var2 = new xm7(true, -1545896, -1613425, -2387892, -2198984);
-        this.d = xm7Var2;
-        Drawable dvcVar3 = z ? new dvc() : new xm7(true, -5818672, -9819171, -15755831, -14124319);
-        this.e = dvcVar3;
-        Drawable dvcVar4 = z ? new dvc() : new xm7(true, -13803306, -13866273, -16738923, -16608823);
-        this.f = dvcVar4;
-        xm7 xm7Var3 = new xm7(true, -16741490, -16673972, -7357129, -13525721);
-        this.h = xm7Var3;
-        xm7 xm7Var4 = new xm7(true, -1949911, -1691537, -3705322, -2663914);
-        this.n = xm7Var4;
-        Drawable dvcVar5 = z ? new dvc() : new xm7(true, -2726657, -7186179, -13778695, -11034113);
-        this.r = dvcVar5;
-        Drawable dvcVar6 = z ? new dvc() : new xm7(true, -11170817, -10507265, -16458548, -14105857);
-        this.s = dvcVar6;
-        xm7 xm7Var5 = new xm7(true, -16723243, -16129415, -3674272, -9578153);
-        this.w = xm7Var5;
-        xm7 xm7Var6 = new xm7(true, -34714, -32091, -85931, -29103);
-        this.x = xm7Var6;
-        xm7 xm7Var7 = new xm7(true, -16723243, -16129415, -3674272, -9578153);
-        this.y = xm7Var7;
-        xm7 xm7Var8 = new xm7(true, -16741490, -16673972, -7357129, -13525721);
-        this.E = xm7Var8;
-        dvcVar3.setBounds(0, 0, 80, 80);
-        dvcVar4.setBounds(0, 0, 80, 80);
-        xm7Var3.setBounds(0, 0, 80, 80);
-        xm7Var4.setBounds(0, 0, 80, 80);
-        dvcVar5.setBounds(0, 0, 80, 80);
-        dvcVar6.setBounds(0, 0, 80, 80);
-        xm7Var5.setBounds(0, 0, 80, 80);
-        xm7Var6.setBounds(0, 0, 80, 80);
-        byte b = 4;
-        Drawable[] drawableArr = {dvcVar, dvcVar2, xm7Var, xm7Var2, dvcVar3, dvcVar4, xm7Var3, xm7Var4, dvcVar5, dvcVar6, xm7Var5, xm7Var6, xm7Var7, xm7Var8};
-        for (int i = 0; i < 14; i++) {
-            Drawable drawable = drawableArr[i];
-            if (drawable instanceof xm7) {
-                ((xm7) drawable).T = true;
-            }
-        }
-        setWillNotDraw(false);
-        setLayerType(2, null);
-        AnimatorSet animatorSet = new AnimatorSet();
-        this.R = animatorSet;
-        ValueAnimator ofInt = ValueAnimator.ofInt(0, 360);
-        ofInt.addUpdateListener(new jdb(this, rrcVar, b));
-        ofInt.setRepeatCount(-1);
-        ofInt.setRepeatMode(1);
-        animatorSet.setInterpolator(new LinearInterpolator());
-        animatorSet.playTogether(ofInt);
-        animatorSet.setDuration(12000L);
-        if (this.V) {
-            animatorSet.start();
-        }
-        if (this.W != 1) {
-            this.W = 1;
-            this.G = ru7.d4;
-            ValueAnimator ofInt2 = ValueAnimator.ofInt(ru7.d4, 0, ru7.d4);
-            this.O = ofInt2;
-            ofInt2.addUpdateListener(new cvc(this, (byte) 3));
-            this.O.setRepeatCount(-1);
-            this.O.setRepeatMode(1);
-            this.O.setInterpolator(new LinearInterpolator());
-            this.O.setDuration(12000L);
-            if (this.V) {
-                this.O.start();
-            }
-        }
-    }
-
-    public final void a() {
-        if (this.S) {
-            this.S = false;
-            AnimatorSet animatorSet = this.R;
-            if (animatorSet.isPaused()) {
-                animatorSet.resume();
-            }
-            AnimatorSet animatorSet2 = this.Q;
-            if (animatorSet2 == null || !animatorSet2.isPaused()) {
-                return;
-            }
-            this.Q.resume();
-        }
-    }
-
-    public final void b(int i, int i2, boolean z) {
-        int i3 = this.W;
-        if (i3 == 2 || i3 == 3) {
-            return;
-        }
-        this.W = 2;
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllUpdateListeners();
-            this.O.cancel();
-            this.O = null;
-        }
-        this.M = i;
-        this.N = i2;
-        Point point = am.q;
-        int i4 = point.x - i;
-        int i5 = i4 * i4;
-        int i6 = ((point.y + am.m) + am.n) - i2;
-        int i7 = i6 * i6;
-        int i8 = i * i;
-        int i9 = i2 * i2;
-        double max = Math.max(Math.max(Math.max(Math.sqrt(i5 + i7), Math.sqrt(i7 + i8)), Math.sqrt(i8 + i9)), Math.sqrt(i5 + i9));
-        this.K = true;
-        this.U.e = true;
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, (float) max);
-        ofFloat.addUpdateListener(new cvc(this, (byte) 1));
-        ofFloat.addListener(new ocb(this, (byte) 29));
-        ofFloat.setDuration(z ? 400L : 0L);
-        ofFloat.start();
-    }
-
-    public final void c() {
-        if (this.Q != null) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllUpdateListeners();
-            this.O.cancel();
-            this.O = null;
-        }
-        this.H = (short) 255;
-        this.Q = new AnimatorSet();
-        ValueAnimator ofInt = ValueAnimator.ofInt(0, ru7.d4, ru7.d4, ru7.d4, 0);
-        ofInt.addUpdateListener(new cvc(this, (byte) 4));
-        ofInt.setRepeatCount(-1);
-        ofInt.setRepeatMode(1);
-        ValueAnimator ofInt2 = ValueAnimator.ofInt(0, 0, ru7.d4, 0, 0);
-        ofInt2.addUpdateListener(new cvc(this, (byte) 5));
-        ofInt2.setRepeatCount(-1);
-        ofInt2.setRepeatMode(1);
-        this.Q.playTogether(ofInt2, ofInt);
-        this.Q.setInterpolator(new LinearInterpolator());
-        this.Q.setDuration(24000L);
-        if (this.V) {
-            this.Q.start();
-        } else {
-            this.G = 0;
-            this.F = 0;
-        }
-        invalidate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public evc(fvc fvcVar, Context context) {
+        super(context);
+        this.f = fvcVar;
+        this.a = ViewConfiguration.get(context).getScaledTouchSlop();
+        setOutlineProvider(new sj((byte) 22));
+        setClipToOutline(true);
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        AnimatorSet animatorSet = this.R;
-        if (animatorSet != null) {
-            animatorSet.cancel();
+    public final void dispatchDraw(Canvas canvas) {
+        fvc fvcVar = this.f;
+        iwc iwcVar = fvcVar.r;
+        iwc iwcVar2 = fvcVar.s;
+        iwcVar.setPivotX(iwcVar2.getMeasuredWidth());
+        iwcVar.setPivotY(iwcVar2.getMeasuredHeight());
+        iwcVar.setTranslationX((1.0f / getScaleX()) * (-bm.M(4.0f)) * fvcVar.w);
+        iwcVar.setTranslationY((1.0f / getScaleY()) * (-bm.M(4.0f)) * fvcVar.w);
+        iwcVar.setRoundCorners((1.0f / getScaleY()) * bm.M(8.0f) * fvcVar.w);
+        iwcVar.setScaleX(((1.0f - fvcVar.w) * 0.6f) + 0.4f);
+        iwcVar.setScaleY(((1.0f - fvcVar.w) * 0.6f) + 0.4f);
+        iwcVar.setAlpha(Math.min(1.0f, 1.0f - fvcVar.w));
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.b = bm.M(16.0f);
+        this.c = bm.M(16.0f);
+        this.d = bm.M(60.0f);
+        this.e = bm.M(16.0f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:11:0x0029, code lost:
+    
+        if (r4 != 3) goto L61;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        fvc fvcVar = this.f;
+        if (fvc.T || fvc.U == null) {
+            return false;
         }
-        AnimatorSet animatorSet2 = this.Q;
+        bm.r(fvcVar.O);
+        float rawX = motionEvent.getRawX();
+        float rawY = motionEvent.getRawY();
+        ViewParent parent = getParent();
+        int action = motionEvent.getAction();
+        if (action != 0) {
+            if (action != 1) {
+                if (action == 2) {
+                    fvc fvcVar2 = this.f;
+                    float f = rawX - fvcVar2.J;
+                    float f2 = rawY - fvcVar2.K;
+                    if (!fvcVar2.L) {
+                        float f3 = (f2 * f2) + (f * f);
+                        float f4 = this.a;
+                        if (f3 > f4 * f4) {
+                            if (parent != null) {
+                                parent.requestDisallowInterceptTouchEvent(true);
+                            }
+                            fvcVar2 = this.f;
+                            fvcVar2.L = true;
+                            fvcVar2.J = rawX;
+                            fvcVar2.K = rawY;
+                            f = 0.0f;
+                            f2 = 0.0f;
+                        }
+                    }
+                    if (fvcVar2.L) {
+                        WindowManager.LayoutParams layoutParams = fvcVar2.d;
+                        layoutParams.x = (int) (layoutParams.x + f);
+                        layoutParams.y = (int) (layoutParams.y + f2);
+                        fvcVar2.J = rawX;
+                        fvcVar2.K = rawY;
+                        bm.Q3(fvcVar2.c, fvcVar2.a, layoutParams);
+                        return true;
+                    }
+                }
+            }
+            AnimatorSet animatorSet = this.f.P;
+            if (animatorSet != null) {
+                animatorSet.cancel();
+            }
+            if (motionEvent.getAction() == 1 && !this.f.L && System.currentTimeMillis() - this.f.M < 150) {
+                Context context = getContext();
+                if (context instanceof LaunchActivity) {
+                    if (a.x) {
+                        Intent intent = new Intent(context, (Class<?>) LaunchActivity.class);
+                        intent.setAction("voip");
+                        context.startActivity(intent);
+                    } else {
+                        ouc.n((Activity) context, this.f.N);
+                    }
+                }
+                this.f.L = false;
+                return false;
+            }
+            if (parent != null) {
+                parent.requestDisallowInterceptTouchEvent(false);
+                Point point = bm.q;
+                int i = point.x;
+                int i2 = point.y + fvc.W;
+                float f5 = this.d;
+                float f6 = this.e;
+                fvc fvcVar3 = this.f;
+                float left = fvcVar3.b.getLeft() + fvcVar3.d.x;
+                float measuredWidth = this.f.b.getMeasuredWidth() + left;
+                fvc fvcVar4 = this.f;
+                float top = fvcVar4.b.getTop() + fvcVar4.d.y;
+                float measuredHeight = this.f.b.getMeasuredHeight() + top;
+                this.f.P = new AnimatorSet();
+                float f7 = this.b;
+                if (left < f7) {
+                    fvc fvcVar5 = this.f;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(fvcVar5.d.x, f7 - fvcVar5.b.getLeft());
+                    ofFloat.addUpdateListener(this.f.Q);
+                    this.f.P.playTogether(ofFloat);
+                } else if (measuredWidth > i - this.c) {
+                    fvc fvcVar6 = this.f;
+                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(fvcVar6.d.x, (i - fvcVar6.b.getRight()) - this.c);
+                    ofFloat2.addUpdateListener(this.f.Q);
+                    this.f.P.playTogether(ofFloat2);
+                }
+                if (top < f5) {
+                    fvc fvcVar7 = this.f;
+                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(fvcVar7.d.y, f5 - fvcVar7.b.getTop());
+                    ofFloat3.addUpdateListener(this.f.R);
+                    this.f.P.playTogether(ofFloat3);
+                } else if (measuredHeight > i2 - f6) {
+                    fvc fvcVar8 = this.f;
+                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(fvcVar8.d.y, (i2 - fvcVar8.b.getMeasuredHeight()) - f6);
+                    ofFloat4.addUpdateListener(this.f.R);
+                    this.f.P.playTogether(ofFloat4);
+                }
+                this.f.P.setDuration(150L).setInterpolator(f73.f);
+                this.f.P.start();
+            }
+            this.f.L = false;
+            fvc.U.getClass();
+            return true;
+        }
+        fvc fvcVar9 = this.f;
+        fvcVar9.J = rawX;
+        fvcVar9.K = rawY;
+        fvcVar9.M = System.currentTimeMillis();
+        AnimatorSet animatorSet2 = this.f.P;
         if (animatorSet2 != null) {
             animatorSet2.cancel();
         }
-        ValueAnimator valueAnimator = this.O;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.T) {
-            return;
-        }
-        float width = getWidth() / 2.0f;
-        float height = getHeight() / 2.0f;
-        canvas.save();
-        float sqrt = ((float) Math.sqrt((height * width) + (width * width))) / Math.min(height, width);
-        canvas.scale(sqrt, sqrt, width, height);
-        canvas.rotate(this.U.h, width, height);
-        Canvas canvas2 = (Canvas) this.U.a.b;
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        canvas2.drawColor(0, mode);
-        ((Canvas) this.U.b.b).drawColor(0, mode);
-        short s = this.H;
-        if (s != 0 && this.I != 255) {
-            xm7 xm7Var = this.c;
-            xm7Var.x = s;
-            this.w.x = s;
-            this.h.x = s;
-            xm7Var.draw(canvas);
-            this.w.draw((Canvas) this.U.a.b);
-            this.h.draw((Canvas) this.U.b.b);
-        }
-        int i = this.G;
-        if (i != 0 && this.I != 255) {
-            this.b.setAlpha(i);
-            this.f.setAlpha(this.G);
-            this.s.setAlpha(this.G);
-            this.b.draw(canvas);
-            this.f.draw((Canvas) this.U.b.b);
-            this.s.draw((Canvas) this.U.a.b);
-        }
-        int i2 = this.F;
-        if (i2 != 0 && this.I != 255) {
-            this.a.setAlpha(i2);
-            this.e.setAlpha(this.F);
-            this.r.setAlpha(this.F);
-            this.a.draw(canvas);
-            this.e.draw((Canvas) this.U.b.b);
-            this.r.draw((Canvas) this.U.a.b);
-        }
-        int i3 = this.I;
-        if (i3 != 0) {
-            xm7 xm7Var2 = this.d;
-            xm7Var2.x = i3;
-            this.n.x = i3;
-            this.x.x = i3;
-            xm7Var2.draw(canvas);
-            this.n.draw((Canvas) this.U.b.b);
-            this.x.draw((Canvas) this.U.a.b);
-        }
-        canvas.restore();
-        if (this.K) {
-            this.L.rewind();
-            Path path = this.L;
-            float f = this.M;
-            float f2 = this.N;
-            float f3 = this.J;
-            Path.Direction direction = Path.Direction.CW;
-            path.addCircle(f, f2, f3, direction);
-            canvas.clipPath(this.L);
-            Objects.requireNonNull(this.U);
-            Objects.requireNonNull(this.U);
-            canvas.scale(1.12f, 1.12f, width, height);
-            xm7 xm7Var3 = this.c;
-            xm7Var3.x = ru7.d4;
-            xm7Var3.draw(canvas);
-            this.L.rewind();
-            this.L.addCircle(this.M / 4.0f, this.N / 4.0f, this.J / 4.0f, direction);
-            ((Canvas) this.U.c.b).drawColor(0, mode);
-            ((Canvas) this.U.c.b).save();
-            ((Canvas) this.U.c.b).clipPath(this.L);
-            xm7 xm7Var4 = this.y;
-            xm7Var4.x = ru7.d4;
-            xm7Var4.draw((Canvas) this.U.c.b);
-            ((Canvas) this.U.c.b).restore();
-            ((Canvas) this.U.d.b).drawColor(0, mode);
-            ((Canvas) this.U.d.b).save();
-            ((Canvas) this.U.d.b).clipPath(this.L);
-            xm7 xm7Var5 = this.E;
-            xm7Var5.x = ru7.d4;
-            xm7Var5.draw((Canvas) this.U.d.b);
-            ((Canvas) this.U.d.b).restore();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.c.setBounds(0, 0, getWidth(), getHeight());
-        this.d.setBounds(0, 0, getWidth(), getHeight());
-        this.b.setBounds(0, 0, getWidth(), getHeight());
-        this.a.setBounds(0, 0, getWidth(), getHeight());
-        this.y.setBounds(0, 0, getWidth() / 4, getHeight() / 4);
-        this.E.setBounds(0, 0, getWidth() / 4, getHeight() / 4);
-        int width = getWidth();
-        int height = getHeight();
-        rrc rrcVar = this.U;
-        rrcVar.f = width;
-        rrcVar.g = height;
-        int i5 = width / 4;
-        int i6 = height / 4;
-        rrcVar.c = new dq(i5, i6);
-        dq dqVar = new dq(i5, i6);
-        rrcVar.d = dqVar;
-        ((Paint) dqVar.a).setAlpha(ru7.J2);
+        return true;
     }
 }

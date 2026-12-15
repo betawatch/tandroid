@@ -1,189 +1,102 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
+import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
-import org.telegram.messenger.a;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.view.MotionEvent;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class wo2 extends ReplacementSpan {
-    public int E;
-    public int F;
-    public final byte G;
-    public float H;
-    public float I;
-    public float J;
-    public boolean K;
-    public Paint.FontMetricsInt L;
-    public boolean a;
-    public int b;
-    public Drawable c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public int h;
-    public int n;
-    public float r;
-    public float s;
-    public float w;
-    public float x;
-    public int y;
+public final class wo2 extends View {
+    public final Paint a;
+    public final Paint b;
+    public float c;
+    public final /* synthetic */ fp2 d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wo2(int i, Drawable drawable) {
-        this.a = true;
-        this.d = true;
-        this.e = true;
-        this.f = false;
-        this.n = 0;
-        this.x = 1.0f;
-        this.H = 1.0f;
-        this.I = 1.0f;
-        this.J = 1.0f;
-        this.c = drawable;
-        if (drawable != null) {
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        }
-        this.G = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wo2(fp2 fp2Var, Context context) {
+        super(context);
+        this.d = fp2Var;
+        this.a = new Paint(1);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setColor(-1);
+        paint.setStyle(Paint.Style.FILL_AND_STROKE);
+        paint.setStrokeWidth(bm.M(3.0f));
     }
 
-    public final void a(int i) {
-        this.h = i;
-        this.e = i < 0;
+    public final void a() {
+        this.a.setShader(new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, new int[]{0, this.d.l1}, (float[]) null, Shader.TileMode.CLAMP));
     }
 
-    public final void b(Paint.FontMetricsInt fontMetricsInt) {
-        this.K = true;
-        this.L = fontMetricsInt;
-        if (fontMetricsInt != null) {
-            c(Math.abs(this.L.ascent) + Math.abs(fontMetricsInt.descent));
-            if (this.E == 0) {
-                c(am.M(20.0f));
-            }
-        }
+    public final void b(float f) {
+        float M = bm.M(6.0f);
+        float a = c4f.a(((f - M) + (bm.M(13.0f) - (this.b.getStrokeWidth() / 2.0f))) / (getWidth() - (M * 2.0f)), 0.0f, 1.0f);
+        this.c = a;
+        fp2 fp2Var = this.d;
+        fp2Var.z0(hp2.o(fp2Var.l1, (int) (a * 255.0f)), 1);
+        invalidate();
     }
 
-    public final void c(int i) {
-        this.E = i;
-        this.c.setBounds(0, 0, i, i);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Path path;
+        Path path2;
+        Path path3;
+        super.onDraw(canvas);
+        float height = getHeight() / 2.0f;
+        float M = bm.M(6.0f);
+        RectF rectF = bm.P;
+        float f = height - M;
+        float f2 = height + M;
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.save();
+        fp2 fp2Var = this.d;
+        path = fp2Var.k1;
+        path.rewind();
+        path2 = fp2Var.k1;
+        path2.addRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), Path.Direction.CW);
+        path3 = fp2Var.k1;
+        canvas.clipPath(path3);
+        o38.G1(canvas, rectF, bm.M(6.0f));
+        canvas.restore();
+        rectF.set(M, f, getWidth() - M, f2);
+        canvas.drawRoundRect(rectF, bm.M(16.0f), bm.M(16.0f), this.a);
+        float M2 = bm.M(13.0f);
+        Paint paint = this.b;
+        float strokeWidth = M2 - (paint.getStrokeWidth() / 2.0f);
+        float max = Math.max(M + strokeWidth, (((getWidth() - (2.0f * M)) * this.c) + M) - strokeWidth);
+        canvas.drawCircle(max, height, M2, paint);
+        o38.H1(max, height, strokeWidth, hp2.o(fp2Var.l1, (int) (this.c * 255.0f)), canvas);
     }
 
-    public final void d(float f) {
-        this.r = 0.0f;
-        this.s = f;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        a();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0035  */
-    @Override // android.text.style.ReplacementSpan
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        boolean z;
-        if (this.a) {
-            if (this.d) {
-                int i6 = this.y;
-                if (i6 == 0) {
-                    if (this.f && (paint instanceof TextPaint)) {
-                        i6 = ((TextPaint) paint).linkColor;
-                    } else if (this.e) {
-                        i6 = paint.getColor();
-                        z = true;
-                        if (this.b != i6) {
-                            this.b = i6;
-                            this.c.setColorFilter(new PorterDuffColorFilter(this.b, PorterDuff.Mode.SRC_IN));
-                        }
-                    } else {
-                        i6 = jwb.x0(null, this.h, false);
-                    }
-                }
-                z = false;
-                if (this.b != i6) {
-                }
-            } else {
-                z = false;
-            }
-            canvas.save();
-            Drawable drawable = this.c;
-            int i7 = i5 - (drawable != null ? drawable.getBounds().bottom : i5);
-            byte b = this.G;
-            if (b != 1) {
-                if (b == 2) {
-                    int g = zr8.g(i5, i3, 2, i3);
-                    Drawable drawable2 = this.c;
-                    i7 = g - (drawable2 != null ? drawable2.getBounds().height() / 2 : 0);
-                } else if (b == 0) {
-                    int i8 = i5 - i3;
-                    int i9 = this.E;
-                    if (i9 == 0) {
-                        i9 = this.c.getIntrinsicHeight();
-                    }
-                    i7 = zr8.g(i8, i9, 2, i3) + am.M(this.n);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked != 0) {
+            if (actionMasked == 1) {
+                b(motionEvent.getX());
+                getParent().requestDisallowInterceptTouchEvent(false);
+            } else if (actionMasked != 2) {
+                if (actionMasked == 3) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
                 }
             }
-            canvas.translate(f + this.r, i7 + this.s);
-            if (this.c != null) {
-                float f2 = this.I;
-                if (f2 != 1.0f || this.J != 1.0f) {
-                    canvas.scale(f2, this.J, 0.0f, r5.getBounds().centerY());
-                }
-                float f3 = this.w;
-                if (f3 != 1.0f) {
-                    canvas.rotate(f3, this.c.getBounds().centerX(), this.c.getBounds().centerY());
-                }
-                Drawable drawable3 = this.c;
-                if (z) {
-                    drawable3.setAlpha((int) ((paint.getAlpha() / Color.alpha(this.b)) * this.x * 255.0f));
-                } else {
-                    drawable3.setAlpha((int) (paint.getAlpha() * this.x));
-                }
-                this.c.draw(canvas);
-            }
-            canvas.restore();
+            return true;
         }
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        if (this.K && this.L != null) {
-            if (fontMetricsInt == null) {
-                fontMetricsInt = new Paint.FontMetricsInt();
-            }
-            Paint.FontMetricsInt fontMetricsInt2 = this.L;
-            fontMetricsInt.ascent = fontMetricsInt2.ascent;
-            fontMetricsInt.descent = fontMetricsInt2.descent;
-            fontMetricsInt.top = fontMetricsInt2.top;
-            fontMetricsInt.bottom = fontMetricsInt2.bottom;
-            return (int) (Math.abs(this.H) * Math.abs(this.I) * this.E);
-        }
-        int i3 = this.F;
-        float f = this.I;
-        if (i3 != 0) {
-            return (int) (Math.abs(f) * this.F);
-        }
-        float abs = Math.abs(this.H) * Math.abs(f);
-        int i4 = this.E;
-        if (i4 == 0) {
-            i4 = this.c.getIntrinsicWidth();
-        }
-        return (int) (abs * i4);
-    }
-
-    public wo2(Drawable drawable) {
-        this(0, drawable);
-    }
-
-    public wo2(int i, int i2) {
-        this(i2, a.b.getDrawable(i).mutate());
-    }
-
-    public wo2(int i) {
-        this(i, 0);
+        getParent().requestDisallowInterceptTouchEvent(true);
+        b(motionEvent.getX());
+        return true;
     }
 }

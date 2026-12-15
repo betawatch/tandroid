@@ -3,7 +3,7 @@
 import android.util.Property;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class xy1 extends Property {
     public final /* synthetic */ byte a;
@@ -20,13 +20,13 @@ public final class xy1 extends Property {
             case 0:
                 return Integer.valueOf(Math.round(((View) obj).getTranslationY()));
             case 1:
-                return Float.valueOf(((td2) obj).Jd);
+                return Float.valueOf(((yd2) obj).Ud);
             case 2:
-                return Float.valueOf(((al8) obj).a);
+                return Float.valueOf(((am8) obj).a);
             case 3:
-                return Float.valueOf(((ec9) obj).w);
+                return Float.valueOf(((gd9) obj).w);
             default:
-                return Float.valueOf(((dzb) obj).h);
+                return Float.valueOf(((v0c) obj).h);
         }
     }
 
@@ -37,18 +37,18 @@ public final class xy1 extends Property {
                 ((View) obj).setTranslationY(((Integer) obj2).intValue());
                 break;
             case 1:
-                ((td2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
+                ((yd2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 break;
             case 2:
-                ((al8) obj).b(((Float) obj2).floatValue());
+                ((am8) obj).b(((Float) obj2).floatValue());
                 break;
             case 3:
-                ((ec9) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((gd9) obj).setTransitionProgress(((Float) obj2).floatValue());
                 break;
             default:
-                dzb dzbVar = (dzb) obj;
-                dzbVar.h = ((Float) obj2).floatValue();
-                dzbVar.invalidate();
+                v0c v0cVar = (v0c) obj;
+                v0cVar.h = ((Float) obj2).floatValue();
+                v0cVar.invalidate();
                 break;
         }
     }

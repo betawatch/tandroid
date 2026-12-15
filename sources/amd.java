@@ -1,33 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class amd extends ir2 {
-    public final /* synthetic */ byte f;
-    public final /* synthetic */ kr2 h;
+public final class amd extends kmd {
+    public final transient kmd r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ amd(kr2 kr2Var, byte b) {
-        super(kr2Var, (char) 0);
-        this.f = b;
-        this.h = kr2Var;
+    public amd(kmd kmdVar) {
+        super((byte) 3);
+        this.r = kmdVar;
     }
 
-    @Override // ir2
-    public final Object b(int i) {
-        byte b = this.f;
-        kr2 kr2Var = this.h;
-        switch (b) {
-            case 0:
-                Object[] objArr = kr2Var.d;
-                objArr.getClass();
-                return objArr[i];
-            case 1:
-                return new and(kr2Var, i);
-            default:
-                Object[] objArr2 = kr2Var.e;
-                objArr2.getClass();
-                return objArr2[i];
+    @Override // kmd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        kmd kmdVar = this.r;
+        xjf.a(i, kmdVar.size());
+        return kmdVar.get((kmdVar.size() - 1) - i);
+    }
+
+    @Override // kmd, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
+        return -1;
+    }
+
+    @Override // kmd, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
+        }
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // kmd
+    public final kmd y() {
+        return this.r;
+    }
+
+    @Override // kmd, java.util.List
+    /* renamed from: z */
+    public final kmd subList(int i, int i2) {
+        kmd kmdVar = this.r;
+        xjf.b(i, i2, kmdVar.size());
+        return kmdVar.subList(kmdVar.size() - i2, kmdVar.size() - i).y();
     }
 }

@@ -1,49 +1,123 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Handler;
+import android.os.HandlerThread;
+import java.util.ArrayDeque;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class sy implements n49 {
-    public final byte a;
+public final class sy extends MediaCodec.Callback {
+    public final HandlerThread b;
+    public Handler c;
+    public MediaFormat h;
+    public MediaFormat i;
+    public MediaCodec.CodecException j;
+    public MediaCodec.CryptoException k;
+    public long l;
+    public boolean m;
+    public IllegalStateException n;
+    public t64 o;
+    public final Object a = new Object();
+    public final qo d = new qo((byte) 1);
+    public final qo e = new qo((byte) 1);
+    public final ArrayDeque f = new ArrayDeque();
+    public final ArrayDeque g = new ArrayDeque();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sy(int i) {
-        this.a = i;
+    public sy(HandlerThread handlerThread) {
+        this.b = handlerThread;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return n49.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a() {
+        ArrayDeque arrayDeque = this.g;
+        if (!arrayDeque.isEmpty()) {
+            this.i = (MediaFormat) arrayDeque.getLast();
         }
-        if (!(obj instanceof n49)) {
-            return false;
+        qo qoVar = this.d;
+        qoVar.d = qoVar.c;
+        qo qoVar2 = this.e;
+        qoVar2.d = qoVar2.c;
+        this.f.clear();
+        arrayDeque.clear();
+    }
+
+    public final void b() {
+        IllegalStateException illegalStateException = this.n;
+        if (illegalStateException != null) {
+            this.n = null;
+            throw illegalStateException;
         }
-        n49 n49Var = (n49) obj;
-        return this.a == n49Var.tag() && m49.a.equals(n49Var.intEncoding());
+        MediaCodec.CodecException codecException = this.j;
+        if (codecException != null) {
+            this.j = null;
+            throw codecException;
+        }
+        MediaCodec.CryptoException cryptoException = this.k;
+        if (cryptoException == null) {
+            return;
+        }
+        this.k = null;
+        throw cryptoException;
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (m49.a.hashCode() ^ 2041407134);
+    public final void c(IllegalStateException illegalStateException) {
+        synchronized (this.a) {
+            this.n = illegalStateException;
+        }
     }
 
-    @Override // n49
-    public final m49 intEncoding() {
-        return m49.a;
+    @Override // android.media.MediaCodec.Callback
+    public final void onCryptoError(MediaCodec mediaCodec, MediaCodec.CryptoException cryptoException) {
+        synchronized (this.a) {
+            this.k = cryptoException;
+        }
     }
 
-    @Override // n49
-    public final int tag() {
-        return this.a;
+    @Override // android.media.MediaCodec.Callback
+    public final void onError(MediaCodec mediaCodec, MediaCodec.CodecException codecException) {
+        synchronized (this.a) {
+            this.j = codecException;
+        }
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + m49.a + ')';
+    @Override // android.media.MediaCodec.Callback
+    public final void onInputBufferAvailable(MediaCodec mediaCodec, int i) {
+        s94 s94Var;
+        synchronized (this.a) {
+            this.d.a(i);
+            t64 t64Var = this.o;
+            if (t64Var != null && (s94Var = ((ht6) t64Var.a).Y) != null) {
+                s94Var.a();
+            }
+        }
+    }
+
+    @Override // android.media.MediaCodec.Callback
+    public final void onOutputBufferAvailable(MediaCodec mediaCodec, int i, MediaCodec.BufferInfo bufferInfo) {
+        s94 s94Var;
+        synchronized (this.a) {
+            MediaFormat mediaFormat = this.i;
+            if (mediaFormat != null) {
+                this.e.a(-2);
+                this.g.add(mediaFormat);
+                this.i = null;
+            }
+            this.e.a(i);
+            this.f.add(bufferInfo);
+            t64 t64Var = this.o;
+            if (t64Var != null && (s94Var = ((ht6) t64Var.a).Y) != null) {
+                s94Var.a();
+            }
+        }
+    }
+
+    @Override // android.media.MediaCodec.Callback
+    public final void onOutputFormatChanged(MediaCodec mediaCodec, MediaFormat mediaFormat) {
+        synchronized (this.a) {
+            this.e.a(-2);
+            this.g.add(mediaFormat);
+            this.i = null;
+        }
     }
 }

@@ -3,9 +3,9 @@
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class e62 extends pf9 {
+public final class e62 extends rg9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ i62 b;
 
@@ -14,14 +14,14 @@ public final class e62 extends pf9 {
         this.b = i62Var;
     }
 
-    @Override // pf9
+    @Override // rg9
     public final void a(RecyclerView recyclerView, int i) {
-        ie9 ie9Var;
+        kf9 kf9Var;
         byte b = this.a;
         i62 i62Var = this.b;
         switch (b) {
             case 0:
-                bv bvVar = i62Var.g0;
+                cv cvVar = i62Var.g0;
                 b32 b32Var = i62Var.d;
                 boolean z = i != 0;
                 i62Var.c0 = z;
@@ -31,10 +31,10 @@ public final class e62 extends pf9 {
                 if (i == 0) {
                     int q0 = b32Var.q0();
                     int i2 = b32Var.s;
-                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (ie9Var = (ie9) bvVar.L(0)) != null) {
-                        View view = ie9Var.a;
+                    if (((b32Var.f3.b[0] - i2) - q0) + i2 < b32Var.N0() && (kf9Var = (kf9) cvVar.M(0)) != null) {
+                        View view = kf9Var.a;
                         if (view.getTop() > 0) {
-                            bvVar.A0(0, view.getTop(), null);
+                            cvVar.B0(0, view.getTop(), null);
                             break;
                         }
                     }
@@ -50,12 +50,12 @@ public final class e62 extends pf9 {
         }
     }
 
-    @Override // pf9
+    @Override // rg9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         switch (this.a) {
             case 0:
                 i62 i62Var = this.b;
-                i62Var.w0();
+                i62Var.x0();
                 if (i62Var.a0 != null) {
                     i62Var.b0 += i2;
                 }

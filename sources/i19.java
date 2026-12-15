@@ -1,39 +1,36 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.content.Context;
+import android.view.View;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i19 implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d29 b;
+public final class i19 extends TextView implements oxb {
+    public final /* synthetic */ ProfileActivity a;
 
-    public /* synthetic */ i19(d29 d29Var, byte b) {
-        this.a = b;
-        this.b = d29Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public i19(ProfileActivity profileActivity, Context context) {
+        super(context);
+        this.a = profileActivity;
+        updateColors();
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        d29 d29Var = this.b;
-        switch (b) {
-            case 0:
-                d29Var.f(true);
-                brc brcVar = d29Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                brcVar.f(i, d29Var.e.f(i) + 1);
-                e eVar = d29Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).v3(true);
-                }
-                d29Var.r();
-                break;
-            default:
-                d29Var.e.b(new i19(d29Var, (byte) 0), (String) obj);
-                break;
-        }
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.A6));
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        setTextColor(vxb.u0(vxb.A6, this.a.O5));
     }
 }

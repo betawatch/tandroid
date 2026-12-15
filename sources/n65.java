@@ -1,10 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class n65 extends j3b {
-    @Override // j3b
-    public final int b() {
-        return vo2.o(jwb.E0(this.P), ru7.d3);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class n65 implements zp5 {
+    public final el0 a;
+
+    public n65(el0 el0Var) {
+        this.a = el0Var;
     }
 }

@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class uyd implements fy7 {
-    public static final uyd a = new uyd();
+import java.util.concurrent.Executor;
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class uyd {
+    public static final uyd d = new uyd();
+    public final Runnable a;
+    public final Executor b;
+    public uyd c;
+
+    public uyd() {
+        this.a = null;
+        this.b = null;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public uyd(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

@@ -1,106 +1,23 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class heb extends feb {
-    public final ArrayList C;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class heb extends rcb {
+    public final /* synthetic */ ieb P;
 
-    public heb(int i, ArrayList arrayList) {
-        super(i, 0L, 3, -1, null);
-        this.C = new ArrayList();
-        F(arrayList);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public heb(ieb iebVar, Context context, rxb rxbVar) {
+        super(rxbVar, context, false);
+        this.P = iebVar;
     }
 
-    public final void F(ArrayList arrayList) {
-        int i;
-        ArrayList arrayList2 = this.i;
-        arrayList2.size();
-        int i2 = 0;
-        int i3 = 0;
-        while (true) {
-            int size = arrayList.size();
-            i = this.c;
-            if (i2 >= size) {
-                break;
-            }
-            TL_stories.StoryItem storyItem = (TL_stories.StoryItem) arrayList.get(i2);
-            if (storyItem != null) {
-                storyItem.messageId = arrayList2.size();
-                ca7 ca7Var = new ca7(i, storyItem);
-                ca7Var.r0(false);
-                ArrayList arrayList3 = new ArrayList();
-                arrayList3.add(Integer.valueOf(arrayList2.size()));
-                this.C.add(arrayList3);
-                arrayList2.add(ca7Var);
-                i3++;
-            }
-            i2++;
-        }
-        if (i3 > 0) {
-            ru7.f(i).k(ru7.C5, this);
-        }
-    }
-
-    @Override // feb
-    public final ca7 f(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (ca7) arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // feb
-    public final int g() {
-        return this.i.size();
-    }
-
-    @Override // feb
-    public final ArrayList h() {
-        return new ArrayList(this.C);
-    }
-
-    @Override // feb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // feb
-    public final boolean k() {
-        return false;
-    }
-
-    @Override // feb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // feb
-    public final boolean q(int i, List list, boolean z) {
-        return false;
-    }
-
-    @Override // feb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    @Override // feb
-    public final void j() {
-    }
-
-    @Override // feb
-    public final void s() {
-    }
-
-    @Override // feb
-    public final void x() {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        meb mebVar = this.P.r;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mebVar.E1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(mebVar.E1, TLObject.FLAG_30));
     }
 }

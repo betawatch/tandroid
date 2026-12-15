@@ -1,332 +1,321 @@
 // default package
 
-import android.content.Context;
-import android.media.AudioManager;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import android.graphics.Typeface;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.Comparator;
+import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stories;
-import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class rf6 implements nu7 {
-    public static rf6 N;
-    public int E;
-    public volatile boolean F;
-    public volatile boolean G;
-    public boolean I;
-    public Runnable J;
-    public Runnable K;
-    public ArrayList L;
-    public ArrayList M;
-    public final TL_stories.StoryItem a;
-    public final long b;
-    public final int c;
-    public final Context d;
-    public final int e;
-    public final TLRPC.InputGroupCall f;
-    public final boolean h;
-    public boolean n;
-    public TLRPC.GroupCall s;
-    public boolean x;
-    public TLRPC.GroupCallParticipant y;
-    public boolean r = false;
-    public boolean w = false;
-    public float H = 1.0f;
+public final /* synthetic */ class rf6 implements Comparator {
+    public final /* synthetic */ byte a;
 
-    public rf6(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2) {
-        this.d = context;
-        this.e = i;
-        this.f = inputGroupCall;
-        this.a = storyItem;
-        this.b = j;
-        this.c = i2;
-        this.h = z;
-        this.n = z2;
-        lf4.b("[LivePlayer] setup to call " + inputGroupCall.id);
-        ru7.f(i).a(this, ru7.y2);
+    public /* synthetic */ rf6(byte b) {
+        this.a = b;
     }
 
-    public static rf6 g(Context context, int i, TL_stories.StoryItem storyItem, long j, int i2, boolean z, TLRPC.InputGroupCall inputGroupCall, boolean z2, boolean z3) {
-        rf6 tx9Var;
-        if (!z || z2) {
-            tx9Var = new tx9(context, i, storyItem, j, i2, z, inputGroupCall, z2, z3);
-        } else {
-            tx9Var = new ay9(context, i, storyItem, j, i2, true, inputGroupCall, false);
-            ay9.Z.add(tx9Var);
-            AudioManager audioManager = (AudioManager) context.getSystemService(MediaStreamTrack.AUDIO_TRACK_KIND);
-            audioManager.setMode(0);
-            audioManager.setBluetoothScoOn(false);
-        }
-        tx9Var.n();
-        return tx9Var;
-    }
-
-    public final void A() {
-        this.J = null;
-        if (this.w) {
-            return;
-        }
-        z(a.o());
-        TL_phone.checkGroupCall checkgroupcall = new TL_phone.checkGroupCall();
-        checkgroupcall.call = this.f;
-        int i = this.E;
-        checkgroupcall.sources.add(Integer.valueOf(i));
-        ConnectionsManager.getInstance(this.e).sendRequest(checkgroupcall, new qf6(this, i, (byte) 0));
-    }
-
-    public final void B() {
-        this.K = null;
-        if (this.w) {
-            return;
-        }
-        TL_phone.getGroupCall getgroupcall = new TL_phone.getGroupCall();
-        getgroupcall.call = this.f;
-        ConnectionsManager.getInstance(this.e).sendRequest(getgroupcall, new of6(this, (byte) 1));
-    }
-
-    public final void C(boolean z) {
-        if (this.w || this.r == z) {
-            return;
-        }
-        if (this.n && z) {
-            return;
-        }
-        this.r = z;
-        ru7.f(this.e).k(ru7.H2, Long.valueOf(j()));
-    }
-
-    public final void E(boolean z) {
-        if (this.w) {
-            z = false;
-        }
-        if (this.I != z) {
-            this.I = z;
-            Runnable runnable = this.J;
-            if (!z) {
-                if (runnable != null) {
-                    am.r(runnable);
-                    this.J = null;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0028, code lost:
+    
+        if (r7 < r0) goto L38;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0033, code lost:
+    
+        if (r7 > r0) goto L38;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x003c, code lost:
+    
+        if (r7 < r8) goto L38;
+     */
+    @Override // java.util.Comparator
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int compare(Object obj, Object obj2) {
+        int compare;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        switch (this.a) {
+            case 0:
+                break;
+            case 1:
+                break;
+            case 2:
+                long j = wkc.h(((Integer) obj).intValue()).Z;
+                long j2 = wkc.h(((Integer) obj2).intValue()).Z;
+                if (j <= j2) {
+                    if (j >= j2) {
+                        break;
+                    }
+                } else {
+                    break;
                 }
-                Runnable runnable2 = this.K;
-                if (runnable2 != null) {
-                    am.r(runnable2);
-                    this.K = null;
-                    return;
+                break;
+            case 3:
+                oo5 oo5Var = (oo5) obj;
+                oo5 oo5Var2 = (oo5) obj2;
+                int compare2 = Integer.compare(oo5Var.b, oo5Var2.b);
+                if (compare2 == 0) {
+                    break;
                 }
-                return;
-            }
-            if (runnable != null) {
-                am.r(runnable);
-            }
-            pf6 pf6Var = new pf6(this, (byte) 1);
-            this.J = pf6Var;
-            am.g3(pf6Var, 4000L);
-            Runnable runnable3 = this.K;
-            if (runnable3 != null) {
-                am.r(runnable3);
-            }
-            pf6 pf6Var2 = new pf6(this, (byte) 2);
-            this.K = pf6Var2;
-            am.g3(pf6Var2, o() ? 5000 : 20000);
+                break;
+            case 4:
+                xa7 xa7Var = (xa7) obj;
+                xa7 xa7Var2 = (xa7) obj2;
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                int f1 = xa7Var.f1();
+                int f12 = xa7Var2.f1();
+                long j3 = xa7Var.k.grouped_id;
+                long j4 = xa7Var2.k.grouped_id;
+                if (f1 >= 0 || f12 >= 0) {
+                    if (j3 == 0 || j3 != j4) {
+                        break;
+                    } else {
+                        compare = Integer.compare(f12, f1);
+                    }
+                } else if (j3 == 0 || j3 != j4) {
+                    break;
+                } else {
+                    compare = Integer.compare(f1, f12);
+                }
+                break;
+            case 5:
+                double d = ((TLRPC.TL_topPeer) obj).rating;
+                double d2 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d <= d2) {
+                    if (d >= d2) {
+                        break;
+                    } else {
+                        break;
+                    }
+                }
+                break;
+            case 6:
+                double d3 = ((TLRPC.TL_topPeer) obj).rating;
+                double d4 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d3 <= d4) {
+                    if (d3 >= d4) {
+                        break;
+                    } else {
+                        break;
+                    }
+                }
+                break;
+            case 7:
+                double d5 = ((TLRPC.TL_topPeer) obj).rating;
+                double d6 = ((TLRPC.TL_topPeer) obj2).rating;
+                if (d5 <= d6) {
+                    if (d5 >= d6) {
+                        break;
+                    } else {
+                        break;
+                    }
+                }
+                break;
+            case 8:
+                int i7 = ((TLRPC.MessageEntity) obj).offset;
+                int i8 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i7 <= i8) {
+                    if (i7 >= i8) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 9:
+                break;
+            case 10:
+                int i9 = ((TLRPC.MessageEntity) obj).offset;
+                int i10 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i9 <= i10) {
+                    if (i9 >= i10) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 11:
+                break;
+            case 12:
+                int i11 = ((TLRPC.MessageEntity) obj).offset;
+                int i12 = ((TLRPC.MessageEntity) obj2).offset;
+                if (i11 <= i12) {
+                    if (i11 >= i12) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 13:
+                break;
+            case 14:
+                break;
+            case 15:
+                break;
+            case 16:
+                break;
+            case 17:
+                xa7 xa7Var3 = (xa7) obj;
+                xa7 xa7Var4 = (xa7) obj2;
+                if (xa7Var3.k.date != xa7Var4.k.date || xa7Var3.f1() < 0 || xa7Var4.f1() < 0) {
+                    i = xa7Var4.k.date;
+                    i2 = xa7Var3.k.date;
+                } else {
+                    i = xa7Var4.f1();
+                    i2 = xa7Var3.f1();
+                }
+                break;
+            case 18:
+                break;
+            case 19:
+                TLRPC.Update update = (TLRPC.Update) obj;
+                TLRPC.Update update2 = (TLRPC.Update) obj2;
+                int V1 = ij7.V1(update);
+                int V12 = ij7.V1(update2);
+                if (V1 == V12) {
+                    if (V1 != 0) {
+                        if (V1 != 1) {
+                            if (V1 == 2) {
+                                long S1 = ij7.S1(update);
+                                long S12 = ij7.S1(update2);
+                                if (S1 != S12) {
+                                    Typeface typeface = bm.a;
+                                    if (S1 != S12) {
+                                        if (S1 > S12) {
+                                            break;
+                                        }
+                                    }
+                                } else {
+                                    break;
+                                }
+                            }
+                            break;
+                        } else {
+                            break;
+                        }
+                    } else {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 20:
+                TLRPC.TL_savedReactionTag tL_savedReactionTag = (TLRPC.TL_savedReactionTag) obj;
+                TLRPC.TL_savedReactionTag tL_savedReactionTag2 = (TLRPC.TL_savedReactionTag) obj2;
+                int i13 = tL_savedReactionTag.count;
+                int i14 = tL_savedReactionTag2.count;
+                if (i13 != i14) {
+                    break;
+                } else {
+                    break;
+                }
+            case 21:
+                TLRPC.TL_savedReactionTag tL_savedReactionTag3 = (TLRPC.TL_savedReactionTag) obj;
+                TLRPC.TL_savedReactionTag tL_savedReactionTag4 = (TLRPC.TL_savedReactionTag) obj2;
+                int i15 = tL_savedReactionTag3.count;
+                int i16 = tL_savedReactionTag4.count;
+                if (i15 != i16) {
+                    break;
+                } else {
+                    break;
+                }
+            case 22:
+                int i17 = ((ni7) obj).f;
+                int i18 = ((ni7) obj2).f;
+                if (i17 <= i18) {
+                    if (i17 >= i18) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 23:
+                TLRPC.Updates updates = (TLRPC.Updates) obj;
+                TLRPC.Updates updates2 = (TLRPC.Updates) obj2;
+                break;
+            case 24:
+                break;
+            case 25:
+                break;
+            case 26:
+                int i19 = ((ni7) obj).f;
+                int i20 = ((ni7) obj2).f;
+                if (i19 <= i20) {
+                    if (i19 >= i20) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 27:
+                int i21 = ((ni7) obj).f;
+                int i22 = ((ni7) obj2).f;
+                if (i21 <= i22) {
+                    if (i21 >= i22) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            case 28:
+                int i23 = ((ho3) obj).b;
+                int i24 = ((ho3) obj2).b;
+                if (i23 >= i24) {
+                    if (i23 <= i24) {
+                        break;
+                    }
+                } else {
+                    break;
+                }
+                break;
+            default:
+                TLRPC.Message message = (TLRPC.Message) obj;
+                TLRPC.Message message2 = (TLRPC.Message) obj2;
+                if (xa7.h3(message.id) || xa7.h3(message2.id)) {
+                    int i25 = message.date;
+                    int i26 = message2.date;
+                    if (i25 <= i26) {
+                        if (i25 >= i26) {
+                            if (!xa7.h3(message.id) || xa7.h3(message2.id)) {
+                                if ((xa7.h3(message.id) || !xa7.h3(message2.id)) && (i3 = message.id) <= (i4 = message2.id)) {
+                                    if (i3 < i4) {
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                } else {
+                    int i27 = message.id;
+                    if (i27 <= 0 || (i6 = message2.id) <= 0) {
+                        if (i27 >= 0 || (i5 = message2.id) >= 0) {
+                            int i28 = message.date;
+                            int i29 = message2.date;
+                            if (i28 <= i29) {
+                            }
+                        } else if (i27 >= i5) {
+                        }
+                    } else if (i27 <= i6) {
+                    }
+                }
+                break;
         }
+        return 0;
     }
 
-    public final void F(float f) {
-        dm8 dm8Var;
-        float l = Utilities.l(f);
-        vf6 vf6Var = vf6.E;
-        if (vf6Var != null && vf6Var.b == this && (dm8Var = vf6Var.a) != null && dm8Var.f() && vf6Var.a.c != 0) {
-            vf6 vf6Var2 = vf6.E;
-            l = (vf6Var2 == null || !vf6Var2.y) ? 1.0f : 0.0f;
-        }
-        lf4.b("setVolume(" + l + ")");
-        if (Math.abs(l - this.H) >= 0.01f) {
-            this.H = l;
-            if (this.w) {
-                return;
-            }
-            a();
-        }
-    }
-
-    public final void G() {
-        TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-        int i = this.e;
-        tL_updateStory.peer = li7.s1(i).y1(this.b);
-        TL_stories.TL_storyItemDeleted tL_storyItemDeleted = new TL_stories.TL_storyItemDeleted();
-        tL_updateStory.story = tL_storyItemDeleted;
-        tL_storyItemDeleted.id = this.c;
-        li7.s1(i).O1().b0(tL_updateStory);
-        h();
-    }
-
-    public abstract void a();
-
-    public boolean b() {
-        return false;
-    }
-
-    public boolean c() {
-        return true;
-    }
-
-    public abstract void d();
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == ru7.y2) {
-            long longValue = ((Long) objArr[0]).longValue();
-            TLRPC.GroupCall groupCall = (TLRPC.GroupCall) objArr[1];
-            if (this.b == longValue) {
-                j1c.a(this.s, groupCall);
-                this.s = groupCall;
-                ru7.f(this.e).k(ru7.H2, Long.valueOf(groupCall.id));
-            }
-        }
-    }
-
-    public final boolean e() {
-        if (this.s == null || o()) {
-            return false;
-        }
-        return !this.s.messages_enabled;
-    }
-
-    public final void h() {
-        if (this.w) {
-            return;
-        }
-        this.w = true;
-        E(false);
-        int i = this.e;
-        ru7.f(i).n(this, ru7.y2);
-        lf4.b("[LivePlayer] destroyed");
-        if (this.x) {
-            TL_phone.leaveGroupCall leavegroupcall = new TL_phone.leaveGroupCall();
-            leavegroupcall.call = this.f;
-            leavegroupcall.source = this.E;
-            ConnectionsManager.getInstance(i).sendRequest(leavegroupcall, new of6(this, (byte) 3));
-        }
-        t();
-        if (N == this) {
-            N = null;
-            ru7.f(i).k(ru7.H2, Long.valueOf(j()));
-        }
-    }
-
-    public final boolean i(TLRPC.InputGroupCall inputGroupCall) {
-        TLRPC.InputGroupCall inputGroupCall2 = this.f;
-        return inputGroupCall2 == inputGroupCall || inputGroupCall2.id == inputGroupCall.id;
-    }
-
-    public final long j() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall != null) {
-            return groupCall.id;
-        }
-        TLRPC.InputGroupCall inputGroupCall = this.f;
-        if (inputGroupCall != null) {
-            return inputGroupCall.id;
-        }
-        return 0L;
-    }
-
-    public final int k() {
-        TLRPC.GroupCall groupCall = this.s;
-        return (groupCall == null || (groupCall.flags & 16) == 0) ? ConnectionsManager.DEFAULT_DATACENTER_ID : groupCall.stream_dc_id;
-    }
-
-    public final TLRPC.Peer l() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall == null) {
-            return null;
-        }
-        return groupCall.default_send_as;
-    }
-
-    public final long m() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall == null) {
-            return 0L;
-        }
-        return groupCall.send_paid_messages_stars;
-    }
-
-    public void n() {
-        if (this.w) {
-            return;
-        }
-        int nextInt = (Utilities.b.nextInt() & ConnectionsManager.DEFAULT_DATACENTER_ID) | 1;
-        s(nextInt, "{\"fingerprints\": [], \"ufrag\": \"\", \"pwd\": \"\", \"ssrc\": " + nextInt + ", \"ssrc-groups\": []}");
-    }
-
-    public final boolean o() {
-        TLRPC.GroupCall groupCall = this.s;
-        if (groupCall != null && groupCall.creator) {
-            return true;
-        }
-        long j = this.b;
-        int i = this.e;
-        return j >= 0 ? djc.h(i).e() == j : ve2.w(14, li7.s1(i).M0(Long.valueOf(-j)));
-    }
-
-    public final boolean p() {
-        return !this.w && this.r;
-    }
-
-    public boolean q() {
-        return false;
-    }
-
-    public boolean r() {
-        return false;
-    }
-
-    public final void s(int i, String str) {
-        this.E = i;
-        this.F = true;
-        TL_phone.joinGroupCall joingroupcall = new TL_phone.joinGroupCall();
-        boolean z = !this.n;
-        joingroupcall.muted = z;
-        joingroupcall.video_stopped = z;
-        joingroupcall.call = this.f;
-        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
-        joingroupcall.params = tL_dataJSON;
-        tL_dataJSON.data = str;
-        TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
-        joingroupcall.join_as = tL_inputPeerUser;
-        tL_inputPeerUser.user_id = djc.h(k5.a(this.e).a).e();
-        ConnectionsManager.getInstance(this.e).sendRequest(joingroupcall, new qf6(this, i, (byte) 1));
-    }
-
-    public abstract void t();
-
-    public abstract void x();
-
-    public abstract void y(TLRPC.TL_dataJSON tL_dataJSON, boolean z);
-
-    public abstract void z(boolean z);
-
-    public void H() {
-    }
-
-    public void f() {
-    }
-
-    public void u() {
-    }
-
-    public void v() {
-    }
-
-    public void D(boolean z) {
-    }
-
-    public void w(TLRPC.TL_error tL_error) {
+    public /* synthetic */ rf6(kv7 kv7Var, byte b) {
+        this.a = b;
     }
 }

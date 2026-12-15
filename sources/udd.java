@@ -1,25 +1,15 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.content.Intent;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class udd extends c4 {
-    public static final Parcelable.Creator<udd> CREATOR = new s27((byte) 24);
-    public final ArrayList a;
+public final class udd {
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
 
-    public udd(ArrayList arrayList) {
-        arrayList.getClass();
-        this.a = arrayList;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = i7f.r(parcel, 20293);
-        i7f.p(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public udd(Intent intent) {
+        this.a = intent;
     }
 }

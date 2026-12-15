@@ -1,19 +1,11 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ehd extends sq5 {
-    public final /* synthetic */ TaskCompletionSource b;
+public final class ehd extends f65 {
+    public final a65 b;
 
-    public ehd(TaskCompletionSource taskCompletionSource) {
-        this.b = taskCompletionSource;
-    }
-
-    @Override // sq5
-    public final void T(Status status) {
-        z8f.a(status, null, this.b);
+    public ehd(a65 a65Var) {
+        this.b = a65Var;
     }
 }

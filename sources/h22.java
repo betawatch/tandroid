@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class h22 extends ro {
+public final class h22 extends so {
     public final /* synthetic */ byte b;
     public final /* synthetic */ b32 c;
 
@@ -23,7 +23,7 @@ public final class h22 extends ro {
         }
     }
 
-    @Override // ro
+    @Override // so
     public final void c(Object obj, float f) {
         float f2;
         byte b = this.b;
@@ -47,12 +47,12 @@ public final class h22 extends ro {
                     } else {
                         p22Var.setAlpha(f);
                         b32Var.H1.setAlpha(1.0f - f);
-                        b32Var.I1.D(f);
-                        b32Var.H1.D(1.0f - Math.min(1.0f, f / 0.7f));
-                        hz hzVar = b32Var.f3;
-                        if (hzVar.m) {
-                            hzVar.n = f;
-                            hzVar.o = f;
+                        b32Var.I1.E(f);
+                        b32Var.H1.E(1.0f - Math.min(1.0f, f / 0.7f));
+                        iz izVar = b32Var.f3;
+                        if (izVar.m) {
+                            izVar.n = f;
+                            izVar.o = f;
                         }
                     }
                     b32Var.d.invalidate();
@@ -69,12 +69,12 @@ public final class h22 extends ro {
                         float f4 = f - f3;
                         if (f4 <= 200.0f) {
                             float f5 = f4 / 200.0f;
-                            f2 = r63.g.getInterpolation(f5) * 1.1f;
-                            childAt.setAlpha(r63.j.getInterpolation(f5));
+                            f2 = f73.g.getInterpolation(f5) * 1.1f;
+                            childAt.setAlpha(f73.j.getInterpolation(f5));
                         } else {
                             childAt.setAlpha(1.0f);
                             float f6 = f4 - 200.0f;
-                            f2 = f6 <= 100.0f ? 1.1f - (r63.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
+                            f2 = f6 <= 100.0f ? 1.1f - (f73.i.getInterpolation(f6 / 100.0f) * 0.1f) : 1.0f;
                         }
                     } else {
                         f2 = 0.0f;

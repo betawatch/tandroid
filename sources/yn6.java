@@ -1,61 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class yn6 extends fs4 {
-    public final /* synthetic */ byte f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yn6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ho6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yn6(j0c j0cVar, byte b) {
-        super(j0cVar);
-        this.f = b;
+    public /* synthetic */ yn6(ho6 ho6Var, byte b) {
+        this.a = b;
+        this.b = ho6Var;
     }
 
-    @Override // fs4, j0c
-    public final int e(int i, int i2, boolean z) {
-        switch (this.f) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ho6 ho6Var = this.b;
+        switch (b) {
             case 0:
-                j0c j0cVar = this.e;
-                int e = j0cVar.e(i, i2, z);
-                return e == -1 ? j0cVar.a(z) : e;
-            default:
-                return super.e(i, i2, z);
-        }
-    }
-
-    @Override // fs4, j0c
-    public final g0c f(int i, g0c g0cVar, boolean z) {
-        switch (this.f) {
+                fo6 fo6Var = ho6Var.a;
+                io6 io6Var = ho6Var.h0;
+                fo6 fo6Var2 = ho6Var.b;
+                if (fo6Var2 != null) {
+                    if (io6Var.d0) {
+                        fo6Var.clearFocus();
+                        fo6Var2.clearFocus();
+                    } else if (fo6Var.length() != 0) {
+                        fo6Var2.requestFocus();
+                        if (!ho6Var.U) {
+                            fo6Var2.setSelection(fo6Var2.length());
+                        }
+                        io6Var.O1(fo6Var2);
+                    } else {
+                        fo6Var.requestFocus();
+                        io6Var.O1(fo6Var);
+                    }
+                }
+                if (io6Var.G == 0) {
+                    ho6Var.s();
+                    break;
+                }
+                break;
             case 1:
-                super.f(i, g0cVar, z);
-                g0cVar.f = true;
-                return g0cVar;
+                ho6Var.postDelayed(new yn6(ho6Var, (byte) 2), 200L);
+                break;
+            case 2:
+                ho6Var.h(null);
+                break;
+            case 3:
+                ho6Var.t(true);
+                break;
             default:
-                return super.f(i, g0cVar, z);
-        }
-    }
-
-    @Override // fs4, j0c
-    public final int k(int i, int i2, boolean z) {
-        switch (this.f) {
-            case 0:
-                j0c j0cVar = this.e;
-                int k = j0cVar.k(i, i2, z);
-                return k == -1 ? j0cVar.c(z) : k;
-            default:
-                return super.k(i, i2, z);
-        }
-    }
-
-    @Override // fs4, j0c
-    public final i0c m(int i, i0c i0cVar, long j) {
-        switch (this.f) {
-            case 1:
-                super.m(i, i0cVar, j);
-                i0cVar.j = true;
-                return i0cVar;
-            default:
-                return super.m(i, i0cVar, j);
+                ho6Var.h0.O1(ho6Var.b);
+                break;
         }
     }
 }

@@ -1,19 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class hxc extends x25 {
-    public final /* synthetic */ mm1 E;
+import android.graphics.Rect;
+import java.util.Arrays;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hxc(mm1 mm1Var, mm1 mm1Var2) {
-        super(mm1Var, 1.0f);
-        this.E = mm1Var2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class hxc {
+    public boolean d;
+    public boolean e;
+    public int[] f;
+    public int g;
+    public int h;
+    public Rect i;
+    public long b = -9223372036854775807L;
+    public long c = -9223372036854775807L;
+    public final int[] a = new int[4];
+    public int j = -1;
+    public int k = -1;
+
+    public static int a(int[] iArr, int i) {
+        return (i < 0 || i >= iArr.length) ? iArr[0] : iArr[i];
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.E.invalidate();
+    public static int c(int i, int i2) {
+        return (i & 16777215) | ((i2 * 17) << 24);
+    }
+
+    public final void b(nf1 nf1Var, boolean z, Rect rect, int[] iArr) {
+        int i;
+        int i2;
+        int width = rect.width();
+        int height = rect.height();
+        int i3 = !z ? 1 : 0;
+        int i4 = i3 * width;
+        while (true) {
+            int i5 = 0;
+            do {
+                int i6 = 0;
+                for (int i7 = 1; i6 < i7 && i7 <= 64; i7 <<= 2) {
+                    if (nf1Var.b() < 4) {
+                        i = -1;
+                        i2 = 0;
+                        break;
+                    }
+                    i6 = (i6 << 4) | nf1Var.f(4);
+                }
+                i = i6 & 3;
+                i2 = i6 < 4 ? width : i6 >> 2;
+                int min = Math.min(i2, width - i5);
+                if (min > 0) {
+                    int i8 = i4 + min;
+                    Arrays.fill(iArr, i4, i8, this.a[i]);
+                    i5 += min;
+                    i4 = i8;
+                }
+            } while (i5 < width);
+            i3 += 2;
+            if (i3 >= height) {
+                return;
+            }
+            i4 = i3 * width;
+            nf1Var.c();
+        }
     }
 }

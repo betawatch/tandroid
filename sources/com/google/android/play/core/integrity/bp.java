@@ -2,21 +2,21 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class bp implements gdd {
-    private final kdd a;
-    private final kdd b;
-    private final kdd c;
+public final class bp implements yed {
+    private final cfd a;
+    private final cfd b;
+    private final cfd c;
 
-    public bp(kdd kddVar, kdd kddVar2, kdd kddVar3, kdd kddVar4) {
-        this.a = kddVar;
-        this.b = kddVar2;
-        this.c = kddVar3;
+    public bp(cfd cfdVar, cfd cfdVar2, cfd cfdVar3, cfd cfdVar4) {
+        this.a = cfdVar;
+        this.b = cfdVar2;
+        this.c = cfdVar3;
     }
 
-    @Override // kdd
+    @Override // cfd
     public final /* bridge */ /* synthetic */ Object a() {
-        return new bn((Context) this.a.a(), (fed) this.b.a(), ((au) this.c).a(), new j());
+        return new bn((Context) this.a.a(), (xfd) this.b.a(), ((au) this.c).a(), new j());
     }
 }

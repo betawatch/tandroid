@@ -1,26 +1,31 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.Switch;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class vga implements View.OnClickListener {
-    public final /* synthetic */ j02 a;
-    public final /* synthetic */ TLRPC.TL_authorization b;
-    public final /* synthetic */ xga c;
+public final class vga implements d31 {
+    public final /* synthetic */ e41 a;
+    public final /* synthetic */ xga b;
 
-    public vga(xga xgaVar, j02 j02Var, TLRPC.TL_authorization tL_authorization) {
-        this.c = xgaVar;
-        this.a = j02Var;
-        this.b = tL_authorization;
+    public vga(xga xgaVar, e41 e41Var) {
+        this.b = xgaVar;
+        this.a = e41Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        ((Switch) this.a.f).c(!r3.h, true);
-        this.b.call_requests_disabled = !r3.h;
-        this.c.z0();
+    @Override // d31
+    public final void a() {
+        this.b.H.add(this.a);
+    }
+
+    @Override // d31
+    public final void b() {
+        this.b.H.remove(this.a);
+    }
+
+    @Override // d31
+    public final void c() {
+    }
+
+    @Override // d31
+    public final void d(e41 e41Var) {
     }
 }

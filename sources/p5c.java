@@ -1,6 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface p5c {
+public enum p5c extends t6c {
+    public p5c() {
+        super("MarkupDeclarationOpen", 43);
+    }
+
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        if (ul1Var.k("--")) {
+            d4cVar.n.s();
+            d4cVar.c = t6c.i0;
+        } else if (ul1Var.l("DOCTYPE")) {
+            d4cVar.c = t6c.o0;
+        } else if (ul1Var.k("[CDATA[")) {
+            d4cVar.e();
+            d4cVar.c = t6c.E0;
+        } else {
+            d4cVar.m(this);
+            d4cVar.a(t6c.g0);
+        }
+    }
 }

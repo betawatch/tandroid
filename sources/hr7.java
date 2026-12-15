@@ -1,19 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import androidx.core.widget.NestedScrollView;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class hr7 {
-    public static final gr7 a;
-    public static final gr7 b;
-
-    static {
-        o49 o49Var = o49.c;
-        gr7 gr7Var = null;
+    public static void a(NestedScrollView nestedScrollView, float f) {
         try {
-            gr7Var = (gr7) Class.forName("androidx.datastore.preferences.protobuf.NewInstanceSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
+            nestedScrollView.setFrameContentVelocity(f);
+        } catch (LinkageError unused) {
         }
-        a = gr7Var;
-        b = new gr7();
     }
 }

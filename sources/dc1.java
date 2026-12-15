@@ -1,7 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface dc1 {
-    void cancel();
+import android.graphics.SurfaceTexture;
+import org.telegram.messenger.camera.CameraView;
+import org.webrtc.SurfaceTextureHelper;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class dc1 implements SurfaceTexture.OnFrameAvailableListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ dc1(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.graphics.SurfaceTexture.OnFrameAvailableListener
+    public final void onFrameAvailable(SurfaceTexture surfaceTexture) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                ((CameraView.CameraGLThread) obj).updTex(surfaceTexture);
+                return;
+            case 1:
+                ((pj4) obj).b(false, true, true);
+                return;
+            case 2:
+                iy9 iy9Var = (iy9) obj;
+                synchronized (iy9Var.b) {
+                    iy9Var.m = true;
+                    iy9Var.b.notifyAll();
+                }
+                return;
+            default:
+                ((SurfaceTextureHelper) obj).lambda$new$0(surfaceTexture);
+                return;
+        }
+    }
 }

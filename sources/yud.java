@@ -1,19 +1,57 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yud implements q6e, IInterface {
-    public final IBinder a;
+public final class yud extends ksd {
+    public final transient pmd h;
+    public final transient Object[] n;
+    public final transient boolean r;
 
-    public yud(IBinder iBinder) {
-        this.a = iBinder;
+    public yud(pmd pmdVar, Object[] objArr) {
+        super((byte) 1);
+        this.h = pmdVar;
+        this.n = objArr;
+        this.r = true;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // hod
+    public final int h(Object[] objArr) {
+        xrd xrdVar = this.f;
+        if (xrdVar == null) {
+            xrdVar = new uud(this);
+            this.f = xrdVar;
+        }
+        return xrdVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        xrd xrdVar = this.f;
+        if (xrdVar == null) {
+            xrdVar = new uud(this);
+            this.f = xrdVar;
+        }
+        return xrdVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

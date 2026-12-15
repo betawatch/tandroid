@@ -1,51 +1,143 @@
 // default package
 
-import java.io.Serializable;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vj1 implements rsa, ud, vkc {
-    public final /* synthetic */ sk1 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class vj1 implements rw4 {
+    public final d03 a;
+    public final int b;
+    public final g21 c;
+    public final /* synthetic */ byte d;
+    public final Object e;
 
-    public /* synthetic */ vj1(sk1 sk1Var) {
-        this.a = sk1Var;
+    public vj1(Object obj, d03 d03Var, int i, g21 g21Var, byte b) {
+        this.d = b;
+        this.a = d03Var;
+        this.b = i;
+        this.c = g21Var;
+        this.e = obj;
     }
 
-    @Override // rsa
-    public final int b() {
-        return this.a.R0;
+    public final Object a(iq4 iq4Var, qz2 qz2Var) {
+        Object b = lpe.b(new tj1(iq4Var, this, null, (byte) 0), qz2Var);
+        return b == m03.a ? b : fjc.a;
     }
 
-    @Override // vkc
-    public final void i(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        sk1 sk1Var = this.a;
-        wj1 wj1Var = sk1Var.s1;
-        int i = sk1Var.o0;
-        long j = sk1Var.p0;
-        int i2 = ((ggc) obj).d;
-        if (i2 != 1) {
-            if (i2 == 4) {
-                sk1Var.m0.presentFragment(new wh1(j));
-            }
-        } else {
-            if (sk1Var.r0 >= li7.s1(i).n4.d2.f()) {
-                sk1Var.j1 = !sk1Var.j1;
-                am.r(wj1Var);
-                am.g3(wj1Var, 1000L);
-                sk1Var.X0.h3.O(true);
-                return;
-            }
-            if (sk1Var.q0 != null) {
-                da6 da6Var = new da6(30, sk1Var.o0, sk1Var.n0, sk1Var.getContext(), sk1Var.m0);
-                da6Var.n1(j);
-                da6Var.l1(sk1Var.q0, true);
-                li7.s1(i).G0().b(j, sk1Var.q0, new y0(sk1Var, da6Var, (byte) 17));
-            }
+    public final String b() {
+        ArrayList arrayList = new ArrayList(4);
+        s54 s54Var = s54.a;
+        d03 d03Var = this.a;
+        if (d03Var != s54Var) {
+            arrayList.add("context=" + d03Var);
+        }
+        int i = this.b;
+        if (i != -3) {
+            arrayList.add("capacity=" + i);
+        }
+        g21 g21Var = g21.a;
+        g21 g21Var2 = this.c;
+        if (g21Var2 != g21Var) {
+            arrayList.add("onBufferOverflow=" + g21Var2);
+        }
+        return getClass().getSimpleName() + '[' + eo2.f(arrayList, ", ", null, null, null, 62) + ']';
+    }
+
+    @Override // hq4
+    public final Object g(iq4 iq4Var, qz2 qz2Var) {
+        Object a;
+        switch (this.d) {
+            case 1:
+                int i = this.b;
+                m03 m03Var = m03.a;
+                fjc fjcVar = fjc.a;
+                if (i == -3) {
+                    d03 context = qz2Var.getContext();
+                    Boolean bool = Boolean.FALSE;
+                    jp2 jp2Var = new jp2((byte) 2);
+                    d03 d03Var = this.a;
+                    d03 plus = !((Boolean) d03Var.fold(bool, jp2Var)).booleanValue() ? context.plus(d03Var) : toe.a(context, d03Var, false);
+                    if (by5.a(plus, context)) {
+                        a = ((hq4) this.e).g(iq4Var, qz2Var);
+                        if (a != m03Var) {
+                            a = fjcVar;
+                        }
+                        if (a != m03Var) {
+                            return fjcVar;
+                        }
+                    } else {
+                        bm2 bm2Var = bm2.b;
+                        if (by5.a(plus.get(bm2Var), context.get(bm2Var))) {
+                            d03 context2 = qz2Var.getContext();
+                            if (!(iq4Var instanceof aha)) {
+                                iq4Var = new uq4(iq4Var, context2);
+                            }
+                            a = k6e.a(plus, iq4Var, usd.b(plus), new uj1(this, null, (byte) 1), qz2Var);
+                            if (a != m03Var) {
+                                return fjcVar;
+                            }
+                        }
+                    }
+                    return a;
+                }
+                a = a(iq4Var, qz2Var);
+                if (a != m03Var) {
+                    return fjcVar;
+                }
+                return a;
+            default:
+                return a(iq4Var, qz2Var);
         }
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        this.a.m0.presentFragment(new tfc(6, null));
+    @Override // rw4
+    public final hq4 m(int i, g21 g21Var) {
+        g21 g21Var2;
+        d03 d03Var = this.a;
+        d03Var.getClass();
+        g21 g21Var3 = g21.a;
+        g21 g21Var4 = this.c;
+        int i2 = this.b;
+        if (g21Var != g21Var3) {
+            g21Var2 = g21Var;
+        } else {
+            if (i2 != -3) {
+                if (i != -3) {
+                    if (i2 != -2) {
+                        if (i != -2) {
+                            i += i2;
+                            if (i < 0) {
+                                i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                            }
+                        }
+                    }
+                }
+                i = i2;
+            }
+            g21Var2 = g21Var4;
+        }
+        if (d03Var.equals(d03Var) && i == i2 && g21Var2 == g21Var4) {
+            return this;
+        }
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return new vj1((va3) obj, d03Var, i, g21Var2, (byte) 0);
+            default:
+                return new vj1((hq4) obj, d03Var, i, g21Var2, (byte) 1);
+        }
+    }
+
+    public final String toString() {
+        byte b = this.d;
+        Object obj = this.e;
+        switch (b) {
+            case 0:
+                return "block[" + ((va3) obj) + "] -> " + b();
+            default:
+                return ((hq4) obj) + " -> " + b();
+        }
     }
 }

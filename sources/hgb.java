@@ -1,47 +1,51 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
+import java.util.Locale;
+import org.telegram.SQLite.SQLiteDatabase;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class hgb implements igb, h4d {
+public final /* synthetic */ class hgb implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ File b;
+    public final /* synthetic */ jgb b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ hgb(File file, byte b) {
+    public /* synthetic */ hgb(jgb jgbVar, long j, int i, byte b) {
         this.a = b;
-        this.b = file;
+        this.b = jgbVar;
+        this.c = j;
+        this.d = i;
     }
 
-    @Override // h4d
-    public final InputStream a() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        File file = this.b;
+        int i = this.d;
+        long j = this.c;
+        jgb jgbVar = this.b;
         switch (b) {
-            case 3:
-                if (file.exists()) {
+            case 0:
+                wl7 wl7Var = jgbVar.b;
+                SQLiteDatabase sQLiteDatabase = wl7Var.b;
+                try {
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id = " + i).stepThis().dispose();
                     break;
+                } catch (Throwable th) {
+                    wl7Var.p(th, true);
+                    return;
                 }
-                break;
-            case 4:
-                if (file.exists()) {
+            default:
+                wl7 wl7Var2 = jgbVar.b;
+                SQLiteDatabase sQLiteDatabase2 = wl7Var2.b;
+                try {
+                    Locale locale2 = Locale.US;
+                    sQLiteDatabase2.executeFast("REPLACE INTO stories_counter VALUES(" + j + ", 0, " + i + ")").stepThis().dispose();
                     break;
+                } catch (Throwable th2) {
+                    wl7Var2.p(th2, true);
                 }
-                break;
         }
-        return new FileInputStream(file);
-    }
-
-    @Override // igb
-    public final Bitmap k(BitmapFactory.Options options) {
-        byte b = this.a;
-        File file = this.b;
-        switch (b) {
-        }
-        return BitmapFactory.decodeFile(file.getPath(), options);
     }
 }

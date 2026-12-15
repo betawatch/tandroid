@@ -10,76 +10,76 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class nw extends View implements kub, zw {
-    public final jo5 a;
-    public final zx b;
-    public xw c;
+public final class nw extends View implements xvb, ax {
+    public final ep5 a;
+    public final ay b;
+    public yw c;
     public int d;
     public int e;
-    public TL_iv.pageBlockSubtitle f;
+    public TL_iv.pageBlockSubheader f;
 
-    public nw(Activity activity, jo5 jo5Var, zx zxVar) {
+    public nw(Activity activity, ep5 ep5Var, ay ayVar) {
         super(activity);
-        this.a = jo5Var;
-        this.b = zxVar;
+        this.a = ep5Var;
+        this.b = ayVar;
     }
 
-    @Override // zw
+    @Override // ax
     public int getBoundLeft() {
-        xw xwVar = this.c;
-        if (xwVar == null) {
+        yw ywVar = this.c;
+        if (ywVar == null) {
             return -1;
         }
-        return zr8.h(this.a, 18.0f, xwVar.m() + xwVar.s);
+        return zs8.h(this.a, 18.0f, ywVar.m() + ywVar.s);
     }
 
-    @Override // zw
+    @Override // ax
     public int getBoundRight() {
-        xw xwVar = this.c;
-        if (xwVar == null) {
+        yw ywVar = this.c;
+        if (ywVar == null) {
             return -1;
         }
-        return zr8.C(this.a, 18.0f, xwVar.n() + xwVar.s);
+        return zs8.D(this.a, 18.0f, ywVar.n() + ywVar.s);
     }
 
-    @Override // zw
+    @Override // ax
     public int getLastLineBoundRight() {
-        xw xwVar = this.c;
-        if (xwVar == null) {
+        yw ywVar = this.c;
+        if (ywVar == null) {
             return -1;
         }
-        return zr8.C(this.a, 18.0f, xwVar.o() + xwVar.s);
+        return zs8.D(this.a, 18.0f, ywVar.o() + ywVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return zr8.a(this);
+        return zs8.a(this);
     }
 
-    @Override // kub
+    @Override // xvb
     public final void j(ArrayList arrayList) {
-        xw xwVar = this.c;
-        if (xwVar != null) {
-            arrayList.add(xwVar);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            arrayList.add(ywVar);
         }
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        xw xwVar = this.c;
-        if (xwVar != null) {
-            xwVar.k(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.k(this);
         }
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        xw xwVar = this.c;
-        if (xwVar != null) {
-            xwVar.h(this);
+        yw ywVar = this.c;
+        if (ywVar != null) {
+            ywVar.h(this);
         }
     }
 
@@ -99,11 +99,11 @@ public final class nw extends View implements kub, zw {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        xw xwVar = this.c;
-        if (xwVar == null) {
+        yw ywVar = this.c;
+        if (ywVar == null) {
             return;
         }
-        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, xwVar)));
+        accessibilityNodeInfo.setText(o.f(2131754858, o.g(this.a, this.b, ywVar)));
     }
 
     @Override // android.view.View
@@ -111,27 +111,28 @@ public final class nw extends View implements kub, zw {
         nw nwVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        jo5 jo5Var = this.a;
-        jo5Var.getClass();
-        this.d = am.M(18.0f);
-        jo5Var.getClass();
-        this.e = am.M(8.0f);
-        TL_iv.pageBlockSubtitle pageblocksubtitle = this.f;
-        if (pageblocksubtitle != null) {
-            TL_iv.RichText richText = pageblocksubtitle.text;
-            jo5 jo5Var2 = this.a;
-            int h = zr8.h(jo5Var2, 36.0f, size);
-            TL_iv.pageBlockSubtitle pageblocksubtitle2 = this.f;
-            zx zxVar = this.b;
+        ep5 ep5Var = this.a;
+        ep5Var.getClass();
+        this.d = bm.M(18.0f);
+        ep5Var.getClass();
+        this.e = bm.M(8.0f);
+        TL_iv.pageBlockSubheader pageblocksubheader = this.f;
+        if (pageblocksubheader != null) {
+            TL_iv.RichText richText = pageblocksubheader.text;
+            ep5 ep5Var2 = this.a;
+            int h = zs8.h(ep5Var2, 36.0f, size);
+            TL_iv.pageBlockSubheader pageblocksubheader2 = this.f;
+            ay ayVar = this.b;
             nwVar = this;
-            xw n = o.n(jo5Var2, nwVar, null, richText, h, 0, pageblocksubtitle2, (zxVar == null || !zxVar.H) ? Layout.Alignment.ALIGN_NORMAL : u8b.a(), 0, this.b);
+            yw n = o.n(ep5Var2, nwVar, null, richText, h, 0, pageblocksubheader2, (ayVar == null || !ayVar.H) ? Layout.Alignment.ALIGN_NORMAL : hab.a(), 0, this.b);
             nwVar.c = n;
             if (n != null) {
-                jo5Var.getClass();
-                i3 = nwVar.c.d.getHeight() + am.M(16.0f);
-                xw xwVar = nwVar.c;
-                xwVar.s = nwVar.d;
-                xwVar.w = nwVar.e;
+                int height = n.d.getHeight() + nwVar.e;
+                int i4 = nwVar.e;
+                i3 = height + i4;
+                yw ywVar = nwVar.c;
+                ywVar.s = nwVar.d;
+                ywVar.w = i4;
             } else {
                 i3 = 0;
             }
@@ -147,8 +148,8 @@ public final class nw extends View implements kub, zw {
         return o.i(this.a, this.b, motionEvent, this, this.c, this.d, this.e) || super.onTouchEvent(motionEvent);
     }
 
-    public void setBlock(TL_iv.pageBlockSubtitle pageblocksubtitle) {
-        this.f = pageblocksubtitle;
+    public void setBlock(TL_iv.pageBlockSubheader pageblocksubheader) {
+        this.f = pageblocksubheader;
         requestLayout();
     }
 }

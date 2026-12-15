@@ -1,18 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class cod {
-    public static final qv2 a = new qv2("COMPLETING_ALREADY", (byte) 3);
-    public static final qv2 b = new qv2("COMPLETING_WAITING_CHILDREN", (byte) 3);
-    public static final qv2 c = new qv2("COMPLETING_RETRY", (byte) 3);
-    public static final qv2 d = new qv2("TOO_LATE_TO_CANCEL", (byte) 3);
-    public static final qv2 e = new qv2("SEALED", (byte) 3);
-    public static final a54 f = new a54(false);
-    public static final a54 g = new a54(true);
+import j$.util.Objects;
 
-    public static final Object a(Object obj) {
-        uu5 uu5Var = obj instanceof uu5 ? (uu5) obj : null;
-        return uu5Var != null ? uu5Var.a : obj;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class cod extends bmd {
+    public final transient Object[] r;
+    public final transient boolean s;
+    public final transient int w;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public cod(int i, int i2, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
+        this.w = i2;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        flf.a(i, this.w);
+        Object obj = this.r[(i << 1) + (this.s ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.w;
     }
 }

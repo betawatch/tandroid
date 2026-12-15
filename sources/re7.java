@@ -1,84 +1,89 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class re7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ li7 b;
-    public final /* synthetic */ vn6 c;
+    public final /* synthetic */ ij7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int h;
 
-    public /* synthetic */ re7(li7 li7Var, vn6 vn6Var, byte b) {
+    public /* synthetic */ re7(ij7 ij7Var, long j, int i, boolean z, int i2, int i3, byte b) {
         this.a = b;
-        this.b = li7Var;
-        this.c = vn6Var;
+        this.b = ij7Var;
+        this.c = j;
+        this.d = i;
+        this.e = z;
+        this.f = i2;
+        this.h = i3;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:16:0x0049  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0068  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        TLRPC.Message message;
-        byte b = 0;
+        boolean z;
+        int i;
         switch (this.a) {
             case 0:
-                li7 li7Var = this.b;
-                vn6 vn6Var = this.c;
-                pw7 notificationsController = li7Var.getNotificationsController();
-                notificationsController.getClass();
-                if (vn6Var.m() != 0) {
-                    for (int i = 0; i < vn6Var.m(); i++) {
-                        ArrayList arrayList = (ArrayList) vn6Var.n(i);
-                        if (arrayList != null) {
-                            for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                                ca7 ca7Var = (ca7) arrayList.get(i2);
-                                if (ca7Var != null && (message = ca7Var.k) != null) {
-                                    TLRPC.MessageAction messageAction = message.action;
-                                    if (messageAction instanceof TLRPC.TL_messageActionConferenceCall) {
-                                        TLRPC.TL_messageActionConferenceCall tL_messageActionConferenceCall = (TLRPC.TL_messageActionConferenceCall) messageAction;
-                                        if (tL_messageActionConferenceCall.active || tL_messageActionConferenceCall.missed) {
-                                            VoIPGroupNotification.hide(a.b, notificationsController.currentAccount, ca7Var.f1());
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    new ArrayList(0);
-                    pw7.l0.b(new fk7(notificationsController, vn6Var, (byte) 25));
-                }
-                z6c z6cVar = li7Var.j4;
-                z6cVar.getClass();
-                HashSet hashSet = new HashSet();
-                for (int i3 = 0; i3 < vn6Var.m(); i3++) {
-                    ArrayList arrayList2 = (ArrayList) vn6Var.n(i3);
-                    for (int i4 = 0; i4 < arrayList2.size(); i4++) {
-                        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) z6cVar.e.f(z6c.p(((ca7) arrayList2.get(i4)).f1(), -ca7.B0(((ca7) arrayList2.get(i4)).k)));
-                        if (tL_forumTopic != null) {
-                            tL_forumTopic.topMessage = ((ca7) arrayList2.get(i4)).k;
-                            hashSet.add(Long.valueOf(-ca7.B0(((ca7) arrayList2.get(i4)).k)));
-                        }
-                    }
-                }
-                Iterator it = hashSet.iterator();
-                while (it.hasNext()) {
-                    z6cVar.y(((Long) it.next()).longValue(), true);
-                }
-                break;
-            case 1:
-                am.f3(new re7(this.b, this.c, b));
+                bm.f3(new re7(this.b, this.c, this.d, this.e, this.f, this.h, (byte) 1));
                 break;
             default:
-                li7 li7Var2 = this.b;
-                vn6 vn6Var2 = this.c;
-                for (int i5 = 0; i5 < vn6Var2.m(); i5++) {
-                    li7Var2.A5(0, vn6Var2.j(i5), (ArrayList) vn6Var2.n(i5));
+                ij7 ij7Var = this.b;
+                mx7 notificationsController = ij7Var.getNotificationsController();
+                long j = this.c;
+                notificationsController.L(null, j, this.d, 0, this.e);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) ij7Var.T.f(j);
+                if (dialog != null) {
+                    int i2 = dialog.unread_count;
+                    int i3 = this.f;
+                    if (i3 != 0) {
+                        int i4 = dialog.top_message;
+                        int i5 = this.h;
+                        if (i5 > i4) {
+                            int max = Math.max(i2 - i3, 0);
+                            dialog.unread_count = max;
+                            if (i5 != Integer.MAX_VALUE && max > (i = i5 - dialog.top_message)) {
+                                dialog.unread_count = i;
+                            }
+                            z = dialog.unread_mark;
+                            if (z) {
+                                dialog.unread_mark = false;
+                                ij7Var.getMessagesStorage().J1(dialog.id, false);
+                            }
+                            if ((i2 == 0 || z) && dialog.unread_count == 0) {
+                                ij7Var.p2(j, 0L, null);
+                                if (ij7Var.l0()) {
+                                    ij7Var.i5(null);
+                                    ij7Var.getNotificationCenter().k(3, new Object[0]);
+                                }
+                            }
+                            ij7Var.getNotificationCenter().k(2, 256);
+                        }
+                    }
+                    dialog.unread_count = 0;
+                    z = dialog.unread_mark;
+                    if (z) {
+                    }
+                    if (i2 == 0) {
+                    }
+                    ij7Var.p2(j, 0L, null);
+                    if (ij7Var.l0()) {
+                    }
+                    ij7Var.getNotificationCenter().k(2, 256);
                 }
-                li7Var2.getNotificationCenter().k(3, new Object[0]);
+                LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                longSparseIntArray.put(j, 0);
+                ij7Var.getNotificationsController().J(longSparseIntArray);
                 break;
         }
     }

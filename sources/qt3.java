@@ -1,87 +1,270 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.RecordingCanvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.UUID;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qt3 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<qt3> CREATOR = new p41(15);
-    public final pt3[] a;
-    public int b;
-    public final String c;
-    public final int d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qt3 {
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final byte d;
+    public boolean e;
+    public final RenderNode[] f;
+    public long g;
+    public final RectF h = new RectF();
+    public final lob i = new lob();
+    public final ArrayList j = new ArrayList();
+    public int k;
+    public int l;
+    public Rect m;
 
-    public qt3(Parcel parcel) {
-        this.c = parcel.readString();
-        pt3[] pt3VarArr = (pt3[]) parcel.createTypedArray(pt3.CREATOR);
-        String str = nkc.a;
-        this.a = pt3VarArr;
-        this.d = pt3VarArr.length;
-    }
-
-    public final qt3 a(String str) {
-        return Objects.equals(this.c, str) ? this : new qt3(str, false, this.a);
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        pt3 pt3Var = (pt3) obj;
-        pt3 pt3Var2 = (pt3) obj2;
-        UUID uuid = x61.b;
-        return uuid.equals(pt3Var.b) ? uuid.equals(pt3Var2.b) ? 0 : 1 : pt3Var.b.compareTo(pt3Var2.b);
-    }
-
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public qt3(boolean z) {
+        boolean e = we6.e(262144);
+        this.a = e;
+        this.c = true;
+        this.d = (e || z) ? (byte) 1 : (byte) 8;
+        this.b = z;
+        this.f = new RenderNode[e ? 2 : 1];
+        int i = 0;
+        while (true) {
+            RenderNode[] renderNodeArr = this.f;
+            if (i >= renderNodeArr.length) {
+                return;
+            }
+            renderNodeArr[i] = iw1.k();
+            i++;
         }
-        if (obj != null && qt3.class == obj.getClass()) {
-            qt3 qt3Var = (qt3) obj;
-            if (Objects.equals(this.c, qt3Var.c) && Arrays.equals(this.a, qt3Var.a)) {
-                return true;
+    }
+
+    public static float a(float f, float f2) {
+        float f3 = (f > 0.0f ? (f * 0.57735f) + 0.5f : 0.0f) / f2;
+        return Math.max(1.0f, f3 > 0.5f ? (f3 - 0.5f) / 0.57735f : 0.0f);
+    }
+
+    public final void b(Canvas canvas, int i) {
+        if (!canvas.isHardwareAccelerated()) {
+            irb.a();
+            return;
+        }
+        boolean z = this.a;
+        if (!z && this.c) {
+            canvas.drawRenderNode(this.f[0]);
+            return;
+        }
+        if (i == -2) {
+            canvas.drawRenderNode(this.f[!z ? 1 : 0]);
+        } else if (i == -4) {
+            canvas.drawRenderNode(this.f[0]);
+        } else if (i == -3) {
+            canvas.drawRenderNode(this.f[1]);
+        }
+    }
+
+    public final void c(Canvas canvas, int i) {
+        int i2;
+        boolean z = this.a;
+        if (!z && this.c) {
+            i2 = 0;
+        } else if (i == -2) {
+            i2 = !z ? 1 : 0;
+        } else if (i == -4) {
+            i2 = 3;
+        } else if (i != -3) {
+            return;
+        } else {
+            i2 = 1;
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            pt3 pt3Var = (pt3) this.j.get(i3);
+            Rect rect = pt3Var.d;
+            if (!canvas.quickReject(rect.left, rect.top, rect.right, rect.bottom)) {
+                canvas.save();
+                Rect rect2 = pt3Var.d;
+                canvas.translate(rect2.left, rect2.top);
+                RenderNode d = d(i2, i3);
+                if (!d.hasDisplayList()) {
+                    this.e = true;
+                }
+                canvas.drawRenderNode(d);
+                canvas.restore();
             }
         }
-        return false;
     }
 
-    public final int hashCode() {
-        int i = this.b;
-        if (i != 0) {
-            return i;
+    public final RenderNode d(int i, int i2) {
+        ot3 ot3Var;
+        pt3 pt3Var = (pt3) this.j.get(i2);
+        if (!this.a || (ot3Var = pt3Var.c) == null) {
+            return pt3Var.b.c[Math.min(i, r2.length - 1)];
         }
-        String str = this.c;
-        int hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.a);
-        this.b = hashCode;
-        return hashCode;
+        if (i == 3) {
+            return ot3Var.c[0];
+        }
+        if (i != 0) {
+            return pt3Var.b.c[0];
+        }
+        return ot3Var.c[r2.length - 1];
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.c);
-        parcel.writeTypedArray(this.a, 0);
+    public final void e(fp5 fp5Var, int i, int i2) {
+        int i3 = 0;
+        int i4 = 0;
+        while (true) {
+            int i5 = this.k;
+            ArrayList arrayList = this.j;
+            if (i3 < i5) {
+                pt3 pt3Var = (pt3) arrayList.get(i3);
+                Rect rect = pt3Var.d;
+                RectF rectF = this.h;
+                rectF.set(rect);
+                lob lobVar = this.i;
+                lobVar.a = 0L;
+                lobVar.b = false;
+                fp5Var.a(lobVar, rectF);
+                boolean z = lobVar.b;
+                long j = z ? -1L : lobVar.a;
+                if (z || pt3Var.e != j || !pt3Var.a.hasDisplayList()) {
+                    pt3Var.e = j;
+                    if (this.m != null) {
+                        irb.a();
+                        return;
+                    }
+                    pt3 pt3Var2 = (pt3) arrayList.get(i3);
+                    Rect rect2 = pt3Var2.d;
+                    this.m = rect2;
+                    this.l = i3;
+                    int width = rect2.width();
+                    byte b = this.d;
+                    int i6 = width / b;
+                    int height = rect2.height() / b;
+                    pt3Var2.a.setPosition(0, 0, i6, height);
+                    RecordingCanvas beginRecording = pt3Var2.a.beginRecording(i6, height);
+                    float f = 1.0f / b;
+                    beginRecording.scale(f, f);
+                    beginRecording.save();
+                    beginRecording.translate(-rect.left, -rect.top);
+                    fp5Var.e(beginRecording, rectF);
+                    beginRecording.restore();
+                    if (this.m == null) {
+                        irb.a();
+                        return;
+                    }
+                    pt3 pt3Var3 = (pt3) arrayList.get(this.l);
+                    pt3Var3.a.endRecording();
+                    ot3 ot3Var = pt3Var3.b;
+                    ot3 ot3Var2 = pt3Var3.c;
+                    RenderNode renderNode = pt3Var3.a;
+                    if (ot3Var2 != null) {
+                        ot3Var2.a(renderNode);
+                        ot3Var.a(ot3Var2.c[0]);
+                    } else {
+                        ot3Var.a(renderNode);
+                    }
+                    this.m = null;
+                    i4++;
+                }
+                i3++;
+            } else {
+                if (i4 <= 0) {
+                    return;
+                }
+                long r = my6.r(my6.r(0L, i), i2);
+                int i7 = 0;
+                boolean z2 = false;
+                while (true) {
+                    RenderNode[] renderNodeArr = this.f;
+                    if (i7 >= renderNodeArr.length) {
+                        break;
+                    }
+                    RenderNode renderNode2 = renderNodeArr[i7];
+                    r = my6.r(r, renderNode2.getUniqueId());
+                    for (int i8 = 0; i8 < this.k; i8++) {
+                        pt3 pt3Var4 = (pt3) arrayList.get(i8);
+                        RenderNode d = d(i7, i8);
+                        Rect rect3 = pt3Var4.d;
+                        r = my6.r(my6.r(my6.r(my6.r(my6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                    }
+                    if (!renderNode2.hasDisplayList()) {
+                        z2 = true;
+                    }
+                    i7++;
+                }
+                if (r == this.g && !z2) {
+                    return;
+                }
+                this.g = r;
+                int i9 = 0;
+                while (true) {
+                    RenderNode[] renderNodeArr2 = this.f;
+                    if (i9 >= renderNodeArr2.length) {
+                        return;
+                    }
+                    RenderNode renderNode3 = renderNodeArr2[i9];
+                    renderNode3.setPosition(0, 0, i, i2);
+                    RecordingCanvas beginRecording2 = renderNode3.beginRecording(i, i2);
+                    for (int i10 = 0; i10 < this.k; i10++) {
+                        pt3 pt3Var5 = (pt3) arrayList.get(i10);
+                        beginRecording2.save();
+                        Rect rect4 = pt3Var5.d;
+                        beginRecording2.translate(rect4.left, rect4.top);
+                        beginRecording2.drawRenderNode(d(i9, i10));
+                        beginRecording2.restore();
+                    }
+                    renderNode3.endRecording();
+                    i9++;
+                }
+            }
+        }
     }
 
-    public qt3(String str, boolean z, pt3... pt3VarArr) {
-        this.c = str;
-        pt3VarArr = z ? (pt3[]) pt3VarArr.clone() : pt3VarArr;
-        this.a = pt3VarArr;
-        this.d = pt3VarArr.length;
-        Arrays.sort(pt3VarArr, this);
+    public final void f(float f, float f2) {
+        for (int i = 0; i < this.k; i++) {
+            pt3 pt3Var = (pt3) this.j.get(i);
+            pt3Var.b.b(f, f2);
+            ot3 ot3Var = pt3Var.c;
+            if (ot3Var != null) {
+                ot3Var.b(f, f2);
+            }
+        }
     }
 
-    public qt3(String str, ArrayList arrayList) {
-        this(str, false, (pt3[]) arrayList.toArray(new pt3[0]));
+    public final void g(int i, ArrayList arrayList) {
+        ArrayList arrayList2;
+        this.k = i;
+        while (true) {
+            int i2 = this.k;
+            arrayList2 = this.j;
+            if (i2 <= arrayList2.size()) {
+                break;
+            } else {
+                arrayList2.add(new pt3(this));
+            }
+        }
+        for (int i3 = 0; i3 < this.k; i3++) {
+            ((pt3) arrayList2.get(i3)).a((RectF) arrayList.get(i3));
+        }
+    }
+
+    public final void h(t45 t45Var) {
+        ArrayList arrayList;
+        this.k = t45Var.b;
+        while (true) {
+            int i = this.k;
+            arrayList = this.j;
+            if (i <= arrayList.size()) {
+                break;
+            } else {
+                arrayList.add(new pt3(this));
+            }
+        }
+        for (int i2 = 0; i2 < this.k; i2++) {
+            ((pt3) arrayList.get(i2)).a(t45Var.c(i2));
+        }
     }
 }

@@ -1,31 +1,46 @@
 // default package
 
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLObject;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.messaging.FirebaseMessaging;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class um4 extends ez2 {
-    public LinkedHashMap a;
-    public Iterator b;
-    public aia c;
-    public LinkedHashMap d;
-    public Object e;
-    public /* synthetic */ Object f;
-    public final /* synthetic */ vm4 h;
-    public int n;
+public final /* synthetic */ class um4 implements OnSuccessListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ FirebaseMessaging b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public um4(vm4 vm4Var, dz2 dz2Var) {
-        super(dz2Var);
-        this.h = vm4Var;
+    public /* synthetic */ um4(FirebaseMessaging firebaseMessaging, byte b) {
+        this.a = b;
+        this.b = firebaseMessaging;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.f = obj;
-        this.n |= TLObject.FLAG_31;
-        return this.h.b(this);
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        boolean z;
+        byte b = this.a;
+        FirebaseMessaging firebaseMessaging = this.b;
+        switch (b) {
+            case 0:
+                oac oacVar = (oac) obj;
+                if (!firebaseMessaging.f.z() || oacVar.g.a() == null) {
+                    return;
+                }
+                synchronized (oacVar) {
+                    z = oacVar.f;
+                }
+                if (z) {
+                    return;
+                }
+                oacVar.e(0L);
+                return;
+            default:
+                gm2 gm2Var = (gm2) obj;
+                if (gm2Var != null) {
+                    r4f.b(gm2Var.a);
+                    firebaseMessaging.e();
+                    return;
+                }
+                return;
+        }
     }
 }

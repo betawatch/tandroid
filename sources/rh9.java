@@ -1,11 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class rh9 {
-    public final v49 a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public rh9(v49 v49Var) {
-        this.a = v49Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class rh9 extends c4 {
+    public static final Parcelable.Creator<rh9> CREATOR = new n37((byte) 14);
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        c9f.s(parcel, c9f.r(parcel, 20293));
     }
 }

@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class n22 implements tg8 {
+public final class n22 implements uh8 {
     public boolean a;
     public final /* synthetic */ HashMap b;
     public final /* synthetic */ ArrayList c;
@@ -19,13 +19,13 @@ public final class n22 implements tg8 {
         this.c = arrayList;
     }
 
-    @Override // tg8
+    @Override // uh8
     public final boolean e() {
         return true;
     }
 
-    @Override // tg8
-    public final void q(int i, boolean z, boolean z2) {
+    @Override // uh8
+    public final void l(int i, boolean z, boolean z2) {
         if (z) {
             return;
         }
@@ -39,45 +39,45 @@ public final class n22 implements tg8 {
         while (true) {
             ArrayList arrayList2 = this.c;
             if (i2 >= arrayList2.size()) {
-                ((hw1) this.d.k1).w6(i, arrayList, z2);
+                ((gw1) this.d.k1).u6(i, arrayList, z2);
                 return;
             }
             Object obj = hashMap.get(arrayList2.get(i2));
-            hfa hfaVar = new hfa();
-            arrayList.add(hfaVar);
-            zt6 zt6Var = (zt6) obj;
-            String str = zt6Var.h;
+            mga mgaVar = new mga();
+            arrayList.add(mgaVar);
+            uu6 uu6Var = (uu6) obj;
+            String str = uu6Var.h;
             if (str != null) {
-                hfaVar.c = str;
+                mgaVar.c = str;
             } else {
-                hfaVar.l = zt6Var;
+                mgaVar.l = uu6Var;
             }
-            hfaVar.e = zt6Var.c;
-            hfaVar.k = zt6Var.s;
-            CharSequence charSequence = zt6Var.I;
-            hfaVar.d = charSequence != null ? charSequence.toString() : null;
-            hfaVar.i = zt6Var.n;
-            hfaVar.j = zt6Var.r;
-            hfaVar.h = zt6Var.x;
-            TLRPC.BotInlineResult botInlineResult = zt6Var.N;
-            if (botInlineResult != null && zt6Var.H) {
-                hfaVar.m = botInlineResult;
-                hfaVar.n = zt6Var.O;
+            mgaVar.e = uu6Var.c;
+            mgaVar.k = uu6Var.s;
+            CharSequence charSequence = uu6Var.I;
+            mgaVar.d = charSequence != null ? charSequence.toString() : null;
+            mgaVar.i = uu6Var.n;
+            mgaVar.j = uu6Var.r;
+            mgaVar.h = uu6Var.x;
+            TLRPC.BotInlineResult botInlineResult = uu6Var.N;
+            if (botInlineResult != null && uu6Var.H) {
+                mgaVar.m = botInlineResult;
+                mgaVar.n = uu6Var.O;
             }
             System.currentTimeMillis();
             i2++;
         }
     }
 
-    @Override // tg8
-    public final void g() {
+    @Override // uh8
+    public final void h() {
     }
 
-    @Override // tg8
-    public final void k(Editable editable) {
+    @Override // uh8
+    public final void i(Editable editable) {
     }
 
-    @Override // tg8
-    public final void p() {
+    @Override // uh8
+    public final void j() {
     }
 }

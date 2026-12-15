@@ -1,31 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jtf extends ltf {
-    @Override // ltf
-    public final void a(long j, Object obj) {
-        yqf yqfVar = (yqf) ((qsf) tuf.g(obj, j));
-        if (yqfVar.a) {
-            yqfVar.a = false;
-        }
-    }
-
-    @Override // ltf
-    public final void b(long j, Object obj, Object obj2) {
-        qsf qsfVar = (qsf) tuf.g(obj, j);
-        qsf qsfVar2 = (qsf) tuf.g(obj2, j);
-        int size = qsfVar.size();
-        int size2 = qsfVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((yqf) qsfVar).a) {
-                qsfVar = qsfVar.zzg(size2 + size);
-            }
-            qsfVar.addAll(qsfVar2);
-        }
-        if (size > 0) {
-            qsfVar2 = qsfVar;
-        }
-        tuf.i(obj, j, qsfVar2);
-    }
+public abstract class jtf {
 }

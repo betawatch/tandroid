@@ -1,155 +1,244 @@
 // default package
 
-import java.util.ArrayDeque;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class nf1 implements smb {
-    public final ArrayDeque a = new ArrayDeque();
-    public final ArrayDeque b;
-    public final ArrayDeque c;
-    public lf1 d;
-    public long e;
-    public long f;
-    public long g;
+public final class nf1 {
+    public final /* synthetic */ byte a;
+    public byte[] b;
+    public int c;
+    public int d;
+    public int e;
+
+    public nf1(int i, int i2) {
+        this.a = (byte) 0;
+        this.c = i;
+        this.d = i2;
+        this.b = new byte[(i2 << 1) - 1];
+        this.e = 0;
+    }
+
+    public final void a() {
+        int i;
+        int i2 = this.c;
+        a7f.p(i2 >= 0 && (i2 < (i = this.e) || (i2 == i && this.d == 0)));
+    }
+
+    public final int b() {
+        return ((this.e - this.c) << 3) - this.d;
+    }
+
+    public final void c() {
+        if (this.d == 0) {
+            return;
+        }
+        this.d = 0;
+        this.c++;
+        a();
+    }
+
+    public final int d() {
+        a7f.p(this.d == 0);
+        return this.c;
+    }
+
+    public final boolean e() {
+        switch (this.a) {
+            case 1:
+                boolean z = (this.b[this.c] & (128 >> this.d)) != 0;
+                m();
+                return z;
+            default:
+                boolean z2 = (((this.b[this.d] & 255) >> this.e) & 1) == 1;
+                n(1);
+                return z2;
+        }
+    }
+
+    public final int f(int i) {
+        switch (this.a) {
+            case 1:
+                if (i == 0) {
+                    return 0;
+                }
+                this.d += i;
+                int i2 = 0;
+                while (true) {
+                    int i3 = this.d;
+                    if (i3 <= 8) {
+                        byte[] bArr = this.b;
+                        int i4 = this.c;
+                        int i5 = (i2 | ((bArr[i4] & 255) >> (8 - i3))) & ((-1) >>> (32 - i));
+                        if (i3 == 8) {
+                            this.d = 0;
+                            this.c = i4 + 1;
+                        }
+                        a();
+                        return i5;
+                    }
+                    int i6 = i3 - 8;
+                    this.d = i6;
+                    byte[] bArr2 = this.b;
+                    int i7 = this.c;
+                    this.c = i7 + 1;
+                    i2 |= (bArr2[i7] & 255) << i6;
+                }
+            default:
+                int i8 = this.d;
+                int min = Math.min(i, 8 - this.e);
+                byte[] bArr3 = this.b;
+                int i9 = i8 + 1;
+                int i10 = ((bArr3[i8] & 255) >> this.e) & (ov7.d4 >> (8 - min));
+                while (min < i) {
+                    i10 |= (bArr3[i9] & 255) << min;
+                    min += 8;
+                    i9++;
+                }
+                int i11 = i10 & ((-1) >>> (32 - i));
+                n(i);
+                return i11;
+        }
+    }
+
+    public final void g(int i, byte[] bArr) {
+        int i2 = i >> 3;
+        for (int i3 = 0; i3 < i2; i3++) {
+            byte[] bArr2 = this.b;
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            byte b = bArr2[i4];
+            int i6 = this.d;
+            byte b2 = (byte) (b << i6);
+            bArr[i3] = b2;
+            bArr[i3] = (byte) (b2 | ((bArr2[i5] & 255) >> (8 - i6)));
+        }
+        int i7 = i & 7;
+        if (i7 == 0) {
+            return;
+        }
+        byte b3 = (byte) (bArr[i2] & (ov7.d4 >> i7));
+        bArr[i2] = b3;
+        int i8 = this.d;
+        if (i8 + i7 > 8) {
+            byte[] bArr3 = this.b;
+            int i9 = this.c;
+            this.c = i9 + 1;
+            bArr[i2] = (byte) (b3 | ((bArr3[i9] & 255) << i8));
+            i8 -= 8;
+            this.d = i8;
+        }
+        int i10 = i8 + i7;
+        this.d = i10;
+        byte[] bArr4 = this.b;
+        int i11 = this.c;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (((bArr4[i11] & 255) >> (8 - i10)) << (8 - i7))));
+        if (i10 == 8) {
+            this.d = 0;
+            this.c = i11 + 1;
+        }
+        a();
+    }
+
+    public final long h(int i) {
+        if (i <= 32) {
+            int f = f(i);
+            String str = gmc.a;
+            return f & 4294967295L;
+        }
+        int f2 = f(i - 32);
+        int f3 = f(32);
+        String str2 = gmc.a;
+        return ((f2 & 4294967295L) << 32) | (f3 & 4294967295L);
+    }
+
+    public final void i(int i, byte[] bArr) {
+        a7f.p(this.d == 0);
+        System.arraycopy(this.b, this.c, bArr, 0, i);
+        this.c += i;
+        a();
+    }
+
+    public final void j(int i, byte[] bArr) {
+        this.b = bArr;
+        this.c = 0;
+        this.d = 0;
+        this.e = i;
+    }
+
+    public final void k(p68 p68Var) {
+        j(p68Var.c, p68Var.a);
+        l(p68Var.b << 3);
+    }
+
+    public final void l(int i) {
+        int i2 = i / 8;
+        this.c = i2;
+        this.d = i - (i2 << 3);
+        a();
+    }
+
+    public final void m() {
+        int i = this.d + 1;
+        this.d = i;
+        if (i == 8) {
+            this.d = 0;
+            this.c++;
+        }
+        a();
+    }
+
+    public final void n(int i) {
+        int i2;
+        switch (this.a) {
+            case 1:
+                int i3 = i / 8;
+                int i4 = this.c + i3;
+                this.c = i4;
+                int i5 = (i - (i3 << 3)) + this.d;
+                this.d = i5;
+                if (i5 > 7) {
+                    this.c = i4 + 1;
+                    this.d = i5 - 8;
+                }
+                a();
+                break;
+            default:
+                int i6 = i / 8;
+                int i7 = this.d + i6;
+                this.d = i7;
+                int i8 = (i - (i6 << 3)) + this.e;
+                this.e = i8;
+                if (i8 > 7) {
+                    i7++;
+                    this.d = i7;
+                    i8 -= 8;
+                    this.e = i8;
+                }
+                a7f.p(i7 >= 0 && (i7 < (i2 = this.c) || (i7 == i2 && i8 == 0)));
+                break;
+        }
+    }
+
+    public final void o(int i) {
+        a7f.p(this.d == 0);
+        this.c += i;
+        a();
+    }
+
+    public nf1(byte[] bArr) {
+        this.a = (byte) 2;
+        this.b = bArr;
+        this.c = bArr.length;
+    }
+
+    public nf1(int i, byte[] bArr) {
+        this.a = (byte) 1;
+        this.b = bArr;
+        this.e = i;
+    }
 
     public nf1() {
-        for (int i = 0; i < 10; i++) {
-            this.a.add(new lf1());
-        }
-        this.b = new ArrayDeque();
-        for (int i2 = 0; i2 < 2; i2++) {
-            ArrayDeque arrayDeque = this.b;
-            bf1 bf1Var = new bf1((Object) this, (byte) 1);
-            mf1 mf1Var = new mf1();
-            mf1Var.c = bf1Var;
-            arrayDeque.add(mf1Var);
-        }
-        this.c = new ArrayDeque();
-        this.g = -9223372036854775807L;
-    }
-
-    @Override // ub3
-    public final void a(long j) {
-        this.g = j;
-    }
-
-    @Override // smb
-    public final void b(long j) {
-        this.e = j;
-    }
-
-    @Override // ub3
-    public final Object d() {
-        g5f.p(this.d == null);
-        ArrayDeque arrayDeque = this.a;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        lf1 lf1Var = (lf1) arrayDeque.pollFirst();
-        this.d = lf1Var;
-        return lf1Var;
-    }
-
-    @Override // ub3
-    public final void e(Object obj) {
-        xmb xmbVar = (xmb) obj;
-        g5f.f(xmbVar == this.d);
-        lf1 lf1Var = (lf1) xmbVar;
-        if (!lf1Var.isEndOfStream()) {
-            long j = lf1Var.e;
-            if (j != Long.MIN_VALUE) {
-                long j2 = this.g;
-                if (j2 != -9223372036854775807L && j < j2) {
-                    lf1Var.clear();
-                    this.a.add(lf1Var);
-                    this.d = null;
-                }
-            }
-        }
-        long j3 = this.f;
-        this.f = 1 + j3;
-        lf1Var.s = j3;
-        this.c.add(lf1Var);
-        this.d = null;
-    }
-
-    public abstract a55 f();
-
-    @Override // ub3
-    public void flush() {
-        ArrayDeque arrayDeque;
-        this.f = 0L;
-        this.e = 0L;
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            boolean isEmpty = arrayDeque2.isEmpty();
-            arrayDeque = this.a;
-            if (isEmpty) {
-                break;
-            }
-            lf1 lf1Var = (lf1) arrayDeque2.poll();
-            String str = nkc.a;
-            lf1Var.clear();
-            arrayDeque.add(lf1Var);
-        }
-        lf1 lf1Var2 = this.d;
-        if (lf1Var2 != null) {
-            lf1Var2.clear();
-            arrayDeque.add(lf1Var2);
-            this.d = null;
-        }
-    }
-
-    public abstract void g(lf1 lf1Var);
-
-    @Override // ub3
-    /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public ymb c() {
-        ArrayDeque arrayDeque = this.b;
-        if (arrayDeque.isEmpty()) {
-            return null;
-        }
-        while (true) {
-            ArrayDeque arrayDeque2 = this.c;
-            if (arrayDeque2.isEmpty()) {
-                return null;
-            }
-            lf1 lf1Var = (lf1) arrayDeque2.peek();
-            String str = nkc.a;
-            if (lf1Var.e > this.e) {
-                return null;
-            }
-            lf1 lf1Var2 = (lf1) arrayDeque2.poll();
-            boolean isEndOfStream = lf1Var2.isEndOfStream();
-            ArrayDeque arrayDeque3 = this.a;
-            if (isEndOfStream) {
-                ymb ymbVar = (ymb) arrayDeque.pollFirst();
-                ymbVar.addFlag(4);
-                lf1Var2.clear();
-                arrayDeque3.add(lf1Var2);
-                return ymbVar;
-            }
-            g(lf1Var2);
-            if (i()) {
-                a55 f = f();
-                ymb ymbVar2 = (ymb) arrayDeque.pollFirst();
-                long j = lf1Var2.e;
-                ymbVar2.timeUs = j;
-                ymbVar2.a = f;
-                ymbVar2.b = j;
-                lf1Var2.clear();
-                arrayDeque3.add(lf1Var2);
-                return ymbVar2;
-            }
-            lf1Var2.clear();
-            arrayDeque3.add(lf1Var2);
-        }
-    }
-
-    public abstract boolean i();
-
-    @Override // ub3
-    public void release() {
+        this.a = (byte) 1;
+        this.b = gmc.b;
     }
 }

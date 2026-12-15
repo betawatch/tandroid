@@ -1,115 +1,24 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gh6 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public boolean g;
-    public int h;
-    public int i;
-    public boolean j;
-    public int k;
-
-    public static gh6 a(String str) {
-        gh6 gh6Var = null;
-        if (str != null && str.length() != 0) {
-            String[] split = str.split("\\|");
-            if (split.length >= 4) {
-                gh6Var = new gh6();
-                gh6Var.a = split[0];
-                gh6Var.b = split[1];
-                gh6Var.c = split[2].toLowerCase();
-                gh6Var.d = split[3];
-                if (split.length >= 5) {
-                    gh6Var.h = Utilities.z(split[4]).intValue();
-                }
-                gh6Var.e = split.length >= 6 ? split[5] : "";
-                gh6Var.f = split.length >= 7 ? split[6] : gh6Var.c;
-                if (split.length >= 8) {
-                    gh6Var.g = Utilities.z(split[7]).intValue() == 1;
-                }
-                if (split.length >= 9) {
-                    gh6Var.i = Utilities.z(split[8]).intValue();
-                }
-                if (split.length >= 10) {
-                    gh6Var.k = Utilities.z(split[9]).intValue();
-                } else {
-                    gh6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                }
-                if (!TextUtils.isEmpty(gh6Var.e)) {
-                    gh6Var.e = gh6Var.e.replace("-", "_");
-                }
-            }
-        }
-        return gh6Var;
-    }
-
-    public final String b() {
-        if (this.d == null || i() || j()) {
-            boolean j = j();
-            String str = this.c;
-            return j ? j10.i("unofficial_", str) : str;
-        }
-        return "local_" + this.c;
-    }
-
-    public final String c() {
-        return this.c.replace("_", "-");
-    }
-
-    public final File d() {
-        if (j()) {
-            return new File(a.h(), j10.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
-        }
-        return null;
-    }
-
-    public final File e() {
-        if (i()) {
-            return new File(a.h(), j10.k(new StringBuilder("remote_"), this.c, ".xml"));
-        }
-        if (j()) {
-            return new File(a.h(), j10.k(new StringBuilder("unofficial_"), this.c, ".xml"));
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            return null;
-        }
-        return new File(this.d);
-    }
-
-    public final String f() {
-        String str = this.e;
-        if (str == null) {
+public final class gh6 extends IOException {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public gh6(Throwable th) {
+        super(r0.toString(), th);
+        String str;
+        StringBuilder sb = new StringBuilder("Unexpected ");
+        sb.append(th.getClass().getSimpleName());
+        if (th.getMessage() != null) {
+            str = ": " + th.getMessage();
+        } else {
             str = "";
         }
-        TextUtils.isEmpty(this.f);
-        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
-    }
-
-    public final boolean g() {
-        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
-    }
-
-    public final boolean h() {
-        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
-    }
-
-    public final boolean i() {
-        return "remote".equals(this.d);
-    }
-
-    public final boolean j() {
-        return "unofficial".equals(this.d);
+        sb.append(str);
     }
 }

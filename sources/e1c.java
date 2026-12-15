@@ -1,197 +1,129 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class e1c extends e implements nu7 {
-    public whc a;
-    public LinearLayout b;
-    public t75 c;
-    public boolean d;
-    public String e;
-    public String f;
-    public boolean h;
-    public String n;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class e1c {
+    public static final /* synthetic */ long b = cy.a.objectFieldOffset(e1c.class.getDeclaredField("_size$volatile"));
+    private volatile /* synthetic */ int _size$volatile;
+    public y74[] a;
 
-    public final void a0(ArrayList arrayList, rhc rhcVar) {
-        boolean z = this.d && !TextUtils.isEmpty(this.e);
-        f1c b = f1c.b(this.currentAccount);
-        ArrayList arrayList2 = b.d;
-        if (!z) {
-            rhcVar.V();
-            String M0 = jh6.M0(2131743692, null);
-            ggc ggcVar = new ggc(9);
-            ggcVar.d = -1;
-            ggcVar.m = M0;
-            ggcVar.M(this.h);
-            arrayList.add(ggcVar);
-            rhcVar.U();
-            arrayList.add(ggc.D(jh6.a0(null, null, 2131743691, b.d(this.n, true))));
+    public final void a(y74 y74Var) {
+        y74Var.d((z74) this);
+        y74[] y74VarArr = this.a;
+        if (y74VarArr == null) {
+            y74VarArr = new y74[4];
+            this.a = y74VarArr;
+        } else if (b() >= y74VarArr.length) {
+            y74VarArr = (y74[]) Arrays.copyOf(y74VarArr, b() << 1);
+            this.a = y74VarArr;
         }
-        rhcVar.V();
-        if (!z) {
-            arrayList.add(ggc.v(jh6.M0(2131743690, null)));
-        }
-        boolean z2 = true;
-        int i = 0;
-        while (true) {
-            b.g();
-            if (i >= arrayList2.size()) {
-                break;
+        int b2 = b();
+        cy.a.putIntVolatile(this, b, b2 + 1);
+        y74VarArr[b2] = y74Var;
+        y74Var.b = b2;
+        e(b2);
+    }
+
+    public final int b() {
+        return cy.a.getIntVolatile(this, b);
+    }
+
+    public final void c(y74 y74Var) {
+        synchronized (this) {
+            if (y74Var.b() != null) {
+                d(y74Var.b);
             }
-            b.g();
-            TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList2.get(i);
-            CharSequence e = f1c.e(tL_timezone, false);
-            if (z) {
-                String replace = am.L3(tL_timezone.name).toLowerCase().replace("/", " ");
-                String lowerCase = am.L3(this.e).toLowerCase();
-                if (gp9.t(" ", lowerCase, replace) || replace.startsWith(lowerCase)) {
-                    e = am.x1(e, this.e, this.resourceProvider);
-                } else {
-                    i++;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
+    
+        if (r5.compareTo(r6) >= 0) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final y74 d(int i) {
+        Object[] objArr = this.a;
+        objArr.getClass();
+        cy.a.putIntVolatile(this, b, b() - 1);
+        if (i < b()) {
+            f(i, b());
+            int i2 = (i - 1) / 2;
+            if (i > 0) {
+                y74 y74Var = objArr[i];
+                y74Var.getClass();
+                Object obj = objArr[i2];
+                obj.getClass();
+                if (y74Var.compareTo(obj) < 0) {
+                    f(i, i2);
+                    e(i2);
                 }
             }
-            String f = f1c.f(tL_timezone);
-            ggc ggcVar2 = new ggc(10);
-            ggcVar2.d = i;
-            ggcVar2.m = e;
-            ggcVar2.o = f;
-            ggcVar2.M(TextUtils.equals(tL_timezone.id, this.n));
-            ggcVar2.g = !this.h || z;
-            arrayList.add(ggcVar2);
-            z2 = false;
-            i++;
-        }
-        rhcVar.U();
-        if (z2) {
-            arrayList.add(ggc.m(this.b));
-        } else {
-            arrayList.add(ggc.D(null));
-        }
-    }
-
-    public final void b0(ggc ggcVar, View view) {
-        if (ggcVar.d == -1) {
-            boolean z = this.h;
-            this.h = !z;
-            if (!z) {
-                String str = this.f;
-                this.n = str;
-                t75 t75Var = this.c;
-                if (t75Var != null) {
-                    t75Var.a(str);
+            while (true) {
+                int i3 = i << 1;
+                int i4 = i3 + 1;
+                if (i4 >= b()) {
+                    break;
                 }
-            }
-            ((ftb) view).setChecked(this.h);
-            this.a.h3.O(true);
-            return;
-        }
-        if (view.isEnabled()) {
-            f1c b = f1c.b(this.currentAccount);
-            ArrayList arrayList = b.d;
-            int i = ggcVar.d;
-            if (i >= 0) {
-                b.g();
-                if (i < arrayList.size()) {
-                    b.g();
-                    TLRPC.TL_timezone tL_timezone = (TLRPC.TL_timezone) arrayList.get(ggcVar.d);
-                    this.h = false;
-                    String str2 = tL_timezone.id;
-                    this.n = str2;
-                    t75 t75Var2 = this.c;
-                    if (t75Var2 != null) {
-                        t75Var2.a(str2);
-                    }
-                    if (this.d) {
-                        this.simpleActionBar.x(true);
-                    }
-                    this.a.h3.O(true);
+                Object[] objArr2 = this.a;
+                objArr2.getClass();
+                int i5 = i3 + 2;
+                if (i5 < b()) {
+                    Comparable comparable = objArr2[i5];
+                    comparable.getClass();
+                    Object obj2 = objArr2[i4];
+                    obj2.getClass();
                 }
+                i5 = i4;
+                Comparable comparable2 = objArr2[i];
+                comparable2.getClass();
+                Comparable comparable3 = objArr2[i5];
+                comparable3.getClass();
+                if (comparable2.compareTo(comparable3) <= 0) {
+                    break;
+                }
+                f(i, i5);
+                i = i5;
             }
         }
+        y74 y74Var2 = objArr[b()];
+        y74Var2.getClass();
+        y74Var2.d(null);
+        y74Var2.b = -1;
+        objArr[b()] = null;
+        return y74Var2;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(jh6.M0(2131743688, null));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new mv8(this, (byte) 20));
-        xta a = this.simpleActionBar.D().a(1, R.drawable.outline_header_search);
-        a.N();
-        a.E0 = new y20(this, (byte) 23);
-        a.setSearchFieldHint(jh6.M0(2131745492, null));
-        FrameLayout frameLayout = new FrameLayout(context);
-        whc whcVar = new whc(this, new p7b(this, (byte) 8), new cyb(this, (byte) 1), null);
-        this.a = whcVar;
-        whcVar.y1();
-        this.a.setSectionsDrawBackground(true);
-        frameLayout.addView(this.a, b1f.c(-1.0f, -1));
-        this.a.setOnScrollListener(new y6b(this, (byte) 6));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.b = linearLayout;
-        linearLayout.setOrientation(1);
-        this.b.setMinimumHeight(am.M(500.0f));
-        lf0 lf0Var = new lf0(context);
-        lf0Var.getImageReceiver().A1 = false;
-        rx6.d0(this.currentAccount).f2(lf0Var, "RestrictedEmoji", "🌖", "130_130");
-        this.b.addView(lf0Var, b1f.t(ru7.N1, ru7.N1, 49, 0, 42, 0, 12));
-        TextView textView = new TextView(context);
-        textView.setText(jh6.M0(2131743689, null));
-        hxb.X(textView, jwb.y6, this.resourceProvider);
-        textView.setTextSize(1, 15.0f);
-        this.b.addView(textView, b1f.t(-2, -2, 49, 0, 0, 0, 0));
-        this.fragmentView = frameLayout;
-        return frameLayout;
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        whc whcVar;
-        rhc rhcVar;
-        if (i != ru7.u3 || (whcVar = this.a) == null || (rhcVar = whcVar.h3) == null) {
-            return;
+    public final void e(int i) {
+        while (i > 0) {
+            y74[] y74VarArr = this.a;
+            y74VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            y74 y74Var = y74VarArr[i2];
+            y74Var.getClass();
+            y74 y74Var2 = y74VarArr[i];
+            y74Var2.getClass();
+            if (y74Var.compareTo(y74Var2) <= 0) {
+                return;
+            }
+            f(i, i2);
+            i = i2;
         }
-        rhcVar.O(true);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ye9 getListViewForSimpleGlass() {
-        return this.a;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        String c = f1c.b(this.currentAccount).c();
-        this.f = c;
-        this.h = TextUtils.equals(c, this.n);
-        getNotificationCenter().b(this, ru7.u3);
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, ru7.u3);
-        super.onFragmentDestroy();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
+    public final void f(int i, int i2) {
+        y74[] y74VarArr = this.a;
+        y74VarArr.getClass();
+        y74 y74Var = y74VarArr[i2];
+        y74Var.getClass();
+        y74 y74Var2 = y74VarArr[i];
+        y74Var2.getClass();
+        y74VarArr[i] = y74Var;
+        y74VarArr[i2] = y74Var2;
+        y74Var.b = i;
+        y74Var2.b = i2;
     }
 }

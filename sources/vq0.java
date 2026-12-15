@@ -14,7 +14,7 @@ import java.util.Set;
 import org.json.JSONObject;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final class vq0 {
     public static final HashMap g = new HashMap();
@@ -42,7 +42,7 @@ public final class vq0 {
                         this.e.add(uq0Var);
                     }
                 } catch (Exception e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                 }
             }
         }
@@ -103,7 +103,7 @@ public final class vq0 {
     }
 
     public final void e() {
-        ru7.f(this.b).k(ru7.N3, new Object[0]);
+        ov7.f(this.b).k(ov7.N3, new Object[0]);
     }
 
     public final void f() {
@@ -128,7 +128,7 @@ public final class vq0 {
                 jSONObject.put("done", uq0Var.h);
                 jSONObject.put("mime", uq0Var.e);
             } catch (Exception e) {
-                lf4.g(e, true);
+                zf4.g(e, true);
             }
             hashSet.add(jSONObject.toString());
         }

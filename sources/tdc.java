@@ -1,75 +1,71 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class tdc extends pf9 {
-    public final /* synthetic */ byte a = 1;
-    public int b;
-    public final /* synthetic */ Object c;
+public final /* synthetic */ class tdc implements jmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aec b;
 
-    public tdc(ko0 ko0Var, int i) {
-        this.c = ko0Var;
-        this.b = i;
+    public /* synthetic */ tdc(aec aecVar, byte b) {
+        this.a = b;
+        this.b = aecVar;
     }
 
-    @Override // pf9
-    public final void a(RecyclerView recyclerView, int i) {
-        y1d y1dVar;
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    this.b = 0;
-                    break;
-                }
-                break;
-            default:
-                if (i == 1 && (y1dVar = ((hzc) ((ko0) this.c).c).o0) != null) {
-                    y1dVar.a();
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // pf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // jmc
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        Object obj = this.c;
+        aec aecVar = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                wdc wdcVar = (wdc) obj;
-                kec kecVar = wdcVar.j1;
-                this.b += i2;
-                if (recyclerView.getScrollState() == 1 && Math.abs(this.b) > am.M(96.0f)) {
-                    View findFocus = kecVar.findFocus();
-                    if (findFocus == null) {
-                        findFocus = kecVar;
+                ArrayList arrayList = (ArrayList) obj;
+                kjc kjcVar = (kjc) obj2;
+                String[] strArr = aecVar.Z1;
+                arrayList.add(zhc.E(null));
+                kjcVar.G = true;
+                kjcVar.V();
+                String str = aecVar.V1;
+                arrayList.add(udc.i(3, "", str != null ? qdc.A0(qdc.F0(str, null, null, false)) : fi6.M0(2131754983, null), null, null));
+                arrayList.add(ydc.i(4, aecVar.R1, aecVar.b2, new yrb(aecVar, kjcVar, (byte) 6), new vt8(aecVar, b2), null));
+                StringBuilder sb = new StringBuilder();
+                sb.append(qdc.F0(aecVar.W1, null, null, false));
+                sb.append((aecVar.X1 == 1 || strArr == null) ? "" : o40.l(new StringBuilder(" ("), strArr[aecVar.X1], ")"));
+                arrayList.add(udc.i(5, "", qdc.A0(sb.toString()), null, new sdc(aecVar, (byte) 4)));
+                arrayList.add(ydc.i(6, aecVar.T1, false, null, new vt8(aecVar, b2), null));
+                kjcVar.U();
+                arrayList.add(zhc.E(null));
+                kjcVar.V();
+                arrayList.add(zhc.c(1, R.drawable.msg_copy, fi6.M0(2131743516, null)));
+                kjcVar.U();
+                break;
+            default:
+                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                aecVar.c2 = -1;
+                o61 o61Var = aecVar.Q1;
+                o61Var.setLoading(false);
+                if (tL_error == null) {
+                    if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
+                        aecVar.T1 = xa7.h0(tL_messages_translateResult.result.get(0), false);
+                        aecVar.S1 = false;
+                        aecVar.a2.O(true);
+                        break;
+                    } else {
+                        o61Var.setText(fi6.M0(2131747473, null));
+                        o61Var.setOnClickListener(new sdc(aecVar, (byte) 1));
+                        break;
                     }
-                    am.w1(findFocus);
-                }
-                if (i2 != 0 && kecVar.c()) {
-                    wdcVar.k1 = kecVar.getContentTopOffset();
-                    wdcVar.b.invalidate();
+                } else {
+                    zs8.v(aecVar.E, aecVar.H0, tL_error, false);
+                    o61Var.setText(fi6.M0(2131747473, null));
+                    o61Var.setOnClickListener(new sdc(aecVar, (byte) 0));
                     break;
                 }
                 break;
-            default:
-                int i3 = this.b;
-                hzc hzcVar = (hzc) ((ko0) obj).c;
-                if (i3 != 0) {
-                    recyclerView.post(new nxc(hzcVar, (byte) 9));
-                    break;
-                } else {
-                    hzcVar.J0();
-                    break;
-                }
         }
-    }
-
-    public tdc(wdc wdcVar) {
-        this.c = wdcVar;
     }
 }

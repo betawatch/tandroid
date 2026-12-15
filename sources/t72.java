@@ -7,7 +7,7 @@ import android.os.SystemClock;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class t72 {
     public long i;
@@ -18,10 +18,10 @@ public final class t72 {
     public float q;
     public float r;
     public float s;
-    public ysb u;
+    public mub u;
     public long v;
-    public final b97 x;
-    public final a97 y;
+    public final w97 x;
+    public final v97 y;
     public final /* synthetic */ u72 z;
     public float a = 0.0f;
     public int b = 0;
@@ -31,25 +31,25 @@ public final class t72 {
     public float f = 0.0f;
     public float g = 0.0f;
     public final ArrayList h = new ArrayList();
-    public final r63 j = r63.j;
-    public final int l = am.M(4.0f);
-    public final int m = am.M(2.0f) / 2;
+    public final f73 j = f73.j;
+    public final int l = bm.M(4.0f);
+    public final int m = bm.M(2.0f) / 2;
     public final RectF t = new RectF();
     public final Paint w = new Paint(1);
 
     public t72(u72 u72Var) {
         this.z = u72Var;
-        ewb ewbVar = u72Var.Q.J;
-        Drawable drawable = ewbVar != null ? ewbVar.getDrawable("drawableMsgOutMedia") : null;
-        this.x = (b97) (drawable == null ? jwb.Q0("drawableMsgOutMedia") : drawable);
-        this.y = new a97();
+        rxb rxbVar = u72Var.Q.J;
+        Drawable drawable = rxbVar != null ? rxbVar.getDrawable("drawableMsgOutMedia") : null;
+        this.x = (w97) (drawable == null ? vxb.P0("drawableMsgOutMedia") : drawable);
+        this.y = new v97();
     }
 
     public final float a() {
         float groupHeightUnit;
         v72 v72Var = this.z.Q;
         groupHeightUnit = v72Var.getGroupHeightUnit();
-        return v72Var.getPreviewScale() * am.U1(this.g, this.e, this.j.getInterpolation(Math.min(1.0f, (SystemClock.elapsedRealtime() - this.c) / 200.0f))) * groupHeightUnit;
+        return v72Var.getPreviewScale() * bm.U1(this.g, this.e, this.j.getInterpolation(Math.min(1.0f, (SystemClock.elapsedRealtime() - this.c) / 200.0f))) * groupHeightUnit;
     }
 
     public final void b(p72 p72Var, boolean z) {
@@ -65,8 +65,8 @@ public final class t72 {
         long j2 = 200;
         if (j < 200) {
             float f = j / 200.0f;
-            this.g = am.U1(this.g, this.e, f);
-            this.f = am.U1(this.f, this.d, f);
+            this.g = bm.U1(this.g, this.e, f);
+            this.f = bm.U1(this.f, this.d, f);
         } else {
             this.g = this.e;
             this.f = this.d;
@@ -84,11 +84,11 @@ public final class t72 {
             if (i >= size) {
                 break;
             }
-            vt6 vt6Var = (vt6) arrayList2.get(i);
-            u97 u97Var = (u97) hashMap.get(vt6Var);
+            qu6 qu6Var = (qu6) arrayList2.get(i);
+            pa7 pa7Var = (pa7) hashMap.get(qu6Var);
             long j3 = j2;
             int i2 = i;
-            this.i = Math.max(this.i, vt6Var.N);
+            this.i = Math.max(this.i, qu6Var.N);
             int size2 = arrayList.size();
             int i3 = 0;
             while (true) {
@@ -96,7 +96,7 @@ public final class t72 {
                     break;
                 }
                 s72 s72Var2 = (s72) arrayList.get(i3);
-                if (s72Var2.b == vt6Var) {
+                if (s72Var2.b == qu6Var) {
                     s72Var = s72Var2;
                     break;
                 }
@@ -104,11 +104,11 @@ public final class t72 {
             }
             if (s72Var == null) {
                 s72 s72Var3 = new s72(this);
-                s72Var3.f(vt6Var);
-                s72Var3.d(p72Var, u97Var, z);
+                s72Var3.f(qu6Var);
+                s72Var3.d(p72Var, pa7Var, z);
                 arrayList.add(s72Var3);
             } else {
-                s72Var.d(p72Var, u97Var, z);
+                s72Var.d(p72Var, pa7Var, z);
             }
             i = i2 + 1;
             j2 = j3;
@@ -122,9 +122,9 @@ public final class t72 {
                 if (s72Var4.k > 0.0f || s72Var4.h + j4 > elapsedRealtime) {
                     s72Var4.d(null, null, z);
                 } else {
-                    pxa pxaVar = s72Var4.s;
-                    if (pxaVar != null) {
-                        pxaVar.b(s72Var4.O.z);
+                    yya yyaVar = s72Var4.s;
+                    if (yyaVar != null) {
+                        yyaVar.b(s72Var4.O.z);
                         s72Var4.s = null;
                     }
                     arrayList.remove(i4);

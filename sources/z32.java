@@ -5,19 +5,19 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class z32 extends p22 {
-    public bv J;
+    public cv J;
     public int K;
     public js0 L;
     public uz0 M;
     public byte N;
-    public tv2 O;
+    public fw2 O;
 
     @Override // p22
-    public final void N(int i, int i2) {
-        bv bvVar = this.J;
+    public final void O(int i, int i2) {
+        cv cvVar = this.J;
         uz0 uz0Var = this.M;
         b32 b32Var = this.d;
         if (b32Var.m()) {
@@ -28,59 +28,59 @@ public final class z32 extends p22 {
             this.N = (byte) 3;
         }
         ((FrameLayout.LayoutParams) getLayoutParams()).topMargin = b32Var.N0();
-        int M = ((i - am.M(12.0f)) - am.M(10.0f)) / this.N;
+        int M = ((i - bm.M(12.0f)) - bm.M(10.0f)) / this.N;
         if (this.K != M) {
             this.K = M;
             uz0Var.f();
         }
-        this.L.x1(Math.max(1, ((this.N - 1) * am.M(5.0f)) + (M * this.N)));
+        this.L.x1(Math.max(1, ((this.N - 1) * bm.M(5.0f)) + (M * this.N)));
         ((ArrayList) uz0Var.e).size();
         b32Var.N0();
-        int M2 = (b32Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - am.M(52.0f);
+        int M2 = (b32Var.l() ? (int) (i2 / 3.5f) : (i2 / 5) << 1) - bm.M(52.0f);
         if (M2 < 0) {
             M2 = 0;
         }
-        if (bvVar.getPaddingTop() != M2) {
-            bvVar.setPadding(am.M(6.0f), M2, am.M(6.0f), am.M(48.0f));
+        if (cvVar.getPaddingTop() != M2) {
+            cvVar.setPadding(bm.M(6.0f), M2, bm.M(6.0f), bm.M(48.0f));
         }
     }
 
     @Override // p22
-    public final void T(p22 p22Var) {
+    public final void U(p22 p22Var) {
         try {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(jh6.M0(2131745313, null));
+        setHeaderTitle(fi6.M0(2131745297, null));
         this.L.g1(0, 0);
     }
 
     @Override // p22
-    public final void V() {
-        this.J.C0(0);
+    public final void W() {
+        this.J.D0(0);
     }
 
     @Override // p22
     public int getCurrentItemTop() {
-        bv bvVar = this.J;
-        if (bvVar.getChildCount() <= 0) {
-            bvVar.setTopGlowOffset(bvVar.getPaddingTop());
+        cv cvVar = this.J;
+        if (cvVar.getChildCount() <= 0) {
+            cvVar.setTopGlowOffset(cvVar.getPaddingTop());
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        View childAt = bvVar.getChildAt(0);
-        ie9 ie9Var = (ie9) bvVar.H(childAt);
+        View childAt = cvVar.getChildAt(0);
+        kf9 kf9Var = (kf9) cvVar.I(childAt);
         int top = childAt.getTop();
-        int M = am.M(7.0f);
-        if (top < am.M(7.0f) || ie9Var == null || ie9Var.b() != 0) {
+        int M = bm.M(7.0f);
+        if (top < bm.M(7.0f) || kf9Var == null || kf9Var.b() != 0) {
             top = M;
         }
-        bvVar.setTopGlowOffset(top);
+        cvVar.setTopGlowOffset(top);
         return top;
     }
 
     @Override // p22
     public int getFirstOffset() {
-        return am.M(56.0f) + getListTopPadding();
+        return bm.M(56.0f) + getListTopPadding();
     }
 
     @Override // p22
@@ -98,8 +98,8 @@ public final class z32 extends p22 {
         return 1;
     }
 
-    public void setDelegate(tv2 tv2Var) {
-        this.O = tv2Var;
+    public void setDelegate(fw2 fw2Var) {
+        this.O = fw2Var;
     }
 
     @Override // android.view.View

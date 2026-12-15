@@ -1,34 +1,41 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class uy4 implements s8b {
-    public final blc a;
-    public final TaskCompletionSource b;
+public final class uy4 implements ja7 {
+    public static final uy4 b = new uy4(0);
+    public final /* synthetic */ byte a;
 
-    public uy4(blc blcVar, TaskCompletionSource taskCompletionSource) {
-        this.a = blcVar;
-        this.b = taskCompletionSource;
+    public /* synthetic */ uy4(byte b2) {
+        this.a = b2;
     }
 
-    @Override // s8b
-    public final boolean a(Exception exc) {
-        this.b.trySetException(exc);
-        return true;
-    }
-
-    @Override // s8b
-    public final boolean b(qb0 qb0Var) {
-        if (qb0Var.b == 4 && !this.a.a(qb0Var)) {
-            String str = qb0Var.c;
-            if (str != null) {
-                this.b.setResult(new hb0(qb0Var.e, qb0Var.f, str));
-                return true;
-            }
-            t8d.i("Null token");
+    @Override // ja7
+    public final ub9 a(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!xy4.class.isAssignableFrom(cls)) {
+                    ei6.j("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (ub9) xy4.d(cls.asSubclass(xy4.class)).c(3);
+                } catch (Exception e) {
+                    gfc.h("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
-        return false;
+    }
+
+    @Override // ja7
+    public final boolean b(Class cls) {
+        switch (this.a) {
+            case 0:
+                return xy4.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
     }
 }

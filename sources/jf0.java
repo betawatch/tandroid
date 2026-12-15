@@ -2,41 +2,39 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jf0 extends iv5 {
-    public static final Pattern e = Pattern.compile("`+");
-    public static final Pattern f = Pattern.compile("^`+");
+public final class jf0 extends dw5 {
+    public static final Pattern e = wr6.m;
 
-    @Override // iv5
-    public final uo6 b() {
-        String a;
-        String a2 = a(f);
-        if (a2 == null) {
-            return null;
+    @Override // dw5
+    public final pp6 b() {
+        int i = this.d + 1;
+        this.d = i;
+        wr6 wr6Var = this.a;
+        wr6Var.g = i;
+        if (wr6Var.d() == '\n') {
+            n54 n54Var = new n54((byte) 1);
+            this.d++;
+            return n54Var;
         }
-        int i = this.d;
-        do {
-            a = a(e);
-            if (a == null) {
-                this.d = i;
-                return e(a2);
-            }
-        } while (!a.equals(a2));
-        wl2 wl2Var = new wl2((byte) 0);
-        String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
-        if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
-            int length = replace.length();
-            if (n4f.b(' ', replace, 0, length) != length) {
-                replace = ku2.m(1, 1, replace);
+        if (this.d < this.c.length()) {
+            String str = this.c;
+            int i2 = this.d;
+            if (e.matcher(str.substring(i2, i2 + 1)).matches()) {
+                String str2 = this.c;
+                int i3 = this.d;
+                this.a.getClass();
+                nub nubVar = new nub(str2.substring(i3, i3 + 1));
+                this.d++;
+                return nubVar;
             }
         }
-        wl2Var.h = replace;
-        return wl2Var;
+        return e("\\");
     }
 
-    @Override // iv5
+    @Override // dw5
     public final char c() {
-        return '`';
+        return '\\';
     }
 }

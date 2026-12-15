@@ -2,9 +2,9 @@
 
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class iv0 implements xkc {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class iv0 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zw0 b;
     public final /* synthetic */ ww0 c;
@@ -15,7 +15,7 @@ public final /* synthetic */ class iv0 implements xkc {
         this.c = ww0Var;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         ww0 ww0Var = this.c;

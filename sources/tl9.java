@@ -1,37 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class tl9 extends yg0 implements bw4 {
-    public final byte a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public enum tl9 {
+    b(2131745778, "BY_PRICE"),
+    c(2131749667, "BY_PRICE_DESC"),
+    d(2131745782, "BY_DATE"),
+    e(2131745780, "BY_NUMBER");
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public tl9(int i, dz2 dz2Var) {
-        super(dz2Var);
-        if (dz2Var == null || dz2Var.getContext() == e54.a) {
-            this.a = i;
-        } else {
-            ih6.i("Coroutines with restricted suspension must have EmptyCoroutineContext");
-            throw null;
-        }
-    }
+    public final int a;
 
-    @Override // bw4
-    public final int getArity() {
-        return this.a;
-    }
-
-    @Override // dz2
-    public final qz2 getContext() {
-        return e54.a;
-    }
-
-    @Override // yg0
-    public final String toString() {
-        if (getCompletion() != null) {
-            return super.toString();
-        }
-        mg9.a.getClass();
-        return ng9.a(this);
+    tl9(int i, String str) {
+        this.a = r2;
     }
 }

@@ -1,27 +1,48 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class u8e extends c4 {
-    public static final Parcelable.Creator<u8e> CREATOR = new g3e((byte) 23);
+public final class u8e implements ServiceConnection {
     public final int a;
-    public final ArrayList b;
+    public final /* synthetic */ rh0 b;
 
-    public u8e(int i, ArrayList arrayList) {
+    public u8e(rh0 rh0Var, int i) {
+        this.b = rh0Var;
         this.a = i;
-        this.b = arrayList;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.p(parcel, 3, this.b);
-        i7f.s(parcel, r);
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        rh0 rh0Var = this.b;
+        if (iBinder == null) {
+            rh0Var.z();
+            return;
+        }
+        synchronized (rh0Var.m) {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IGmsServiceBroker");
+            rh0Var.n = (queryLocalInterface == null || !(queryLocalInterface instanceof pkd)) ? new pkd(iBinder) : (pkd) queryLocalInterface;
+        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        mle mleVar = new mle(rh0Var2, 0, null);
+        zqd zqdVar = rh0Var2.k;
+        zqdVar.sendMessage(zqdVar.obtainMessage(7, i, -1, mleVar));
+    }
+
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        rh0 rh0Var = this.b;
+        synchronized (rh0Var.m) {
+            rh0Var.n = null;
+        }
+        rh0 rh0Var2 = this.b;
+        int i = this.a;
+        zqd zqdVar = rh0Var2.k;
+        zqdVar.sendMessage(zqdVar.obtainMessage(6, i, 1));
     }
 }

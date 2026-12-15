@@ -1,20 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.TaskCompletionSource;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yfd extends fsb {
-    public final /* synthetic */ esb d;
+public final class yfd implements cgd, IInterface {
+    public final IBinder a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yfd(esb esbVar, hb4[] hb4VarArr, boolean z, int i) {
-        super(hb4VarArr, z, i);
-        this.d = esbVar;
+    public yfd(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    @Override // fsb
-    public final void c(h55 h55Var, TaskCompletionSource taskCompletionSource) {
-        this.d.a.accept(h55Var, taskCompletionSource);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

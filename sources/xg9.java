@@ -1,178 +1,115 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import java.util.List;
+import android.graphics.PointF;
+import android.util.Log;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class xg9 extends g17 implements ug9 {
-    public final String f;
-    public String g;
-    public String h;
-    public boolean i;
-    public int k;
-    public tg9 l;
-    public final /* synthetic */ zg9 n;
-    public int j = -1;
-    public int m = -1;
+public abstract class xg9 {
+    public int a = -1;
+    public RecyclerView b;
+    public mg9 c;
+    public boolean d;
+    public boolean e;
+    public View f;
+    public final wg9 g;
+    public boolean h;
 
-    public xg9(zg9 zg9Var, String str) {
-        this.n = zg9Var;
-        this.f = str;
+    public xg9() {
+        wg9 wg9Var = new wg9();
+        wg9Var.d = -1;
+        wg9Var.f = false;
+        wg9Var.g = 0;
+        wg9Var.a = 0;
+        wg9Var.b = 0;
+        wg9Var.c = TLObject.FLAG_31;
+        wg9Var.e = null;
+        this.g = wg9Var;
     }
 
-    @Override // ug9
-    public final int a() {
-        return this.m;
+    public static void b(PointF pointF) {
+        float f = pointF.x;
+        float f2 = pointF.y;
+        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
+        pointF.x /= sqrt;
+        pointF.y /= sqrt;
     }
 
-    @Override // ug9
-    public final void b(tg9 tg9Var) {
-        wg9 wg9Var = new wg9(this);
-        this.l = tg9Var;
-        int i = tg9Var.e;
-        tg9Var.e = i + 1;
-        int i2 = tg9Var.d;
-        tg9Var.d = i2 + 1;
-        Bundle bundle = new Bundle();
-        bundle.putString("memberRouteId", this.f);
-        tg9Var.b(11, i2, i, null, bundle);
-        tg9Var.n.put(i2, wg9Var);
-        this.m = i;
-        if (this.i) {
-            tg9Var.a(i);
-            int i3 = this.j;
-            if (i3 >= 0) {
-                tg9Var.c(this.m, i3);
-                this.j = -1;
+    public PointF a(int i) {
+        mg9 mg9Var = this.c;
+        if (mg9Var instanceof lb6) {
+            return ((lb6) mg9Var).D0(i);
+        }
+        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + lb6.class.getCanonicalName());
+        return null;
+    }
+
+    public final void c(int i, int i2) {
+        PointF a;
+        RecyclerView recyclerView = this.b;
+        if (this.a == -1 || recyclerView == null) {
+            h();
+        }
+        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
+            float f = a.x;
+            if (f != 0.0f || a.y != 0.0f) {
+                recyclerView.z0((int) Math.signum(f), (int) Math.signum(a.y), null);
             }
-            int i4 = this.k;
-            if (i4 != 0) {
-                tg9Var.d(this.m, i4);
-                this.k = 0;
+        }
+        this.d = false;
+        View view = this.f;
+        wg9 wg9Var = this.g;
+        if (view != null) {
+            this.b.getClass();
+            if (RecyclerView.U(view) == this.a) {
+                View view2 = this.f;
+                yg9 yg9Var = recyclerView.v0;
+                g(view2, wg9Var);
+                wg9Var.a(recyclerView);
+                h();
+            } else {
+                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
+                this.f = null;
+            }
+        }
+        if (this.e) {
+            yg9 yg9Var2 = recyclerView.v0;
+            d(i, i2, wg9Var);
+            boolean z = wg9Var.d >= 0;
+            wg9Var.a(recyclerView);
+            if (z && this.e) {
+                this.d = true;
+                recyclerView.s0.a();
             }
         }
     }
 
-    @Override // ug9
-    public final void c() {
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            int i = this.m;
-            int i2 = tg9Var.d;
-            tg9Var.d = i2 + 1;
-            tg9Var.b(4, i2, i, null, null);
-            this.l = null;
-            this.m = 0;
+    public abstract void d(int i, int i2, wg9 wg9Var);
+
+    public abstract void f();
+
+    public abstract void g(View view, wg9 wg9Var);
+
+    public final void h() {
+        if (this.e) {
+            this.e = false;
+            f();
+            this.b.v0.a = -1;
+            this.f = null;
+            this.a = -1;
+            this.d = false;
+            mg9 mg9Var = this.c;
+            if (mg9Var.e == this) {
+                mg9Var.e = null;
+            }
+            this.c = null;
+            this.b = null;
         }
     }
 
-    @Override // h17
-    public final void d() {
-        zg9 zg9Var = this.n;
-        zg9Var.w.remove(this);
-        c();
-        zg9Var.r();
-    }
-
-    @Override // h17
-    public final void e() {
-        this.i = true;
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            tg9Var.a(this.m);
-        }
-    }
-
-    @Override // h17
-    public final void f(int i) {
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            tg9Var.c(this.m, i);
-        } else {
-            this.j = i;
-            this.k = 0;
-        }
-    }
-
-    @Override // h17
-    public final void g() {
-        h(0);
-    }
-
-    @Override // h17
-    public final void h(int i) {
-        this.i = false;
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            int i2 = this.m;
-            Bundle j = xz6.j(i, "unselectReason");
-            int i3 = tg9Var.d;
-            tg9Var.d = i3 + 1;
-            tg9Var.b(6, i3, i2, null, j);
-        }
-    }
-
-    @Override // h17
-    public final void i(int i) {
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            tg9Var.d(this.m, i);
-        } else {
-            this.k += i;
-        }
-    }
-
-    @Override // g17
-    public final String j() {
-        return this.g;
-    }
-
-    @Override // g17
-    public final String k() {
-        return this.h;
-    }
-
-    @Override // g17
-    public final void m(String str) {
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            int i = this.m;
-            tg9Var.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putString("memberRouteId", str);
-            int i2 = tg9Var.d;
-            tg9Var.d = i2 + 1;
-            tg9Var.b(12, i2, i, null, bundle);
-        }
-    }
-
-    @Override // g17
-    public final void n(String str) {
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            int i = this.m;
-            tg9Var.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putString("memberRouteId", str);
-            int i2 = tg9Var.d;
-            tg9Var.d = i2 + 1;
-            tg9Var.b(13, i2, i, null, bundle);
-        }
-    }
-
-    @Override // g17
-    public final void o(List list) {
-        tg9 tg9Var = this.l;
-        if (tg9Var != null) {
-            int i = this.m;
-            tg9Var.getClass();
-            Bundle bundle = new Bundle();
-            bundle.putStringArrayList("memberRouteIds", new ArrayList<>(list));
-            int i2 = tg9Var.d;
-            tg9Var.d = i2 + 1;
-            tg9Var.b(14, i2, i, null, bundle);
-        }
+    public void e() {
     }
 }

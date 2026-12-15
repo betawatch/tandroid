@@ -1,30 +1,29 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
+import android.view.View;
 import android.view.ViewGroup;
 import java.io.File;
 import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class b91 extends s81 {
-    public ws2 n;
-    public final ArrayList r;
-    public zo2 s;
-    public final /* synthetic */ g91 w;
+public final class b91 extends v81 {
+    public final ArrayList n;
+    public final /* synthetic */ j91 r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b91(g91 g91Var) {
-        super(g91Var, 1);
-        this.w = g91Var;
-        this.r = new ArrayList();
+    public b91(j91 j91Var) {
+        super(j91Var, 2);
+        this.r = j91Var;
+        this.n = new ArrayList();
     }
 
-    @Override // s81, r81
+    @Override // v81, u81
     public final void F() {
         super.F();
-        ArrayList arrayList = this.r;
+        ArrayList arrayList = this.n;
         arrayList.clear();
         int i = 0;
         while (true) {
@@ -32,44 +31,44 @@ public final class b91 extends s81 {
             if (i >= arrayList2.size()) {
                 return;
             }
-            arrayList.add(new vt6(0, ((z81) arrayList2.get(i)).d.a.getPath(), 0, ((z81) arrayList2.get(i)).d.d == 1, 0, 0));
+            arrayList.add(new qu6(0, ((c91) arrayList2.get(i)).d.a.getPath(), 0, ((c91) arrayList2.get(i)).d.d == 1, 0, 0));
             i++;
         }
     }
 
-    @Override // df9
-    public final void t(zf9 zf9Var, int i) {
-        if (this.s == null) {
-            zo2 zo2Var = new zo2(new ColorDrawable(jwb.x0(null, jwb.X9, false)), jwb.R4);
-            this.s = zo2Var;
-            zo2Var.x = true;
+    @Override // fg9
+    public final void t(bh9 bh9Var, int i) {
+        View view = bh9Var.a;
+        a91 a91Var = (a91) view;
+        foa foaVar = (foa) a91Var.b.getChildAt(0);
+        ArrayList arrayList = this.e;
+        o81 o81Var = ((c91) arrayList.get(i)).d;
+        boolean z = o81Var == view.getTag();
+        boolean z2 = i != arrayList.size() - 1;
+        view.setTag(o81Var);
+        File file = o81Var.a;
+        long lastModified = file.lastModified();
+        String M0 = o81Var.h == 5 ? fi6.M0(2131753926, null) : file.getName();
+        String s = fi6.s(lastModified / 1000, true);
+        String name = file.getName();
+        Pattern pattern = Utilities.a;
+        int lastIndexOf = name.lastIndexOf(46);
+        String substring = lastIndexOf != -1 ? name.substring(lastIndexOf + 1) : null;
+        foaVar.d(M0, s, substring != null ? substring.toUpperCase() : null, null, 0, z2);
+        if (!z) {
+            foaVar.setPhoto(file.getPath());
         }
-        hra hraVar = (hra) zf9Var.a;
-        l81 l81Var = ((z81) this.e.get(i)).d;
-        Object tag = hraVar.getTag();
-        ImageReceiver imageReceiver = hraVar.c;
-        boolean z = l81Var == tag;
-        hraVar.setTag(l81Var);
-        int max = (int) Math.max(100.0f, am.e1().x / am.p);
-        byte b = l81Var.d;
-        File file = l81Var.a;
-        if (b == 1) {
-            imageReceiver.d0(vs5.g("vthumb://0:" + file.getAbsolutePath()), ah4.m(max, max, "_"), this.s, null, null, 0);
-            hraVar.m(am.j0(l81Var.c, false, false), true);
-        } else {
-            imageReceiver.d0(vs5.g("thumb://0:" + file.getAbsolutePath()), ah4.m(max, max, "_"), this.s, null, null, 0);
-            hraVar.m(am.j0(l81Var.c, false, false), false);
-        }
-        hraVar.i(this.w.h.j.contains(l81Var), z);
+        foaVar.getImageView().setRoundRadius(bm.M(o81Var.h == 5 ? 20.0f : 4.0f));
+        a91Var.d = z2;
+        a91Var.c.setText(bm.j0(o81Var.c, false, false));
+        a91Var.a.a(this.r.h.j.contains(o81Var), z);
     }
 
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        if (this.n == null) {
-            this.n = new ws2(viewGroup.getContext(), null);
-        }
-        a91 a91Var = new a91(this, viewGroup.getContext(), this.n, this.w.e.getCurrentAccount());
-        a91Var.setStyle(1);
-        return new ie9(a91Var);
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        a91 a91Var = new a91(this, viewGroup.getContext(), (byte) 0);
+        a91Var.e = (byte) 2;
+        a91Var.b.addView(new foa(3, null, viewGroup.getContext()));
+        return new kf9(a91Var);
     }
 }

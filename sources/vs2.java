@@ -1,62 +1,133 @@
 // default package
 
-import android.content.Context;
-import android.content.SharedPreferences;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageManager;
 import android.os.Build;
-import android.os.Bundle;
+import android.view.View;
+import android.view.Window;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedDispatcher;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class vs2 implements v49 {
+public final class vs2 implements s96 {
+    public static byte c = 0;
+    public static Field d;
+    public static Field e;
+    public static Field f;
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public at2 b;
 
-    public /* synthetic */ vs2(Object obj, Object obj2, byte b) {
+    public /* synthetic */ vs2(at2 at2Var, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = at2Var;
     }
 
-    @Override // v49
-    public final Object get() {
-        ApplicationInfo applicationInfo;
-        Bundle bundle;
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
+    @Override // s96
+    public final void b(v96 v96Var, l96 l96Var) {
+        switch (this.a) {
             case 0:
-                es2 es2Var = (es2) obj;
-                return es2Var.f.d0(new ao2(es2Var, (ws2) obj2));
-            case 1:
-                return new gl5((Context) obj2, (String) obj);
-            default:
-                sl4 sl4Var = (sl4) obj2;
-                Context context = (Context) obj;
-                String d = sl4Var.d();
-                x83 x83Var = new x83();
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 24) {
-                    context = i >= 24 ? ui0.d(context) : null;
+                if (l96Var == l96.ON_STOP) {
+                    Window window = this.b.getWindow();
+                    View peekDecorView = window != null ? window.peekDecorView() : null;
+                    if (peekDecorView != null) {
+                        peekDecorView.cancelPendingInputEvents();
+                        return;
+                    }
+                    return;
                 }
-                SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.common.prefs:".concat(d), 0);
-                boolean z = true;
-                if (sharedPreferences.contains("firebase_data_collection_default_enabled")) {
-                    z = sharedPreferences.getBoolean("firebase_data_collection_default_enabled", true);
-                } else {
-                    try {
-                        PackageManager packageManager = context.getPackageManager();
-                        if (packageManager != null && (applicationInfo = packageManager.getApplicationInfo(context.getPackageName(), 128)) != null && (bundle = applicationInfo.metaData) != null && bundle.containsKey("firebase_data_collection_default_enabled")) {
-                            z = applicationInfo.metaData.getBoolean("firebase_data_collection_default_enabled");
-                        }
-                    } catch (PackageManager.NameNotFoundException unused) {
+                return;
+            case 1:
+                if (l96Var == l96.ON_DESTROY) {
+                    this.b.b.c = null;
+                    if (!this.b.isChangingConfigurations()) {
+                        this.b.f().a();
+                    }
+                    ys2 ys2Var = this.b.r;
+                    at2 at2Var = ys2Var.d;
+                    at2Var.getWindow().getDecorView().removeCallbacks(ys2Var);
+                    at2Var.getWindow().getDecorView().getViewTreeObserver().removeOnDrawListener(ys2Var);
+                    return;
+                }
+                return;
+            case 2:
+                at2 at2Var2 = this.b;
+                if (at2Var2.f == null) {
+                    xs2 xs2Var = (xs2) at2Var2.getLastNonConfigurationInstance();
+                    if (xs2Var != null) {
+                        at2Var2.f = xs2Var.a;
+                    }
+                    if (at2Var2.f == null) {
+                        at2Var2.f = new src();
                     }
                 }
-                x83Var.a = z;
-                return x83Var;
+                at2Var2.d.b(this);
+                return;
+            case 3:
+                if (l96Var != l96.ON_CREATE || Build.VERSION.SDK_INT < 33) {
+                    return;
+                }
+                a08 a08Var = this.b.n;
+                OnBackInvokedDispatcher a = ws2.a((at2) v96Var);
+                a08Var.getClass();
+                a.getClass();
+                a08Var.e = a;
+                a08Var.b(a08Var.g);
+                return;
+            default:
+                if (l96Var == l96.ON_DESTROY) {
+                    if (c == 0) {
+                        try {
+                            c = (byte) 2;
+                            Field declaredField = InputMethodManager.class.getDeclaredField("mServedView");
+                            e = declaredField;
+                            declaredField.setAccessible(true);
+                            Field declaredField2 = InputMethodManager.class.getDeclaredField("mNextServedView");
+                            f = declaredField2;
+                            declaredField2.setAccessible(true);
+                            Field declaredField3 = InputMethodManager.class.getDeclaredField("mH");
+                            d = declaredField3;
+                            declaredField3.setAccessible(true);
+                            c = (byte) 1;
+                        } catch (NoSuchFieldException unused) {
+                        }
+                    }
+                    if (c == 1) {
+                        InputMethodManager inputMethodManager = (InputMethodManager) this.b.getSystemService("input_method");
+                        try {
+                            Object obj = d.get(inputMethodManager);
+                            if (obj != null) {
+                                synchronized (obj) {
+                                    try {
+                                        try {
+                                            View view = (View) e.get(inputMethodManager);
+                                            if (view != null) {
+                                                if (!view.isAttachedToWindow()) {
+                                                    try {
+                                                        f.set(inputMethodManager, null);
+                                                        inputMethodManager.isActive();
+                                                    } catch (IllegalAccessException unused2) {
+                                                    }
+                                                }
+                                            }
+                                        } catch (IllegalAccessException unused3) {
+                                        }
+                                    } catch (ClassCastException unused4) {
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        } catch (IllegalAccessException unused5) {
+                            return;
+                        }
+                    }
+                    return;
+                }
+                return;
         }
+    }
+
+    public /* synthetic */ vs2() {
+        this.a = (byte) 4;
     }
 }

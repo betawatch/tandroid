@@ -15,7 +15,7 @@ import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class wt1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,12 +24,12 @@ public final /* synthetic */ class wt1 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ wt1(rx6 rx6Var, int i, boolean z, xkc xkcVar) {
+    public /* synthetic */ wt1(my6 my6Var, int i, boolean z, qmc qmcVar) {
         this.a = (byte) 8;
-        this.d = rx6Var;
+        this.d = my6Var;
         this.c = i;
         this.b = z;
-        this.e = xkcVar;
+        this.e = qmcVar;
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(14:23|(4:24|25|26|27)|(18:(3:158|159|(30:161|163|164|165|30|31|32|33|(3:36|37|34)|55|56|57|58|(5:60|62|63|(1:65)(1:141)|66)(1:147)|67|68|(3:123|124|(1:130))|70|71|(5:73|74|75|76|(3:78|(1:80)|81))|90|(1:121)(2:94|(1:96))|97|(1:99)|100|(4:104|(1:106)|107|(1:111))|112|(2:114|(1:116))|119|120))|67|68|(0)|70|71|(0)|90|(1:92)|121|97|(0)|100|(5:102|104|(0)|107|(2:109|111))|112|(0)|119|120)|29|30|31|32|33|(1:34)|55|56|57|58|(0)(0)) */
@@ -99,26 +99,26 @@ public final /* synthetic */ class wt1 implements Runnable {
                 boolean z4 = this.b;
                 ArrayList arrayList3 = (ArrayList) this.e;
                 int i3 = this.c;
-                hw1 hw1Var = xt1Var.b;
+                gw1 gw1Var = xt1Var.b;
                 if (!z4) {
-                    if (hw1Var.x4) {
+                    if (gw1Var.x4) {
                         for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                            hw1Var.getMessagesController().M3(hw1Var.e, hw1Var.f, ((Integer) arrayList3.get(i4)).intValue(), true, false, false);
+                            gw1Var.getMessagesController().M3(gw1Var.e, gw1Var.f, ((Integer) arrayList3.get(i4)).intValue(), true, false, false);
                         }
                     } else {
-                        li7 messagesController = hw1Var.getMessagesController();
-                        TLRPC.Chat chat = hw1Var.e;
-                        TLRPC.User user = hw1Var.f;
+                        ij7 messagesController = gw1Var.getMessagesController();
+                        TLRPC.Chat chat = gw1Var.e;
+                        TLRPC.User user = gw1Var.f;
                         messagesController.getClass();
                         if (chat != null || user != null) {
                             TLRPC.TL_messages_unpinAllMessages tL_messages_unpinAllMessages = new TLRPC.TL_messages_unpinAllMessages();
                             tL_messages_unpinAllMessages.peer = messagesController.j1(chat != null ? -chat.id : user.id);
-                            messagesController.getConnectionsManager().sendRequest(tL_messages_unpinAllMessages, new zb5(messagesController, chat, user, (byte) 21));
+                            messagesController.getConnectionsManager().sendRequest(tL_messages_unpinAllMessages, new uc5(messagesController, chat, user, (byte) 21));
                         }
                     }
                 }
-                if (i3 == hw1Var.R3) {
-                    hw1Var.P3 = null;
+                if (i3 == gw1Var.R3) {
+                    gw1Var.P3 = null;
                     return;
                 }
                 return;
@@ -129,32 +129,32 @@ public final /* synthetic */ class wt1 implements Runnable {
                 ((ConnectionsManager) this.d).lambda$cancelRequest$10((Runnable) this.e, this.c, this.b);
                 return;
             case 3:
-                sm3 sm3Var = (sm3) this.d;
+                fn3 fn3Var = (fn3) this.d;
                 int i5 = this.c;
                 TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal = (TLRPC.TL_messages_searchGlobal) this.e;
                 boolean z5 = this.b;
-                if (i5 == sm3Var.g0 && TextUtils.equals(tL_messages_searchGlobal.q, sm3Var.h0)) {
-                    ConnectionsManager.getInstance(sm3Var.Q).sendRequest(tL_messages_searchGlobal, new om3(sm3Var, i5, tL_messages_searchGlobal, z5, (byte) 0));
+                if (i5 == fn3Var.g0 && TextUtils.equals(tL_messages_searchGlobal.q, fn3Var.h0)) {
+                    ConnectionsManager.getInstance(fn3Var.Q).sendRequest(tL_messages_searchGlobal, new bn3(fn3Var, i5, tL_messages_searchGlobal, z5, (byte) 0));
                     return;
                 }
                 return;
             case 4:
-                um3 um3Var = (um3) this.d;
+                hn3 hn3Var = (hn3) this.d;
                 int i6 = this.c;
                 TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal2 = (TLRPC.TL_messages_searchGlobal) this.e;
                 boolean z6 = this.b;
-                if (i6 == um3Var.d0 && TextUtils.equals(tL_messages_searchGlobal2.q, um3Var.e0)) {
-                    ConnectionsManager.getInstance(um3Var.Q).sendRequest(tL_messages_searchGlobal2, new om3(um3Var, i6, tL_messages_searchGlobal2, z6, (byte) 1));
+                if (i6 == hn3Var.d0 && TextUtils.equals(tL_messages_searchGlobal2.q, hn3Var.e0)) {
+                    ConnectionsManager.getInstance(hn3Var.Q).sendRequest(tL_messages_searchGlobal2, new bn3(hn3Var, i6, tL_messages_searchGlobal2, z6, (byte) 1));
                     return;
                 }
                 return;
             case 5:
-                xe5 xe5Var = (xe5) this.d;
+                sf5 sf5Var = (sf5) this.d;
                 TLObject tLObject = (TLObject) this.e;
                 int i7 = this.c;
                 boolean z7 = this.b;
                 boolean z8 = tLObject instanceof TL_phone.exportedGroupCallInvite;
-                String[] strArr = xe5Var.E4;
+                String[] strArr = sf5Var.E4;
                 if (z8) {
                     strArr[i7] = ((TL_phone.exportedGroupCallInvite) tLObject).link;
                 } else {
@@ -169,113 +169,113 @@ public final /* synthetic */ class wt1 implements Runnable {
                         strArr[i8] = null;
                     }
                 }
-                if (z7 || !xe5Var.B0() || xe5Var.P2.b.join_muted) {
+                if (z7 || !sf5Var.B0() || sf5Var.P2.b.join_muted) {
                     c = 0;
                 } else {
                     c = 0;
                     strArr[0] = null;
                 }
-                if (strArr[c] != null || strArr[1] != null || !ve2.t0(xe5Var.O2)) {
-                    xe5Var.j1(strArr[0], strArr[1], false, z7);
+                if (strArr[c] != null || strArr[1] != null || !bf2.t0(sf5Var.O2)) {
+                    sf5Var.j1(strArr[0], strArr[1], false, z7);
                     return;
                 }
-                xe5Var.j1(null, li7.s1(xe5Var.j1.a).P2 + "/" + ve2.K(xe5Var.O2, false), true, z7);
+                sf5Var.j1(null, ij7.s1(sf5Var.j1.a).P2 + "/" + bf2.K(sf5Var.O2, false), true, z7);
                 return;
             case 6:
-                es5 es5Var = (es5) this.d;
+                zs5 zs5Var = (zs5) this.d;
                 int i9 = this.c;
                 String str2 = (String) this.e;
                 boolean z9 = this.b;
-                es5Var.getClass();
-                am.f3(new ds5(i9, str2, z9));
-                es5Var.b.u.remove(str2);
+                zs5Var.getClass();
+                bm.f3(new ys5(i9, str2, z9));
+                zs5Var.b.u.remove(str2);
                 return;
             case 7:
-                jh6 jh6Var = (jh6) this.d;
+                fi6 fi6Var = (fi6) this.d;
                 Vector vector = (Vector) this.e;
                 boolean z10 = this.b;
                 int i10 = this.c;
-                HashMap hashMap = jh6Var.N;
-                ArrayList arrayList4 = jh6Var.J;
-                HashMap hashMap2 = jh6Var.M;
-                jh6Var.I = false;
-                ArrayList arrayList5 = jh6Var.L;
+                HashMap hashMap = fi6Var.N;
+                ArrayList arrayList4 = fi6Var.J;
+                HashMap hashMap2 = fi6Var.M;
+                fi6Var.I = false;
+                ArrayList arrayList5 = fi6Var.L;
                 int size = arrayList5.size();
                 for (int i11 = 0; i11 < size; i11++) {
-                    ((gh6) arrayList5.get(i11)).k = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                    ((ci6) arrayList5.get(i11)).k = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 }
                 int size2 = vector.objects.size();
                 for (int i12 = 0; i12 < size2; i12++) {
                     TLRPC.TL_langPackLanguage tL_langPackLanguage = (TLRPC.TL_langPackLanguage) vector.objects.get(i12);
                     if (o21.a) {
-                        gp9.s(tL_langPackLanguage.name, new StringBuilder("loaded lang "));
+                        ms9.r(tL_langPackLanguage.name, new StringBuilder("loaded lang "));
                     }
-                    gh6 gh6Var = new gh6();
-                    gh6Var.b = tL_langPackLanguage.name;
-                    gh6Var.a = tL_langPackLanguage.native_name;
-                    gh6Var.c = tL_langPackLanguage.lang_code.replace('-', '_').toLowerCase();
+                    ci6 ci6Var = new ci6();
+                    ci6Var.b = tL_langPackLanguage.name;
+                    ci6Var.a = tL_langPackLanguage.native_name;
+                    ci6Var.c = tL_langPackLanguage.lang_code.replace('-', '_').toLowerCase();
                     String str3 = tL_langPackLanguage.base_lang_code;
                     if (str3 != null) {
-                        gh6Var.e = str3.replace('-', '_').toLowerCase();
+                        ci6Var.e = str3.replace('-', '_').toLowerCase();
                     } else {
-                        gh6Var.e = "";
+                        ci6Var.e = "";
                     }
-                    gh6Var.f = tL_langPackLanguage.plural_code.replace('-', '_').toLowerCase();
-                    gh6Var.g = tL_langPackLanguage.rtl;
-                    gh6Var.d = "remote";
-                    gh6Var.k = i12;
-                    gh6 F0 = jh6Var.F0(gh6Var.b());
+                    ci6Var.f = tL_langPackLanguage.plural_code.replace('-', '_').toLowerCase();
+                    ci6Var.g = tL_langPackLanguage.rtl;
+                    ci6Var.d = "remote";
+                    ci6Var.k = i12;
+                    ci6 F0 = fi6Var.F0(ci6Var.b());
                     if (F0 == null) {
-                        arrayList4.add(gh6Var);
-                        hashMap.put(gh6Var.b(), gh6Var);
+                        arrayList4.add(ci6Var);
+                        hashMap.put(ci6Var.b(), ci6Var);
                     } else {
-                        F0.b = gh6Var.b;
-                        F0.a = gh6Var.a;
-                        F0.e = gh6Var.e;
-                        F0.f = gh6Var.f;
-                        F0.d = gh6Var.d;
-                        F0.k = gh6Var.k;
-                        gh6Var = F0;
+                        F0.b = ci6Var.b;
+                        F0.a = ci6Var.a;
+                        F0.e = ci6Var.e;
+                        F0.f = ci6Var.f;
+                        F0.d = ci6Var.d;
+                        F0.k = ci6Var.k;
+                        ci6Var = F0;
                     }
-                    if (!hashMap2.containsKey(gh6Var.b())) {
-                        arrayList5.add(gh6Var);
-                        hashMap2.put(gh6Var.b(), gh6Var);
+                    if (!hashMap2.containsKey(ci6Var.b())) {
+                        arrayList5.add(ci6Var);
+                        hashMap2.put(ci6Var.b(), ci6Var);
                     }
                 }
                 int i13 = 0;
                 while (i13 < arrayList5.size()) {
-                    gh6 gh6Var2 = (gh6) arrayList5.get(i13);
-                    if (gh6Var2.k == Integer.MAX_VALUE && gh6Var2 != jh6Var.B) {
+                    ci6 ci6Var2 = (ci6) arrayList5.get(i13);
+                    if (ci6Var2.k == Integer.MAX_VALUE && ci6Var2 != fi6Var.B) {
                         if (o21.a) {
-                            lf4.b("remove lang " + gh6Var2.b());
+                            zf4.b("remove lang " + ci6Var2.b());
                         }
                         arrayList5.remove(i13);
-                        hashMap2.remove(gh6Var2.b());
-                        arrayList4.remove(gh6Var2);
-                        hashMap.remove(gh6Var2.b());
+                        hashMap2.remove(ci6Var2.b());
+                        arrayList4.remove(ci6Var2);
+                        hashMap.remove(ci6Var2.b());
                         i13--;
                     }
                     i13++;
                 }
-                jh6Var.a1();
-                ru7.e().k(ru7.D4, new Object[0]);
+                fi6Var.a1();
+                ov7.e().k(ov7.D4, new Object[0]);
                 if (z10) {
-                    jh6Var.d(jh6Var.B, true, false, i10);
+                    fi6Var.d(fi6Var.B, true, false, i10);
                     return;
                 }
                 return;
             case 8:
-                ((rx6) this.d).d1(this.c, false, this.b, false, (xkc) this.e);
+                ((my6) this.d).d1(this.c, false, this.b, false, (qmc) this.e);
                 return;
             case 9:
-                zk7 zk7Var = (zk7) this.d;
+                wl7 wl7Var = (wl7) this.d;
                 TLRPC.User user2 = (TLRPC.User) this.e;
                 boolean z11 = this.b;
                 int i14 = this.c;
                 HashMap hashMap3 = new HashMap();
                 ArrayList arrayList6 = new ArrayList();
                 try {
-                    queryFinalized = zk7Var.b.queryFinalized("SELECT info, pinned FROM user_settings WHERE uid = " + user2.id, new Object[0]);
+                    queryFinalized = wl7Var.b.queryFinalized("SELECT info, pinned FROM user_settings WHERE uid = " + user2.id, new Object[0]);
                     try {
                         try {
                         } catch (Exception e) {
@@ -310,7 +310,7 @@ public final /* synthetic */ class wt1 implements Runnable {
                                         byteBufferValue.reuse();
                                         userFull = TLdeserialize;
                                         queryFinalized.dispose();
-                                        SQLiteDatabase sQLiteDatabase = zk7Var.getMessagesStorage().b;
+                                        SQLiteDatabase sQLiteDatabase = wl7Var.getMessagesStorage().b;
                                         Locale locale = Locale.US;
                                         queryFinalized = sQLiteDatabase.queryFinalized("SELECT mid FROM chat_pinned_v2 WHERE uid = " + user2.id + " ORDER BY mid DESC", new Object[0]);
                                         while (queryFinalized.next()) {
@@ -325,10 +325,10 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                 z = false;
                                                 z2 = true;
                                                 try {
-                                                    zk7Var.p(e, z2);
-                                                    li7 messagesController2 = zk7Var.getMessagesController();
+                                                    wl7Var.p(e, z2);
+                                                    ij7 messagesController2 = wl7Var.getMessagesController();
                                                     messagesController2.getClass();
-                                                    am.f3(new lda(messagesController2, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                    bm.f3(new pea(messagesController2, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                     if (sQLiteCursor == null) {
                                                         sQLiteCursor.dispose();
                                                         return;
@@ -336,9 +336,9 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                     return;
                                                 } catch (Throwable th3) {
                                                     th = th3;
-                                                    li7 messagesController3 = zk7Var.getMessagesController();
+                                                    ij7 messagesController3 = wl7Var.getMessagesController();
                                                     messagesController3.getClass();
-                                                    am.f3(new lda(messagesController3, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                    bm.f3(new pea(messagesController3, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                     if (sQLiteCursor != null) {
                                                         sQLiteCursor.dispose();
                                                     }
@@ -347,7 +347,7 @@ public final /* synthetic */ class wt1 implements Runnable {
                                             }
                                         }
                                         queryFinalized.dispose();
-                                        queryFinalized = zk7Var.b.queryFinalized("SELECT count, end FROM chat_pinned_count WHERE uid = " + user2.id, new Object[0]);
+                                        queryFinalized = wl7Var.b.queryFinalized("SELECT count, end FROM chat_pinned_count WHERE uid = " + user2.id, new Object[0]);
                                         if (queryFinalized.next()) {
                                             z3 = false;
                                             i2 = 0;
@@ -362,10 +362,10 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                 i = intValue2;
                                                 z = false;
                                                 z2 = true;
-                                                zk7Var.p(e, z2);
-                                                li7 messagesController22 = zk7Var.getMessagesController();
+                                                wl7Var.p(e, z2);
+                                                ij7 messagesController22 = wl7Var.getMessagesController();
                                                 messagesController22.getClass();
-                                                am.f3(new lda(messagesController22, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                bm.f3(new pea(messagesController22, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                 if (sQLiteCursor == null) {
                                                 }
                                             } catch (Throwable th4) {
@@ -373,9 +373,9 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                 sQLiteCursor = queryFinalized;
                                                 i = intValue2;
                                                 z = false;
-                                                li7 messagesController32 = zk7Var.getMessagesController();
+                                                ij7 messagesController32 = wl7Var.getMessagesController();
                                                 messagesController32.getClass();
-                                                am.f3(new lda(messagesController32, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                bm.f3(new pea(messagesController32, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                 if (sQLiteCursor != null) {
                                                 }
                                                 throw th;
@@ -394,9 +394,9 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                     th = th5;
                                                     z = z3;
                                                     i = i2;
-                                                    li7 messagesController322 = zk7Var.getMessagesController();
+                                                    ij7 messagesController322 = wl7Var.getMessagesController();
                                                     messagesController322.getClass();
-                                                    am.f3(new lda(messagesController322, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                    bm.f3(new pea(messagesController322, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                     if (sQLiteCursor != null) {
                                                     }
                                                     throw th;
@@ -406,22 +406,22 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                 z = z3;
                                                 i = i2;
                                                 z2 = true;
-                                                zk7Var.p(e, z2);
-                                                li7 messagesController222 = zk7Var.getMessagesController();
+                                                wl7Var.p(e, z2);
+                                                ij7 messagesController222 = wl7Var.getMessagesController();
                                                 messagesController222.getClass();
-                                                am.f3(new lda(messagesController222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                bm.f3(new pea(messagesController222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                 if (sQLiteCursor == null) {
                                                 }
                                             }
                                         }
                                         if (!arrayList6.isEmpty()) {
                                             try {
-                                                ArrayList S0 = zk7Var.getMediaDataController().S0(user2.id, 0L, arrayList6, true);
+                                                ArrayList S0 = wl7Var.getMediaDataController().S0(user2.id, 0L, arrayList6, true);
                                                 if (S0 != null) {
                                                     int size3 = S0.size();
                                                     for (int i15 = 0; i15 < size3; i15++) {
-                                                        ca7 ca7Var = (ca7) S0.get(i15);
-                                                        hashMap3.put(Integer.valueOf(ca7Var.f1()), ca7Var);
+                                                        xa7 xa7Var = (xa7) S0.get(i15);
+                                                        hashMap3.put(Integer.valueOf(xa7Var.f1()), xa7Var);
                                                     }
                                                 }
                                             } catch (Exception e6) {
@@ -430,10 +430,10 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                 z = z3;
                                                 i = i2;
                                                 z2 = true;
-                                                zk7Var.p(e, z2);
-                                                li7 messagesController2222 = zk7Var.getMessagesController();
+                                                wl7Var.p(e, z2);
+                                                ij7 messagesController2222 = wl7Var.getMessagesController();
                                                 messagesController2222.getClass();
-                                                am.f3(new lda(messagesController2222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                bm.f3(new pea(messagesController2222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                 if (sQLiteCursor == null) {
                                                 }
                                             } catch (Throwable th6) {
@@ -441,9 +441,9 @@ public final /* synthetic */ class wt1 implements Runnable {
                                                 arrayList6 = arrayList6;
                                                 z = z3;
                                                 i = i2;
-                                                li7 messagesController3222 = zk7Var.getMessagesController();
+                                                ij7 messagesController3222 = wl7Var.getMessagesController();
                                                 messagesController3222.getClass();
-                                                am.f3(new lda(messagesController3222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                                bm.f3(new pea(messagesController3222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                                 if (sQLiteCursor != null) {
                                                 }
                                                 throw th;
@@ -461,8 +461,8 @@ public final /* synthetic */ class wt1 implements Runnable {
                                         }
                                         if (!arrayList.isEmpty()) {
                                             ArrayList arrayList7 = new ArrayList();
-                                            zk7Var.R(TextUtils.join(",", arrayList), arrayList7);
-                                            am.f3(new z51(zk7Var, arrayList7, (byte) 21));
+                                            wl7Var.R(TextUtils.join(",", arrayList), arrayList7);
+                                            bm.f3(new z51(wl7Var, arrayList7, (byte) 21));
                                         }
                                         arrayList2 = new ArrayList();
                                         if (userFull != null && (peerSettings = userFull.settings) != null) {
@@ -477,14 +477,14 @@ public final /* synthetic */ class wt1 implements Runnable {
                                         }
                                         if (!arrayList2.isEmpty()) {
                                             ArrayList arrayList8 = new ArrayList();
-                                            zk7Var.m0(arrayList2, arrayList8, false);
+                                            wl7Var.m0(arrayList2, arrayList8, false);
                                             if (!arrayList8.isEmpty()) {
-                                                am.f3(new z51(zk7Var, arrayList8, (byte) 22));
+                                                bm.f3(new z51(wl7Var, arrayList8, (byte) 22));
                                             }
                                         }
-                                        li7 messagesController4 = zk7Var.getMessagesController();
+                                        ij7 messagesController4 = wl7Var.getMessagesController();
                                         messagesController4.getClass();
-                                        am.f3(new lda(messagesController4, user2, i14, z11, userFull, arrayList6, hashMap3, i2, z3));
+                                        bm.f3(new pea(messagesController4, user2, i14, z11, userFull, arrayList6, hashMap3, i2, z3));
                                         return;
                                     } catch (Exception e7) {
                                         e = e7;
@@ -493,10 +493,10 @@ public final /* synthetic */ class wt1 implements Runnable {
                                         i = 0;
                                         z = false;
                                         z2 = true;
-                                        zk7Var.p(e, z2);
-                                        li7 messagesController22222 = zk7Var.getMessagesController();
+                                        wl7Var.p(e, z2);
+                                        ij7 messagesController22222 = wl7Var.getMessagesController();
                                         messagesController22222.getClass();
-                                        am.f3(new lda(messagesController22222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                        bm.f3(new pea(messagesController22222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                         if (sQLiteCursor == null) {
                                         }
                                     } catch (Throwable th7) {
@@ -505,9 +505,9 @@ public final /* synthetic */ class wt1 implements Runnable {
                                         userFull = TLdeserialize;
                                         i = 0;
                                         z = false;
-                                        li7 messagesController32222 = zk7Var.getMessagesController();
+                                        ij7 messagesController32222 = wl7Var.getMessagesController();
                                         messagesController32222.getClass();
-                                        am.f3(new lda(messagesController32222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                        bm.f3(new pea(messagesController32222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                         if (sQLiteCursor != null) {
                                         }
                                         throw th;
@@ -520,10 +520,10 @@ public final /* synthetic */ class wt1 implements Runnable {
                                 z = false;
                                 sQLiteCursor = queryFinalized;
                                 z2 = true;
-                                zk7Var.p(e, z2);
-                                li7 messagesController222222 = zk7Var.getMessagesController();
+                                wl7Var.p(e, z2);
+                                ij7 messagesController222222 = wl7Var.getMessagesController();
                                 messagesController222222.getClass();
-                                am.f3(new lda(messagesController222222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                                bm.f3(new pea(messagesController222222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                                 if (sQLiteCursor == null) {
                                 }
                             }
@@ -548,9 +548,9 @@ public final /* synthetic */ class wt1 implements Runnable {
                         }
                         if (!arrayList2.isEmpty()) {
                         }
-                        li7 messagesController42 = zk7Var.getMessagesController();
+                        ij7 messagesController42 = wl7Var.getMessagesController();
                         messagesController42.getClass();
-                        am.f3(new lda(messagesController42, user2, i14, z11, userFull, arrayList6, hashMap3, i2, z3));
+                        bm.f3(new pea(messagesController42, user2, i14, z11, userFull, arrayList6, hashMap3, i2, z3));
                         return;
                     } catch (Exception e9) {
                         e = e9;
@@ -564,10 +564,10 @@ public final /* synthetic */ class wt1 implements Runnable {
                     i = i2;
                     sQLiteCursor = queryFinalized;
                     z2 = true;
-                    zk7Var.p(e, z2);
-                    li7 messagesController2222222 = zk7Var.getMessagesController();
+                    wl7Var.p(e, z2);
+                    ij7 messagesController2222222 = wl7Var.getMessagesController();
                     messagesController2222222.getClass();
-                    am.f3(new lda(messagesController2222222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                    bm.f3(new pea(messagesController2222222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                     if (sQLiteCursor == null) {
                     }
                 } catch (Throwable th8) {
@@ -575,43 +575,43 @@ public final /* synthetic */ class wt1 implements Runnable {
                     z = z3;
                     i = i2;
                     sQLiteCursor = queryFinalized;
-                    li7 messagesController322222 = zk7Var.getMessagesController();
+                    ij7 messagesController322222 = wl7Var.getMessagesController();
                     messagesController322222.getClass();
-                    am.f3(new lda(messagesController322222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
+                    bm.f3(new pea(messagesController322222, user2, i14, z11, userFull, arrayList6, hashMap3, i, z));
                     if (sQLiteCursor != null) {
                     }
                     throw th;
                 }
                 userFull = null;
                 queryFinalized.dispose();
-                SQLiteDatabase sQLiteDatabase2 = zk7Var.getMessagesStorage().b;
+                SQLiteDatabase sQLiteDatabase2 = wl7Var.getMessagesStorage().b;
                 Locale locale2 = Locale.US;
                 queryFinalized = sQLiteDatabase2.queryFinalized("SELECT mid FROM chat_pinned_v2 WHERE uid = " + user2.id + " ORDER BY mid DESC", new Object[0]);
                 while (queryFinalized.next()) {
                 }
                 queryFinalized.dispose();
-                queryFinalized = zk7Var.b.queryFinalized("SELECT count, end FROM chat_pinned_count WHERE uid = " + user2.id, new Object[0]);
+                queryFinalized = wl7Var.b.queryFinalized("SELECT count, end FROM chat_pinned_count WHERE uid = " + user2.id, new Object[0]);
                 if (queryFinalized.next()) {
                 }
                 break;
             case 10:
-                pva pvaVar = (pva) this.d;
+                xwa xwaVar = (xwa) this.d;
                 boolean z12 = this.b;
                 int i16 = this.c;
-                td2 td2Var = (td2) this.e;
-                if (z12 && pvaVar.R == null && pvaVar.S == null && pvaVar.Q == null) {
-                    pvaVar.K = (byte) 2;
-                    pvaVar.Y0 = true;
+                yd2 yd2Var = (yd2) this.e;
+                if (z12 && xwaVar.R == null && xwaVar.S == null && xwaVar.Q == null) {
+                    xwaVar.K = (byte) 2;
+                    xwaVar.Y0 = true;
                 }
-                pvaVar.W0 = false;
-                if (!pvaVar.Z0 && pvaVar.X0) {
-                    pvaVar.y(true);
+                xwaVar.W0 = false;
+                if (!xwaVar.Z0 && xwaVar.X0) {
+                    xwaVar.y(true);
                     return;
                 }
-                pvaVar.V0 = pvaVar.j1[0];
-                us3.q(i16).v(td2Var);
-                pvaVar.E();
-                pvaVar.t();
+                xwaVar.V0 = xwaVar.j1[0];
+                it3.q(i16).v(yd2Var);
+                xwaVar.E();
+                xwaVar.t();
                 return;
             default:
                 ((VoIPService) this.d).lambda$startConferenceGroupCall$58((String) this.e, this.c, this.b);
@@ -627,12 +627,12 @@ public final /* synthetic */ class wt1 implements Runnable {
         this.c = i;
     }
 
-    public /* synthetic */ wt1(pva pvaVar, boolean z, int i, td2 td2Var) {
+    public /* synthetic */ wt1(xwa xwaVar, boolean z, int i, yd2 yd2Var) {
         this.a = (byte) 10;
-        this.d = pvaVar;
+        this.d = xwaVar;
         this.b = z;
         this.c = i;
-        this.e = td2Var;
+        this.e = yd2Var;
     }
 
     public /* synthetic */ wt1(Object obj, int i, Object obj2, boolean z, byte b) {

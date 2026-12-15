@@ -1,67 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.List;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class b57 {
-    public final Object a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
+public final /* synthetic */ class b57 implements n57, o57 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ t57 b;
+    public final /* synthetic */ int c;
 
-    public b57(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
+    public /* synthetic */ b57(t57 t57Var, int i, byte b) {
+        this.a = b;
+        this.b = t57Var;
+        this.c = i;
     }
 
-    public final b57 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
+    @Override // o57
+    public final void b(fp8 fp8Var, x27 x27Var, List list) {
+        byte b = this.a;
+        int i = this.c;
+        t57 t57Var = this.b;
+        switch (b) {
+            case 1:
+                fp8Var.Z(t57Var.f(x27Var, fp8Var, i), list);
+                break;
+            case 2:
+                if (list.size() != 1) {
+                    fp8Var.r0(list, t57Var.f(x27Var, fp8Var, i), t57Var.f(x27Var, fp8Var, i + 1));
+                    break;
+                } else {
+                    fp8Var.A0(t57Var.f(x27Var, fp8Var, i), (hz6) list.get(0));
+                    break;
+                }
+            default:
+                fp8Var.Z(t57Var.f(x27Var, fp8Var, i), list);
+                break;
         }
-        return new b57(obj, this.b, this.c, this.d, this.e);
     }
 
-    public final boolean b(b57 b57Var) {
-        if (b57Var == null) {
-            return false;
+    @Override // n57
+    public final void f(fp8 fp8Var, x27 x27Var) {
+        byte b = this.a;
+        int i = this.c;
+        t57 t57Var = this.b;
+        switch (b) {
+            case 0:
+                fp8Var.W(t57Var.f(x27Var, fp8Var, i));
+                break;
+            default:
+                fp8Var.O(t57Var.f(x27Var, fp8Var, i));
+                break;
         }
-        if (this == b57Var) {
-            return true;
-        }
-        return this.a.equals(b57Var.a) && this.b == b57Var.b && this.c == b57Var.c && this.d == b57Var.d;
-    }
-
-    public final boolean c() {
-        return this.b != -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof b57)) {
-            return false;
-        }
-        b57 b57Var = (b57) obj;
-        return b(b57Var) && this.e == b57Var.e;
-    }
-
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public b57(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public b57(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public b57(Object obj) {
-        this(-1L, obj);
     }
 }

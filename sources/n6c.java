@@ -1,31 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class n6c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z6c b;
-    public final /* synthetic */ long c;
-
-    public /* synthetic */ n6c(z6c z6cVar, long j, byte b) {
-        this.a = b;
-        this.b = z6cVar;
-        this.c = j;
+public enum n6c extends t6c {
+    public n6c() {
+        super("BogusDoctype", 65);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.c;
-        z6c z6cVar = this.b;
-        switch (b) {
-            case 0:
-                z6cVar.c.put(j, 0);
-                z6cVar.getNotificationCenter().k(ru7.v5, Long.valueOf(j), Boolean.FALSE);
-                break;
-            default:
-                z6cVar.n(0, j, false);
-                break;
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.j();
+            d4cVar.c = o4cVar;
+        } else {
+            if (d != 65535) {
+                return;
+            }
+            d4cVar.j();
+            d4cVar.c = o4cVar;
         }
     }
 }

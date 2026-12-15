@@ -1,61 +1,65 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class pk9 extends fgc {
-    public static final /* synthetic */ int b = 0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class pk9 {
+    public final double a;
+    public final double b;
+    public final long c;
+    public final long d;
+    public final int e;
+    public final ArrayBlockingQueue f;
+    public final ThreadPoolExecutor g;
+    public final hfc h;
+    public final oq4 i;
+    public int j;
+    public long k;
 
-    static {
-        fgc.h(new pk9());
+    public pk9(hfc hfcVar, kka kkaVar, oq4 oq4Var) {
+        double d = kkaVar.d;
+        double d2 = kkaVar.e;
+        this.a = d;
+        this.b = d2;
+        this.c = kkaVar.f * 1000;
+        this.h = hfcVar;
+        this.i = oq4Var;
+        this.d = SystemClock.elapsedRealtime();
+        int i = (int) d;
+        this.e = i;
+        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
+        this.f = arrayBlockingQueue;
+        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
+        this.j = 0;
+        this.k = 0L;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        qk9 qk9Var = (qk9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) ggcVar.H;
-        int i = ggcVar.A;
-        String str = (String) ggcVar.m;
-        boolean z2 = ggcVar.e;
-        ewb ewbVar = qk9Var.P;
-        ca9 ca9Var = qk9Var.c;
-        ok9 ok9Var = qk9Var.d0;
-        if (ok9Var == null || qk9Var.c0 != stargiftattributepattern.document.id) {
-            qk9Var.c0 = stargiftattributepattern.document.id;
-            if (ok9Var != null) {
-                ok9Var.o(ca9Var);
-            }
-            ok9 ok9Var2 = new ok9(3, qk9Var.b0, stargiftattributepattern.document);
-            qk9Var.d0 = ok9Var2;
-            hxb.x(qk9Var, ok9Var2, jwb.E8, ewbVar, PorterDuff.Mode.SRC_IN);
+    public final int a() {
+        if (this.k == 0) {
+            this.k = System.currentTimeMillis();
         }
-        if (ca9Var.isAttachedToWindow()) {
-            qk9Var.d0.b(ca9Var);
+        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
+        int size = this.f.size();
+        int i = this.j;
+        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
+        if (this.j != min) {
+            this.j = min;
+            this.k = System.currentTimeMillis();
         }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = am.x1(charSequence, str, ewbVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new dgc(am.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        qk9Var.k(charSequence, 0, qk9Var.d0);
-        qk9Var.setChecked(z2);
+        return min;
     }
 
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new qk9(i, ewbVar, context);
+    public final void b(m90 m90Var, TaskCompletionSource taskCompletionSource) {
+        String str = "Sending report through Google DataTransport: " + m90Var.b;
+        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+            Log.d("FirebaseCrashlytics", str, null);
+        }
+        this.h.a(new ya0(null, m90Var.a, jv8.c, null), new ug((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) m90Var, (byte) 6));
     }
 }

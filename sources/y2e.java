@@ -1,38 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class y2e extends rfe {
-    private static final y2e zzb;
-    private int zzd;
-    private c4e zze;
-    private c4e zzf;
-    private int zzg;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-    static {
-        y2e y2eVar = new y2e();
-        zzb = y2eVar;
-        rfe.k(y2e.class, y2eVar);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class y2e extends w55 {
+    public final iva F;
+    public final iva G;
+    public final iva H;
+
+    public y2e(eh4 eh4Var, d65 d65Var, e65 e65Var, Context context, Looper looper) {
+        super(23, eh4Var, d65Var, e65Var, context, looper);
+        this.F = new iva(0);
+        this.G = new iva(0);
+        this.H = new iva(0);
     }
 
-    @Override // rfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (i2 == 2) {
-            return new ioe(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003᠌\u0002", new Object[]{"zzd", "zze", "zzf", "zzg", n4e.b});
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.internal.IGoogleLocationManagerService");
+        return queryLocalInterface instanceof fif ? (fif) queryLocalInterface : new fif(iBinder, "com.google.android.gms.location.internal.IGoogleLocationManagerService", (byte) 5);
+    }
+
+    @Override // rh0
+    public final vb4[] f() {
+        return c0e.a;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 11717000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.location.internal.IGoogleLocationManagerService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.location.internal.GoogleLocationManagerService.START";
+    }
+
+    @Override // rh0
+    public final void t(int i) {
+        super.t(i);
+        synchronized (this.F) {
+            this.F.clear();
         }
-        if (i2 == 3) {
-            return new y2e();
+        synchronized (this.G) {
+            this.G.clear();
         }
-        if (i2 == 4) {
-            return new t2e(zzb);
+        synchronized (this.H) {
+            this.H.clear();
         }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+    }
+
+    @Override // rh0
+    public final boolean x() {
+        return true;
     }
 }

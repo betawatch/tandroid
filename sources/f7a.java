@@ -1,95 +1,95 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class f7a {
-    public final /* synthetic */ byte a;
-    public final List b;
-    public final dac[] c;
-    public final ay4 d;
+public final class f7a implements ngc {
+    public final e7a a;
+    public final p68 b = new p68(32);
+    public int c;
+    public int d;
+    public boolean e;
+    public boolean f;
 
-    public f7a(List list, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = list;
-                this.c = new dac[list.size()];
-                ay4 ay4Var = new ay4(new cyb(this, (byte) 8));
-                this.d = ay4Var;
-                ay4Var.o(3);
-                break;
-            default:
-                this.b = list;
-                this.c = new dac[list.size()];
-                this.d = new ay4(new hj9(this, (byte) 25));
-                break;
-        }
+    public f7a(e7a e7aVar) {
+        this.a = e7aVar;
     }
 
-    public final void a(long j, o58 o58Var) {
-        if (o58Var.a() >= 9) {
-            int m = o58Var.m();
-            int m2 = o58Var.m();
-            int A = o58Var.A();
-            if (m == 434 && m2 == 1195456820 && A == 3) {
-                this.d.a(j, o58Var);
+    @Override // ngc
+    public final void a(int i, p68 p68Var) {
+        boolean z = (i & 1) != 0;
+        int A = z ? p68Var.b + p68Var.A() : -1;
+        if (this.f) {
+            if (!z) {
+                return;
+            }
+            this.f = false;
+            p68Var.N(A);
+            this.d = 0;
+        }
+        while (p68Var.a() > 0) {
+            int i2 = this.d;
+            p68 p68Var2 = this.b;
+            if (i2 < 3) {
+                if (i2 == 0) {
+                    int A2 = p68Var.A();
+                    p68Var.N(p68Var.b - 1);
+                    if (A2 == 255) {
+                        this.f = true;
+                        return;
+                    }
+                }
+                int min = Math.min(p68Var.a(), 3 - this.d);
+                p68Var.k(this.d, min, p68Var2.a);
+                int i3 = this.d + min;
+                this.d = i3;
+                if (i3 == 3) {
+                    p68Var2.N(0);
+                    p68Var2.M(3);
+                    p68Var2.O(1);
+                    int A3 = p68Var2.A();
+                    int A4 = p68Var2.A();
+                    this.e = (A3 & 128) != 0;
+                    int i4 = (((A3 & 15) << 8) | A4) + 3;
+                    this.c = i4;
+                    byte[] bArr = p68Var2.a;
+                    if (bArr.length < i4) {
+                        p68Var2.c(Math.min(4098, Math.max(i4, bArr.length << 1)));
+                    }
+                }
+            } else {
+                int min2 = Math.min(p68Var.a(), this.c - this.d);
+                p68Var.k(this.d, min2, p68Var2.a);
+                int i5 = this.d + min2;
+                this.d = i5;
+                int i6 = this.c;
+                if (i5 != i6) {
+                    continue;
+                } else {
+                    if (!this.e) {
+                        p68Var2.M(i6);
+                    } else {
+                        if (gmc.p(0, i6, -1, p68Var2.a) != 0) {
+                            this.f = true;
+                            return;
+                        }
+                        p68Var2.M(this.c - 4);
+                    }
+                    p68Var2.N(0);
+                    this.a.b(p68Var2);
+                    this.d = 0;
+                }
             }
         }
     }
 
-    public final void b(na4 na4Var, tec tecVar) {
-        byte b = this.a;
-        List list = this.b;
-        dac[] dacVarArr = this.c;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < dacVarArr.length; i++) {
-                    tecVar.a();
-                    tecVar.b();
-                    dac o0 = na4Var.o0(tecVar.d, 3);
-                    sr4 sr4Var = (sr4) list.get(i);
-                    String str = sr4Var.t;
-                    g5f.h("application/cea-608".equals(str) || "application/cea-708".equals(str), "Invalid closed caption MIME type provided: %s", str);
-                    String str2 = sr4Var.a;
-                    if (str2 == null) {
-                        tecVar.b();
-                        str2 = tecVar.e;
-                    }
-                    rr4 rr4Var = new rr4();
-                    rr4Var.a = str2;
-                    rr4Var.r = tl7.n("video/mp2t");
-                    rr4Var.s = tl7.n(str);
-                    rr4Var.e = sr4Var.e;
-                    rr4Var.d = sr4Var.d;
-                    rr4Var.S = sr4Var.T;
-                    rr4Var.v = sr4Var.w;
-                    gwb.v(rr4Var, o0);
-                    dacVarArr[i] = o0;
-                }
-                break;
-            default:
-                for (int i2 = 0; i2 < dacVarArr.length; i2++) {
-                    tecVar.a();
-                    tecVar.b();
-                    dac o02 = na4Var.o0(tecVar.d, 3);
-                    sr4 sr4Var2 = (sr4) list.get(i2);
-                    String str3 = sr4Var2.t;
-                    g5f.h("application/cea-608".equals(str3) || "application/cea-708".equals(str3), "Invalid closed caption MIME type provided: %s", str3);
-                    rr4 rr4Var2 = new rr4();
-                    tecVar.b();
-                    rr4Var2.a = tecVar.e;
-                    rr4Var2.r = tl7.n("video/mp2t");
-                    rr4Var2.s = tl7.n(str3);
-                    rr4Var2.e = sr4Var2.e;
-                    rr4Var2.d = sr4Var2.d;
-                    rr4Var2.S = sr4Var2.T;
-                    rr4Var2.v = sr4Var2.w;
-                    gwb.v(rr4Var2, o02);
-                    dacVarArr[i2] = o02;
-                }
-                break;
-        }
+    @Override // ngc
+    public final void c(u2c u2cVar, bb4 bb4Var, mgc mgcVar) {
+        this.a.c(u2cVar, bb4Var, mgcVar);
+        this.f = true;
+    }
+
+    @Override // ngc
+    public final void d() {
+        this.f = true;
     }
 }

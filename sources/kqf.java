@@ -1,55 +1,77 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kqf extends c4 {
-    public static final Parcelable.Creator<kqf> CREATOR = new qdf((byte) 24);
-    public final boolean a;
-    public final ArrayList b;
+public final class kqf {
+    public final int a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+    public final byte c;
+    public final Bundle d;
+    public final /* synthetic */ byte e;
 
-    public kqf(ArrayList arrayList, boolean z) {
-        this.a = z;
-        this.b = arrayList;
+    /* JADX WARN: Multi-variable type inference failed */
+    public kqf(int i, int i2, Bundle bundle, byte b) {
+        this.e = b;
+        this.a = i;
+        this.c = i2;
+        this.d = bundle;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final boolean a() {
+        switch (this.e) {
+            case 0:
+                return true;
+            default:
+                return false;
         }
-        if (obj == null || kqf.class != obj.getClass()) {
-            return false;
-        }
-        kqf kqfVar = (kqf) obj;
-        if (this.a != kqfVar.a) {
-            return false;
-        }
-        Object obj2 = kqfVar.b;
-        ArrayList arrayList = this.b;
-        if (arrayList != obj2) {
-            return arrayList != null && arrayList.equals(obj2);
-        }
-        return true;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
+    public final void b(Bundle bundle) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String kqfVar = toString();
+            String valueOf = String.valueOf(bundle);
+            StringBuilder sb = new StringBuilder(kqfVar.length() + 16 + valueOf.length());
+            sb.append("Finishing ");
+            sb.append(kqfVar);
+            sb.append(" with ");
+            sb.append(valueOf);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setResult(bundle);
+    }
+
+    public final void c(e50 e50Var) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String kqfVar = toString();
+            String obj = e50Var.toString();
+            StringBuilder sb = new StringBuilder(kqfVar.length() + 14 + obj.length());
+            sb.append("Failing ");
+            sb.append(kqfVar);
+            sb.append(" with ");
+            sb.append(obj);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setException(e50Var);
     }
 
     public final String toString() {
-        return "AppWearDetailsParcelable{isWatchface=" + this.a + ", watchfaceCategories=" + String.valueOf(this.b) + "}";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        i7f.n(parcel, 2, this.b);
-        i7f.s(parcel, r);
+        byte b = this.c;
+        int length = String.valueOf((int) b).length();
+        int i = this.a;
+        int length2 = String.valueOf(i).length();
+        boolean a = a();
+        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
+        sb.append("Request { what=");
+        sb.append((int) b);
+        sb.append(" id=");
+        sb.append(i);
+        sb.append(" oneWay=");
+        sb.append(a);
+        sb.append("}");
+        return sb.toString();
     }
 }

@@ -1,22 +1,17 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.ui.ActionBar.e;
+import android.text.Editable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class j04 extends w04 {
-    public final /* synthetic */ w04 M1;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class j04 extends Editable.Factory {
+    public static final Object a = new Object();
+    public static volatile j04 b;
+    public static Class c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public j04(w04 w04Var, e eVar, Context context, ewb ewbVar, ArrayList arrayList) {
-        super(eVar, context, ewbVar, arrayList);
-        this.M1 = w04Var;
-    }
-
-    @Override // w04
-    public final void B0() {
-        this.M1.dismiss();
+    @Override // android.text.Editable.Factory
+    public final Editable newEditable(CharSequence charSequence) {
+        Class cls = c;
+        return cls != null ? new wxa(cls, charSequence) : super.newEditable(charSequence);
     }
 }

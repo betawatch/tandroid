@@ -1,60 +1,19 @@
 // default package
 
-import android.database.ContentObserver;
-import android.database.Cursor;
-import android.os.Handler;
+import android.media.MediaCodec;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class a73 extends ContentObserver {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class a73 {
+    public final MediaCodec.CryptoInfo a;
+    public final MediaCodec.CryptoInfo.Pattern b = a3.b();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a73(pnb pnbVar) {
-        super(new Handler());
-        this.a = (byte) 0;
-        this.b = pnbVar;
+    public a73(MediaCodec.CryptoInfo cryptoInfo) {
+        this.a = cryptoInfo;
     }
 
-    @Override // android.database.ContentObserver
-    public final boolean deliverSelfNotifications() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.deliverSelfNotifications();
-        }
-    }
-
-    @Override // android.database.ContentObserver
-    public final void onChange(boolean z) {
-        Cursor cursor;
-        switch (this.a) {
-            case 0:
-                pnb pnbVar = (pnb) this.b;
-                if (!pnbVar.b || (cursor = pnbVar.c) == null || cursor.isClosed()) {
-                    return;
-                }
-                pnbVar.a = pnbVar.c.requery();
-                return;
-            case 1:
-                am.f3(new wk4(this, (byte) 14));
-                return;
-            default:
-                fjd fjdVar = (fjd) this.b;
-                synchronized (fjdVar.d) {
-                    fjdVar.e = null;
-                }
-                ((fjd) this.b).b();
-                return;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ a73(Object obj, byte b) {
-        super(null);
-        this.a = b;
-        this.b = obj;
+    public final void a(int i, int i2) {
+        this.b.set(i, i2);
+        this.a.setPattern(this.b);
     }
 }

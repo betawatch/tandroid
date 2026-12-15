@@ -1,168 +1,103 @@
 // default package
 
-import java.io.Closeable;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class vf4 implements rl2 {
-    public final File a;
-    public final kga b;
-    public final AtomicBoolean c;
+public final /* synthetic */ class vf4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wf4 b;
 
-    public vf4(File file, kga kgaVar) {
-        kgaVar.getClass();
-        this.a = file;
-        this.b = kgaVar;
-        this.c = new AtomicBoolean(false);
+    public /* synthetic */ vf4(wf4 wf4Var, byte b) {
+        this.a = b;
+        this.b = wf4Var;
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(10:0|1|(2:3|(6:5|6|7|(1:(1:(5:11|12|13|14|15)(2:25|26))(3:27|28|29))(2:40|(6:44|45|47|48|(1:50)|51)(2:42|43))|30|31))|69|6|7|(0)(0)|30|31|(3:(1:21)|(0)|(1:36))) */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0083, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
     
-        r8 = new java.io.FileInputStream(r7.a);
+        if (r6 < r8) goto L28;
      */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x008a, code lost:
-    
-        r0.a = r8;
-        r0.b = null;
-        r0.e = 2;
-        r7 = r1.s(r8);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:61:0x0094, code lost:
-    
-        if (r7 != r5) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:62:0x0097, code lost:
-    
-        r8 = r7;
-        r7 = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x009e, code lost:
-    
-        r7 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:65:0x009f, code lost:
-    
-        r8 = r7;
-        r7 = r8;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00ac, code lost:
-    
-        return r1.d();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:68:0x0078, code lost:
-    
-        r7 = r1;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x0045  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x0083  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x00a8  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
-    /* JADX WARN: Type inference failed for: r1v0, types: [int] */
-    /* JADX WARN: Type inference failed for: r1v1 */
-    /* JADX WARN: Type inference failed for: r1v11, types: [vf4] */
-    /* JADX WARN: Type inference failed for: r1v5 */
-    /* JADX WARN: Type inference failed for: r1v9 */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
+    @Override // java.lang.Runnable
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Object a(vf4 vf4Var, ez2 ez2Var) {
-        uf4 uf4Var;
-        ?? r1;
-        Throwable th;
-        FileInputStream fileInputStream;
-        FileInputStream fileInputStream2;
-        if (ez2Var instanceof uf4) {
-            uf4Var = (uf4) ez2Var;
-            int i = uf4Var.e;
-            if ((i & TLObject.FLAG_31) != 0) {
-                uf4Var.e = i - TLObject.FLAG_31;
-                Object obj = uf4Var.c;
-                r1 = uf4Var.e;
-                zz2 zz2Var = zz2.a;
-                if (r1 != 0) {
-                    w6f.b(obj);
-                    if (vf4Var.c.get()) {
-                        xpb.d("This scope has already been closed.");
-                        return null;
-                    }
-                    try {
-                        fileInputStream2 = new FileInputStream(vf4Var.a);
-                    } catch (FileNotFoundException unused) {
-                        File file = vf4Var.a;
-                        kga kgaVar = vf4Var.b;
-                        if (!file.exists()) {
+    public final void run() {
+        ef4 ef4Var;
+        int i;
+        int i2;
+        byte b = this.a;
+        wf4 wf4Var = this.b;
+        switch (b) {
+            case 0:
+                wf4Var.b(false);
+                break;
+            default:
+                boolean z = wf4Var.b;
+                int i3 = wf4Var.a;
+                int f = (z ? ij7.s1(i3).n4.o3 : ij7.s1(i3).n4.p3).f();
+                ((ArrayList) wf4Var.e).clear();
+                if (wf4Var.b && !((ArrayList) wf4Var.d).isEmpty()) {
+                    ef4Var = (ef4) ((ArrayList) wf4Var.d).get(0);
+                    if (ef4Var.j && ef4Var.W0 >= 1048576 && !ef4Var.a && ef4Var.Y != 3) {
+                        if (ef4Var.k) {
+                            long j = ef4Var.a0;
+                            int i4 = ef4Var.J;
+                            if (i4 <= 0) {
+                                i4 = 1048576;
+                            }
+                            break;
                         }
-                    }
-                    try {
-                        kga kgaVar2 = vf4Var.b;
-                        uf4Var.a = vf4Var;
-                        uf4Var.b = fileInputStream2;
-                        uf4Var.e = 1;
-                        Object s = kgaVar2.s(fileInputStream2);
-                        if (s != zz2Var) {
-                            fileInputStream = fileInputStream2;
-                            obj = s;
+                        ((qr3) wf4Var.f).a((vf4) wf4Var.g);
+                        ((qr3) wf4Var.f).c((vf4) wf4Var.g, 250L);
+                        i = 0;
+                        boolean z2 = false;
+                        int i5 = 0;
+                        while (i < ((ArrayList) wf4Var.d).size()) {
+                            ef4 ef4Var2 = i > 0 ? (ef4) ((ArrayList) wf4Var.d).get(i - 1) : null;
+                            ef4 ef4Var3 = (ef4) ((ArrayList) wf4Var.d).get(i);
+                            if (ef4Var == null || ef4Var3 == ef4Var || (ef4Var3.p0 == ef4Var.p0 && mt3.d())) {
+                                if (i > 0 && !z2) {
+                                    if (wf4Var.b && ef4Var2 != null && ef4Var2.j && ef4Var2.W0 >= 1048576 && ef4Var3.W0 <= 0) {
+                                        z2 = true;
+                                    }
+                                    if (i5 > 0 && ef4Var3.W0 == 0) {
+                                        z2 = true;
+                                    }
+                                }
+                                if (ef4Var3.a) {
+                                    f++;
+                                } else {
+                                    if (!z2 && i < f) {
+                                        ((ArrayList) wf4Var.e).add(ef4Var3);
+                                    } else if (ef4Var3.S && !ef4Var3.Z) {
+                                        ef4Var3.j();
+                                    }
+                                    i5 = ef4Var3.W0;
+                                }
+                            } else if (ef4Var3.S && !ef4Var3.Z) {
+                                ef4Var3.j();
+                            }
+                            i++;
                         }
-                        return zz2Var;
-                    } catch (Throwable th2) {
-                        r1 = vf4Var;
-                        fileInputStream = fileInputStream2;
-                        th = th2;
-                        throw th;
+                        for (i2 = 0; i2 < ((ArrayList) wf4Var.e).size(); i2++) {
+                            ((ef4) ((ArrayList) wf4Var.e).get(i2)).p();
+                        }
+                        wf4Var.c = false;
+                        break;
                     }
                 }
-                if (r1 != 1) {
-                    if (r1 != 2) {
-                        xpb.d("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    Closeable closeable = (Closeable) uf4Var.a;
-                    try {
-                        w6f.b(obj);
-                        f5e.a(closeable, null);
-                        return obj;
-                    } catch (Throwable th3) {
-                        Throwable th4 = th3;
-                        try {
-                            throw th;
-                        } finally {
-                        }
-                    }
+                ef4Var = null;
+                i = 0;
+                boolean z22 = false;
+                int i52 = 0;
+                while (i < ((ArrayList) wf4Var.d).size()) {
                 }
-                fileInputStream = uf4Var.b;
-                r1 = (vf4) uf4Var.a;
-                try {
-                    w6f.b(obj);
-                } catch (Throwable th5) {
-                    th = th5;
-                    try {
-                        throw th;
-                    } finally {
-                    }
+                while (i2 < ((ArrayList) wf4Var.e).size()) {
                 }
-                f5e.a(fileInputStream, null);
-                return obj;
-            }
+                wf4Var.c = false;
+                break;
         }
-        uf4Var = new uf4(vf4Var, ez2Var);
-        Object obj2 = uf4Var.c;
-        r1 = uf4Var.e;
-        zz2 zz2Var2 = zz2.a;
-        if (r1 != 0) {
-        }
-        f5e.a(fileInputStream, null);
-        return obj2;
-    }
-
-    @Override // rl2
-    public final void close() {
-        this.c.set(true);
     }
 }

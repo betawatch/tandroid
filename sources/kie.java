@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kie extends bic {
-    public boolean b;
-    public final /* synthetic */ Object c;
+public final class kie implements cz7 {
+    public static final kie a = new kie();
 
-    public kie(Object obj) {
-        super((byte) 12);
-        this.c = obj;
+    static {
+        c4c.y(c4c.o(snd.class, new lmd(1)));
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            pb5.n();
-            return null;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        this.b = true;
-        return this.c;
+        throw null;
     }
 }

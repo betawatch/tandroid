@@ -1,149 +1,201 @@
 // default package
 
+import android.view.KeyEvent;
 import java.util.ArrayList;
-import java.util.Locale;
-import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class lt8 {
-    public final TLRPC.TL_premiumSubscriptionOption a;
-    public int b;
-    public long c;
-    public long d;
-    public long e;
-    public ow8 f;
-    public nw8 g;
-    public int h;
+public final class lt8 implements dsc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ KeyEvent.Callback c;
 
-    public lt8(TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption) {
-        this.a = tL_premiumSubscriptionOption;
+    public /* synthetic */ lt8(KeyEvent.Callback callback, Object obj, byte b) {
+        this.a = b;
+        this.c = callback;
+        this.b = obj;
     }
 
-    public final void a() {
-        ow8 ow8Var = this.f;
-        if (ow8Var == null || this.g != null) {
-            return;
+    @Override // dsc
+    public final void a(int i) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                ot8 ot8Var = (ot8) callback;
+                ArrayList arrayList = ot8Var.j1;
+                if (((ku8) arrayList.get(i)).a == 0) {
+                    ot8Var.D1.setTitle(fi6.M0(2131751308, null));
+                    ot8Var.D1.requestLayout();
+                } else if (((ku8) arrayList.get(i)).a == 14) {
+                    ot8Var.D1.setTitle(fi6.M0(2131743363, null));
+                    ot8Var.D1.requestLayout();
+                } else if (((ku8) arrayList.get(i)).a == 40) {
+                    ot8Var.D1.setTitle(fi6.M0(2131750796, null));
+                    ot8Var.D1.requestLayout();
+                } else if (((ku8) arrayList.get(i)).a == 28) {
+                    ot8Var.D1.setTitle(fi6.M0(2131743808, null));
+                    ot8Var.D1.requestLayout();
+                }
+                d();
+                break;
+            default:
+                gmb gmbVar = (gmb) this.b;
+                wlb wlbVar = (wlb) callback;
+                bf8 currentPeerView = wlbVar.getCurrentPeerView();
+                if (currentPeerView != null) {
+                    ((xlb) wlbVar.C0).a(currentPeerView.getSelectedPosition(), currentPeerView.getCurrentPeer());
+                    wlbVar.F();
+                    cmb cmbVar = gmbVar.u0;
+                    if (cmbVar != null) {
+                        if (i >= 3) {
+                            if (i > wlbVar.A0.b() - 4) {
+                                gmbVar.u0.i(true);
+                                break;
+                            }
+                        } else {
+                            cmbVar.i(false);
+                            break;
+                        }
+                    }
+                }
+                break;
         }
-        ArrayList arrayList = ow8Var.h;
-        int size = arrayList.size();
+    }
+
+    @Override // dsc
+    public final void b(float f, int i, int i2) {
+        byte b = this.a;
+        KeyEvent.Callback callback = this.c;
+        switch (b) {
+            case 0:
+                hy0 hy0Var = (hy0) this.b;
+                hy0Var.b = f;
+                hy0Var.c = i;
+                hy0Var.invalidate();
+                ot8 ot8Var = (ot8) callback;
+                ot8Var.w1 = i;
+                ot8Var.x1 = i2 > 0 ? i + 1 : i - 1;
+                ot8Var.y1 = f;
+                d();
+                break;
+            default:
+                wlb wlbVar = (wlb) callback;
+                wlbVar.J0 = i;
+                wlbVar.K0 = i2 > 0 ? i + 1 : i - 1;
+                wlbVar.L0 = f;
+                long j = wkc.h(wlbVar.z0).n;
+                int i3 = wlbVar.J0;
+                if (i3 >= 0 && (wlbVar.y0 != null ? wlbVar.x0 == j : !(i3 >= wlbVar.B0.size() || ((Long) wlbVar.B0.get(wlbVar.J0)).longValue() != j))) {
+                    ((xlb) wlbVar.C0).d(1.0f - wlbVar.L0);
+                    break;
+                } else {
+                    int i4 = wlbVar.K0;
+                    if (i4 >= 0 && (wlbVar.y0 != null ? wlbVar.x0 == j : !(i4 >= wlbVar.B0.size() || ((Long) wlbVar.B0.get(wlbVar.K0)).longValue() != j))) {
+                        ((xlb) wlbVar.C0).d(wlbVar.L0);
+                        break;
+                    } else {
+                        ((xlb) wlbVar.C0).d(0.0f);
+                        break;
+                    }
+                }
+                break;
+        }
+    }
+
+    @Override // dsc
+    public final void c(int i) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                wlb wlbVar = (wlb) this.c;
+                ((xlb) wlbVar.C0).d.U();
+                Runnable runnable = wlbVar.H0;
+                if (runnable != null && i == 0) {
+                    runnable.run();
+                    wlbVar.H0 = null;
+                }
+                wlbVar.G0 = i;
+                gmb gmbVar = wlbVar.S0;
+                if (gmbVar.o0.G0 == 1) {
+                    bm.r(gmbVar.b1);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void d() {
+        float f;
+        byte b;
+        byte b2;
+        ot8 ot8Var = (ot8) this.c;
+        kt8 kt8Var = ot8Var.n1;
+        ArrayList arrayList = ot8Var.j1;
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
+        while (true) {
+            f = 0.0f;
+            if (i >= kt8Var.getChildCount()) {
+                break;
+            }
+            nt8 nt8Var = (nt8) kt8Var.getChildAt(i);
+            if (!ot8Var.r1 || !(nt8Var.f instanceof ct8)) {
+                int i2 = nt8Var.a;
+                d38 d38Var = nt8Var.e;
+                if (i2 == ot8Var.w1) {
+                    f = (-nt8Var.getMeasuredWidth()) * ot8Var.y1;
+                    d38Var.setOffset(f);
+                } else if (i2 == ot8Var.x1) {
+                    f = ((-nt8Var.getMeasuredWidth()) * ot8Var.y1) + nt8Var.getMeasuredWidth();
+                    d38Var.setOffset(f);
+                } else {
+                    d38Var.setOffset(nt8Var.getMeasuredWidth());
+                }
+            }
+            if (nt8Var.f instanceof ct8) {
+                nt8Var.setTranslationX(-f);
+                nt8Var.b.setTranslationX(f);
+                nt8Var.c.setTranslationX(f);
+            }
             i++;
-            nw8 nw8Var = (nw8) obj;
-            String str = ((mw8) nw8Var.b.b.get(0)).d;
-            int i2 = this.a.months;
-            if (i2 != 12) {
-                Locale locale = Locale.ROOT;
-                if (str.equals("P" + i2 + "M")) {
-                    this.g = nw8Var;
-                    return;
-                }
-            } else if (str.equals("P1Y")) {
-                this.g = nw8Var;
-                return;
+        }
+        int i3 = ot8Var.w1;
+        byte b3 = 14;
+        boolean z = i3 >= 0 && i3 < arrayList.size() && ((b2 = ((ku8) arrayList.get(ot8Var.w1)).a) == 0 || b2 == 14 || b2 == 28);
+        int i4 = ot8Var.x1;
+        boolean z2 = i4 >= 0 && i4 < arrayList.size() && ((b = ((ku8) arrayList.get(ot8Var.x1)).a) == 0 || b == 14 || b == 28);
+        if (z) {
+            if (z2) {
+                ot8Var.l1 = 1.0f;
+                float f2 = ot8Var.y1;
+                f = f2 == 0.0f ? 1.0f : f2;
+                ot8Var.k1 = f;
+                ot8Var.m1 = true;
+            } else {
+                f = 1.0f - ot8Var.y1;
+                ot8Var.k1 = f;
+                ot8Var.l1 = f;
+                ot8Var.m1 = true;
             }
+        } else if (z2) {
+            f = ot8Var.y1;
+            ot8Var.k1 = f;
+            ot8Var.l1 = f;
+            ot8Var.m1 = false;
+        } else {
+            ot8Var.k1 = 0.0f;
+            ot8Var.l1 = 0.0f;
+            ot8Var.m1 = true;
+        }
+        int i5 = (int) ((1.0f - f) * 255.0f);
+        if (i5 != ot8Var.A1) {
+            ot8Var.A1 = i5;
+            ot8Var.o1.invalidate();
+            bm.f3(new dl8(this, b3));
         }
     }
 
-    public final String b() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.currency;
-        }
-        if (this.f == null) {
-            return "";
-        }
-        a();
-        nw8 nw8Var = this.g;
-        return nw8Var == null ? "" : ((mw8) nw8Var.b.b.get(0)).c;
-    }
-
-    public final int c() {
-        if (this.b == 0) {
-            if (h() == 0) {
-                return 0;
-            }
-            if (this.e != 0) {
-                int i = (int) ((1.0d - (i() / this.e)) * 100.0d);
-                this.b = i;
-                if (i == 0) {
-                    this.b = -1;
-                }
-            }
-        }
-        return this.b;
-    }
-
-    public final String d() {
-        if (o21.b() || this.a.store_product == null) {
-            return mj0.h().e(g(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        mj0.h();
-        return mj0.f(b(), 6, g(), false);
-    }
-
-    public final String e() {
-        if (o21.b() || this.a.store_product == null) {
-            return mj0.h().e(h(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        mj0.h();
-        return mj0.f(b(), 6, h(), false);
-    }
-
-    public final String f() {
-        if (o21.b() || this.a.store_product == null) {
-            return mj0.h().e(i(), b());
-        }
-        if (this.f == null) {
-            return "";
-        }
-        mj0.h();
-        return mj0.f(b(), 6, i(), false);
-    }
-
-    public final long g() {
-        boolean b = o21.b();
-        TLRPC.TL_premiumSubscriptionOption tL_premiumSubscriptionOption = this.a;
-        if (b || tL_premiumSubscriptionOption.store_product == null) {
-            return tL_premiumSubscriptionOption.amount;
-        }
-        if (this.f == null) {
-            return 0L;
-        }
-        a();
-        nw8 nw8Var = this.g;
-        if (nw8Var == null) {
-            return 0L;
-        }
-        return ((mw8) nw8Var.b.b.get(0)).b;
-    }
-
-    public final long h() {
-        if (this.c == 0) {
-            long g = g();
-            if (g != 0) {
-                this.c = g / this.a.months;
-            }
-        }
-        return this.c;
-    }
-
-    public final long i() {
-        if (this.d == 0) {
-            long g = g();
-            if (g != 0) {
-                this.d = (long) ((g / this.a.months) * 12.0d);
-            }
-        }
-        return this.d;
+    private final void e(int i) {
     }
 }

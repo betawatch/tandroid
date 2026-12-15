@@ -1,74 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class hm3 extends rtb {
-    public long E;
-    public int F;
-    public int G;
-    public final /* synthetic */ lm3 H;
-    public boolean x;
-    public float y;
+public interface hm3 {
+    boolean G();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hm3(lm3 lm3Var, Context context) {
-        super(context);
-        this.H = lm3Var;
-    }
+    boolean r(nm3 nm3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, s9c s9cVar);
 
-    @Override // rtb
-    public final void a() {
-        lm3 lm3Var = this.H;
-        Drawable drawable = lm3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            Drawable drawable2 = lm3Var.P;
-            int i = this.F;
-            drawable2.setBounds(i, this.G, bounds.width() + i, bounds.height() + this.G);
-        }
-    }
-
-    @Override // rtb
-    public final void b() {
-        lm3 lm3Var = this.H;
-        Drawable drawable = lm3Var.P;
-        if (drawable != null) {
-            Rect bounds = drawable.getBounds();
-            int M = (int) (this.y * am.M(3.0f));
-            int i = bounds.left;
-            this.F = i;
-            int i2 = bounds.top;
-            this.G = i2;
-            lm3Var.P.setBounds(i + M, am.M(1.0f) + i2, bounds.width() + this.F + M, bounds.height() + am.M(1.0f) + this.G);
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long j = elapsedRealtime - this.E;
-            if (j > 17) {
-                j = 17;
-            }
-            this.E = elapsedRealtime;
-            boolean z = this.x;
-            float f = this.y;
-            if (z) {
-                float f2 = f - (j / 664.0f);
-                this.y = f2;
-                if (f2 <= 0.0f) {
-                    this.x = false;
-                    this.y = 0.0f;
-                }
-            } else {
-                float f3 = (j / 664.0f) + f;
-                this.y = f3;
-                if (f3 >= 1.0f) {
-                    this.x = true;
-                    this.y = 1.0f;
-                }
-            }
-            getTextView().invalidate();
-        }
-    }
+    boolean u(nm3 nm3Var);
 }

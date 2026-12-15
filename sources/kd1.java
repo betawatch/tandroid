@@ -1,63 +1,30 @@
 // default package
 
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import org.telegram.messenger.camera.CameraController;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class kd1 {
-    public final int a;
-    public final Drawable b;
-    public final e61 c;
-    public final fn d;
-    public final fn e;
-    public final RectF f;
-    public String g;
-    public ysb h;
-    public ysb i;
-    public float j;
-    public boolean k;
-    public final /* synthetic */ ld1 l;
+public final class kd1 extends jx9 {
+    public final /* synthetic */ md1 G;
 
-    public kd1(ld1 ld1Var, int i) {
-        this.l = ld1Var;
-        this.c = new e61(ld1Var);
-        r63 r63Var = r63.h;
-        this.d = new fn(ld1Var, 0L, 260L, r63Var);
-        this.e = new fn(ld1Var, 0L, 260L, r63Var);
-        this.f = new RectF();
-        this.a = i;
-        this.b = ld1Var.getContext().getResources().getDrawable(i < 0 ? R.drawable.caption_arrow_up : R.drawable.caption_arrow_down).mutate();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kd1(md1 md1Var, Context context) {
+        super(context);
+        this.G = md1Var;
     }
 
-    public final float a() {
-        float M = am.M(30.0f);
-        int i = this.a;
-        ld1 ld1Var = this.l;
-        if (i < 0) {
-            float f = M / 2.0f;
-            return Math.max(am.M(8.0f) + f, (ld1Var.h - am.M(8.0f)) - f);
-        }
-        return (M / 2.0f) + ld1Var.n + am.M(8.0f);
-    }
-
-    public final void b(String str) {
-        ysb ysbVar;
-        if (TextUtils.equals(str, this.g)) {
-            return;
-        }
-        this.g = str;
-        ld1 ld1Var = this.l;
-        if (str == null) {
-            ysbVar = null;
+    @Override // jx9
+    public final void c() {
+        bm.r(this.h);
+        if (this.c <= 0) {
+            a(true);
         } else {
-            ysb ysbVar2 = new ysb(str, 14.0f, am.o());
-            ysbVar2.p = j10.d(110.0f, ld1Var.getWidth(), am.M(40.0f));
-            ysbVar = ysbVar2;
+            CameraController.getInstance().stopVideoRecording(this.a.getCameraSessionRecording(), false, false);
         }
-        this.h = ysbVar;
-        ld1Var.invalidate();
+        md1 md1Var = this.G;
+        if (md1Var.O1) {
+            md1Var.z(true, false);
+        }
     }
 }

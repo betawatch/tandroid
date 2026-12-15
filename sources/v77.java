@@ -1,60 +1,9 @@
 // default package
 
-import android.graphics.RectF;
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public interface v77 {
-    boolean a();
-
-    void b(zta ztaVar, t7 t7Var);
-
-    boolean c(t7 t7Var, RectF rectF);
-
-    boolean e();
-
-    boolean f(t7 t7Var);
-
-    boolean g();
-
-    int getButtonsGlassBackgroundColor();
-
-    jm0 getButtonsGlassColorProvider();
-
-    int getMenuAnchorTint();
-
-    int getMenuDimAlpha();
-
-    int getMenuExtraBelow();
-
-    jm0 getMenuGlassColorProvider();
-
-    View getMenuHostView();
-
-    int getMenuMaxHeight();
-
-    ewb getMenuResourcesProvider();
-
-    int getMenuRise();
-
-    int getMenuShiftX();
-
-    int getMenuShiftY();
-
-    View getMenuView();
-
-    zta getOpenMenuOverlay();
-
-    boolean h();
-
-    boolean i();
-
-    boolean j(t7 t7Var);
-
-    rm0 k(zta ztaVar);
-
-    boolean l();
-
-    void setMenuGlassFrostedProgress(float f);
+public final /* synthetic */ class v77 implements nv3 {
+    @Override // nv3
+    public final void a(jza jzaVar, boolean z, float f, float f2) {
+    }
 }

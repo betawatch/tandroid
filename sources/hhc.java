@@ -1,34 +1,35 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.Components.UndoView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hhc implements View.OnClickListener {
+public final /* synthetic */ class hhc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ UndoView b;
+    public final /* synthetic */ mhc b;
+    public final /* synthetic */ byte[] c;
 
-    public /* synthetic */ hhc(UndoView undoView, byte b) {
+    public /* synthetic */ hhc(mhc mhcVar, byte[] bArr, byte b) {
         this.a = b;
-        this.b = undoView;
+        this.b = mhcVar;
+        this.c = bArr;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        UndoView undoView = this.b;
+        byte[] bArr = this.c;
+        mhc mhcVar = this.b;
         switch (b) {
             case 0:
-                int i = UndoView.j0;
-                if (undoView.a()) {
-                    undoView.d(1, false);
-                    break;
-                }
+                mhcVar.n0(bArr);
                 break;
             default:
-                int i2 = UndoView.j0;
-                undoView.d(1, false);
+                mhcVar.x0();
+                mhcVar.V = bArr;
+                mhcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
+                mhc mhcVar2 = new mhc(9, mhcVar.U);
+                mhcVar2.K = mhcVar.K;
+                mhcVar2.J = mhcVar.J;
+                mhcVar.presentFragment(mhcVar2, true);
                 break;
         }
     }

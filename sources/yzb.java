@@ -1,24 +1,37 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class yzb extends c4 {
-    public static final Parcelable.Creator<yzb> CREATOR = new eve(23);
-    public long a;
-    public long b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class yzb extends h3e {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kv7 b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        long j = this.a;
-        i7f.q(parcel, 2, 8);
-        parcel.writeLong(j);
-        long j2 = this.b;
-        i7f.q(parcel, 3, 8);
-        parcel.writeLong(j2);
-        i7f.s(parcel, r);
+    public /* synthetic */ yzb(kv7 kv7Var, byte b) {
+        this.a = b;
+        this.b = kv7Var;
+    }
+
+    @Override // h3e
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((ouc) this.b).w.invalidate();
+                break;
+        }
+    }
+
+    @Override // h3e
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                Point point = bm.q;
+                if ((point.x <= point.y) == (i <= i2)) {
+                    ((p0c) this.b).z0.invalidate();
+                    break;
+                }
+                break;
+        }
     }
 }

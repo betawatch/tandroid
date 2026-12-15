@@ -1,19 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class bhe implements fy7 {
-    public static final bhe a = new bhe();
+public final class bhe extends t2f {
+    private static final bhe zzf;
+    private static volatile jbf zzg;
+    private int zzc;
+    private int zzd;
+    private int zze;
 
     static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)));
+        bhe bheVar = new bhe();
+        zzf = bheVar;
+        t2f.g(bhe.class, bheVar);
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, jbf] */
+    @Override // t2f
+    public final Object d(int i) {
+        jbf jbfVar;
+        switch (she.a[i - 1]) {
+            case 1:
+                return new bhe();
+            case 2:
+                return new gge(zzf);
+            case 3:
+                return new ybf(zzf, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001", new Object[]{"zzc", "zzd", "zze"});
+            case 4:
+                return zzf;
+            case 5:
+                jbf jbfVar2 = zzg;
+                if (jbfVar2 != null) {
+                    return jbfVar2;
+                }
+                synchronized (bhe.class) {
+                    jbf jbfVar3 = zzg;
+                    jbfVar = jbfVar3;
+                    if (jbfVar3 == null) {
+                        ?? o2fVar = new o2f();
+                        zzg = o2fVar;
+                        jbfVar = o2fVar;
+                    }
+                }
+                return jbfVar;
+            case 6:
+                return (byte) 1;
+            default:
+                oad.b();
+            case 7:
+                return null;
         }
-        throw null;
     }
 }

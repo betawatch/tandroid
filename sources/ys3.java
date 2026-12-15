@@ -1,65 +1,57 @@
 // default package
 
-import android.os.SystemClock;
-import org.telegram.messenger.a;
+import android.net.Uri;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class ys3 {
-    public static double a;
-    public static long b;
-    public static final int[] c = new int[0];
-    public static final long[] d = new long[0];
-    public static final Object[] e = new Object[0];
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ys3 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ct3 b;
 
-    public static final int a(int i, int i2, int[] iArr) {
-        iArr.getClass();
-        int i3 = i - 1;
-        int i4 = 0;
-        while (i4 <= i3) {
-            int i5 = (i4 + i3) >>> 1;
-            int i6 = iArr[i5];
-            if (i6 < i2) {
-                i4 = i5 + 1;
-            } else {
-                if (i6 <= i2) {
-                    return i5;
+    public /* synthetic */ ys3(ct3 ct3Var, byte b) {
+        this.a = b;
+        this.b = ct3Var;
+    }
+
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        ct3 ct3Var = this.b;
+        switch (b) {
+            case 0:
+                Float f = (Float) obj;
+                bt3 bt3Var = ct3Var.n;
+                if (bt3Var != null) {
+                    bt3Var.setProgress(f.floatValue());
+                    break;
                 }
-                i3 = i5 - 1;
-            }
-        }
-        return ~i4;
-    }
-
-    public static final int b(long[] jArr, int i, long j) {
-        jArr.getClass();
-        int i2 = i - 1;
-        int i3 = 0;
-        while (i3 <= i2) {
-            int i4 = (i3 + i2) >>> 1;
-            long j2 = jArr[i4];
-            if (j2 < j) {
-                i3 = i4 + 1;
-            } else {
-                if (j2 <= j) {
-                    return i4;
+                break;
+            case 1:
+                Uri uri = (Uri) obj;
+                if (ct3Var.c && ct3Var.r != null) {
+                    ct3Var.n.b(R.raw.ic_save_to_gallery, 3500, fi6.N0("VideoSavedHint"));
+                    ct3Var.c = false;
+                    ct3Var.d();
+                    ct3Var.w = uri;
+                    break;
                 }
-                i2 = i4 - 1;
-            }
+                break;
+            default:
+                Uri uri2 = (Uri) obj;
+                ct3Var.c = false;
+                ct3Var.d();
+                bt3 bt3Var2 = ct3Var.n;
+                if (bt3Var2 != null) {
+                    bt3Var2.a();
+                    ct3Var.n = null;
+                }
+                bt3 bt3Var3 = new bt3(ct3Var.getContext());
+                ct3Var.n = bt3Var3;
+                bt3Var3.b(R.raw.ic_save_to_gallery, 2500, fi6.N0("PhotoSavedHint"));
+                ct3Var.b.addView(ct3Var.n);
+                ct3Var.w = uri2;
+                break;
         }
-        return ~i3;
-    }
-
-    public static synchronized long c() {
-        synchronized (ys3.class) {
-            if (b == 0 || SystemClock.elapsedRealtime() - b > 60000) {
-                return sc3.d(a.b).b();
-            }
-            return (long) a;
-        }
-    }
-
-    public static boolean d() {
-        return c() >= 3000000;
     }
 }

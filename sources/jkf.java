@@ -1,44 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jkf extends isf {
-    private static final msf zzb = new fid();
-    private static final jkf zzd;
-    private int zze;
-    private boolean zzg;
-    private boolean zzh;
-    private vof zzi;
-    private boolean zzj;
-    private long zzl;
-    private long zzm;
-    private String zzf = "";
-    private lsf zzk = jsf.d;
+public final /* synthetic */ class jkf implements h28 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ vb4[] b;
 
-    static {
-        jkf jkfVar = new jkf();
-        zzd = jkfVar;
-        isf.e(jkf.class, jkfVar);
+    public /* synthetic */ jkf(vb4[] vb4VarArr, byte b) {
+        this.a = b;
+        this.b = vb4VarArr;
     }
 
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    @Override // h28
+    public final vb4[] a() {
+        byte b = this.a;
+        vb4[] vb4VarArr = this.b;
+        switch (b) {
+            case 0:
+                vb4[] vb4VarArr2 = i28.a;
+                break;
+            default:
+                vb4[] vb4VarArr3 = i28.a;
+                break;
         }
-        if (i2 == 2) {
-            return new fuf(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", hm7.y, "zzh", "zzl", "zzm"});
-        }
-        if (i2 == 3) {
-            return new jkf();
-        }
-        if (i2 == 4) {
-            return new ime(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        return vb4VarArr;
     }
 }

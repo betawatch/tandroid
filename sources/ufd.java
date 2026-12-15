@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ufd {
-    public final mgd a;
-    public final int b;
-    public final k55 c;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public ufd(mgd mgdVar, int i, k55 k55Var) {
-        this.a = mgdVar;
-        this.b = i;
-        this.c = k55Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class ufd extends afd {
+    @Override // afd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
+        }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) ffd.a(parcel);
+        ffd.b(parcel);
+        b(bundle);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
 }

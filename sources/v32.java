@@ -13,16 +13,16 @@ import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class v32 extends FrameLayout {
-    public static final hua c0 = new hua(new p32((byte) 2), new p32((byte) 3));
+    public static final pva c0 = new pva(new p32((byte) 2), new p32((byte) 3));
     public Runnable E;
     public Runnable F;
     public u32 G;
-    public zxa H;
+    public jza H;
     public int I;
-    public ny4 J;
+    public bz4 J;
     public boolean K;
     public boolean L;
     public boolean M;
@@ -38,7 +38,7 @@ public abstract class v32 extends FrameLayout {
     public long W;
     public Object a;
     public float a0;
-    public final dd3 b;
+    public final ul4 b;
     public float b0;
     public boolean c;
     public boolean d;
@@ -48,7 +48,7 @@ public abstract class v32 extends FrameLayout {
     public float n;
     public float r;
     public boolean s;
-    public zxa w;
+    public jza w;
     public boolean x;
     public uw0 y;
 
@@ -62,11 +62,11 @@ public abstract class v32 extends FrameLayout {
         this.N = true;
         this.S = 0.0f;
         this.T = false;
-        this.U = am.M(60.0f);
+        this.U = bm.M(60.0f);
         this.V = true;
-        this.b = new dd3(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
-        Point point = am.q;
-        this.I = am.M(point.x > point.y ? 8.0f : 64.0f);
+        this.b = new ul4(context, new t32(this, ViewConfiguration.get(context).getScaledTouchSlop(), (byte) 0));
+        Point point = bm.q;
+        this.I = bm.M(point.x > point.y ? 8.0f : 64.0f);
     }
 
     public final void a(boolean z, boolean z2) {
@@ -85,8 +85,8 @@ public abstract class v32 extends FrameLayout {
     public final void c() {
         setTranslationY(Math.max(this.e, this.f + this.r));
         byte b = 22;
-        am.r(new jp1(this, b));
-        am.f3(new jp1(this, b));
+        bm.r(new hp1(this, b));
+        bm.f3(new hp1(this, b));
         Runnable runnable = this.E;
         if (runnable != null) {
             runnable.run();
@@ -110,18 +110,18 @@ public abstract class v32 extends FrameLayout {
         }
         Object obj = this.a;
         if (obj != null) {
-            RenderNode e = ao0.e(obj);
-            e.setPosition(0, 0, getWidth(), getHeight());
-            canvas2 = e.beginRecording();
+            RenderNode f = ao0.f(obj);
+            f.setPosition(0, 0, getWidth(), getHeight());
+            canvas2 = f.beginRecording();
         } else {
             canvas2 = canvas;
         }
         super.dispatchDraw(canvas2);
         Object obj2 = this.a;
         if (obj2 != null) {
-            RenderNode e2 = ao0.e(obj2);
-            e2.endRecording();
-            canvas.drawRenderNode(e2);
+            RenderNode f2 = ao0.f(obj2);
+            f2.endRecording();
+            canvas.drawRenderNode(f2);
         }
     }
 
@@ -169,13 +169,13 @@ public abstract class v32 extends FrameLayout {
                             float y = motionEvent.getY();
                             float f3 = this.a0;
                             float f4 = this.b0;
-                            Typeface typeface = am.a;
+                            Typeface typeface = bm.a;
                             float f5 = f3 - x;
                             float f6 = f4 - y;
                             float sqrt = (float) Math.sqrt((f6 * f6) + (f5 * f5));
                             long eventTime = motionEvent.getEventTime() - this.W;
-                            if (this.G != null && (eventTime > 250 || sqrt > am.M(200.0f))) {
-                                this.G.e(!z);
+                            if (this.G != null && (eventTime > 250 || sqrt > bm.M(200.0f))) {
+                                this.G.c(!z);
                             } else if (z2) {
                                 d((-this.f) + this.e);
                             }
@@ -194,11 +194,11 @@ public abstract class v32 extends FrameLayout {
     }
 
     public final void e(float f, boolean z, Runnable runnable) {
-        zxa zxaVar;
+        jza jzaVar;
         if (this.K && !z) {
             f = (-getOffsetY()) + getTopActionBarOffsetY();
         }
-        if (this.r == f || ((zxaVar = this.H) != null && ((float) zxaVar.m.i) == f)) {
+        if (this.r == f || ((jzaVar = this.H) != null && ((float) jzaVar.m.i) == f)) {
             if (runnable != null) {
                 runnable.run();
             }
@@ -210,19 +210,19 @@ public abstract class v32 extends FrameLayout {
             return;
         }
         this.n = f;
-        zxa zxaVar2 = this.w;
-        if (zxaVar2 != null) {
-            zxaVar2.d();
+        jza jzaVar2 = this.w;
+        if (jzaVar2 != null) {
+            jzaVar2.d();
         }
-        zxa zxaVar3 = this.H;
-        if (zxaVar3 != null) {
-            zxaVar3.d();
+        jza jzaVar3 = this.H;
+        if (jzaVar3 != null) {
+            jzaVar3.d();
         }
-        zxa zxaVar4 = new zxa(this, c0, f);
-        zxaVar4.m = kq1.l(f, 1200.0f, 1.0f);
-        zxaVar4.a(new g31(this, runnable, (byte) 2));
-        this.H = zxaVar4;
-        zxaVar4.h();
+        jza jzaVar4 = new jza(this, c0, f);
+        jzaVar4.m = ds1.n(f, 1200.0f, 1.0f);
+        jzaVar4.a(new g31(this, runnable, (byte) 2));
+        this.H = jzaVar4;
+        jzaVar4.h();
     }
 
     public float getOffsetY() {
@@ -231,7 +231,7 @@ public abstract class v32 extends FrameLayout {
 
     public Object getRenderNode() {
         if (this.a == null && Build.VERSION.SDK_INT >= 31) {
-            this.a = em1.c();
+            this.a = iw1.c();
         }
         return this.a;
     }
@@ -247,8 +247,8 @@ public abstract class v32 extends FrameLayout {
     @Override // android.view.View
     public final void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);
-        Point point = am.q;
-        this.I = am.M(point.x > point.y ? 8.0f : 64.0f);
+        Point point = bm.q;
+        this.I = bm.M(point.x > point.y ? 8.0f : 64.0f);
     }
 
     @Override // android.view.ViewGroup, android.view.ViewParent
@@ -290,8 +290,8 @@ public abstract class v32 extends FrameLayout {
         }
     }
 
-    public void setIsKeyboardVisible(ny4 ny4Var) {
-        this.J = ny4Var;
+    public void setIsKeyboardVisible(bz4 bz4Var) {
+        this.J = bz4Var;
     }
 
     public void setOffsetY(final float f) {
@@ -299,52 +299,52 @@ public abstract class v32 extends FrameLayout {
             this.h = f;
             return;
         }
-        zxa zxaVar = this.w;
-        if (zxaVar != null) {
-            zxaVar.d();
+        jza jzaVar = this.w;
+        if (jzaVar != null) {
+            jzaVar.d();
         }
         final float f2 = this.f;
         final float f3 = f - f2;
         byte b = 0;
-        final boolean z = Math.abs((this.r + f2) - this.e) <= ((float) am.M(1.0f));
+        final boolean z = Math.abs((this.r + f2) - this.e) <= ((float) bm.M(1.0f));
         if (this.s) {
             this.f = f;
             if (z) {
-                this.r = i2f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
+                this.r = c4f.a(this.r - Math.max(0.0f, f3), (-this.f) + this.e, (getHeight() - this.f) + this.e);
             }
             c();
             return;
         }
-        zxa zxaVar2 = this.w;
-        if (zxaVar2 != null) {
-            zxaVar2.d();
+        jza jzaVar2 = this.w;
+        if (jzaVar2 != null) {
+            jzaVar2.d();
         }
-        zxa zxaVar3 = new zxa(new eo4(f2));
-        zxaVar3.m = kq1.l(f, 1400.0f, 1.0f);
-        zxaVar3.b(new av3() { // from class: r32
-            @Override // av3
-            public final void a(zxa zxaVar4, float f4, float f5) {
+        jza jzaVar3 = new jza(new so4(f2));
+        jzaVar3.m = ds1.n(f, 1400.0f, 1.0f);
+        jzaVar3.b(new ov3() { // from class: r32
+            @Override // ov3
+            public final void a(jza jzaVar4, float f4, float f5) {
                 v32 v32Var = v32.this;
                 v32Var.f = f4;
                 float f6 = f3;
                 float f7 = f2;
                 float f8 = f6 == 0.0f ? 1.0f : (f4 - f7) / f6;
                 if (z) {
-                    v32Var.r = i2f.a(v32Var.r - (Math.max(0.0f, f6) * f8), (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
+                    v32Var.r = c4f.a(v32Var.r - (Math.max(0.0f, f6) * f8), (-v32Var.f) + v32Var.e, (v32Var.getHeight() - v32Var.f) + v32Var.e);
                 }
-                zxa zxaVar5 = v32Var.H;
-                if (zxaVar5 != null) {
-                    aya ayaVar = zxaVar5.m;
-                    if (((float) ayaVar.i) == (-f7) + v32Var.e) {
-                        ayaVar.i = (-f) + r1;
+                jza jzaVar5 = v32Var.H;
+                if (jzaVar5 != null) {
+                    kza kzaVar = jzaVar5.m;
+                    if (((float) kzaVar.i) == (-f7) + v32Var.e) {
+                        kzaVar.i = (-f) + r1;
                     }
                 }
                 v32Var.c();
             }
         });
-        zxaVar3.a(new s32(this, f, b));
-        this.w = zxaVar3;
-        zxaVar3.h();
+        jzaVar3.a(new s32(this, f, b));
+        this.w = jzaVar3;
+        jzaVar3.h();
     }
 
     public void setScrollEndListener(Runnable runnable) {

@@ -1,106 +1,126 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tj1 extends mg0 {
-    public xt5 i;
-    public xt5 j;
+public final class tj1 extends spb implements ew4 {
+    public final /* synthetic */ byte a;
+    public boolean b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    @Override // w30
-    public final void d(ByteBuffer byteBuffer) {
-        xt5 xt5Var = this.j;
-        xt5Var.getClass();
-        int position = byteBuffer.position();
-        int limit = byteBuffer.limit();
-        ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
-        while (position < limit) {
-            for (int i = 0; i < xt5Var.b; i++) {
-                int u = (nkc.u(this.b.c) * xt5Var.b(i)) + position;
-                int i2 = this.b.c;
-                if (i2 != 2) {
-                    if (i2 != 3) {
-                        if (i2 != 4) {
-                            if (i2 != 21) {
-                                if (i2 != 22) {
-                                    if (i2 != 268435456) {
-                                        if (i2 != 1342177280) {
-                                            if (i2 != 1610612736) {
-                                                if (i2 != 1879048192) {
-                                                    if (i2 != 1895825408) {
-                                                        if (i2 != 1912602624) {
-                                                            t8d.g(this.b.c, "Unexpected encoding: ");
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                l.putDouble(byteBuffer.getDouble(u));
-                                            }
-                                        }
-                                    }
-                                }
-                                l.putInt(byteBuffer.getInt(u));
-                            }
-                            ByteOrder order = byteBuffer.order();
-                            ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
-                            byte b = byteBuffer.get(order == byteOrder ? u : u + 2);
-                            byte b2 = byteBuffer.get(u + 1);
-                            if (byteBuffer.order() == byteOrder) {
-                                u += 2;
-                            }
-                            int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            g5f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            g5f.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & ru7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & ru7.d4 : (i3 & 16711680) >> 16));
-                        }
-                        l.putFloat(byteBuffer.getFloat(u));
-                    } else {
-                        l.put(byteBuffer.get(u));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tj1(Object obj, Object obj2, qz2 qz2Var, byte b) {
+        super(2, qz2Var);
+        this.a = b;
+        this.d = obj;
+        this.e = obj2;
+    }
+
+    @Override // yg0
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                tj1 tj1Var = new tj1((iq4) obj3, (vj1) obj2, qz2Var, (byte) 0);
+                tj1Var.c = obj;
+                return tj1Var;
+            default:
+                tj1 tj1Var2 = new tj1((jb3) obj3, (ew4) obj2, qz2Var, (byte) 1);
+                tj1Var2.c = obj;
+                return tj1Var2;
+        }
+    }
+
+    @Override // ew4
+    public final Object invoke(Object obj, Object obj2) {
+        byte b = this.a;
+        fjc fjcVar = fjc.a;
+        l03 l03Var = (l03) obj;
+        qz2 qz2Var = (qz2) obj2;
+        switch (b) {
+        }
+        return ((tj1) create(l03Var, qz2Var)).invokeSuspend(fjcVar);
+    }
+
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        Object obj2 = this.e;
+        m03 m03Var = m03.a;
+        Object obj3 = this.d;
+        switch (b) {
+            case 0:
+                boolean z = this.b;
+                fjc fjcVar = fjc.a;
+                if (!z) {
+                    q8f.b(obj);
+                    l03 l03Var = (l03) this.c;
+                    iq4 iq4Var = (iq4) obj3;
+                    vj1 vj1Var = (vj1) obj2;
+                    d03 d03Var = vj1Var.a;
+                    int i = vj1Var.b;
+                    if (i == -3) {
+                        i = -2;
                     }
+                    g21 g21Var = vj1Var.c;
+                    ew4 uj1Var = new uj1(vj1Var, null, (byte) 0);
+                    kx8 kx8Var = new kx8(toe.b(l03Var, d03Var), l6e.a(i, g21Var, 4));
+                    kx8Var.R(o03.b, kx8Var, uj1Var);
+                    this.b = true;
+                    Object a = ixe.a(iq4Var, kx8Var, true, this);
+                    if (a != m03Var) {
+                        a = fjcVar;
+                    }
+                    if (a == m03Var) {
+                        return m03Var;
+                    }
+                } else {
+                    if (!z) {
+                        irb.b("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    q8f.b(obj);
                 }
-                l.putShort(byteBuffer.getShort(u));
-            }
-            position += this.b.d;
+                return fjcVar;
+            default:
+                jb3 jb3Var = (jb3) obj3;
+                boolean z2 = this.b;
+                if (!z2) {
+                    q8f.b(obj);
+                    l03 l03Var2 = (l03) this.c;
+                    gs2 a2 = k9e.a();
+                    m97 m97Var = new m97((ew4) obj2, a2, jb3Var.h.Q(), l03Var2.c());
+                    wha whaVar = jb3Var.l;
+                    Object d = ((i21) whaVar.d).d(m97Var);
+                    if (d instanceof zk1) {
+                        Throwable th = ((zk1) d).a;
+                        if (th == null) {
+                            throw new fm2("Channel was closed normally");
+                        }
+                        throw th;
+                    }
+                    if (!(d instanceof al1)) {
+                        if (((AtomicInteger) ((rjd) whaVar.e).a).getAndIncrement() == 0) {
+                            i5e.b((l03) whaVar.b, new cn4(whaVar, null));
+                        }
+                        this.b = true;
+                        Object h = a2.h(this);
+                        return h == m03Var ? m03Var : h;
+                    }
+                    irb.b("Check failed.");
+                } else {
+                    if (z2) {
+                        q8f.b(obj);
+                        return obj;
+                    }
+                    irb.b("call to 'resume' before 'invoke' with coroutine");
+                }
+                return null;
         }
-        byteBuffer.position(limit);
-        l.flip();
-    }
-
-    @Override // mg0
-    public final s30 h(s30 s30Var) {
-        int i = s30Var.c;
-        xt5 xt5Var = this.i;
-        if (xt5Var == null) {
-            return s30.e;
-        }
-        int i2 = s30Var.b;
-        if (!nkc.N(i)) {
-            throw new v30(s30Var);
-        }
-        int i3 = xt5Var.b;
-        boolean z = i2 != i3;
-        int i4 = 0;
-        while (i4 < i3) {
-            int b = xt5Var.b(i4);
-            if (b >= i2) {
-                throw new v30("Channel map (" + xt5Var + ") trying to access non-existent input channel.", s30Var);
-            }
-            z |= b != i4;
-            i4++;
-        }
-        return z ? new s30(s30Var.a, i3, i) : s30.e;
-    }
-
-    @Override // mg0
-    public final void i() {
-        this.j = this.i;
-    }
-
-    @Override // mg0
-    public final void k() {
-        this.j = null;
-        this.i = null;
     }
 }

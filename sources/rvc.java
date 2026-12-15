@@ -1,28 +1,47 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
-import android.text.style.UpdateAppearance;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class rvc extends CharacterStyle implements UpdateAppearance {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class rvc implements Runnable {
     public final /* synthetic */ byte a;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ TLObject d;
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        switch (this.a) {
+    public /* synthetic */ rvc(VoIPService voIPService, TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.a = (byte) 2;
+        this.b = voIPService;
+        this.d = tLObject;
+        this.c = tL_error;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        TLRPC.TL_error tL_error = this.c;
+        TLObject tLObject = this.d;
+        VoIPService voIPService = this.b;
+        switch (b) {
             case 0:
-                int alpha = textPaint.getAlpha();
-                textPaint.setColor(uvc.L3);
-                textPaint.setAlpha((int) (alpha * 1.0f));
+                voIPService.lambda$acceptIncomingCall$98(tL_error, tLObject);
+                break;
+            case 1:
+                voIPService.lambda$processAcceptedCall$22(tL_error, tLObject);
                 break;
             default:
-                int alpha2 = textPaint.getAlpha();
-                textPaint.setColor(gwc.b2);
-                textPaint.setAlpha(alpha2 / 2);
-                textPaint.clearShadowLayer();
+                voIPService.lambda$startGroupCheckShortpoll$64(tLObject, tL_error);
                 break;
         }
+    }
+
+    public /* synthetic */ rvc(VoIPService voIPService, TLRPC.TL_error tL_error, TLObject tLObject, byte b) {
+        this.a = b;
+        this.b = voIPService;
+        this.c = tL_error;
+        this.d = tLObject;
     }
 }

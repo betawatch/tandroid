@@ -1,23 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class c68 extends FrameLayout {
-    public final ca9 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class c68 implements Serializable {
+    public final Object a;
+    public final Object b;
 
-    public c68(Context context) {
-        super(context);
-        ca9 ca9Var = new ca9(context);
-        this.a = ca9Var;
-        ca9Var.setOnClickListener(new fb7(this, (byte) 9));
-        int M = am.M(120.0f);
-        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
-        layoutParams.gravity = 1;
-        addView(ca9Var, layoutParams);
-        setPadding(0, am.M(32.0f), 0, 0);
-        setLayoutParams(new lf9(-1, -2));
+    public c68(Object obj, Object obj2) {
+        this.a = obj;
+        this.b = obj2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof c68)) {
+            return false;
+        }
+        c68 c68Var = (c68) obj;
+        return by5.a(this.a, c68Var.a) && by5.a(this.b, c68Var.b);
+    }
+
+    public final int hashCode() {
+        Object obj = this.a;
+        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
+        Object obj2 = this.b;
+        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "(" + this.a + ", " + this.b + ')';
     }
 }

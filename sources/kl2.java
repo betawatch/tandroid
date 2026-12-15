@@ -1,84 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class kl2 extends fs4 {
-    public final long f;
-    public final long g;
-    public final long h;
-    public final boolean i;
+public final class kl2 extends c4 {
+    public static final Parcelable.Creator<kl2> CREATOR = new p41((byte) 9);
+    public final boolean a;
 
-    public kl2(j0c j0cVar, long j, long j2, boolean z) {
-        super(j0cVar);
-        if (j2 != Long.MIN_VALUE && j2 < j) {
-            throw new ll2(j, 2, j2);
-        }
-        boolean z2 = false;
-        if (j0cVar.h() != 1) {
-            throw new ll2(0);
-        }
-        i0c m = j0cVar.m(0, new i0c(), 0L);
-        long max = Math.max(0L, j);
-        if (!z && !m.j && max != 0 && !m.g) {
-            throw new ll2(1);
-        }
-        long max2 = j2 == Long.MIN_VALUE ? m.l : Math.max(0L, j2);
-        long j3 = m.l;
-        if (j3 != -9223372036854775807L) {
-            max2 = max2 > j3 ? j3 : max2;
-            if (max > max2) {
-                max = max2;
-            }
-        }
-        this.f = max;
-        this.g = max2;
-        this.h = max2 != -9223372036854775807L ? max2 - max : -9223372036854775807L;
-        if (m.h && (max2 == -9223372036854775807L || (j3 != -9223372036854775807L && max2 == j3))) {
-            z2 = true;
-        }
-        this.i = z2;
+    public kl2(boolean z) {
+        this.a = z;
     }
 
-    @Override // fs4, j0c
-    public final g0c f(int i, g0c g0cVar, boolean z) {
-        this.e.f(0, g0cVar, z);
-        long j = g0cVar.e - this.f;
-        long j2 = this.h;
-        long j3 = j2 != -9223372036854775807L ? j2 - j : -9223372036854775807L;
-        Object obj = g0cVar.a;
-        Object obj2 = g0cVar.b;
-        ga gaVar = ga.c;
-        g0cVar.h(obj, obj2, 0, j3, j, g0cVar.f);
-        return g0cVar;
-    }
-
-    @Override // fs4, j0c
-    public final i0c m(int i, i0c i0cVar, long j) {
-        this.e.m(0, i0cVar, 0L);
-        long j2 = i0cVar.o;
-        long j3 = this.f;
-        i0cVar.o = j2 + j3;
-        i0cVar.l = this.h;
-        i0cVar.h = this.i;
-        long j4 = i0cVar.k;
-        if (j4 != -9223372036854775807L) {
-            long max = Math.max(j4, j3);
-            i0cVar.k = max;
-            long j5 = this.g;
-            if (j5 != -9223372036854775807L) {
-                max = Math.min(max, j5);
-            }
-            i0cVar.k = max - j3;
-        }
-        long i0 = nkc.i0(j3);
-        long j6 = i0cVar.d;
-        if (j6 != -9223372036854775807L) {
-            i0cVar.d = j6 + i0;
-        }
-        long j7 = i0cVar.e;
-        if (j7 != -9223372036854775807L) {
-            i0cVar.e = j7 + i0;
-        }
-        return i0cVar;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

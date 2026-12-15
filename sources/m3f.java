@@ -1,51 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class m3f extends rfe {
-    private static final m3f zzb;
-    private int zzd;
-    private swe zze;
-    private long zzf;
+public abstract class m3f {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        m3f m3fVar = new m3f();
-        zzb = m3fVar;
-        rfe.k(m3f.class, m3fVar);
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw l4f.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw l4f.a();
+            }
+        } catch (l4f e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    public static /* synthetic */ void n(m3f m3fVar, swe sweVar) {
-        m3fVar.zze = sweVar;
-        m3fVar.zzd |= 1;
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static /* synthetic */ void o(m3f m3fVar, long j) {
-        m3fVar.zzd |= 2;
-        m3fVar.zzf = j;
-    }
-
-    public static b3f p() {
-        return (b3f) zzb.f();
-    }
-
-    @Override // rfe
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static t2f b(Object obj, Object obj2) {
+        t2f t2fVar = (t2f) ((wse) obj);
+        p2f p2fVar = (p2f) t2fVar.d(5);
+        p2fVar.a(t2fVar);
+        wse wseVar = (wse) obj2;
+        if (p2fVar.a.getClass().isInstance(wseVar)) {
+            p2fVar.a((t2f) wseVar);
+            return p2fVar.e();
         }
-        if (i2 == 2) {
-            return new ioe(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
-        }
-        if (i2 == 3) {
-            return new m3f();
-        }
-        if (i2 == 4) {
-            return new b3f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        ei6.j("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

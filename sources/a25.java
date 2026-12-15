@@ -1,47 +1,75 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.text.TextPaint;
 import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class a25 extends fgc {
-    public static final /* synthetic */ int b = 0;
+public final class a25 extends View {
+    public final z15 a;
 
-    static {
-        fgc.h(new a25());
+    public a25(Context context) {
+        super(context);
+        z15 z15Var = new z15();
+        this.a = z15Var;
+        z15Var.r = this;
+        z15Var.d.p0(this);
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        vaa vaaVar = (vaa) view;
-        zo2 zo2Var = ggcVar.l;
-        CharSequence charSequence = ggcVar.m;
-        CharSequence charSequence2 = ggcVar.n;
-        vaaVar.x.setVisibility(8);
-        vaaVar.I = null;
-        vaaVar.J = null;
-        lf0 lf0Var = vaaVar.c;
-        lf0Var.setRoundRadius(am.M(20.0f));
-        lf0Var.setImageDrawable(zo2Var);
-        ng0 ng0Var = vaaVar.d;
-        ng0Var.k(charSequence);
-        boolean[] zArr = vaaVar.s;
-        zArr[0] = false;
-        vaaVar.setSubtitle(charSequence2);
-        hxb.W(vaaVar.e, zArr[0] ? jwb.n5 : jwb.r5, vaaVar.a);
-        mi2 mi2Var = vaaVar.w;
-        if (mi2Var != null) {
-            mi2Var.setAlpha(1.0f);
-        }
-        ng0Var.i(null);
-        vaaVar.setDivider(z);
+    public z15 getDrawable() {
+        return this.a;
     }
 
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        vaa vaaVar = new vaa(context, false, false, ewbVar, false);
-        vaaVar.setCellBackgroundVisible(false);
-        return vaaVar;
+    public TextPaint getTextPaint() {
+        return this.a.c;
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a.d.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        z15 z15Var = this.a;
+        z15Var.d.K();
+        bn.release((View) null, z15Var.q);
+        z15Var.q = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int paddingLeft = getPaddingLeft();
+        int paddingTop = getPaddingTop();
+        int width = getWidth() - getPaddingRight();
+        int height = getHeight() - getPaddingBottom();
+        z15 z15Var = this.a;
+        z15Var.setBounds(paddingLeft, paddingTop, width, height);
+        z15Var.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+        z15 z15Var = this.a;
+        z15Var.b(size);
+        setMeasuredDimension(getPaddingRight() + getPaddingLeft() + z15Var.t, getPaddingBottom() + getPaddingTop() + z15Var.u);
+    }
+
+    public void setMessage(CharSequence charSequence) {
+        z15 z15Var = this.a;
+        z15Var.m = charSequence;
+        z15Var.s = -1;
+        requestLayout();
+    }
+
+    public void setUser(TLObject tLObject) {
+        this.a.c(tLObject);
+        invalidate();
     }
 }

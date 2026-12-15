@@ -14,22 +14,22 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class LocationSharingService extends Service implements nu7 {
+public class LocationSharingService extends Service implements kv7 {
     public static final /* synthetic */ int d = 0;
-    public ev7 a;
+    public bw7 a;
     public Handler b;
-    public mj6 c;
+    public ik6 c;
 
     public LocationSharingService() {
-        ru7.e().a(this, ru7.I4);
+        ov7.e().a(this, ov7.I4);
     }
 
     public static ArrayList a() {
         ArrayList arrayList = new ArrayList();
         for (int i = 0; i < 4; i++) {
-            ArrayList arrayList2 = dj6.f(i).J;
+            ArrayList arrayList2 = zj6.f(i).J;
             if (!arrayList2.isEmpty()) {
                 arrayList.addAll(arrayList2);
             }
@@ -42,10 +42,10 @@ public class LocationSharingService extends Service implements nu7 {
         boolean z2 = false;
         long j = 0;
         for (int i = 0; i < 4; i++) {
-            ArrayList arrayList = dj6.f(i).J;
+            ArrayList arrayList = zj6.f(i).J;
             int i2 = 0;
             while (i2 < arrayList.size()) {
-                int i3 = ((cj6) arrayList.get(i2)).c;
+                int i3 = ((yj6) arrayList.get(i2)).c;
                 if (i3 == Integer.MAX_VALUE) {
                     z2 = true;
                 } else {
@@ -64,24 +64,24 @@ public class LocationSharingService extends Service implements nu7 {
                     intent.addCategory("android.intent.category.LAUNCHER");
                     PendingIntent activity = PendingIntent.getActivity(context, 0, intent, 167772160);
                     Intent intent2 = new Intent(context, (Class<?>) StopLiveLocationReceiver.class);
-                    String M0 = jh6.M0(2131748566, null);
-                    pw7.c();
-                    ev7 ev7Var = new ev7(context, pw7.k0);
-                    ev7Var.F.icon = R.drawable.live_loc;
-                    ev7Var.e(jh6.M0(2131748565, null));
-                    ev7Var.d(M0);
-                    zu7 zu7Var = new zu7((byte) 0);
-                    zu7Var.f = ev7.c(M0);
-                    ev7Var.i(zu7Var);
-                    ev7Var.g = activity;
-                    ev7Var.f(16, true);
-                    ev7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), jh6.M0(2131744414, null));
+                    String M0 = fi6.M0(2131748557, null);
+                    mx7.c();
+                    bw7 bw7Var = new bw7(context, mx7.k0);
+                    bw7Var.F.icon = R.drawable.live_loc;
+                    bw7Var.e(fi6.M0(2131748556, null));
+                    bw7Var.d(M0);
+                    wv7 wv7Var = new wv7((byte) 0);
+                    wv7Var.f = bw7.c(M0);
+                    bw7Var.i(wv7Var);
+                    bw7Var.g = activity;
+                    bw7Var.f(16, true);
+                    bw7Var.a(0, PendingIntent.getBroadcast(context, 2, intent2, 167772160), fi6.M0(2131744398, null));
                     if (!z2) {
-                        ev7Var.B = j;
+                        bw7Var.B = j;
                     }
-                    new wv7(context).e("live_location_paused", 6, ev7Var.b());
+                    new tw7(context).e("live_location_paused", 6, bw7Var.b());
                 } catch (Throwable th) {
-                    lf4.g(th, true);
+                    zf4.g(th, true);
                 }
             }
         }
@@ -93,37 +93,37 @@ public class LocationSharingService extends Service implements nu7 {
         if (this.a != null) {
             ArrayList a = a();
             if (a.size() == 1) {
-                cj6 cj6Var = (cj6) a.get(0);
-                long B0 = ca7.B0(cj6Var.h.k);
-                int i = cj6Var.h.K1;
-                if (fi3.D(B0)) {
-                    G = rjc.k(li7.s1(i).X1(Long.valueOf(B0)), true);
-                    M0 = jh6.M0(2131753950, null);
+                yj6 yj6Var = (yj6) a.get(0);
+                long B0 = xa7.B0(yj6Var.h.k);
+                int i = yj6Var.h.K1;
+                if (ri3.D(B0)) {
+                    G = klc.k(ij7.s1(i).X1(Long.valueOf(B0)), true);
+                    M0 = fi6.M0(2131753950, null);
                 } else {
-                    TLRPC.Chat M02 = li7.s1(i).M0(Long.valueOf(-B0));
+                    TLRPC.Chat M02 = ij7.s1(i).M0(Long.valueOf(-B0));
                     G = M02 != null ? M02.title : "";
-                    M0 = jh6.M0(2131753949, null);
+                    M0 = fi6.M0(2131753949, null);
                 }
             } else {
-                G = jh6.G(a.size(), "Chats", new Object[0]);
-                M0 = jh6.M0(2131753948, null);
+                G = fi6.G(a.size(), "Chats", new Object[0]);
+                M0 = fi6.M0(2131753948, null);
             }
-            String format = String.format(M0, jh6.M0(2131753951, null), G);
+            String format = String.format(M0, fi6.M0(2131753951, null), G);
             this.a.k(format);
             this.a.d(format);
             if (z) {
-                new wv7(a.b).e(null, 6, this.a.b());
+                new tw7(a.b).e(null, 6, this.a.b());
             }
         }
     }
 
-    @Override // nu7
+    @Override // kv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         Handler handler;
-        if (i != ru7.I4 || (handler = this.b) == null) {
+        if (i != ov7.I4 || (handler = this.b) == null) {
             return;
         }
-        handler.post(new mj6(this, (byte) 1));
+        handler.post(new ik6(this, (byte) 1));
     }
 
     @Override // android.app.Service
@@ -136,9 +136,9 @@ public class LocationSharingService extends Service implements nu7 {
         super.onCreate();
         Handler handler = new Handler();
         this.b = handler;
-        mj6 mj6Var = new mj6(this, (byte) 0);
-        this.c = mj6Var;
-        handler.postDelayed(mj6Var, 1000L);
+        ik6 ik6Var = new ik6(this, (byte) 0);
+        this.c = ik6Var;
+        handler.postDelayed(ik6Var, 1000L);
     }
 
     @Override // android.app.Service
@@ -149,8 +149,8 @@ public class LocationSharingService extends Service implements nu7 {
             handler.removeCallbacks(this.c);
         }
         stopForeground(true);
-        new wv7(a.b).b(6, null);
-        ru7.e().n(this, ru7.I4);
+        new tw7(a.b).b(6, null);
+        ov7.e().n(this, ov7.I4);
     }
 
     @Override // android.app.Service
@@ -165,18 +165,18 @@ public class LocationSharingService extends Service implements nu7 {
                 intent2.setAction("org.tmessages.openlocations");
                 intent2.addCategory("android.intent.category.LAUNCHER");
                 PendingIntent activity = PendingIntent.getActivity(a.b, 0, intent2, 167772160);
-                ev7 ev7Var = new ev7(a.b, null);
-                this.a = ev7Var;
-                ev7Var.F.when = System.currentTimeMillis();
-                ev7 ev7Var2 = this.a;
-                ev7Var2.F.icon = R.drawable.live_loc;
-                ev7Var2.g = activity;
-                pw7.c();
-                ev7 ev7Var3 = this.a;
-                ev7Var3.y = pw7.k0;
-                ev7Var3.e(jh6.M0(R.string.AppName, null));
+                bw7 bw7Var = new bw7(a.b, null);
+                this.a = bw7Var;
+                bw7Var.F.when = System.currentTimeMillis();
+                bw7 bw7Var2 = this.a;
+                bw7Var2.F.icon = R.drawable.live_loc;
+                bw7Var2.g = activity;
+                mx7.c();
+                bw7 bw7Var3 = this.a;
+                bw7Var3.y = mx7.k0;
+                bw7Var3.e(fi6.M0(R.string.AppName, null));
                 Intent intent3 = new Intent(a.b, (Class<?>) StopLiveLocationReceiver.class);
-                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), jh6.M0(2131744414, null));
+                this.a.a(0, PendingIntent.getBroadcast(a.b, 2, intent3, 167772160), fi6.M0(2131744398, null));
             }
             c(false);
             Notification b = this.a.b();
@@ -186,16 +186,16 @@ public class LocationSharingService extends Service implements nu7 {
                 try {
                     startForeground(6, b, 8);
                 } catch (Throwable th) {
-                    lf4.g(th, true);
+                    zf4.g(th, true);
                     b();
                     stopSelf();
                     return 2;
                 }
             }
-            new wv7(a.b).b(6, "live_location_paused");
+            new tw7(a.b).b(6, "live_location_paused");
             return 2;
         } catch (Throwable th2) {
-            lf4.g(th2, true);
+            zf4.g(th2, true);
             return 2;
         }
     }

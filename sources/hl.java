@@ -1,31 +1,175 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.graphics.drawable.Drawable;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class hl implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ hl(View view, byte b) {
+    public /* synthetic */ hl(Object obj, Object obj2, Object obj3, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        View view = this.b;
+        int i = 0;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        Object obj3 = this.b;
         switch (b) {
             case 0:
-                view.setTranslationX((float) (Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d * 4.0d) * (1.0f - r8) * r8 * 4.0f * am.M(4.0f)));
+                ImageView imageView = (ImageView) obj3;
+                AtomicBoolean atomicBoolean = (AtomicBoolean) obj2;
+                Drawable drawable = (Drawable) obj;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float abs = Math.abs(floatValue - 0.5f) + 0.5f;
+                imageView.setScaleX(abs);
+                imageView.setScaleY(abs);
+                if (floatValue >= 0.5f && !atomicBoolean.get()) {
+                    atomicBoolean.set(true);
+                    imageView.setImageDrawable(drawable);
+                    break;
+                }
+                break;
+            case 1:
+                bd2 bd2Var = (bd2) obj3;
+                fe2 fe2Var = (fe2) obj2;
+                yd2 yd2Var = (yd2) obj;
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                boolean z = bd2Var.l;
+                int i2 = bd2Var.s;
+                if (z) {
+                    fe2Var.h0 = (-i2) * floatValue2;
+                    fe2Var.i0 = (-bd2Var.t) * floatValue2;
+                    fe2Var.k0 = (-bd2Var.u) * floatValue2;
+                    fe2Var.j0 = (-bd2Var.v) * floatValue2;
+                } else {
+                    fe2Var.h0 = ((-i2) * floatValue2) - yd2Var.getAnimationOffsetX();
+                    fe2Var.i0 = ((-bd2Var.t) * floatValue2) - yd2Var.getAnimationOffsetX();
+                    fe2Var.k0 = ((-bd2Var.u) * floatValue2) - yd2Var.getTranslationY();
+                    fe2Var.j0 = ((-bd2Var.v) * floatValue2) - yd2Var.getTranslationY();
+                }
+                yd2Var.invalidate();
+                break;
+            case 2:
+                h56 h56Var = (h56) obj3;
+                ViewGroup viewGroup = (ViewGroup) obj2;
+                ViewGroup viewGroup2 = (ViewGroup) obj;
+                h56Var.J0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                h56Var.G0.invalidate();
+                h56Var.D0.invalidate();
+                h56Var.E0.invalidate();
+                while (i < h56Var.G0.getChildCount()) {
+                    h56Var.G0.getChildAt(i).setAlpha(((i == h56Var.I0 ? h56Var.J0 : i == h56Var.H0 ? 1.0f - h56Var.J0 : 0.0f) * 0.4f) + 0.6f);
+                    i++;
+                }
+                float interpolation = f73.f.getInterpolation(h56Var.J0);
+                if (viewGroup != null && viewGroup2 != null) {
+                    float f = 1.0f - interpolation;
+                    float f2 = (f * 0.4f) + 0.6f;
+                    viewGroup.setScaleX(f2);
+                    viewGroup.setScaleY(f2);
+                    viewGroup.setTranslationY((Math.min(interpolation, 0.25f) * bm.M(16.0f)) / 0.25f);
+                    viewGroup.setAlpha(1.0f - (Math.min(interpolation, 0.25f) / 0.25f));
+                    float f3 = (interpolation * 0.4f) + 0.6f;
+                    viewGroup2.setScaleX(f3);
+                    viewGroup2.setScaleY(f3);
+                    viewGroup2.setTranslationY((Math.min(f, 0.25f) * (-bm.M(16.0f))) / 0.25f);
+                    viewGroup2.setAlpha(1.0f - (Math.min(f, 0.25f) / 0.25f));
+                    break;
+                }
+                break;
+            case 3:
+                o58 o58Var = (o58) obj3;
+                ViewGroup viewGroup3 = (ViewGroup) obj2;
+                ViewGroup viewGroup4 = (ViewGroup) obj;
+                o58Var.B0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                o58Var.x0.invalidate();
+                o58Var.u0.invalidate();
+                o58Var.v0.invalidate();
+                while (i < o58Var.x0.getChildCount()) {
+                    o58Var.x0.getChildAt(i).setAlpha(((i == o58Var.A0 ? o58Var.B0 : i == o58Var.z0 ? 1.0f - o58Var.B0 : 0.0f) * 0.4f) + 0.6f);
+                    i++;
+                }
+                float interpolation2 = f73.f.getInterpolation(o58Var.B0);
+                if (viewGroup3 != null && viewGroup4 != null) {
+                    float f4 = 1.0f - interpolation2;
+                    float f5 = (f4 * 0.4f) + 0.6f;
+                    viewGroup3.setScaleX(f5);
+                    viewGroup3.setScaleY(f5);
+                    viewGroup3.setTranslationY((Math.min(interpolation2, 0.25f) * bm.M(16.0f)) / 0.25f);
+                    viewGroup3.setAlpha(1.0f - (Math.min(interpolation2, 0.25f) / 0.25f));
+                    float f6 = (interpolation2 * 0.4f) + 0.6f;
+                    viewGroup4.setScaleX(f6);
+                    viewGroup4.setScaleY(f6);
+                    viewGroup4.setTranslationY((Math.min(f4, 0.25f) * (-bm.M(16.0f))) / 0.25f);
+                    viewGroup4.setAlpha(1.0f - (Math.min(f4, 0.25f) / 0.25f));
+                    break;
+                }
+                break;
+            case 4:
+                boolean[] zArr = (boolean[]) obj;
+                bf8 bf8Var = ((ge8) obj3).a;
+                bf8Var.W2 = ((Float) ((ValueAnimator) obj2).getAnimatedValue()).floatValue();
+                bf8Var.invalidate();
+                if (bf8Var.W2 > 0.8f && !zArr[0]) {
+                    zArr[0] = true;
+                    bf8Var.R2 = true;
+                    try {
+                        bf8Var.performHapticFeedback(3);
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+            case 5:
+                ju8 ju8Var = (ju8) obj3;
+                gu8 gu8Var = (gu8) obj2;
+                PremiumPreviewFragment premiumPreviewFragment = ju8Var.n;
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                gu8Var.setAlpha(floatValue3);
+                gu8Var.setScaleX(floatValue3);
+                gu8Var.setScaleY(floatValue3);
+                float animatedFraction = ((ValueAnimator) obj).getAnimatedFraction();
+                while (i < premiumPreviewFragment.V.getChildCount()) {
+                    View childAt = premiumPreviewFragment.V.getChildAt(i);
+                    if (childAt != ju8Var.e) {
+                        childAt.setTranslationY((gu8Var.getMeasuredHeight() * animatedFraction) + (childAt == ju8Var.c ? 0.0f - (bm.M(15.0f) * animatedFraction) : (bm.M(8.0f) * animatedFraction) + 0.0f));
+                    }
+                    i++;
+                }
+                break;
+            case 6:
+                hvb hvbVar = (hvb) obj3;
+                hvbVar.a = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ((ws1) obj2).getEditField().setAlpha(hvbVar.a);
+                ((y97) obj).invalidate();
                 break;
             default:
-                float sin = (((float) Math.sin(((Float) valueAnimator.getAnimatedValue()).floatValue() * 3.141592653589793d)) * 0.03f) + 1.0f;
-                view.setScaleX(sin);
-                view.setScaleY(sin);
+                o3c o3cVar = (o3c) obj3;
+                AtomicBoolean atomicBoolean2 = (AtomicBoolean) obj2;
+                nn2 nn2Var = (nn2) obj;
+                o3cVar.getClass();
+                if (((Float) valueAnimator.getAnimatedValue()).floatValue() >= 0.5f && !atomicBoolean2.get()) {
+                    atomicBoolean2.set(true);
+                    o3cVar.setDrawable(nn2Var);
+                    break;
+                }
                 break;
         }
     }

@@ -1,41 +1,41 @@
 // default package
 
-import java.util.Set;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class ub0 {
-    public final long a;
-    public final long b;
-    public final Set c;
+    public final zl2 a;
+    public final HashMap b;
 
-    public ub0(long j, long j2, Set set) {
-        this.a = j;
-        this.b = j2;
-        this.c = set;
+    public ub0(zl2 zl2Var, HashMap hashMap) {
+        this.a = zl2Var;
+        this.b = hashMap;
+    }
+
+    public final long a(jv8 jv8Var, long j, int i) {
+        long c = j - this.a.c();
+        vb0 vb0Var = (vb0) this.b.get(jv8Var);
+        long j2 = vb0Var.a;
+        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), c), vb0Var.b);
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof ub0) {
-            ub0 ub0Var = (ub0) obj;
-            if (this.a == ub0Var.a && this.b == ub0Var.b && this.c.equals(ub0Var.c)) {
-                return true;
-            }
+        if (!(obj instanceof ub0)) {
+            return false;
         }
-        return false;
+        ub0 ub0Var = (ub0) obj;
+        return this.a.equals(ub0Var.a) && this.b.equals(ub0Var.b);
     }
 
     public final int hashCode() {
-        long j = this.a;
-        int i = (((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003;
-        long j2 = this.b;
-        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode();
+        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ this.b.hashCode();
     }
 
     public final String toString() {
-        return "ConfigValue{delta=" + this.a + ", maxAllowedDelay=" + this.b + ", flags=" + this.c + "}";
+        return "SchedulerConfig{clock=" + this.a + ", values=" + this.b + "}";
     }
 }

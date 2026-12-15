@@ -19,7 +19,7 @@ import android.os.Build;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class gn0 {
     public final cn0 a;
@@ -63,51 +63,51 @@ public final class gn0 {
         ColorMatrix colorMatrix = new ColorMatrix();
         this.c = colorMatrix;
         if (i == 0) {
-            am.i(colorMatrix, 0.45f);
+            bm.i(colorMatrix, 0.45f);
         } else if (i == 5) {
             Paint paint = this.h;
             PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
             paint.setXfermode(new PorterDuffXfermode(mode));
             this.g.setXfermode(new PorterDuffXfermode(mode));
-            am.i(colorMatrix, 0.3f);
+            bm.i(colorMatrix, 0.3f);
         } else if (i == 2) {
             Paint paint2 = this.h;
             PorterDuff.Mode mode2 = PorterDuff.Mode.SRC_IN;
             paint2.setXfermode(new PorterDuffXfermode(mode2));
             this.g.setXfermode(new PorterDuffXfermode(mode2));
-            am.h(colorMatrix, 0.4f);
-            am.i(colorMatrix, 0.3f);
+            bm.h(colorMatrix, 0.4f);
+            bm.i(colorMatrix, 0.3f);
         } else if (i == 1) {
-            am.i(colorMatrix, 0.35f);
-            am.h(colorMatrix, 0.7f);
-            am.o2(colorMatrix, 1.5f);
+            bm.i(colorMatrix, 0.35f);
+            bm.h(colorMatrix, 0.7f);
+            bm.o2(colorMatrix, 1.5f);
         } else if (i == 3) {
-            am.i(colorMatrix, 0.5f);
+            bm.i(colorMatrix, 0.5f);
         } else if (i == 4) {
             this.j = -10329502;
-            am.i(colorMatrix, 0.6f);
-            am.h(colorMatrix, 0.3f);
-            am.o2(colorMatrix, 1.2f);
+            bm.i(colorMatrix, 0.6f);
+            bm.h(colorMatrix, 0.3f);
+            bm.o2(colorMatrix, 1.2f);
         } else if (i == 6) {
-            am.i(colorMatrix, 0.4f);
-            am.o2(colorMatrix, 0.35f);
+            bm.i(colorMatrix, 0.4f);
+            bm.o2(colorMatrix, 0.35f);
         } else if (i == 7) {
-            am.i(colorMatrix, 0.5f);
-            am.o2(colorMatrix, 0.95f);
+            bm.i(colorMatrix, 0.5f);
+            bm.o2(colorMatrix, 0.95f);
         } else if (i == 8) {
-            am.h(colorMatrix, -0.15f);
-            am.i(colorMatrix, 0.47f);
+            bm.h(colorMatrix, -0.15f);
+            bm.i(colorMatrix, 0.47f);
         } else if (i == 9) {
             Paint paint3 = this.h;
             PorterDuff.Mode mode3 = PorterDuff.Mode.SRC_IN;
             paint3.setXfermode(new PorterDuffXfermode(mode3));
             this.g.setXfermode(new PorterDuffXfermode(mode3));
-            am.h(colorMatrix, 0.4f);
-            am.i(colorMatrix, 0.45f);
+            bm.h(colorMatrix, 0.4f);
+            bm.i(colorMatrix, 0.45f);
         } else if (i == 10) {
             colorMatrix.setSaturation(1.6f);
-            am.o2(colorMatrix, this.r ? 0.97f : 0.92f);
-            am.h(colorMatrix, this.r ? 0.12f : -0.06f);
+            bm.o2(colorMatrix, this.r ? 0.97f : 0.92f);
+            bm.h(colorMatrix, this.r ? 0.12f : -0.06f);
         }
         this.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
         this.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
@@ -155,19 +155,19 @@ public final class gn0 {
         if (renderNode.hasDisplayList()) {
             Matrix matrix = this.p;
             matrix.postTranslate(-0.0f, -0.0f);
-            this.h.setAlpha(ru7.d4);
+            this.h.setAlpha(ov7.d4);
             canvas.saveLayer(null, this.h);
             canvas.concat(matrix);
             if (z) {
                 if (this.l != renderNode.getWidth() || this.m != renderNode.getHeight()) {
                     this.k.rewind();
-                    RectF rectF = am.P;
+                    RectF rectF = bm.P;
                     int width = renderNode.getWidth();
                     this.l = width;
                     int height = renderNode.getHeight();
                     this.m = height;
                     rectF.set(0.0f, 0.0f, width, height);
-                    this.k.addRoundRect(rectF, am.M(12.0f), am.M(12.0f), Path.Direction.CW);
+                    this.k.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
                 }
                 canvas.clipPath(this.k);
             }
@@ -220,10 +220,10 @@ public final class gn0 {
         boolean z = this.e;
         Paint paint = z ? this.g : null;
         if (c != null && z) {
-            c.setAlpha((int) ah4.z(1.0f, this.f, 255.0f, 1.0f));
+            c.setAlpha((int) go4.y(1.0f, this.f, 255.0f, 1.0f));
         }
         if (paint != null) {
-            paint.setAlpha(ru7.d4);
+            paint.setAlpha(ov7.d4);
         }
         Paint[] paintArr = this.s;
         if (paintArr == null) {
@@ -236,7 +236,7 @@ public final class gn0 {
     }
 
     public final void e(float f, float f2, float f3, float f4) {
-        RectF rectF = am.P;
+        RectF rectF = bm.P;
         rectF.set(f, f2, f3, f4);
         RectF rectF2 = this.q;
         if (rectF2.top == rectF.top && rectF2.bottom == rectF.bottom && rectF2.left == rectF.left && rectF2.right == rectF.right) {

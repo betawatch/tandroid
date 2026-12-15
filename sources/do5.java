@@ -1,64 +1,48 @@
 // default package
 
-import android.view.View;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public abstract class do5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class do5 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final String d;
+    public final String e;
+    public final String f;
 
-    public static void a() {
-        wy2 wy2Var = us5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) wy2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            wy2Var.c = null;
-        }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
-        while (it.hasNext()) {
-            ((View) it.next()).invalidate();
-        }
-        a.clear();
+    public do5(int i, String str, int i2, String str2, String str3, String str4) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = str2;
+        this.e = str3;
+        this.f = str4;
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return b;
+        if (obj != null && do5.class == obj.getClass()) {
+            do5 do5Var = (do5) obj;
+            if (this.a == do5Var.a && this.b == do5Var.b && TextUtils.equals(this.c, do5Var.c) && TextUtils.equals(this.d, do5Var.d) && TextUtils.equals(this.e, do5Var.e) && TextUtils.equals(this.f, do5Var.f)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(uma.o() != 2);
-            h = bool;
-        }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
-    }
-
-    public static boolean d() {
-        return b || e || g;
+    public final int hashCode() {
+        int i = ((this.a * 31) + this.b) * 31;
+        String str = this.c;
+        int hashCode = (i + (str != null ? str.hashCode() : 0)) * 31;
+        String str2 = this.d;
+        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
+        String str3 = this.e;
+        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
+        String str4 = this.f;
+        return hashCode3 + (str4 != null ? str4.hashCode() : 0);
     }
 }

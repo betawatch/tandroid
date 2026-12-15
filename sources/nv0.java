@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nv0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ nv0(l61 l61Var, vy0[] vy0VarArr, int i, TLObject tLObject, String str) {
+    public /* synthetic */ nv0(o61 o61Var, vy0[] vy0VarArr, int i, TLObject tLObject, String str) {
         this.a = (byte) 12;
-        this.c = l61Var;
+        this.c = o61Var;
         this.e = vy0VarArr;
         this.b = i;
         this.f = tLObject;
@@ -38,52 +38,52 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                am.f3(new ou((zw0) obj4, (String) obj, tLObject, tL_error, this.b, (uw0) obj2, (ww0) obj3));
+                bm.f3(new pu((zw0) obj4, (String) obj, tLObject, tL_error, this.b, (uw0) obj2, (ww0) obj3));
                 break;
             case 1:
-                am.f3(new nf(tLObject, this.b, (ce) obj4, (Context) obj, (ewb) obj2, (th5) obj3));
+                bm.f3(new of(tLObject, this.b, (de) obj4, (Context) obj, (rxb) obj2, (oi5) obj3));
                 break;
             case 2:
-                am.f3(new nf(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
+                bm.f3(new of(obj4, this.b, tLObject, obj, obj2, obj3, (byte) 5));
                 break;
             case 3:
-                am.f3(new ou(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (wo1) obj3));
+                bm.f3(new pu(tL_error, tLObject, (ArrayList) obj4, this.b, (AtomicInteger) obj, (ArrayList) obj2, (ip1) obj3));
                 break;
             case 4:
-                am.f3(new ou((ce) obj4, (u11) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
+                bm.f3(new pu((de) obj4, (u11) obj, tLObject, this.b, (Activity) obj2, (TLRPC.TL_inputGroupCallSlug) obj3, tL_error));
                 break;
             case 5:
                 String str = LaunchActivity.D1;
-                am.f3(new ou((nu7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
+                bm.f3(new pu((kv7) obj4, tLObject, obj2, (TLObject) tL_error, obj3, this.b, (String) obj, (byte) 9));
                 break;
             case 6:
                 String str2 = LaunchActivity.D1;
-                am.f3(new ou((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (b76) obj3, this.b, (String) obj));
+                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, (TLRPC.TL_inputInvoiceSlug) obj2, (x76) obj3, this.b, (String) obj));
                 break;
             case 7:
                 String str3 = LaunchActivity.D1;
-                am.f3(new ou((LaunchActivity) obj4, tL_error, tLObject, this.b, (ce) obj2, (b76) obj3, (String) obj));
+                bm.f3(new pu((LaunchActivity) obj4, tL_error, tLObject, this.b, (de) obj2, (x76) obj3, (String) obj));
                 break;
             case 8:
-                am.f3(new ou((u67) obj4, this.b, (ArrayList) obj, (vn6) obj2, tL_error, tLObject, (li7) obj3));
+                bm.f3(new pu((p77) obj4, this.b, (ArrayList) obj, (ro6) obj2, tL_error, tLObject, (ij7) obj3));
                 break;
             case 9:
-                am.f3(new nf((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 8));
+                bm.f3(new of((Object) tLObject, this.b, (TLObject) obj4, obj, obj2, obj3, (byte) 8));
                 break;
             case 10:
-                am.f3(new nf((KeyEvent.Callback) obj4, obj, this.b, (Object) tLObject, obj2, (TLObject) obj3, (byte) 9));
+                bm.f3(new of((KeyEvent.Callback) obj4, obj, this.b, (Object) tLObject, obj2, (TLObject) obj3, (byte) 9));
                 break;
             case 11:
-                am.f3(new nf((l61) obj4, tLObject, (vy0[]) obj, (ewb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
+                bm.f3(new of((o61) obj4, tLObject, (vy0[]) obj, (rxb) obj2, this.b, (TLRPC.TL_messages_checkChatInvite) obj3));
                 break;
             case 12:
-                am.f3(new ad7(obj4, obj2, this.b, obj3, obj, (byte) 28));
+                bm.f3(new xd7(obj4, obj2, this.b, obj3, obj, (byte) 28));
                 break;
             case 13:
-                am.f3(new ou((ce) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
+                bm.f3(new pu((de) obj4, tLObject, this.b, (TLRPC.Document) obj, tL_error, this.e, (TLRPC.TL_stickers_addStickerToSet) obj3));
                 break;
             default:
-                am.f3(new nf((cgb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
+                bm.f3(new of((ohb) obj4, tLObject, this.d, (ArrayList) obj2, (boolean[]) obj3, this.b));
                 break;
         }
     }
@@ -97,18 +97,18 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ nv0(l61 l61Var, vy0[] vy0VarArr, ewb ewbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+    public /* synthetic */ nv0(o61 o61Var, vy0[] vy0VarArr, rxb rxbVar, int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
         this.a = (byte) 11;
-        this.c = l61Var;
+        this.c = o61Var;
         this.d = vy0VarArr;
-        this.e = ewbVar;
+        this.e = rxbVar;
         this.b = i;
         this.f = tL_messages_checkChatInvite;
     }
 
-    public /* synthetic */ nv0(cgb cgbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+    public /* synthetic */ nv0(ohb ohbVar, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
         this.a = (byte) 14;
-        this.c = cgbVar;
+        this.c = ohbVar;
         this.d = obj;
         this.e = arrayList;
         this.f = zArr;
@@ -133,12 +133,12 @@ public final /* synthetic */ class nv0 implements RequestDelegate {
         this.f = obj4;
     }
 
-    public /* synthetic */ nv0(LaunchActivity launchActivity, int i, ce ceVar, b76 b76Var, String str) {
+    public /* synthetic */ nv0(LaunchActivity launchActivity, int i, de deVar, x76 x76Var, String str) {
         this.a = (byte) 7;
         this.c = launchActivity;
         this.b = i;
-        this.e = ceVar;
-        this.f = b76Var;
+        this.e = deVar;
+        this.f = x76Var;
         this.d = str;
     }
 

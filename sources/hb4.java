@@ -1,67 +1,75 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class hb4 extends c4 {
-    public static final Parcelable.Creator<hb4> CREATOR = new bnd(18);
-    public final String a;
-    public final int b;
-    public final long c;
-    public final boolean d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class hb4 extends vw3 {
+    public final fm f2;
+    public int g2;
+    public final io h2;
+    public final /* synthetic */ int i2;
+    public final /* synthetic */ rxb j2;
 
-    public hb4(String str, int i, long j, boolean z) {
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hb4(Activity activity, rxb rxbVar, int i, rxb rxbVar2) {
+        super(activity, rxbVar);
+        this.i2 = i;
+        this.j2 = rxbVar2;
+        this.f2 = new fm(this);
+        io ioVar = new io(false, true, true);
+        this.h2 = ioVar;
+        ioVar.n(0.2f, 160L, f73.h);
+        ioVar.w(bm.M(15.33f));
+        ioVar.setCallback(this);
+        ioVar.b = 5;
     }
 
-    public final long b() {
-        long j = this.c;
-        return j == -1 ? this.b : j;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int a = this.f2.a(vxb.u0(this.g2 < 0 ? vxb.j7 : vxb.J5, this.j2), false);
+        io ioVar = this.h2;
+        ioVar.u(a);
+        ioVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
+        ioVar.draw(canvas);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof hb4) {
-            hb4 hb4Var = (hb4) obj;
-            if (d4f.a(this.a, hb4Var.a) && b() == hb4Var.b() && this.d == hb4Var.d) {
-                return true;
-            }
+    @Override // org.telegram.ui.Components.EditTextBoldCursor
+    public final void o(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
+            return;
         }
-        return false;
+        menu.removeItem(android.R.id.shareText);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fi6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new whc(bm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fi6.M0(2131748808, null));
+        spannableStringBuilder2.setSpan(new whc(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, fi6.M0(2131751703, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, fi6.M0(2131745979, null));
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(b()), Boolean.valueOf(this.d)});
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, zw3, android.widget.TextView
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        super.onTextChanged(charSequence, i, i2, i3);
+        io ioVar = this.h2;
+        if (ioVar != null) {
+            this.g2 = this.i2 - charSequence.length();
+            ioVar.a();
+            ioVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
+        }
     }
 
-    public final String toString() {
-        it4 it4Var = new it4(this);
-        it4Var.d(this.a, "name");
-        it4Var.d(Long.valueOf(b()), "version");
-        it4Var.d(Boolean.valueOf(this.d), "is_fully_rolled_out");
-        return it4Var.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        long b = b();
-        i7f.q(parcel, 3, 8);
-        parcel.writeLong(b);
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        i7f.s(parcel, r);
-    }
-
-    public hb4(String str, long j) {
-        this(str, -1, j, false);
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.h2 || super.verifyDrawable(drawable);
     }
 }

@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class pt1 implements sk7 {
-    public final /* synthetic */ hw1 a;
+public final class pt1 implements pl7 {
+    public final /* synthetic */ gw1 a;
 
-    public pt1(hw1 hw1Var) {
-        this.a = hw1Var;
+    public pt1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
-    @Override // sk7
+    @Override // pl7
     public final void a(int i) {
-        this.a.m8(i);
+        this.a.i8(i);
     }
 }

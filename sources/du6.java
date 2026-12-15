@@ -1,108 +1,29 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
-import android.support.v4.media.session.PlaybackStateCompat;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class du6 extends MediaController.Callback {
-    public final WeakReference a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class du6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ float c;
 
-    public du6(f07 f07Var) {
-        this.a = new WeakReference(f07Var);
+    public /* synthetic */ du6(String str, float f, byte b) {
+        this.a = b;
+        this.b = str;
+        this.c = f;
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
-        if (((f07) this.a.get()) != null) {
-            playbackInfo.getPlaybackType();
-            playbackInfo.getAudioAttributes();
-            if (Build.VERSION.SDK_INT >= 26) {
-            }
-            playbackInfo.getVolumeControl();
-            playbackInfo.getMaxVolume();
-            playbackInfo.getCurrentVolume();
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
+            default:
+                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
+                break;
         }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onExtrasChanged(Bundle bundle) {
-        x27.E(bundle);
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
-        MediaMetadataCompat mediaMetadataCompat;
-        f07 f07Var = (f07) this.a.get();
-        if (f07Var != null) {
-            ot otVar = MediaMetadataCompat.d;
-            if (mediaMetadata != null) {
-                Parcel obtain = Parcel.obtain();
-                mediaMetadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = mediaMetadata;
-            } else {
-                mediaMetadataCompat = null;
-            }
-            f07Var.a(mediaMetadataCompat);
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onPlaybackStateChanged(PlaybackState playbackState) {
-        f07 f07Var = (f07) this.a.get();
-        if (f07Var == null || f07Var.c != null) {
-            return;
-        }
-        f07Var.b(PlaybackStateCompat.a(playbackState));
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
-        if (((f07) this.a.get()) == null || list == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList(list.size());
-        for (Object obj : list) {
-            if (obj != null) {
-                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(t27.b(queueItem)), t27.c(queueItem));
-            } else {
-                mediaSessionCompat$QueueItem = null;
-            }
-            arrayList.add(mediaSessionCompat$QueueItem);
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueTitleChanged(CharSequence charSequence) {
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionDestroyed() {
-        f07 f07Var = (f07) this.a.get();
-        if (f07Var != null) {
-            f07Var.d();
-        }
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionEvent(String str, Bundle bundle) {
-        x27.E(bundle);
     }
 }

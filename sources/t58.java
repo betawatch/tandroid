@@ -1,59 +1,81 @@
 // default package
 
-import android.net.Uri;
-import java.io.IOException;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class t58 implements ig6 {
-    public final long a;
-    public final u93 b;
-    public final byte c;
-    public final hab d;
-    public final s58 e;
-    public volatile Object f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t58 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y58 b;
 
-    public t58(mga mgaVar) {
-        this.d = new hab((o93) mgaVar.c);
-        this.b = (u93) mgaVar.d;
-        this.c = (byte) 4;
-        this.e = (s58) mgaVar.e;
-        this.a = dg6.h.getAndIncrement();
+    public /* synthetic */ t58(y58 y58Var, byte b) {
+        this.a = b;
+        this.b = y58Var;
     }
 
-    @Override // ig6
-    public final void a() {
-        this.d.b = 0L;
-        s93 s93Var = new s93(this.d, this.b);
-        try {
-            s93Var.a.open(s93Var.b);
-            s93Var.d = true;
-            Uri uri = this.d.a.getUri();
-            uri.getClass();
-            this.f = this.e.w(uri, s93Var);
-            try {
-                s93Var.close();
-            } catch (IOException unused) {
-            }
-        } finally {
-            String str = nkc.a;
-            try {
-                s93Var.close();
-            } catch (IOException unused2) {
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+        byte b = this.a;
+        final y58 y58Var = this.b;
+        switch (b) {
+            case 0:
+                final byte b2 = 1;
+                y58Var.f.f(new Runnable() { // from class: s58
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        y58 y58Var2 = y58Var;
+                        switch (b3) {
+                            case 0:
+                                y58Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fv8 fv8Var = y58Var2.a;
+                                if (fv8Var != null) {
+                                    fv8Var.o2();
+                                    break;
+                                }
+                                break;
+                            default:
+                                y58Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fv8 fv8Var2 = y58Var2.a;
+                                if (fv8Var2 != null) {
+                                    fv8Var2.o2();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
+            default:
+                final byte b3 = 0;
+                y58Var.f.f(new Runnable() { // from class: s58
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        ValueAnimator valueAnimator2 = valueAnimator;
+                        y58 y58Var2 = y58Var;
+                        switch (b32) {
+                            case 0:
+                                y58Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fv8 fv8Var = y58Var2.a;
+                                if (fv8Var != null) {
+                                    fv8Var.o2();
+                                    break;
+                                }
+                                break;
+                            default:
+                                y58Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
+                                fv8 fv8Var2 = y58Var2.a;
+                                if (fv8Var2 != null) {
+                                    fv8Var2.o2();
+                                    break;
+                                }
+                                break;
+                        }
+                    }
+                });
+                break;
         }
-    }
-
-    @Override // ig6
-    public final void c() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public t58(o93 o93Var, u93 u93Var, int i, s58 s58Var) {
-        this.d = new hab(o93Var);
-        this.b = u93Var;
-        this.c = i;
-        this.e = s58Var;
-        this.a = dg6.h.getAndIncrement();
     }
 }

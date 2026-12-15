@@ -1,22 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class cdf {
-    public static String a(int i) {
-        if (i == 100) {
-            return "HIGH_ACCURACY";
-        }
-        if (i == 102) {
-            return "BALANCED_POWER_ACCURACY";
-        }
-        if (i == 104) {
-            return "LOW_POWER";
-        }
-        if (i == 105) {
-            return "PASSIVE";
-        }
-        dc8.i();
-        return null;
+public final class cdf implements cz7 {
+    public static final cdf a = new cdf();
+    public static final pe4 b = new pe4("width", o40.o(c4c.p(nxd.class, new ivd(1))));
+    public static final pe4 c = new pe4("height", o40.o(c4c.p(nxd.class, new ivd(2))));
+    public static final pe4 d = new pe4("startX", o40.o(c4c.p(nxd.class, new ivd(3))));
+    public static final pe4 e = new pe4("startY", o40.o(c4c.p(nxd.class, new ivd(4))));
+
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        rrf rrfVar = (rrf) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, rrfVar.a);
+        dz7Var.a(c, rrfVar.b);
+        dz7Var.a(d, rrfVar.c);
+        dz7Var.a(e, rrfVar.d);
     }
 }

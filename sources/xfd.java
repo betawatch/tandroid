@@ -1,55 +1,48 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
+import android.os.Process;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import android.util.Log;
+import java.util.IllegalFormatException;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class xfd extends oed implements n55, o55 {
-    public static final cx5 l = cgd.a;
-    public final Context c;
-    public final vg9 d;
-    public final cx5 e;
-    public final Set f;
-    public final qg4 i;
-    public wsa j;
-    public lfd k;
+public final class xfd {
+    public final String a;
 
-    public xfd(Context context, vg9 vg9Var, qg4 qg4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = vg9Var;
-        this.i = qg4Var;
-        this.f = (Set) qg4Var.b;
-        this.e = l;
+    public xfd(String str) {
+        this.a = ("UID: [" + Process.myUid() + "]  PID: [" + Process.myPid() + "] ").concat(str);
     }
 
-    @Override // oed
-    public final void U(rgd rgdVar) {
-        this.d.post(new jzd((Object) this, (Object) rgdVar, false, (byte) 13));
-    }
-
-    @Override // n55
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // o55
-    public final void onConnectionFailed(av2 av2Var) {
-        this.k.b(av2Var);
-    }
-
-    @Override // n55
-    public final void onConnectionSuspended(int i) {
-        lfd lfdVar = this.k;
-        jfd jfdVar = (jfd) lfdVar.f.s.get(lfdVar.b);
-        if (jfdVar != null) {
-            if (jfdVar.k) {
-                jfdVar.k(new av2(17, null, null));
-            } else {
-                jfdVar.onConnectionSuspended(i);
+    public static String d(String str, String str2, Object... objArr) {
+        if (objArr.length > 0) {
+            try {
+                str2 = String.format(Locale.US, str2, objArr);
+            } catch (IllegalFormatException e) {
+                Log.e("PlayCore", "Unable to format ".concat(str2), e);
+                str2 = go4.q(str2, " [", TextUtils.join(", ", objArr), "]");
             }
+        }
+        return go4.x(str, " : ", str2);
+    }
+
+    public final void a(RemoteException remoteException, String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 6)) {
+            Log.e("PlayCore", d(this.a, str, objArr), remoteException);
+        }
+    }
+
+    public final void b(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 4)) {
+            Log.i("PlayCore", d(this.a, str, objArr));
+        }
+    }
+
+    public final void c(String str, Object... objArr) {
+        if (Log.isLoggable("PlayCore", 5)) {
+            Log.w("PlayCore", d(this.a, str, objArr));
         }
     }
 }

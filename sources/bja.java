@@ -1,30 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class bja implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mja b;
+import java.util.Locale;
+import java.util.UUID;
 
-    public /* synthetic */ bja(mja mjaVar, byte b) {
-        this.a = b;
-        this.b = mjaVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class bja {
+    public final s1c a;
+    public final wmc b;
+
+    public bja(s1c s1cVar, wmc wmcVar) {
+        s1cVar.getClass();
+        wmcVar.getClass();
+        this.a = s1cVar;
+        this.b = wmcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mja mjaVar = this.b;
-        switch (b) {
-            case 0:
-                mjaVar.d0();
-                break;
-            case 1:
-                v11.u(mjaVar.getParentActivity(), jh6.M0(2131752113, null));
-                break;
-            default:
-                mjaVar.c.h3.O(true);
-                break;
-        }
+    public final uia a(uia uiaVar) {
+        String str;
+        this.b.getClass();
+        UUID randomUUID = UUID.randomUUID();
+        randomUUID.getClass();
+        String uuid = randomUUID.toString();
+        uuid.getClass();
+        String lowerCase = gnb.c(uuid, "-", "").toLowerCase(Locale.ROOT);
+        lowerCase.getClass();
+        String str2 = (uiaVar == null || (str = uiaVar.b) == null) ? lowerCase : str;
+        int i = uiaVar != null ? uiaVar.c + 1 : 0;
+        this.a.getClass();
+        return new uia(lowerCase, str2, i, s1c.a().b);
     }
 }

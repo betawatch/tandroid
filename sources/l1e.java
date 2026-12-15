@@ -1,46 +1,141 @@
 // default package
 
 import j$.util.DesugarCollections;
+import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Collection;
 import java.util.List;
+import java.util.RandomAccess;
 
 /* loaded from: classes.dex */
-public final class l1e extends i0e {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class l1e extends npd implements w1e, RandomAccess {
+    public final ArrayList b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // i0e
-    public final void b(lwd lwdVar, lwd lwdVar2, long j) {
-        ArrayList arrayList;
-        List list = (List) jde.l(j, lwdVar2);
-        int size = list.size();
-        List list2 = (List) jde.l(j, lwdVar);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof d0e ? new szd(size) : new ArrayList(size);
-            jde.d(j, lwdVar, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof tce) {
-                tce tceVar = (tce) list2;
-                szd szdVar = new szd(tceVar.a.size() + size);
-                szdVar.addAll(tceVar);
-                arrayList = szdVar;
+    static {
+        new l1e(10).a = false;
+    }
+
+    public l1e(int i) {
+        this(new ArrayList(i));
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* synthetic */ void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // npd, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof w1e) {
+            collection = ((w1e) collection).c();
+        }
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override // w1e
+    public final List c() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    @Override // npd, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // uzd
+    public final uzd f(int i) {
+        ArrayList arrayList = this.b;
+        if (i < arrayList.size()) {
+            fd8.h();
+            return null;
+        }
+        ArrayList arrayList2 = new ArrayList(i);
+        arrayList2.addAll(arrayList);
+        return new l1e(arrayList2);
+    }
+
+    @Override // w1e
+    public final w1e g() {
+        return this.a ? new lee(this) : this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0053, code lost:
+    
+        if (sfe.a.b(r0, 0, r0.length) != false) goto L17;
+     */
+    @Override // java.util.AbstractList, java.util.List
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(int i) {
+        String str;
+        ArrayList arrayList = this.b;
+        Object obj = arrayList.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (obj instanceof msd) {
+            msd msdVar = (msd) obj;
+            str = msdVar.size() == 0 ? "" : new String(msdVar.b, msdVar.h(), msdVar.size(), myd.a);
+            int h = msdVar.h();
+            if (!sfe.a.b(msdVar.b, h, msdVar.size() + h)) {
+                return str;
             }
-            jde.d(j, lwdVar, arrayList);
-            list2 = arrayList;
+        } else {
+            byte[] bArr = (byte[]) obj;
+            str = new String(bArr, myd.a);
         }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
+        arrayList.set(i, str);
+        return str;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
         }
-        if (size2 > 0) {
-            list = list2;
+        if (!(remove instanceof msd)) {
+            return new String((byte[]) remove, myd.a);
         }
-        jde.d(j, lwdVar, list);
+        msd msdVar = (msd) remove;
+        return msdVar.size() == 0 ? "" : new String(msdVar.b, msdVar.h(), msdVar.size(), myd.a);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
+        }
+        if (!(obj2 instanceof msd)) {
+            return new String((byte[]) obj2, myd.a);
+        }
+        msd msdVar = (msd) obj2;
+        return msdVar.size() == 0 ? "" : new String(msdVar.b, msdVar.h(), msdVar.size(), myd.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
+    }
+
+    public l1e(ArrayList arrayList) {
+        this.b = arrayList;
+    }
+
+    @Override // npd, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

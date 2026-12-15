@@ -1,44 +1,38 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tef {
-    public static xsf j;
-    public static final ovf k;
-    public final String a;
-    public final String b;
-    public final kef c;
-    public final jra d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new ovf(objArr);
+public abstract class tef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = uef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    ei6.j(ms9.j(i2, "negative size: "));
+                    return;
+                }
+                a = uef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public tef(Context context, jra jraVar, kef kefVar) {
-        this.a = context.getPackageName();
-        this.b = hp2.a(context);
-        this.d = jraVar;
-        this.c = kefVar;
-        wff.M3();
-        this.g = "vision-common";
-        no6.P0();
-        this.e = no6.U0(new im7(this, (byte) 6));
-        no6.P0();
-        jraVar.getClass();
-        this.f = no6.U0(new waf(jraVar, (byte) 1));
-        ovf ovfVar = k;
-        this.h = ovfVar.containsKey("vision-common") ? fv3.d(context, (String) ovfVar.get("vision-common"), false) : -1;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : uef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return uef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return uef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        ei6.j(ms9.j(i2, "negative size: "));
+        return null;
     }
 }

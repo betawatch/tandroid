@@ -1,90 +1,56 @@
 // default package
 
-import android.graphics.Rect;
-import android.util.Log;
-import android.view.WindowInsets;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
+import android.graphics.Canvas;
+import android.graphics.Picture;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wad extends abd {
-    public static Field e = null;
-    public static boolean f = false;
-    public static Constructor g = null;
-    public static boolean h = false;
-    public WindowInsets c;
-    public xv5 d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class wad extends xad {
+    public final Picture e;
+    public boolean f;
 
-    public wad() {
-        this.c = k();
+    public wad(int i, int i2, int i3, int i4) {
+        super(i, i2, i3, i4);
+        this.e = new Picture();
     }
 
-    private static WindowInsets k() {
-        if (!f) {
-            try {
-                e = WindowInsets.class.getDeclaredField("CONSUMED");
-            } catch (ReflectiveOperationException e2) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets.CONSUMED field", e2);
-            }
-            f = true;
-        }
-        Field field = e;
-        if (field != null) {
-            try {
-                WindowInsets windowInsets = (WindowInsets) field.get(null);
-                if (windowInsets != null) {
-                    return new WindowInsets(windowInsets);
-                }
-            } catch (ReflectiveOperationException e3) {
-                Log.i("WindowInsetsCompat", "Could not get value from WindowInsets.CONSUMED field", e3);
-            }
-        }
-        if (!h) {
-            try {
-                g = WindowInsets.class.getConstructor(Rect.class);
-            } catch (ReflectiveOperationException e4) {
-                Log.i("WindowInsetsCompat", "Could not retrieve WindowInsets(Rect) constructor", e4);
-            }
-            h = true;
-        }
-        Constructor constructor = g;
-        if (constructor != null) {
-            try {
-                return (WindowInsets) constructor.newInstance(new Rect());
-            } catch (ReflectiveOperationException e5) {
-                Log.i("WindowInsetsCompat", "Could not invoke WindowInsets(Rect) constructor", e5);
-            }
-        }
-        return null;
+    @Override // xad
+    public final Canvas a() {
+        this.f = true;
+        return this.e.beginRecording(Math.max(1, this.c - this.a), Math.max(1, this.d - this.b));
     }
 
-    @Override // abd
-    public kbd b() {
-        a();
-        kbd h2 = kbd.h(null, this.c);
-        xv5[] xv5VarArr = this.b;
-        hbd hbdVar = h2.a;
-        hbdVar.q(xv5VarArr);
-        hbdVar.s(this.d);
-        return h2;
-    }
-
-    @Override // abd
-    public void f(xv5 xv5Var) {
-        this.d = xv5Var;
-    }
-
-    @Override // abd
-    public void h(xv5 xv5Var) {
-        WindowInsets windowInsets = this.c;
-        if (windowInsets != null) {
-            this.c = windowInsets.replaceSystemWindowInsets(xv5Var.a, xv5Var.b, xv5Var.c, xv5Var.d);
+    @Override // xad
+    public final void b() {
+        if (this.f) {
+            d();
         }
     }
 
-    public wad(kbd kbdVar) {
-        super(kbdVar);
-        this.c = kbdVar.g();
+    @Override // xad
+    public final void c(Canvas canvas, float f) {
+        Canvas canvas2;
+        int save;
+        if (this.f || f <= 0.0f) {
+            return;
+        }
+        int i = this.b;
+        int i2 = this.a;
+        if (f < 1.0f) {
+            canvas2 = canvas;
+            save = canvas2.saveLayerAlpha(i2, i, this.c, this.d, Math.round(f * 255.0f));
+        } else {
+            canvas2 = canvas;
+            save = canvas2.save();
+        }
+        canvas2.translate(i2, i);
+        canvas2.drawPicture(this.e);
+        canvas2.restoreToCount(save);
+    }
+
+    @Override // xad
+    public final void d() {
+        this.e.endRecording();
+        this.f = false;
     }
 }

@@ -1,83 +1,146 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SessionsActivity;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xj3 implements RequestDelegate {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ nu7 c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ TLObject f;
-    public final /* synthetic */ Object g;
+public final /* synthetic */ class xj3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nm3 b;
 
-    public /* synthetic */ xj3(am3 am3Var, ce ceVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
-        this.c = am3Var;
-        this.d = ceVar;
-        this.e = user;
-        this.f = chat;
-        this.b = j;
-        this.g = tL_messages_checkHistoryImportPeer;
+    public /* synthetic */ xj3(nm3 nm3Var, byte b) {
+        this.a = b;
+        this.b = nm3Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.g;
-        TLObject tLObject2 = this.f;
-        Object obj2 = this.d;
-        Object obj3 = this.e;
-        nu7 nu7Var = this.c;
+        nm3 nm3Var = this.b;
         switch (b) {
             case 0:
-                am.f3(new mj3((am3) nu7Var, (ce) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
+                nm3Var.fragmentView.dispatchTouchEvent(bm.S());
                 break;
             case 1:
-                li7 li7Var = (li7) nu7Var;
-                Runnable runnable = (Runnable) obj2;
-                e eVar = (e) obj3;
-                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
-                wh7 wh7Var = (wh7) obj;
-                if (tL_error != null) {
-                    am.f3(new bf7(li7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
-                    if (wh7Var != null) {
-                        am.f3(new dg7(wh7Var, tL_error, (byte) 0));
-                        break;
-                    }
-                } else {
-                    am.g3(new cg7(li7Var, this.b, runnable, (byte) 0), 1000L);
+                nm3Var.presentFragment(new ThemeActivity(1));
+                break;
+            case 2:
+                nm3Var.getMessagesController().X4(nm3Var.x3(), false);
+                break;
+            case 3:
+                if (LaunchActivity.Q() != null) {
+                    nm3Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
                     break;
                 }
                 break;
+            case 4:
+                mm3[] mm3VarArr = nm3Var.f0;
+                if (mm3VarArr != null) {
+                    for (mm3 mm3Var : mm3VarArr) {
+                        mm3Var.a.requestLayout();
+                    }
+                }
+                nm3Var.p5();
+                View view = nm3Var.fragmentView;
+                if (view != null) {
+                    view.invalidate();
+                    break;
+                }
+                break;
+            case 5:
+                ul3 ul3Var = nm3Var.D0;
+                if (ul3Var == null || !ul3Var.B0) {
+                    nm3Var.Y.r.getText().clear();
+                    bm.w1(nm3Var.Y.r);
+                    nm3Var.Y.r.clearFocus();
+                    nm3Var.Z.b(false);
+                    break;
+                } else {
+                    ul3Var.R(false);
+                    break;
+                }
+            case 6:
+                if (nm3Var.T0 != 10) {
+                    nm3Var.B3(false);
+                }
+                if (!nm3Var.M || !nm3Var.v3().H()) {
+                    nm3Var.S4(true, true);
+                    break;
+                } else {
+                    nm3Var.F0.h();
+                    break;
+                }
+                break;
+            case 7:
+                ac2 ac2Var = nm3Var.A1;
+                if (ac2Var != null) {
+                    ac2Var.d();
+                }
+                nm3Var.O2();
+                nm3Var.P2();
+                xk3 xk3Var = nm3Var.E1;
+                if (xk3Var != null) {
+                    xk3Var.setTranslationY(-nm3Var.w.d());
+                    break;
+                }
+                break;
+            case 8:
+                nm3Var.x4();
+                break;
+            case 9:
+                nm3Var.V3();
+                break;
+            case 10:
+                nm3Var.getNotificationCenter().k(24, new Object[0]);
+                break;
+            case 11:
+                nm3Var.i3();
+                break;
+            case 12:
+                nm3Var.r5();
+                break;
+            case 13:
+                nm3Var.R3();
+                break;
+            case 14:
+                nm3Var.M3();
+                break;
+            case 15:
+                nm3Var.getMessagesController().w4(0L, "SETUP_LOGIN_EMAIL");
+                break;
+            case 16:
+                sm5 sm5Var = nm3Var.r0;
+                if (sm5Var != null) {
+                    sm5Var.f(true);
+                }
+                nm3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
+                break;
+            case 17:
+                nm3Var.f0[0].a.requestLayout();
+                fl3 fl3Var = nm3Var.H3;
+                s9c s9cVar = (fl3Var == null || !(fl3Var.getFragment() instanceof s9c)) ? null : (s9c) nm3Var.H3.getFragment();
+                if (s9cVar != null) {
+                    s9cVar.D0();
+                }
+                nm3Var.c3(false);
+                nm3Var.p5();
+                ul3 ul3Var2 = nm3Var.D0;
+                if (ul3Var2 != null) {
+                    ul3Var2.invalidate();
+                    break;
+                }
+                break;
+            case 18:
+                nm3Var.z5();
+                break;
             default:
-                d3b d3bVar = (d3b) nu7Var;
-                d3bVar.getClass();
-                am.f3(new mj3(d3bVar, (u11) obj3, (ce) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
+                e41.e();
+                nm3Var.presentFragment(new SessionsActivity(0));
                 break;
         }
-    }
-
-    public /* synthetic */ xj3(li7 li7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, wh7 wh7Var) {
-        this.c = li7Var;
-        this.b = j;
-        this.d = runnable;
-        this.e = eVar;
-        this.f = tL_messages_editChatAdmin;
-        this.g = wh7Var;
-    }
-
-    public /* synthetic */ xj3(d3b d3bVar, u11 u11Var, ce ceVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
-        this.c = d3bVar;
-        this.e = u11Var;
-        this.d = ceVar;
-        this.f = tL_starGiftUnique;
-        this.b = j;
-        this.g = charSequence;
     }
 }

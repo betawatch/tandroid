@@ -1,108 +1,60 @@
 // default package
 
-import java.util.List;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class lc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ sc6 b;
+    public final /* synthetic */ String c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class lc6 implements gga {
-    public final gga a;
-    public final gga b;
-
-    public lc6(gga ggaVar, gga ggaVar2) {
-        ggaVar.getClass();
-        ggaVar2.getClass();
-        this.a = ggaVar;
-        this.b = ggaVar2;
+    public /* synthetic */ lc6(sc6 sc6Var, String str, byte b) {
+        this.a = b;
+        this.b = sc6Var;
+        this.c = str;
     }
 
-    @Override // gga
-    public final String a() {
-        return "kotlin.collections.LinkedHashMap";
-    }
-
-    @Override // gga
-    public final boolean c() {
-        return false;
-    }
-
-    @Override // gga
-    public final int d(String str) {
-        str.getClass();
-        Integer b = tlb.b(str);
-        if (b != null) {
-            return b.intValue();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        sc6 sc6Var = this.b;
+        switch (b) {
+            case 0:
+                if ("disable".equalsIgnoreCase(str)) {
+                    sc6Var.y("disablePasscodeRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    sc6Var.y("changePasscodeRow");
+                }
+                if ("auto-lock".equalsIgnoreCase(str)) {
+                    sc6Var.y("autoLockRow");
+                }
+                if ("fingerprint".equalsIgnoreCase(str)) {
+                    sc6Var.y("fingerprintRow");
+                    break;
+                }
+                break;
+            case 1:
+                if (sc6Var.a()) {
+                    sc6Var.x(str);
+                    break;
+                }
+                break;
+            case 2:
+                if ("disable".equalsIgnoreCase(str)) {
+                    sc6Var.y("turnPasswordOffRow");
+                }
+                if ("change".equalsIgnoreCase(str)) {
+                    sc6Var.y("changePasswordRow");
+                }
+                if ("change-email".equalsIgnoreCase(str)) {
+                    sc6Var.y("emailRow");
+                    break;
+                }
+                break;
+            default:
+                sc6Var.x(str);
+                break;
         }
-        ih6.i(str.concat(" is not a valid map index"));
-        return 0;
-    }
-
-    @Override // gga
-    public final s7f e() {
-        return cmb.d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof lc6)) {
-            return false;
-        }
-        lc6 lc6Var = (lc6) obj;
-        return fx5.a(this.a, lc6Var.a) && fx5.a(this.b, lc6Var.b);
-    }
-
-    @Override // gga
-    public final int f() {
-        return 2;
-    }
-
-    @Override // gga
-    public final String g(int i) {
-        return String.valueOf(i);
-    }
-
-    @Override // gga
-    public final List getAnnotations() {
-        return h54.a;
-    }
-
-    @Override // gga
-    public final List h(int i) {
-        if (i >= 0) {
-            return h54.a;
-        }
-        sma.i(ah4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-        return null;
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + ((this.a.hashCode() + 710441009) * 31);
-    }
-
-    @Override // gga
-    public final gga i(int i) {
-        if (i < 0) {
-            sma.i(ah4.n(i, "Illegal index ", ", kotlin.collections.LinkedHashMap expects only non-negative indices"));
-            return null;
-        }
-        int i2 = i % 2;
-        if (i2 == 0) {
-            return this.a;
-        }
-        if (i2 == 1) {
-            return this.b;
-        }
-        xpb.d("Unreached");
-        return null;
-    }
-
-    @Override // gga
-    public final boolean isInline() {
-        return false;
-    }
-
-    public final String toString() {
-        return "kotlin.collections.LinkedHashMap(" + this.a + ", " + this.b + ')';
     }
 }

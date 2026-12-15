@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fs0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -19,9 +19,9 @@ public final /* synthetic */ class fs0 implements View.OnClickListener {
         ps0 ps0Var = this.b;
         switch (b) {
             case 0:
-                zna znaVar = ps0Var.a0;
-                zdb zdbVar = ps0Var.a;
-                znaVar.a(zdbVar == null ? "" : zdbVar.E);
+                hpa hpaVar = ps0Var.a0;
+                lfb lfbVar = ps0Var.a;
+                hpaVar.a(lfbVar == null ? "" : lfbVar.E);
                 break;
             default:
                 ps0Var.a0.b(ps0Var.a.E);

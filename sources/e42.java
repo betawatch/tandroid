@@ -3,7 +3,7 @@
 import j$.util.Objects;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class e42 {
     public final int a;
@@ -15,8 +15,8 @@ public final class e42 {
     }
 
     public static e42 a(Object obj) {
-        if (obj instanceof mx2) {
-            return new e42(2, ((mx2) obj).a);
+        if (obj instanceof yx2) {
+            return new e42(2, ((yx2) obj).a);
         }
         if (obj instanceof TLRPC.User) {
             return new e42(1, ((TLRPC.User) obj).id);
@@ -36,6 +36,6 @@ public final class e42 {
     }
 
     public final int hashCode() {
-        return Objects.hash(zr8.b(this.a), Long.valueOf(this.b));
+        return Objects.hash(zs8.b(this.a), Long.valueOf(this.b));
     }
 }

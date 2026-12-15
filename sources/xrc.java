@@ -1,18 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class xrc implements Runnable {
-    public final /* synthetic */ kvb a;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-    public xrc(kvb kvbVar) {
-        this.a = kvbVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class xrc extends ViewOutlineProvider {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ float b;
+
+    public xrc(int i, float f) {
+        this.a = i;
+        this.b = f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        synchronized (this.a.c) {
-            this.a.d = null;
-        }
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        int width = view.getWidth();
+        int i = this.a;
+        int height = view.getHeight() - i;
+        float f = this.b;
+        int i2 = this.a;
+        outline.setRoundRect(i2, i2, width - i, height, f);
     }
 }

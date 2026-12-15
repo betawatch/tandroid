@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class hyd implements fy7 {
-    public static final hyd a = new hyd();
+import java.util.AbstractMap;
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class hyd extends exd {
+    public final /* synthetic */ nyd r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hyd(nyd nydVar) {
+        super((byte) 4);
+        this.r = nydVar;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // java.util.List
+    public final /* bridge */ /* synthetic */ Object get(int i) {
+        vyd vydVar = this.r.s;
+        return new AbstractMap.SimpleImmutableEntry(vydVar.c.x.get(i), vydVar.d.get(i));
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.s.d.size();
     }
 }

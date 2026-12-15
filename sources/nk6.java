@@ -1,49 +1,87 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class nk6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zl6 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public class nk6 {
+    public static final /* synthetic */ long a = cy.a.objectFieldOffset(nk6.class.getDeclaredField("_cur$volatile"));
+    private volatile /* synthetic */ Object _cur$volatile = new pk6(8, false);
 
-    public /* synthetic */ nk6(zl6 zl6Var, byte b) {
-        this.a = b;
-        this.b = zl6Var;
+    public final boolean a(Runnable runnable) {
+        nk6 nk6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            pk6 pk6Var = (pk6) unsafe.getObjectVolatile(this, j);
+            int a2 = pk6Var.a(runnable);
+            if (a2 == 0) {
+                return true;
+            }
+            if (a2 == 1) {
+                pk6 c = pk6Var.c();
+                while (true) {
+                    Unsafe unsafe2 = cy.a;
+                    nk6Var = this;
+                    if (!unsafe2.compareAndSwapObject(nk6Var, a, pk6Var, c) && unsafe2.getObjectVolatile(nk6Var, j) == pk6Var) {
+                        this = nk6Var;
+                    }
+                }
+            } else {
+                if (a2 == 2) {
+                    return false;
+                }
+                nk6Var = this;
+            }
+            this = nk6Var;
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        zl6 zl6Var = this.b;
-        switch (b) {
-            case 0:
-                zl6Var.N.m();
-                break;
-            case 1:
-                zl6Var.O = null;
-                zl6Var.P = null;
-                zl6Var.o(true);
-                zl6Var.e.n(null, null, zl6Var.f, null);
-                lj1 lj1Var = zl6Var.n;
-                z99 z99Var = zl6Var.K;
-                lj1Var.setAnimation(z99Var);
-                z99Var.I(0);
-                zl6Var.M = true;
-                break;
-            case 2:
-                zl6Var.M = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = zl6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    am.H3(editTextBoldCursor);
-                    break;
+    public final void b() {
+        nk6 nk6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            pk6 pk6Var = (pk6) unsafe.getObjectVolatile(this, j);
+            if (pk6Var.b()) {
+                return;
+            }
+            pk6 c = pk6Var.c();
+            while (true) {
+                nk6Var = this;
+                if (!cy.a.compareAndSwapObject(nk6Var, a, pk6Var, c) && cy.a.getObjectVolatile(nk6Var, j) == pk6Var) {
+                    this = nk6Var;
                 }
-                break;
+            }
+            this = nk6Var;
+        }
+    }
+
+    public final int c() {
+        pk6 pk6Var = (pk6) cy.a.getObjectVolatile(this, a);
+        pk6Var.getClass();
+        long longVolatile = cy.a.getLongVolatile(pk6Var, pk6.g);
+        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
+    }
+
+    public final Object d() {
+        nk6 nk6Var;
+        while (true) {
+            Unsafe unsafe = cy.a;
+            long j = a;
+            pk6 pk6Var = (pk6) unsafe.getObjectVolatile(this, j);
+            Object d = pk6Var.d();
+            if (d != pk6.e) {
+                return d;
+            }
+            pk6 c = pk6Var.c();
+            while (true) {
+                nk6Var = this;
+                if (!cy.a.compareAndSwapObject(nk6Var, a, pk6Var, c) && cy.a.getObjectVolatile(nk6Var, j) == pk6Var) {
+                    this = nk6Var;
+                }
+            }
+            this = nk6Var;
         }
     }
 }

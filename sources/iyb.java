@@ -1,37 +1,40 @@
 // default package
 
-import android.graphics.Point;
+import android.content.Context;
+import java.util.HashSet;
+import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class iyb extends p1e {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nu7 b;
+public final class iyb extends l01 implements oxb {
+    public int e;
+    public final /* synthetic */ f0 f;
 
-    public /* synthetic */ iyb(nu7 nu7Var, byte b) {
-        this.a = b;
-        this.b = nu7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public iyb(f0 f0Var, Context context) {
+        super(context);
+        this.f = f0Var;
     }
 
-    @Override // p1e
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((vsc) this.b).w.invalidate();
-                break;
-        }
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.Ej));
     }
 
-    @Override // p1e
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = am.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((zyb) this.b).z0.invalidate();
-                    break;
+    @Override // oxb
+    public final void updateColors() {
+        k01 k01Var = this.d;
+        if (k01Var != null) {
+            try {
+                int v0 = vxb.v0(null, vxb.Ej, false);
+                if (v0 != this.e) {
+                    this.e = v0;
+                    k01Var.setOuterColor(v0);
+                    k01Var.invalidate();
                 }
-                break;
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
         }
     }
 }

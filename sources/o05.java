@@ -1,110 +1,125 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.view.KeyEvent;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PathMeasure;
+import android.graphics.RectF;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class o05 extends FrameLayout {
-    public final /* synthetic */ byte a = 0;
-    public float b;
-    public final KeyEvent.Callback c;
+public final class o05 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final RectF d;
+    private final Path e;
+    private final Path f;
+    public final PathMeasure h;
+    public float n;
+    public boolean r;
+    public float s;
+    public ValueAnimator w;
 
-    public o05(Context context, LinearLayout linearLayout) {
+    public o05(Context context, rxb rxbVar) {
         super(context);
-        this.b = 1.0f;
-        this.c = linearLayout;
-        addView(linearLayout);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        Paint paint2 = new Paint(1);
+        this.b = paint2;
+        Paint paint3 = new Paint(1);
+        this.c = paint3;
+        this.d = new RectF();
+        this.e = new Path();
+        this.f = new Path();
+        this.h = new PathMeasure();
+        this.n = -1.0f;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(bm.M(1.4f));
+        paint.setColor(hp2.f(0.15f, vxb.u0(vxb.u6, rxbVar), vxb.u0(vxb.X5, rxbVar)));
+        paint2.setColor(vxb.u0(vxb.xi, rxbVar));
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(bm.M(1.6f));
+        paint3.setStrokeCap(Paint.Cap.ROUND);
+        paint3.setStrokeJoin(Paint.Join.ROUND);
+        paint3.setColor(vxb.u0(vxb.Bi, rxbVar));
     }
 
-    public final void a(float f) {
-        this.b = f;
-        setAlpha(Math.max(0.0f, Math.min(1.0f, (Math.max(0.0f, Math.min(1.0f, f)) - 0.15f) / 0.7f)));
-        requestLayout();
-        invalidate();
+    public final void a(boolean z, boolean z2) {
+        if (this.r == z && (z2 || this.w == null)) {
+            return;
+        }
+        this.r = z;
+        ValueAnimator valueAnimator = this.w;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+            this.w = null;
+        }
+        if (!z2 || !isAttachedToWindow()) {
+            this.s = z ? 1.0f : 0.0f;
+            invalidate();
+            return;
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.s, z ? 1.0f : 0.0f);
+        this.w = ofFloat;
+        ofFloat.addUpdateListener(new kd4(this, (byte) 11));
+        this.w.addListener(new nx4(this, (byte) 1));
+        this.w.setDuration(200L);
+        this.w.setInterpolator(f73.g);
+        this.w.start();
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 0:
-                float f = this.b;
-                if (f >= 1.0f) {
-                    return super.drawChild(canvas, view, j);
-                }
-                float max = Math.max(0.01f, f);
-                canvas.save();
-                canvas.scale(max, max, view.getLeft(), getHeight() / 2.0f);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restore();
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float width = getWidth();
+        float height = getHeight();
+        float min = Math.min(1.0f, this.s / 0.6f);
+        float g = zu2.g(this.s, 0.3f, 0.7f, 1.0f, 0.0f);
+        RectF rectF = this.d;
+        if (min < 1.0f) {
+            Paint paint = this.a;
+            float strokeWidth = paint.getStrokeWidth() / 2.0f;
+            f = 0.6f;
+            rectF.set(strokeWidth, strokeWidth, width - strokeWidth, height - strokeWidth);
+            paint.setAlpha((int) ((1.0f - min) * 255.0f));
+            canvas.drawRoundRect(rectF, bm.M(5.0f) - strokeWidth, bm.M(5.0f) - strokeWidth, paint);
+        } else {
+            f = 0.6f;
+        }
+        if (min > 0.0f) {
+            float interpolation = (f73.k.getInterpolation(min) * 0.4f) + f;
+            canvas.save();
+            canvas.scale(interpolation, interpolation, width / 2.0f, height / 2.0f);
+            Paint paint2 = this.b;
+            paint2.setAlpha((int) (min * 255.0f));
+            rectF.set(0.0f, 0.0f, width, height);
+            canvas.drawRoundRect(rectF, bm.M(5.0f), bm.M(5.0f), paint2);
+            canvas.restore();
+        }
+        if (g > 0.0f) {
+            float f2 = this.n;
+            PathMeasure pathMeasure = this.h;
+            if (f2 != width) {
+                this.n = width;
+                float f3 = width / 18.0f;
+                this.e.rewind();
+                this.e.moveTo(4.5f * f3, 9.3f * f3);
+                this.e.lineTo(7.6f * f3, 12.3f * f3);
+                this.e.lineTo(13.6f * f3, f3 * 6.2f);
+                pathMeasure.setPath(this.e, false);
+            }
+            this.f.rewind();
+            pathMeasure.getSegment(0.0f, pathMeasure.getLength() * g, this.f, true);
+            canvas.drawPath(this.f, this.c);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 1:
-                super.onAttachedToWindow();
-                e41.a(((mab) this.c).c, new cz(this, (byte) 20));
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 1:
-                super.onDetachedFromWindow();
-                e41.h(((mab) this.c).c);
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 0:
-                int round = Math.round(am.M(4.0f) * this.b);
-                LinearLayout linearLayout = (LinearLayout) this.c;
-                linearLayout.layout(round, 0, linearLayout.getMeasuredWidth() + round, linearLayout.getMeasuredHeight());
-                break;
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((LinearLayout) this.c).measure(0, View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                setMeasuredDimension(Math.round((am.M(4.0f) + r3.getMeasuredWidth()) * this.b), View.MeasureSpec.getSize(i2));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o05(mab mabVar, Context context, float f) {
-        super(context);
-        this.c = mabVar;
-        this.b = f;
+    public void setChecked(boolean z) {
+        a(z, false);
     }
 }

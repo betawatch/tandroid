@@ -1,34 +1,38 @@
 // default package
 
-import android.graphics.Outline;
-import android.view.View;
-import android.view.ViewOutlineProvider;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class p79 extends ViewOutlineProvider {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r79 b;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class p79 {
+    public static final p79 a;
+    public static final /* synthetic */ p79[] b;
 
-    public /* synthetic */ p79(r79 r79Var, byte b) {
-        this.a = b;
-        this.b = r79Var;
+    static {
+        p79 p79Var = new p79("DEFAULT", 0);
+        a = p79Var;
+        p79 p79Var2 = new p79("UNMETERED_ONLY", 1);
+        p79 p79Var3 = new p79("UNMETERED_OR_DAILY", 2);
+        p79 p79Var4 = new p79("FAST_IF_RADIO_AWAKE", 3);
+        p79 p79Var5 = new p79("NEVER", 4);
+        p79 p79Var6 = new p79("UNRECOGNIZED", 5);
+        b = new p79[]{p79Var, p79Var2, p79Var3, p79Var4, p79Var5, p79Var6};
+        SparseArray sparseArray = new SparseArray();
+        sparseArray.put(0, p79Var);
+        sparseArray.put(1, p79Var2);
+        sparseArray.put(2, p79Var3);
+        sparseArray.put(3, p79Var4);
+        sparseArray.put(4, p79Var5);
+        sparseArray.put(-1, p79Var6);
     }
 
-    @Override // android.view.ViewOutlineProvider
-    public final void getOutline(View view, Outline outline) {
-        byte b = this.a;
-        r79 r79Var = this.b;
-        switch (b) {
-            case 0:
-                float translationY = view.getTranslationY() + view.getTop();
-                float translationX = view.getTranslationX() + view.getLeft();
-                outline.setRoundRect(Math.round(r79Var.n - translationX), Math.round(r79Var.r - translationY), Math.round(r79Var.s - translationX), Math.round(r79Var.w - translationY), r79Var.x);
-                break;
-            default:
-                int height = view.getHeight();
-                outline.setRoundRect(r79Var.b0, r79Var.c0, view.getWidth() - r79Var.b0, view.getHeight() - r79Var.d0, ((height - r3) - r79Var.d0) / 2.0f);
-                break;
-        }
+    public static p79 valueOf(String str) {
+        return (p79) Enum.valueOf(p79.class, str);
+    }
+
+    public static p79[] values() {
+        return (p79[]) b.clone();
     }
 }

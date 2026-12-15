@@ -17,9 +17,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class an0 extends Drawable implements bwb {
+public final class an0 extends Drawable implements oxb {
     public final Paint E;
     public int F;
     public boolean G;
@@ -46,19 +46,19 @@ public final class an0 extends Drawable implements bwb {
         this.r = new Matrix();
         Paint paint2 = new Paint(1);
         this.s = paint2;
-        jo joVar = new jo(this, (byte) 1);
+        ko koVar = new ko(this, (byte) 1);
         this.E = new Paint(1);
-        this.H = ru7.d4;
+        this.H = ov7.d4;
         this.b = rm0Var;
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
         paint2.setFilterBitmap(true);
-        b(am.M(40.0f), false);
-        rm0Var.setCallback(joVar);
+        b(bm.M(40.0f), false);
+        rm0Var.setCallback(koVar);
     }
 
     public static LinearGradient a(int i, boolean z) {
         int alpha = Color.alpha(i);
-        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{vo2.o(i, 0), vo2.o(i, (alpha * 96) / ru7.H4), vo2.o(i, (alpha * ru7.F2) / ru7.H4), vo2.o(i, (alpha * ru7.H3) / ru7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{vo2.o(i, 0), vo2.o(i, (alpha * 96) / ru7.d4), vo2.o(i, (alpha * ru7.F2) / ru7.d4), vo2.o(i, (alpha * ru7.H3) / ru7.d4), vo2.o(i, (alpha * ru7.d4) / ru7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
+        return z ? new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{hp2.o(i, 0), hp2.o(i, (alpha * 96) / ov7.H4), hp2.o(i, (alpha * ov7.F2) / ov7.H4), hp2.o(i, (alpha * ov7.H3) / ov7.H4)}, (float[]) null, Shader.TileMode.CLAMP) : new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f, new int[]{hp2.o(i, 0), hp2.o(i, (alpha * 96) / ov7.d4), hp2.o(i, (alpha * ov7.F2) / ov7.d4), hp2.o(i, (alpha * ov7.H3) / ov7.d4), hp2.o(i, (alpha * ov7.d4) / ov7.d4)}, (float[]) null, Shader.TileMode.CLAMP);
     }
 
     public final void b(int i, boolean z) {
@@ -90,13 +90,13 @@ public final class an0 extends Drawable implements bwb {
             return;
         }
         rm0 rm0Var = this.b;
-        q45 w = rm0.w(rm0Var.r);
+        b55 w = rm0.w(rm0Var.r);
         if (!this.G) {
-            boolean z2 = w instanceof s45;
+            boolean z2 = w instanceof g55;
             Matrix matrix = this.c;
             Matrix matrix2 = this.e;
             if (z2) {
-                int i2 = ((s45) w).b;
+                int i2 = ((g55) w).b;
                 int i3 = this.F;
                 Paint paint = this.E;
                 if (i3 != i2 || this.f == null) {
@@ -113,9 +113,9 @@ public final class an0 extends Drawable implements bwb {
                 canvas.drawRect(bounds, paint);
                 return;
             }
-            if ((w instanceof r45) && (i = Build.VERSION.SDK_INT) >= 28) {
-                r45 r45Var = (r45) w;
-                Bitmap bitmap = r45Var.d;
+            if ((w instanceof f55) && (i = Build.VERSION.SDK_INT) >= 28) {
+                f55 f55Var = (f55) w;
+                Bitmap bitmap = f55Var.f;
                 if (bitmap != null) {
                     boolean z3 = true;
                     if (this.F != -16777216 || this.f == null) {
@@ -146,11 +146,11 @@ public final class an0 extends Drawable implements bwb {
                     matrix2.set(matrix);
                     matrix2.postTranslate(bounds.left, bounds.top + height);
                     this.f.setLocalMatrix(matrix2);
-                    Matrix matrix3 = r45Var.b;
-                    Matrix matrix4 = this.r;
-                    matrix4.set(matrix3);
-                    matrix4.postTranslate(-rm0Var.d, -rm0Var.e);
-                    this.h.setLocalMatrix(matrix4);
+                    Matrix b = f55Var.b();
+                    Matrix matrix3 = this.r;
+                    matrix3.set(b);
+                    matrix3.postTranslate(-rm0Var.d, -rm0Var.e);
+                    this.h.setLocalMatrix(matrix3);
                     paint2.setAlpha(this.H);
                     canvas.drawRect(bounds, paint2);
                     return;
@@ -187,17 +187,17 @@ public final class an0 extends Drawable implements bwb {
         this.H = i;
     }
 
-    @Override // bwb
+    @Override // oxb
     public final void updateColors() {
         try {
             this.b.updateColors();
             invalidateSelf();
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 
-    @Override // bwb
+    @Override // oxb
     public final void addColorKeys(HashSet hashSet) {
     }
 

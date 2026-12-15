@@ -1,27 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d90 implements fy7 {
+public final class d90 implements cz7 {
     public static final d90 a = new d90();
-    public static final be4 b = be4.c("sessionId");
-    public static final be4 c = be4.c("firstSessionId");
-    public static final be4 d = be4.c("sessionIndex");
-    public static final be4 e = be4.c("eventTimestampUs");
-    public static final be4 f = be4.c("dataCollectionStatus");
-    public static final be4 g = be4.c("firebaseInstallationId");
-    public static final be4 h = be4.c("firebaseAuthenticationToken");
+    public static final pe4 b = pe4.c("eventType");
+    public static final pe4 c = pe4.c("sessionData");
+    public static final pe4 d = pe4.c("applicationInfo");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        sha shaVar = (sha) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, shaVar.a);
-        gy7Var.a(c, shaVar.b);
-        gy7Var.e(d, shaVar.c);
-        gy7Var.g(e, shaVar.d);
-        gy7Var.a(f, shaVar.e);
-        gy7Var.a(g, shaVar.f);
-        gy7Var.a(h, shaVar.g);
+        wia wiaVar = (wia) obj;
+        dz7 dz7Var = (dz7) obj2;
+        wiaVar.getClass();
+        dz7Var.a(b, f84.b);
+        dz7Var.a(c, wiaVar.a);
+        dz7Var.a(d, wiaVar.b);
     }
 }

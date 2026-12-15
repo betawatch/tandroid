@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class u5 extends s6 {
     public final /* synthetic */ a h;
@@ -25,7 +25,7 @@ public final class u5 extends s6 {
         if (aVar.M0 && this.a && aVar.x != 0) {
             rect.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             paint.setColor(aVar.x);
-            aVar.L0.j(canvas, 0.0f, rect, paint);
+            aVar.L0.i(canvas, 0.0f, rect, paint);
         }
         super.dispatchDraw(canvas);
     }

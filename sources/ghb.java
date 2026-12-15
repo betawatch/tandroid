@@ -1,63 +1,13 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class ghb extends uqc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ eib c;
+public interface ghb {
+    void a(ArrayList arrayList);
 
-    public /* synthetic */ ghb(eib eibVar, Context context, byte b) {
-        this.a = b;
-        this.c = eibVar;
-        this.b = context;
-    }
+    void c(long j, long j2, boolean z);
 
-    @Override // uqc
-    public final void b(View view, int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((zhb) view).b(i2);
-                break;
-            default:
-                ((zhb) view).b(i2);
-                break;
-        }
-    }
-
-    @Override // uqc
-    public final View d(int i) {
-        byte b = this.a;
-        Context context = this.b;
-        eib eibVar = this.c;
-        switch (b) {
-        }
-        return new zhb(eibVar, context);
-    }
-
-    @Override // uqc
-    public final int e() {
-        switch (this.a) {
-            case 0:
-                return 2;
-            default:
-                return 1;
-        }
-    }
-
-    @Override // uqc
-    public final int h(int i) {
-        switch (this.a) {
-            case 0:
-                if (i == 0) {
-                    return 0;
-                }
-                return this.c.C1;
-            default:
-                return 5;
-        }
-    }
+    void f();
 }

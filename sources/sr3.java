@@ -1,70 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class sr3 extends y1 {
-    public final /* synthetic */ byte a;
-    public final rl0 b;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
 
-    public sr3(byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new svb();
-                break;
-            default:
-                this.b = new rr3();
-                break;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class sr3 {
+    public static ArrayList j;
+    public static sr3 k;
+    public static final ArrayList l = new ArrayList();
+    public static final pw m = new pw(6);
+    public ArrayList a;
+    public SparseIntArray b;
+    public ArrayList c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean h;
+    public p1 i;
+
+    public static void a(Runnable runnable) {
+        if (Thread.currentThread() != a.d.getLooper().getThread()) {
+            boolean z = o21.a;
+            zf4.g(new RuntimeException("wrong thread"), true);
+            return;
         }
-    }
-
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        byte b = this.a;
-    }
-
-    @Override // y1
-    public final boolean b(rl0 rl0Var) {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.b(rl0Var);
+        if (j == null) {
+            ArrayList arrayList = l;
+            if (arrayList.isEmpty()) {
+                j = new ArrayList(100);
+            } else {
+                j = (ArrayList) go4.l(1, arrayList);
+            }
+            bm.f3(m);
         }
-    }
-
-    @Override // y1
-    public final rl0 e() {
-        byte b = this.a;
-        rl0 rl0Var = this.b;
-        switch (b) {
-            case 0:
-                return (rr3) rl0Var;
-            default:
-                return (svb) rl0Var;
-        }
-    }
-
-    @Override // y1
-    public final boolean f() {
-        switch (this.a) {
-            case 0:
-                return true;
-            default:
-                return super.f();
-        }
-    }
-
-    @Override // y1
-    public final qm2 h(vr3 vr3Var) {
-        switch (this.a) {
-            case 0:
-                return qm2.a(vr3Var.b);
-            default:
-                return null;
-        }
-    }
-
-    private final void i(CharSequence charSequence) {
+        j.add(runnable);
     }
 }

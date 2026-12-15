@@ -1,25 +1,20 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class v94 extends c4 {
-    public static final Parcelable.Creator<v94> CREATOR = new p41((byte) 17);
-    public final Bundle a;
+public final class v94 {
+    public boolean a;
+    public eo8 b;
+    public int c;
+    public boolean d;
+    public byte e;
 
-    public v94(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public v94(eo8 eo8Var) {
+        this.b = eo8Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = i7f.r(parcel, 20293);
-        i7f.b(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    public final void a(int i) {
+        this.a |= i > 0;
+        this.c += i;
     }
 }

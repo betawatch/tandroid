@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class h7e extends c4 {
-    public static final Parcelable.Creator<h7e> CREATOR = new g3e((byte) 12);
-    public final int a;
-    public final boolean b;
+public final class h7e implements cz7 {
+    public static final h7e a = new h7e();
 
-    public h7e(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    static {
+        c4c.y(c4c.n(qmd.class, new nld(1)));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        i7f.s(parcel, r);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

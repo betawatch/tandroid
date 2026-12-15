@@ -1,28 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xa1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ za1 b;
+public final class xa1 {
+    public final zm8 a;
+    public final byte b;
+    public final byte c;
 
-    public /* synthetic */ xa1(za1 za1Var, byte b) {
-        this.a = b;
-        this.b = za1Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        za1 za1Var = this.b;
-        switch (b) {
-            case 0:
-                za1Var.x = false;
-                za1Var.c();
-                break;
-            default:
-                za1Var.a.setVisibility(4);
-                break;
-        }
+    /* JADX WARN: Multi-variable type inference failed */
+    public xa1(zm8 zm8Var, int i, int i2) {
+        this.a = zm8Var;
+        this.b = i;
+        this.c = i2;
     }
 }

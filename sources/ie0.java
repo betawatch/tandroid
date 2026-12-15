@@ -1,19 +1,20 @@
 // default package
 
-import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ie0 extends ez2 {
-    public Iterator a;
-    public /* synthetic */ Object b;
+public final class ie0 extends rz2 {
+    public Object[] a;
+    public int b;
     public int c;
+    public /* synthetic */ Object d;
+    public int e;
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return k1e.b(null, this);
+        this.d = obj;
+        this.e |= TLObject.FLAG_31;
+        return c3e.c(null, this);
     }
 }

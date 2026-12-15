@@ -1,159 +1,169 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.io.UnsupportedEncodingException;
+import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public abstract class yv3 extends FrameLayout implements bwb {
-    public boolean E;
-    public boolean a;
-    public final vv3 b;
-    public final ewb c;
-    public final int d;
-    public boolean e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class yv3 extends bh0 {
+    public static final Logger p = Logger.getLogger(yv3.class.getName());
+    public int d;
+    public int e;
     public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final em w;
-    public int x;
-    public final ho y;
+    public int g;
+    public int h;
+    public int i;
+    public String j;
+    public int k;
+    public int l;
+    public jc3 m;
+    public s0a n;
+    public ArrayList o;
 
-    public yv3(Context context, bva bvaVar, String str, boolean z, int i, ewb ewbVar) {
-        super(context);
-        this.f = -1;
-        this.r = true;
-        byte b = 0;
-        ho hoVar = new ho(false, true, true);
-        this.y = hoVar;
-        hoVar.n(0.2f, 160L, r63.h);
-        hoVar.w(am.M(15.33f));
-        hoVar.b = 5;
-        this.d = i;
-        vv3 vv3Var = new vv3(this, context, bvaVar, ewbVar, z);
-        this.b = vv3Var;
-        hw3 editText = vv3Var.getEditText();
-        editText.setDelegate(new w27(this, editText, (byte) 22));
-        vv3Var.setWillNotDraw(false);
-        this.w = new em(vv3Var);
-        hoVar.setCallback(vv3Var);
-        editText.setTextSize(1, 17.0f);
-        hxb.D(editText, jwb.H6, ewbVar);
-        int i2 = jwb.G6;
-        hxb.X(editText, i2, ewbVar);
-        editText.setBackground(null);
-        if (z) {
-            editText.setMaxLines(5);
-            editText.setSingleLine(false);
-        } else {
-            editText.setMaxLines(1);
-            editText.setSingleLine(true);
+    @Override // bh0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = w0f.f(byteBuffer);
+        int a = w0f.a(byteBuffer.get());
+        int i = a >>> 7;
+        this.e = i;
+        this.f = (a >>> 6) & 1;
+        this.g = (a >>> 5) & 1;
+        this.h = a & 31;
+        if (i == 1) {
+            this.k = w0f.f(byteBuffer);
         }
-        editText.setPadding(editText.getPaddingLeft(), editText.getPaddingTop(), am.M(0.0f), editText.getPaddingBottom());
-        editText.setGravity((jh6.a0 ? 5 : 3) | 48);
-        editText.setInputType((z ? 131072 : 0) | 573441);
-        editText.setRawInputType(573441);
-        editText.setHint(str);
-        hxb.l(editText, 30, i2, ewbVar);
-        this.c = ewbVar;
-        editText.setCursorSize(am.M(19.0f));
-        editText.setCursorWidth(1.5f);
-        editText.addTextChangedListener(new wv3(this, i, editText, z));
-        editText.setOnFocusChangeListener(new xv3(this, b));
-        addView(vv3Var, b1f.e(-1, -1, 48));
-        c();
-    }
-
-    public int a() {
-        return pm.f();
-    }
-
-    public final void c() {
-        int i;
-        vv3 vv3Var = this.b;
-        if (vv3Var == null || vv3Var.getEditText() == null) {
-            return;
-        }
-        this.x = this.d - getText().length();
-        this.y.t(((!TextUtils.isEmpty(getText()) || this.e) && (!this.h || this.n) && ((i = this.f) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
-    }
-
-    public CharSequence getText() {
-        return this.b.getText();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if (this.E) {
-            canvas.drawLine(jh6.a0 ? 0.0f : am.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (jh6.a0 ? am.M(22.0f) : 0), getMeasuredHeight() - 1, jwb.j0);
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-    }
-
-    public void setDivider(boolean z) {
-        this.E = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setEmojiViewCacheType(int i) {
-        this.b.setEmojiViewCacheType(i);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.h = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.e = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.f = i;
-        c();
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.a = true;
-        vv3 vv3Var = this.b;
-        vv3Var.setText(charSequence);
-        vv3Var.setSelection(vv3Var.getText().length());
-        this.a = false;
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        vv3 vv3Var = this.b;
-        if (vv3Var != null) {
+        if (this.f == 1) {
+            int a2 = w0f.a(byteBuffer.get());
+            this.i = a2;
+            byte[] bArr = new byte[a2];
+            byteBuffer.get(bArr);
             try {
-                if (vv3Var.getEditText() != null) {
-                    vv3Var.getEditText().setCursorColor(jwb.w0(jwb.G6, this.c));
-                }
-            } catch (Exception e) {
-                lf4.g(e, true);
+                this.j = new String(bArr, "UTF-8");
+            } catch (UnsupportedEncodingException e) {
+                throw new Error(e);
             }
         }
+        if (this.g == 1) {
+            this.l = w0f.f(byteBuffer);
+        }
+        int i2 = this.c + 4 + (this.e == 1 ? 2 : 0) + (this.f == 1 ? this.i + 1 : 0) + (this.g == 1 ? 2 : 0);
+        int position = byteBuffer.position();
+        int a3 = a();
+        int i3 = i2 + 2;
+        Logger logger = p;
+        if (a3 > i3) {
+            bh0 a4 = bz7.a(-1, byteBuffer);
+            logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
+            int a5 = a4.a();
+            byteBuffer.position(position + a5);
+            i2 += a5;
+            if (a4 instanceof jc3) {
+                this.m = (jc3) a4;
+            }
+        }
+        int position2 = byteBuffer.position();
+        if (a() > i2 + 2) {
+            bh0 a6 = bz7.a(-1, byteBuffer);
+            logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
+            int a7 = a6.a();
+            byteBuffer.position(position2 + a7);
+            i2 += a7;
+            if (a6 instanceof s0a) {
+                this.n = (s0a) a6;
+            }
+        } else {
+            logger.warning("SLConfigDescriptor is missing!");
+        }
+        while (a() - i2 > 2) {
+            int position3 = byteBuffer.position();
+            bh0 a8 = bz7.a(-1, byteBuffer);
+            logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
+            int a9 = a8.a();
+            byteBuffer.position(position3 + a9);
+            i2 += a9;
+            this.o.add(a8);
+        }
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    public final int c() {
+        int i = this.e > 0 ? 7 : 5;
+        if (this.f > 0) {
+            i += this.i + 1;
+        }
+        if (this.g > 0) {
+            i += 2;
+        }
+        h50 h50Var = this.m.j;
+        int i2 = 0;
+        if (h50Var != null) {
+            if (h50Var.e != 2) {
+                gfc.g("can't serialize that yet");
+                return 0;
+            }
+            i2 = 4;
+        }
+        this.n.getClass();
+        return i2 + 15 + i + 3;
     }
 
-    public void b(Editable editable) {
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x0057, code lost:
+    
+        if (r2 == null) goto L34;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && yv3.class == obj.getClass()) {
+            yv3 yv3Var = (yv3) obj;
+            if (this.f == yv3Var.f && this.i == yv3Var.i && this.k == yv3Var.k && this.d == yv3Var.d && this.l == yv3Var.l && this.g == yv3Var.g && this.e == yv3Var.e && this.h == yv3Var.h) {
+                String str = this.j;
+                String str2 = yv3Var.j;
+                if (str == null ? str2 == null : str.equals(str2)) {
+                    jc3 jc3Var = this.m;
+                    jc3 jc3Var2 = yv3Var.m;
+                    if (jc3Var != null) {
+                        if (jc3Var != jc3Var2) {
+                            return false;
+                        }
+                    }
+                    ArrayList arrayList = this.o;
+                    ArrayList arrayList2 = yv3Var.o;
+                    if (arrayList == null ? arrayList2 == null : arrayList.equals(arrayList2)) {
+                        s0a s0aVar = this.n;
+                        s0a s0aVar2 = yv3Var.n;
+                        if (s0aVar != null) {
+                            if (s0aVar.equals(s0aVar2)) {
+                                return true;
+                            }
+                        } else if (s0aVar2 == null) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        int i = ((((((((((this.d * 31) + this.e) * 31) + this.f) * 31) + this.g) * 31) + this.h) * 31) + this.i) * 31;
+        String str = this.j;
+        int hashCode = (((((i + (str != null ? str.hashCode() : 0)) * 961) + this.k) * 31) + this.l) * 31;
+        jc3 jc3Var = this.m;
+        int hashCode2 = (hashCode + (jc3Var != null ? jc3Var.hashCode() : 0)) * 31;
+        s0a s0aVar = this.n;
+        int i2 = (hashCode2 + (s0aVar != null ? s0aVar.d : 0)) * 31;
+        ArrayList arrayList = this.o;
+        return i2 + (arrayList != null ? arrayList.hashCode() : 0);
+    }
+
+    public final String toString() {
+        return "ESDescriptor{esId=" + this.d + ", streamDependenceFlag=" + this.e + ", URLFlag=" + this.f + ", oCRstreamFlag=" + this.g + ", streamPriority=" + this.h + ", URLLength=" + this.i + ", URLString='" + this.j + "', remoteODFlag=0, dependsOnEsId=" + this.k + ", oCREsId=" + this.l + ", decoderConfigDescriptor=" + this.m + ", slConfigDescriptor=" + this.n + '}';
     }
 }

@@ -5,30 +5,30 @@ import android.graphics.Canvas;
 import android.view.View;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final class a32 extends View {
     public final int a;
-    public final e83 b;
-    public final q65 c;
-    public final q65 d;
+    public final s83 b;
+    public final g75 c;
+    public final g75 d;
     public int e;
     public int f;
 
-    public a32(Context context, int i, e83 e83Var) {
+    public a32(Context context, int i, s83 s83Var) {
         super(context);
-        this.c = new q65(2);
-        this.d = new q65(2);
+        this.c = new g75(2);
+        this.d = new g75(2);
         this.e = -1;
         this.f = -1;
-        this.b = e83Var;
+        this.b = s83Var;
         this.a = i;
     }
 
     private int getStatusBarInset() {
-        WeakHashMap weakHashMap = qpc.a;
-        kbd a = jpc.a(this);
-        return a != null ? am.I0(a, false).b : am.m;
+        WeakHashMap weakHashMap = jrc.a;
+        edd a = crc.a(this);
+        return a != null ? bm.I0(a, false).b : bm.m;
     }
 
     public final void a() {
@@ -39,28 +39,28 @@ public final class a32 extends View {
         }
         this.e = width;
         this.f = statusBarInset;
-        int M = am.M(12.0f) + statusBarInset;
-        q65 q65Var = this.c;
-        q65Var.c(M, 0);
-        q65Var.setBounds(0, 0, width, am.M(52.0f) + statusBarInset);
-        q65 q65Var2 = this.d;
-        q65Var2.c(statusBarInset / 3, 0);
-        q65Var2.setBounds(0, 0, width, statusBarInset);
+        int M = bm.M(12.0f) + statusBarInset;
+        g75 g75Var = this.c;
+        g75Var.c(M, 0);
+        g75Var.setBounds(0, 0, width, bm.M(52.0f) + statusBarInset);
+        g75 g75Var2 = this.d;
+        g75Var2.c(statusBarInset / 3, 0);
+        g75Var2.setBounds(0, 0, width, statusBarInset);
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         a();
         int i = this.a;
-        e83 e83Var = this.b;
-        int r1 = jwb.r1(0.5f, jwb.w0(i, e83Var));
-        q65 q65Var = this.c;
-        q65Var.b(r1);
-        q65Var.draw(canvas);
-        int r12 = jwb.r1(0.95f, jwb.w0(i, e83Var));
-        q65 q65Var2 = this.d;
-        q65Var2.b(r12);
-        q65Var2.draw(canvas);
+        s83 s83Var = this.b;
+        int p1 = vxb.p1(0.5f, vxb.u0(i, s83Var));
+        g75 g75Var = this.c;
+        g75Var.b(p1);
+        g75Var.draw(canvas);
+        int p12 = vxb.p1(0.95f, vxb.u0(i, s83Var));
+        g75 g75Var2 = this.d;
+        g75Var2.b(p12);
+        g75Var2.draw(canvas);
     }
 
     @Override // android.view.View

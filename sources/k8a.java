@@ -1,34 +1,64 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k8a implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ n8a b;
+    public final /* synthetic */ jaa b;
 
-    public /* synthetic */ k8a(n8a n8aVar, byte b) {
+    public /* synthetic */ k8a(jaa jaaVar, byte b) {
         this.a = b;
-        this.b = n8aVar;
+        this.b = jaaVar;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        n8a n8aVar = this.b;
+        jaa jaaVar = this.b;
         switch (b) {
             case 0:
-                n8aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n8aVar.W.i0.invalidate();
+                jaaVar.getClass();
+                jaaVar.E(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
-                n8aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n8aVar.W.i0.invalidate();
+                c9a c9aVar = jaaVar.b0;
+                float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jaaVar.setTranslationY((1.0f - floatValue) * bm.M(8.0f));
+                View view = jaaVar.n0;
+                if (view != null) {
+                    view.setAlpha(floatValue);
+                }
+                n82 n82Var = jaaVar.o0;
+                if (n82Var != null) {
+                    n82Var.setAlpha(floatValue * floatValue);
+                }
+                c9aVar.setAlpha(floatValue);
+                c9aVar.invalidate();
+                jaaVar.invalidate();
+                break;
+            case 2:
+                jaaVar.l();
                 break;
             default:
-                n8aVar.O = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                n8aVar.W.i0.invalidate();
+                View view2 = jaaVar.u0;
+                if (view2 != null) {
+                    view2.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                }
+                int s = vxb.s(vxb.u0(vxb.A8, jaaVar.a1), hp2.o(-16777216, (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * 255.0f)));
+                View view3 = jaaVar.n0;
+                if (view3 != null) {
+                    view3.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                }
+                n82 n82Var2 = jaaVar.o0;
+                if (n82Var2 != null) {
+                    n82Var2.getBackground().setColorFilter(new PorterDuffColorFilter(s, PorterDuff.Mode.MULTIPLY));
+                    break;
+                }
                 break;
         }
     }

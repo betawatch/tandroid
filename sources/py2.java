@@ -1,26 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.ClipData;
+import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class py2 extends o8 {
-    public final /* synthetic */ ry2 p;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class py2 implements qy2 {
+    public final ContentInfo a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public py2(ry2 ry2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = ry2Var;
+    public py2(ContentInfo contentInfo) {
+        contentInfo.getClass();
+        this.a = contentInfo;
     }
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        vy2 vy2Var = this.p.a;
-        vy2Var.k = null;
-        vy2Var.K = false;
-        if (vy2Var.R) {
-            vy2Var.b();
-        }
+    @Override // qy2
+    public final int a() {
+        return this.a.getFlags();
+    }
+
+    @Override // qy2
+    public final ClipData b() {
+        return this.a.getClip();
+    }
+
+    @Override // qy2
+    public final ContentInfo e() {
+        return this.a;
+    }
+
+    @Override // qy2
+    public final int f() {
+        return this.a.getSource();
+    }
+
+    public final String toString() {
+        return "ContentInfoCompat{" + this.a + "}";
     }
 }

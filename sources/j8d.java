@@ -1,35 +1,85 @@
 // default package
 
-import java.util.Set;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public final class j8d {
-    public String a;
-    public String b;
-    public Set c;
+    public final int a;
+    public boolean b;
+    public boolean c;
     public String d;
-    public String e;
-    public int f;
+    public float e;
+    public boolean f;
     public boolean g;
-    public int h;
+    public TLRPC.WebPage h;
     public boolean i;
-    public int j;
+    public TLRPC.TL_webPage j;
     public int k;
-    public int l;
-    public int m;
-    public int n;
-    public float o;
-    public int p;
-    public boolean q;
+    public wn1 l;
+    public final ArrayList m = new ArrayList();
 
-    public static int a(int i, int i2, String str, String str2) {
-        if (str.isEmpty() || i == -1) {
-            return i;
+    public j8d(int i) {
+        this.a = i;
+    }
+
+    public final void a() {
+        wn1 wn1Var;
+        if (this.c) {
+            return;
         }
-        if (str.equals(str2)) {
-            return i + i2;
+        this.c = true;
+        if (!this.g) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.k, true);
         }
-        return -1;
+        if (this.i || (wn1Var = this.l) == null) {
+            return;
+        }
+        wn1Var.run();
+    }
+
+    public final TLRPC.WebPage b() {
+        TLRPC.WebPage webPage;
+        if (!doa.s0 && (webPage = this.h) != null) {
+            return webPage;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            return tL_webPage;
+        }
+        return null;
+    }
+
+    public final void c() {
+        ArrayList arrayList = this.m;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
+
+    public final void d(uw0 uw0Var) {
+        if (this.c) {
+            return;
+        }
+        TLRPC.TL_webPage tL_webPage = this.j;
+        if (tL_webPage != null) {
+            l8d.o(tL_webPage);
+            this.j = null;
+        }
+        this.i = false;
+        this.d = uw0Var.getUrl();
+        this.e = uw0Var.getProgress();
+        this.f = uw0Var.b;
+        wn1 wn1Var = this.l;
+        if (wn1Var != null) {
+            wn1Var.run();
+        }
+        this.l = l8d.e(uw0Var, new h8d(this, (byte) 1));
     }
 }

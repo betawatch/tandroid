@@ -1,17 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class s60 implements fy7 {
+public final class s60 implements cz7 {
     public static final s60 a = new s60();
-    public static final be4 b = be4.c("clearBlob");
-    public static final be4 c = be4.c("encryptedBlob");
+    public static final pe4 b = pe4.c("privacyContext");
+    public static final pe4 c = pe4.c("productIdOrigin");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        n94 n94Var = (n94) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((bb0) n94Var).a);
-        gy7Var.a(c, ((bb0) n94Var).b);
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((j90) ((ms2) obj)).a);
+        dz7Var.a(c, ls2.a);
     }
 }

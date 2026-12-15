@@ -1,25 +1,46 @@
 // default package
 
-import android.graphics.SurfaceTexture;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.VectorDrawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface rnc {
-    void onError(tnc tncVar, Exception exc);
+public final class rnc extends Drawable.ConstantState {
+    public final Drawable.ConstantState a;
 
-    void onRenderedFirstFrame();
+    public rnc(Drawable.ConstantState constantState) {
+        this.a = constantState;
+    }
 
-    void onRenderedFirstFrame(nk nkVar);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final boolean canApplyTheme() {
+        return this.a.canApplyTheme();
+    }
 
-    void onSeekFinished(nk nkVar);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public int getChangingConfigurations() {
+        return this.a.getChangingConfigurations();
+    }
 
-    void onSeekStarted(nk nkVar);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable() {
+        snc sncVar = new snc();
+        sncVar.b = (VectorDrawable) this.a.newDrawable();
+        return sncVar;
+    }
 
-    void onStateChanged(boolean z, int i);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources) {
+        snc sncVar = new snc();
+        sncVar.b = (VectorDrawable) this.a.newDrawable(resources);
+        return sncVar;
+    }
 
-    boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture);
-
-    void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture);
-
-    void onVideoSizeChanged(int i, int i2, int i3, float f);
+    @Override // android.graphics.drawable.Drawable.ConstantState
+    public final Drawable newDrawable(Resources resources, Resources.Theme theme) {
+        snc sncVar = new snc();
+        sncVar.b = (VectorDrawable) this.a.newDrawable(resources, theme);
+        return sncVar;
+    }
 }

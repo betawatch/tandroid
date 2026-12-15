@@ -1,146 +1,107 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Typeface;
-import android.text.TextUtils;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadioButton;
+import java.io.File;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class eub extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public RadioButton c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class eub implements zx9, kv7 {
+    public final int a;
+    public final boolean b;
+    public final HashMap c = new HashMap();
     public boolean d;
-    public int e;
-    public float f;
-    public boolean h;
-    public byte n;
 
-    static {
-        new on("animationProgress", (byte) 19);
+    public eub(int i, boolean z) {
+        this.a = i;
+        this.b = z;
+        ov7.f(i).a(this, ov7.W1);
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public void setAnimationProgress(float f) {
-        this.f = f;
-        getMeasuredWidth();
-        am.M(40.0f);
-        getMeasuredHeight();
-    }
-
-    public final void b(String str, String str2, boolean z) {
-        TextView textView = this.a;
-        textView.setText(str);
-        TextView textView2 = this.b;
-        textView2.setText(str2);
-        this.c.a(false, false);
-        this.d = z;
-        textView2.setVisibility(0);
-        textView2.setLines(1);
-        textView2.setMaxLines(1);
-        textView2.setSingleLine(true);
-        textView2.setEllipsize(TextUtils.TruncateAt.END);
-        textView2.setPadding(0, 0, 0, 0);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        layoutParams.height = -2;
-        layoutParams.topMargin = am.M(10.0f);
-        textView.setLayoutParams(layoutParams);
-        setWillNotDraw(!z);
-    }
-
-    public final void c() {
-        RadioButton radioButton = this.c;
-        TextView textView = this.b;
-        TextView textView2 = this.a;
-        byte b = this.n;
-        boolean z = this.h;
-        boolean z2 = jh6.a0;
-        if (z == z2) {
+    public final synchronized void a(long j, File file, long j2, long j3) {
+        cub cubVar = (cub) this.c.get(Long.valueOf(j));
+        if (this.d || cubVar == null || cubVar.e) {
             return;
         }
-        this.h = z2;
-        textView2.setGravity((z2 ? 5 : 3) | 16);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView2.getLayoutParams();
-        boolean z3 = jh6.a0;
-        layoutParams.gravity = (z3 ? 5 : 3) | 48;
-        layoutParams.leftMargin = am.M(z3 ? b : 64.0f);
-        layoutParams.rightMargin = am.M(jh6.a0 ? 64.0f : b);
-        textView2.setLayoutParams(layoutParams);
-        textView.setGravity(jh6.a0 ? 5 : 3);
-        FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) textView.getLayoutParams();
-        boolean z4 = jh6.a0;
-        layoutParams2.gravity = (z4 ? 5 : 3) | 48;
-        layoutParams2.leftMargin = am.M(z4 ? b : 64.0f);
-        layoutParams2.rightMargin = am.M(jh6.a0 ? 64.0f : b);
-        textView.setLayoutParams(layoutParams2);
-        FrameLayout.LayoutParams layoutParams3 = (FrameLayout.LayoutParams) radioButton.getLayoutParams();
-        layoutParams3.gravity = (jh6.a0 ? 5 : 3) | 16;
-        radioButton.setLayoutParams(layoutParams3);
+        e(cubVar);
+        cubVar.b = Math.max(cubVar.b, j2 + j3);
+        uf4.H(this.a).o(file.getAbsolutePath(), this.b, cubVar.b, 0L, null);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
+    public final synchronized void b(long j, long j2, File file) {
+        cub cubVar = (cub) this.c.get(Long.valueOf(j));
+        if (this.d || cubVar == null || cubVar.e) {
+            return;
+        }
+        e(cubVar);
+        cubVar.b = Math.max(cubVar.b, j2);
+        cubVar.c = j2;
+        uf4.H(this.a).o(file.getAbsolutePath(), this.b, cubVar.b, j2, null);
+    }
+
+    public final synchronized void c(long j) {
+        cub cubVar = (cub) this.c.remove(Long.valueOf(j));
+        if (cubVar == null) {
+            return;
+        }
+        cubVar.e = true;
+        if (cubVar.d) {
+            uf4.H(this.a).b(cubVar.a.getAbsolutePath(), this.b);
+        }
+    }
+
+    public final synchronized void d(boolean z) {
         if (this.d) {
-            canvas.drawLine(jh6.a0 ? 0.0f : am.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (jh6.a0 ? am.M(64.0f) : 0), getMeasuredHeight() - 1, jwb.j0);
+            return;
+        }
+        this.d = true;
+        ov7.f(this.a).n(this, ov7.W1);
+        if (z) {
+            Iterator it = this.c.values().iterator();
+            while (it.hasNext()) {
+                cub cubVar = (cub) it.next();
+                if (cubVar.d && !cubVar.e) {
+                    uf4.H(this.a).b(cubVar.a.getAbsolutePath(), this.b);
+                }
+                it.remove();
+            }
         }
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        TextView textView = this.b;
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setCheckable(true);
-        RadioButton radioButton = this.c;
-        accessibilityNodeInfo.setChecked(radioButton.f);
-        accessibilityNodeInfo.setContentDescription(jh6.M0(radioButton.f ? 2131747550 : 2131747552, null));
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.a.getText());
-        if (!TextUtils.isEmpty(textView.getText())) {
-            sb.append("\n");
-            sb.append(textView.getText());
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0038, code lost:
+    
+        r0.f = (org.telegram.tgnet.TLRPC.InputFile) r6[1];
+        r0.g = (org.telegram.tgnet.TLRPC.InputEncryptedFile) r6[2];
+        r0.h = (byte[]) r6[3];
+        r0.i = (byte[]) r6[4];
+        r0.c = java.lang.Math.max(r0.c, ((java.lang.Long) r6[5]).longValue());
+     */
+    @Override // kv7
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (this.d || i != ov7.W1 || objArr.length < 6) {
+            return;
         }
-        accessibilityNodeInfo.setContentDescription(sb);
-        accessibilityNodeInfo.setClassName("android.widget.RadioButton");
+        String str = (String) objArr[0];
+        Iterator it = this.c.values().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            cub cubVar = (cub) it.next();
+            if (!cubVar.e && cubVar.a.getAbsolutePath().equals(str)) {
+                break;
+            }
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(this.b.getVisibility() == 0 ? 64.0f : this.e) + (this.d ? 1 : 0), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        motionEvent.getX();
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        clearAnimation();
-        super.setBackgroundColor(i);
-    }
-
-    public void setChecked(boolean z) {
-        this.c.a(z, true);
-    }
-
-    public void setHeight(int i) {
-        this.e = i;
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        super.setPressed(z);
-    }
-
-    public void setTypeface(Typeface typeface) {
-        this.a.setTypeface(typeface);
+    public final void e(cub cubVar) {
+        if (cubVar.d) {
+            return;
+        }
+        cubVar.d = true;
+        uf4.H(this.a).i0(cubVar.a.getAbsolutePath(), this.b, false, 1L, 33554432, false);
     }
 }

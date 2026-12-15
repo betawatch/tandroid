@@ -1,19 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gee implements fy7 {
+public final class gee implements cz7 {
     public static final gee a = new gee();
+    public static final pe4 b = new pe4("confidence", o40.o(c4c.o(snd.class, new lmd(1))));
+    public static final pe4 c = new pe4("languageCode", o40.o(c4c.o(snd.class, new lmd(2))));
 
-    static {
-        gwb.y(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, gwb.s(gwb.o(zld.class, new rkd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        k1f k1fVar = (k1f) obj;
+        dz7 dz7Var = (dz7) obj2;
+        k1fVar.getClass();
+        dz7Var.a(b, null);
+        dz7Var.a(c, k1fVar.a);
     }
 }

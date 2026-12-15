@@ -8,9 +8,9 @@ import android.view.View;
 import android.webkit.PermissionRequest;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kw0 implements tv2 {
+public final /* synthetic */ class kw0 implements fw2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -23,7 +23,7 @@ public final /* synthetic */ class kw0 implements tv2 {
         this.d = obj3;
     }
 
-    @Override // tv2
+    @Override // fw2
     public final void accept(Object obj) {
         byte b = this.a;
         byte b2 = 1;
@@ -65,19 +65,19 @@ public final /* synthetic */ class kw0 implements tv2 {
                 Path path = (Path) obj3;
                 float[] fArr = (float[]) obj2;
                 Canvas canvas = (Canvas) obj;
-                gt8 gt8Var = ((jt8) obj4).e;
-                View pressedChildView = gt8Var.getPressedChildView();
-                int b3 = pressedChildView == null ? -1 : gt8Var.U(pressedChildView).b();
+                gu8 gu8Var = ((ju8) obj4).e;
+                View pressedChildView = gu8Var.getPressedChildView();
+                int b3 = pressedChildView == null ? -1 : gu8Var.V(pressedChildView).b();
                 path.rewind();
-                Rect selectorRect = gt8Var.getSelectorRect();
-                RectF rectF = am.P;
+                Rect selectorRect = gu8Var.getSelectorRect();
+                RectF rectF = bm.P;
                 rectF.set(selectorRect.left, selectorRect.top, selectorRect.right, selectorRect.bottom);
                 Arrays.fill(fArr, 0.0f);
                 if (b3 == 0) {
-                    Arrays.fill(fArr, 0, 4, am.M(12.0f));
+                    Arrays.fill(fArr, 0, 4, bm.M(12.0f));
                 }
-                if (b3 == gt8Var.getAdapter().b() - 1) {
-                    Arrays.fill(fArr, 4, 8, am.M(12.0f));
+                if (b3 == gu8Var.getAdapter().b() - 1) {
+                    Arrays.fill(fArr, 4, 8, bm.M(12.0f));
                 }
                 path.addRoundRect(rectF, fArr, Path.Direction.CW);
                 canvas.clipPath(path);

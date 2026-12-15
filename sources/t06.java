@@ -1,27 +1,187 @@
 // default package
 
-import java.util.concurrent.CancellationException;
+import android.graphics.Canvas;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface t06 extends oz2 {
-    vi2 attachChild(yi2 yi2Var);
+public abstract class t06 {
+    public static final di3 c = new di3(1);
+    public static final di3 d = new di3(2);
+    public final /* synthetic */ byte a;
+    public int b;
 
-    void cancel(CancellationException cancellationException);
+    public t06() {
+        this.a = (byte) 0;
+        this.b = -1;
+    }
 
-    CancellationException getCancellationException();
+    public static int c(int i, int i2) {
+        int i3 = i & 789516;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 << 1;
+            i4 |= (-789517) & i5;
+            i3 = i5 & 789516;
+        }
+        return i4 | (i3 << 2);
+    }
 
-    xfa getChildren();
+    public static String e(int i) {
+        return "" + ((char) ((i >> 24) & ov7.d4)) + ((char) ((i >> 16) & ov7.d4)) + ((char) ((i >> 8) & ov7.d4)) + ((char) (i & ov7.d4));
+    }
 
-    nr3 invokeOnCompletion(dv4 dv4Var);
+    public static int m(int i, int i2) {
+        return i2 | i | (i2 << 8) | (i << 16);
+    }
 
-    nr3 invokeOnCompletion(boolean z, boolean z2, dv4 dv4Var);
+    public static void t(StringBuilder sb) {
+        sb.delete(0, sb.length());
+    }
 
-    boolean isActive();
+    public void a(RecyclerView recyclerView, bh9 bh9Var) {
+        View view = bh9Var.a;
+        Object tag = view.getTag();
+        if (tag instanceof Float) {
+            float floatValue = ((Float) tag).floatValue();
+            WeakHashMap weakHashMap = jrc.a;
+            brc.h(view, floatValue);
+        }
+        view.setTag(null);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+    }
 
-    boolean isCancelled();
+    public int b(int i, int i2) {
+        int i3 = i & 3158064;
+        if (i3 == 0) {
+            return i;
+        }
+        int i4 = i & (~i3);
+        if (i2 != 0) {
+            int i5 = i3 >> 1;
+            i4 |= (-3158065) & i5;
+            i3 = i5 & 3158064;
+        }
+        return i4 | (i3 >> 2);
+    }
 
-    Object join(dz2 dz2Var);
+    public long d(RecyclerView recyclerView, int i, float f, float f2) {
+        kg9 itemAnimator = recyclerView.getItemAnimator();
+        return itemAnimator == null ? i == 8 ? 200L : 250L : i == 8 ? itemAnimator.j() : itemAnimator.d;
+    }
 
-    boolean start();
+    public int f(RecyclerView recyclerView, bh9 bh9Var) {
+        return bh9Var.f != 3 ? m(0, 0) : m(3, 0);
+    }
+
+    public float h() {
+        return 0.5f;
+    }
+
+    public final int j(int i, int i2, long j) {
+        int i3 = this.b;
+        if (i3 == -1) {
+            i3 = bm.M(20.0f);
+            this.b = i3;
+        }
+        int interpolation = (int) (c.getInterpolation(j <= 500 ? j / 500.0f : 1.0f) * ((int) (d.getInterpolation(Math.min(1.0f, (Math.abs(i2) * 1.0f) / i)) * ((int) Math.signum(i2)) * i3)));
+        return interpolation == 0 ? i2 > 0 ? 1 : -1 : interpolation;
+    }
+
+    public boolean k() {
+        return true;
+    }
+
+    public boolean l() {
+        return !(this instanceof px3);
+    }
+
+    public void n(Canvas canvas, RecyclerView recyclerView, bh9 bh9Var, float f, float f2, int i, boolean z) {
+        View view = bh9Var.a;
+        if (z && view.getTag() == null) {
+            WeakHashMap weakHashMap = jrc.a;
+            Float valueOf = Float.valueOf(brc.e(view));
+            int childCount = recyclerView.getChildCount();
+            float f3 = 0.0f;
+            for (int i2 = 0; i2 < childCount; i2++) {
+                View childAt = recyclerView.getChildAt(i2);
+                if (childAt != view) {
+                    WeakHashMap weakHashMap2 = jrc.a;
+                    float e = brc.e(childAt);
+                    if (e > f3) {
+                        f3 = e;
+                    }
+                }
+            }
+            brc.h(view, f3 + 1.0f);
+            view.setTag(valueOf);
+        }
+        view.setTranslationX(f);
+        view.setTranslationY(f2);
+    }
+
+    public abstract boolean o(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2);
+
+    public void p(RecyclerView recyclerView, bh9 bh9Var, bh9 bh9Var2, int i, int i2, int i3) {
+        View view = bh9Var2.a;
+        mg9 layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof lb6) {
+            ((lb6) layoutManager).a1(bh9Var.a, view, i2, i3);
+            return;
+        }
+        if (layoutManager.d()) {
+            if (mg9.w(view) <= recyclerView.getPaddingLeft()) {
+                recyclerView.A0(i);
+            }
+            if (mg9.x(view) >= recyclerView.getWidth() - recyclerView.getPaddingRight()) {
+                recyclerView.A0(i);
+            }
+        }
+        if (layoutManager.e()) {
+            if (mg9.y(view) <= recyclerView.getPaddingTop()) {
+                recyclerView.A0(i);
+            }
+            if (mg9.v(view) >= recyclerView.getHeight() - recyclerView.getPaddingBottom()) {
+                recyclerView.A0(i);
+            }
+        }
+    }
+
+    public String toString() {
+        switch (this.a) {
+            case 1:
+                return e(this.b);
+            default:
+                return super.toString();
+        }
+    }
+
+    public /* synthetic */ t06(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public t06 s() {
+        return this;
+    }
+
+    public float g(float f) {
+        return f;
+    }
+
+    public float i(float f) {
+        return f;
+    }
+
+    public void r(bh9 bh9Var) {
+    }
+
+    public void q(bh9 bh9Var, int i) {
+    }
 }

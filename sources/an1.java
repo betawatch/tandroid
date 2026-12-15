@@ -1,47 +1,28 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class an1 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class an1 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw1 b;
+    public final /* synthetic */ gw1 b;
 
-    public /* synthetic */ an1(hw1 hw1Var, byte b) {
+    public /* synthetic */ an1(gw1 gw1Var, byte b) {
         this.a = b;
-        this.b = hw1Var;
+        this.b = gw1Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        hw1 hw1Var = this.b;
+        gw1 gw1Var = this.b;
         switch (b) {
             case 0:
-                hw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hw1Var.Wc();
-                break;
-            case 1:
-                hw1Var.hb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hw1Var.O7();
-                break;
-            case 2:
-                hw1Var.hb = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hw1Var.O7();
-                break;
-            case 3:
-                hw1Var.x3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hw1Var.Wc();
+                gw1Var.oc(false);
                 break;
             default:
-                hw1Var.c9 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                vu1 vu1Var = hw1Var.m1;
-                if (vu1Var != null) {
-                    vu1Var.invalidate();
-                    hw1Var.A0.invalidate();
-                    break;
-                }
+                gw1Var.oc(false);
                 break;
         }
     }

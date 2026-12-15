@@ -1,20 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wfd {
-    public final sd6 a;
-    public final hb4[] b;
-    public final boolean c;
-    public final short d;
-    public final /* synthetic */ ah9 e;
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wfd(ah9 ah9Var, sd6 sd6Var, hb4[] hb4VarArr, boolean z, int i) {
-        this.e = ah9Var;
-        this.a = sd6Var;
-        this.b = hb4VarArr;
-        this.c = z;
-        this.d = i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class wfd extends afd {
+    @Override // afd
+    public final boolean a(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i != 2) {
+            return false;
+        }
+        Parcelable.Creator creator = Bundle.CREATOR;
+        Bundle bundle = (Bundle) ffd.a(parcel);
+        ffd.b(parcel);
+        b(bundle);
+        return true;
     }
+
+    public abstract void b(Bundle bundle);
 }

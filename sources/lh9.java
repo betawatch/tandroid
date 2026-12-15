@@ -1,21 +1,13 @@
 // default package
 
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class lh9 implements Executor {
-    public final /* synthetic */ ExecutorService a;
-    public final /* synthetic */ pb5 b;
+public final class lh9 implements Serializable {
+    public Object a;
 
-    public lh9(ExecutorService executorService, pb5 pb5Var) {
-        this.a = executorService;
-        this.b = pb5Var;
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        this.a.execute(runnable);
+    public final String toString() {
+        return String.valueOf(this.a);
     }
 }

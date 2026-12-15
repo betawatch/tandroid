@@ -1,45 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
+import android.os.Parcelable;
+import com.google.android.gms.common.data.DataHolder;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class z0a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ b1a b;
+public final class z0a extends c4 {
+    public static final Parcelable.Creator<z0a> CREATOR = new xwe((byte) 8);
+    public String a;
+    public DataHolder b;
+    public ParcelFileDescriptor c;
+    public long d;
+    public byte[] e;
 
-    public /* synthetic */ z0a(b1a b1aVar, byte b) {
-        this.a = b;
-        this.b = b1aVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        b1a b1aVar = this.b;
-        switch (b) {
-            case 0:
-                b1aVar.o = false;
-                b1aVar.l = false;
-                break;
-            case 1:
-                b1aVar.o = false;
-                break;
-            case 2:
-                b1aVar.k();
-                break;
-            case 3:
-                b1aVar.g(false);
-                break;
-            default:
-                if (!b1aVar.o) {
-                    b1aVar.o = true;
-                    ArrayList arrayList = new ArrayList(b1aVar.j);
-                    zk7 a0 = zk7.a0(b1aVar.a);
-                    a0.a.b(new ep9((Object) b1aVar, (Object) a0, (Object) arrayList, (byte) 9));
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a);
+        c9f.k(parcel, 3, this.b, i);
+        c9f.k(parcel, 4, this.c, i);
+        long j = this.d;
+        c9f.q(parcel, 5, 8);
+        parcel.writeLong(j);
+        c9f.c(parcel, 6, this.e);
+        c9f.s(parcel, r);
+        this.c = null;
     }
 }

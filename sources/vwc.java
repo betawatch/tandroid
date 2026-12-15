@@ -1,318 +1,186 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class vwc extends dlb {
-    public k7d n;
-    public int o;
-    public boolean p;
-    public wwc q;
-    public tf8 r;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class vwc extends View {
+    public boolean E;
+    public boolean F;
+    public int G;
+    public boolean H;
+    public final ktc I;
+    public final Paint J;
+    public final Rect K;
+    public final boolean L;
+    public final jyc[] a;
+    public final jyc[] b;
+    public ValueAnimator c;
+    public int d;
+    public int e;
+    public int f;
+    public int h;
+    public int n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    @Override // dlb
-    public final void a(long j) {
-        this.g = j;
-        this.p = j != 0;
-        wwc wwcVar = this.q;
-        this.o = wwcVar != null ? wwcVar.e : 0;
+    public vwc(Activity activity, TLRPC.User user, ktc ktcVar) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.J = paint;
+        this.K = new Rect();
+        boolean e = we6.e(512);
+        this.L = e;
+        this.I = ktcVar;
+        if (e) {
+            this.a = new jyc[]{new jyc(user, this, bm.M(32.0f)), new jyc(user, this, bm.M(28.0f)), new jyc(user, this, bm.M(35.0f)), new jyc(user, this, bm.M(28.0f)), new jyc(user, this, bm.M(26.0f))};
+            this.b = new jyc[]{new jyc(user, this, bm.M(32.0f)), new jyc(user, this, bm.M(28.0f)), new jyc(user, this, bm.M(35.0f)), new jyc(user, this, bm.M(28.0f)), new jyc(user, this, bm.M(26.0f))};
+            ktcVar.a(this);
+            setLayerType(2, null);
+            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+        }
     }
 
-    @Override // dlb
-    public final long b(o58 o58Var) {
-        if ((o58Var.a[0] & 1) == 1) {
-            return -1L;
-        }
-        k7d k7dVar = this.n;
-        k7dVar.getClass();
-        byte b = o58Var.a[0];
-        wwc wwcVar = (wwc) k7dVar.a;
-        vu5[] vu5VarArr = (vu5[]) k7dVar.d;
-        int i = vu5VarArr[(b >> 1) & (ru7.d4 >>> (8 - zbf.a(vu5VarArr.length - 1)))].b ? wwcVar.f : wwcVar.e;
-        long j = this.p ? (this.o + i) / 4 : 0;
-        byte[] bArr = o58Var.a;
-        int length = bArr.length;
-        int i2 = o58Var.c + 4;
-        if (length < i2) {
-            byte[] copyOf = Arrays.copyOf(bArr, i2);
-            o58Var.L(copyOf.length, copyOf);
-        } else {
-            o58Var.M(i2);
-        }
-        byte[] bArr2 = o58Var.a;
-        int i3 = o58Var.c;
-        bArr2[i3 - 4] = (byte) (j & 255);
-        bArr2[i3 - 3] = (byte) ((j >>> 8) & 255);
-        bArr2[i3 - 2] = (byte) ((j >>> 16) & 255);
-        bArr2[i3 - 1] = (byte) ((j >>> 24) & 255);
-        this.p = true;
-        this.o = i;
-        return j;
-    }
-
-    @Override // dlb
-    public final boolean c(o58 o58Var, long j, bq4 bq4Var) {
-        k7d k7dVar;
-        if (this.n != null) {
-            ((sr4) bq4Var.b).getClass();
-            return false;
-        }
-        wwc wwcVar = this.q;
-        int i = 4;
-        if (wwcVar == null) {
-            zbf.c(1, o58Var, false);
-            o58Var.s();
-            int A = o58Var.A();
-            int s = o58Var.s();
-            int o = o58Var.o();
-            int i2 = o <= 0 ? -1 : o;
-            int o2 = o58Var.o();
-            int i3 = o2 <= 0 ? -1 : o2;
-            o58Var.o();
-            int A2 = o58Var.A();
-            int pow = (int) Math.pow(2.0d, A2 & 15);
-            int pow2 = (int) Math.pow(2.0d, (A2 & ru7.O3) >> 4);
-            o58Var.A();
-            this.q = new wwc(A, s, i2, i3, pow, pow2, Arrays.copyOf(o58Var.a, o58Var.c));
-        } else {
-            tf8 tf8Var = this.r;
-            if (tf8Var == null) {
-                this.r = zbf.b(o58Var, true, true);
-            } else {
-                int i4 = o58Var.c;
-                byte[] bArr = new byte[i4];
-                System.arraycopy(o58Var.a, 0, bArr, 0, i4);
-                short s2 = wwcVar.a;
-                int i5 = 5;
-                zbf.c(5, o58Var, false);
-                int A3 = o58Var.A() + 1;
-                jf1 jf1Var = new jf1(o58Var.a);
-                int i6 = 3;
-                jf1Var.n(o58Var.b << 3);
-                int i7 = 0;
-                while (true) {
-                    int i8 = 2;
-                    int i9 = 16;
-                    int i10 = i6;
-                    if (i7 >= A3) {
-                        int i11 = 6;
-                        int f = jf1Var.f(6) + 1;
-                        for (int i12 = 0; i12 < f; i12++) {
-                            if (jf1Var.f(16) != 0) {
-                                throw r58.a("placeholder of time domain transforms not zeroed out", null);
-                            }
-                        }
-                        int i13 = 1;
-                        int f2 = jf1Var.f(6) + 1;
-                        int i14 = 0;
-                        while (i14 < f2) {
-                            int f3 = jf1Var.f(i9);
-                            if (f3 == 0) {
-                                int i15 = 8;
-                                jf1Var.n(8);
-                                jf1Var.n(16);
-                                jf1Var.n(16);
-                                jf1Var.n(6);
-                                jf1Var.n(8);
-                                int f4 = jf1Var.f(4) + 1;
-                                int i16 = 0;
-                                while (i16 < f4) {
-                                    jf1Var.n(i15);
-                                    i16++;
-                                    i15 = 8;
-                                }
-                            } else {
-                                if (f3 != i13) {
-                                    throw r58.a("floor type greater than 1 not decodable: " + f3, null);
-                                }
-                                int f5 = jf1Var.f(i5);
-                                int[] iArr = new int[f5];
-                                int i17 = -1;
-                                for (int i18 = 0; i18 < f5; i18++) {
-                                    int f6 = jf1Var.f(i);
-                                    iArr[i18] = f6;
-                                    if (f6 > i17) {
-                                        i17 = f6;
-                                    }
-                                }
-                                int i19 = i17 + 1;
-                                int[] iArr2 = new int[i19];
-                                int i20 = 0;
-                                while (i20 < i19) {
-                                    iArr2[i20] = jf1Var.f(i10) + 1;
-                                    int f7 = jf1Var.f(i8);
-                                    if (f7 > 0) {
-                                        jf1Var.n(8);
-                                    }
-                                    int i21 = 0;
-                                    for (int i22 = 1; i21 < (i22 << f7); i22 = 1) {
-                                        jf1Var.n(8);
-                                        i21++;
-                                    }
-                                    i20++;
-                                    i10 = 3;
-                                    i8 = 2;
-                                }
-                                jf1Var.n(i8);
-                                int f8 = jf1Var.f(4);
-                                int i23 = 0;
-                                int i24 = 0;
-                                for (int i25 = 0; i25 < f5; i25++) {
-                                    i23 += iArr2[iArr[i25]];
-                                    while (i24 < i23) {
-                                        jf1Var.n(f8);
-                                        i24++;
-                                    }
-                                }
-                            }
-                            i14++;
-                            i10 = 3;
-                            i11 = 6;
-                            i8 = 2;
-                            i = 4;
-                            i9 = 16;
-                            i5 = 5;
-                            i13 = 1;
-                        }
-                        int f9 = jf1Var.f(i11) + 1;
-                        int i26 = 0;
-                        while (i26 < f9) {
-                            if (jf1Var.f(16) > 2) {
-                                throw r58.a("residueType greater than 2 is not decodable", null);
-                            }
-                            jf1Var.n(24);
-                            jf1Var.n(24);
-                            jf1Var.n(24);
-                            int f10 = jf1Var.f(i11) + 1;
-                            jf1Var.n(8);
-                            int[] iArr3 = new int[f10];
-                            for (int i27 = 0; i27 < f10; i27++) {
-                                iArr3[i27] = ((jf1Var.e() ? jf1Var.f(5) : 0) << 3) + jf1Var.f(3);
-                            }
-                            for (int i28 = 0; i28 < f10; i28++) {
-                                for (int i29 = 0; i29 < 8; i29++) {
-                                    if ((iArr3[i28] & (1 << i29)) != 0) {
-                                        jf1Var.n(8);
-                                    }
-                                }
-                            }
-                            i26++;
-                            i11 = 6;
-                        }
-                        int f11 = jf1Var.f(i11) + 1;
-                        for (int i30 = 0; i30 < f11; i30++) {
-                            int f12 = jf1Var.f(16);
-                            if (f12 != 0) {
-                                hod.c("VorbisUtil", "mapping type other than 0 not supported: " + f12);
-                            } else {
-                                int f13 = jf1Var.e() ? jf1Var.f(4) + 1 : 1;
-                                if (jf1Var.e()) {
-                                    int f14 = jf1Var.f(8) + 1;
-                                    for (int i31 = 0; i31 < f14; i31++) {
-                                        int i32 = s2 - 1;
-                                        jf1Var.n(zbf.a(i32));
-                                        jf1Var.n(zbf.a(i32));
-                                    }
-                                }
-                                if (jf1Var.f(2) != 0) {
-                                    throw r58.a("to reserved bits must be zero after mapping coupling steps", null);
-                                }
-                                if (f13 > 1) {
-                                    for (int i33 = 0; i33 < s2; i33++) {
-                                        jf1Var.n(4);
-                                    }
-                                }
-                                for (int i34 = 0; i34 < f13; i34++) {
-                                    jf1Var.n(8);
-                                    jf1Var.n(8);
-                                    jf1Var.n(8);
-                                }
-                            }
-                        }
-                        int f15 = jf1Var.f(6) + 1;
-                        vu5[] vu5VarArr = new vu5[f15];
-                        for (int i35 = 0; i35 < f15; i35++) {
-                            boolean e = jf1Var.e();
-                            jf1Var.f(16);
-                            jf1Var.f(16);
-                            jf1Var.f(8);
-                            vu5VarArr[i35] = new vu5((byte) 4, e);
-                        }
-                        if (!jf1Var.e()) {
-                            throw r58.a("framing bit after modes not set as expected", null);
-                        }
-                        k7dVar = new k7d(wwcVar, tf8Var, bArr, vu5VarArr);
-                    } else {
-                        if (jf1Var.f(24) != 5653314) {
-                            throw r58.a("expected code book to start with [0x56, 0x43, 0x42] at " + ((jf1Var.d << 3) + jf1Var.e), null);
-                        }
-                        int f16 = jf1Var.f(16);
-                        int f17 = jf1Var.f(24);
-                        if (jf1Var.e()) {
-                            jf1Var.n(5);
-                            for (int i36 = 0; i36 < f17; i36 += jf1Var.f(zbf.a(f17 - i36))) {
-                            }
-                        } else {
-                            boolean e2 = jf1Var.e();
-                            for (int i37 = 0; i37 < f17; i37++) {
-                                if (!e2) {
-                                    jf1Var.n(5);
-                                } else if (jf1Var.e()) {
-                                    jf1Var.n(5);
-                                }
-                            }
-                        }
-                        int f18 = jf1Var.f(4);
-                        if (f18 > 2) {
-                            throw r58.a("lookup type greater than 2 not decodable: " + f18, null);
-                        }
-                        if (f18 == 1 || f18 == 2) {
-                            jf1Var.n(32);
-                            jf1Var.n(32);
-                            int f19 = jf1Var.f(4) + 1;
-                            jf1Var.n(1);
-                            jf1Var.n((int) ((f18 == 1 ? f16 != 0 ? (long) Math.floor(Math.pow(f17, 1.0d / f16)) : 0L : f16 * f17) * f19));
-                        }
-                        i7++;
-                        i6 = i10;
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        if (this.L) {
+            for (jyc jycVar : this.a) {
+                om omVar = jycVar.a;
+                if (omVar != null) {
+                    omVar.a();
+                    ValueAnimator valueAnimator = jycVar.b;
+                    if (valueAnimator != null) {
+                        valueAnimator.start();
+                    }
+                }
+            }
+            for (jyc jycVar2 : this.b) {
+                om omVar2 = jycVar2.a;
+                if (omVar2 != null) {
+                    omVar2.a();
+                    ValueAnimator valueAnimator2 = jycVar2.b;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.start();
                     }
                 }
             }
         }
-        k7dVar = null;
-        this.n = k7dVar;
-        if (k7dVar == null) {
-            return true;
-        }
-        wwc wwcVar2 = (wwc) k7dVar.a;
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(wwcVar2.g);
-        arrayList.add((byte[]) k7dVar.c);
-        kl7 a = xwc.a(bu5.r((String[]) ((tf8) k7dVar.b).b));
-        rr4 rr4Var = new rr4();
-        rr4Var.r = tl7.n("audio/ogg");
-        rr4Var.s = tl7.n("audio/vorbis");
-        rr4Var.i = wwcVar2.d;
-        rr4Var.j = wwcVar2.c;
-        rr4Var.M = wwcVar2.a;
-        rr4Var.O = wwcVar2.b;
-        rr4Var.v = arrayList;
-        rr4Var.l = a;
-        bq4Var.b = new sr4(rr4Var);
-        return true;
     }
 
-    @Override // dlb
-    public final void d(boolean z) {
-        super.d(z);
-        if (z) {
-            this.n = null;
-            this.q = null;
-            this.r = null;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (this.L) {
+            for (jyc jycVar : this.a) {
+                om omVar = jycVar.a;
+                if (omVar != null) {
+                    ValueAnimator valueAnimator = jycVar.b;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        jycVar.b = null;
+                    }
+                    omVar.b();
+                }
+            }
+            for (jyc jycVar2 : this.b) {
+                om omVar2 = jycVar2.a;
+                if (omVar2 != null) {
+                    ValueAnimator valueAnimator2 = jycVar2.b;
+                    if (valueAnimator2 != null) {
+                        valueAnimator2.cancel();
+                        jycVar2.b = null;
+                    }
+                    omVar2.b();
+                }
+            }
+            ValueAnimator valueAnimator3 = this.c;
+            if (valueAnimator3 != null) {
+                valueAnimator3.cancel();
+            }
         }
-        this.o = 0;
-        this.p = false;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (!this.L || this.H) {
+            return;
+        }
+        int width = getWidth();
+        int height = getHeight();
+        Rect rect = this.K;
+        rect.set(0, 0, width, height);
+        float x = getX();
+        float y = getY();
+        ktc ktcVar = this.I;
+        ktcVar.d(x, y);
+        int measuredWidth = getMeasuredWidth() / 2;
+        jyc[] jycVarArr = this.a;
+        jycVarArr[0].b((measuredWidth - bm.M(120.0f)) - this.d, bm.M(120.0f) - this.r);
+        jycVarArr[1].b((measuredWidth - bm.M(180.0f)) - this.e, bm.M(150.0f) - this.s);
+        jycVarArr[2].b((measuredWidth - bm.M(150.0f)) - this.f, bm.M(185.0f) - this.w);
+        jycVarArr[3].b((measuredWidth - bm.M(176.0f)) - this.h, bm.M(240.0f) - this.x);
+        jycVarArr[4].b((measuredWidth - bm.M(130.0f)) - this.n, bm.M(265.0f) - this.y);
+        for (jyc jycVar : jycVarArr) {
+            jycVar.a(canvas);
+        }
+        jyc[] jycVarArr2 = this.b;
+        jycVarArr2[0].b(bm.M(50.0f) + measuredWidth + this.d, bm.M(120.0f) - this.r);
+        jycVarArr2[1].b(bm.M(110.0f) + measuredWidth + this.e, bm.M(150.0f) - this.s);
+        jycVarArr2[2].b(bm.M(80.0f) + measuredWidth + this.f, bm.M(185.0f) - this.w);
+        jycVarArr2[3].b(bm.M(106.0f) + measuredWidth + this.h, bm.M(240.0f) - this.x);
+        jycVarArr2[4].b(bm.M(60.0f) + measuredWidth + this.n, bm.M(265.0f) - this.y);
+        for (jyc jycVar2 : jycVarArr2) {
+            jycVar2.a(canvas);
+        }
+        int alpha = ktcVar.b().getAlpha();
+        Paint paint = this.J;
+        paint.setAlpha(ov7.d4);
+        canvas.saveLayer(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), paint, 31);
+        ktcVar.b().setAlpha(ov7.d4);
+        canvas.drawRect(rect, ktcVar.b());
+        ktcVar.b().setAlpha(alpha);
+        if (ktcVar.e) {
+            int alpha2 = ((Paint) ktcVar.d.a).getAlpha();
+            ((Paint) ktcVar.d.a).setAlpha(ov7.d4);
+            canvas.drawRect(rect, (Paint) ktcVar.d.a);
+            ((Paint) ktcVar.d.a).setAlpha(alpha2);
+        }
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.L) {
+            for (jyc jycVar : this.a) {
+                int measuredWidth = getMeasuredWidth();
+                getMeasuredHeight();
+                jycVar.o = measuredWidth;
+                jycVar.k.invalidate();
+            }
+            for (jyc jycVar2 : this.b) {
+                int measuredWidth2 = getMeasuredWidth();
+                getMeasuredHeight();
+                jycVar2.o = measuredWidth2;
+                jycVar2.k.invalidate();
+            }
+        }
+    }
+
+    public void setState(boolean z) {
+        this.H = z;
+        invalidate();
     }
 }

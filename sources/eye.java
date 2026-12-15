@@ -1,28 +1,19 @@
 // default package
 
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class eye {
-    public static volatile eye a;
-    public static volatile eye b;
-    public static final eye c;
+public final class eye implements cz7 {
+    public static final eye a = new eye();
 
     static {
-        eye eyeVar = new eye();
-        Map map = Collections.EMPTY_MAP;
-        c = eyeVar;
+        c4c.y(c4c.q(szd.class, new kyd(1)));
     }
 
-    public static void a() {
-        if (a == null) {
-            synchronized (eye.class) {
-                if (a == null) {
-                    a = c;
-                }
-            }
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

@@ -1,40 +1,37 @@
 // default package
 
-import android.content.Context;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.FragmentContextView;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ja1 extends FragmentContextView {
-    public final /* synthetic */ byte X0 = 0;
-    public final /* synthetic */ e Y0;
+public final /* synthetic */ class ja1 implements omc, pmc, sz7 {
+    public final /* synthetic */ wa1 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja1(z7c z7cVar, Context context, z7c z7cVar2) {
-        super(context, z7cVar2, null, false, null);
-        this.Y0 = z7cVar;
+    public /* synthetic */ ja1(wa1 wa1Var) {
+        this.a = wa1Var;
     }
 
-    @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.X0;
-        e eVar = this.Y0;
-        switch (b) {
-            case 0:
-                ta1 ta1Var = (ta1) eVar;
-                ta1Var.I.j(ta1Var.J, i == 0, true);
-                break;
-            default:
-                z7c z7cVar = (z7c) eVar;
-                z7cVar.V0.j(z7cVar.G0, i == 0, true);
-                break;
+    @Override // pmc
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        boolean z;
+        Object obj = zhcVar.H;
+        if (obj instanceof ta1) {
+            this.a.b0(((ta1) obj).c, (sa1) view);
+            z = true;
+        } else {
+            z = false;
         }
+        return Boolean.valueOf(z);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ja1(ta1 ta1Var, Context context, ta1 ta1Var2, ha1 ha1Var, ewb ewbVar) {
-        super(context, ta1Var2, ha1Var, false, ewbVar);
-        this.Y0 = ta1Var;
+    @Override // omc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.k0((zhc) obj, (View) obj2);
+    }
+
+    @Override // sz7
+    public final edd r1(View view, edd eddVar) {
+        return this.a.onInsetsInternal(view, eddVar);
     }
 }

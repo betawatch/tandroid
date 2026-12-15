@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final class lz1 extends View {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uvc b;
+    public final /* synthetic */ nxc b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lz1(Context context, uvc uvcVar, byte b) {
+    public /* synthetic */ lz1(Context context, nxc nxcVar, byte b) {
         super(context);
         this.a = b;
-        this.b = uvcVar;
+        this.b = nxcVar;
     }
 
     @Override // android.view.View

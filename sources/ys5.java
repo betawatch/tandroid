@@ -1,62 +1,55 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ys5 {
-    public String a;
-    public final boolean b;
-    public Bitmap c;
-    public Drawable d;
-    public int e;
+public final /* synthetic */ class ys5 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-    public ys5(Bitmap bitmap, String str, int i) {
-        this.c = bitmap;
-        this.a = str;
-        this.e = i;
-        if (str != null) {
-            us5.z().D(this.a);
-        }
+    public /* synthetic */ ys5(int i, String str, boolean z) {
+        this.c = i;
+        this.b = str;
+        this.d = z;
     }
 
-    public final void a() {
-        Bitmap bitmap;
-        if (this.a == null) {
-            if (this.b && (bitmap = this.c) != null) {
-                bitmap.recycle();
-            }
-            this.c = null;
-            this.d = null;
-            return;
-        }
-        boolean l = us5.z().l(this.a);
-        if (!us5.z().F(this.a, false) && l) {
-            Bitmap bitmap2 = this.c;
-            if (bitmap2 != null) {
-                bitmap2.recycle();
-            } else {
-                Drawable drawable = this.d;
-                if (drawable != null) {
-                    if (drawable instanceof z99) {
-                        ((z99) drawable).y(false);
-                    } else if (drawable instanceof en) {
-                        ((en) drawable).u();
-                    } else if (drawable instanceof BitmapDrawable) {
-                        ((BitmapDrawable) drawable).getBitmap().recycle();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        boolean z = this.d;
+        int i = this.c;
+        String str = this.b;
+        switch (b) {
+            case 0:
+                ov7.f(i).k(ov7.X1, str, Boolean.valueOf(z));
+                break;
+            default:
+                bbd bbdVar = (bbd) ebd.a.get(str);
+                if (bbdVar != null && bbdVar.v != null) {
+                    if (!ebd.g.contains(bbdVar)) {
+                        bbdVar.M = i;
+                        bbdVar.N = z;
+                        ArrayList arrayList = ebd.f;
+                        arrayList.remove(bbdVar);
+                        arrayList.add(bbdVar);
+                        ebd.o();
+                        break;
+                    } else {
+                        bbdVar.M = i;
+                        bbdVar.v.m(i);
+                        break;
                     }
                 }
-            }
+                break;
         }
-        this.a = null;
-        this.c = null;
-        this.d = null;
     }
 
-    public ys5(Bitmap bitmap) {
-        this.c = bitmap;
-        this.b = true;
+    public /* synthetic */ ys5(String str, int i, boolean z) {
+        this.b = str;
+        this.c = i;
+        this.d = z;
     }
 }

@@ -1,55 +1,31 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.WeakHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yz5 extends GestureDetector.SimpleOnGestureListener {
-    public boolean a = true;
-    public final /* synthetic */ a06 b;
+public final class yz5 extends c4 {
+    public static final Parcelable.Creator<yz5> CREATOR = new iff((byte) 16);
+    public ArrayList a;
+    public String b;
+    public String c;
+    public ArrayList d;
+    public boolean e;
+    public String f;
 
-    public yz5(a06 a06Var) {
-        this.b = a06Var;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        zf9 U;
-        if (this.a) {
-            a06 a06Var = this.b;
-            View m = a06Var.m(motionEvent);
-            xz5 xz5Var = a06Var.y;
-            if (m == null || (U = a06Var.I.U(m)) == null) {
-                return;
-            }
-            RecyclerView recyclerView = a06Var.I;
-            int f = xz5Var.f(recyclerView, U);
-            WeakHashMap weakHashMap = qpc.a;
-            if ((xz5Var.b(f, recyclerView.getLayoutDirection()) & 16711680) != 0) {
-                int pointerId = motionEvent.getPointerId(0);
-                int i = a06Var.x;
-                if (pointerId == i) {
-                    int findPointerIndex = motionEvent.findPointerIndex(i);
-                    float x = motionEvent.getX(findPointerIndex);
-                    float y = motionEvent.getY(findPointerIndex);
-                    a06Var.d = x;
-                    a06Var.e = y;
-                    a06Var.r = 0.0f;
-                    a06Var.n = 0.0f;
-                    if (xz5Var.l()) {
-                        a06Var.q(U, 2);
-                    }
-                }
-            }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.h(parcel, 2, this.a);
+        c9f.l(parcel, 4, this.b);
+        c9f.l(parcel, 5, this.c);
+        c9f.h(parcel, 6, this.d);
+        boolean z = this.e;
+        c9f.q(parcel, 7, 4);
+        parcel.writeInt(z ? 1 : 0);
+        c9f.l(parcel, 8, this.f);
+        c9f.s(parcel, r);
     }
 }

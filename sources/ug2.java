@@ -1,32 +1,24 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ug2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Bitmap c;
+public final class ug2 {
+    public final c24 a;
+    public Drawable b;
+    public int c;
+    public boolean d;
 
-    public /* synthetic */ ug2(long j, Bitmap bitmap, byte b) {
-        this.a = b;
-        this.b = j;
-        this.c = bitmap;
+    public ug2(c24 c24Var) {
+        this.a = c24Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Bitmap bitmap = this.c;
-        long j = this.b;
-        switch (b) {
-            case 0:
-                ccf.d(ccf.c(j), bitmap);
-                break;
-            default:
-                ccf.d("thumb_" + j, bitmap);
-                break;
+    public final String a() {
+        c24 c24Var = this.a;
+        if (c24Var == null || c24Var.a) {
+            return null;
         }
+        return c24Var.e;
     }
 }

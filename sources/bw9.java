@@ -1,40 +1,26 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.messenger.camera.CameraView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class bw9 extends CameraView {
-    private final Path a;
-    public final /* synthetic */ cw9 b;
+public final /* synthetic */ class bw9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ o89 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bw9(cw9 cw9Var, Context context) {
-        super(context, true, false);
-        this.b = cw9Var;
-        this.a = new Path();
+    public /* synthetic */ bw9(o89 o89Var, byte b) {
+        this.a = b;
+        this.b = o89Var;
     }
 
-    @Override // org.telegram.messenger.camera.CameraView, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        this.a.rewind();
-        this.a.addCircle(getWidth() / 2.0f, getHeight() / 2.0f, Math.min(getWidth() / 2.0f, getHeight() / 2.0f), Path.Direction.CW);
-        canvas.clipPath(this.a);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final void receivedAmplitude(double d) {
-        ((hd1) this.b).G.setAmplitude(d);
-    }
-
-    @Override // org.telegram.messenger.camera.CameraView
-    public final boolean square() {
-        return true;
+    public final void a(Exception exc) {
+        byte b = this.a;
+        o89 o89Var = this.b;
+        switch (b) {
+            case 0:
+                ((cy9) o89Var.b).i.post(new sx9(o89Var, exc, (byte) 0));
+                break;
+            default:
+                ((cy9) o89Var.b).i.post(new sx9(o89Var, exc, (byte) 1));
+                break;
+        }
     }
 }

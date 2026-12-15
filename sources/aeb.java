@@ -1,132 +1,36 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class aeb extends feb {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class aeb extends qna {
+    public final /* synthetic */ meb Q2;
 
-    public aeb(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public aeb(meb mebVar, Context context, String str, String str2, rxb rxbVar) {
+        super(context, null, str, false, str2, false, rxbVar);
+        this.Q2 = mebVar;
     }
 
-    @Override // feb
-    public final ca7 f(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (ca7) arrayList.get(i);
-        }
-        return null;
-    }
-
-    @Override // feb
-    public final int g() {
-        return this.J;
-    }
-
-    @Override // feb
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override // feb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // feb
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override // feb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // feb
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject c2 = li7.s1(i2).c2(str2);
-            if (c2 == null) {
-                li7.s1(i2).a2().a(str2, null, new t42(this, z, i, list));
-                return true;
+    @Override // qna, vy0
+    public final void E() {
+        super.E();
+        e eVar = this.Q2.B1;
+        if (eVar instanceof gw1) {
+            bm.Y2(eVar.getParentActivity(), eVar.getClassGuid());
+            if (((gw1) eVar).a0.getVisibility() == 0) {
+                eVar.getFragmentView().requestLayout();
             }
-            tLObject = c2;
         }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = li7.k1(tLObject);
+    }
+
+    @Override // qna
+    public final void G0(ro6 ro6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+        if (z) {
+            bm.g3(new i09(this, ro6Var, i, (byte) 21), 100L);
         }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new lu9(this, (byte) 11));
-        return true;
-    }
-
-    @Override // feb
-    public final boolean r(int i) {
-        return false;
-    }
-
-    public aeb(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
-    }
-
-    @Override // feb
-    public final void j() {
-    }
-
-    @Override // feb
-    public final void s() {
-    }
-
-    @Override // feb
-    public final void x() {
     }
 }

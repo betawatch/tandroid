@@ -1,102 +1,23 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.graphics.Paint;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ndb extends FrameLayout implements bwb {
-    public avb E;
-    public float F;
-    public float G;
-    public ValueAnimator H;
-    public ValueAnimator I;
-    public hl4 J;
-    public float K;
-    public boolean L;
-    public pf1 M;
-    public Paint a;
-    public Paint b;
-    public Paint c;
-    public Paint d;
-    public boolean e;
-    public ly8 f;
-    public TextView h;
-    public TextView n;
-    public TextView r;
-    public TextView s;
-    public TextView w;
-    public View x;
-    public int y;
+public final class ndb extends CharacterStyle implements UpdateAppearance {
+    public final int a;
+    public final rxb b;
 
-    @Override // android.view.View
-    public final void invalidate() {
-        TextView textView = this.s;
-        TextView textView2 = this.r;
-        TextView textView3 = this.n;
-        TextView textView4 = this.h;
-        super.invalidate();
-        this.f.invalidate();
-        int i = this.y;
-        int i2 = jwb.Kj;
-        if (i != jwb.x0(null, i2, false)) {
-            this.y = jwb.x0(null, i2, false);
-            textView4.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView4.setCompoundDrawablePadding(am.M(6.0f));
-            textView3.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), this.y), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView3.setCompoundDrawablePadding(am.M(6.0f));
-            textView2.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), vo2.o(this.y, 64)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView2.setCompoundDrawablePadding(am.M(6.0f));
-            textView.setCompoundDrawablesWithIntrinsicBounds(jwb.K(am.M(10.0f), vo2.o(this.y, ru7.K1)), (Drawable) null, (Drawable) null, (Drawable) null);
-            textView.setCompoundDrawablePadding(am.M(6.0f));
-        }
-        hxb.X(this.E.getTextView(), jwb.G6, null);
-        hxb.h(jwb.d7, null, this.x);
+    public ndb(int i, rxb rxbVar) {
+        this.a = i;
+        this.b = rxbVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        hl4 hl4Var = this.J;
-        if (hl4Var != null) {
-            hl4Var.a = true;
-            AnimatorSet animatorSet = (AnimatorSet) hl4Var.d;
-            if (animatorSet.isRunning()) {
-                return;
-            }
-            animatorSet.start();
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        hl4 hl4Var = this.J;
-        if (hl4Var != null) {
-            hl4Var.a = false;
-            ((AnimatorSet) hl4Var.d).cancel();
-        }
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            if (this.f == null || this.h == null || this.y == jwb.x0(null, jwb.Kj, false)) {
-                return;
-            }
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setColor(vxb.u0(this.a, this.b));
+        textPaint.setUnderlineText(true);
     }
 }

@@ -1,68 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Point;
-import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class kj extends LinearLayout {
-    public final /* synthetic */ byte a;
-    public boolean b;
-    public final /* synthetic */ ox7 c;
+public final class kj extends ly7 {
+    public final /* synthetic */ int[] z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kj(Context context, ox7 ox7Var, byte b) {
-        super(context);
-        this.a = b;
-        this.c = ox7Var;
-        this.b = false;
+    public kj(Context context, rxb rxbVar, int[] iArr) {
+        super(context, rxbVar);
+        this.z0 = iArr;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3;
-        byte b = this.a;
-        ox7 ox7Var = this.c;
-        switch (b) {
-            case 0:
-                jj jjVar = (jj) ox7Var;
-                this.b = true;
-                Point point = am.q;
-                i3 = point.x > point.y ? 3 : 5;
-                jjVar.setItemCount(i3);
-                jjVar.getLayoutParams().height = am.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-            default:
-                pj pjVar = (pj) ox7Var;
-                this.b = true;
-                Point point2 = am.q;
-                i3 = point2.x > point2.y ? 3 : 5;
-                pjVar.setItemCount(i3);
-                pjVar.getLayoutParams().height = am.M(42.0f) * i3;
-                this.b = false;
-                super.onMeasure(i, i2);
-                break;
-        }
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        switch (this.a) {
-            case 0:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-            default:
-                if (!this.b) {
-                    super.requestLayout();
-                    break;
-                }
-                break;
-        }
+    @Override // ly7
+    public final CharSequence d(int i) {
+        int i2 = this.z0[i];
+        return i2 == 0 ? fi6.M0(2131753835, null) : i2 < 10080 ? fi6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? fi6.G(i2 / 1440, "Weeks", new Object[0]) : i2 < 525600 ? fi6.G(i2 / 10080, "Months", new Object[0]) : fi6.G(((i2 * 5) / 31) * 1440, "Years", new Object[0]);
     }
 }

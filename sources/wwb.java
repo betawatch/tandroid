@@ -1,40 +1,22 @@
 // default package
 
-import android.content.Context;
-import java.util.HashSet;
-import org.telegram.ui.f0;
+import org.telegram.messenger.voip.OrientationHelper;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class wwb extends l01 implements bwb {
-    public int e;
-    public final /* synthetic */ f0 f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class wwb extends OrientationHelper {
+    public final /* synthetic */ ywb a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wwb(f0 f0Var, Context context) {
-        super(context);
-        this.f = f0Var;
+    public wwb(ywb ywbVar) {
+        this.a = ywbVar;
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.Kj));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        k01 k01Var = this.d;
-        if (k01Var != null) {
-            try {
-                int x0 = jwb.x0(null, jwb.Kj, false);
-                if (x0 != this.e) {
-                    this.e = x0;
-                    k01Var.setOuterColor(x0);
-                    k01Var.invalidate();
-                }
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
+    @Override // org.telegram.messenger.voip.OrientationHelper
+    public final void onOrientationUpdate(int i) {
+        ywb ywbVar = this.a;
+        if (ywbVar.x) {
+            return;
         }
+        ywbVar.f();
     }
 }

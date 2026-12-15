@@ -1,33 +1,94 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
+import android.graphics.Bitmap;
+import android.graphics.PointF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ch8 extends FrameLayout {
-    public vg8 a;
-    public FrameLayout b;
-    public a c;
-    public ye9 d;
-    public int e;
-    public final /* synthetic */ dh8 f;
+public final class ch8 {
+    public final float a;
+    public final float b;
+    public final PointF c;
+    public final PointF d;
+    public final float e;
+    public final PointF f;
+    public final PointF g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ch8(dh8 dh8Var, Context context) {
-        super(context);
-        this.f = dh8Var;
+    public ch8(db4 db4Var, Bitmap bitmap, ewa ewaVar, boolean z) {
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (m56 m56Var : db4Var.b) {
+            PointF pointF5 = m56Var.a;
+            int i = m56Var.b;
+            if (i == 4) {
+                pointF = b(pointF5, bitmap, ewaVar, z);
+            } else if (i == 5) {
+                pointF3 = b(pointF5, bitmap, ewaVar, z);
+            } else if (i == 10) {
+                pointF2 = b(pointF5, bitmap, ewaVar, z);
+            } else if (i == 11) {
+                pointF4 = b(pointF5, bitmap, ewaVar, z);
+            }
+        }
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            PointF pointF7 = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.d = pointF7;
+            float hypot = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.e = hypot;
+            this.b = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            this.a = 2.35f * hypot;
+            float f = hypot * 0.8f;
+            double radians = (float) Math.toRadians(r0 - 90.0f);
+            this.c = new PointF((((float) Math.cos(radians)) * f) + pointF7.x, (f * ((float) Math.sin(radians))) + pointF7.y);
+        }
+        if (pointF3 == null || pointF4 == null) {
+            return;
+        }
+        if (pointF3.x < pointF4.x) {
+            PointF pointF8 = pointF4;
+            pointF4 = pointF3;
+            pointF3 = pointF8;
+        }
+        PointF pointF9 = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+        this.f = pointF9;
+        float f2 = this.e * 0.7f;
+        double radians2 = (float) Math.toRadians(this.b + 90.0f);
+        this.g = new PointF((((float) Math.cos(radians2)) * f2) + pointF9.x, (f2 * ((float) Math.sin(radians2))) + pointF9.y);
     }
 
-    @Override // android.view.View
-    public final void setTranslationX(float f) {
-        ch8 ch8Var;
-        super.setTranslationX(f);
-        dh8 dh8Var = this.f;
-        ch8[] ch8VarArr = dh8Var.n;
-        if (dh8Var.s && (ch8Var = ch8VarArr[0]) == this) {
-            dh8Var.h.j(Math.abs(ch8Var.getTranslationX()) / ch8VarArr[0].getMeasuredWidth(), ch8VarArr[1].e);
+    public static PointF b(PointF pointF, Bitmap bitmap, ewa ewaVar, boolean z) {
+        float width;
+        int height;
+        if (z) {
+            width = bitmap.getHeight();
+            height = bitmap.getWidth();
+        } else {
+            width = bitmap.getWidth();
+            height = bitmap.getHeight();
         }
+        return new PointF((ewaVar.a * pointF.x) / width, (ewaVar.b * pointF.y) / height);
+    }
+
+    public final PointF a(int i) {
+        if (i == 0) {
+            return this.c;
+        }
+        if (i == 1) {
+            return this.d;
+        }
+        if (i == 2) {
+            return this.f;
+        }
+        if (i != 3) {
+            return null;
+        }
+        return this.g;
     }
 }

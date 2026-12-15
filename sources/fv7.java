@@ -1,23 +1,32 @@
 // default package
 
-import android.app.Notification;
-import android.os.Build;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class fv7 extends nv7 {
-    public int[] e;
-    public MediaSessionCompat$Token f;
+public final /* synthetic */ class fv7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ov7 b;
 
-    @Override // nv7
-    public final void b(z41 z41Var) {
-        int i = Build.VERSION.SDK_INT;
-        Notification.Builder builder = (Notification.Builder) z41Var.c;
-        if (i >= 34) {
-            uu7.d(builder, uu7.b(vu7.a(uu7.a(), null, 0, null, Boolean.FALSE), this.e, this.f));
-        } else {
-            uu7.d(builder, uu7.b(uu7.a(), this.e, this.f));
+    public /* synthetic */ fv7(ov7 ov7Var, byte b) {
+        this.a = b;
+        this.b = ov7Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ov7 ov7Var = this.b;
+        switch (b) {
+            case 0:
+            case 2:
+                ov7Var.c();
+                break;
+            case 1:
+                ov7Var.getClass();
+                ov7Var.i = new fv7(ov7Var, (byte) 2);
+                break;
+            default:
+                ov7Var.o();
+                break;
         }
     }
 }

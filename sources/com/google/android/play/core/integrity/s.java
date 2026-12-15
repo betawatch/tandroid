@@ -2,35 +2,35 @@ package com.google.android.play.core.integrity;
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 final class s {
-    private final jdd a;
-    private final jdd b;
-    private final jdd c;
-    private final jdd d;
-    private final jdd e;
+    private final bfd a;
+    private final bfd b;
+    private final bfd c;
+    private final bfd d;
+    private final bfd e;
 
     public s(Context context, r rVar) {
         ad adVar;
         m mVar;
         m mVar2;
         if (context == null) {
-            t8d.i("instance cannot be null");
+            oad.f("instance cannot be null");
             throw null;
         }
-        ok0 ok0Var = new ok0(context, 0);
-        this.a = ok0Var;
+        gl0 gl0Var = new gl0(context, (byte) 2);
+        this.a = gl0Var;
         adVar = ac.a;
-        fdd b = fdd.b(adVar);
+        xed b = xed.b(adVar);
         this.b = b;
         mVar = l.a;
-        au auVar = new au(ok0Var, mVar);
+        au auVar = new au(gl0Var, mVar);
         this.c = auVar;
         mVar2 = l.a;
-        fdd b2 = fdd.b(new al(ok0Var, b, auVar, mVar2));
+        xed b2 = xed.b(new al(gl0Var, b, auVar, mVar2));
         this.d = b2;
-        this.e = fdd.b(new ab(b2));
+        this.e = xed.b(new ab(b2));
     }
 
     public final IntegrityManager a() {

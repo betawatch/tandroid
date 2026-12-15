@@ -1,78 +1,38 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.VideoEncodingService;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class roc extends View {
-    public final Paint a;
-    public final ho b;
-    public boolean c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class roc implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ VideoEncodingService b;
 
-    public roc(Activity activity) {
-        super(activity);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.c = true;
-        paint.setColor(TLObject.FLAG_31);
-        ho hoVar = new ho(false, true, true);
-        this.b = hoVar;
-        hoVar.n(0.2f, 200L, r63.h);
-        hoVar.w(am.M(13.0f));
-        hoVar.u(-1);
-        hoVar.x(am.o());
-        hoVar.setCallback(this);
-        hoVar.b = 1;
-        StringBuilder sb = new StringBuilder(8);
-        sb.append("00:00:00");
-        if (TextUtils.equals(sb, hoVar.i)) {
-            return;
+    public /* synthetic */ roc(VideoEncodingService videoEncodingService, byte b) {
+        this.a = b;
+        this.b = videoEncodingService;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        VideoEncodingService videoEncodingService = this.b;
+        switch (b) {
+            case 0:
+                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
+                videoEncodingService.b();
+                break;
+            default:
+                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
+                vu6 vu6Var = MediaController.y().b0;
+                if (vu6Var == null) {
+                    videoEncodingService.stopSelf();
+                    break;
+                } else {
+                    videoEncodingService.a(vu6Var);
+                    break;
+                }
         }
-        hoVar.a();
-        hoVar.t(sb, false, true);
-    }
-
-    public final void a(boolean z) {
-        if (this.c || !z) {
-            this.c = false;
-            animate().cancel();
-            if (z) {
-                zr8.t(animate().translationY(am.M(6.0f)).alpha(0.0f).scaleX(0.8f).scaleY(0.8f), r63.h, 220L);
-                return;
-            }
-            setTranslationY(am.M(6.0f));
-            setScaleX(0.8f);
-            setScaleY(0.8f);
-            setAlpha(0.0f);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        ho hoVar = this.b;
-        float c = hoVar.c();
-        RectF rectF = am.P;
-        rectF.set(((getWidth() - c) / 2.0f) - am.M(6.0f), am.M(2.0f), ((getWidth() + c) / 2.0f) + am.M(6.0f), am.M(23.0f));
-        canvas.drawRoundRect(rectF, am.M(5.0f), am.M(5.0f), this.a);
-        hoVar.setBounds((int) rectF.left, ((int) rectF.top) - am.M(1.0f), (int) rectF.right, (int) rectF.bottom);
-        hoVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(25.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || super.verifyDrawable(drawable);
     }
 }

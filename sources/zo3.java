@@ -1,200 +1,115 @@
 // default package
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import java.util.Iterator;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class zo3 {
-    public final bp3 a;
-    public final uo3 b;
-    public final String c;
-    public final vf d;
-    public final StringBuilder e;
-    public final ArrayList f;
-    public volatile int[] g;
-    public yo3 h;
-    public int i;
-    public final int j;
-    public final int k;
-    public String l;
-    public int m;
-    public boolean n;
-    public volatile boolean o;
-    public volatile boolean p;
-    public volatile int q;
-    public volatile String r;
-    public dq3 s;
+public final /* synthetic */ class zo3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ hp3 c;
 
-    public zo3(bp3 bp3Var, wo3 wo3Var, yo3 yo3Var, vf vfVar) {
-        StringBuilder sb = new StringBuilder();
-        this.e = sb;
-        this.f = new ArrayList();
-        this.l = "";
-        this.q = -1;
-        this.a = bp3Var;
-        this.b = (uo3) wo3Var.b;
-        this.c = (String) wo3Var.c;
-        this.d = vfVar;
-        if (yo3Var != null && !TextUtils.isEmpty(yo3Var.a)) {
-            sb.append(yo3Var.a);
-            int[] iArr = yo3Var.b;
-            int length = iArr.length;
-            int i = 0;
-            while (i < length) {
-                i = ah4.g(iArr[i], i, 1, this.f);
-            }
-            this.g = yo3Var.b;
-            this.h = yo3Var;
-            this.q = yo3Var.c;
-        }
-        this.j = this.e.length();
-        this.k = this.f.size();
+    public /* synthetic */ zo3(boolean z, hp3 hp3Var, byte b) {
+        this.a = b;
+        this.b = z;
+        this.c = hp3Var;
     }
 
-    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x010f  */
-    /* JADX WARN: Removed duplicated region for block: B:49:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void a(String str) {
-        boolean z;
-        if (str == null || str.length() <= 2) {
-            return;
-        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        CountDownLatch e;
+        int i2 = 0;
+        boolean z = false;
         boolean z2 = false;
-        try {
-            JSONArray jSONArray = new JSONArray(str);
-            z = false;
-            for (int i = 0; i < jSONArray.length(); i++) {
-                try {
-                    JSONObject jSONObject = jSONArray.getJSONObject(i);
-                    String optString = jSONObject.optString(TeXSymbolParser.TYPE_ATTR);
-                    switch (optString.hashCode()) {
-                        case -1613589672:
-                            if (!optString.equals("language")) {
-                                break;
-                            } else {
-                                String optString2 = jSONObject.optString("lang");
-                                lf4.b("Dictation: tinyasr: language → " + optString2);
-                                if (TextUtils.isEmpty(optString2)) {
-                                    break;
-                                } else {
-                                    this.r = DictationAsr.o(optString2);
-                                    continue;
-                                }
-                            }
-                        case -1354815177:
-                            if (optString.equals("commit")) {
-                                DictationAsr.n(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
-                                break;
-                            } else {
-                                break;
-                            }
-                        case -792934015:
-                            if (optString.equals("partial")) {
-                                StringBuilder sb = new StringBuilder();
-                                this.n = DictationAsr.y(jSONObject.optJSONArray("open"), jSONObject.optJSONArray("tail"));
-                                DictationAsr.n(sb, jSONObject.optJSONArray("open"), null, 0);
-                                this.m = sb.length();
-                                DictationAsr.n(sb, jSONObject.optJSONArray("tail"), null, 0);
-                                this.l = sb.toString();
-                                break;
-                            } else {
-                                break;
-                            }
-                        case 1094496948:
-                            if (optString.equals("replace")) {
-                                this.e.setLength(this.j);
-                                while (this.f.size() > this.k) {
-                                    ArrayList arrayList = this.f;
-                                    arrayList.remove(arrayList.size() - 1);
-                                }
-                                DictationAsr.n(this.e, jSONObject.optJSONArray("words"), this.f, this.i);
-                                break;
-                            } else {
-                                break;
-                            }
+        switch (this.a) {
+            case 0:
+                boolean z3 = this.b;
+                hp3 hp3Var = this.c;
+                hp3[] hp3VarArr = DictationAsr.a;
+                if (z3 == (hp3Var.f != 0)) {
+                    ArrayList arrayList = new ArrayList(hp3Var.o);
+                    hp3Var.o.clear();
+                    int size = arrayList.size();
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        ((ip3) obj).a(z3);
                     }
-                    z = true;
-                } catch (Exception e) {
-                    e = e;
-                    z2 = z;
-                    lf4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
-                    z = z2;
-                    if (z) {
-                    }
-                }
-            }
-        } catch (Exception e2) {
-            e = e2;
-        }
-        if (z) {
-            return;
-        }
-        b(null);
-    }
-
-    public final void b(final Runnable runnable) {
-        final String sb = this.e.toString();
-        final String str = this.l;
-        final boolean z = this.n;
-        final int i = this.m;
-        final int max = Math.max(0, this.q);
-        final String q = DictationAsr.q(sb, str, z);
-        int size = this.f.size();
-        final int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) this.f.get(i2)).intValue();
-        }
-        am.f3(new Runnable() { // from class: xo3
-            @Override // java.lang.Runnable
-            public final void run() {
-                zo3 zo3Var = zo3.this;
-                int[] iArr2 = iArr;
-                int i3 = max;
-                String str2 = q;
-                String str3 = sb;
-                String str4 = str;
-                boolean z2 = z;
-                int i4 = i;
-                Runnable runnable2 = runnable;
-                if (zo3Var.p) {
                     return;
                 }
-                zo3Var.g = iArr2;
-                if (i3 > 0 && !str2.isEmpty()) {
-                    zo3Var.h = new yo3(i3, str2, iArr2);
+                return;
+            default:
+                final boolean z4 = this.b;
+                hp3 hp3Var2 = this.c;
+                DictationAsr.t().mkdirs();
+                if (lq3.d() && (e = lq3.e()) != null) {
+                    try {
+                        e.await(20000L, TimeUnit.MILLISECONDS);
+                    } catch (InterruptedException unused) {
+                    }
                 }
-                vf vfVar = zo3Var.d;
-                lq3 lq3Var = (lq3) vfVar.c;
-                int i5 = vfVar.b;
-                wo3 wo3Var = (wo3) vfVar.d;
-                if (!lq3Var.i && i5 == lq3Var.s) {
-                    String q2 = DictationAsr.q(str3, str4, z2);
-                    lq3Var.r = q2;
-                    if (!q2.trim().isEmpty()) {
-                        zo3 zo3Var2 = lq3Var.o;
-                        String str5 = zo3Var2 != null ? zo3Var2.r : null;
-                        if (str5 == null) {
-                            str5 = wo3Var.t();
+                final ArrayList a = lq3.a();
+                Future submit = DictationAsr.g.submit(new Callable() { // from class: fp3
+                    @Override // java.util.concurrent.Callable
+                    public final Object call() {
+                        ArrayList arrayList2 = a;
+                        boolean z5 = z4;
+                        hp3[] hp3VarArr2 = DictationAsr.a;
+                        return Integer.valueOf(DictationAsr.w("silero_vad.onnx", lq3.f(arrayList2, "silero-vad"), null, z5));
+                    }
+                });
+                int w = DictationAsr.w(hp3Var2.b(), lq3.f(a, hp3Var2.c), hp3Var2, z4);
+                try {
+                    i = ((Integer) submit.get()).intValue();
+                } catch (Exception unused2) {
+                    i = -1;
+                }
+                int[] iArr = {i, w};
+                int i3 = 0;
+                boolean z5 = false;
+                boolean z6 = true;
+                while (i3 < 2) {
+                    int i4 = iArr[i3];
+                    boolean z7 = z6;
+                    if (i4 < 0) {
+                        z7 = false;
+                    }
+                    if (i4 > 0) {
+                        z5 = true;
+                    }
+                    i3++;
+                    z6 = z7;
+                    z5 = z5;
+                }
+                hp3Var2.m = false;
+                if (z6) {
+                    ij7.e1().edit().putLong("tinyasr_checked_" + hp3Var2.a, System.currentTimeMillis()).apply();
+                }
+                boolean B = DictationAsr.B(hp3Var2);
+                synchronized (hp3Var2.p) {
+                    if (B) {
+                        Iterator it = hp3Var2.p.iterator();
+                        while (it.hasNext()) {
+                            DictationAsr.S((String) it.next());
                         }
-                        lq3Var.m(str5);
                     }
-                    int length = i4 <= 0 ? str3.length() : DictationAsr.q(str3, str4.substring(0, i4), z2).length();
-                    if (!lq3Var.h) {
-                        lq3Var.d.j(length, lq3Var.r);
-                    }
+                    hp3Var2.p.clear();
                 }
-                if (runnable2 != null) {
-                    runnable2.run();
+                if (!B) {
+                    bm.f3(new zo3(z2 ? 1 : 0, hp3Var2, z ? 1 : 0));
+                } else if (z5 || hp3Var2.f == 0) {
+                    hp3Var2.l = true;
+                    DictationAsr.e.execute(new dp3(hp3Var2, (byte) 1));
                 }
-            }
-        });
+                DictationAsr.p();
+                return;
+        }
     }
 }

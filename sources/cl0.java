@@ -3,7 +3,7 @@
 import android.util.SparseArray;
 import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class cl0 implements d01 {
     public final /* synthetic */ byte a = 2;
@@ -11,20 +11,20 @@ public final class cl0 implements d01 {
     public int c;
     public final Object d;
 
-    public cl0(in7 in7Var, sr4 sr4Var) {
-        o58 o58Var = in7Var.e;
-        this.d = o58Var;
-        o58Var.N(12);
-        int E = o58Var.E();
-        if ("audio/raw".equals(sr4Var.t)) {
-            int u = nkc.u(sr4Var.Q) * sr4Var.N;
+    public cl0(fo7 fo7Var, fs4 fs4Var) {
+        p68 p68Var = fo7Var.e;
+        this.d = p68Var;
+        p68Var.N(12);
+        int E = p68Var.E();
+        if ("audio/raw".equals(fs4Var.t)) {
+            int u = gmc.u(fs4Var.Q) * fs4Var.N;
             if (E % u != 0) {
-                hod.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                zpd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = o58Var.E();
+        this.c = p68Var.E();
     }
 
     @Override // d01
@@ -40,7 +40,7 @@ public final class cl0 implements d01 {
     @Override // d01
     public final int c() {
         int i = this.b;
-        return i == -1 ? ((o58) this.d).E() : i;
+        return i == -1 ? ((p68) this.d).E() : i;
     }
 
     public final int d() {
@@ -55,7 +55,7 @@ public final class cl0 implements d01 {
         byte[] bArr = (byte[]) this.d;
         int i2 = 0;
         if (i < 1 || i > 32 || i > d()) {
-            ih6.i(String.valueOf(i));
+            ei6.j(String.valueOf(i));
             return 0;
         }
         int i3 = this.c;
@@ -63,7 +63,7 @@ public final class cl0 implements d01 {
             int i4 = 8 - i3;
             int min = Math.min(i, i4);
             int i5 = i4 - min;
-            int i6 = (ru7.d4 >> (8 - min)) << i5;
+            int i6 = (ov7.d4 >> (8 - min)) << i5;
             int i7 = this.b;
             int i8 = (bArr[i7] & i6) >> i5;
             i -= min;
@@ -88,7 +88,7 @@ public final class cl0 implements d01 {
             return i2;
         }
         int i11 = 8 - i;
-        int i12 = (i2 << i) | ((bArr[this.b] & ((ru7.d4 >> i11) << i11)) >> i11);
+        int i12 = (i2 << i) | ((bArr[this.b] & ((ov7.d4 >> i11) << i11)) >> i11);
         this.c += i;
         return i12;
     }

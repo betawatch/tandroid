@@ -1,64 +1,13 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class akd extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public akd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((ald) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
-        }
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public akd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+public final class akd extends Handler {
+    public akd(Looper looper) {
+        super(looper);
+        Looper.getMainLooper();
     }
 }

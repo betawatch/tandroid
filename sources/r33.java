@@ -1,39 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class r33 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ x33 b;
-
-    public /* synthetic */ r33(x33 x33Var, byte b) {
-        this.a = b;
-        this.b = x33Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        x33 x33Var = this.b;
-        switch (b) {
-            case 0:
-                n43 n43Var = x33Var.f;
-                if (n43Var != null) {
-                    n43Var.D(new a33("Failed to launch the selector UI. Hint: ensure the `context` parameter is an Activity-based context.", (byte) 2));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
-            default:
-                n43 n43Var2 = x33Var.f;
-                if (n43Var2 != null) {
-                    n43Var2.D(new a33("No provider data returned.", (byte) 2));
-                    return;
-                } else {
-                    fx5.e("callback");
-                    throw null;
-                }
-        }
+public final class r33 extends o33 {
+    public r33(CharSequence charSequence) {
+        super(charSequence, "android.credentials.CreateCredentialException.TYPE_NO_CREATE_OPTIONS");
     }
 }

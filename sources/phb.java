@@ -1,123 +1,61 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
-import android.text.TextUtils;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class phb extends ma {
-    public byte c;
-    public BitmapDrawable d;
-    public CharSequence e;
-    public CharSequence f;
-    public TLRPC.User g;
-    public TLRPC.Chat h;
-    public byte i;
-    public int j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public int o;
-    public int p;
-    public byte q;
+public final class phb extends TLObject {
+    public final TL_stories.StoryItem a;
+    public int b;
 
-    public phb(int i, boolean z) {
-        super(i, z);
-        this.p = -1;
+    public phb(TL_stories.StoryItem storyItem) {
+        this.b = 0;
+        this.a = storyItem;
+        boolean z = storyItem.translated;
+        this.b = z ? 1 : 0;
+        int i = (z ? 1 : 0) + (storyItem.detectedLng != null ? 2 : 0);
+        this.b = i;
+        int i2 = i + (storyItem.translatedText != null ? 4 : 0);
+        this.b = i2;
+        this.b = i2 + (storyItem.translatedLng != null ? 8 : 0);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public static phb b(String str, CharSequence charSequence, int i) {
-        phb phbVar = new phb(9, false);
-        phbVar.e = str;
-        phbVar.f = charSequence;
-        phbVar.q = i;
-        return phbVar;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        int readInt32 = inputSerializedData.readInt32(true);
+        this.b = readInt32;
+        boolean z2 = (readInt32 & 1) != 0;
+        TL_stories.StoryItem storyItem = this.a;
+        storyItem.translated = z2;
+        if ((readInt32 & 2) != 0) {
+            storyItem.detectedLng = inputSerializedData.readString(z);
+        }
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText = TLRPC.TL_textWithEntities.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        if ((this.b & 8) != 0) {
+            storyItem.translatedLng = inputSerializedData.readString(z);
+        }
     }
 
-    public static phb c() {
-        return new phb(0, false);
-    }
-
-    public static phb d() {
-        phb phbVar = new phb(-1, false);
-        phbVar.o = -1;
-        return phbVar;
-    }
-
-    public static phb e() {
-        return new phb(1, false);
-    }
-
-    public static phb f() {
-        return new phb(2, false);
-    }
-
-    public static phb g(CharSequence charSequence) {
-        phb phbVar = new phb(6, false);
-        phbVar.e = charSequence;
-        return phbVar;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static phb h(int i, int i2, boolean z) {
-        phb phbVar = new phb(3, false);
-        phbVar.i = i;
-        phbVar.k = z;
-        phbVar.j = i2;
-        return phbVar;
-    }
-
-    public static phb i(TLRPC.User user, boolean z, boolean z2) {
-        phb phbVar = new phb(3, true);
-        phbVar.g = user;
-        phbVar.k = z;
-        phbVar.l = z2;
-        return phbVar;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(1);
+        outputSerializedData.writeInt32(this.b);
+        int i = this.b & 2;
+        TL_stories.StoryItem storyItem = this.a;
+        if (i != 0) {
+            outputSerializedData.writeString(storyItem.detectedLng);
         }
-        if (obj == null || phb.class != obj.getClass()) {
-            return false;
+        if ((this.b & 4) != 0) {
+            storyItem.translatedText.serializeToStream(outputSerializedData);
         }
-        phb phbVar = (phb) obj;
-        int i = this.a;
-        if (i != phbVar.a) {
-            return false;
+        if ((this.b & 8) != 0) {
+            outputSerializedData.writeString(storyItem.translatedLng);
         }
-        if (i == -1 && (this.o != phbVar.o || this.p != phbVar.p)) {
-            return false;
-        }
-        if (i == 3 && (this.g != phbVar.g || this.h != phbVar.h || this.i != phbVar.i || this.j != phbVar.j || this.k != phbVar.k || this.m != phbVar.m || this.n != phbVar.n)) {
-            return false;
-        }
-        if (i == 0 && this.c != phbVar.c) {
-            return false;
-        }
-        if (i == 2 && !TextUtils.equals(this.e, phbVar.e)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.e, phbVar.e)) {
-            return false;
-        }
-        int i2 = this.a;
-        if ((i2 == 4 || i2 == 11) && !(TextUtils.equals(this.e, phbVar.e) && TextUtils.equals(this.f, phbVar.f))) {
-            return false;
-        }
-        if (this.a == 6 && (!TextUtils.equals(this.e, phbVar.e) || this.c != phbVar.c)) {
-            return false;
-        }
-        if (this.a == 7 && (this.c != phbVar.c || !TextUtils.equals(this.e, phbVar.e) || this.k != phbVar.k)) {
-            return false;
-        }
-        if (this.a != 9 || (this.q == phbVar.q && this.d == phbVar.d && TextUtils.equals(this.e, phbVar.e) && TextUtils.equals(this.f, phbVar.f))) {
-            return this.a != 10 || this.q == phbVar.q;
-        }
-        return false;
     }
 }

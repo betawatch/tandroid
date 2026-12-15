@@ -1,123 +1,83 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.PhotoViewer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class kk3 extends i02 {
-    public final /* synthetic */ Object A0;
-    public final /* synthetic */ byte z0 = 0;
+public final /* synthetic */ class kk3 implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ kv7 c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ TLObject f;
+    public final /* synthetic */ Object g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kk3(hq9 hq9Var, Context context, ewb ewbVar) {
-        super(R.drawable.send_plane_24, ewbVar, context, true);
-        this.A0 = hq9Var;
+    public /* synthetic */ kk3(nm3 nm3Var, de deVar, TLRPC.User user, TLRPC.Chat chat, long j, TLRPC.TL_messages_checkHistoryImportPeer tL_messages_checkHistoryImportPeer) {
+        this.c = nm3Var;
+        this.d = deVar;
+        this.e = user;
+        this.f = chat;
+        this.b = j;
+        this.g = tL_messages_checkHistoryImportPeer;
     }
 
-    @Override // i02
-    public final boolean b() {
-        switch (this.z0) {
-            case 0:
-            case 1:
-                return false;
-            case 2:
-                return ((ko9) this.A0).j0();
-            default:
-                return super.b();
-        }
-    }
-
-    @Override // i02
-    public final boolean f() {
-        byte b = this.z0;
-        Object obj = this.A0;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        Object obj = this.g;
+        TLObject tLObject2 = this.f;
+        Object obj2 = this.d;
+        Object obj3 = this.e;
+        kv7 kv7Var = this.c;
         switch (b) {
-            case 2:
-                if (((ko9) obj).M0 || this.w > 0) {
+            case 0:
+                bm.f3(new zj3((nm3) kv7Var, (de) obj2, tLObject, (TLRPC.User) obj3, (TLRPC.Chat) tLObject2, this.b, tL_error, (TLRPC.TL_messages_checkHistoryImportPeer) obj));
+                break;
+            case 1:
+                ij7 ij7Var = (ij7) kv7Var;
+                Runnable runnable = (Runnable) obj2;
+                e eVar = (e) obj3;
+                TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin = (TLRPC.TL_messages_editChatAdmin) tLObject2;
+                ti7 ti7Var = (ti7) obj;
+                if (tL_error != null) {
+                    bm.f3(new yf7(ij7Var, tL_error, eVar, tL_messages_editChatAdmin, (byte) 3));
+                    if (ti7Var != null) {
+                        bm.f3(new ah7(ti7Var, tL_error, (byte) 0));
+                        break;
+                    }
+                } else {
+                    bm.g3(new zg7(ij7Var, this.b, runnable, (byte) 0), 1000L);
                     break;
                 }
                 break;
-            case 3:
-                if (((hq9) obj).a0 || this.w > 0) {
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // i02
-    public final int getFillColor() {
-        byte b = this.z0;
-        Object obj = this.A0;
-        switch (b) {
-            case 1:
-                int i = jwb.og;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return ((PhotoViewer) obj).y0(i);
-            case 4:
-                return jwb.w0(jwb.S5, ((gma) obj).H0);
             default:
-                return super.getFillColor();
-        }
-    }
-
-    @Override // i02
-    public final boolean j() {
-        switch (this.z0) {
-            case 0:
-            case 1:
-            case 4:
-                return true;
-            case 2:
-            case 3:
-            default:
-                return super.j();
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.z0) {
-            case 0:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(jh6.G(((am3) this.A0).K2.size(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+                p4b p4bVar = (p4b) kv7Var;
+                p4bVar.getClass();
+                bm.f3(new zj3(p4bVar, (u11) obj3, (de) obj2, tLObject, (TL_stars.TL_starGiftUnique) tLObject2, tL_error, this.b, (CharSequence) obj));
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kk3(ko9 ko9Var, Context context, int i, ewb ewbVar) {
-        super(i, ewbVar, context, true);
-        this.A0 = ko9Var;
+    public /* synthetic */ kk3(ij7 ij7Var, long j, Runnable runnable, e eVar, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin, ti7 ti7Var) {
+        this.c = ij7Var;
+        this.b = j;
+        this.d = runnable;
+        this.e = eVar;
+        this.f = tL_messages_editChatAdmin;
+        this.g = ti7Var;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kk3(gma gmaVar, Context context, ewb ewbVar) {
-        super(R.drawable.send_plane_24, ewbVar, context, false);
-        this.A0 = gmaVar;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kk3(am3 am3Var, Context context, ewb ewbVar) {
-        super(R.drawable.send_plane_24, ewbVar, context, false);
-        this.A0 = am3Var;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kk3(PhotoViewer photoViewer, Context context, ewb ewbVar) {
-        super(R.drawable.send_plane_24, ewbVar, context, false);
-        this.A0 = photoViewer;
+    public /* synthetic */ kk3(p4b p4bVar, u11 u11Var, de deVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, CharSequence charSequence) {
+        this.c = p4bVar;
+        this.e = u11Var;
+        this.d = deVar;
+        this.f = tL_starGiftUnique;
+        this.b = j;
+        this.g = charSequence;
     }
 }

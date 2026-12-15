@@ -1,17 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum uke {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4);
+public final class uke implements cz7 {
+    public static final uke a = new uke();
 
-    public final byte a;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    uke(int i) {
-        this.a = i;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

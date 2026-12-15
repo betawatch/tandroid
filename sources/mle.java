@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class mle implements fy7 {
-    public static final mle a = new mle();
+import android.os.Bundle;
 
-    static {
-        gwb.y(gwb.n(wkd.class, new tjd(1)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class mle extends wjd {
+    public final /* synthetic */ rh0 g;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mle(rh0 rh0Var, int i, Bundle bundle) {
+        super(rh0Var, i, bundle);
+        this.g = rh0Var;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // wjd
+    public final boolean a() {
+        this.g.o.a(mv2.f);
+        return true;
+    }
+
+    @Override // wjd
+    public final void b(mv2 mv2Var) {
+        rh0 rh0Var = this.g;
+        rh0Var.o.a(mv2Var);
+        rh0Var.s(mv2Var);
     }
 }

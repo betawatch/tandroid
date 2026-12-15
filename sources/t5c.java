@@ -1,36 +1,38 @@
 // default package
 
-import android.view.View;
-import android.view.ViewPropertyAnimator;
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class t5c extends TextView {
-    public View a;
-    public ViewPropertyAnimator b;
-    public boolean c;
-    public hub d;
-
-    public final void a() {
-        if (this.a == null) {
-            return;
-        }
-        View view = (View) getParent();
-        int i = 0;
-        int i2 = 0;
-        for (View view2 = this.a; view2 != view; view2 = (View) view2.getParent()) {
-            i2 += view2.getTop();
-            i += view2.getLeft();
-        }
-        int width = ((this.a.getWidth() / 2) + i) - (getMeasuredWidth() / 2);
-        setTranslationX(width >= 0 ? getMeasuredWidth() + width > view.getMeasuredWidth() ? (view.getMeasuredWidth() - getMeasuredWidth()) - am.M(16.0f) : width : 0);
-        setTranslationY(i2 - getMeasuredHeight());
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public enum t5c extends t6c {
+    public t5c() {
+        super("CommentEndDash", 47);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        a();
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        s3c s3cVar = d4cVar.n;
+        char d = ul1Var.d();
+        s5c s5cVar = t6c.k0;
+        if (d == 0) {
+            d4cVar.m(this);
+            StringBuilder sb = s3cVar.e;
+            sb.append('-');
+            sb.append((char) 65533);
+            d4cVar.c = s5cVar;
+            return;
+        }
+        if (d == '-') {
+            d4cVar.c = t6c.m0;
+            return;
+        }
+        if (d == 65535) {
+            d4cVar.l(this);
+            d4cVar.i();
+            d4cVar.c = t6c.a;
+        } else {
+            StringBuilder sb2 = s3cVar.e;
+            sb2.append('-');
+            sb2.append(d);
+            d4cVar.c = s5cVar;
+        }
     }
 }

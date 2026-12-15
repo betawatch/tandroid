@@ -1,48 +1,51 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import android.graphics.Bitmap;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class xuf extends pmd implements Set {
-    public transient wsf f;
+public final class xuf extends c4 {
+    public static final Parcelable.Creator<xuf> CREATOR = new iff((byte) 28);
+    public final float[] a;
+    public final Bitmap b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int h;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
-        }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
-        }
-        return false;
+    public xuf(float[] fArr, Bitmap bitmap, int i, int i2, int i3, int i4, int i5) {
+        this.a = fArr;
+        this.b = bitmap;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.h = i5;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        float[] fArr = this.a;
+        if (fArr != null) {
+            int r2 = c9f.r(parcel, 1);
+            parcel.writeFloatArray(fArr);
+            c9f.s(parcel, r2);
         }
-        return i;
-    }
-
-    public final wsf l() {
-        wsf wsfVar = this.f;
-        if (wsfVar != null) {
-            return wsfVar;
-        }
-        nvf nvfVar = new nvf((sid) this);
-        this.f = nvfVar;
-        return nvfVar;
+        c9f.k(parcel, 2, this.b, i);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        c9f.q(parcel, 5, 4);
+        parcel.writeInt(this.e);
+        c9f.q(parcel, 6, 4);
+        parcel.writeInt(this.f);
+        c9f.q(parcel, 7, 4);
+        parcel.writeInt(this.h);
+        c9f.s(parcel, r);
     }
 }

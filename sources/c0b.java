@@ -1,30 +1,88 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class c0b implements ud {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d3b b;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.ListIterator;
 
-    public /* synthetic */ c0b(d3b d3bVar, byte b) {
-        this.a = b;
-        this.b = d3bVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class c0b implements kh3 {
+    public final char a;
+    public int b = 0;
+    public final LinkedList c = new LinkedList();
+
+    public c0b(char c) {
+        this.a = c;
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        d3b d3bVar = this.b;
-        switch (b) {
-            case 0:
-                d3bVar.U1();
+    @Override // kh3
+    public final void a(nub nubVar, nub nubVar2, int i) {
+        kh3 kh3Var;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                kh3Var = (kh3) linkedList.getFirst();
                 break;
-            case 1:
-                hzc.P0(d3bVar.a, d3bVar.H0, d3bVar.getContext());
-                break;
-            default:
-                d3bVar.U1();
-                break;
+            } else {
+                kh3Var = (kh3) it.next();
+                if (kh3Var.c() <= i) {
+                    break;
+                }
+            }
         }
+        kh3Var.a(nubVar, nubVar2, i);
+    }
+
+    @Override // kh3
+    public final char b() {
+        return this.a;
+    }
+
+    @Override // kh3
+    public final int c() {
+        return this.b;
+    }
+
+    @Override // kh3
+    public final int d(jh3 jh3Var, jh3 jh3Var2) {
+        kh3 kh3Var;
+        int i = jh3Var.g;
+        LinkedList linkedList = this.c;
+        Iterator it = linkedList.iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                kh3Var = (kh3) linkedList.getFirst();
+                break;
+            }
+            kh3Var = (kh3) it.next();
+            if (kh3Var.c() <= i) {
+                break;
+            }
+        }
+        return kh3Var.d(jh3Var, jh3Var2);
+    }
+
+    @Override // kh3
+    public final char e() {
+        return this.a;
+    }
+
+    public final void f(kh3 kh3Var) {
+        int c = kh3Var.c();
+        LinkedList linkedList = this.c;
+        ListIterator listIterator = linkedList.listIterator();
+        while (listIterator.hasNext()) {
+            int c2 = ((kh3) listIterator.next()).c();
+            if (c > c2) {
+                listIterator.previous();
+                listIterator.add(kh3Var);
+                return;
+            } else if (c == c2) {
+                throw new IllegalArgumentException("Cannot add two delimiter processors for char '" + this.a + "' and minimum length " + c);
+            }
+        }
+        linkedList.add(kh3Var);
+        this.b = c;
     }
 }

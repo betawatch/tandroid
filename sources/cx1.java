@@ -6,7 +6,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cx1 implements Runnable {
     public final /* synthetic */ byte a = 2;
@@ -17,8 +17,8 @@ public final /* synthetic */ class cx1 implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ cx1(zk7 zk7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = zk7Var;
+    public /* synthetic */ cx1(wl7 wl7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = wl7Var;
         this.b = j;
         this.h = arrayList;
         this.c = z;
@@ -36,7 +36,7 @@ public final /* synthetic */ class cx1 implements Runnable {
             case 0:
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj2;
                 CharSequence charSequence = (CharSequence) obj;
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 chatActivityEnterView.g0 = null;
                 chatActivityEnterView.Q0(true);
                 az1 az1Var = chatActivityEnterView.F0;
@@ -45,12 +45,12 @@ public final /* synthetic */ class cx1 implements Runnable {
                 }
                 e02 e02Var = chatActivityEnterView.O3;
                 if (e02Var != null) {
-                    e02Var.v(charSequence, this.c, this.d, this.e, this.b);
+                    e02Var.p(charSequence, this.c, this.d, this.e, this.b);
                     break;
                 }
                 break;
             case 1:
-                ((zk7) obj2).R0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((wl7) obj2).S0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 break;
             default:
                 TLObject tLObject = (TLObject) obj2;
@@ -59,8 +59,8 @@ public final /* synthetic */ class cx1 implements Runnable {
                 int i2 = this.d;
                 if (z) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    li7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
-                    li7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
+                    ij7.s1(i2).k4(tL_payments_uniqueStarGift.users, false);
+                    ij7.s1(i2).d4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -68,17 +68,17 @@ public final /* synthetic */ class cx1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || q08.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(ik.b).b != j)) {
+                if (tL_starGiftUnique == null || s18.p(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(jk.b).b != j)) {
                     int i3 = this.e + 1;
-                    if (i3 < q08.b.length) {
-                        am.g3(new bx1(i2, i3, j, str, z2), r14[i3]);
+                    if (i3 < s18.b.length) {
+                        bm.g3(new bx1(i2, i3, j, str, z2), r14[i3]);
                         break;
                     }
                 }
                 if (tL_starGiftUnique != null) {
                     c.D(i2).B().i(tL_starGiftUnique);
-                    o5b.v(i2, false).b0(tL_starGiftUnique);
-                    bl9.q0(i2, tL_starGiftUnique);
+                    a7b.v(i2, false).b0(tL_starGiftUnique);
+                    em9.p0(i2, tL_starGiftUnique);
                     break;
                 }
                 break;

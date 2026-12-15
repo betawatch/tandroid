@@ -1,37 +1,64 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qid extends c4 {
-    public static final Parcelable.Creator<qid> CREATOR = new bnd(16);
-    public final String a;
+public final class qid extends w55 {
+    public final gub F;
 
-    public qid(String str) {
-        this.a = str;
+    public qid(Context context, Looper looper, eh4 eh4Var, gub gubVar, d65 d65Var, e65 e65Var) {
+        super(ov7.s4, eh4Var, d65Var, e65Var, context, looper);
+        this.F = gubVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (obj instanceof qid) {
-            return af1.d(this.a, ((qid) obj).a);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof hid ? (hid) queryLocalInterface : new hid(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
+    }
+
+    @Override // rh0
+    public final vb4[] f() {
+        return itd.c;
+    }
+
+    @Override // rh0
+    public final Bundle h() {
+        gub gubVar = this.F;
+        gubVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = gubVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
         }
-        return false;
+        return bundle;
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a});
+    @Override // rh0
+    public final int i() {
+        return 203400000;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.s(parcel, r);
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
     }
 }

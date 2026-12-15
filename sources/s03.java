@@ -1,53 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class s03 implements me9 {
-    public final /* synthetic */ ewb a;
-    public final /* synthetic */ Context b;
-    public final /* synthetic */ v03 c;
+public final class s03 {
+    public final r03 a;
+    public long b;
+    public boolean c;
+    public final pe2 d = new pe2(this, (byte) 19);
 
-    public s03(v03 v03Var, ewb ewbVar, Context context) {
-        this.c = v03Var;
-        this.a = ewbVar;
-        this.b = context;
+    public s03(r03 r03Var) {
+        this.a = r03Var;
     }
 
-    @Override // me9
-    public final void d(int i, View view) {
-        TLRPC.TL_help_country tL_help_country;
-        v03 v03Var = this.c;
-        du4 du4Var = v03Var.Y1;
-        HashMap hashMap = v03Var.a2;
-        if (i == 0 || (tL_help_country = (TLRPC.TL_help_country) v03Var.U1.G(i - 1).H) == null) {
+    public final void a(long j) {
+        if (this.c && this.b == j) {
             return;
         }
-        boolean z = false;
-        if (hashMap.containsKey(tL_help_country.iso2)) {
-            du4Var.c((li5) hashMap.remove(tL_help_country.iso2));
-        } else {
-            int size = hashMap.size();
-            int i2 = v03Var.d2;
-            if (size >= i2) {
-                j10.v(jh6.a0(null, null, 2131746770, Integer.valueOf(i2)), new m41(v03Var.e2, this.a), R.raw.info, 36);
-                return;
-            }
-            li5 li5Var = new li5(this.b, tL_help_country);
-            li5Var.setOnClickListener(new p03(v03Var, (byte) 4));
-            du4Var.a(li5Var);
-            hashMap.put(tL_help_country.iso2, li5Var);
-            z = true;
+        this.b = j;
+        if (j <= 0) {
+            b();
+            return;
         }
-        if (view instanceof laa) {
-            ((laa) view).c(z, true);
-        }
-        v03Var.U1.O(true);
-        v03Var.V1.c(hashMap.size(), true);
+        this.c = true;
+        pe2 pe2Var = this.d;
+        bm.r(pe2Var);
+        bm.g3(pe2Var, 1000L);
+    }
+
+    public final void b() {
+        this.c = false;
+        bm.r(this.d);
     }
 }

@@ -3,7 +3,7 @@ package org.telegram.utils.recorder.audio;
 import android.os.SystemClock;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class c implements Runnable {
     public final /* synthetic */ byte a;
@@ -46,7 +46,7 @@ public final /* synthetic */ class c implements Runnable {
                             dVar.x = elapsedRealtime;
                             if (d >= 0) {
                                 t30 t30Var = dVar.g;
-                                ((p40) t30Var.c).a((n40) t30Var.b, d);
+                                ((q40) t30Var.c).a((n40) t30Var.b, d);
                             }
                         }
                     }
@@ -58,15 +58,15 @@ public final /* synthetic */ class c implements Runnable {
                 }
                 return;
             default:
-                p40 p40Var = (p40) this.b;
+                q40 q40Var = (q40) this.b;
                 n40 n40Var = (n40) this.c;
                 try {
                     bArr = AudioRecorderNative.e(n40Var.b.getAbsolutePath());
                 } catch (Throwable th) {
-                    p40Var.h.a("waveform extraction failed", th);
+                    q40Var.h.a("waveform extraction failed", th);
                     bArr = null;
                 }
-                p40Var.i.post(new kx6(p40Var, n40Var, bArr, (byte) 11));
+                q40Var.i.post(new fy6(q40Var, n40Var, bArr, (byte) 11));
                 return;
         }
     }

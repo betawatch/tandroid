@@ -1,55 +1,28 @@
 // default package
 
-import android.util.Log;
-import android.util.LongSparseArray;
-import java.lang.reflect.Field;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class q6f {
-    public static Field a;
-    public static boolean b;
-    public static Class c;
-    public static boolean d;
-    public static Field e;
-    public static boolean f;
-    public static Field g;
-    public static boolean h;
+    public static boolean a(of8 of8Var, of8 of8Var2) {
+        if (of8Var == null) {
+            if (of8Var2 == null) {
+                return true;
+            }
+        } else if (of8Var2 != null) {
+            String str = of8Var.d;
+            String str2 = of8Var2.d;
+            return (str == null && str2 == null) ? Objects.equals(Objects.toString(of8Var.a), Objects.toString(of8Var2.a)) && Objects.equals(of8Var.c, of8Var2.c) && Boolean.valueOf(of8Var.e).equals(Boolean.valueOf(of8Var2.e)) && Boolean.valueOf(of8Var.f).equals(Boolean.valueOf(of8Var2.f)) : Objects.equals(str, str2);
+        }
+        return false;
+    }
 
-    public static void a(Object obj) {
-        LongSparseArray longSparseArray;
-        if (!d) {
-            try {
-                c = Class.forName("android.content.res.ThemedResourceCache");
-            } catch (ClassNotFoundException e2) {
-                Log.e("ResourcesFlusher", "Could not find ThemedResourceCache class", e2);
-            }
-            d = true;
+    public static int b(of8 of8Var) {
+        if (of8Var == null) {
+            return 0;
         }
-        Class cls = c;
-        if (cls != null) {
-            if (!f) {
-                try {
-                    Field declaredField = cls.getDeclaredField("mUnthemedEntries");
-                    e = declaredField;
-                    declaredField.setAccessible(true);
-                } catch (NoSuchFieldException e3) {
-                    Log.e("ResourcesFlusher", "Could not retrieve ThemedResourceCache#mUnthemedEntries field", e3);
-                }
-                f = true;
-            }
-            Field field = e;
-            if (field != null) {
-                try {
-                    longSparseArray = (LongSparseArray) field.get(obj);
-                } catch (IllegalAccessException e4) {
-                    Log.e("ResourcesFlusher", "Could not retrieve value from ThemedResourceCache#mUnthemedEntries", e4);
-                    longSparseArray = null;
-                }
-                if (longSparseArray != null) {
-                    nl9.a(longSparseArray);
-                }
-            }
-        }
+        String str = of8Var.d;
+        return str != null ? str.hashCode() : Objects.hash(of8Var.a, of8Var.c, Boolean.valueOf(of8Var.e), Boolean.valueOf(of8Var.f));
     }
 }

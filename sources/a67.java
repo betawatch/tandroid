@@ -1,58 +1,19 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class a67 extends l67 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface a67 {
+    void O(int i, w57 w57Var, zg6 zg6Var, lz6 lz6Var, int i2);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a67(zv0 zv0Var, zv0 zv0Var2, FrameLayout frameLayout, long j) {
-        super(zv0Var2, frameLayout, j, true);
-        this.F = zv0Var;
-    }
+    void i(int i, w57 w57Var, lz6 lz6Var);
 
-    @Override // l67
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((zv0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                u02 u02Var = (u02) obj;
-                gbb gbbVar = u02Var.M1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        u02Var.r1.L.setText("");
-                        break;
-                    }
-                } else if (gbbVar.getVisibility() != 4) {
-                    gbbVar.setVisibility(4);
-                    break;
-                }
-                break;
-        }
-    }
+    void k(int i, w57 w57Var, lz6 lz6Var);
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a67(u02 u02Var, e eVar, my0 my0Var, long j) {
-        super(eVar, my0Var, j, false);
-        this.F = u02Var;
-    }
+    void s(int i, w57 w57Var, zg6 zg6Var, lz6 lz6Var);
+
+    void u(int i, w57 w57Var, zg6 zg6Var, lz6 lz6Var);
+
+    void w(int i, w57 w57Var, zg6 zg6Var, lz6 lz6Var, IOException iOException, boolean z);
 }

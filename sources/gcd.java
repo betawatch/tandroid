@@ -1,78 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.view.View;
+import androidx.appcompat.widget.ActionBarOverlayLayout;
+import java.util.WeakHashMap;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class gcd extends gt2 {
-    public final bi0 k;
+public final class gcd extends dtc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ icd b;
 
-    public gcd(bi0 bi0Var) {
-        this.k = bi0Var;
+    public /* synthetic */ gcd(icd icdVar, byte b) {
+        this.a = b;
+        this.b = icdVar;
     }
 
-    public void A(j0c j0cVar) {
-        n(new yn6(j0cVar, (byte) 0));
-    }
-
-    public void B() {
-        y(null, this.k);
-    }
-
-    @Override // bi0
-    public boolean a(my6 my6Var) {
-        return this.k.a(my6Var);
-    }
-
-    @Override // bi0
-    public j0c h() {
-        return this.k.h();
-    }
-
-    @Override // bi0
-    public final my6 i() {
-        return this.k.i();
-    }
-
-    @Override // bi0
-    public boolean j() {
-        return this.k.j();
-    }
-
-    @Override // bi0
-    public final void m(bbc bbcVar) {
-        this.j = nkc.q(null);
-        B();
-    }
-
-    @Override // bi0
-    public void t(my6 my6Var) {
-        this.k.t(my6Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gt2
-    public final b57 u(Integer num, b57 b57Var) {
-        return z(b57Var);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gt2
-    public final long v(long j, Integer num) {
-        return j;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gt2
-    public final int w(int i, Integer num) {
-        return i;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // gt2
-    public final void x(Integer num, bi0 bi0Var, j0c j0cVar) {
-        A(j0cVar);
-    }
-
-    public b57 z(b57 b57Var) {
-        return b57Var;
+    @Override // ctc
+    public final void c() {
+        View view;
+        byte b = this.a;
+        icd icdVar = this.b;
+        switch (b) {
+            case 0:
+                if (icdVar.o && (view = icdVar.g) != null) {
+                    view.setTranslationY(0.0f);
+                    icdVar.d.setTranslationY(0.0f);
+                }
+                icdVar.d.setVisibility(8);
+                icdVar.d.setTransitioning(false);
+                icdVar.s = null;
+                vj2 vj2Var = icdVar.k;
+                if (vj2Var != null) {
+                    vj2Var.A(icdVar.j);
+                    icdVar.j = null;
+                    icdVar.k = null;
+                }
+                ActionBarOverlayLayout actionBarOverlayLayout = icdVar.c;
+                if (actionBarOverlayLayout != null) {
+                    WeakHashMap weakHashMap = jrc.a;
+                    zqc.c(actionBarOverlayLayout);
+                    break;
+                }
+                break;
+            default:
+                icdVar.s = null;
+                icdVar.d.requestLayout();
+                break;
+        }
     }
 }

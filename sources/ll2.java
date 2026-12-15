@@ -1,32 +1,43 @@
 // default package
 
-import java.io.IOException;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.util.Log;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class ll2 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ll2(long j, int i, long j2) {
-        super("Illegal clipping: ".concat(r4));
-        String str;
-        if (i != 0) {
-            if (i == 1) {
-                str = "not seekable to start";
-            } else if (i != 2) {
-                str = "unknown";
-            } else {
-                g5f.p((j == -9223372036854775807L || j2 == -9223372036854775807L) ? false : true);
-                str = "start exceeds end. Start time: " + j + ", End time: " + j2;
-            }
-        } else {
-            str = "invalid period count";
-        }
-    }
+public final class ll2 {
+    public static final ap j = new ap("ClearcutLogger.API", new yx5(10), new yo());
+    public final Context a;
+    public final String b;
+    public final int c;
+    public final String d;
+    public final int e;
+    public final nme f;
+    public final ne4 g;
+    public final kle h;
+    public final umf i;
 
-    public ll2(int i) {
-        this(-9223372036854775807L, i, -9223372036854775807L);
+    public ll2(Context context) {
+        ne4 ne4Var = new ne4(context, j, null, new ktf((byte) 13));
+        kle kleVar = kle.a;
+        umf umfVar = new umf(context);
+        this.e = -1;
+        nme nmeVar = nme.b;
+        this.f = nmeVar;
+        this.a = context;
+        this.b = context.getPackageName();
+        int i = 0;
+        try {
+            i = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            Log.wtf("ClearcutLogger", "This can't happen.", e);
+        }
+        this.c = i;
+        this.e = -1;
+        this.d = "VISION";
+        this.g = ne4Var;
+        this.h = kleVar;
+        this.f = nmeVar;
+        this.i = umfVar;
     }
 }

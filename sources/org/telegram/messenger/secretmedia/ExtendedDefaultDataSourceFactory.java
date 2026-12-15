@@ -4,22 +4,22 @@ import android.content.Context;
 import android.net.Uri;
 import android.util.LongSparseArray;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ExtendedDefaultDataSourceFactory implements m93 {
-    private final m93 baseDataSourceFactory;
+public final class ExtendedDefaultDataSourceFactory implements aa3 {
+    private final aa3 baseDataSourceFactory;
     private final Context context;
-    private final bbc listener;
+    private final ucc listener;
     private final LongSparseArray<Uri> mtprotoUris;
 
-    public ExtendedDefaultDataSourceFactory(Context context, bbc bbcVar, m93 m93Var) {
+    public ExtendedDefaultDataSourceFactory(Context context, ucc uccVar, aa3 aa3Var) {
         this.mtprotoUris = new LongSparseArray<>();
         this.context = context.getApplicationContext();
-        this.listener = bbcVar;
-        this.baseDataSourceFactory = m93Var;
+        this.listener = uccVar;
+        this.baseDataSourceFactory = aa3Var;
     }
 
-    @Override // m93
+    @Override // aa3
     public ExtendedDefaultDataSource createDataSource() {
         return new ExtendedDefaultDataSource(this.context, this.listener, this.baseDataSourceFactory.createDataSource(), this.mtprotoUris);
     }
@@ -32,15 +32,15 @@ public final class ExtendedDefaultDataSourceFactory implements m93 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public ExtendedDefaultDataSourceFactory(Context context, String str, bbc bbcVar) {
-        this(context, bbcVar, r0);
-        hl4 hl4Var = new hl4((byte) 5);
-        hl4Var.d = str;
-        hl4Var.c = bbcVar;
-        hl4Var.a = true;
+    public ExtendedDefaultDataSourceFactory(Context context, String str, ucc uccVar) {
+        this(context, uccVar, r0);
+        tl4 tl4Var = new tl4((byte) 5);
+        tl4Var.d = str;
+        tl4Var.c = uccVar;
+        tl4Var.a = true;
     }
 
     public ExtendedDefaultDataSourceFactory(Context context, String str) {
-        this(context, str, (bbc) null);
+        this(context, str, (ucc) null);
     }
 }

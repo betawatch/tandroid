@@ -1,83 +1,144 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class pc8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ zd8 c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class pc8 {
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    private Path i;
+    public Paint j;
+    public Drawable k;
+    public final e61 l;
+    public boolean m;
+    public final gn n;
+    public int o;
+    public final /* synthetic */ qc8 r;
+    public final Paint a = new Paint(1);
+    public final Paint b = new Paint(1);
+    public final Paint c = new Paint(1);
+    private final Path d = new Path();
+    private final Path e = new Path();
+    public final RectF p = new RectF();
+    public final RectF q = new RectF();
 
-    public /* synthetic */ pc8(zd8 zd8Var, boolean z, byte b) {
-        this.a = b;
-        this.c = zd8Var;
-        this.b = z;
+    public pc8(qc8 qc8Var) {
+        this.r = qc8Var;
+        this.l = new e61(qc8Var);
+        this.n = new gn(qc8Var, 0L, 320L, f73.h);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        float hideInterfaceAlpha;
-        byte b = this.a;
-        boolean z = this.b;
-        zd8 zd8Var = this.c;
-        switch (b) {
-            case 0:
-                if (!z) {
-                    zd8Var.R2.setVisibility(8);
-                    zd8Var.R2.k();
-                    break;
-                }
-                break;
-            default:
-                fib fibVar = zd8Var.c0;
-                b6 b6Var = zd8Var.V;
-                ImageView imageView = zd8Var.U;
-                ImageView imageView2 = zd8Var.T;
-                wd8 wd8Var = zd8Var.O0;
-                zd8Var.D3 = z ? 1.0f : 0.0f;
-                wd8Var.setTranslationY((-am.M(8.0f)) * zd8Var.D3);
-                wd8Var.setAlpha(1.0f - zd8Var.D3);
-                imageView2.setTranslationY((-am.M(8.0f)) * zd8Var.D3);
-                imageView2.setAlpha(1.0f - zd8Var.D3);
-                imageView.setTranslationY((-am.M(8.0f)) * zd8Var.D3);
-                imageView.setAlpha(1.0f - zd8Var.D3);
-                b6Var.setTranslationY((-am.M(8.0f)) * zd8Var.D3);
-                b6Var.setAlpha((1.0f - zd8Var.D3) * zd8Var.E2);
-                ad8 ad8Var = zd8Var.w1;
-                if (ad8Var != null) {
-                    ad8Var.setTranslationY(am.M(8.0f) * zd8Var.D3);
-                    zd8Var.w1.setAlpha(1.0f - zd8Var.D3);
-                }
-                if (fibVar != null) {
-                    fibVar.setTranslationY((-am.M(8.0f)) * zd8Var.D3);
-                    fibVar.setAlpha(1.0f - zd8Var.D3);
-                }
-                zd8Var.k0.setAlpha(1.0f - zd8Var.D3);
-                vd8 vd8Var = zd8Var.q1;
-                float f = vd8Var != null ? ((lkb) vd8Var).d.W : 0.0f;
-                hideInterfaceAlpha = zd8Var.getHideInterfaceAlpha();
-                ad8 ad8Var2 = zd8Var.d0;
-                if (ad8Var2 != null) {
-                    ad8Var2.setAlpha((1.0f - zd8Var.D3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                ImageView imageView3 = zd8Var.n0;
-                if (imageView3 != null) {
-                    imageView3.setAlpha((1.0f - zd8Var.D3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                ad8 ad8Var3 = zd8Var.p0;
-                if (ad8Var3 != null) {
-                    ad8Var3.setAlpha((1.0f - zd8Var.D3) * (1.0f - f) * hideInterfaceAlpha);
-                }
-                sc8 sc8Var = zd8Var.B1;
-                if (sc8Var != null) {
-                    sc8Var.setAlpha(1.0f - zd8Var.D3);
-                    zd8Var.invalidate();
-                }
-                zd8Var.C0.invalidate();
-                break;
+    public final void a(Canvas canvas) {
+        qc8 qc8Var = this.r;
+        Paint paint = qc8Var.b;
+        canvas.save();
+        float a = this.l.a(0.05f);
+        RectF rectF = this.p;
+        canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+        canvas.save();
+        this.d.rewind();
+        this.d.addCircle(rectF.centerX(), rectF.centerY(), Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), Path.Direction.CW);
+        canvas.clipPath(this.d);
+        canvas.drawPaint(this.a);
+        if (this.f) {
+            this.e.rewind();
+            this.e.moveTo(rectF.right, rectF.top);
+            this.e.lineTo(rectF.right, rectF.bottom);
+            this.e.lineTo(rectF.left, rectF.bottom);
+            this.e.close();
+            canvas.drawPath(this.e, this.b);
         }
+        canvas.restore();
+        if (this.g) {
+            canvas.save();
+            float width = rectF.width() * 0.315f;
+            RectF rectF2 = bm.P;
+            float f = width / 2.0f;
+            rectF2.set(rectF.centerX() - f, rectF.centerY() - f, rectF.centerX() + f, rectF.centerY() + f);
+            canvas.rotate(45.0f, rectF.centerX(), rectF.centerY());
+            canvas.drawRoundRect(rectF2, bm.M(2.33f), bm.M(2.33f), this.c);
+            canvas.restore();
+        }
+        float d = this.n.d(this.m);
+        if (d > 0.0f) {
+            paint.setStrokeWidth(bm.O(2.0f));
+            paint.setColor(vxb.u0(vxb.X5, qc8Var.a));
+            canvas.drawCircle(rectF.centerX(), rectF.centerY(), (bm.U1(0.5f, -2.0f, d) * paint.getStrokeWidth()) + Math.min(rectF.height() / 2.0f, rectF.width() / 2.0f), paint);
+        }
+        if (this.h) {
+            if (qc8Var.e) {
+                if (this.k == null) {
+                    Drawable drawable = qc8Var.getContext().getResources().getDrawable(R.drawable.msg_mini_lock3);
+                    this.k = drawable;
+                    drawable.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                }
+                this.k.setBounds((int) ms9.w(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) ms9.w(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()), (int) o40.B(this.k.getIntrinsicWidth(), 2.0f, 1.2f, rectF.centerX()), (int) o40.B(this.k.getIntrinsicHeight(), 2.0f, 1.2f, rectF.centerY()));
+                this.k.draw(canvas);
+            } else {
+                if (this.i == null) {
+                    this.i = new Path();
+                }
+                if (this.j == null) {
+                    Paint paint2 = new Paint(1);
+                    this.j = paint2;
+                    paint2.setColor(-1);
+                    this.j.setStyle(Paint.Style.STROKE);
+                    this.j.setStrokeCap(Paint.Cap.ROUND);
+                }
+                this.j.setStrokeWidth(bm.M(2.0f));
+                this.i.rewind();
+                float X1 = bm.X1(d, bm.M(5.0f), bm.M(4.0f));
+                this.i.moveTo(rectF.centerX() - X1, rectF.centerY() - X1);
+                this.i.lineTo(rectF.centerX() + X1, rectF.centerY() + X1);
+                this.i.moveTo(rectF.centerX() + X1, rectF.centerY() - X1);
+                this.i.lineTo(rectF.centerX() - X1, rectF.centerY() + X1);
+                canvas.drawPath(this.i, this.j);
+            }
+        }
+        canvas.restore();
+    }
+
+    public final void b(xi7 xi7Var) {
+        qc8 qc8Var = this.r;
+        rxb rxbVar = qc8Var.a;
+        if (xi7Var == null) {
+            return;
+        }
+        int[] iArr = xi7Var.g;
+        int[] iArr2 = xi7Var.h;
+        boolean o = rxbVar == null ? vxb.I.o() : rxbVar.a();
+        byte b = qc8Var.c;
+        Paint paint = this.b;
+        Paint paint2 = this.a;
+        if (b != 1) {
+            paint2.setColor(xi7Var.e(0, rxbVar));
+            paint.setColor(xi7Var.o(o) ? xi7Var.e(1, rxbVar) : xi7Var.e(0, rxbVar));
+            this.f = xi7Var.o(o);
+            this.g = false;
+            return;
+        }
+        if (o && xi7Var.g() != xi7Var.f() && xi7Var.i() == xi7Var.f()) {
+            paint2.setColor(xi7Var.e(1, rxbVar));
+            paint.setColor(xi7Var.e(0, rxbVar));
+        } else {
+            paint2.setColor(xi7Var.e(0, rxbVar));
+            paint.setColor(xi7Var.e(1, rxbVar));
+        }
+        this.c.setColor(xi7Var.e(2, rxbVar));
+        this.f = xi7Var.h(o) != (o ? iArr2 : iArr)[0];
+        int j = xi7Var.j(o);
+        if (o) {
+            iArr = iArr2;
+        }
+        this.g = j != iArr[0];
     }
 }

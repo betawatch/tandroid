@@ -1,30 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ho8 extends fs4 {
-    public final i0c f;
+import android.media.session.PlaybackState;
+import android.os.Bundle;
 
-    public ho8(j0c j0cVar) {
-        super(j0cVar);
-        this.f = new i0c();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class ho8 {
+    public static Bundle a(PlaybackState playbackState) {
+        return playbackState.getExtras();
     }
 
-    @Override // fs4, j0c
-    public final g0c f(int i, g0c g0cVar, boolean z) {
-        j0c j0cVar = this.e;
-        g0c f = j0cVar.f(i, g0cVar, z);
-        if (!j0cVar.m(f.c, this.f, 0L).a()) {
-            f.f = true;
-            return f;
-        }
-        Object obj = g0cVar.a;
-        Object obj2 = g0cVar.b;
-        int i2 = g0cVar.c;
-        long j = g0cVar.d;
-        long j2 = g0cVar.e;
-        ga gaVar = ga.c;
-        f.h(obj, obj2, i2, j, j2, true);
-        return f;
+    public static void b(PlaybackState.Builder builder, Bundle bundle) {
+        builder.setExtras(bundle);
     }
 }

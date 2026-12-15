@@ -9,10 +9,10 @@ import android.graphics.RectF;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class vn0 extends View {
-    public final ho a;
+    public final io a;
     public float b;
     public ValueAnimator c;
     public int d;
@@ -21,15 +21,15 @@ public final class vn0 extends View {
     public vn0(Context context) {
         super(context);
         this.b = 1.0f;
-        ho hoVar = new ho(false, false, true);
-        this.a = hoVar;
-        hoVar.n(0.3f, 250L, r63.h);
-        hoVar.setCallback(this);
-        hoVar.w(am.M(11.5f));
-        hoVar.x(am.o());
-        hoVar.u(-1);
-        hoVar.t("", true, true);
-        hoVar.b = 17;
+        io ioVar = new io(false, false, true);
+        this.a = ioVar;
+        ioVar.n(0.3f, 250L, f73.h);
+        ioVar.setCallback(this);
+        ioVar.w(bm.M(11.5f));
+        ioVar.x(bm.o());
+        ioVar.u(-1);
+        ioVar.t("", true, true);
+        ioVar.b = 17;
         Paint paint = new Paint(1);
         this.e = paint;
         paint.setColor(-6915073);
@@ -43,9 +43,9 @@ public final class vn0 extends View {
         if (i > 0) {
             setVisibility(0);
         }
-        ho hoVar = this.a;
+        io ioVar = this.a;
         if (z) {
-            hoVar.a();
+            ioVar.a();
             if (i != this.d && i > 0) {
                 ValueAnimator valueAnimator = this.c;
                 if (valueAnimator != null) {
@@ -56,15 +56,15 @@ public final class vn0 extends View {
                 this.c = ofFloat;
                 ofFloat.addUpdateListener(new g0(this, (byte) 16));
                 this.c.addListener(new h0(this, (byte) 22));
-                j10.o(2.0f, this.c);
+                o40.p(2.0f, this.c);
                 this.c.setDuration(200L);
                 this.c.start();
             }
         }
         this.d = i;
-        int length = hoVar.i.length();
-        hoVar.t("x" + i, z, true);
-        int length2 = hoVar.i.length();
+        int length = ioVar.i.length();
+        ioVar.t("x" + i, z, true);
+        int length2 = ioVar.i.length();
         invalidate();
         if (length != length2) {
             requestLayout();
@@ -75,22 +75,22 @@ public final class vn0 extends View {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         canvas.save();
-        canvas.translate(am.M(3.0f), am.M(3.0f));
-        Rect rect = am.Q;
-        int M = am.M(8.0f);
-        ho hoVar = this.a;
-        rect.set(0, 0, M + ((int) hoVar.c()), am.M(20.0f));
-        RectF rectF = am.P;
+        canvas.translate(bm.M(3.0f), bm.M(3.0f));
+        Rect rect = bm.Q;
+        int M = bm.M(8.0f);
+        io ioVar = this.a;
+        rect.set(0, 0, M + ((int) ioVar.c()), bm.M(20.0f));
+        RectF rectF = bm.P;
         rectF.set(rect);
         if (this.b != 1.0f) {
             canvas.save();
             float f = this.b;
             canvas.scale(f, f, rect.centerX(), rect.centerY());
         }
-        canvas.drawRoundRect(rectF, am.M(10.0f), am.M(10.0f), this.e);
-        rect.set(0, 0, (int) rectF.width(), am.M(19.0f));
-        hoVar.setBounds(rect);
-        hoVar.draw(canvas);
+        canvas.drawRoundRect(rectF, bm.M(10.0f), bm.M(10.0f), this.e);
+        rect.set(0, 0, (int) rectF.width(), bm.M(19.0f));
+        ioVar.setBounds(rect);
+        ioVar.draw(canvas);
         if (this.b != 1.0f) {
             canvas.restore();
         }
@@ -99,6 +99,6 @@ public final class vn0 extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + am.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(26.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) (this.a.e() + bm.M(15.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(26.0f), TLObject.FLAG_30));
     }
 }

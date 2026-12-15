@@ -1,34 +1,76 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yh4 implements xkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yi4 b;
+public final class yh4 extends FrameLayout implements oxb {
+    public final Paint a;
+    public final float[] b;
+    private Path c;
+    public float d;
 
-    public /* synthetic */ yh4(yi4 yi4Var, byte b) {
-        this.a = b;
-        this.b = yi4Var;
+    public yh4(Activity activity) {
+        super(activity);
+        Paint paint = new Paint();
+        this.a = paint;
+        this.b = new float[8];
+        this.c = new Path();
+        setWillNotDraw(false);
+        paint.setColor(vxb.v0(null, vxb.xi, false));
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        yi4 yi4Var = this.b;
-        switch (b) {
-            case 0:
-                yi4Var.finishFragment();
-                break;
-            case 1:
-            case 3:
-                yi4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
-            case 2:
-            default:
-                yi4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
-                break;
+    public final void a(float f, float f2) {
+        float[] fArr = this.b;
+        fArr[7] = f;
+        fArr[6] = f;
+        fArr[1] = f;
+        fArr[0] = f;
+        fArr[5] = f2;
+        fArr[4] = f2;
+        fArr[3] = f2;
+        fArr[2] = f2;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float measuredWidth = getMeasuredWidth() / 2.0f;
+        this.c.rewind();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, measuredWidth - bm.X1(this.d, 0, bm.M(4.0f)), getMeasuredHeight());
+        a(bm.M(8.0f), bm.X1(this.d, 0, bm.M(8.0f)));
+        Path path = this.c;
+        Path.Direction direction = Path.Direction.CW;
+        float[] fArr = this.b;
+        path.addRoundRect(rectF, fArr, direction);
+        Path path2 = this.c;
+        Paint paint = this.a;
+        canvas.drawPath(path2, paint);
+        this.c.rewind();
+        rectF.set(measuredWidth + bm.X1(this.d, 0, bm.M(4.0f)), 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        a(bm.X1(this.d, 0, bm.M(8.0f)), bm.M(8.0f));
+        this.c.addRoundRect(rectF, fArr, direction);
+        canvas.drawPath(this.c, paint);
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        try {
+            this.a.setColor(vxb.v0(null, vxb.xi, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,50 +1,116 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class w16 extends hw1 {
-    public boolean Zd;
-    public final /* synthetic */ boolean ae;
-    public final /* synthetic */ long be;
-    public final /* synthetic */ x16 ce;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class w16 implements ov5 {
+    public static final /* synthetic */ long b;
+    public static final /* synthetic */ long c;
+    public static final /* synthetic */ long d;
+    private volatile /* synthetic */ Object _exceptionsHolder$volatile;
+    private volatile /* synthetic */ int _isCompleting$volatile = 0;
+    private volatile /* synthetic */ Object _rootCause$volatile;
+    public final uu7 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w16(x16 x16Var, Bundle bundle, boolean z, long j) {
-        super(bundle);
-        this.ce = x16Var;
-        this.ae = z;
-        this.be = j;
-        this.Zd = false;
+    static {
+        Unsafe unsafe = cy.a;
+        c = unsafe.objectFieldOffset(w16.class.getDeclaredField("_isCompleting$volatile"));
+        d = unsafe.objectFieldOffset(w16.class.getDeclaredField("_rootCause$volatile"));
+        b = unsafe.objectFieldOffset(w16.class.getDeclaredField("_exceptionsHolder$volatile"));
     }
 
-    public final void Kd(long j, TLRPC.Chat chat) {
-        if (am.F1(getParentActivity())) {
-            asb.c(getParentActivity(), this.currentAccount, -j, getUserConfig().f(), null, chat.admin_rights != null, chat.creator, this.ce.H0);
-        }
+    public w16(uu7 uu7Var, Throwable th) {
+        this.a = uu7Var;
+        this._rootCause$volatile = th;
     }
 
-    @Override // hw1, org.telegram.ui.ActionBar.e
-    public final void onBecomeFullyVisible() {
-        super.onBecomeFullyVisible();
-        if (this.Zd || !this.ae) {
+    public final void a(Throwable th) {
+        Throwable c2 = c();
+        if (c2 == null) {
+            cy.a.putObjectVolatile(this, d, th);
             return;
         }
-        this.Zd = true;
-        li7 messagesController = getMessagesController();
-        long j = this.be;
-        TLRPC.Chat M0 = messagesController.M0(Long.valueOf(j));
-        if (ve2.h(M0)) {
-            e41 K = m41.b0(this).K(R.raw.contact_check, jh6.M0(2131748801, null), jh6.M0(2131748800, null), new sg2(this, j, M0, (byte) 25));
-            K.s = false;
-            K.k(true);
-        } else {
-            e41 Q = m41.b0(this).Q(R.raw.contact_check, 36, jh6.M0(2131748801, null));
-            Q.s = false;
-            Q.k(true);
+        if (th != c2) {
+            Unsafe unsafe = cy.a;
+            long j = b;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            if (objectVolatile == null) {
+                unsafe.putObjectVolatile(this, j, th);
+                return;
+            }
+            if (!(objectVolatile instanceof Throwable)) {
+                if (objectVolatile instanceof ArrayList) {
+                    ((ArrayList) objectVolatile).add(th);
+                    return;
+                } else {
+                    e95.j(objectVolatile, "State is ");
+                    return;
+                }
+            }
+            if (th == objectVolatile) {
+                return;
+            }
+            ArrayList arrayList = new ArrayList(4);
+            arrayList.add(objectVolatile);
+            arrayList.add(th);
+            unsafe.putObjectVolatile(this, j, arrayList);
         }
+    }
+
+    @Override // ov5
+    public final uu7 b() {
+        return this.a;
+    }
+
+    public final Throwable c() {
+        return (Throwable) cy.a.getObjectVolatile(this, d);
+    }
+
+    public final boolean d() {
+        return c() != null;
+    }
+
+    public final boolean e() {
+        return cy.a.getIntVolatile(this, c) != 0;
+    }
+
+    public final ArrayList f(Throwable th) {
+        ArrayList arrayList;
+        Unsafe unsafe = cy.a;
+        long j = b;
+        Object objectVolatile = unsafe.getObjectVolatile(this, j);
+        if (objectVolatile == null) {
+            arrayList = new ArrayList(4);
+        } else if (objectVolatile instanceof Throwable) {
+            ArrayList arrayList2 = new ArrayList(4);
+            arrayList2.add(objectVolatile);
+            arrayList = arrayList2;
+        } else {
+            if (!(objectVolatile instanceof ArrayList)) {
+                e95.j(objectVolatile, "State is ");
+                return null;
+            }
+            arrayList = (ArrayList) objectVolatile;
+        }
+        Throwable c2 = c();
+        if (c2 != null) {
+            arrayList.add(0, c2);
+        }
+        if (th != null && !th.equals(c2)) {
+            arrayList.add(th);
+        }
+        unsafe.putObjectVolatile(this, j, upd.e);
+        return arrayList;
+    }
+
+    @Override // ov5
+    public final boolean isActive() {
+        return c() == null;
+    }
+
+    public final String toString() {
+        return "Finishing[cancelling=" + d() + ", completing=" + e() + ", rootCause=" + c() + ", exceptions=" + cy.a.getObjectVolatile(this, b) + ", list=" + this.a + ']';
     }
 }

@@ -1,167 +1,117 @@
 // default package
 
-import java.util.Locale;
-import java.util.Map;
-import java.util.regex.Pattern;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.util.StateSet;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class ol2 extends iv5 {
-    public static final Pattern e = cr6.n;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ol2 extends jo {
+    public final Rect s;
+    public Drawable w;
+    public boolean x;
 
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00da  */
-    /* JADX WARN: Removed duplicated region for block: B:52:0x0177  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x01cf  */
-    @Override // iv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final uo6 b() {
-        boolean z;
-        String str;
-        String str2;
-        int i = this.d + 1;
-        this.d = i;
-        cr6 cr6Var = this.a;
-        j01 j01Var = cr6Var.i;
-        if (j01Var == null) {
-            return e("]");
-        }
-        zsb zsbVar = (zsb) j01Var.e;
-        boolean z2 = j01Var.a;
-        if (!j01Var.c) {
-            cr6Var.i = (j01) j01Var.f;
-            return e("]");
-        }
-        cr6Var.g = i;
-        if (cr6Var.d() == '(') {
-            this.d++;
-            d();
-            cr6 cr6Var2 = this.a;
-            int i2 = this.d;
-            cr6Var2.g = i2;
-            int a = p1f.a(i2, cr6Var2.f);
-            if (a == -1) {
-                str = null;
-            } else {
-                char d = cr6Var2.d();
-                String str3 = cr6Var2.f;
-                int i3 = cr6Var2.g;
-                String substring = d == '<' ? str3.substring(i3 + 1, a - 1) : str3.substring(i3, a);
-                cr6Var2.g = a;
-                str = d74.a(substring);
-            }
-            this.d = this.a.g;
-            if (str != null) {
-                d();
-                String str4 = this.c;
-                int i4 = this.d;
-                if (e.matcher(str4.substring(i4 - 1, i4)).matches()) {
-                    cr6 cr6Var3 = this.a;
-                    int i5 = this.d;
-                    cr6Var3.g = i5;
-                    int c = p1f.c(i5, cr6Var3.f);
-                    if (c == -1) {
-                        str2 = null;
-                    } else {
-                        String substring2 = cr6Var3.f.substring(cr6Var3.g + 1, c - 1);
-                        cr6Var3.g = c;
-                        str2 = d74.a(substring2);
-                    }
-                    this.d = this.a.g;
-                    d();
-                } else {
-                    str2 = null;
-                }
-                cr6 cr6Var4 = this.a;
-                cr6Var4.g = this.d;
-                if (cr6Var4.d() == ')') {
-                    this.d++;
-                    z = true;
-                } else {
-                    this.d = i;
-                    z = false;
-                }
-                if (!z) {
-                    int i6 = this.d;
-                    cr6 cr6Var5 = this.a;
-                    cr6Var5.g = i6;
-                    if (i6 < cr6Var5.f.length() && cr6Var5.f.charAt(cr6Var5.g) == '[') {
-                        int i7 = cr6Var5.g + 1;
-                        int b = p1f.b(i7, cr6Var5.f);
-                        int i8 = b - i7;
-                        if (b != -1 && i8 <= 999 && b < cr6Var5.f.length() && cr6Var5.f.charAt(b) == ']') {
-                            cr6Var5.g = b + 1;
-                        }
-                    }
-                    int i9 = this.a.g;
-                    this.d = i9;
-                    int i10 = i9 - i6;
-                    String substring3 = i10 > 2 ? this.c.substring(i6, i10 + i6) : !j01Var.d ? this.c.substring(j01Var.b, i) : null;
-                    if (substring3 != null) {
-                        Pattern pattern = d74.a;
-                        String replaceAll = d74.c.matcher(substring3.substring(1, substring3.length() - 1).trim().toLowerCase(Locale.ROOT)).replaceAll(" ");
-                        cr6 cr6Var6 = this.a;
-                        cr6Var6.getClass();
-                        ac6 ac6Var = (ac6) ((Map) cr6Var6.a.c).get(replaceAll);
-                        if (ac6Var != null) {
-                            str = ac6Var.h;
-                            str2 = ac6Var.i;
-                            z = true;
-                        }
-                    }
-                }
-                if (z) {
-                    this.d = i;
-                    cr6 cr6Var7 = this.a;
-                    cr6Var7.i = (j01) cr6Var7.i.f;
-                    return e("]");
-                }
-                qr5 qr5Var = z2 ? new qr5(str, str2, (byte) 0) : new qr5(str, str2, (byte) 1);
-                uo6 uo6Var = (uo6) zsbVar.f;
-                while (uo6Var != null) {
-                    uo6 uo6Var2 = (uo6) uo6Var.f;
-                    qr5Var.b(uo6Var);
-                    uo6Var = uo6Var2;
-                }
-                xg3 xg3Var = (xg3) j01Var.g;
-                cr6 cr6Var8 = this.a;
-                cr6Var8.g = this.d;
-                cr6Var8.e(xg3Var);
-                this.d = this.a.g;
-                uo6 uo6Var3 = (uo6) qr5Var.c;
-                uo6 uo6Var4 = (uo6) qr5Var.d;
-                if (uo6Var3 != uo6Var4) {
-                    uye.b(uo6Var3, uo6Var4);
-                }
-                zsbVar.g();
-                cr6 cr6Var9 = this.a;
-                j01 j01Var2 = (j01) cr6Var9.i.f;
-                cr6Var9.i = j01Var2;
-                if (!z2) {
-                    while (j01Var2 != null) {
-                        if (!j01Var2.a) {
-                            j01Var2.c = false;
-                        }
-                        j01Var2 = (j01) j01Var2.f;
-                    }
-                }
-                return qr5Var;
-            }
-            z = false;
-        } else {
-            z = false;
-            str = null;
-        }
-        str2 = null;
-        if (!z) {
-        }
-        if (z) {
-        }
+    public ol2(Context context) {
+        super(context, false, false, false);
+        this.s = new Rect();
     }
 
-    @Override // iv5
-    public final char c() {
-        return ']';
+    public Rect getClickBounds() {
+        return this.s;
+    }
+
+    @Override // jo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.w != null) {
+            Rect bounds = getDrawable().getBounds();
+            Rect rect = this.s;
+            rect.set(bounds);
+            int ceil = (int) Math.ceil(getDrawable().c());
+            if (getDrawable().b == 3) {
+                rect.right = rect.left + ceil;
+            } else if (getDrawable().b == 5) {
+                rect.left = rect.right - ceil;
+            } else if (getDrawable().b == 17) {
+                int i = (rect.left + rect.right) / 2;
+                int i2 = ceil / 2;
+                rect.left = i - i2;
+                rect.right = i + i2;
+            }
+            rect.left -= getPaddingLeft();
+            rect.top -= getPaddingTop();
+            rect.right = getPaddingRight() + rect.right;
+            rect.bottom = getPaddingBottom() + rect.bottom;
+            this.w.setBounds(rect);
+            this.w.draw(canvas);
+        }
+        super.onDraw(canvas);
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean contains = getClickBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+        if (motionEvent.getAction() == 0 && contains) {
+            this.x = true;
+            Drawable drawable = this.w;
+            if (drawable != null) {
+                drawable.setHotspot(motionEvent.getX(), motionEvent.getY());
+                this.w.setState(new int[]{R.attr.state_pressed, R.attr.state_enabled});
+            }
+            invalidate();
+            return contains;
+        }
+        if (motionEvent.getAction() == 1) {
+            if (this.x && contains) {
+                callOnClick();
+            }
+            this.x = false;
+            Drawable drawable2 = this.w;
+            if (drawable2 != null) {
+                drawable2.setState(StateSet.NOTHING);
+                return contains;
+            }
+        } else if (motionEvent.getAction() == 3) {
+            this.x = false;
+            Drawable drawable3 = this.w;
+            if (drawable3 != null) {
+                drawable3.setState(StateSet.NOTHING);
+            }
+        }
+        return contains;
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public void setBackgroundDrawable(Drawable drawable) {
+        Drawable drawable2 = this.w;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+        }
+        this.w = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+        invalidate();
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.w || super.verifyDrawable(drawable);
     }
 }

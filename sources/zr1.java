@@ -1,92 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class zr1 implements View.OnTouchListener {
-    public View a;
-    public o8 b;
-    public final Rect c = new Rect();
-    public boolean d;
-    public boolean e;
-    public final ry4 f;
-    public final int[] h;
-    public View n;
-    public float r;
-    public float s;
-    public final /* synthetic */ ImageView w;
-    public final /* synthetic */ hw1 x;
+public final class zr1 implements q7, qu1 {
+    public final /* synthetic */ gw1 a;
 
-    public zr1(hw1 hw1Var, ImageView imageView) {
-        this.x = hw1Var;
-        this.w = imageView;
-        ry4 ry4Var = new ry4((Context) null, new dd3((Object) this, (byte) 19));
-        this.f = ry4Var;
-        this.h = new int[2];
-        ry4Var.v = true;
+    public /* synthetic */ zr1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
-    @Override // android.view.View.OnTouchListener
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        View view2;
-        this.a = view;
-        if (motionEvent.getAction() == 0) {
-            this.r = motionEvent.getX();
-            this.s = motionEvent.getY();
-            this.e = false;
-        }
-        this.f.a(motionEvent);
-        if (this.b != null && !this.d && motionEvent.getAction() == 2) {
-            View view3 = this.a;
-            int[] iArr = this.h;
-            view3.getLocationOnScreen(iArr);
-            float x = motionEvent.getX() + iArr[0];
-            float y = motionEvent.getY() + iArr[1];
-            this.b.getContentView().getLocationOnScreen(iArr);
-            float f = x - iArr[0];
-            float f2 = y - iArr[1];
-            this.n = null;
-            ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = (ActionBarPopupWindow$ActionBarPopupWindowLayout) this.b.getContentView();
-            for (int i = 0; i < actionBarPopupWindow$ActionBarPopupWindowLayout.getItemsCount(); i++) {
-                View childAt = actionBarPopupWindow$ActionBarPopupWindowLayout.M.getChildAt(i);
-                Rect rect = this.c;
-                childAt.getHitRect(rect);
-                childAt.getTag();
-                if (childAt.getVisibility() == 0 && childAt.isClickable()) {
-                    if (rect.contains((int) f, (int) f2)) {
-                        childAt.setPressed(true);
-                        childAt.setSelected(true);
-                        childAt.drawableHotspotChanged(f, f2 - childAt.getTop());
-                        this.n = childAt;
-                    } else {
-                        childAt.setPressed(false);
-                        childAt.setSelected(false);
-                    }
-                }
-            }
-        }
-        if ((motionEvent.getAction() == 2 && Math.abs(motionEvent.getX() - this.r) > am.e * 2.0f) || Math.abs(motionEvent.getY() - this.s) > am.e * 2.0f) {
-            this.e = true;
-            this.a.setPressed(false);
-            this.a.setSelected(false);
-        }
-        if (motionEvent.getAction() == 1 && !this.d && !this.e) {
-            View view4 = this.n;
-            if (view4 != null) {
-                view4.callOnClick();
-                this.d = true;
-                return true;
-            }
-            if (this.b == null && (view2 = this.a) != null) {
-                view2.callOnClick();
-            }
-        }
-        return true;
+    @Override // q7
+    public final void B() {
+        g3a.d(new ym1(this.a, (byte) 0));
+    }
+
+    @Override // qu1
+    public final void o(String str) {
+        this.a.pa(str, false);
+    }
+
+    @Override // qu1
+    public final void r(int i) {
+        this.a.k(i, 0, true, 0, true, 0);
+    }
+
+    @Override // q7
+    public final void m() {
+    }
+
+    @Override // qu1
+    public final void l(boolean z, boolean z2) {
     }
 }

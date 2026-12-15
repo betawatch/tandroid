@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.graphics.Paint;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class cx0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -27,19 +27,19 @@ public final /* synthetic */ class cx0 implements ValueAnimator.AnimatorUpdateLi
         switch (b) {
             case 0:
                 Paint paint = fy0Var.R;
-                paint.setColor(vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
+                paint.setColor(hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i));
                 fy0Var.F();
                 fy0Var.f.invalidate();
-                yw ywVar = fy0Var.Z0;
-                if (ywVar != null) {
-                    ywVar.b(am.B(paint.getColor()) <= 0.721f, false);
+                zw zwVar = fy0Var.Z0;
+                if (zwVar != null) {
+                    zwVar.b(bm.B(paint.getColor()) <= 0.721f, false);
                     fy0Var.Z0.setBackgroundColor(paint.getColor());
                 }
                 fy0Var.K();
                 break;
             default:
-                fy0Var.T = vo2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
-                fy0Var.i();
+                fy0Var.T = hp2.f(((Float) valueAnimator.getAnimatedValue()).floatValue(), i2, i);
+                fy0Var.h();
                 break;
         }
     }

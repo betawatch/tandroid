@@ -1,29 +1,22 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class n27 extends m27 {
-    @Override // m27
-    public final x37 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        x37 x37Var = new x37();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            t8d.i("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            ih6.i("packageName should be nonempty");
-            return null;
-        }
-        x37Var.a = new z37(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return x37Var;
-    }
+public final class n27 {
+    public final byte a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final Bundle e;
 
-    @Override // m27
-    public final void d(x37 x37Var) {
+    public n27(m27 m27Var) {
+        this.a = m27Var.a;
+        this.b = m27Var.b;
+        this.c = m27Var.c;
+        this.d = m27Var.d;
+        Bundle bundle = m27Var.e;
+        this.e = bundle == null ? Bundle.EMPTY : new Bundle(bundle);
     }
 }

@@ -1,18 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class j7f {
-    public static e0a a(byte[] bArr, Parcelable.Creator creator) {
-        f5f.h(creator);
-        Parcel obtain = Parcel.obtain();
-        obtain.unmarshall(bArr, 0, bArr.length);
-        obtain.setDataPosition(0);
-        e0a e0aVar = (e0a) creator.createFromParcel(obtain);
-        obtain.recycle();
-        return e0aVar;
+public final class j7f extends c2f {
+    public final byte[] c;
+
+    public j7f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
+    }
+
+    @Override // c2f
+    public final byte[] T() {
+        return this.c;
     }
 }

@@ -1,67 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class y3b implements xkc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ o5b b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ xkc d;
-    public final /* synthetic */ boolean[] e;
-    public final /* synthetic */ xkc f;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_stars;
 
-    public /* synthetic */ y3b(o5b o5bVar, int i, xkc xkcVar, boolean[] zArr, xkc xkcVar2) {
-        this.b = o5bVar;
-        this.c = i;
-        this.d = xkcVar;
-        this.e = zArr;
-        this.f = xkcVar2;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class y3b extends v3b {
+    public final boolean c;
+    public final ImageReceiver d;
+
+    public y3b(View view, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = true;
+        ImageReceiver imageReceiver = new ImageReceiver(view);
+        this.d = imageReceiver;
+        g9b.f1(imageReceiver, stargiftattributemodel.document, ov7.p2);
     }
 
-    @Override // xkc
-    public final void a(Object obj) {
-        byte b = this.a;
-        xkc xkcVar = this.f;
-        boolean[] zArr = this.e;
-        xkc xkcVar2 = this.d;
-        int i = this.c;
-        o5b o5bVar = this.b;
-        Boolean bool = (Boolean) obj;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                if (i > 0) {
-                    o5bVar.P();
-                }
-                if (xkcVar2 != null) {
-                    xkcVar2.a(bool.booleanValue() ? "paid" : "failed");
-                }
-                if (xkcVar != null) {
-                    xkcVar.a(Boolean.TRUE);
-                    break;
-                }
-                break;
-            default:
-                if (i > 0) {
-                    o5bVar.P();
-                }
-                if (xkcVar2 != null) {
-                    xkcVar2.a(Boolean.TRUE);
-                }
-                zArr[0] = true;
-                if (xkcVar != null) {
-                    xkcVar.a(bool.booleanValue() ? "paid" : "failed");
-                    break;
-                }
-                break;
+    @Override // v3b
+    public final void a() {
+        if (this.c) {
+            this.d.K();
         }
     }
 
-    public /* synthetic */ y3b(o5b o5bVar, boolean[] zArr, int i, xkc xkcVar, xkc xkcVar2) {
-        this.b = o5bVar;
-        this.e = zArr;
-        this.c = i;
-        this.d = xkcVar;
-        this.f = xkcVar2;
+    @Override // v3b
+    public final boolean b() {
+        return this.d.y() != null;
+    }
+
+    public y3b(mf0 mf0Var, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributemodel.name;
+        this.b = stargiftattributemodel.getRarityPermille();
+        this.c = false;
+        this.d = mf0Var.getImageReceiver();
     }
 }

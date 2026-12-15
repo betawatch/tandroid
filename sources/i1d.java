@@ -1,43 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.content.Context;
+import android.graphics.Canvas;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class i1d {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
+public final class i1d extends jo {
+    public final /* synthetic */ byte s;
+    public final /* synthetic */ l1d w;
 
-    public i1d(float f, float f2, float f3) {
-        this.b = f;
-        this.a = f;
-        this.d = f2;
-        this.e = f3;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ i1d(l1d l1dVar, Context context, byte b) {
+        super(context, false, true, true, true, true);
+        this.s = b;
+        this.w = l1dVar;
     }
 
-    public final void a(float f) {
-        this.b = f;
-        this.a = f;
-        this.c = 0.0f;
+    public final /* synthetic */ void e(Canvas canvas) {
+        super.onDraw(canvas);
     }
 
-    public final boolean b(float f) {
-        float sqrt = this.e * 2.0f * ((float) Math.sqrt(this.d));
-        while (f > 0.0f) {
-            float min = Math.min(f, 0.0020833334f);
-            float f2 = this.c;
-            float f3 = -this.d;
-            float f4 = this.a;
-            float f5 = ((((f4 - this.b) * f3) - (sqrt * f2)) * min) + f2;
-            this.c = f5;
-            this.a = (f5 * min) + f4;
-            f -= min;
+    public final /* synthetic */ void f(Canvas canvas) {
+        super.onDraw(canvas);
+    }
+
+    @Override // jo, android.view.View
+    public final void onDraw(Canvas canvas) {
+        byte b = this.s;
+        byte b2 = 17;
+        l1d l1dVar = this.w;
+        switch (b) {
+            case 0:
+                float c = getDrawable().c();
+                float a = l1dVar.a();
+                float min = (((c > 0.0f ? Math.min(1.0f, l1dVar.V / c) : 1.0f) - a) * l1dVar.U) + a;
+                l1dVar.b = min;
+                int save = canvas.save();
+                canvas.scale(min, min, 0.0f, getHeight() / 2.0f);
+                float e = (1.0f - l1dVar.U) * l1dVar.g0.e(false, l1dVar.e0);
+                io drawable = getDrawable();
+                Objects.requireNonNull(drawable);
+                l1dVar.c(e, new v2c(drawable, b2), new qxc(this, canvas, (byte) 12));
+                canvas.restoreToCount(save);
+                break;
+            default:
+                float e2 = (1.0f - l1dVar.U) * l1dVar.g0.e(false, l1dVar.e0);
+                io drawable2 = getDrawable();
+                Objects.requireNonNull(drawable2);
+                l1dVar.c(e2, new v2c(drawable2, b2), new qxc(this, canvas, (byte) 13));
+                break;
         }
-        boolean z = Math.abs(this.a - this.b) > 0.002f || Math.abs(this.c) > 0.02f;
-        if (!z) {
-            a(this.b);
-        }
-        return z;
     }
 }

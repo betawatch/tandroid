@@ -1,40 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class enf extends isf {
+public final class enf extends buf {
     private static final enf zzb;
     private int zzd;
-    private qsf zze;
-    private qsf zzf;
-    private tnf zzg;
+    private int zze;
+    private int zzf;
 
     static {
         enf enfVar = new enf();
         zzb = enfVar;
-        isf.e(enf.class, enfVar);
+        buf.e(enf.class, enfVar);
     }
 
-    public enf() {
-        euf eufVar = euf.d;
-        this.zze = eufVar;
-        this.zzf = eufVar;
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001\u001b\u0002\u001b\u0003ဉ\u0000", new Object[]{"zzd", "zze", cof.class, "zzf", qjf.class, "zzg"});
+            return new yvf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", iuf.s, "zzf"});
         }
         if (i2 == 3) {
             return new enf();
         }
         if (i2 == 4) {
-            return new jmf(zzb);
+            return new boe(zzb);
         }
         if (i2 != 5) {
             return null;

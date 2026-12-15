@@ -1,103 +1,89 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class hf4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ if4 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    public /* synthetic */ hf4(if4 if4Var, byte b) {
-        this.a = b;
-        this.b = if4Var;
+    public /* synthetic */ hf4(uf4 uf4Var, boolean z, String str, long j, long j2, Float f) {
+        this.e = uf4Var;
+        this.c = z;
+        this.f = str;
+        this.b = j;
+        this.d = j2;
+        this.h = f;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0066, code lost:
-    
-        if (r6 < r8) goto L28;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x008f  */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0111 A[LOOP:1: B:81:0x0107->B:83:0x0111, LOOP_END] */
     @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void run() {
-        qe4 qe4Var;
-        int i;
-        int i2;
-        byte b = this.a;
-        if4 if4Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                if4Var.b(false);
+                uf4 uf4Var = (uf4) this.e;
+                boolean z = this.c;
+                String str = (String) this.f;
+                long j = this.b;
+                long j2 = this.d;
+                Float f = (Float) this.h;
+                lh4 lh4Var = z ? (lh4) uf4Var.n.get(str) : (lh4) uf4Var.h.get(str);
+                if (lh4Var != null) {
+                    Utilities.d.b(new w40((Object) lh4Var, (Object) f, j2, j, (byte) 3));
+                    break;
+                } else if (j2 != 0) {
+                    uf4Var.y.put(str, Long.valueOf(j2));
+                    break;
+                }
                 break;
             default:
-                boolean z = if4Var.b;
-                int i3 = if4Var.a;
-                int f = (z ? li7.s1(i3).n4.p3 : li7.s1(i3).n4.q3).f();
-                ((ArrayList) if4Var.e).clear();
-                if (if4Var.b && !((ArrayList) if4Var.d).isEmpty()) {
-                    qe4Var = (qe4) ((ArrayList) if4Var.d).get(0);
-                    if (qe4Var.j && qe4Var.W0 >= 1048576 && !qe4Var.a && qe4Var.Y != 3) {
-                        if (qe4Var.k) {
-                            long j = qe4Var.a0;
-                            int i4 = qe4Var.J;
-                            if (i4 <= 0) {
-                                i4 = 1048576;
-                            }
-                            break;
-                        }
-                        ((cr3) if4Var.f).a((hf4) if4Var.g);
-                        ((cr3) if4Var.f).c((hf4) if4Var.g, 250L);
-                        i = 0;
-                        boolean z2 = false;
-                        int i5 = 0;
-                        while (i < ((ArrayList) if4Var.d).size()) {
-                            qe4 qe4Var2 = i > 0 ? (qe4) ((ArrayList) if4Var.d).get(i - 1) : null;
-                            qe4 qe4Var3 = (qe4) ((ArrayList) if4Var.d).get(i);
-                            if (qe4Var == null || qe4Var3 == qe4Var || (qe4Var3.p0 == qe4Var.p0 && ys3.d())) {
-                                if (i > 0 && !z2) {
-                                    if (if4Var.b && qe4Var2 != null && qe4Var2.j && qe4Var2.W0 >= 1048576 && qe4Var3.W0 <= 0) {
-                                        z2 = true;
-                                    }
-                                    if (i5 > 0 && qe4Var3.W0 == 0) {
-                                        z2 = true;
-                                    }
+                yfb yfbVar = (yfb) this.e;
+                long j3 = this.b;
+                boolean z2 = this.c;
+                TL_stories.PeerStories peerStories = (TL_stories.PeerStories) this.f;
+                long j4 = this.d;
+                TLObject tLObject = (TLObject) this.h;
+                yfbVar.D.remove(Long.valueOf(j3));
+                if (!z2) {
+                    peerStories = yfbVar.x(j4);
+                }
+                if (peerStories != null) {
+                    byte b = 0;
+                    if (tLObject instanceof TL_stories.TL_stories_stories) {
+                        TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
+                        for (int i = 0; i < tL_stories_stories.stories.size(); i++) {
+                            for (int i2 = 0; i2 < peerStories.stories.size(); i2++) {
+                                if (peerStories.stories.get(i2).id == tL_stories_stories.stories.get(i).id) {
+                                    peerStories.stories.set(i2, tL_stories_stories.stories.get(i));
+                                    yfbVar.Y(j4, tL_stories_stories.stories.get(i));
                                 }
-                                if (qe4Var3.a) {
-                                    f++;
-                                } else {
-                                    if (!z2 && i < f) {
-                                        ((ArrayList) if4Var.e).add(qe4Var3);
-                                    } else if (qe4Var3.S && !qe4Var3.Z) {
-                                        qe4Var3.j();
-                                    }
-                                    i5 = qe4Var3.W0;
-                                }
-                            } else if (qe4Var3.S && !qe4Var3.Z) {
-                                qe4Var3.j();
                             }
-                            i++;
                         }
-                        for (i2 = 0; i2 < ((ArrayList) if4Var.e).size(); i2++) {
-                            ((qe4) ((ArrayList) if4Var.e).get(i2)).p();
+                        if (!z2) {
+                            jgb jgbVar = yfbVar.k;
+                            jgbVar.b.a.b(new igb(jgbVar, peerStories, b));
                         }
-                        if4Var.c = false;
-                        break;
                     }
+                    ov7.f(yfbVar.a).k(ov7.A5, new Object[0]);
+                    break;
                 }
-                qe4Var = null;
-                i = 0;
-                boolean z22 = false;
-                int i52 = 0;
-                while (i < ((ArrayList) if4Var.d).size()) {
-                }
-                while (i2 < ((ArrayList) if4Var.e).size()) {
-                }
-                if4Var.c = false;
                 break;
         }
+    }
+
+    public /* synthetic */ hf4(yfb yfbVar, long j, boolean z, TL_stories.PeerStories peerStories, long j2, TLObject tLObject) {
+        this.e = yfbVar;
+        this.b = j;
+        this.c = z;
+        this.f = peerStories;
+        this.d = j2;
+        this.h = tLObject;
     }
 }

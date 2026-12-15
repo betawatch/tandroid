@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class v4f implements fy7 {
-    public static final v4f a = new v4f();
+public enum v4f {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(yxe.class, yxe.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    static {
-        gwb.y(gwb.p(wvd.class, new rtd(1)));
-    }
+    public final Class a;
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    v4f(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

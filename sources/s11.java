@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.Map;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class s11 implements DialogInterface.OnCancelListener {
     public final /* synthetic */ byte a;
@@ -22,18 +22,18 @@ public final /* synthetic */ class s11 implements DialogInterface.OnCancelListen
         int i = this.b;
         switch (b) {
             case 0:
-                ConnectionsManager.getInstance(djc.t0).cancelRequest(i, true);
+                ConnectionsManager.getInstance(wkc.t0).cancelRequest(i, true);
                 break;
             default:
-                jh6 D0 = jh6.D0();
+                fi6 D0 = fi6.D0();
                 if (i != 0) {
                     Iterator it = D0.T.entrySet().iterator();
                     while (it.hasNext()) {
-                        fh6 fh6Var = (fh6) ((Map.Entry) it.next()).getValue();
-                        if (fh6Var.c == i) {
-                            ConnectionsManager.getInstance(fh6Var.d).cancelRequest(i, true);
+                        bi6 bi6Var = (bi6) ((Map.Entry) it.next()).getValue();
+                        if (bi6Var.c == i) {
+                            ConnectionsManager.getInstance(bi6Var.d).cancelRequest(i, true);
                             it.remove();
-                            fh6Var.a();
+                            bi6Var.a();
                             break;
                         }
                     }

@@ -1,43 +1,23 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.ContentInfo;
+import android.view.View;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class hrc extends krc {
-    public boolean a = false;
-    public int b = 0;
-    public final /* synthetic */ irc c;
-
-    public hrc(irc ircVar) {
-        this.c = ircVar;
+public abstract class hrc {
+    public static String[] a(View view) {
+        return view.getReceiveContentMimeTypes();
     }
 
-    @Override // krc, jrc
-    public final void b() {
-        if (this.a) {
-            return;
+    public static ry2 b(View view, ry2 ry2Var) {
+        ContentInfo e = ry2Var.a.e();
+        Objects.requireNonNull(e);
+        ContentInfo performReceiveContent = view.performReceiveContent(e);
+        if (performReceiveContent == null) {
+            return null;
         }
-        this.a = true;
-        krc krcVar = (krc) this.c.e;
-        if (krcVar != null) {
-            krcVar.b();
-        }
-    }
-
-    @Override // jrc
-    public final void c() {
-        int i = this.b + 1;
-        this.b = i;
-        irc ircVar = this.c;
-        if (i == ((ArrayList) ircVar.c).size()) {
-            krc krcVar = (krc) ircVar.e;
-            if (krcVar != null) {
-                krcVar.c();
-            }
-            this.b = 0;
-            this.a = false;
-            ircVar.b = false;
-        }
+        return performReceiveContent == e ? ry2Var : new ry2(new py2(performReceiveContent));
     }
 }

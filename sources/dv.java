@@ -1,45 +1,55 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_iv;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class dv extends hb5 {
-    public final /* synthetic */ iv S;
+public final class dv extends lg9 {
+    public final /* synthetic */ jv a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dv(iv ivVar) {
-        super(true);
-        this.S = ivVar;
+    public dv(jv jvVar) {
+        this.a = jvVar;
     }
 
-    @Override // gb5, pa6, kf9
-    public final boolean x0() {
-        return false;
-    }
-
-    @Override // hb5
-    public final boolean z1(int i) {
-        byte b;
-        iv ivVar = this.S;
-        ArrayList<TL_iv.PageBlock> arrayList = ivVar.s.items;
-        TL_iv.PageBlock pageBlock = arrayList.get((arrayList.size() - i) - 1);
-        hv hvVar = ivVar.w;
-        u97 u97Var = (u97) hvVar.b.get(pageBlock);
-        if (u97Var.a != u97Var.b && (b = u97Var.c) == u97Var.d && b != 0) {
-            int size = hvVar.a.size();
-            for (int i2 = 0; i2 < size; i2++) {
-                u97 u97Var2 = (u97) hvVar.a.get(i2);
-                if (u97Var2 != u97Var) {
-                    byte b2 = u97Var2.c;
-                    byte b3 = u97Var.c;
-                    if (b2 <= b3 && u97Var2.d >= b3) {
-                        return true;
-                    }
+    @Override // lg9
+    public final void d(Rect rect, View view, RecyclerView recyclerView, yg9 yg9Var) {
+        iv ivVar = this.a.w;
+        int i = 0;
+        rect.bottom = 0;
+        pa7 pa7Var = view instanceof zv ? (pa7) ivVar.b.get(((zv) view).O) : view instanceof uw ? (pa7) ivVar.b.get(((uw) view).M) : null;
+        if (pa7Var == null || pa7Var.m == null) {
+            return;
+        }
+        Point point = bm.q;
+        float max = Math.max(point.x, point.y) * 0.5f;
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            if (i2 >= pa7Var.m.length) {
+                break;
+            }
+            i3 += (int) Math.ceil(r2[i2] * max);
+            i2++;
+        }
+        int N = (bm.N(11.0f) * (pa7Var.d - pa7Var.c)) + i3;
+        int size = ivVar.a.size();
+        while (true) {
+            if (i < size) {
+                pa7 pa7Var2 = (pa7) ivVar.a.get(i);
+                byte b = pa7Var2.c;
+                byte b2 = pa7Var.c;
+                if (b == b2 && ((pa7Var2.a != pa7Var.a || pa7Var2.b != pa7Var.b || b != b2 || pa7Var2.d != pa7Var.d) && b == b2)) {
+                    N = ms9.f(4.0f, (int) Math.ceil(max * pa7Var2.f), N);
+                    break;
                 }
+                i++;
+            } else {
+                break;
             }
         }
-        return false;
+        rect.bottom = -N;
     }
 }

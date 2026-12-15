@@ -1,43 +1,38 @@
 // default package
 
-import java.util.HashMap;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class t08 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v08 b;
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ t08(v08 v08Var, byte b) {
-        this.a = b;
-        this.b = v08Var;
+    public /* synthetic */ t08(int i, String str) {
+        this.c = i;
+        this.b = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        v08 v08Var = this.b;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = v08Var.n1;
-                editTextBoldCursor.requestFocus();
-                am.H3(editTextBoldCursor);
-                break;
-            case 1:
-                nza nzaVar = v08Var.j1;
-                if (nzaVar != null) {
-                    nzaVar.run();
-                }
-                v08Var.dismiss();
+                e41 t = a18.h().t(fi6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
                 break;
             default:
-                int i = v08Var.a;
-                String str = v08Var.h1.slug;
-                HashMap hashMap = b08.a;
-                zk7 a0 = zk7.a0(i);
-                a0.a.b(new fk7(a0, str, (byte) 1));
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
                 break;
         }
+    }
+
+    public /* synthetic */ t08(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

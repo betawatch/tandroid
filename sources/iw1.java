@@ -1,107 +1,88 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.RadialGradient;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.media.session.MediaSession;
+import android.os.Build;
+import android.os.Bundle;
+import android.text.style.LineHeightSpan;
 import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.view.WindowInsets;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class iw1 extends LinearLayout {
-    public final ewb a;
-    public final ao2 b;
-    public final ao2 c;
-    public float d;
-
-    public iw1(tm0 tm0Var, ur1 ur1Var, ewb ewbVar, Context context) {
-        super(context);
-        ao2 ao2Var = new ao2(this);
-        this.b = ao2Var;
-        ao2 ao2Var2 = new ao2(this);
-        this.c = ao2Var2;
-        this.a = ewbVar;
-        jw1 c = jw1.c(tm0Var, ur1Var, ewbVar, context);
-        ao2Var.b = c;
-        byte b = 1;
-        c.setOnClickListener(new f20(b));
-        n7f.b((jw1) ao2Var.b, 0.065f, 2.0f);
-        jw1 c2 = jw1.c(tm0Var, ur1Var, ewbVar, context);
-        ao2Var2.b = c2;
-        c2.setOnClickListener(new f20(b));
-        n7f.b((jw1) ao2Var2.b, 0.065f, 2.0f);
-        a(ao2Var, jh6.M0(2131745919, null), R.drawable.input_reply, false);
-        a(ao2Var2, jh6.M0(2131750541, null), R.drawable.input_forward, true);
-        setOrientation(0);
-        setClipChildren(false);
-        addView((jw1) ao2Var.b, b1f.m(1.0f, 0, 56, 1, -1, 0));
-        addView((jw1) ao2Var2.b, b1f.m(1.0f, 0, 56, -1, 1, 0));
-    }
-
-    public final void a(ao2 ao2Var, String str, int i, boolean z) {
-        Drawable drawable;
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        textView.setGravity(16);
-        textView.setTextSize(1, 15.0f);
-        textView.setPadding(am.M(21.0f), 0, am.M(21.0f), 0);
-        textView.setCompoundDrawablePadding(am.M(6.0f));
-        int i2 = jwb.Ml;
-        ewb ewbVar = this.a;
-        hxb.X(textView, i2, ewbVar);
-        textView.setTypeface(am.o());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        hxb.x(this, mutate, jwb.Ll, ewbVar, PorterDuff.Mode.MULTIPLY);
-        if (z) {
-            drawable = mutate;
-            mutate = null;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class iw1 {
+    public static void a(lob lobVar, View view) {
+        if (Build.VERSION.SDK_INT >= 29) {
+            lobVar.a(view.getUniqueDrawingId());
         } else {
-            drawable = null;
+            lobVar.b = true;
         }
-        textView.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, mutate, (Drawable) null);
-        ao2Var.c = textView;
-        ((jw1) ao2Var.b).addView(textView, b1f.e(-2, -2, 17));
     }
 
-    public final void b(ao2 ao2Var) {
-        float f = this.d * ((on0) ao2Var.d).e;
-        float f2 = (1.0f - f) * (-am.M(54.0f));
-        float interpolation = (1.0f - uo.a.getInterpolation(f)) * (getMeasuredWidth() / 2.0f);
-        if (ao2Var == this.b) {
-            interpolation *= -1.0f;
-        }
-        ((jw1) ao2Var.b).setTranslationX(interpolation);
-        ((jw1) ao2Var.b).setTranslationY(f2);
-        ((jw1) ao2Var.b).setAlpha(f);
-        ((jw1) ao2Var.b).setVisibility(f > 0.0f ? 0 : 4);
+    public static /* synthetic */ RadialGradient b(float f, float f2, float f3, long[] jArr, float[] fArr) {
+        return new RadialGradient(f, f2, f3, jArr, fArr, Shader.TileMode.CLAMP);
     }
 
-    public View getForwardButton() {
-        return (jw1) this.c.b;
+    public static /* synthetic */ RenderNode c() {
+        return new RenderNode("WebViewSwipeContainer");
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        b(this.c);
-        b(this.b);
+    public static /* synthetic */ RenderNode d(String str) {
+        return new RenderNode(str);
     }
 
-    public void setForwardButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((jw1) this.c.b).setOnClickListener(onClickListener);
+    public static /* synthetic */ MediaSession e(Context context, String str) {
+        return new MediaSession(context, str, null);
     }
 
-    public void setReplyButtonOnClickListener(View.OnClickListener onClickListener) {
-        ((jw1) this.b.b).setOnClickListener(onClickListener);
+    public static /* synthetic */ MediaSession f(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str, bundle);
     }
 
-    public void setTotalVisibilityFactor(float f) {
-        if (this.d != f) {
-            this.d = f;
-            b(this.c);
-            b(this.b);
-        }
+    public static /* synthetic */ LineHeightSpan.Standard g(int i) {
+        return new LineHeightSpan.Standard(i);
+    }
+
+    public static /* synthetic */ WindowInsets.Builder h() {
+        return new WindowInsets.Builder();
+    }
+
+    public static /* synthetic */ WindowInsets.Builder i(WindowInsets windowInsets) {
+        return new WindowInsets.Builder(windowInsets);
+    }
+
+    public static /* synthetic */ void j() {
+    }
+
+    public static /* synthetic */ RenderNode k() {
+        return new RenderNode(null);
+    }
+
+    public static /* synthetic */ void l() {
+    }
+
+    public static /* synthetic */ RenderNode m() {
+        return new RenderNode("debug");
+    }
+
+    public static /* synthetic */ void n() {
+    }
+
+    public static /* synthetic */ RenderNode o() {
+        return new RenderNode("glass-fade-overlay-only");
+    }
+
+    public static /* synthetic */ void p() {
+    }
+
+    public static /* synthetic */ RenderNode q() {
+        return new RenderNode("glass-fade-content");
+    }
+
+    public static /* synthetic */ RenderNode r() {
+        return new RenderNode("styleMorph");
     }
 }

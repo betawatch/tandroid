@@ -1,104 +1,218 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import android.opengl.GLUtils;
+import android.opengl.Matrix;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class uw4 extends LinearLayout {
-    public final l61 a;
-    public final l61 b;
-    public final l61 c;
-    public final long d;
+public final class uw4 implements GLSurfaceView.Renderer {
+    public final boolean D;
+    public final byte E;
+    public boolean F;
+    public float G;
+    public int a;
+    public int b;
+    public vr5 c;
+    public float l;
+    public final Context q;
+    public Bitmap r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public int x;
+    public int y;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public volatile float f = 0.0f;
+    public volatile float g = 0.0f;
+    public volatile float h = 1.0f;
+    public float i = 0.0f;
+    public volatile float j = 0.0f;
+    public float k = 0.0f;
+    public final float[] m = new float[16];
+    public final float[] n = new float[16];
+    public final float[] o = new float[16];
+    public final float[] p = new float[16];
+    public int z = vxb.Ek;
+    public int A = vxb.Fk;
+    public final int B = vxb.Ok;
+    public final int C = vxb.Pk;
 
-    public uw4(Context context, int i) {
-        super(context);
-        TLRPC.TL_emojiList a = yc0.a(i);
-        setOrientation(1);
-        lf0 lf0Var = new lf0(context);
-        lf0Var.setImageDrawable(new z99(R.raw.utyan_gallery, am.M(110.0f), am.M(110.0f)));
-        if (!am.R1()) {
-            addView(lf0Var, b1f.r(ru7.u1, ru7.u1, 49));
+    /* JADX WARN: Multi-variable type inference failed */
+    public uw4(Context context, int i, int i2) {
+        this.l = 0.0f;
+        this.q = context;
+        this.D = i;
+        this.E = i2;
+        if (i2 == 2) {
+            this.l = 1.0f;
         }
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 20.0f);
-        hxb.X(textView, jwb.G6, null);
-        textView.setGravity(1);
-        textView.setText(jh6.M0(2131750438, null));
-        textView.setTypeface(am.o());
-        addView(textView, b1f.t(-2, -2, 49, 0, 15, 0, 7));
-        TextView textView2 = new TextView(context);
-        textView2.setTextSize(1, 14.0f);
-        hxb.X(textView2, jwb.c7, null);
-        textView2.setGravity(1);
-        textView2.setText(jh6.M0(djc.h(i).p() ? 2131750433 : 2131750434, null));
-        textView2.setMaxWidth(am.M(260.0f));
-        textView2.setLineSpacing(am.M(2.0f), 1.0f);
-        addView(textView2, b1f.t(-2, -2, 49, 0, 0, 0, 14));
-        l61 l61Var = new l61(null, context, true);
-        this.a = l61Var;
-        l61Var.f();
-        l61Var.i(jh6.M0(2131750437, null), false, true);
-        addView(l61Var, b1f.r(-2, 44, 49));
-        l61 l61Var2 = new l61(null, context, false);
-        this.b = l61Var2;
-        l61Var2.f();
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
-        spannableStringBuilder.setSpan(new wo2(R.drawable.outline_attach_camera_24, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) jh6.M0(2131750435, null));
-        l61Var2.i(spannableStringBuilder, false, true);
-        addView(l61Var2, b1f.t(-2, 44, 49, 0, 8, 0, 0));
-        l61 l61Var3 = new l61(null, context, false);
-        this.c = l61Var3;
-        l61Var3.f();
-        l61Var3.setVisibility(8);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("c");
-        ArrayList<Long> arrayList = a.document_id;
-        if (arrayList == null || arrayList.isEmpty()) {
-            this.d = 0L;
-        } else {
-            long longValue = a.document_id.get(0).longValue();
-            this.d = longValue;
-            spannableStringBuilder2.setSpan(new an(longValue, (Paint.FontMetricsInt) null), 0, 1, 33);
-            spannableStringBuilder2.append((CharSequence) "  ");
-        }
-        spannableStringBuilder2.append((CharSequence) jh6.M0(2131743371, null));
-        l61Var3.i(spannableStringBuilder2, false, true);
-        addView(l61Var3, b1f.t(-2, 44, 49, 0, 1, 0, 0));
+        b();
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_31);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30);
-        l61 l61Var = this.a;
-        l61Var.setUseWrapContent(true);
-        l61 l61Var2 = this.b;
-        l61Var2.setUseWrapContent(true);
-        l61 l61Var3 = this.c;
-        l61Var3.setUseWrapContent(true);
-        l61Var.measure(makeMeasureSpec, makeMeasureSpec2);
-        l61Var2.measure(makeMeasureSpec, makeMeasureSpec2);
-        l61Var3.measure(makeMeasureSpec, makeMeasureSpec2);
-        l61Var.setUseWrapContent(false);
-        l61Var2.setUseWrapContent(false);
-        l61Var3.setUseWrapContent(false);
-        int max = Math.max(Math.max(l61Var.getMeasuredWidth(), l61Var2.getMeasuredWidth()), l61Var3.getMeasuredWidth());
-        l61Var.getLayoutParams().width = am.M(80.0f) + max;
-        l61Var2.getLayoutParams().width = am.M(80.0f) + max;
-        l61Var3.getLayoutParams().width = am.M(80.0f) + max;
-        super.onMeasure(i, i2);
+    public static int a(int i, String str) {
+        int[] iArr = new int[1];
+        int glCreateShader = GLES20.glCreateShader(i);
+        if (glCreateShader == 0) {
+            return 0;
+        }
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        throw new RuntimeException("Could not compile program: " + GLES20.glGetShaderInfoLog(glCreateShader) + " " + str);
     }
 
-    public void setUseAnEmojiVisible(boolean z) {
-        this.c.setVisibility(z ? 0 : 8);
+    public final void b() {
+        int i = vxb.b5;
+        boolean z = false;
+        this.w = hp2.h(vxb.v0(null, i, false)) < 0.5d;
+        this.x = hp2.f(this.l, vxb.v0(null, this.z, false), vxb.v0(null, this.B, false));
+        this.y = hp2.f(this.l, vxb.v0(null, this.A, false), vxb.v0(null, this.C, false));
+        if (this.D && hp2.h(vxb.v0(null, i, false)) < 0.5d) {
+            z = true;
+        }
+        this.F = z;
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        GLES20.glClear(16640);
+        GLES20.glEnable(2929);
+        Matrix.setLookAtM(this.o, 0, 0.0f, this.E == 4 ? 40.0f : 0.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(this.p, 0);
+        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
+        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
+        float[] fArr = this.m;
+        Matrix.multiplyMM(fArr, 0, this.n, 0, fArr, 0);
+        vr5 vr5Var = this.c;
+        if (vr5Var != null) {
+            vr5Var.b = (float) Math.toRadians(this.d + this.f);
+            this.c.c = (float) Math.toRadians(this.i + this.j);
+            this.c.d = (float) Math.toRadians(this.g);
+            this.c.e = this.h;
+            vr5 vr5Var2 = this.c;
+            vr5Var2.getClass();
+            vr5Var2.J = this.w;
+            vr5Var2.E = this.x;
+            vr5Var2.F = this.y;
+            float[] fArr2 = this.m;
+            float[] fArr3 = this.p;
+            int i = this.a;
+            int i2 = this.b;
+            float f = this.s;
+            float f2 = this.u;
+            float f3 = this.t;
+            float f4 = this.v;
+            float f5 = this.k;
+            float f6 = this.l;
+            float f7 = this.G;
+            if (vr5Var2.a != null) {
+                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f7, 0.1f)) / 0.22f) + vr5Var2.z);
+                vr5Var2.z = min;
+                mo3 mo3Var = vr5Var2.a;
+                mo3Var.B = vr5Var2.e;
+                mo3Var.C = (byte) 0;
+                mo3Var.c(i, i2, vr5Var2.b, vr5Var2.c, vr5Var2.d, f7, min * vr5Var2.A, f5, false);
+                return;
+            }
+            if (vr5Var2.Z != null) {
+                GLES20.glBindTexture(3553, vr5Var2.o);
+                GLUtils.texImage2D(3553, 0, vr5Var2.Z, 0);
+                vr5Var2.Z = null;
+            }
+            GLES20.glUniform1i(vr5Var2.l, 0);
+            GLES20.glUniform1f(vr5Var2.s, vr5Var2.x);
+            GLES20.glUniform1f(vr5Var2.t, vr5Var2.z);
+            GLES20.glUniform1f(vr5Var2.v, f5);
+            GLES20.glUniform1f(vr5Var2.w, f6);
+            GLES20.glUniformMatrix4fv(vr5Var2.g, 1, false, fArr2, 0);
+            GLES20.glUniformMatrix4fv(vr5Var2.h, 1, false, fArr3, 0);
+            GLES20.glUniform1f(vr5Var2.K, vr5Var2.B);
+            GLES20.glUniform1f(vr5Var2.L, vr5Var2.C);
+            GLES20.glUniform1f(vr5Var2.M, vr5Var2.D);
+            GLES20.glUniform1f(vr5Var2.P, vr5Var2.G);
+            GLES20.glUniform3f(vr5Var2.N, Color.red(vr5Var2.E) / 255.0f, Color.green(vr5Var2.E) / 255.0f, Color.blue(vr5Var2.E) / 255.0f);
+            GLES20.glUniform3f(vr5Var2.O, Color.red(vr5Var2.F) / 255.0f, Color.green(vr5Var2.F) / 255.0f, Color.blue(vr5Var2.F) / 255.0f);
+            GLES20.glUniform3f(vr5Var2.Q, Color.red(vr5Var2.H) / 255.0f, Color.green(vr5Var2.H) / 255.0f, Color.blue(vr5Var2.H) / 255.0f);
+            GLES20.glUniform3f(vr5Var2.R, Color.red(vr5Var2.I) / 255.0f, Color.green(vr5Var2.I) / 255.0f, Color.blue(vr5Var2.I) / 255.0f);
+            GLES20.glUniform2f(vr5Var2.S, i, i2);
+            GLES20.glUniform4f(vr5Var2.T, f, f2, f3, f4);
+            GLES20.glUniform1i(vr5Var2.W, vr5Var2.J ? 1 : 0);
+            float f8 = vr5Var2.d0 + f7;
+            vr5Var2.d0 = f8;
+            GLES20.glUniform1f(vr5Var2.X, f8);
+            for (int i3 = 0; i3 < vr5Var2.a0; i3++) {
+                int i4 = i3 * 3;
+                GLES20.glBindBuffer(34962, vr5Var2.c0[i4]);
+                GLES20.glVertexAttribPointer(vr5Var2.q, 2, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, vr5Var2.c0[i4 + 1]);
+                GLES20.glVertexAttribPointer(vr5Var2.r, 3, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, vr5Var2.c0[i4 + 2]);
+                GLES20.glVertexAttribPointer(vr5Var2.p, 3, 5126, false, 0, 0);
+                GLES20.glUniform1i(vr5Var2.U, i3);
+                GLES20.glUniform1i(vr5Var2.V, vr5Var2.b0);
+                GLES20.glDrawArrays(4, 0, vr5Var2.y[i3] / 3);
+            }
+            float f9 = vr5Var2.z;
+            if (f9 < 1.0f) {
+                float f10 = f9 + 0.07272727f;
+                vr5Var2.z = f10;
+                if (f10 > 1.0f) {
+                    vr5Var2.z = 1.0f;
+                }
+            }
+            float f11 = vr5Var2.x + 5.0E-4f;
+            vr5Var2.x = f11;
+            if (f11 > 1.0f) {
+                vr5Var2.x = f11 - 1.0f;
+            }
+        }
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        GLES20.glViewport(0, 0, i, i2);
+        Matrix.perspectiveM(this.n, 0, this.E == 4 ? 12.0f : 53.13f, i / i2, 1.0f, 200.0f);
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        vr5 vr5Var = this.c;
+        if (vr5Var != null) {
+            mo3 mo3Var = vr5Var.a;
+            if (mo3Var != null) {
+                mo3Var.b();
+                vr5Var.a = null;
+            } else {
+                GLES20.glDeleteProgram(vr5Var.f);
+            }
+        }
+        vr5 vr5Var2 = new vr5(this.q, this.E);
+        this.c = vr5Var2;
+        Bitmap bitmap = this.r;
+        if (bitmap != null && vr5Var2.a == null) {
+            vr5Var2.Z = bitmap;
+        }
+        if (this.F) {
+            vr5Var2.B = 1.0f;
+            vr5Var2.C = 0.2f;
+        }
     }
 }

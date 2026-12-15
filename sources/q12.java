@@ -3,7 +3,7 @@
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class q12 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class q12 extends AnimatorListenerAdapter {
                 b32 b32Var = a22Var.e;
                 if (z) {
                     b32Var.B2.setVisibility(8);
-                    M = am.M(36.0f);
+                    M = bm.M(36.0f);
                 } else {
                     b32Var.I2.setVisibility(8);
                     M = 0;
@@ -59,7 +59,7 @@ public final class q12 extends AnimatorListenerAdapter {
                 if (this.b) {
                     b32Var.I2.setAlpha(0.0f);
                     b32Var.I2.setVisibility(0);
-                    int M = am.M(36.0f);
+                    int M = bm.M(36.0f);
                     for (int i = 0; i < b32Var.G1.size(); i++) {
                         ((w32) b32Var.G1.valueAt(i)).setMeasureOffsetY(M);
                     }

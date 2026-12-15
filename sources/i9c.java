@@ -1,36 +1,35 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.os.Build;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class i9c extends Drawable {
-    public Paint a;
-    public RectF b;
+public final class i9c extends rg9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s9c b;
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(am.M(1.0f), (rectF.height() - am.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, am.M(14.0f), am.M(14.0f), this.a);
+    public /* synthetic */ i9c(s9c s9cVar, byte b) {
+        this.a = b;
+        this.b = s9cVar;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.a.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // rg9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        qt3 qt3Var;
+        byte b = this.a;
+        s9c s9cVar = this.b;
+        switch (b) {
+            case 0:
+                s9cVar.A0();
+                break;
+            default:
+                if (Build.VERSION.SDK_INT >= 31 && (qt3Var = s9cVar.i1) != null) {
+                    qt3Var.f(i, i2);
+                    s9cVar.z0();
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import android.text.style.ImageSpan;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class c22 implements TextWatcher {
     public boolean a;
@@ -24,15 +24,15 @@ public final class c22 implements TextWatcher {
         boolean z;
         int i;
         b32 b32Var = this.d;
-        ewb ewbVar = b32Var.a;
-        io ioVar = b32Var.A0;
+        rxb rxbVar = b32Var.a;
+        jo joVar = b32Var.A0;
         b22 b22Var = b32Var.Y1;
         int i2 = b32Var.N2;
-        io ioVar2 = b32Var.B0;
+        jo joVar2 = b32Var.B0;
         if (this.b != TextUtils.isEmpty(editable)) {
             p22 p22Var = b32Var.H1;
             if (p22Var != null) {
-                p22Var.P(p22Var.getSelectedItemsCount());
+                p22Var.Q(p22Var.getSelectedItemsCount());
             }
             this.b = !this.b;
         }
@@ -41,7 +41,7 @@ public final class c22 implements TextWatcher {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            ay3.l(editable, b22Var.getEditText().getPaint().getFontMetricsInt(), false);
+            oy3.l(editable, b22Var.getEditText().getPaint().getFontMetricsInt(), false);
             this.a = false;
         }
         int codePointCount = Character.codePointCount(editable, 0, editable.length());
@@ -49,38 +49,38 @@ public final class c22 implements TextWatcher {
         b32Var.v0.a(codePointCount > 0, true);
         int i3 = b32Var.L0;
         if (i3 <= 0 || (i = i3 - b32Var.M0) > 100) {
-            ioVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new l91(this, (byte) 14));
-            ioVar.setAlpha(0.0f);
+            joVar2.animate().alpha(0.0f).scaleX(0.5f).scaleY(0.5f).setDuration(100L).setListener(new o91(this, (byte) 14));
+            joVar.setAlpha(0.0f);
             z = true;
         } else {
             if (i < -9999) {
                 i = -9999;
             }
             long j = i;
-            ioVar2.c(jh6.E(j, ','), ioVar2.getVisibility() == 0, true);
-            if (ioVar2.getVisibility() != 0) {
-                ioVar2.setVisibility(0);
-                ioVar2.setAlpha(0.0f);
-                ioVar2.setScaleX(0.5f);
-                ioVar2.setScaleY(0.5f);
+            joVar2.c(fi6.E(j, ','), joVar2.getVisibility() == 0, true);
+            if (joVar2.getVisibility() != 0) {
+                joVar2.setVisibility(0);
+                joVar2.setAlpha(0.0f);
+                joVar2.setScaleX(0.5f);
+                joVar2.setScaleY(0.5f);
             }
-            ioVar2.animate().setListener(null).cancel();
-            ioVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
+            joVar2.animate().setListener(null).cancel();
+            joVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                hxb.U(ioVar2, jwb.p7, ewbVar);
+                xyb.U(joVar2, vxb.j7, rxbVar);
                 z = false;
             } else {
-                hxb.U(ioVar2, jwb.y6, ewbVar);
+                xyb.U(joVar2, vxb.s6, rxbVar);
                 z = true;
             }
-            ioVar.c(jh6.E(j, ','), false, true);
-            ioVar.setAlpha(1.0f);
+            joVar.c(fi6.E(j, ','), false, true);
+            joVar.setAlpha(1.0f);
         }
         if (b32Var.d2 != z) {
             b32Var.d2 = z;
             b32Var.R1.invalidate();
         }
-        if (!b32Var.i3 && !li7.s1(i2).N3() && !djc.h(i2).p() && b32Var.M0 > li7.s1(i2).n4.q1.f() && b32Var.M0 < li7.s1(i2).n4.r1.f()) {
+        if (!b32Var.i3 && !ij7.s1(i2).N3() && !wkc.h(i2).p() && b32Var.M0 > ij7.s1(i2).n4.p1.f() && b32Var.M0 < ij7.s1(i2).n4.q1.f()) {
             b32Var.i3 = true;
             b32Var.b1(this.c);
         }

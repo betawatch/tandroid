@@ -1,16 +1,18 @@
 // default package
 
-import android.media.MediaRouter;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class zm8 {
-    public final MediaRouter.RouteInfo a;
-    public final String b;
-    public l07 c;
+    public final byte a;
+    public final int b;
+    public final String c;
+    public final boolean d;
 
-    public zm8(MediaRouter.RouteInfo routeInfo, String str) {
-        this.a = routeInfo;
-        this.b = str;
+    /* JADX WARN: Multi-variable type inference failed */
+    public zm8(int i, int i2, String str, boolean z) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
+        this.d = z;
     }
 }

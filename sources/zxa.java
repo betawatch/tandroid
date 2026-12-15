@@ -1,249 +1,115 @@
 // default package
 
+import android.content.Context;
+import android.media.AudioFormat;
+import android.media.AudioManager;
+import android.media.Spatializer;
+import android.os.Build;
+import android.os.Handler;
 import android.os.Looper;
-import android.util.AndroidRuntimeException;
-import android.view.Choreographer;
-import java.util.ArrayList;
+import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class zxa {
-    public static final yu3 o = new yu3((byte) 1);
-    public static final yu3 p = new yu3((byte) 2);
-    public static final yu3 q = new yu3((byte) 3);
-    public static final yu3 r = new yu3((byte) 4);
-    public static final yu3 s = new yu3((byte) 5);
-    public static final yu3 t = new yu3((byte) 6);
-    public static final yu3 u = new yu3((byte) 7);
-    public static final yu3 v = new yu3((byte) 0);
-    public float a;
-    public float b;
-    public boolean c;
-    public final Object d;
-    public final co4 e;
-    public boolean f;
-    public float g;
-    public float h;
-    public long i;
-    public float j;
-    public final ArrayList k;
-    public final ArrayList l;
-    public aya m;
-    public float n;
+    public final Spatializer a;
+    public final boolean b;
+    public final Handler c;
+    public final yxa d;
 
-    public zxa(Object obj, co4 co4Var, int i) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = obj;
-        this.e = co4Var;
-        if (co4Var == s || co4Var == t || co4Var == u) {
-            this.j = 0.1f;
+    public zxa(Context context, Runnable runnable, Boolean bool) {
+        AudioManager e = context == null ? null : q10.e(context);
+        if (e == null || (bool != null && bool.booleanValue())) {
+            this.a = null;
+            this.b = false;
+            this.c = null;
+            this.d = null;
             return;
         }
-        if (co4Var == v) {
-            this.j = 0.00390625f;
-        } else if (co4Var == q || co4Var == r) {
-            this.j = 0.00390625f;
+        Spatializer spatializer = e.getSpatializer();
+        this.a = spatializer;
+        this.b = spatializer.getImmersiveAudioLevel() != 0;
+        Looper myLooper = Looper.myLooper();
+        myLooper.getClass();
+        Handler handler = new Handler(myLooper);
+        this.c = handler;
+        yxa yxaVar = new yxa(runnable);
+        this.d = yxaVar;
+        spatializer.addOnSpatializerStateChangedListener(new q50(handler, (byte) 0), yxaVar);
+    }
+
+    public final boolean a(y00 y00Var, fs4 fs4Var) {
+        int i;
+        if (this.a == null || !this.b || !c() || !d()) {
+            return false;
+        }
+        String str = fs4Var.t;
+        int i2 = fs4Var.N;
+        if (Objects.equals(str, "audio/eac3-joc")) {
+            if (i2 == 16) {
+                i = 12;
+            }
+            i = i2;
+        } else if (Objects.equals(str, "audio/iamf")) {
+            if (i2 == -1) {
+                i = 6;
+            }
+            i = i2;
         } else {
-            this.j = 1.0f;
-        }
-    }
-
-    public final void a(zu3 zu3Var) {
-        ArrayList arrayList = this.k;
-        if (arrayList.contains(zu3Var)) {
-            return;
-        }
-        arrayList.add(zu3Var);
-    }
-
-    public final void b(av3 av3Var) {
-        if (this.f) {
-            odc.f("Error: Update listeners must be added beforethe animation.");
-            return;
-        }
-        ArrayList arrayList = this.l;
-        if (arrayList.contains(av3Var)) {
-            return;
-        }
-        arrayList.add(av3Var);
-    }
-
-    public final void c(float f) {
-        if (this.f) {
-            this.n = f;
-            return;
-        }
-        aya ayaVar = this.m;
-        if (ayaVar == null) {
-            ayaVar = new aya(f);
-            this.m = ayaVar;
-        }
-        ayaVar.i = f;
-        h();
-    }
-
-    public final void d() {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
-        }
-        if (this.f) {
-            e(true);
-        }
-    }
-
-    public final void e(boolean z) {
-        ArrayList arrayList;
-        int i = 0;
-        this.f = false;
-        ThreadLocal threadLocal = oo.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new oo());
-        }
-        oo ooVar = (oo) threadLocal.get();
-        ooVar.a.remove(this);
-        ArrayList arrayList2 = ooVar.b;
-        int indexOf = arrayList2.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList2.set(indexOf, null);
-            ooVar.e = true;
-        }
-        this.i = 0L;
-        this.c = false;
-        while (true) {
-            arrayList = this.k;
-            if (i >= arrayList.size()) {
-                break;
+            if (Objects.equals(str, "audio/ac4") && (i2 == 18 || i2 == 21)) {
+                i = 24;
             }
-            if (arrayList.get(i) != null) {
-                ((zu3) arrayList.get(i)).a(this, z, this.b, this.a);
-            }
-            i++;
+            i = i2;
         }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
+        int i3 = fs4Var.O;
+        if (i3 == -1 || i2 != i) {
+            i3 = gmc.t(i);
         }
+        if (i3 == 0) {
+            return false;
+        }
+        AudioFormat.Builder channelMask = new AudioFormat.Builder().setEncoding(2).setChannelMask(i3);
+        int i4 = fs4Var.P;
+        if (i4 != -1) {
+            channelMask.setSampleRate(i4);
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.canBeSpatialized(y00Var.b(), channelMask.build());
     }
 
-    public final void f(float f) {
-        if (f > 0.0f) {
-            this.j = f;
-        } else {
-            ih6.i("Minimum visible change must be positive.");
+    public final List b() {
+        if (this.a == null || !this.b || !c() || !d()) {
+            uu5 uu5Var = wu5.b;
+            return fi9.e;
         }
+        if (Build.VERSION.SDK_INT < 36) {
+            return wu5.u(Integer.valueOf(ov7.a4));
+        }
+        Spatializer spatializer = this.a;
+        spatializer.getClass();
+        return spatializer.getSpatializedChannelMasks();
     }
 
-    public final void g(float f) {
-        ArrayList arrayList;
-        this.e.b(this.d, f);
-        int i = 0;
-        while (true) {
-            arrayList = this.l;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((av3) arrayList.get(i)).a(this, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
+    public final boolean c() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isAvailable();
     }
 
-    public final void h() {
-        aya ayaVar = this.m;
-        if (ayaVar == null) {
-            odc.f("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
-            return;
-        }
-        double d = (float) ayaVar.i;
-        if (d > this.g) {
-            odc.f("Final position of the spring cannot be greater than the max value.");
-            return;
-        }
-        if (d < this.h) {
-            odc.f("Final position of the spring cannot be less than the min value.");
-            return;
-        }
-        double abs = Math.abs(this.j * 0.75f);
-        ayaVar.d = abs;
-        ayaVar.e = abs * 62.5d;
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be started on the main thread");
-        }
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        this.f = true;
-        if (!this.c) {
-            this.b = this.e.a(this.d);
-        }
-        float f = this.b;
-        if (f > this.g || f < this.h) {
-            ih6.i("Starting value need to be in between min value and max value");
-            return;
-        }
-        ThreadLocal threadLocal = oo.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new oo());
-        }
-        oo ooVar = (oo) threadLocal.get();
-        ArrayList arrayList = ooVar.b;
-        if (arrayList.size() == 0) {
-            x27 x27Var = ooVar.d;
-            if (x27Var == null) {
-                x27Var = new x27(ooVar.c);
-                ooVar.d = x27Var;
-            }
-            ((Choreographer) x27Var.c).postFrameCallback((no) x27Var.d);
-        }
-        if (arrayList.contains(this)) {
-            return;
-        }
-        arrayList.add(this);
+    public final boolean d() {
+        Spatializer spatializer = this.a;
+        return spatializer != null && spatializer.isEnabled();
     }
 
-    public zxa(Object obj, co4 co4Var, float f) {
-        this(obj, co4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-        this.m = new aya(f);
-    }
-
-    public zxa(eo4 eo4Var) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
-        this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = null;
-        this.e = new rn(eo4Var, (byte) 1);
-        this.j = 1.0f;
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-    }
-
-    public zxa(Object obj, co4 co4Var) {
-        this(obj, co4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
+    public final void e() {
+        yxa yxaVar;
+        Handler handler;
+        Spatializer spatializer = this.a;
+        if (spatializer == null || (yxaVar = this.d) == null || (handler = this.c) == null) {
+            return;
+        }
+        spatializer.removeOnSpatializerStateChangedListener(yxaVar);
+        handler.removeCallbacksAndMessages(null);
     }
 }

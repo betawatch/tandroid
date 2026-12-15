@@ -1,50 +1,151 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
+import android.animation.ValueAnimator;
+import android.graphics.drawable.GradientDrawable;
+import android.text.SpannableStringBuilder;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class aec extends ye9 {
-    public final /* synthetic */ hec g3;
-    public final /* synthetic */ kec h3;
+public final class aec extends wz0 {
+    public ImageView O1;
+    public FrameLayout P1;
+    public o61 Q1;
+    public CharSequence R1;
+    public boolean S1;
+    public CharSequence T1;
+    public qw3 U1;
+    public String V1;
+    public String W1;
+    public int X1;
+    public String[] Y1;
+    public String[] Z1;
+    public kjc a2;
+    public boolean b2;
+    public int c2;
+    public int d2;
+    public int e2;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aec(kec kecVar, Context context, hec hecVar) {
-        super(context, null);
-        this.h3 = kecVar;
-        this.g3 = hecVar;
+    @Override // wz0
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, true, new tdc(this, (byte) 0), this.H0);
+        this.a2 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
     }
 
-    @Override // ye9
-    public final boolean J0(float f) {
-        return f >= ((float) (am.M(58.0f) + this.h3.F));
+    @Override // wz0
+    public final CharSequence E0() {
+        return "Translate";
     }
 
-    @Override // ye9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        this.h3.G = true;
-        return super.dispatchTouchEvent(motionEvent);
+    @Override // wz0
+    public final void G0(float f) {
+        ImageView imageView = this.O1;
+        float f2 = 1.0f - f;
+        imageView.setAlpha(f2);
+        imageView.setScaleX(bm.U1(0.6f, 1.0f, f2));
+        imageView.setScaleY(bm.U1(0.6f, 1.0f, f2));
     }
 
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return super.onInterceptTouchEvent(motionEvent) || this.g3.d(this, motionEvent);
+    public final void T0(q06 q06Var, LinearLayout linearLayout, boolean z, String str, Runnable runnable) {
+        int i = vxb.y8;
+        int i2 = vxb.z8;
+        c8 c8Var = new c8(1, this.H0, getContext(), false, false);
+        c8Var.setPadding(bm.M(18.0f), 0, bm.M(18.0f), 0);
+        c8Var.setText(str);
+        c8Var.setChecked(z);
+        c8Var.d(vxb.u0(i, this.H0), vxb.u0(i2, this.H0));
+        c8Var.setSelectorColor(vxb.p1(0.12f, vxb.u0(i, this.H0)));
+        c8Var.setOnClickListener(new q(q06Var, z, runnable, (byte) 1));
+        linearLayout.addView(c8Var, x2f.o(-1, -2));
     }
 
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.M != null) {
-            return false;
+    public final void U0() {
+        if (this.c2 >= 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.c2, true);
+            this.c2 = -1;
         }
-        return super.onTouchEvent(motionEvent);
     }
 
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h3.I) {
-            return;
+    public final void V0() {
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        byte b = 1;
+        byte b2 = 0;
+        CharSequence[] charSequenceArr = {this.R1};
+        tL_textWithEntities.entities = my6.d0(this.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        if (this.U1 != null) {
+            this.Q1.setLoading(true);
         }
-        super.requestLayout();
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) fi6.M0(2131748497, null));
+        spannableStringBuilder.setSpan(new oh6(null, bm.M(120.0f), 0, null), 0, spannableStringBuilder.length(), 33);
+        this.T1 = spannableStringBuilder;
+        this.S1 = true;
+        TLRPC.TL_messages_translateText tL_messages_translateText = new TLRPC.TL_messages_translateText();
+        tL_messages_translateText.to_lang = this.W1;
+        tL_messages_translateText.flags |= 2;
+        tL_messages_translateText.text.add(tL_textWithEntities);
+        int i = this.X1;
+        if (i != 1) {
+            tL_messages_translateText.flags |= 4;
+            tL_messages_translateText.tone = this.Y1[i];
+        }
+        this.c2 = ConnectionsManager.getInstance(this.a).sendRequestTyped(tL_messages_translateText, new tc(b2), new tdc(this, b));
+        this.a2.O(true);
+    }
+
+    @Override // wz0, vy0
+    public final void b0() {
+        super.b0();
+        ValueAnimator valueAnimator = this.N0;
+        FrameLayout frameLayout = this.P1;
+        if (valueAnimator != null) {
+            frameLayout.setTranslationY(-((Float) valueAnimator.getAnimatedValue()).floatValue());
+        } else {
+            frameLayout.setTranslationY(0.0f);
+        }
+    }
+
+    @Override // vy0
+    public final void l0() {
+        FrameLayout frameLayout = this.P1;
+        try {
+            super.l0();
+            int u0 = vxb.u0(vxb.U6, this.H0);
+            if (u0 != this.e2) {
+                this.e2 = u0;
+                o0(u0);
+            }
+            if (frameLayout == null || !(frameLayout.getBackground() instanceof GradientDrawable) || u0 == this.d2) {
+                return;
+            }
+            this.d2 = u0;
+            ((GradientDrawable) frameLayout.getBackground()).setColors(new int[]{vxb.p1(0.0f, u0), u0, u0});
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        o61 o61Var = this.Q1;
+        super.show();
+        sz0 sz0Var = this.k1;
+        if (sz0Var != null) {
+            sz0Var.setTitle("Translate");
+        }
+        this.a2.O(false);
+        V0();
+        if (this.U1 != null) {
+            o61Var.setText("Use This Translation");
+            o61Var.setOnClickListener(new sdc(this, (byte) 3));
+        }
     }
 }

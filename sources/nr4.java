@@ -1,81 +1,27 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import j$.util.Objects;
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class nr4 {
-    public final /* synthetic */ byte a;
-    public final List b;
-    public final boolean c;
+    public String a;
+    public String b;
+    public List c;
 
-    public nr4(ArrayList arrayList, boolean z) {
-        this.a = (byte) 1;
-        if (arrayList.isEmpty()) {
-            this.b = Collections.EMPTY_LIST;
-        } else {
-            this.b = DesugarCollections.unmodifiableList(new ArrayList(arrayList));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        this.c = z;
+        if (!(obj instanceof nr4)) {
+            return false;
+        }
+        nr4 nr4Var = (nr4) obj;
+        return Objects.equals(this.a, nr4Var.a) && Objects.equals(this.b, nr4Var.b) && Objects.equals(this.c, nr4Var.c);
     }
 
-    public static nr4 a(Bundle bundle) {
-        if (bundle == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        ArrayList parcelableArrayList = bundle.getParcelableArrayList("routes");
-        if (parcelableArrayList != null) {
-            for (int i = 0; i < parcelableArrayList.size(); i++) {
-                Bundle bundle2 = (Bundle) parcelableArrayList.get(i);
-                arrayList.add(bundle2 != null ? new l07(bundle2) : null);
-            }
-        }
-        return new nr4(arrayList, bundle.getBoolean("supportsDynamicGroupRoute", false));
-    }
-
-    public final String toString() {
-        switch (this.a) {
-            case 1:
-                StringBuilder sb = new StringBuilder("MediaRouteProviderDescriptor{ routes=");
-                List list = this.b;
-                sb.append(Arrays.toString(list.toArray()));
-                sb.append(", isValid=");
-                int size = list.size();
-                boolean z = false;
-                int i = 0;
-                while (true) {
-                    if (i >= size) {
-                        z = true;
-                    } else {
-                        l07 l07Var = (l07) list.get(i);
-                        if (l07Var != null && l07Var.e()) {
-                            i++;
-                        }
-                    }
-                }
-                sb.append(z);
-                sb.append(" }");
-                return sb.toString();
-            default:
-                return super.toString();
-        }
-    }
-
-    public nr4() {
-        this.a = (byte) 0;
-        this.c = true;
-        this.b = Collections.singletonList(null);
-    }
-
-    public nr4(ArrayList arrayList) {
-        this.a = (byte) 0;
-        this.c = false;
-        this.b = arrayList;
+    public final int hashCode() {
+        return Objects.hash(this.a, this.b, this.c);
     }
 }

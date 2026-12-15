@@ -1,19 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class pod extends hrd {
-    public static final pod a = new pod();
+public interface pod {
+    void g(String str, long j, int i, bod bodVar, long j2, long j3);
 
-    public final boolean equals(Object obj) {
-        return obj == this;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+    void h(String str, long j, long j2, long j3);
 }

@@ -1,27 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class qab implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rab b;
-
-    public /* synthetic */ qab(rab rabVar, byte b) {
-        this.a = b;
-        this.b = rabVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        rab rabVar = this.b;
-        switch (b) {
-            case 0:
-                rabVar.b();
-                break;
-            default:
-                rabVar.b();
-                break;
-        }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qab extends ve3 {
+    @Override // ve3
+    public final long K(long j, long j2, long j3) {
+        return j;
     }
 }

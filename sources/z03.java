@@ -1,65 +1,62 @@
 // default package
 
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.android.gms.tasks.Tasks;
-import java.io.File;
-import java.io.IOException;
-import java.util.concurrent.Callable;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.Timer;
+import java.util.TimerTask;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class z03 implements Callable {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ Throwable b;
-    public final /* synthetic */ Thread c;
-    public final /* synthetic */ rd1 d;
-    public final /* synthetic */ b13 e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class z03 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public z03(b13 b13Var, long j, Throwable th, Thread thread, rd1 rd1Var) {
-        this.e = b13Var;
-        this.a = j;
-        this.b = th;
-        this.c = thread;
-        this.d = rd1Var;
+    public /* synthetic */ z03(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
     }
 
-    @Override // java.util.concurrent.Callable
-    public final Object call() {
-        long j = this.a;
-        long j2 = j / 1000;
-        b13 b13Var = this.e;
-        String e = b13Var.e();
-        if (e == null) {
-            Log.e("FirebaseCrashlytics", "Tried to write a fatal exception while no session was open.", null);
-            return Tasks.forResult(null);
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                try {
+                    ((Timer) ((z42) this.c).h).cancel();
+                    ((z42) this.c).h = null;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                Utilities.g.b(new ty2((z42) this.c, (String) this.b, (byte) 1));
+                return;
+            case 1:
+                ny5 ny5Var = (ny5) this.c;
+                try {
+                    ny5Var.f.cancel();
+                    ny5Var.f = null;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
+                bm.f3(new my5(this, (String) this.b, (byte) 0));
+                return;
+            case 2:
+                synchronized (((MediaController) this.c).r1) {
+                    bm.f3(new lo6((Object) this, this.b, (byte) 7));
+                }
+                return;
+            default:
+                f4a f4aVar = (f4a) this.c;
+                try {
+                    f4aVar.n.cancel();
+                    f4aVar.n = null;
+                } catch (Exception e3) {
+                    zf4.g(e3, true);
+                }
+                String str = (String) this.b;
+                f4aVar.getClass();
+                bm.f3(new ty9((Object) f4aVar, (Object) str, (byte) 5));
+                return;
         }
-        b13Var.c.r();
-        xha xhaVar = b13Var.m;
-        String concat = "Persisting fatal event for session ".concat(e);
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", concat, null);
-        }
-        xhaVar.g(this.b, this.c, "crash", new o74(e, j2, i54.a), true);
-        try {
-            if (!new File((File) b13Var.g.c, ".ae" + j).createNewFile()) {
-                throw new IOException("Create new file failed.");
-            }
-        } catch (IOException e2) {
-            Log.w("FirebaseCrashlytics", "Could not create app exception marker file.", e2);
-        }
-        rd1 rd1Var = this.d;
-        b13Var.a(false, rd1Var, false);
-        b13Var.b(new a71().a, Boolean.FALSE);
-        if (!b13Var.b.a()) {
-            return Tasks.forResult(null);
-        }
-        Task task = ((TaskCompletionSource) ((AtomicReference) rd1Var.h).get()).getTask();
-        m23 m23Var = (m23) b13Var.e.b;
-        xhd xhdVar = new xhd();
-        xhdVar.a = this;
-        return task.onSuccessTask(m23Var, xhdVar);
     }
 }

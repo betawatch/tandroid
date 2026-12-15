@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class w39 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ c49 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w39 implements vd {
+    public final /* synthetic */ b49 a;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ w39(c49 c49Var, byte b) {
-        this.a = b;
-        this.b = c49Var;
+    public /* synthetic */ w39(b49 b49Var, String str) {
+        this.a = b49Var;
+        this.b = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c49 c49Var = this.b;
-        switch (b) {
-            case 0:
-                c49Var.e0 = true;
-                break;
-            case 1:
-                c49Var.v();
-                break;
-            default:
-                if (!c49Var.k0) {
-                    dz6 dz6Var = c49Var.J;
-                    dz6Var.getClass();
-                    dz6Var.f(c49Var);
-                    break;
-                }
-                break;
-        }
+    @Override // vd
+    public final void o(de deVar, int i) {
+        this.a.n0(this.b);
     }
 }

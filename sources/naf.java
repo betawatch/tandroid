@@ -1,22 +1,11 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public abstract class naf {
-    public static int a(psf psfVar) {
-        psfVar.getClass();
-        return Math.max(1, (int) Math.ceil(0.5f * am.p)) + (((int) Math.ceil(1.9f * am.p)) << 1);
-    }
-
-    public static void b(Canvas canvas, Bitmap bitmap, int i, float f, float f2, int i2, int i3, Paint paint) {
-        int min = Math.min(i, bitmap.getWidth());
-        int i4 = (int) f;
-        int i5 = (int) f2;
-        canvas.drawBitmap(bitmap, new Rect(0, i2, min, i2 + i3), new Rect(i4, i5, min + i4, i3 + i5), paint);
+    public static gpb a(gpb gpbVar) {
+        return !(gpbVar instanceof ipb) ? gpbVar instanceof hpb ? gpbVar : gpbVar instanceof Serializable ? new hpb(gpbVar) : new ipb(gpbVar) : gpbVar;
     }
 }

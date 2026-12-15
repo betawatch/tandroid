@@ -1,39 +1,45 @@
 // default package
 
-import android.util.SparseArray;
+import android.text.Editable;
+import android.text.TextWatcher;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qj5 {
-    public final dac a;
-    public final boolean b;
-    public final boolean c;
-    public final tw4 f;
-    public byte[] g;
-    public int h;
-    public int i;
-    public long j;
-    public long l;
-    public long p;
-    public long q;
-    public boolean r;
-    public boolean s;
-    public final SparseArray d = new SparseArray();
-    public final SparseArray e = new SparseArray();
-    public pj5 m = new pj5();
-    public pj5 n = new pj5();
-    public boolean k = false;
-    public boolean o = false;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qj5 implements TextWatcher {
+    public final /* synthetic */ rj5 a;
 
-    public qj5(dac dacVar, boolean z, boolean z2) {
-        this.a = dacVar;
-        this.b = z;
-        this.c = z2;
-        byte[] bArr = new byte[128];
-        this.g = bArr;
-        this.f = new tw4(bArr, 0, 0);
-        pj5 pj5Var = this.n;
-        pj5Var.b = false;
-        pj5Var.a = false;
+    public qj5(rj5 rj5Var) {
+        this.a = rj5Var;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        String trim = editable.toString().trim();
+        rj5 rj5Var = this.a;
+        uj5 uj5Var = rj5Var.h;
+        if (rj5Var.c != 0) {
+            uj5Var.getConnectionsManager().cancelRequest(rj5Var.c, true);
+            rj5Var.c = 0;
+        }
+        pj5 pj5Var = rj5Var.d;
+        if (pj5Var != null) {
+            bm.r(pj5Var);
+        }
+        rj5Var.e = null;
+        if (trim.isEmpty()) {
+            uj5Var.j0(null);
+            return;
+        }
+        pj5 pj5Var2 = new pj5(this, trim, (byte) 1);
+        rj5Var.d = pj5Var2;
+        bm.g3(pj5Var2, 300L);
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

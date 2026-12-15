@@ -1,63 +1,67 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.net.Uri;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gz6 {
-    public final b57 a;
-    public final long b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final boolean f;
-    public final boolean g;
-    public final boolean h;
-    public final boolean i;
+public class gz6 {
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public final Uri a;
+    public final String b;
+    public final String c;
+    public final int d;
+    public final int e;
+    public final String f;
+    public final String g;
 
-    public gz6(b57 b57Var, long j, long j2, long j3, long j4, boolean z, boolean z2, boolean z3, boolean z4) {
-        boolean z5 = true;
-        g5f.f(!z4 || z2);
-        g5f.f(!z3 || z2);
-        if (z && (z2 || z3 || z4)) {
-            z5 = false;
-        }
-        g5f.f(z5);
-        this.a = b57Var;
-        this.b = j;
-        this.c = j2;
-        this.d = j3;
-        this.e = j4;
-        this.f = z;
-        this.g = z2;
-        this.h = z3;
-        this.i = z4;
+    static {
+        String str = gmc.a;
+        h = "0";
+        i = "1";
+        j = "2";
+        k = "3";
+        l = "4";
+        m = "5";
+        n = "6";
     }
 
-    public final gz6 a(long j) {
-        if (j == this.d) {
-            return this;
-        }
-        return new gz6(this.a, this.b, this.c, j, this.e, this.f, this.g, this.h, this.i);
-    }
-
-    public final gz6 b(long j, long j2) {
-        if (j == this.b && j2 == this.c) {
-            return this;
-        }
-        return new gz6(this.a, j, j2, this.d, this.e, this.f, this.g, this.h, this.i);
+    public gz6(fz6 fz6Var) {
+        this.a = fz6Var.a;
+        this.b = fz6Var.b;
+        this.c = fz6Var.c;
+        this.d = fz6Var.d;
+        this.e = fz6Var.e;
+        this.f = fz6Var.f;
+        this.g = fz6Var.g;
     }
 
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || gz6.class != obj.getClass()) {
+        if (!(obj instanceof gz6)) {
             return false;
         }
         gz6 gz6Var = (gz6) obj;
-        return this.b == gz6Var.b && this.d == gz6Var.d && this.e == gz6Var.e && this.f == gz6Var.f && this.g == gz6Var.g && this.h == gz6Var.h && this.i == gz6Var.i && this.a.equals(gz6Var.a);
+        return this.a.equals(gz6Var.a) && Objects.equals(this.b, gz6Var.b) && Objects.equals(this.c, gz6Var.c) && this.d == gz6Var.d && this.e == gz6Var.e && Objects.equals(this.f, gz6Var.f) && Objects.equals(this.g, gz6Var.g);
     }
 
     public final int hashCode() {
-        return ((((((((((((((this.a.hashCode() + 527) * 31) + ((int) this.b)) * 31) + ((int) this.d)) * 31) + ((int) this.e)) * 31) + (this.f ? 1 : 0)) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.i ? 1 : 0);
+        int hashCode = this.a.hashCode() * 31;
+        String str = this.b;
+        int hashCode2 = (hashCode + (str == null ? 0 : str.hashCode())) * 31;
+        String str2 = this.c;
+        int hashCode3 = (((((hashCode2 + (str2 == null ? 0 : str2.hashCode())) * 31) + this.d) * 31) + this.e) * 31;
+        String str3 = this.f;
+        int hashCode4 = (hashCode3 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        String str4 = this.g;
+        return hashCode4 + (str4 != null ? str4.hashCode() : 0);
     }
 }

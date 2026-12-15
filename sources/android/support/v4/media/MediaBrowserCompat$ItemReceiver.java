@@ -3,13 +3,13 @@ package android.support.v4.media;
 import android.os.Bundle;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-class MediaBrowserCompat$ItemReceiver extends am9 {
-    @Override // am9
+class MediaBrowserCompat$ItemReceiver extends en9 {
+    @Override // en9
     public final void a(int i, Bundle bundle) {
         if (bundle != null) {
-            bundle = x27.B0(bundle);
+            bundle = s37.w0(bundle);
         }
         if (i != 0) {
             throw null;

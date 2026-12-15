@@ -1,14 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Bundle;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class mef {
-    public static void a(int i, Object[] objArr) {
-        for (int i2 = 0; i2 < i; i2++) {
-            if (objArr[i2] == null) {
-                t8d.i(gp9.k(i2, "at index "));
-                return;
-            }
+    public static final ArrayList a(ArrayList arrayList) {
+        ArrayList arrayList2 = new ArrayList();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            gfd gfdVar = (gfd) obj;
+            Bundle bundle = new Bundle();
+            bundle.putInt("event_type", gfdVar.a);
+            bundle.putLong("event_timestamp", gfdVar.b);
+            arrayList2.add(bundle);
         }
+        return arrayList2;
     }
 }

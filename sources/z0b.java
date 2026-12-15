@@ -1,37 +1,70 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z0b implements ud {
+public final /* synthetic */ class z0b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ d3b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ p4b b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ z0b(d3b d3bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ z0b(p4b p4bVar, long j, byte b) {
         this.a = b;
-        this.b = d3bVar;
-        this.c = tL_starGiftUnique;
+        this.b = p4bVar;
+        this.c = j;
     }
 
-    @Override // ud
-    public final void p(ce ceVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        d3b d3bVar = this.b;
+        long j = this.c;
+        p4b p4bVar = this.b;
         switch (b) {
             case 0:
-                u11 h = ceVar.h(-1, true, true);
-                h.d();
-                TL_stars.updateStarGiftPrice updatestargiftprice = new TL_stars.updateStarGiftPrice();
-                updatestargiftprice.stargift = d3bVar.q1();
-                updatestargiftprice.resell_amount = TL_stars.StarsAmount.ofStars(0L);
-                ConnectionsManager.getInstance(d3bVar.a).sendRequest(updatestargiftprice, new fv8(d3bVar, h, tL_starGiftUnique, (byte) 18));
+                p4bVar.V1(j);
+                break;
+            case 1:
+                p4bVar.V1(j);
+                break;
+            case 2:
+                x0b x0bVar = p4bVar.s3;
+                p4bVar.w2(1, true, null);
+                if (j > 0) {
+                    bm.r(x0bVar);
+                    bm.f3(x0bVar);
+                    break;
+                }
+                break;
+            case 3:
+                p4bVar.V1(j);
+                break;
+            case 4:
+                p4bVar.V1(j);
+                break;
+            case 5:
+                p4bVar.R1(j);
+                break;
+            case 6:
+                v8b v8bVar = new v8b(p4bVar.getContext(), p4bVar.H0, this.c, 10, null, new hra(p4bVar, new boolean[]{false}, (byte) 15), 0L);
+                v8bVar.setOnDismissListener(new f2b(p4bVar, (byte) 0));
+                v8bVar.show();
+                break;
+            case 7:
+                p4bVar.V1(j);
+                break;
+            case 8:
+                p4bVar.R1(j);
+                break;
+            case 9:
+                p4bVar.V1(j);
+                break;
+            case 10:
+                p4bVar.R1(j);
+                break;
+            case 11:
+                p4bVar.V1(j);
                 break;
             default:
-                v11.w(d3bVar.getContext(), "https://fragment.com/gift/" + tL_starGiftUnique.slug, false);
+                p4bVar.R1(j);
                 break;
         }
     }

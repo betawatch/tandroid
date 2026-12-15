@@ -1,28 +1,10 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qd6 {
-    public final Object a;
-    public final String b;
-
-    public qd6(Object obj, String str) {
-        this.a = obj;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof qd6)) {
-            return false;
-        }
-        qd6 qd6Var = (qd6) obj;
-        return this.a == qd6Var.a && this.b.equals(qd6Var.b);
-    }
-
-    public final int hashCode() {
-        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
+public abstract class qd6 extends rl0 {
+    @Override // pp6
+    public void a(z0e z0eVar) {
+        z0eVar.k(this);
     }
 }

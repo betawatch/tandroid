@@ -1,22 +1,15 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
+import android.widget.AbsListView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum pu3 {
-    b(TimeUnit.NANOSECONDS),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(TimeUnit.MICROSECONDS),
-    c(TimeUnit.MILLISECONDS),
-    d(TimeUnit.SECONDS),
-    e(TimeUnit.MINUTES),
-    f(TimeUnit.HOURS),
-    h(TimeUnit.DAYS);
+public abstract class pu3 {
+    public static boolean a(AbsListView absListView) {
+        return absListView.isSelectedChildViewEnabled();
+    }
 
-    public final TimeUnit a;
-
-    pu3(TimeUnit timeUnit) {
-        this.a = timeUnit;
+    public static void b(AbsListView absListView, boolean z) {
+        absListView.setSelectedChildViewEnabled(z);
     }
 }

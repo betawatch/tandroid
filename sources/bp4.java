@@ -1,53 +1,40 @@
 // default package
 
 import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.os.SystemClock;
-import android.view.View;
+import android.widget.Toast;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class bp4 extends View {
-    public final RectF a;
-    public final wk4 b;
-    public long c;
-    public final /* synthetic */ ep4 d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class bp4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gp4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bp4(ep4 ep4Var, Activity activity) {
-        super(activity);
-        this.d = ep4Var;
-        this.a = new RectF();
-        this.b = new wk4(this, (byte) 5);
+    public /* synthetic */ bp4(gp4 gp4Var, byte b) {
+        this.a = b;
+        this.b = gp4Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ep4 ep4Var = this.d;
-        am8 am8Var = ep4Var.b;
-        long duration = am8Var.getDuration();
-        if (duration > 0 && jwb.k2 != null) {
-            float a = i2f.a(am8Var.k() / duration, 0.0f, 1.0f);
-            float O = am.O(1.5f);
-            RectF rectF = this.a;
-            rectF.set(O, O, getWidth() - O, getHeight() - O);
-            canvas.drawArc(rectF, -90.0f, a * 360.0f, false, jwb.k2);
-        }
-        wk4 wk4Var = this.b;
-        removeCallbacks(wk4Var);
-        if (ep4Var.N) {
-            return;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (elapsedRealtime - this.c > 500) {
-            this.c = elapsedRealtime;
-            ep4Var.u();
-        }
-        if (am8Var.f()) {
-            postInvalidateOnAnimation();
-        } else {
-            postDelayed(wk4Var, 250L);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gp4 gp4Var = this.b;
+        switch (b) {
+            case 0:
+                doa.J();
+                Toast.makeText(gp4Var.getContext(), fi6.M0(doa.F0 ? 2131751577 : 2131751578, null), 0).show();
+                break;
+            case 1:
+                ProfileActivity.x3((Activity) gp4Var.getContext(), false);
+                break;
+            default:
+                gp4Var.n = true;
+                try {
+                    gp4Var.performHapticFeedback(0);
+                    break;
+                } catch (Exception unused) {
+                    return;
+                }
         }
     }
 }

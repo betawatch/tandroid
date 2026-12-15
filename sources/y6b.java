@@ -1,210 +1,199 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.UsersSelectActivity;
-import org.telegram.ui.WallpapersListActivity;
+import android.content.Context;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class y6b extends pf9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class y6b {
+    public final t6b a;
+    public final xa7 b;
+    public final gw1 c;
+    public final e41 d;
+    public final y31 e;
+    public final z6b f;
+    public final boolean g;
+    public long h;
+    public long k;
+    public boolean l;
+    public boolean m;
+    public d5b o;
+    public final w6b p;
+    public final /* synthetic */ a7b q;
+    public boolean i = false;
+    public boolean j = false;
+    public Long n = null;
 
-    public /* synthetic */ y6b(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
-    }
-
-    @Override // pf9
-    public final void a(RecyclerView recyclerView, int i) {
-        ie9 ie9Var;
-        y1d y1dVar;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 5:
-                if (i == 0) {
-                    ((zyb) obj).t0 = false;
-                    break;
-                }
-                break;
-            case 6:
-                if (i == 1) {
-                    am.w1(((e1c) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 7:
-                if (i == 1) {
-                    am.w1(((j5c) obj).getParentActivity().getCurrentFocus());
-                    break;
-                }
-                break;
-            case 9:
-                if (i == 1) {
-                    am.w1(((yjc) obj).Q1.getEditText());
-                    break;
-                }
-                break;
-            case 10:
-                ekc ekcVar = (ekc) obj;
-                k3a k3aVar = ekcVar.j1;
-                if (i == 0 && ekcVar.w1) {
-                    if (am.M(13.0f) + ekcVar.t1 + ekcVar.r0 < (am.m << 1) && k3aVar.canScrollVertically(1) && (ie9Var = (ie9) k3aVar.L(0)) != null) {
-                        View view = ie9Var.a;
-                        if (view.getTop() > 0) {
-                            k3aVar.A0(0, view.getTop(), null);
-                            break;
-                        }
-                    }
-                }
-                break;
-            case 11:
-                if (i == 1) {
-                    am.w1(((UsersSelectActivity) obj).c);
-                    break;
-                }
-                break;
-            case 13:
-                if (i == 1 && (y1dVar = ((hzc) obj).o0) != null) {
-                    y1dVar.a();
-                    break;
-                }
-                break;
-            case 16:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (i == 1) {
-                    am.w1(wallpapersListActivity.getParentActivity().getCurrentFocus());
-                }
-                wallpapersListActivity.g0 = i != 0;
-                break;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:67:0x00d0, code lost:
-    
-        if (r4.M() != false) goto L59;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:99:0x0138, code lost:
-    
-        if (r4.M() != false) goto L85;
-     */
-    @Override // pf9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        qta qtaVar;
-        qta qtaVar2;
-        dzc dzcVar;
-        byte b = this.a;
-        boolean z = false;
+    public y6b(a7b a7bVar, t6b t6bVar, xa7 xa7Var, gw1 gw1Var, boolean z) {
+        this.q = a7bVar;
         boolean z2 = false;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                t7b t7bVar = (t7b) obj;
-                on0 on0Var = t7bVar.Y;
-                if (!t7bVar.c.canScrollVertically(-1)) {
-                    qtaVar = ((e) t7bVar).simpleActionBar;
-                    break;
-                }
-                z = true;
-                on0Var.a(z, true);
-                break;
-            case 1:
-                q7b q7bVar = (q7b) obj;
-                whc whcVar = q7bVar.a;
-                if (whcVar.canScrollVertically(1)) {
-                    for (int i3 = 0; i3 < whcVar.getChildCount(); i3++) {
-                        if (!(whcVar.getChildAt(i3) instanceof ao4)) {
-                        }
-                    }
-                    break;
-                }
-                q7bVar.h.run();
-                break;
-            case 2:
-                cab cabVar = (cab) obj;
-                if (cabVar.v0.size() != cabVar.w0.size() && !cabVar.A0 && cabVar.U.M0() > cabVar.X.d0 - 20) {
-                    cabVar.l0();
-                    break;
-                }
-                break;
-            case 3:
-                ((adb) obj).P0();
-                break;
-            case 4:
-                cqb cqbVar = (cqb) obj;
-                on0 on0Var2 = cqbVar.Y;
-                if (!cqbVar.c.canScrollVertically(-1)) {
-                    qtaVar2 = ((e) cqbVar).simpleActionBar;
-                    break;
-                }
-                z2 = true;
-                on0Var2.a(z2, true);
-                break;
-            case 5:
-                zyb zybVar = (zyb) obj;
-                zybVar.w0.m1();
-                zybVar.t0 = true;
-                break;
-            case 8:
-                v7c v7cVar = (v7c) obj;
-                if (v7cVar.p0 && v7cVar.b0.M0() + 5 >= v7cVar.n0) {
-                    v7cVar.K(v7cVar.e0);
-                }
-                z7c z7cVar = v7cVar.w0;
-                if (z7cVar.t0) {
-                    if (i != 0 || i2 != 0) {
-                        am.w1(z7cVar.q0.getSearchField());
-                        break;
-                    }
-                }
-                break;
-            case 10:
-                ((ekc) obj).G0();
-                break;
-            case 12:
-                ((brc) obj).invalidate();
-                break;
-            case 13:
-                hzc hzcVar = (hzc) obj;
-                if (i2 != 0 && recyclerView.getScrollState() == 1 && (dzcVar = hzcVar.y0) != null && dzcVar.f) {
-                    dzcVar.d = true;
-                }
-                hzcVar.c1();
-                break;
-            case 14:
-                int[] iArr = (int[]) obj;
-                iArr[0] = iArr[0] + i2;
-                break;
-            case 15:
-                x2d x2dVar = (x2d) obj;
-                if (x2dVar.a.J1) {
-                    am.w1(x2dVar.O);
-                    break;
-                }
-                break;
-            case 16:
-                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj;
-                if (wallpapersListActivity.G.getAdapter() == wallpapersListActivity.I) {
-                    int K0 = wallpapersListActivity.J.K0();
-                    int abs = K0 != -1 ? Math.abs(wallpapersListActivity.J.M0() - K0) + 1 : 0;
-                    if (abs > 0) {
-                        int A = wallpapersListActivity.J.A();
-                        if (abs != 0 && K0 + abs > A - 2) {
-                            z4d z4dVar = wallpapersListActivity.I;
-                            if (!z4dVar.f && z4dVar.s == 0) {
-                                z4dVar.F(z4dVar.h, z4dVar.r, true);
-                                break;
-                            }
-                        }
-                    }
-                }
-                break;
+        z2 = false;
+        w6b w6bVar = new w6b(this, z2 ? (byte) 1 : (byte) 0);
+        this.p = w6bVar;
+        this.a = t6bVar;
+        this.b = xa7Var;
+        this.c = gw1Var;
+        Context q = a7b.q(gw1Var);
+        y31 y31Var = new y31(q, gw1Var.Ga);
+        this.e = y31Var;
+        y31Var.a.f(R.raw.stars_topup, 32, 32, null);
+        y31Var.b.setText(d());
+        c41 c41Var = new c41(gw1Var.Ga, q, true, false);
+        c41Var.e(fi6.M0(2131744583, null));
+        c41Var.b = new w6b(this, (byte) 1);
+        z6b z6bVar = new z6b(q, gw1Var.Ga);
+        this.f = z6bVar;
+        z6bVar.b = 5000L;
+        int i = vxb.pj;
+        ew1 ew1Var = gw1Var.Ga;
+        gja gjaVar = new gja((byte) 15);
+        gja gjaVar2 = new gja((byte) 16);
+        int P = xyb.P(i, -1, 0, 0.0f, ew1Var);
+        gjaVar2.e(P, z6bVar);
+        ryb w = xyb.w(101, z6bVar);
+        w.c(i, -1, 0, 0.0f, ew1Var);
+        w.n = gjaVar;
+        w.o = gjaVar2;
+        w.m = false;
+        w.g = P;
+        c41Var.addView(z6bVar, x2f.d(20, 20.0f, 21, 0.0f, 0.0f, 12.0f, 0.0f));
+        c41Var.e.setPadding(bm.M(12.0f), bm.M(8.0f), bm.M(30.0f), bm.M(8.0f));
+        y31Var.setButton(c41Var);
+        e41 b = m41.b0(gw1Var).b(y31Var, -1);
+        this.d = b;
+        b.s = false;
+        if (z) {
+            b.k(true);
+            this.m = true;
         }
+        b.w = w6bVar;
+        this.h = 0L;
+        System.currentTimeMillis();
+        if (xa7Var.k.reactions != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= xa7Var.k.reactions.results.size()) {
+                    break;
+                }
+                if (xa7Var.k.reactions.results.get(i2).reaction instanceof TLRPC.TL_reactionPaid) {
+                    z2 = xa7Var.k.reactions.results.get(i2).chosen;
+                    break;
+                }
+                i2++;
+            }
+        }
+        this.g = z2;
+    }
+
+    public final void a() {
+        a7b a7bVar = this.q;
+        int i = a7bVar.a;
+        bm.r(this.p);
+        this.j = true;
+        this.d.b();
+        d5b d5bVar = this.o;
+        if (d5bVar != null) {
+            d5bVar.c();
+        }
+        int i2 = (int) (-this.h);
+        boolean z = this.g;
+        long c = c();
+        xa7 xa7Var = this.b;
+        xa7Var.f(i2, c, z);
+        a7bVar.g -= this.h;
+        ov7.f(i).k(ov7.B3, new Object[0]);
+        ov7.f(i).k(ov7.q1, Long.valueOf(xa7.B0(xa7Var.k)), Integer.valueOf(xa7Var.f1()), xa7Var.k.reactions);
+        if (a7bVar.B == this) {
+            a7bVar.B = null;
+        }
+    }
+
+    public final void b() {
+        xa7 xa7Var;
+        String str;
+        int i = ov7.B3;
+        bm.r(this.p);
+        byte b = 0;
+        if (!this.l) {
+            this.j = true;
+            this.b.f((int) (-this.h), c(), this.g);
+            a7b a7bVar = this.q;
+            a7bVar.g -= this.h;
+            ov7.f(a7bVar.a).k(i, new Object[0]);
+        } else if (!this.i && !this.j) {
+            a7b v = a7b.v(this.q.a, false);
+            ij7 s1 = ij7.s1(this.q.a);
+            ConnectionsManager connectionsManager = ConnectionsManager.getInstance(this.q.a);
+            long j = this.h;
+            if (!v.e || v.n(null, false, false).amount >= j) {
+                this.i = true;
+                TLRPC.TL_messages_sendPaidReaction tL_messages_sendPaidReaction = new TLRPC.TL_messages_sendPaidReaction();
+                tL_messages_sendPaidReaction.peer = s1.j1(this.a.a);
+                tL_messages_sendPaidReaction.msg_id = this.a.b;
+                tL_messages_sendPaidReaction.random_id = (Utilities.b.nextLong() & 4294967295L) | (connectionsManager.getCurrentTime() << 32);
+                tL_messages_sendPaidReaction.count = (int) this.h;
+                tL_messages_sendPaidReaction.flags |= 1;
+                long c = c();
+                if (c == 0 || c == wkc.h(this.q.a).e()) {
+                    tL_messages_sendPaidReaction.privacy = new TL_stars.paidReactionPrivacyDefault();
+                } else if (c == 2666000) {
+                    tL_messages_sendPaidReaction.privacy = new TL_stars.paidReactionPrivacyAnonymous();
+                } else {
+                    TL_stars.paidReactionPrivacyPeer paidreactionprivacypeer = new TL_stars.paidReactionPrivacyPeer();
+                    tL_messages_sendPaidReaction.privacy = paidreactionprivacypeer;
+                    paidreactionprivacypeer.peer = s1.j1(c);
+                }
+                this.q.L();
+                connectionsManager.sendRequest(tL_messages_sendPaidReaction, new af7(this, s1, j));
+            } else {
+                this.j = true;
+                this.b.f((int) (-this.h), c(), this.g);
+                a7b a7bVar2 = this.q;
+                a7bVar2.g = 0L;
+                ov7.f(a7bVar2.a).k(i, new Object[0]);
+                ov7.f(this.q.a).k(ov7.q1, Long.valueOf(xa7.B0(this.b.k)), Integer.valueOf(this.b.f1()), this.b.k.reactions);
+                long j2 = this.a.a;
+                gw1 gw1Var = this.c;
+                if (j2 >= 0) {
+                    str = klc.l(gw1Var.getMessagesController().X1(Long.valueOf(this.a.a)));
+                } else {
+                    TLRPC.Chat M0 = gw1Var.getMessagesController().M0(Long.valueOf(-this.a.a));
+                    str = M0 == null ? "" : M0.title;
+                }
+                String str2 = str;
+                Context parentActivity = this.c.getParentActivity();
+                if (parentActivity == null) {
+                    parentActivity = LaunchActivity.I1;
+                }
+                if (parentActivity == null) {
+                    parentActivity = a.b;
+                }
+                new v8b(parentActivity, this.c.getResourceProvider(), j, 5, str2, new x6b(this, j, b), 0L).show();
+            }
+        }
+        this.d.b();
+        d5b d5bVar = this.o;
+        if (d5bVar != null && (xa7Var = this.b) != null && xa7Var.f1() == d5bVar.c) {
+            this.o.c();
+        }
+        a7b a7bVar3 = this.q;
+        if (a7bVar3.B == this) {
+            a7bVar3.B = null;
+        }
+    }
+
+    public final long c() {
+        Long l = this.n;
+        return l != null ? l.longValue() : this.q.x(this.b);
+    }
+
+    public final String d() {
+        return c() == 2666000 ? fi6.M0(2131744589, null) : (c() == 0 || c() == wkc.h(this.q.a).e()) ? fi6.M0(2131744585, null) : fi6.a0(null, null, 2131744584, ri3.s(c()));
     }
 }

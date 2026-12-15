@@ -1,40 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class icf {
-    public static int a(int i) {
-        if (i == 1) {
-            return 0;
+public final class icf implements cz7 {
+    public static final icf a = new icf();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)), 5)), 6)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 2) {
-            return 1;
-        }
-        if (i == 4) {
-            return 2;
-        }
-        if (i == 8) {
-            return 3;
-        }
-        if (i == 16) {
-            return 4;
-        }
-        if (i == 32) {
-            return 5;
-        }
-        if (i == 64) {
-            return 6;
-        }
-        if (i == 128) {
-            return 7;
-        }
-        if (i == 256) {
-            return 8;
-        }
-        if (i == 512) {
-            return 9;
-        }
-        ih6.i(gp9.k(i, "type needs to be >= FIRST and <= LAST, type="));
-        return 0;
+        throw null;
     }
 }

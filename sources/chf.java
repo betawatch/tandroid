@@ -1,29 +1,26 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class chf implements mhf {
-    public final ArrayList a;
-
-    public chf(Context context, vgf vgfVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        vgfVar.getClass();
-        arrayList.add(new eif(context, vgfVar));
-    }
-
-    @Override // mhf
-    public final void a(ny nyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
+public abstract class chf {
+    public static String a(String str) {
+        int length = str.length();
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
+        while (i < length) {
+            char charAt = str.charAt(i);
+            if (charAt >= 'a' && charAt <= 'z') {
+                char[] charArray = str.toCharArray();
+                while (i < length) {
+                    char c = charArray[i];
+                    if (c >= 'a' && c <= 'z') {
+                        charArray[i] = (char) (c ^ ' ');
+                    }
+                    i++;
+                }
+                return String.valueOf(charArray);
+            }
             i++;
-            ((mhf) obj).a(nyVar);
         }
+        return str;
     }
 }

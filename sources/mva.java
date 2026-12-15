@@ -1,185 +1,306 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
+import androidx.media3.decoder.SimpleDecoderOutputBuffer;
+import java.util.ArrayDeque;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mva extends tl9 implements rv4 {
-    public Object b;
-    public Iterator c;
-    public int d;
-    public int e;
-    public byte f;
-    public /* synthetic */ Object h;
-    public final /* synthetic */ Iterator n;
+public abstract class mva implements ic3 {
+    public final oh4 a;
+    public final nc3[] e;
+    public final pc3[] f;
+    public int g;
+    public int h;
+    public nc3 i;
+    public lc3 j;
+    public boolean k;
+    public boolean l;
+    public int m;
+    public Executor o;
+    public lva p;
+    public lva q;
+    public final Object b = new Object();
+    public long n = -9223372036854775807L;
+    public final ArrayDeque c = new ArrayDeque();
+    public final ArrayDeque d = new ArrayDeque();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mva(Iterator it, dz2 dz2Var) {
-        super(2, dz2Var);
-        this.n = it;
-    }
-
-    @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        mva mvaVar = new mva(this.n, dz2Var);
-        mvaVar.h = obj;
-        return mvaVar;
-    }
-
-    @Override // rv4
-    public final Object invoke(Object obj, Object obj2) {
-        return ((mva) create((yfa) obj, (dz2) obj2)).invokeSuspend(mhc.a);
-    }
-
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b;
-        int i;
-        int i2;
-        ArrayList arrayList;
-        Iterator it;
-        int i3;
-        int i4;
-        int i5;
-        hu9 hu9Var;
-        yfa yfaVar = (yfa) this.h;
-        byte b2 = this.f;
-        boolean z = true;
-        zz2 zz2Var = zz2.a;
-        if (b2 == 0) {
-            b = 1;
-            w6f.b(obj);
-            i = 0;
-            i2 = 0;
-            arrayList = new ArrayList(20);
-            it = this.n;
-            i3 = 20;
-        } else {
-            if (b2 != 1) {
-                if (b2 != 2) {
-                    if (b2 == 3) {
-                        i4 = this.e;
-                        int i6 = this.d;
-                        Iterator it2 = this.c;
-                        hu9 hu9Var2 = (hu9) this.b;
-                        w6f.b(obj);
-                        hu9Var2.i();
-                        while (true) {
-                            int i7 = hu9Var2.b;
-                            Object[] objArr = hu9Var2.a;
-                            if (!it2.hasNext()) {
-                                i5 = i6;
-                                hu9Var = hu9Var2;
-                                break;
-                            }
-                            Object next = it2.next();
-                            boolean z2 = z;
-                            if (hu9Var2.h() == i7) {
-                                xpb.d("ring buffer is full");
-                                return null;
-                            }
-                            int i8 = hu9Var2.c;
-                            int i9 = hu9Var2.d;
-                            objArr[(i8 + i9) % i7] = next;
-                            hu9Var2.d = i9 + 1;
-                            if (hu9Var2.h() == i7) {
-                                if (hu9Var2.d >= 20) {
-                                    ArrayList arrayList2 = new ArrayList(hu9Var2);
-                                    this.h = yfaVar;
-                                    this.b = hu9Var2;
-                                    this.c = it2;
-                                    this.d = i6;
-                                    this.e = i4;
-                                    this.f = (byte) 3;
-                                    yfaVar.c(arrayList2, this);
-                                    return zz2Var;
-                                }
-                                int i10 = i7 + (i7 >> 1) + 1;
-                                if (i10 > 20) {
-                                    i10 = 20;
-                                }
-                                hu9Var2 = new hu9(hu9Var2.d, hu9Var2.c == 0 ? Arrays.copyOf(objArr, i10) : hu9Var2.toArray(new Object[i10]));
-                            }
-                            z = z2;
-                        }
-                    } else if (b2 == 4) {
-                        i4 = this.e;
-                        i5 = this.d;
-                        hu9Var = (hu9) this.b;
-                        w6f.b(obj);
-                        hu9Var.i();
-                    } else {
-                        if (b2 != 5) {
-                            xpb.d("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                    }
-                    if (hu9Var.d > 20) {
-                        ArrayList arrayList3 = new ArrayList(hu9Var);
-                        this.h = yfaVar;
-                        this.b = hu9Var;
-                        this.c = null;
-                        this.d = i5;
-                        this.e = i4;
-                        this.f = (byte) 4;
-                        yfaVar.c(arrayList3, this);
-                        return zz2Var;
-                    }
-                    if (!hu9Var.isEmpty()) {
-                        this.h = null;
-                        this.b = null;
-                        this.c = null;
-                        this.d = i5;
-                        this.e = i4;
-                        this.f = (byte) 5;
-                        yfaVar.c(hu9Var, this);
-                        return zz2Var;
-                    }
-                    return mhc.a;
-                }
-                w6f.b(obj);
-                return mhc.a;
-            }
-            b = 1;
-            i = this.e;
-            int i11 = this.d;
-            Iterator it3 = this.c;
-            w6f.b(obj);
-            arrayList = new ArrayList(20);
-            it = it3;
-            i3 = i11;
-            i2 = i;
+    public mva(nc3[] nc3VarArr, pc3[] pc3VarArr) {
+        this.e = nc3VarArr;
+        this.g = nc3VarArr.length;
+        for (int i = 0; i < this.g; i++) {
+            this.e[i] = f();
         }
-        while (it.hasNext()) {
-            Object next2 = it.next();
-            if (i > 0) {
-                i--;
+        this.f = pc3VarArr;
+        this.h = pc3VarArr.length;
+        for (int i2 = 0; i2 < this.h; i2++) {
+            this.f[i2] = g();
+        }
+        oh4 oh4Var = new oh4(this);
+        this.a = oh4Var;
+        oh4Var.start();
+    }
+
+    @Override // ic3
+    public final void a(long j) {
+        synchronized (this.b) {
+            a7f.p(this.g == this.e.length || this.k);
+            this.n = j;
+        }
+    }
+
+    @Override // ic3
+    public final Object d() {
+        nc3 nc3Var;
+        synchronized (this.b) {
+            lc3 lc3Var = this.j;
+            if (lc3Var != null) {
+                throw lc3Var;
+            }
+            a7f.p(this.i == null);
+            int i = this.g;
+            if (i == 0) {
+                nc3Var = null;
             } else {
-                arrayList.add(next2);
-                if (arrayList.size() == 20) {
-                    this.h = yfaVar;
-                    this.b = arrayList;
-                    this.c = it;
-                    this.d = i3;
-                    this.e = i2;
-                    this.f = b;
-                    yfaVar.c(arrayList, this);
-                    return zz2Var;
-                }
+                nc3[] nc3VarArr = this.e;
+                int i2 = i - 1;
+                this.g = i2;
+                nc3Var = nc3VarArr[i2];
+            }
+            this.i = nc3Var;
+        }
+        return nc3Var;
+    }
+
+    public nc3 f() {
+        return new nc3(1, 0);
+    }
+
+    @Override // ic3
+    public final void flush() {
+        synchronized (this.b) {
+            this.k = true;
+            this.m = 0;
+            nc3 nc3Var = this.i;
+            if (nc3Var != null) {
+                n(nc3Var, false);
+                this.i = null;
+            }
+            while (!this.c.isEmpty()) {
+                n((nc3) this.c.removeFirst(), false);
+            }
+            while (!this.d.isEmpty()) {
+                ((pc3) this.d.removeFirst()).release();
             }
         }
-        if (!arrayList.isEmpty()) {
-            this.h = null;
-            this.b = null;
-            this.c = null;
-            this.d = i3;
-            this.e = i2;
-            this.f = (byte) 2;
-            yfaVar.c(arrayList, this);
-            return zz2Var;
+    }
+
+    public pc3 g() {
+        return new SimpleDecoderOutputBuffer(new ex3(this, (byte) 17));
+    }
+
+    public lc3 h(Throwable th) {
+        return new ms5("Unexpected decode error", th);
+    }
+
+    public abstract lc3 i(nc3 nc3Var, pc3 pc3Var, boolean z);
+
+    public final boolean j() {
+        lc3 h;
+        synchronized (this.b) {
+            while (!this.l) {
+                if (!this.c.isEmpty() && this.h > 0) {
+                    break;
+                }
+                this.b.wait();
+            }
+            if (this.l) {
+                return false;
+            }
+            nc3 nc3Var = (nc3) this.c.removeFirst();
+            pc3[] pc3VarArr = this.f;
+            int i = this.h - 1;
+            this.h = i;
+            pc3 pc3Var = pc3VarArr[i];
+            boolean z = this.k;
+            this.k = false;
+            if (nc3Var.isEndOfStream()) {
+                pc3Var.addFlag(4);
+            } else {
+                pc3Var.timeUs = nc3Var.e;
+                if (nc3Var.isFirstSample()) {
+                    pc3Var.addFlag(TLObject.FLAG_27);
+                }
+                if (!l(nc3Var.e)) {
+                    pc3Var.shouldBeSkipped = true;
+                }
+                try {
+                    h = i(nc3Var, pc3Var, z);
+                } catch (OutOfMemoryError e) {
+                    h = h(e);
+                } catch (RuntimeException e2) {
+                    h = h(e2);
+                }
+                if (h != null) {
+                    synchronized (this.b) {
+                        this.j = h;
+                    }
+                    return false;
+                }
+            }
+            synchronized (this.b) {
+                if (this.k) {
+                    pc3Var.release();
+                } else {
+                    boolean z2 = pc3Var.shouldBeSkipped;
+                    int i2 = this.m;
+                    if (z2) {
+                        this.m = i2 + 1;
+                        pc3Var.release();
+                    } else {
+                        pc3Var.skippedOutputBufferCount = i2;
+                        this.m = 0;
+                        this.d.addLast(pc3Var);
+                        lva lvaVar = this.p;
+                        Executor executor = this.o;
+                        if (lvaVar != null && executor != null) {
+                            executor.execute(lvaVar);
+                        }
+                    }
+                }
+                n(nc3Var, true);
+            }
+            return true;
         }
-        return mhc.a;
+    }
+
+    @Override // ic3
+    /* renamed from: k, reason: merged with bridge method [inline-methods] */
+    public final pc3 c() {
+        synchronized (this.b) {
+            lc3 lc3Var = this.j;
+            if (lc3Var != null) {
+                throw lc3Var;
+            }
+            if (this.d.isEmpty()) {
+                return null;
+            }
+            return (pc3) this.d.removeFirst();
+        }
+    }
+
+    public final boolean l(long j) {
+        boolean z;
+        synchronized (this.b) {
+            long j2 = this.n;
+            z = j2 == -9223372036854775807L || j >= j2;
+        }
+        return z;
+    }
+
+    @Override // ic3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final void e(nc3 nc3Var) {
+        synchronized (this.b) {
+            lc3 lc3Var = this.j;
+            if (lc3Var != null) {
+                throw lc3Var;
+            }
+            a7f.f(nc3Var == this.i);
+            this.c.addLast(nc3Var);
+            if (!this.c.isEmpty() && this.h > 0) {
+                this.b.notify();
+            }
+            this.i = null;
+        }
+    }
+
+    public final void n(nc3 nc3Var, boolean z) {
+        nc3Var.clear();
+        int i = this.g;
+        this.g = i + 1;
+        this.e[i] = nc3Var;
+        lva lvaVar = this.q;
+        Executor executor = this.o;
+        if (!z || lvaVar == null || executor == null) {
+            return;
+        }
+        executor.execute(lvaVar);
+    }
+
+    public final void o(pc3 pc3Var) {
+        synchronized (this.b) {
+            pc3Var.clear();
+            pc3[] pc3VarArr = this.f;
+            int i = this.h;
+            this.h = i + 1;
+            pc3VarArr[i] = pc3Var;
+            if (!this.c.isEmpty() && this.h > 0) {
+                this.b.notify();
+            }
+        }
+    }
+
+    /* JADX WARN: Type inference failed for: r4v1, types: [lva] */
+    /* JADX WARN: Type inference failed for: r4v2, types: [lva] */
+    public final void p(final hc3 hc3Var, Executor executor) {
+        synchronized (this.b) {
+            this.o = executor;
+            final byte b = 0;
+            this.p = new Runnable() { // from class: lva
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b2 = b;
+                    hc3 hc3Var2 = hc3Var;
+                    switch (b2) {
+                        case 0:
+                            hc3Var2.a();
+                            break;
+                        default:
+                            hc3Var2.c();
+                            break;
+                    }
+                }
+            };
+            final byte b2 = 1;
+            this.q = new Runnable() { // from class: lva
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b22 = b2;
+                    hc3 hc3Var2 = hc3Var;
+                    switch (b22) {
+                        case 0:
+                            hc3Var2.a();
+                            break;
+                        default:
+                            hc3Var2.c();
+                            break;
+                    }
+                }
+            };
+        }
+    }
+
+    public final void q(int i) {
+        int i2 = this.g;
+        nc3[] nc3VarArr = this.e;
+        a7f.p(i2 == nc3VarArr.length);
+        for (nc3 nc3Var : nc3VarArr) {
+            nc3Var.c(i);
+        }
+    }
+
+    @Override // ic3
+    public void release() {
+        synchronized (this.b) {
+            this.l = true;
+            this.b.notify();
+        }
+        try {
+            this.a.join();
+        } catch (InterruptedException unused) {
+            Thread.currentThread().interrupt();
+        }
     }
 }

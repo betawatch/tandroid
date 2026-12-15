@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class pz1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -29,12 +29,12 @@ public final class pz1 extends AnimatorListenerAdapter {
         ChatActivityEnterView chatActivityEnterView = this.f;
         boolean z = this.a;
         if (z) {
-            int i = ChatActivityEnterView.W7;
+            int i = ChatActivityEnterView.U7;
             chatActivityEnterView.i0();
         }
-        ufa ufaVar = chatActivityEnterView.q0;
-        if (ufaVar != null) {
-            ufaVar.setVisibility(z ? 0 : 8);
+        zga zgaVar = chatActivityEnterView.q0;
+        if (zgaVar != null) {
+            zgaVar.setVisibility(z ? 0 : 8);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -53,9 +53,9 @@ public final class pz1 extends AnimatorListenerAdapter {
             return;
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
-        ufa ufaVar = chatActivityEnterView.q0;
-        if (ufaVar != null) {
-            ufaVar.setVisibility(8);
+        zga zgaVar = chatActivityEnterView.q0;
+        if (zgaVar != null) {
+            zgaVar.setVisibility(8);
         }
         chatActivityEnterView.R0.setTranslationX(0.0f);
         chatActivityEnterView.H = 0.0f;
@@ -68,13 +68,13 @@ public final class pz1 extends AnimatorListenerAdapter {
         boolean z = this.a;
         ChatActivityEnterView chatActivityEnterView = this.f;
         if (z) {
-            int i = ChatActivityEnterView.W7;
+            int i = ChatActivityEnterView.U7;
             chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        ufa ufaVar = chatActivityEnterView.q0;
-        if (ufaVar != null) {
-            ufaVar.setAlpha(this.b);
+        zga zgaVar = chatActivityEnterView.q0;
+        if (zgaVar != null) {
+            zgaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {

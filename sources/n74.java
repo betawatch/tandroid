@@ -1,91 +1,50 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Arrays;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class n74 implements il7 {
-    public static final sr4 g;
-    public static final sr4 h;
-    public final String a;
-    public final String b;
-    public final long c;
-    public final long d;
-    public final byte[] e;
-    public int f;
+public enum n74 implements Parcelable {
+    b(9),
+    c(11),
+    d(18),
+    e(19),
+    f(20),
+    h(23),
+    n(27),
+    r(28),
+    s(29),
+    w(30),
+    x(35),
+    y(36);
 
-    static {
-        rr4 rr4Var = new rr4();
-        rr4Var.s = tl7.n("application/id3");
-        g = new sr4(rr4Var);
-        rr4 rr4Var2 = new rr4();
-        rr4Var2.s = tl7.n("application/x-scte35");
-        h = new sr4(rr4Var2);
+    public static final Parcelable.Creator<n74> CREATOR = new dvf(7);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    n74(int i) {
+        this.a = i;
     }
 
-    public n74(String str, String str2, long j, long j2, byte[] bArr) {
-        this.a = str;
-        this.b = str2;
-        this.c = j;
-        this.d = j2;
-        this.e = bArr;
-    }
-
-    @Override // il7
-    public final sr4 a() {
-        String str = this.a;
-        str.getClass();
-        switch (str) {
-            case "urn:scte:scte35:2014:bin":
-                return h;
-            case "https://aomedia.org/emsg/ID3":
-            case "https://developer.apple.com/streaming/emsg-id3":
-                return g;
-            default:
-                return null;
+    public static n74 a(int i) {
+        for (n74 n74Var : values()) {
+            if (i == n74Var.a) {
+                return n74Var;
+            }
         }
+        Locale locale = Locale.US;
+        throw new m74(go4.n(i, "Error code ", " is not supported"));
     }
 
-    @Override // il7
-    public final byte[] c() {
-        if (a() != null) {
-            return this.e;
-        }
-        return null;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || n74.class != obj.getClass()) {
-            return false;
-        }
-        n74 n74Var = (n74) obj;
-        return this.c == n74Var.c && this.d == n74Var.d && Objects.equals(this.a, n74Var.a) && this.b.equals(n74Var.b) && Arrays.equals(this.e, n74Var.e);
-    }
-
-    public final int hashCode() {
-        int i = this.f;
-        if (i != 0) {
-            return i;
-        }
-        String str = this.a;
-        int i2 = ku2.i((527 + (str != null ? str.hashCode() : 0)) * 31, 31, this.b);
-        long j = this.c;
-        int i3 = (i2 + ((int) (j ^ (j >>> 32)))) * 31;
-        long j2 = this.d;
-        int hashCode = Arrays.hashCode(this.e) + ((i3 + ((int) (j2 ^ (j2 >>> 32)))) * 31);
-        this.f = hashCode;
-        return hashCode;
-    }
-
-    public final String toString() {
-        return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
-    }
-
-    @Override // il7
-    public final void b(sy6 sy6Var) {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
     }
 }

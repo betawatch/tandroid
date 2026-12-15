@@ -1,42 +1,37 @@
 // default package
 
-import java.util.Iterator;
-import java.util.NoSuchElementException;
+import android.view.KeyEvent;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class e06 implements Iterator {
-    public static final e06 a;
-    public static final /* synthetic */ e06[] b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class e06 implements m8 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q06 b;
 
-    static {
-        e06 e06Var = new e06("INSTANCE", 0);
-        a = e06Var;
-        b = new e06[]{e06Var};
+    public /* synthetic */ e06(q06 q06Var, byte b) {
+        this.a = b;
+        this.b = q06Var;
     }
 
-    public static e06 valueOf(String str) {
-        return (e06) Enum.valueOf(e06.class, str);
-    }
-
-    public static e06[] values() {
-        return (e06[]) b.clone();
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        throw new NoSuchElementException();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        g5f.o("no calls to next() since the last call to remove()", false);
+    @Override // m8
+    public final void n(KeyEvent keyEvent) {
+        j06 j06Var;
+        j06 j06Var2;
+        byte b = this.a;
+        q06 q06Var = this.b;
+        switch (b) {
+            case 0:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (j06Var = q06Var.m) != null && j06Var.isShowing()) {
+                    q06Var.v();
+                    break;
+                }
+                break;
+            default:
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (j06Var2 = q06Var.m) != null && j06Var2.isShowing()) {
+                    q06Var.v();
+                    break;
+                }
+                break;
+        }
     }
 }

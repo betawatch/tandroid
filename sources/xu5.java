@@ -1,78 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.Set;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class xu5 implements q6a {
-    public final pd a;
-    public final pd b;
-    public long c;
+public class xu5 extends sh0 implements Serializable {
+    public final transient ki9 e;
+    public final transient int f;
 
-    public xu5(long j, long[] jArr, long[] jArr2) {
-        pd pdVar;
-        pd pdVar2;
-        g5f.f(jArr.length == jArr2.length);
-        int length = jArr2.length;
-        if (length <= 0 || jArr2[0] <= 0) {
-            pdVar = new pd(length, (byte) 9);
-            this.a = pdVar;
-            pdVar2 = new pd(length, (byte) 9);
-            this.b = pdVar2;
-        } else {
-            int i = length + 1;
-            pdVar = new pd(i, (byte) 9);
-            this.a = pdVar;
-            pdVar2 = new pd(i, (byte) 9);
-            this.b = pdVar2;
-            pdVar.X(0L);
-            pdVar2.X(0L);
+    public xu5(ki9 ki9Var, int i) {
+        this.e = ki9Var;
+        this.f = i;
+    }
+
+    @Override // r3
+    public final boolean c(Object obj) {
+        return obj != null && super.c(obj);
+    }
+
+    @Override // r3
+    public final Collection e() {
+        return new cv5(this);
+    }
+
+    @Override // r3
+    public final Collection g() {
+        return (qu5) super.g();
+    }
+
+    @Override // r3
+    public final Iterator h() {
+        return new bv5(this);
+    }
+
+    @Override // r3
+    public final Collection i(Object obj) {
+        wu5 wu5Var = (wu5) this.e.get(obj);
+        if (wu5Var != null) {
+            return wu5Var;
         }
-        pdVar.Y(jArr);
-        pdVar2.Y(jArr2);
-        this.c = j;
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
     }
 
-    @Override // q6a
-    public final boolean c() {
-        return this.b.b > 0;
-    }
-
-    @Override // q6a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // q6a
-    public final p6a f(long j) {
-        pd pdVar = this.b;
-        if (pdVar.b == 0) {
-            s6a s6aVar = s6a.c;
-            return new p6a(s6aVar, s6aVar);
+    @Override // r3
+    public final Set j() {
+        ki9 ki9Var = this.e;
+        iv5 iv5Var = ki9Var.b;
+        if (iv5Var != null) {
+            return iv5Var;
         }
-        int c = nkc.c(pdVar, j);
-        long i0 = pdVar.i0(c);
-        pd pdVar2 = this.a;
-        s6a s6aVar2 = new s6a(i0, pdVar2.i0(c));
-        if (i0 == j || c == pdVar.b - 1) {
-            return new p6a(s6aVar2, s6aVar2);
-        }
-        int i = c + 1;
-        return new p6a(s6aVar2, new s6a(pdVar.i0(i), pdVar2.i0(i)));
+        ii9 d = ki9Var.d();
+        ki9Var.b = d;
+        return d;
     }
 
-    @Override // q6a
-    public final long h() {
-        return this.c;
+    @Override // r3
+    public final boolean k(Object obj, Object obj2) {
+        throw new UnsupportedOperationException();
     }
 
-    public final void i(long j, long j2) {
-        pd pdVar = this.b;
-        int i = pdVar.b;
-        pd pdVar2 = this.a;
-        if (i == 0 && j > 0) {
-            pdVar2.X(0L);
-            pdVar.X(0L);
-        }
-        pdVar2.X(j2);
-        pdVar.X(j);
+    @Override // r3
+    public final int l() {
+        return this.f;
+    }
+
+    @Override // r3
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public av5 a() {
+        return this.e;
     }
 }

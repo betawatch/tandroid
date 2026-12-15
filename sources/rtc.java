@@ -1,53 +1,63 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.SurfaceTexture;
+import android.opengl.EGL14;
+import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rtc implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VoIPService b;
+public final class rtc implements Runnable {
+    public SurfaceTexture a;
+    public final boolean b;
+    public final /* synthetic */ stc c;
 
-    public /* synthetic */ rtc(VoIPService voIPService, byte b) {
-        this.a = b;
-        this.b = voIPService;
+    public rtc(stc stcVar, boolean z) {
+        this.c = stcVar;
+        this.b = z;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        byte b = this.a;
-        VoIPService voIPService = this.b;
-        switch (b) {
-            case 0:
-                voIPService.lambda$startGroupCheckShortpoll$65(tLObject, tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startOutgoingCall$7(tLObject, tL_error);
-                break;
-            case 2:
-                voIPService.lambda$acceptIncomingCall$99(tLObject, tL_error);
-                break;
-            case 3:
-                voIPService.lambda$declineIncomingCall$102(tLObject, tL_error);
-                break;
-            case 4:
-                voIPService.lambda$processAcceptedCall$23(tLObject, tL_error);
-                break;
-            case 5:
-                voIPService.lambda$startGroupCall$26(tLObject, tL_error);
-                break;
-            case 6:
-                voIPService.lambda$stopScreenCapture$15(tLObject, tL_error);
-                break;
-            case 7:
-                voIPService.lambda$hangUp$4(tLObject, tL_error);
-                break;
-            default:
-                voIPService.lambda$hangUp$5(tLObject, tL_error);
-                break;
+    public final synchronized void a(SurfaceTexture surfaceTexture) {
+        this.a = surfaceTexture;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x0023, code lost:
+    
+        if (r1.hasSurface() == false) goto L18;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final synchronized void run() {
+        ntc ntcVar;
+        if (this.a != null && (ntcVar = this.c.r) != null) {
+            if (this.b) {
+                if (!(ntcVar.e != EGL14.EGL_NO_SURFACE)) {
+                    SurfaceTexture surfaceTexture = this.a;
+                    if (!zs8.B(surfaceTexture)) {
+                        throw new IllegalStateException("Invalid surface: " + this.a);
+                    }
+                    boolean z = this.b;
+                    ntc ntcVar2 = this.c.r;
+                    if (z) {
+                        ntcVar2.b(surfaceTexture, true);
+                    } else {
+                        ntcVar2.b(surfaceTexture, false);
+                    }
+                    boolean z2 = this.b;
+                    ntc ntcVar3 = this.c.r;
+                    if (z2) {
+                        ntcVar3.c(ntcVar3.e);
+                        GLES20.glPixelStorei(3317, 1);
+                        if (this.c.r.hasSurface()) {
+                            this.c.r.makeCurrent();
+                        }
+                    } else {
+                        ntcVar3.makeCurrent();
+                        GLES20.glPixelStorei(3317, 1);
+                    }
+                }
+            }
         }
     }
 }

@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class rl0 extends uo6 {
-    @Override // uo6
-    public final void e(uo6 uo6Var) {
-        if (uo6Var instanceof rl0) {
-            this.b = uo6Var;
+public abstract class rl0 extends pp6 {
+    @Override // pp6
+    public final void e(pp6 pp6Var) {
+        if (pp6Var instanceof rl0) {
+            this.b = pp6Var;
         } else {
-            ih6.i("Parent of block must also be block (can not be inline)");
+            ei6.j("Parent of block must also be block (can not be inline)");
         }
     }
 }

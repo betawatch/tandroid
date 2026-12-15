@@ -1,44 +1,73 @@
 // default package
 
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sh5 implements View.OnClickListener {
+public final class sh5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ei5 b;
+    public final /* synthetic */ tg5 b;
+    public final /* synthetic */ uh5 c;
 
-    public /* synthetic */ sh5(ei5 ei5Var, byte b) {
+    public /* synthetic */ sh5(uh5 uh5Var, tg5 tg5Var, byte b) {
         this.a = b;
-        this.b = ei5Var;
+        this.c = uh5Var;
+        this.b = tg5Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ei5 ei5Var = this.b;
+        uh5 uh5Var = this.c;
+        tg5 tg5Var = this.b;
         switch (b) {
             case 0:
-                ei5Var.Y = null;
-                ei5Var.a0.b();
-                ei5Var.h.b();
-                ei5Var.n0();
-                ei5Var.x0();
-                ei5Var.y0();
+                uh5Var.O0 = null;
+                tg5Var.F = false;
+                tg5 tg5Var2 = uh5Var.F;
+                if (tg5Var2 != null) {
+                    if (tg5Var2.getParent() != null) {
+                        uh5Var.removeView(uh5Var.F);
+                        uh5Var.F.e();
+                    }
+                    uh5Var.F = null;
+                    break;
+                }
                 break;
             case 1:
-                ei5Var.f.r.clearFocus();
-                ei5Var.f.r.requestFocus();
-                am.H3(ei5Var.f.r);
+                uh5Var.y.e();
+                uh5Var.r = null;
+                tg5Var.r = false;
+                if (!uh5Var.b) {
+                    uh5Var.d();
+                    uh5Var.E = null;
+                    uh5Var.d = 0L;
+                }
+                uh5Var.c = uh5Var.b ? 1.0f : 0.0f;
+                uh5Var.j();
+                uh5Var.g(false);
+                if (!uh5Var.b) {
+                    uh5Var.l0.setVisibility(8);
+                    uh5Var.m0.setVisibility(8);
+                    uh5Var.f0.setVisibility(8);
+                    uh5Var.g0.setVisibility(8);
+                    break;
+                }
                 break;
             case 2:
-                ei5Var.t0();
-                break;
-            case 3:
-                ei5Var.s0(ei5Var.p0());
+                if (tg5Var.getParent() != null) {
+                    uh5Var.removeView(tg5Var);
+                    tg5Var.e();
+                    break;
+                }
                 break;
             default:
-                ei5Var.s0(ei5Var.p0());
+                if (tg5Var.getParent() != null) {
+                    uh5Var.removeView(tg5Var);
+                    tg5Var.e();
+                    break;
+                }
                 break;
         }
     }

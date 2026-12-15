@@ -1,26 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class x80 {
-    public short a;
-    public short b;
-    public float c;
-    public long d;
-    public long e;
-    public long f;
-    public float g;
-    public int h;
+public final class x80 implements cz7 {
+    public static final x80 a = new x80();
+    public static final pe4 b = pe4.c("rolloutId");
+    public static final pe4 c = pe4.c("parameterKey");
+    public static final pe4 d = pe4.c("parameterValue");
+    public static final pe4 e = pe4.c("variantId");
+    public static final pe4 f = pe4.c("templateVersion");
 
-    public final float a(long j) {
-        if (j < this.d) {
-            return 0.0f;
-        }
-        long j2 = this.f;
-        if (j2 < 0 || j < j2) {
-            return od6.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
-        }
-        float f = this.g;
-        return (od6.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        uv9 uv9Var = (uv9) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((tb0) uv9Var).b);
+        tb0 tb0Var = (tb0) uv9Var;
+        dz7Var.a(c, tb0Var.c);
+        dz7Var.a(d, tb0Var.d);
+        dz7Var.a(e, tb0Var.e);
+        dz7Var.g(f, tb0Var.f);
     }
 }

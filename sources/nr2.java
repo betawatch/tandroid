@@ -1,38 +1,64 @@
 // default package
 
-import java.util.Comparator;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class nr2 extends or2 {
-    public final int d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nr2 implements jmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ qr2 b;
 
-    public nr2(int i) {
-        this.d = i;
+    public /* synthetic */ nr2(qr2 qr2Var, byte b) {
+        this.a = b;
+        this.b = qr2Var;
     }
 
-    @Override // or2
-    public final int e() {
-        return this.d;
-    }
-
-    @Override // or2
-    public final or2 a(int i, int i2) {
-        return this;
-    }
-
-    @Override // or2
-    public final or2 c(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // or2
-    public final or2 d(boolean z, boolean z2) {
-        return this;
-    }
-
-    @Override // or2
-    public final or2 b(Object obj, Object obj2, Comparator comparator) {
-        return this;
+    @Override // jmc
+    public final void a(Object obj, Object obj2) {
+        byte b = this.a;
+        qr2 qr2Var = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                qr2Var.q.dismiss();
+                qr2Var.q = null;
+                qr2Var.r = 0;
+                if (tL_error == null) {
+                    pr2 pr2Var = qr2Var.h;
+                    if (pr2Var != null) {
+                        pr2Var.close();
+                        break;
+                    }
+                } else {
+                    qr2Var.c.g0(tL_error, false);
+                    break;
+                }
+                break;
+            case 1:
+                TL_communities.PeerLinkRequests peerLinkRequests = (TL_communities.PeerLinkRequests) obj;
+                qr2Var.m = false;
+                if (peerLinkRequests != null) {
+                    qr2Var.j.addAll(peerLinkRequests.requests);
+                    String str = peerLinkRequests.next_offset;
+                    qr2Var.k = str;
+                    qr2Var.l = peerLinkRequests.total_count;
+                    qr2Var.n = str == null;
+                    qr2Var.a();
+                    pr2 pr2Var2 = qr2Var.h;
+                    if (pr2Var2 != null) {
+                        pr2Var2.Y0();
+                        break;
+                    }
+                }
+                break;
+            default:
+                TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
+                if (tL_error2 != null) {
+                    qr2Var.c.g0(tL_error2, false);
+                    break;
+                }
+                break;
+        }
     }
 }

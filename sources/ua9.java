@@ -1,6 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.R;
+
 /* loaded from: classes.dex */
-public final class ua9 extends r93 {
+public abstract class ua9 {
+    public static final int[] a = {R.attr.minWidth, R.attr.minHeight, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawable, org.telegram.messenger.beta.R.attr.externalRouteEnabledDrawableStatic, org.telegram.messenger.beta.R.attr.mediaRouteButtonTint};
 }

@@ -11,11 +11,11 @@ import java.util.HashSet;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 @Deprecated
 /* loaded from: classes.dex */
 public class GoogleSignInAccount extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<GoogleSignInAccount> CREATOR = new qed((byte) 3);
+    public static final Parcelable.Creator<GoogleSignInAccount> CREATOR = new igd((byte) 3);
     public final String a;
     public final String b;
     public final String c;
@@ -64,7 +64,7 @@ public class GoogleSignInAccount extends c4 implements ReflectedParcelable {
         String optString6 = jSONObject.has("givenName") ? jSONObject.optString("givenName") : null;
         String optString7 = jSONObject.has("familyName") ? jSONObject.optString("familyName") : null;
         String string = jSONObject.getString("obfuscatedIdentifier");
-        f5f.f(string);
+        z6f.f(string);
         GoogleSignInAccount googleSignInAccount = new GoogleSignInAccount(optString2, optString3, optString4, optString5, parse, null, parseLong, string, new ArrayList(hashSet), optString6, optString7);
         googleSignInAccount.f = jSONObject.has("serverAuthCode") ? jSONObject.optString("serverAuthCode") : null;
         return googleSignInAccount;
@@ -100,19 +100,19 @@ public class GoogleSignInAccount extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.l(parcel, 3, this.b);
-        i7f.l(parcel, 4, this.c);
-        i7f.l(parcel, 5, this.d);
-        i7f.k(parcel, 6, this.e, i);
-        i7f.l(parcel, 7, this.f);
-        i7f.q(parcel, 8, 8);
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 2, this.a);
+        c9f.l(parcel, 3, this.b);
+        c9f.l(parcel, 4, this.c);
+        c9f.l(parcel, 5, this.d);
+        c9f.k(parcel, 6, this.e, i);
+        c9f.l(parcel, 7, this.f);
+        c9f.q(parcel, 8, 8);
         parcel.writeLong(this.h);
-        i7f.l(parcel, 9, this.n);
-        i7f.p(parcel, 10, this.r);
-        i7f.l(parcel, 11, this.s);
-        i7f.l(parcel, 12, this.w);
-        i7f.s(parcel, r);
+        c9f.l(parcel, 9, this.n);
+        c9f.p(parcel, 10, this.r);
+        c9f.l(parcel, 11, this.s);
+        c9f.l(parcel, 12, this.w);
+        c9f.s(parcel, r);
     }
 }

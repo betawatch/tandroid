@@ -1,119 +1,111 @@
 // default package
 
-import android.app.Activity;
-import java.util.HashMap;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import android.content.Context;
+import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ax2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+public final class ax2 extends fx2 {
+    public final /* synthetic */ ContactsActivity P;
 
-    public /* synthetic */ ax2(am3 am3Var, boolean z, boolean z2, boolean z3, Activity activity) {
-        this.a = (byte) 1;
-        this.e = am3Var;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
-        this.f = activity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax2(ContactsActivity contactsActivity, Context context, int i, boolean z, ro6 ro6Var, int i2) {
+        super(context, i, z, ro6Var, i2);
+        this.P = contactsActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String p;
-        byte b = this.a;
-        boolean z = this.b;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        switch (b) {
-            case 0:
-                px2 px2Var = (px2) obj2;
-                HashMap hashMap = (HashMap) obj;
-                if (o21.a) {
-                    lf4.b("sync contacts by alert");
+    /* JADX WARN: Removed duplicated region for block: B:19:0x005a  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0068  */
+    /* JADX WARN: Removed duplicated region for block: B:32:0x005e  */
+    /* JADX WARN: Removed duplicated region for block: B:6:0x0031  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x0037  */
+    @Override // vf9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int R() {
+        int size;
+        boolean z;
+        boolean z2;
+        fva fvaVar;
+        boolean z3 = false;
+        this.J = false;
+        byte b = this.G;
+        int i = this.r;
+        int i2 = this.w;
+        int i3 = 2;
+        if (b != 2) {
+            size = (i2 == 2 ? by2.r(i).k0 : by2.r(i).i0).size();
+            if (size == 0) {
+                this.J = true;
+            }
+            if (i2 == 0) {
+                size++;
+            }
+            z = this.F;
+            if (z) {
+                size++;
+            }
+            boolean isEmpty = by2.r(i).b0.isEmpty();
+            this.K = !isEmpty;
+            z2 = !this.J && this.x && !z && i2 == 0;
+            this.L = z2;
+            if (z2) {
+                i3 = size;
+            } else if (isEmpty) {
+                i3 = 1;
+            }
+            ContactsActivity contactsActivity = this.P;
+            contactsActivity.f0();
+            fvaVar = contactsActivity.n;
+            if (fvaVar != null) {
+                ax2 ax2Var = contactsActivity.b;
+                if (ax2Var != null && !ax2Var.J) {
+                    z3 = true;
                 }
-                px2Var.F(hashMap, true, this.b, this.c, false, false, this.d);
-                break;
-            case 1:
-                am3 am3Var = (am3) obj2;
-                Activity activity = (Activity) obj;
-                if (am3Var.getParentActivity() != null) {
-                    byte b2 = 0;
-                    am3Var.v2 = false;
-                    boolean z2 = this.c;
-                    boolean z3 = this.d;
-                    if (z || z2 || z3) {
-                        am3Var.B0 = true;
-                        if (!z || !aw7.z0(activity)) {
-                            if (!z2 || !am3Var.W1 || !am3Var.getUserConfig().V || !activity.shouldShowRequestPermissionRationale("android.permission.READ_CONTACTS")) {
-                                if (!z3 || !activity.shouldShowRequestPermissionRationale("android.permission.WRITE_EXTERNAL_STORAGE")) {
-                                    am3Var.C2(true);
-                                    break;
-                                } else if (activity instanceof di0) {
-                                    ce x = ((di0) activity).x(R.raw.permission_request_folder, jh6.M0(2131746957, null));
-                                    am3Var.V1 = x;
-                                    am3Var.showDialog(x);
-                                    break;
-                                }
-                            } else {
-                                ce ceVar = ck.v(activity, new zi3(am3Var, b2)).a;
-                                am3Var.V1 = ceVar;
-                                am3Var.showDialog(ceVar);
-                                break;
-                            }
-                        } else {
-                            t4f.e(new String[]{"android.permission.POST_NOTIFICATIONS"}, new g82(new tx1((Object) am3Var, (Object) activity, (byte) 14), (byte) 3));
-                            break;
-                        }
-                    }
-                }
-                break;
-            default:
-                c cVar = (c) obj2;
-                qkc qkcVar = (qkc) obj;
-                c.S("getSecretPhrase: ready!");
-                TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
-                byte b3 = 2;
-                if (!cVar.c.f(tL_walletState.public_key)) {
-                    if (!tL_walletState.backup_enabled) {
-                        c.m("getSecretPhrase: no server backup!");
-                        qkcVar.a(null, "NO_LOCAL_BACKUP");
-                        break;
-                    } else {
-                        c.S("getSecretPhrase: exportSecretPhrase through password request");
-                        t88.a(cVar.a, new ub((byte) 5), null, null, null, new zp0(cVar, qkcVar, b3), this.c, this.d, new m54((wk4) null, !z ? null : new j75(cVar, qkcVar)));
-                        break;
-                    }
-                } else {
-                    c.S("getSecretPhrase: device has secured phrase, requesting");
-                    w85 w85Var = cVar.c;
-                    byte[] bArr = tL_walletState.public_key;
-                    u62 u62Var = new u62(cVar, qkcVar, z, b3);
-                    if (bArr == null) {
-                        p = "";
-                    } else {
-                        w85Var.getClass();
-                        p = w85.p(bArr);
-                    }
-                    w85.i.execute(new pg2(w85Var, w85Var.l(), p, true, (xkc) u62Var));
-                    break;
-                }
+                fvaVar.Y(z3, true);
+            }
+            contactsActivity.g0();
+            return i3;
         }
+        this.J = this.E.isEmpty();
+        size = 1;
+        if (i2 == 0) {
+        }
+        z = this.F;
+        if (z) {
+        }
+        boolean isEmpty2 = by2.r(i).b0.isEmpty();
+        this.K = !isEmpty2;
+        if (this.J) {
+        }
+        this.L = z2;
+        if (z2) {
+        }
+        ContactsActivity contactsActivity2 = this.P;
+        contactsActivity2.f0();
+        fvaVar = contactsActivity2.n;
+        if (fvaVar != null) {
+        }
+        contactsActivity2.g0();
+        return i3;
     }
 
-    public /* synthetic */ ax2(Object obj, Object obj2, boolean z, boolean z2, boolean z3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.f = obj2;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
+    @Override // vf9, fg9
+    public final void f() {
+        X(false);
+        ContactsActivity contactsActivity = this.P;
+        ag9 ag9Var = contactsActivity.d;
+        if (ag9Var == null || ag9Var.getAdapter() != this) {
+            return;
+        }
+        int b = b();
+        boolean z = contactsActivity.G;
+        ag9 ag9Var2 = contactsActivity.d;
+        if (z) {
+            ag9Var2.setFastScrollVisible(b != 2);
+        } else {
+            ag9Var2.setFastScrollVisible(b != 0);
+        }
     }
 }

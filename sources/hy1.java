@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class hy1 extends p02 {
     public final Rect G;
@@ -24,7 +24,7 @@ public final class hy1 extends p02 {
 
     @Override // android.view.View
     public final void draw(Canvas canvas) {
-        int i = ChatActivityEnterView.W7;
+        int i = ChatActivityEnterView.U7;
         ChatActivityEnterView chatActivityEnterView = this.H;
         if (chatActivityEnterView.k0()) {
             if (chatActivityEnterView.p1 == null) {
@@ -34,7 +34,7 @@ public final class hy1 extends p02 {
             }
             int measuredWidth = getMeasuredWidth() / 2;
             int measuredHeight = getMeasuredHeight() / 2;
-            int M = am.M(12.0f);
+            int M = bm.M(12.0f);
             chatActivityEnterView.p1.setBounds(measuredWidth - M, measuredHeight - M, measuredWidth + M, measuredHeight + M);
             chatActivityEnterView.p1.draw(canvas);
             return;
@@ -47,7 +47,7 @@ public final class hy1 extends p02 {
         int measuredHeight2 = getMeasuredHeight();
         Rect rect = this.G;
         rect.set(0, 0, measuredWidth2, measuredHeight2);
-        rect.inset(am.M(7.5f), am.M(7.5f));
+        rect.inset(bm.M(7.5f), bm.M(7.5f));
         Drawable drawable = getCurrentState() == n02.b ? chatActivityEnterView.C4 : chatActivityEnterView.B4;
         drawable.setBounds(rect);
         drawable.draw(canvas);

@@ -1,139 +1,15 @@
 // default package
 
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.HashMap;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class g4d implements nu7 {
-    public static final dr3 e = new dr3("wallpaperMaskQueue", true);
-    public static final g4d[] f = new g4d[32];
-    public final int a;
-    public final HashMap b = new HashMap();
-    public final HashMap c = new HashMap();
-    public final HashMap d = new HashMap();
+public final class g4d {
+    public final String a;
+    public final boolean b;
+    public final h4d c;
 
-    public g4d(int i) {
-        this.a = i;
-    }
-
-    public static String b(TLRPC.WallPaper wallPaper) {
-        if (!TextUtils.isEmpty(wallPaper.slug)) {
-            return wallPaper.slug;
-        }
-        return "id" + wallPaper.id;
-    }
-
-    public final void a(f4d f4dVar, u3d u3dVar) {
-        bo5 bo5Var = f4dVar.a;
-        ArrayList arrayList = f4dVar.d;
-        String a = bo5Var.a();
-        HashMap hashMap = this.d;
-        if (u3dVar == null) {
-            hashMap.put(a, Long.valueOf(SystemClock.elapsedRealtime()));
-        } else {
-            hashMap.remove(a);
-        }
-        this.b.remove(a);
-        int size = arrayList.size();
-        for (int i = 0; i < size; i++) {
-            ((xkc) arrayList.get(i)).a(u3dVar);
-        }
-    }
-
-    public final void c(f4d f4dVar) {
-        int i = this.a;
-        gf4.H(i);
-        File L = gf4.L(f4dVar.e, null, true, true);
-        if (L.exists()) {
-            e.postRunnable(new nyc(this, f4dVar, L, (byte) 8));
-            return;
-        }
-        String s = gf4.s(null, f4dVar.e);
-        HashMap hashMap = this.c;
-        if (hashMap.isEmpty()) {
-            ru7.f(i).a(this, ru7.a2);
-            ru7.f(i).a(this, ru7.b2);
-        }
-        hashMap.put(s, f4dVar);
-        gf4 H = gf4.H(i);
-        vs5 b = vs5.b(f4dVar.e);
-        Object obj = f4dVar.f;
-        if (obj == null) {
-            obj = "wallpaper";
-        }
-        H.X(b, obj, null, 1, 1);
-    }
-
-    public final void d(String str, boolean z, TLRPC.Document document, Object obj, xkc xkcVar) {
-        bo5 c = bo5.c(str);
-        String a = c.a();
-        Long l = (Long) this.d.get(a);
-        if (l != null && SystemClock.elapsedRealtime() - l.longValue() < 60000) {
-            xkcVar.a(null);
-            return;
-        }
-        HashMap hashMap = this.b;
-        f4d f4dVar = (f4d) hashMap.get(a);
-        if (f4dVar != null) {
-            f4dVar.d.add(xkcVar);
-            return;
-        }
-        f4d f4dVar2 = new f4d(c, str);
-        f4dVar2.c = z ? str : null;
-        f4dVar2.e = document;
-        f4dVar2.f = obj;
-        f4dVar2.d.add(xkcVar);
-        hashMap.put(a, f4dVar2);
-        e.postRunnable(new uxc(this, str, c, f4dVar2, (byte) 5));
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = ru7.b2;
-        int i4 = ru7.a2;
-        if (i == i4 || i == i3) {
-            String str = (String) objArr[0];
-            HashMap hashMap = this.c;
-            f4d f4dVar = (f4d) hashMap.remove(str);
-            if (f4dVar == null) {
-                return;
-            }
-            if (hashMap.isEmpty()) {
-                ru7.f(i2).n(this, i4);
-                ru7.f(i2).n(this, i3);
-            }
-            if (i != i4) {
-                e(f4dVar);
-                return;
-            }
-            gf4.H(i2);
-            e.postRunnable(new nyc(this, f4dVar, gf4.L(f4dVar.e, null, true, true), (byte) 8));
-        }
-    }
-
-    public final void e(f4d f4dVar) {
-        boolean z = f4dVar.g;
-        String str = f4dVar.b;
-        if (!z && str.equals(f4dVar.c)) {
-            long j = a.b.getSharedPreferences(ConnectionsManager.getInstance(this.a).isTestBackend() ? "wallpaper_patterns_test" : "wallpaper_patterns", 0).getLong("rejected_".concat(str), 0L);
-            if (j == 0 || Math.abs(System.currentTimeMillis() - j) >= 86400000) {
-                f4dVar.g = true;
-                TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
-                TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
-                tL_inputWallPaperSlug.slug = str;
-                getwallpaper.wallpaper = tL_inputWallPaperSlug;
-                ConnectionsManager.getInstance(this.a).sendRequest(getwallpaper, new g1b(this, f4dVar, (byte) 26));
-                return;
-            }
-        }
-        a(f4dVar, null);
+    public g4d(i4d i4dVar, String str, boolean z, h4d h4dVar) {
+        this.a = str;
+        this.b = z;
+        this.c = new h4d(i4dVar, h4dVar, h4dVar.a, true);
     }
 }

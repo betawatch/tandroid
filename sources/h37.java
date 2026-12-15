@@ -1,34 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class h37 implements v37 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ w37 b;
-    public final /* synthetic */ long c;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.RemoteCallbackList;
+import java.util.ArrayList;
 
-    public /* synthetic */ h37(w37 w37Var, long j, byte b) {
-        this.a = b;
-        this.b = w37Var;
-        this.c = j;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public class h37 {
+    public final MediaSession a;
+    public final g37 b;
+    public final q37 c;
+    public final Bundle e;
+    public jo8 g;
+    public ArrayList h;
+    public rz6 i;
+    public byte j;
+    public int k;
+    public e37 l;
+    public s47 m;
+    public final Object d = new Object();
+    public final RemoteCallbackList f = new RemoteCallbackList();
+
+    public h37(Context context, String str, Bundle bundle) {
+        MediaSession a = a(context, str, bundle);
+        this.a = a;
+        g37 g37Var = new g37(this);
+        this.b = g37Var;
+        this.c = new q37(a.getSessionToken(), g37Var);
+        this.e = bundle;
+        a.setFlags(3);
     }
 
-    @Override // v37
-    public final void a(d27 d27Var) {
-        byte b = this.a;
-        long j = this.c;
-        w37 w37Var = this.b;
-        switch (b) {
-            case 0:
-                e37 e37Var = w37Var.j;
-                e37Var.t();
-                e37Var.t.W((int) j);
-                break;
-            default:
-                e37 e37Var2 = w37Var.j;
-                e37Var2.t();
-                e37Var2.t.e(j);
-                break;
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return new MediaSession(context, str);
+    }
+
+    public final e37 b() {
+        e37 e37Var;
+        synchronized (this.d) {
+            e37Var = this.l;
+        }
+        return e37Var;
+    }
+
+    public s47 c() {
+        s47 s47Var;
+        synchronized (this.d) {
+            s47Var = this.m;
+        }
+        return s47Var;
+    }
+
+    public void d(s47 s47Var) {
+        synchronized (this.d) {
+            this.m = s47Var;
         }
     }
 }

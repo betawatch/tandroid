@@ -4,9 +4,9 @@ import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d20 implements qkc {
+public final /* synthetic */ class d20 implements jmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p30 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class d20 implements qkc {
         this.b = p30Var;
     }
 
-    @Override // qkc
+    @Override // jmc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         p30 p30Var = this.b;
@@ -26,7 +26,7 @@ public final /* synthetic */ class d20 implements qkc {
                 x7 x7Var = p30Var.M1;
                 float floatValue = ((Float) obj).floatValue();
                 x7Var.getClass();
-                y.l0(true, (floatValue * 2.8f) + 0.2f);
+                y.k0(true, (floatValue * 2.8f) + 0.2f);
                 break;
             default:
                 p30Var.X1.setBackground(new BitmapDrawable((Bitmap) obj));

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class f2f implements fy7 {
-    public static final f2f a = new f2f();
+import android.os.IBinder;
+import android.os.IInterface;
 
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)));
+/* loaded from: classes.dex */
+public final class f2f extends w55 {
+    @Override // rh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof pkf ? (pkf) queryLocalInterface : new pkf(iBinder);
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // rh0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

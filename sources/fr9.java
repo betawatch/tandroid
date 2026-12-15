@@ -1,255 +1,95 @@
 // default package
 
-import android.graphics.BitmapFactory;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class fr9 implements nu7 {
-    public int E;
-    public volatile String F;
-    public String G;
-    public TLRPC.InputFile H;
-    public boolean I;
-    public final int a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
-    public final int f;
-    public final int h;
-    public final int n;
-    public final TLRPC.Document r;
-    public final er9 s;
-    public boolean w;
-    public boolean x;
-    public boolean y;
+public final class fr9 {
+    public final vo9 a;
+    public final int b;
+    public final int c;
+    public final ur9 d;
+    public final TL_iv.RichText e;
+    public final /* synthetic */ gr9 f;
 
-    public fr9(int i, String str, boolean z, int i2, int i3, int i4, pp9 pp9Var) {
-        this.a = i;
-        this.b = str;
-        this.c = z;
-        this.d = false;
-        this.e = false;
-        this.f = i2;
-        this.h = i3;
-        this.n = i4;
-        this.r = null;
-        this.s = pp9Var;
-    }
-
-    public final void a(String str) {
-        if (this.x || this.y) {
-            return;
-        }
-        this.F = str;
-        ru7 f = ru7.f(this.a);
-        f.a(this, ru7.W1);
-        f.a(this, ru7.X1);
-        f.a(this, ru7.Y1);
-        gf4.H(this.a).j0(false, this.c ? 33554432 : this.d ? ConnectionsManager.FileTypeAudio : this.e ? 67108864 : 16777216, this.F, (this.c || this.d || this.e) ? false : true);
-    }
-
-    public final void b() {
-        if (this.y || this.x) {
-            return;
-        }
-        this.x = true;
-        try {
-            if (this.F != null) {
-                gf4.H(this.a).b(this.F, false);
-            }
-        } catch (Throwable unused) {
-        }
-        if (this.E != 0) {
-            ConnectionsManager.getInstance(this.a).cancelRequest(this.E, true);
-            this.E = 0;
-        }
-        e();
-    }
-
-    public final void c(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2) {
-        String str;
-        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
-        tL_messages_uploadMedia.peer = new TLRPC.TL_inputPeerSelf();
-        if (this.c) {
-            TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
-            tL_inputMediaUploadedDocument.file = inputFile;
-            tL_inputMediaUploadedDocument.mime_type = "video/mp4";
-            TLRPC.TL_documentAttributeVideo tL_documentAttributeVideo = new TLRPC.TL_documentAttributeVideo();
-            tL_documentAttributeVideo.supports_streaming = true;
-            tL_documentAttributeVideo.duration = this.n;
-            tL_documentAttributeVideo.w = this.f;
-            tL_documentAttributeVideo.h = this.h;
-            tL_inputMediaUploadedDocument.attributes.add(tL_documentAttributeVideo);
-            tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
+    public fr9(gr9 gr9Var, vo9 vo9Var, int i, int i2, ur9 ur9Var) {
+        TL_iv.textButton textbutton;
+        this.f = gr9Var;
+        this.a = vo9Var;
+        this.b = i;
+        this.c = i2;
+        this.d = ur9Var;
+        if (ur9Var == null || (textbutton = ur9Var.a) == null) {
+            this.e = ev9.f(new SpannableStringBuilder(vo9Var.getText().subSequence(i, i2)));
         } else {
-            boolean z = this.d;
-            boolean z2 = this.e;
-            if (z || z2) {
-                TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument2 = new TLRPC.TL_inputMediaUploadedDocument();
-                tL_inputMediaUploadedDocument2.file = inputFile;
-                TLRPC.Document document = this.r;
-                if (z2) {
-                    str = "application/octet-stream";
-                } else if (document == null || (str = document.mime_type) == null) {
-                    str = "audio/mpeg";
-                }
-                tL_inputMediaUploadedDocument2.mime_type = str;
-                if (document != null) {
-                    if (z2) {
-                        ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-                        int size = arrayList.size();
-                        int i = 0;
-                        while (i < size) {
-                            TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
-                            i++;
-                            TLRPC.DocumentAttribute documentAttribute2 = documentAttribute;
-                            if (documentAttribute2 instanceof TLRPC.TL_documentAttributeFilename) {
-                                tL_inputMediaUploadedDocument2.attributes.add(documentAttribute2);
-                            }
-                        }
-                    } else {
-                        tL_inputMediaUploadedDocument2.attributes.addAll(document.attributes);
-                    }
-                }
-                if (z2) {
-                    tL_inputMediaUploadedDocument2.force_file = true;
-                    if (inputFile2 != null) {
-                        tL_inputMediaUploadedDocument2.thumb = inputFile2;
-                        tL_inputMediaUploadedDocument2.flags |= 4;
-                    }
-                }
-                tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument2;
-            } else {
-                TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
-                tL_inputMediaUploadedPhoto.file = inputFile;
-                tL_messages_uploadMedia.media = tL_inputMediaUploadedPhoto;
-            }
+            this.e = textbutton.text;
         }
-        this.E = ConnectionsManager.getInstance(this.a).sendRequest(tL_messages_uploadMedia, new z65(this, (byte) 28));
     }
 
-    public final void d() {
+    public final void a(TL_keyboard.InlineButtonType inlineButtonType) {
+        vo9 vo9Var;
+        Editable text;
         int i;
-        int i2;
-        if (this.w || this.x || this.y) {
+        TL_iv.textButton textbutton;
+        if (!ur9.c(inlineButtonType) || (text = (vo9Var = this.a).getText()) == null || (i = this.b) < 0) {
             return;
         }
-        byte b = 1;
-        this.w = true;
-        if (this.c) {
-            er9 er9Var = this.s;
-            int i3 = this.f;
-            if (i3 > 0 && (i2 = this.h) > 0) {
-                er9Var.b(i3, i2);
-            }
-            a(this.b);
+        int length = text.length();
+        int i2 = this.c;
+        if (i2 > length || i >= i2) {
             return;
         }
-        if (this.e) {
-            Utilities.e.b(new dr9(this, (byte) 0));
-            return;
+        gr9 gr9Var = this.f;
+        tp9 tp9Var = gr9Var.S3;
+        if (tp9Var != null) {
+            tp9Var.d();
         }
-        if (this.d) {
-            a(this.b);
-            return;
+        uq9 uq9Var = gr9Var.w3;
+        if (uq9Var != null) {
+            uq9Var.e(false);
         }
+        vo9Var.setLocked(false);
+        for (ur9 ur9Var : (ur9[]) text.getSpans(i, i2, ur9.class)) {
+            text.removeSpan(ur9Var);
+        }
+        ev9.n(text, i, i2);
+        ev9.m(text, i, i2);
+        ur9 ur9Var2 = this.d;
+        if (ur9Var2 == null || (textbutton = ur9Var2.a) == null) {
+            textbutton = new TL_iv.textButton();
+        }
+        textbutton.text = this.e;
+        textbutton.type = inlineButtonType;
+        if (textbutton.style == null) {
+            textbutton.style = new TL_keyboard.RichButtonStyle();
+        }
+        ur9 ur9Var3 = new ur9(textbutton);
+        ur9Var3.a(gr9Var.o3, gr9Var.p3, vo9Var);
+        text.setSpan(ur9Var3, i, i2, 33);
+        ur9Var3.d(text);
+        vo9Var.setSelection(Math.min(i2, vo9Var.length()));
+        gr9Var.R3 = true;
         try {
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeFile(this.b, options);
-            int i4 = options.outWidth;
-            if (i4 > 0 && (i = options.outHeight) > 0) {
-                this.s.b(i4, i);
+            tw3 tw3Var = vo9Var.U1;
+            if (tw3Var != null) {
+                tw3Var.e();
             }
-        } catch (Exception unused) {
-        }
-        Utilities.e.b(new dr9(this, b));
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.InputFile inputFile;
-        if (i2 != this.a || this.x || this.y) {
-            return;
-        }
-        String str = (String) objArr[0];
-        if (this.F == null || !this.F.equals(str)) {
-            return;
-        }
-        if (i == ru7.W1) {
-            TLRPC.InputFile inputFile2 = (TLRPC.InputFile) objArr[1];
-            if (this.e && !this.I && !TextUtils.isEmpty(this.G)) {
-                this.H = inputFile2;
-                this.I = true;
-                this.F = this.G;
-                gf4.H(this.a).j0(false, 16777216, this.F, true);
-                return;
+            vo9Var.w2 = true;
+            vo9Var.invalidate();
+            vo9Var.requestLayout();
+            vo9Var.f();
+            gr9Var.R3 = false;
+            tp9 tp9Var2 = gr9Var.S3;
+            if (tp9Var2 != null) {
+                tp9Var2.h();
             }
-            if (this.e && this.I) {
-                c(this.H, inputFile2);
-                return;
-            } else {
-                c(inputFile2, null);
-                return;
-            }
+            gr9Var.q3.onContentChanged();
+        } catch (Throwable th) {
+            gr9Var.R3 = false;
+            throw th;
         }
-        if (i == ru7.X1) {
-            if (this.e && this.I && (inputFile = this.H) != null) {
-                c(inputFile, null);
-                return;
-            }
-            this.y = true;
-            e();
-            this.s.a();
-            return;
-        }
-        if (i == ru7.Y1) {
-            long longValue = ((Long) objArr[1]).longValue();
-            long longValue2 = ((Long) objArr[2]).longValue();
-            er9 er9Var = this.s;
-            if (this.I) {
-                return;
-            }
-            er9Var.g(longValue2 > 0 ? longValue / longValue2 : 0.0f);
-        }
-    }
-
-    public final void e() {
-        ru7 f = ru7.f(this.a);
-        f.n(this, ru7.W1);
-        f.n(this, ru7.X1);
-        f.n(this, ru7.Y1);
-    }
-
-    public fr9(int i, String str, TLRPC.Document document, np9 np9Var) {
-        this.a = i;
-        this.b = str;
-        this.c = false;
-        this.d = true;
-        this.e = false;
-        this.f = 0;
-        this.h = 0;
-        this.n = 0;
-        this.r = document;
-        this.s = np9Var;
-    }
-
-    public fr9(int i, String str, TLRPC.Document document, mp9 mp9Var) {
-        this.a = i;
-        this.b = str;
-        this.c = false;
-        this.d = false;
-        this.e = true;
-        this.f = 0;
-        this.h = 0;
-        this.n = 0;
-        this.r = document;
-        this.s = mp9Var;
     }
 }

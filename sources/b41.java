@@ -5,53 +5,53 @@ import android.graphics.Typeface;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class b41 extends z21 {
-    public final ca9 a;
-    public final hc6 b;
-    public final hc6 c;
+    public final db9 a;
+    public final dd6 b;
+    public final dd6 c;
     public final LinearLayout d;
     public final int e;
 
-    public b41(Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        int i = jwb.wj;
+    public b41(Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        int i = vxb.qj;
         this.e = getThemedColor(i);
-        setBackground(getThemedColor(jwb.uj));
-        ca9 ca9Var = new ca9(context);
-        this.a = ca9Var;
-        ca9Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(ca9Var, b1f.h(56.0f, 48.0f, 8388627));
+        setBackground(getThemedColor(vxb.oj));
+        db9 db9Var = new db9(context);
+        this.a = db9Var;
+        db9Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(db9Var, x2f.h(56.0f, 48.0f, 8388627));
         getThemedColor(i);
-        int i2 = jwb.vj;
+        int i2 = vxb.pj;
         getThemedColor(i2);
         LinearLayout linearLayout = new LinearLayout(context);
         this.d = linearLayout;
         linearLayout.setOrientation(1);
-        addView(linearLayout, b1f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
-        hc6 hc6Var = new hc6(context, null);
-        this.b = hc6Var;
-        hc6Var.setPadding(am.M(4.0f), 0, am.M(4.0f), 0);
-        hxb.X(hc6Var, i, ewbVar);
-        hc6Var.setTextSize(1, 14.0f);
-        hc6Var.setTypeface(am.o());
-        linearLayout.addView(hc6Var);
-        hc6 hc6Var2 = new hc6(context, null);
-        this.c = hc6Var2;
-        hc6Var2.setPadding(am.M(4.0f), 0, am.M(4.0f), 0);
-        hxb.X(hc6Var2, i, ewbVar);
-        hxb.G(hc6Var2, i2, ewbVar);
-        hc6Var2.setTypeface(Typeface.SANS_SERIF);
-        hc6Var2.setTextSize(1, 13.0f);
-        linearLayout.addView(hc6Var2);
+        addView(linearLayout, x2f.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 8.0f, 8.0f));
+        dd6 dd6Var = new dd6(context, null);
+        this.b = dd6Var;
+        dd6Var.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        xyb.X(dd6Var, i, rxbVar);
+        dd6Var.setTextSize(1, 14.0f);
+        dd6Var.setTypeface(bm.o());
+        linearLayout.addView(dd6Var);
+        dd6 dd6Var2 = new dd6(context, null);
+        this.c = dd6Var2;
+        dd6Var2.setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        xyb.X(dd6Var2, i, rxbVar);
+        xyb.G(dd6Var2, i2, rxbVar);
+        dd6Var2.setTypeface(Typeface.SANS_SERIF);
+        dd6Var2.setTextSize(1, 13.0f);
+        linearLayout.addView(dd6Var2);
     }
 
     public final void g(int i, int i2, int i3, String... strArr) {
-        ca9 ca9Var = this.a;
-        ca9Var.f(i, i2, i3, null);
+        db9 db9Var = this.a;
+        db9Var.f(i, i2, i3, null);
         for (String str : strArr) {
-            ca9Var.h(this.e, str);
+            db9Var.h(this.e, str);
         }
     }
 

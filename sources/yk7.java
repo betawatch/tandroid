@@ -1,38 +1,46 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yk7 {
-    public long a;
-    public long b;
+public final /* synthetic */ class yk7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ Object f;
 
-    public static yk7 a(long j, long j2) {
-        yk7 yk7Var = new yk7();
-        yk7Var.a = j;
-        yk7Var.b = j2;
-        return yk7Var;
+    public /* synthetic */ yk7(Object obj, int i, int i2, int i3, int i4, byte b) {
+        this.a = b;
+        this.f = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.e;
+        int i2 = this.d;
+        int i3 = this.c;
+        int i4 = this.b;
+        Object obj = this.f;
+        switch (b) {
+            case 0:
+                ((wl7) obj).E1(i4, i3, i2, i);
+                break;
+            default:
+                ywb ywbVar = (ywb) obj;
+                ywbVar.J = null;
+                ywbVar.h = i4;
+                ywbVar.n = i3;
+                ywbVar.e = i2;
+                ywbVar.f = i;
+                ywbVar.g();
+                ywbVar.requestLayout();
+                break;
         }
-        if (obj != null && yk7.class == obj.getClass()) {
-            yk7 yk7Var = (yk7) obj;
-            if (this.a == yk7Var.a && this.b == yk7Var.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
-    }
-
-    public final String toString() {
-        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

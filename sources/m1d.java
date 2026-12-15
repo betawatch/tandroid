@@ -1,31 +1,28 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.os.SystemClock;
+import j$.util.Collection;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class m1d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ n1d b;
+public final class m1d implements Runnable {
+    public final /* synthetic */ n1d a;
 
-    public /* synthetic */ m1d(n1d n1dVar, byte b) {
-        this.a = b;
-        this.b = n1dVar;
+    public m1d(n1d n1dVar) {
+        this.a = n1dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        n1d n1dVar = this.b;
-        switch (b) {
-            case 0:
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, n1dVar.getResourceProvider(), n1dVar.getParentActivity());
-                alertDialog$Builder.a.U = jh6.M0(2131742694, null);
-                j10.u(null, 2131747489, alertDialog$Builder, null);
-                break;
-            default:
-                n1dVar.e0();
-                break;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        n1d n1dVar = this.a;
+        WeakHashMap weakHashMap = n1dVar.e;
+        Collection.-EL.removeIf(weakHashMap.entrySet(), new bi((byte) 3, uptimeMillis));
+        if (weakHashMap.isEmpty()) {
+            n1dVar.a();
+        } else {
+            n1dVar.d.postDelayed(this, 250L);
         }
     }
 }

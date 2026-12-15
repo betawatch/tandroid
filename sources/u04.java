@@ -1,97 +1,267 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import android.graphics.Paint;
+import android.text.SpannableStringBuilder;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class u04 implements nu7 {
-    public final ArrayList a;
-    public ArrayList b;
-    public ArrayList[] c;
-    public final int d;
-    public boolean e = false;
-    public final /* synthetic */ w04 f;
+public final class u04 implements gz2 {
+    public final /* synthetic */ j14 a;
 
-    public u04(w04 w04Var, int i, ArrayList arrayList) {
-        this.f = w04Var;
-        this.d = i;
-        this.a = arrayList == null ? new ArrayList() : arrayList;
+    public u04(j14 j14Var) {
+        this.a = j14Var;
     }
 
-    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
-        ArrayList<Long> arrayList;
-        if (i >= 0) {
-            ArrayList[] arrayListArr = this.c;
-            if (i < arrayListArr.length) {
-                if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents == null) {
-                    arrayListArr[i] = new ArrayList(12);
-                    for (int i2 = 0; i2 < 12; i2++) {
-                        this.c[i].add(null);
-                    }
-                    return;
-                }
-                arrayListArr[i] = new ArrayList();
-                for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
-                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
-                    if (document == null) {
-                        this.c[i].add(null);
-                    } else {
-                        e34 e34Var = new e34();
-                        long j = document.id;
-                        for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
-                        }
-                        e34Var.a = tL_messages_stickerSet;
-                        e34Var.b = document.id;
-                        this.c[i].add(e34Var);
-                        if (this.f.x1) {
-                            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
-                            if (this.c[i].size() >= ((stickerSet == null || stickerSet.emojis) ? 16 : 10)) {
-                                return;
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-                }
-            }
+    @Override // gz2
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean B(TLRPC.Document document) {
+        return wkc.h(wkc.t0).p() && xa7.J2(document);
+    }
+
+    @Override // gz2
+    public final String D(boolean z) {
+        return null;
+    }
+
+    @Override // gz2
+    public final void E(TLRPC.Document document) {
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(xa7.U(document));
+        valueOf.setSpan(new bn(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
+        if (bm.g(valueOf)) {
+            j14 j14Var = this.a;
+            new m41((FrameLayout) j14Var.b, j14Var.H0).i(fi6.M0(2131751143, null)).j();
         }
     }
 
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TLRPC.StickerSet stickerSet;
-        if (i == ru7.D0) {
-            for (int i3 = 0; i3 < this.b.size(); i3++) {
-                if (this.b.get(i3) == null) {
-                    rx6 d0 = rx6.d0(this.d);
-                    ArrayList arrayList = this.a;
-                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
-                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
-                        w04 w04Var = this.f;
-                        w04Var.dismiss();
-                        Context context = w04Var.getContext();
-                        e eVar = w04Var.i1;
-                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
-                        e eVar2 = w04Var.i1;
-                        new adb(context, eVar, inputStickerSet, null, eVar2 instanceof hw1 ? ((hw1) eVar2).a0 : null, w04Var.H0).show();
-                        return;
-                    }
-                    this.b.set(i3, n0);
-                    if (n0 != null) {
-                        a(i3, n0);
-                    }
-                }
-            }
-            w04 w04Var2 = ((i04) this).h;
-            w04Var2.D0();
-            dx dxVar = w04Var2.m1;
-            if (dxVar == null || dxVar.getAdapter() == null) {
-                return;
-            }
-            dxVar.getAdapter().f();
+    @Override // gz2
+    public final boolean F() {
+        return false;
+    }
+
+    @Override // gz2
+    public final q06 G(ViewGroup viewGroup) {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean L() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean Q(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final Boolean S(TLRPC.Document document) {
+        TLRPC.User f;
+        if (!wkc.h(wkc.t0).p() || !xa7.J2(document) || (f = wkc.h(wkc.t0).f()) == null) {
+            return null;
         }
+        Long i = klc.i(f);
+        return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
+    }
+
+    @Override // gz2
+    public final boolean T() {
+        return true;
+    }
+
+    @Override // gz2
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // gz2
+    public final boolean b() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean c() {
+        e eVar = this.a.i1;
+        if (eVar instanceof gw1) {
+            return ((gw1) eVar).T7();
+        }
+        return false;
+    }
+
+    @Override // gz2
+    public final TLRPC.TL_messageMediaPoll d() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean e(TLRPC.Document document) {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean f() {
+        return false;
+    }
+
+    @Override // gz2
+    public final TLRPC.PollAnswer g() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean h() {
+        return true;
+    }
+
+    @Override // gz2
+    public final boolean i() {
+        return false;
+    }
+
+    @Override // gz2
+    public final boolean j(int i) {
+        e eVar = this.a.i1;
+        if (!(eVar instanceof gw1) || !((gw1) eVar).M4()) {
+            return false;
+        }
+        if (wkc.h(wkc.t0).p()) {
+            return true;
+        }
+        return ((gw1) eVar).h() != null && klc.D(((gw1) eVar).h());
+    }
+
+    @Override // gz2
+    public final boolean n() {
+        return false;
+    }
+
+    @Override // gz2
+    public final void r(TLRPC.Document document) {
+        TLRPC.EmojiStatus emojiStatus;
+        if (document == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = document.id;
+            emojiStatus = tL_emojiStatus;
+        }
+        TLRPC.User f = wkc.h(wkc.t0).f();
+        Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
+        j14 j14Var = this.a;
+        ij7.s1(j14Var.a).w5(emojiStatus, null);
+        uj3 uj3Var = new uj3(this, tL_emojiStatusEmpty, (byte) 28);
+        if (document != null) {
+            new m41((FrameLayout) j14Var.b, j14Var.H0).r(document, fi6.M0(2131745179, null), fi6.M0(2131743443, null), uj3Var).j();
+            return;
+        }
+        w31 w31Var = new w31(j14Var.getContext(), j14Var.H0);
+        w31Var.b.setText(fi6.M0(2131745929, null));
+        w31Var.a.setImageResource(R.drawable.msg_settings_premium);
+        c41 c41Var = new c41(j14Var.H0, j14Var.getContext(), true);
+        c41Var.b = uj3Var;
+        w31Var.setButton(c41Var);
+        e41.f((FrameLayout) j14Var.b, w31Var, 1500).j();
+    }
+
+    @Override // gz2
+    public final boolean t() {
+        return true;
+    }
+
+    @Override // gz2
+    public final xa7 x() {
+        return null;
+    }
+
+    @Override // gz2
+    public final boolean y() {
+        return false;
+    }
+
+    @Override // gz2
+    public final void z(TLRPC.Document document) {
+        j14 j14Var = this.a;
+        e eVar = j14Var.i1;
+        if (eVar instanceof gw1) {
+            ((gw1) eVar).vb(document);
+        }
+        j14Var.B0();
+        j14Var.dismiss();
+    }
+
+    @Override // gz2
+    public final void C(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void J(gga ggaVar) {
+    }
+
+    @Override // gz2
+    public final void M() {
+    }
+
+    @Override // gz2
+    public final void O() {
+    }
+
+    @Override // gz2
+    public final void R(String str) {
+    }
+
+    @Override // gz2
+    public final void l(String str) {
+    }
+
+    @Override // gz2
+    public final void m(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void o(TLRPC.Document document) {
+    }
+
+    @Override // gz2
+    public final void p() {
+    }
+
+    @Override // gz2
+    public final void q() {
+    }
+
+    @Override // gz2
+    public final void v(String str) {
+    }
+
+    @Override // gz2
+    public final void K(Object obj, Object obj2) {
+    }
+
+    @Override // gz2
+    public final void P(TLRPC.InputStickerSet inputStickerSet, boolean z) {
+    }
+
+    @Override // gz2
+    public final void s(TLRPC.StickerSet stickerSet, String str) {
+    }
+
+    @Override // gz2
+    public final void w(CharSequence charSequence, String str, tx1 tx1Var) {
+    }
+
+    @Override // gz2
+    public final void u(Object obj, Object obj2, boolean z, int i, int i2) {
+    }
+
+    @Override // gz2
+    public final void k(TLRPC.Document document, String str, Object obj, boolean z, int i, int i2) {
     }
 }

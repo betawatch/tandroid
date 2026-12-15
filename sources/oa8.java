@@ -1,23 +1,66 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.widget.FrameLayout;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class oa8 extends c4 {
-    public static final Parcelable.Creator<oa8> CREATOR = new jid((byte) 15);
-    public int a;
-    public Bundle b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class oa8 implements OnCompleteListener, vd, a13 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        int i2 = this.a;
-        i7f.q(parcel, 2, 4);
-        parcel.writeInt(i2);
-        i7f.b(parcel, 3, this.b);
-        i7f.s(parcel, r);
+    public /* synthetic */ oa8(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
+
+    @Override // a13
+    public final void m(x03 x03Var) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 2:
+                pVar.B0 = x03Var;
+                pVar.f[4].setText(x03Var.a);
+                break;
+            default:
+                pVar.B0 = x03Var;
+                pVar.f[4].setText(x03Var.a);
+                pVar.C0 = x03Var.d;
+                break;
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        p pVar = this.b;
+        switch (b) {
+            case 1:
+                pVar.P0(pVar.S0[0]);
+                break;
+            case 2:
+            default:
+                pVar.K0(true);
+                pVar.F0();
+                break;
+            case 3:
+                pVar.H0(true);
+                break;
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        if (!task.isSuccessful()) {
+            zf4.e("isReadyToPay failed", task.getException());
+            return;
+        }
+        FrameLayout frameLayout = this.b.P;
+        if (frameLayout != null) {
+            frameLayout.setVisibility(0);
+        }
     }
 }

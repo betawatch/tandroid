@@ -1,82 +1,71 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.util.HashMap;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class f46 extends i64 {
-    public final Paint h;
-    public long n;
-    public float r;
-    public float s;
-    public final /* synthetic */ vj8 w;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class f46 {
+    public final HashMap a = new HashMap();
+    public final short b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public f46(vj8 vj8Var, Context context, dd3 dd3Var) {
-        super(context, dd3Var);
-        this.w = vj8Var;
-        Paint paint = new Paint();
-        this.h = paint;
-        setWillNotDraw(false);
-        paint.setStrokeWidth(am.M(2.0f));
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setColor(-1);
+    /* JADX WARN: Multi-variable type inference failed */
+    public f46(int i) {
+        this.b = i;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i;
-        int i2;
-        Canvas canvas2;
-        super.onDraw(canvas);
-        long min = Math.min(16L, System.currentTimeMillis() - this.n);
-        this.n = System.currentTimeMillis();
-        vj8 vj8Var = this.w;
-        p64 p64Var = vj8Var.s0;
-        if (p64Var == null || p64Var.r || !p64Var.n) {
-            i = 0;
-            i2 = 0;
-        } else {
-            i = p64Var.getStickyX();
-            i2 = vj8Var.s0.getStickyY();
-        }
-        float f = this.r;
-        if (i != 0) {
-            if (f != 1.0f) {
-                this.r = xz6.z(min, 150.0f, f, 1.0f);
-                invalidate();
+    public static String b(int i, String str) {
+        if (str != null) {
+            str = str.trim();
+            if (str.length() > i) {
+                return str.substring(0, i);
             }
-        } else if (f != 0.0f) {
-            this.r = kq1.w(min, 150.0f, f, 0.0f);
-            invalidate();
         }
-        float f2 = this.s;
-        if (i2 != 0) {
-            if (f2 != 1.0f) {
-                this.s = xz6.z(min, 150.0f, f2, 1.0f);
-                invalidate();
+        return str;
+    }
+
+    public final synchronized Map a() {
+        return DesugarCollections.unmodifiableMap(new HashMap(this.a));
+    }
+
+    public final synchronized boolean c(String str, String str2) {
+        String b = b(this.b, str);
+        if (this.a.size() >= 64 && !this.a.containsKey(b)) {
+            Log.w("FirebaseCrashlytics", "Ignored entry \"" + str + "\" when adding custom keys. Maximum allowable: 64", null);
+            return false;
+        }
+        String b2 = b(this.b, str2);
+        String str3 = (String) this.a.get(b);
+        if (str3 == null ? b2 == null : str3.equals(b2)) {
+            return false;
+        }
+        HashMap hashMap = this.a;
+        if (str2 == null) {
+            b2 = "";
+        }
+        hashMap.put(b, b2);
+        return true;
+    }
+
+    public final synchronized void d(Map map) {
+        int i = 0;
+        for (Map.Entry entry : map.entrySet()) {
+            String str = (String) entry.getKey();
+            if (str == null) {
+                throw new IllegalArgumentException("Custom attribute key must not be null.");
             }
-        } else if (f2 != 0.0f) {
-            this.s = kq1.w(min, 150.0f, f2, 0.0f);
-            invalidate();
+            String b = b(this.b, str);
+            if (this.a.size() < 64 || this.a.containsKey(b)) {
+                String str2 = (String) entry.getValue();
+                this.a.put(b, str2 == null ? "" : b(this.b, str2));
+            } else {
+                i++;
+            }
         }
-        float f3 = this.s;
-        Paint paint = this.h;
-        if (f3 != 0.0f) {
-            paint.setAlpha((int) (f3 * 255.0f));
-            float measuredHeight = getMeasuredHeight() / 2.0f;
-            canvas2 = canvas;
-            canvas2.drawLine(0.0f, measuredHeight, getMeasuredWidth(), measuredHeight, paint);
-        } else {
-            canvas2 = canvas;
-        }
-        float f4 = this.r;
-        if (f4 != 0.0f) {
-            paint.setAlpha((int) (f4 * 255.0f));
-            float measuredWidth = getMeasuredWidth() / 2.0f;
-            canvas2.drawLine(measuredWidth, 0.0f, measuredWidth, getMeasuredHeight(), paint);
+        if (i > 0) {
+            Log.w("FirebaseCrashlytics", "Ignored " + i + " entries when adding custom keys. Maximum allowable: 64", null);
         }
     }
 }

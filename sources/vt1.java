@@ -5,26 +5,26 @@ import android.graphics.Canvas;
 import android.graphics.Path;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class vt1 extends lf0 {
-    public final qxa H;
+public final class vt1 extends mf0 {
+    public final zya H;
     private Path I;
     public final float[] J;
 
     public vt1(Activity activity) {
         super(activity);
-        this.H = new qxa();
+        this.H = new zya();
         this.I = new Path();
         this.J = new float[8];
     }
 
-    @Override // lf0, android.view.View
+    @Override // mf0, android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.r) {
             canvas.save();
-            RectF rectF = am.P;
+            RectF rectF = bm.P;
             rectF.set(0.0f, 0.0f, getWidth(), getHeight());
             int[] iArr = this.a.X0;
             float f = iArr[0];
@@ -43,11 +43,11 @@ public final class vt1 extends lf0 {
             this.I.rewind();
             this.I.addRoundRect(rectF, fArr, Path.Direction.CW);
             canvas.clipPath(this.I);
-            int o = vo2.o(-1, 82);
-            qxa qxaVar = this.H;
-            qxaVar.h(o);
-            qxaVar.setBounds(0, 0, getWidth(), getHeight());
-            qxaVar.draw(canvas);
+            int o = hp2.o(-1, 82);
+            zya zyaVar = this.H;
+            zyaVar.h(o);
+            zyaVar.setBounds(0, 0, getWidth(), getHeight());
+            zyaVar.draw(canvas);
             canvas.restore();
             invalidate();
         }

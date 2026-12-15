@@ -1,17 +1,19 @@
 // default package
 
-import android.os.Build;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputConnection;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class vye {
-    public static InputConnection a(InputConnection inputConnection, EditorInfo editorInfo, sv5 sv5Var) {
-        if (editorInfo != null) {
-            return Build.VERSION.SDK_INT >= 25 ? new qv5(inputConnection, sv5Var) : ex3.a(editorInfo).length == 0 ? inputConnection : new rv5(inputConnection, sv5Var);
+public final class vye implements cz7 {
+    public static final vye a = new vye();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        t8d.i("editorInfo must be non-null");
-        return null;
+        throw null;
     }
 }

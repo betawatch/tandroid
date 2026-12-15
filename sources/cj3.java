@@ -1,40 +1,38 @@
 // default package
 
-import android.content.DialogInterface;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cj3 implements DialogInterface.OnDismissListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ am3 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class cj3 extends lp2 {
+    public int E;
+    public final /* synthetic */ Drawable F;
+    public final /* synthetic */ Drawable G;
+    public final /* synthetic */ cl3 H;
 
-    public /* synthetic */ cj3(am3 am3Var, byte b) {
-        this.a = b;
-        this.b = am3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cj3(cl3 cl3Var, Drawable drawable, Drawable drawable2, Drawable drawable3, Drawable drawable4) {
+        super(drawable, drawable2);
+        this.H = cl3Var;
+        this.F = drawable3;
+        this.G = drawable4;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
-        byte b = this.a;
-        am3 am3Var = this.b;
-        switch (b) {
-            case 0:
-                am3Var.Y3();
-                break;
-            case 1:
-                if (am3Var.Y3 != null) {
-                    am3Var.getMessagesController().w4(0L, am3Var.Y3);
-                    am3Var.Y3 = null;
-                    am3Var.h5();
-                    break;
-                }
-                break;
-            case 2:
-                am3Var.A3(true);
-                break;
-            default:
-                am3Var.A3(true);
-                break;
+    @Override // lp2, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        cl3 cl3Var = this.H;
+        int i = cl3Var.b;
+        int f = cl3Var.f(i == 0 ? vxb.m8 : vxb.G8);
+        if (this.E != f) {
+            this.E = f;
+            int f2 = hp2.f(0.1f, cl3Var.f(i == 0 ? vxb.u8 : vxb.J8), f);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            this.F.setColorFilter(new PorterDuffColorFilter(f2, mode));
+            this.G.setColorFilter(new PorterDuffColorFilter(f, mode));
         }
+        super.draw(canvas);
     }
 }

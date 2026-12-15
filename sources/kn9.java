@@ -1,40 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kn9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pn9 b;
+import java.io.Serializable;
 
-    public /* synthetic */ kn9(pn9 pn9Var, byte b) {
-        this.a = b;
-        this.b = pn9Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class kn9 extends n28 implements Serializable {
+    public final n28 a;
+
+    public kn9(n28 n28Var) {
+        this.a = n28Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        pn9 pn9Var = this.b;
-        switch (b) {
-            case 0:
-                qq9 qq9Var = pn9Var.M2;
-                if (qq9Var != null && pn9Var.g2 != null) {
-                    pn9Var.N2 = true;
-                    qq9Var.b().a.m(false);
-                    try {
-                        pn9Var.performHapticFeedback(0);
-                    } catch (Exception unused) {
-                    }
-                    ((ap9) pn9Var.g2).a(pn9Var, pn9Var.M2, true);
-                    break;
-                }
-                break;
-            case 1:
-                pn9Var.L();
-                break;
-            default:
-                pn9Var.Q();
-                break;
+    @Override // n28
+    public final n28 a() {
+        return this.a;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj2, obj);
+    }
+
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (obj instanceof kn9) {
+            return this.a.equals(((kn9) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return -this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a + ".reverse()";
     }
 }

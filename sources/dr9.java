@@ -1,161 +1,88 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.text.TextUtils;
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class dr9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fr9 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class dr9 {
+    public final wl0 a;
+    public final int b;
+    public final /* synthetic */ gr9 c;
 
-    public /* synthetic */ dr9(fr9 fr9Var, byte b) {
-        this.a = b;
-        this.b = fr9Var;
+    public dr9(gr9 gr9Var, wl0 wl0Var, int i) {
+        this.c = gr9Var;
+        this.a = wl0Var;
+        this.b = i;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00a7, code lost:
-    
-        if (r1.length() >= r2) goto L47;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:70:0x0104, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0177, code lost:
-    
-        r0.recycle();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:82:0x0140, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x016b, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0175, code lost:
-    
-        if (r0.isRecycled() == false) goto L93;
-     */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        Bitmap bitmap;
-        byte b = this.a;
-        String str = null;
-        fr9 fr9Var = this.b;
-        switch (b) {
-            case 0:
-                String str2 = fr9Var.b;
-                TLRPC.Document document = fr9Var.r;
-                if (document != null && !TextUtils.isEmpty(str2)) {
-                    try {
-                        String str3 = document.mime_type;
-                        String lowerCase = str3 == null ? "" : str3.toLowerCase();
-                        bitmap = lowerCase.startsWith("image/") ? us5.H(str2, null, 320.0f, 320.0f, true) : lowerCase.equals("video/mp4") ? ifa.q(1, str2) : null;
-                        if (bitmap != null) {
-                            try {
-                                ArrayList<TLRPC.DocumentAttribute> arrayList = document.attributes;
-                                int size = arrayList.size();
-                                int i = 0;
-                                while (true) {
-                                    if (i < size) {
-                                        TLRPC.DocumentAttribute documentAttribute = arrayList.get(i);
-                                        i++;
-                                        if (documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) {
-                                        }
-                                    } else {
-                                        TLRPC.TL_documentAttributeImageSize tL_documentAttributeImageSize = new TLRPC.TL_documentAttributeImageSize();
-                                        tL_documentAttributeImageSize.w = bitmap.getWidth();
-                                        tL_documentAttributeImageSize.h = bitmap.getHeight();
-                                        document.attributes.add(tL_documentAttributeImageSize);
-                                    }
-                                }
-                                TLRPC.PhotoSize V = us5.V(bitmap, 320.0f, 320.0f, 80, false);
-                                if (V != null) {
-                                    document.thumbs.clear();
-                                    document.thumbs.add(V);
-                                    document.flags |= 1;
-                                    gf4.H(fr9Var.a);
-                                    File L = gf4.L(V, null, true, true);
-                                    if (L != null && L.exists()) {
-                                        str = L.getAbsolutePath();
-                                    }
-                                    break;
-                                } else {
-                                    break;
-                                }
-                            } catch (Throwable unused) {
-                                if (bitmap != null) {
-                                    break;
-                                }
-                                fr9Var.G = str;
-                                am.f3(new dr9(fr9Var, (byte) 2));
-                                return;
-                            }
-                        } else if (bitmap != null) {
-                            break;
-                        }
-                    } catch (Throwable unused2) {
-                        bitmap = null;
-                    }
-                }
-                fr9Var.G = str;
-                am.f3(new dr9(fr9Var, (byte) 2));
-                return;
-            case 1:
-                String str4 = fr9Var.b;
-                try {
-                    BitmapFactory.Options options = new BitmapFactory.Options();
-                    options.inJustDecodeBounds = true;
-                    BitmapFactory.decodeFile(str4, options);
-                    String str5 = options.outMimeType;
-                    boolean z = str5 != null && (str5.equalsIgnoreCase("image/jpeg") || str5.equalsIgnoreCase("image/jpg"));
-                    float a1 = am.a1(false);
-                    Bitmap H = us5.H(str4, null, a1, a1, true);
-                    if (H == null) {
-                        H = us5.H(str4, null, 800.0f, 800.0f, true);
-                    }
-                    if (H != null) {
-                        File file = new File(gf4.A(4), "rich_jpeg_" + Math.abs(str4.hashCode()) + ".jpg");
-                        try {
-                            FileOutputStream fileOutputStream = new FileOutputStream(file);
-                            try {
-                                boolean compress = H.compress(Bitmap.CompressFormat.JPEG, 89, fileOutputStream);
-                                fileOutputStream.close();
-                                if (compress && file.length() > 0) {
-                                    if (z) {
-                                        long length = new File(str4).length();
-                                        if (length > 0) {
-                                            break;
-                                        }
-                                    }
-                                    str4 = file.getAbsolutePath();
-                                }
-                            } finally {
-                            }
-                        } finally {
-                            H.recycle();
-                        }
-                    }
-                } catch (Throwable unused3) {
-                }
-                am.f3(new yi9(fr9Var, str4, (byte) 18));
-                return;
-            default:
-                if (fr9Var.x || fr9Var.y) {
-                    return;
-                }
-                fr9Var.a(fr9Var.b);
-                return;
+    public final void a(String str, TL_keyboard.InlineButtonType inlineButtonType) {
+        TL_iv.pageBlockButtonRow d;
+        if (TextUtils.isEmpty(str) || !ur9.c(inlineButtonType) || (d = d()) == null) {
+            return;
         }
+        int i = this.b;
+        boolean z = i >= 0 && i < d.buttons.size();
+        if (z || d.buttons.size() < 8) {
+            gr9 gr9Var = this.c;
+            tp9 tp9Var = gr9Var.S3;
+            if (tp9Var != null) {
+                tp9Var.d();
+            }
+            TL_keyboard.PageButton pageButton = z ? d.buttons.get(i) : new TL_keyboard.PageButton();
+            pageButton.text = ev9.f(str);
+            pageButton.type = inlineButtonType;
+            if (pageButton.style == null) {
+                pageButton.style = new TL_keyboard.RichButtonStyle();
+            }
+            if (!z) {
+                d.buttons.add(pageButton);
+            }
+            gr9Var.h3.O(false);
+            tp9 tp9Var2 = gr9Var.S3;
+            if (tp9Var2 != null) {
+                tp9Var2.h();
+            }
+            gr9Var.q3.onContentChanged();
+        }
+    }
+
+    public final void b() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        if (d == null || (i = this.b) < 0 || i >= d.buttons.size()) {
+            return;
+        }
+        gr9 gr9Var = this.c;
+        tp9 tp9Var = gr9Var.S3;
+        if (tp9Var != null) {
+            tp9Var.d();
+        }
+        d.buttons.remove(i);
+        gr9Var.h3.O(false);
+        tp9 tp9Var2 = gr9Var.S3;
+        if (tp9Var2 != null) {
+            tp9Var2.h();
+        }
+        gr9Var.q3.onContentChanged();
+    }
+
+    public final boolean c() {
+        int i;
+        TL_iv.pageBlockButtonRow d = d();
+        return d != null && (i = this.b) >= 0 && i < d.buttons.size();
+    }
+
+    public final TL_iv.pageBlockButtonRow d() {
+        wl0 wl0Var = this.a;
+        if (wl0Var == null) {
+            return null;
+        }
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockButtonRow) {
+            return (TL_iv.pageBlockButtonRow) pageBlock;
+        }
+        return null;
     }
 }

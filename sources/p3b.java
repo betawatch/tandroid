@@ -2,185 +2,125 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.view.View;
 import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class p3b extends View implements bwb {
-    public final nf0 a;
-    public final n3b b;
-    public final fn c;
-    public boolean d;
-    public o3b e;
-    public boolean f;
-    public boolean h;
+public final class p3b extends View implements oxb {
+    public final c4b a;
+    public final ImageReceiver b;
+    private final Path c;
+    public final Paint d;
 
-    public p3b(Context context) {
+    public p3b(Context context, TL_stars.StarGift starGift, TLObject tLObject) {
         super(context);
-        n3b n3bVar = new n3b();
-        n3bVar.c = -16777216;
-        n3bVar.d = -1;
-        this.b = n3bVar;
-        fn fnVar = new fn(new m3b(this, (byte) 0), 380L, r63.h);
-        this.c = fnVar;
-        nf0 nf0Var = new nf0(context);
-        this.a = nf0Var;
-        nf0Var.setCallback(this);
-        this.d = false;
-        fnVar.e(false, 0.0f);
-        a();
-    }
-
-    public final void a() {
-        boolean z = this.h && this.f;
-        this.d = z;
-        this.c.d(z);
-        setEnabled(this.d);
-        setClickable(this.d);
-        invalidate();
-    }
-
-    public float getVisibilityFactor() {
-        return this.c.c;
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        wyb wybVar = xyb.a;
+        c4b c4bVar = new c4b(this, starGift, 60, 0.27f);
+        this.a = c4bVar;
+        c4bVar.L = (byte) 3;
+        ad0 ad0Var = new ad0((rxb) null);
+        ad0Var.k(tLObject);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(bm.M(30.0f));
+        imageReceiver.U(tLObject, ad0Var, null);
+        paint.setColor(vxb.v0(null, vxb.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(2.0f));
+        path.rewind();
+        path.moveTo(0.0f, -bm.M(8.0f));
+        path.lineTo(bm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, bm.M(8.0f));
     }
 
     @Override // android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.a.getClass();
+        this.b.I();
     }
 
     @Override // android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        this.a.getClass();
+        this.b.K();
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        float d = this.c.d(this.d);
-        int E = zr8.E(24.0f, getMeasuredWidth(), 2);
-        int measuredHeight = (getMeasuredHeight() - am.M(24.0f)) / 2;
+        int width = (getWidth() / 2) - (bm.M(156.0f) / 2);
+        int height = (getHeight() / 2) - bm.M(30.0f);
+        int M = bm.M(60.0f) + width;
+        int M2 = bm.M(60.0f) + height;
+        c4b c4bVar = this.a;
+        c4bVar.setBounds(width, height, M, M2);
+        c4bVar.draw(canvas);
         canvas.save();
-        canvas.translate(E, measuredHeight);
-        canvas.scale(d, d, 0.0f, am.M(12.0f));
-        int M = am.M(24.0f);
-        int M2 = am.M(24.0f);
-        nf0 nf0Var = this.a;
-        nf0Var.setBounds(0, 0, M, M2);
-        n3b n3bVar = this.b;
-        int i = n3bVar.c;
-        if (nf0Var.f != i) {
-            nf0Var.f = i;
-            if (nf0Var.c != null) {
-                nf0Var.d.setColorFilter(i, PorterDuff.Mode.MULTIPLY);
-                nf0Var.invalidateSelf();
-            }
-        }
-        int i2 = n3bVar.d;
-        if (nf0Var.e != i2) {
-            nf0Var.e = i2;
-            Drawable drawable = nf0Var.c;
-            if (drawable != null) {
-                drawable.setColorFilter(i2, PorterDuff.Mode.MULTIPLY);
-                nf0Var.invalidateSelf();
-            }
-        }
-        int i3 = n3bVar.c | (-16777216);
-        if (nf0Var.h != i3) {
-            nf0Var.h = i3;
-            nf0Var.b.v(i3, false);
-            nf0Var.invalidateSelf();
-        }
-        nf0Var.draw(canvas);
+        canvas.translate((getWidth() / 2.0f) - (bm.M(6.166f) / 2.0f), getHeight() / 2.0f);
+        canvas.drawPath(this.c, this.d);
         canvas.restore();
-    }
-
-    public void set(TL_stars.Tl_starsRating tl_starsRating) {
-        int b;
-        this.f = tl_starsRating != null;
-        a();
-        if (tl_starsRating == null) {
-            return;
-        }
-        int i = tl_starsRating.level;
-        nf0 nf0Var = this.a;
-        if (nf0Var.r != i || nf0Var.c == null || nf0Var.d == null) {
-            nf0Var.b.t(i >= 0 ? Integer.toString(i) : "!", true, true);
-            nf0Var.r = i;
-            if (i < 0) {
-                b = 18;
-            } else {
-                b = i2f.b(i <= 10 ? i - 1 : (i / 10) + 8, 0, 17);
-            }
-            Context context = nf0Var.a;
-            if (nf0Var.n != b || nf0Var.c == null || nf0Var.d == null) {
-                int i2 = b << 1;
-                Drawable mutate = context.getResources().getDrawable(nf0.s[i2]).mutate();
-                nf0Var.c = mutate;
-                int i3 = nf0Var.e;
-                PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-                mutate.setColorFilter(i3, mode);
-                Drawable mutate2 = context.getResources().getDrawable(nf0.s[i2 + 1]).mutate();
-                nf0Var.d = mutate2;
-                mutate2.setColorFilter(nf0Var.f, mode);
-                nf0Var.n = b;
-                Drawable drawable = nf0Var.c;
-                if (drawable != null) {
-                    drawable.setBounds(nf0Var.getBounds());
-                }
-                Drawable drawable2 = nf0Var.d;
-                if (drawable2 != null) {
-                    drawable2.setBounds(nf0Var.getBounds());
-                }
-            }
-            nf0Var.invalidateSelf();
-        }
-        setContentDescription(jh6.M0(2131754792, null) + " " + tl_starsRating.level);
-        invalidate();
-    }
-
-    public void setDelegate(o3b o3bVar) {
-        this.e = o3bVar;
-    }
-
-    public void setParentExpanded(float f) {
-        n3b n3bVar = this.b;
-        n3bVar.e = f;
-        n3bVar.a(n3bVar.a);
-        invalidate();
-    }
-
-    public void setResourcesProvider(ewb ewbVar) {
-        this.b.b = ewbVar;
-    }
-
-    public void setVisibility(boolean z) {
-        this.h = z;
-        a();
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            n3b n3bVar = this.b;
-            n3bVar.a(n3bVar.a);
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
+        float M3 = bm.M(60.0f);
+        float M4 = bm.M(60.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.i0(bm.M(96.0f) + width, height, M3, M4);
+        imageReceiver.h(canvas, null);
     }
 
     @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return super.verifyDrawable(drawable) || drawable == this.a;
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(100.0f), TLObject.FLAG_30));
     }
 
-    @Override // bwb
+    @Override // oxb
+    public final void updateColors() {
+        Paint paint = this.d;
+        try {
+            int i = vxb.y6;
+            paint.setColor(vxb.v0(null, i, false));
+            paint.setColor(vxb.v0(null, i, false));
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // oxb
     public final void addColorKeys(HashSet hashSet) {
+    }
+
+    public p3b(Context context, TL_stars.StarGift starGift) {
+        super(context);
+        Path path = new Path();
+        this.c = path;
+        Paint paint = new Paint(1);
+        this.d = paint;
+        wyb wybVar = xyb.a;
+        c4b c4bVar = new c4b(this, starGift, 60, 0.27f);
+        this.a = c4bVar;
+        c4bVar.L = (byte) 3;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        imageReceiver.q0(bm.M(30.0f));
+        imageReceiver.g0(iia.a(60, "fragment"));
+        paint.setColor(vxb.v0(null, vxb.y6, false));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(bm.M(2.33f));
+        path.rewind();
+        path.moveTo(0.0f, -bm.M(8.0f));
+        path.lineTo(bm.M(6.166f), 0.0f);
+        path.lineTo(0.0f, bm.M(8.0f));
     }
 }

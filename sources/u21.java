@@ -6,7 +6,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class u21 extends FrameLayout {
     public final /* synthetic */ e41 E;
@@ -86,7 +86,7 @@ public final class u21 extends FrameLayout {
                 if (Math.abs(this.f) > i31Var.getWidth() / 3.0f) {
                     float signum = Math.signum(this.f) * i31Var.getWidth();
                     float f = this.f;
-                    i31Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(am.G).withEndAction(new fu(this, signum, b)).start();
+                    i31Var.animate().translationX(signum).alpha(((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) < 0 && this.w) || ((f > 0.0f ? 1 : (f == 0.0f ? 0 : -1)) > 0 && this.x) ? 0.0f : 1.0f).setDuration(200L).setInterpolator(bm.G).withEndAction(new gu(this, signum, b)).start();
                     this.e = false;
                     e41Var.i(true);
                     if (frameLayout.getParent() != null) {

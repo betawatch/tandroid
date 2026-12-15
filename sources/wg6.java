@@ -1,32 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wg6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ty5 b;
-    public final /* synthetic */ fh6 c;
+public final class wg6 {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public boolean e;
 
-    public /* synthetic */ wg6(ty5 ty5Var, fh6 fh6Var, byte b) {
-        this.a = b;
-        this.b = ty5Var;
-        this.c = fh6Var;
+    public wg6(boolean z, int i, int i2, int i3, int i4) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+        this.d = i4;
+        this.e = z;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        fh6 fh6Var = this.c;
-        ty5 ty5Var = this.b;
-        switch (b) {
-            case 0:
-                ty5Var.run();
-                fh6Var.a();
-                break;
-            default:
-                ty5Var.run();
-                fh6Var.a();
-                break;
+    public final boolean a(int i) {
+        if (i == 1) {
+            if (this.a - this.b <= 1) {
+                return false;
+            }
+        } else if (this.c - this.d <= 1) {
+            return false;
         }
+        return true;
     }
 }

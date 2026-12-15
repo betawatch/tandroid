@@ -1,46 +1,29 @@
 // default package
 
-import android.app.Activity;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class vg7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Activity b;
-    public final /* synthetic */ ce c;
+    public final /* synthetic */ fw2 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ vg7(Activity activity, ce ceVar, byte b) {
+    public /* synthetic */ vg7(fw2 fw2Var, int i, byte b) {
         this.a = b;
-        this.b = activity;
-        this.c = ceVar;
+        this.b = fw2Var;
+        this.c = i;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ce ceVar = this.c;
-        Activity activity = this.b;
+        int i = this.c;
+        fw2 fw2Var = this.b;
         switch (b) {
             case 0:
-                if (!activity.isFinishing()) {
-                    try {
-                        ceVar.dismiss();
-                        break;
-                    } catch (Exception e) {
-                        lf4.g(e, true);
-                    }
-                }
+                fw2Var.accept(Integer.valueOf(i));
                 break;
             default:
-                try {
-                    if (!activity.isFinishing()) {
-                        ceVar.dismiss();
-                        break;
-                    }
-                } catch (Exception e2) {
-                    lf4.g(e2, true);
-                    return;
-                }
+                fw2Var.accept(Integer.valueOf(i));
                 break;
         }
     }

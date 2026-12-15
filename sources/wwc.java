@@ -1,24 +1,52 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wwc {
-    public final short a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
+import android.animation.ValueAnimator;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public wwc(int i, int i2, int i3, int i4, int i5, int i6, byte[] bArr) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = i5;
-        this.f = i6;
-        this.g = bArr;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wwc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ywc b;
+
+    public /* synthetic */ wwc(ywc ywcVar, byte b) {
+        this.a = b;
+        this.b = ywcVar;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ywc ywcVar = this.b;
+        switch (b) {
+            case 0:
+                ywcVar.getClass();
+                ywcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                ywcVar.U.c();
+                break;
+            case 1:
+                ywcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ywcVar.invalidate();
+                ywcVar.U.c();
+                break;
+            case 2:
+                ywcVar.getClass();
+                ywcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                ywcVar.U.c();
+                break;
+            case 3:
+                ywcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                break;
+            case 4:
+                ywcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                break;
+            default:
+                ywcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+                ywcVar.invalidate();
+                break;
+        }
     }
 }

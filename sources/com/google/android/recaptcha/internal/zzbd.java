@@ -3,30 +3,30 @@ package com.google.android.recaptcha.internal;
 import com.google.android.play.core.integrity.StandardIntegrityException;
 import com.google.android.play.core.integrity.StandardIntegrityManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzbd extends hob implements rv4 {
+final class zzbd extends spb implements ew4 {
     long zza;
     boolean zzb;
     int zzc;
     final /* synthetic */ zzbo zzd;
-    final /* synthetic */ jg9 zze;
+    final /* synthetic */ lh9 zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzbd(zzbo zzboVar, jg9 jg9Var, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzbd(zzbo zzboVar, lh9 lh9Var, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzd = zzboVar;
-        this.zze = jg9Var;
+        this.zze = lh9Var;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        return new zzbd(this.zzd, this.zze, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        return new zzbd(this.zzd, this.zze, qz2Var);
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbd) create((yz2) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzbd) create((l03) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0079, code lost:
@@ -35,7 +35,7 @@ final class zzbd extends hob implements rv4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:31:0x0074, code lost:
     
-        if (ere.a(r4, r7) != r3) goto L6;
+        if (yse.a(r4, r7) != r3) goto L6;
      */
     /* JADX WARN: Code restructure failed: missing block: B:9:0x002c, code lost:
     
@@ -55,9 +55,9 @@ final class zzbd extends hob implements rv4 {
         boolean z2;
         int errorCode;
         int i = this.zzc;
-        zz2 zz2Var = zz2.a;
+        m03 m03Var = m03.a;
         if (i == 0) {
-            w6f.b(obj);
+            q8f.b(obj);
             j = 1000;
             z = true;
             if (!z) {
@@ -65,11 +65,11 @@ final class zzbd extends hob implements rv4 {
         } else if (i != 1) {
             z2 = this.zzb;
             j = this.zza;
-            w6f.b(obj);
+            q8f.b(obj);
             z = z2;
             j <<= 1;
             if (!z) {
-                return mhc.a;
+                return fjc.a;
             }
             zzbo zzboVar = this.zzd;
             this.zza = j;
@@ -78,7 +78,7 @@ final class zzbd extends hob implements rv4 {
         } else {
             j = this.zza;
             try {
-                w6f.b(obj);
+                q8f.b(obj);
             } catch (Exception e) {
                 this.zze.a = e;
                 z2 = (e instanceof StandardIntegrityException) && ((errorCode = ((StandardIntegrityException) e).getErrorCode()) == -100 || errorCode == -18 || errorCode == -12 || errorCode == -8 || errorCode == -3);
@@ -90,7 +90,7 @@ final class zzbd extends hob implements rv4 {
                 this.zzc = 2;
             }
             zzbo zzboVar2 = this.zzd;
-            ((ur2) zzboVar2.zzf()).B((StandardIntegrityManager.StandardIntegrityTokenProvider) obj);
+            ((gs2) zzboVar2.zzf()).B((StandardIntegrityManager.StandardIntegrityTokenProvider) obj);
             zzboVar2.zzc = zzbp.zzc;
             z = false;
             if (!z) {

@@ -1,50 +1,46 @@
 // default package
 
-import java.util.concurrent.TimeUnit;
-import java.util.function.LongSupplier;
+import java.util.function.IntSupplier;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ru2 extends zt2 {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class ru2 extends lu2 {
     public int d;
-    public es e;
-    public TimeUnit f;
+    public IntSupplier e;
+    public int f;
+    public int g;
+    public Integer h;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r4v1, types: [qu2] */
-    /* JADX WARN: Type inference failed for: r5v0, types: [ru2, zt2] */
-    public final su2 u(nu2 nu2Var) {
-        if (this.e == null) {
-            long j = this.d;
-            r(j >= 0 && j <= Long.MAX_VALUE, Long.valueOf(j));
-        }
-        if (this.f == null) {
-            throw new IllegalStateException("ConfigTime " + s() + " without a unit");
-        }
-        String s = s();
-        es esVar = this.e;
-        if (esVar == null) {
-            final long j2 = this.d;
-            esVar = new LongSupplier(j2) { // from class: qu2
-                public final /* synthetic */ int a;
+    public final void u() {
+        this.h = 25;
+    }
 
-                {
-                    this.a = (int) j2;
-                }
-
-                @Override // java.util.function.LongSupplier
-                public final long getAsLong() {
-                    return this.a;
-                }
-            };
+    public final su2 v(yu2 yu2Var) {
+        IntSupplier jz9Var;
+        IntSupplier intSupplier = this.e;
+        if (intSupplier != null) {
+            jz9Var = intSupplier;
+        } else {
+            int i = this.d;
+            r(i >= this.f && i <= this.g, Integer.valueOf(i));
+            jz9Var = new jz9(this.d);
         }
-        su2 su2Var = new su2(s, esVar, this.f, this.a);
-        q(nu2Var, su2Var);
+        su2 su2Var = new su2(s(), jz9Var, this.f, this.g, this.h, this.a);
+        q(yu2Var, su2Var);
         return su2Var;
     }
 
-    public final void v(long j) {
-        this.d = (int) j;
+    public final void w(int i) {
+        this.d = i;
         this.e = null;
+    }
+
+    public final void x(int i, int i2) {
+        if (i > i2) {
+            ei6.j(o40.i(i, i2, "range ", ".."));
+        } else {
+            this.f = i;
+            this.g = i2;
+        }
     }
 }

@@ -1,62 +1,72 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.util.Property;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewTreeObserver;
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.DialogInterface;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class fpa implements ViewTreeObserver.OnPreDrawListener {
+public final /* synthetic */ class fpa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ KeyEvent.Callback c;
+    public final /* synthetic */ de[] b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
 
-    public /* synthetic */ fpa(KeyEvent.Callback callback, int i, byte b) {
+    public /* synthetic */ fpa(de[] deVarArr, int i, int i2, byte b) {
         this.a = b;
-        this.c = callback;
-        this.b = i;
+        this.b = deVarArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    @Override // android.view.ViewTreeObserver.OnPreDrawListener
-    public final boolean onPreDraw() {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i = this.b;
-        KeyEvent.Callback callback = this.c;
+        final int i = this.d;
+        final int i2 = this.c;
+        de[] deVarArr = this.b;
+        final byte b2 = 0;
         switch (b) {
             case 0:
-                era eraVar = (era) callback;
-                eraVar.n0[i].getViewTreeObserver().removeOnPreDrawListener(this);
-                eraVar.P(i);
+                de deVar = deVarArr[0];
+                if (deVar != null) {
+                    deVar.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: koa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b2) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
+                        }
+                    });
+                    deVarArr[0].show();
+                    break;
+                }
                 break;
             default:
-                ekc ekcVar = (ekc) callback;
-                k3a k3aVar = ekcVar.j1;
-                k3aVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                int childCount = k3aVar.getChildCount();
-                AnimatorSet animatorSet = new AnimatorSet();
-                for (int i2 = 0; i2 < childCount; i2++) {
-                    View childAt = k3aVar.getChildAt(i2);
-                    k3aVar.getClass();
-                    int S = RecyclerView.S(childAt);
-                    if (S >= i) {
-                        if (S == 1 && k3aVar.getAdapter() == ekcVar.k1 && (childAt instanceof ab5)) {
-                            childAt = ((ab5) childAt).getTextView();
+                de deVar2 = deVarArr[0];
+                if (deVar2 != null) {
+                    final byte b3 = 1;
+                    deVar2.setOnCancelListener(new DialogInterface.OnCancelListener() { // from class: koa
+                        @Override // android.content.DialogInterface.OnCancelListener
+                        public final void onCancel(DialogInterface dialogInterface) {
+                            switch (b3) {
+                                case 0:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                                default:
+                                    ConnectionsManager.getInstance(i2).cancelRequest(i, true);
+                                    break;
+                            }
                         }
-                        childAt.setAlpha(0.0f);
-                        int min = (int) ((Math.min(k3aVar.getMeasuredHeight(), Math.max(0, childAt.getTop())) / k3aVar.getMeasuredHeight()) * 100.0f);
-                        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
-                        ofFloat.setStartDelay(min);
-                        ofFloat.setDuration(200L);
-                        animatorSet.playTogether(ofFloat);
-                    }
+                    });
+                    deVarArr[0].show();
+                    break;
                 }
-                animatorSet.start();
                 break;
         }
-        return true;
     }
 }

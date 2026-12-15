@@ -1,24 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class w80 implements fy7 {
-    public static final w80 a = new w80();
-    public static final be4 b = be4.c("rolloutId");
-    public static final be4 c = be4.c("parameterKey");
-    public static final be4 d = be4.c("parameterValue");
-    public static final be4 e = be4.c("variantId");
-    public static final be4 f = be4.c("templateVersion");
+import android.app.Activity;
+import android.app.FragmentTransaction;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import com.google.android.gms.tasks.Task;
+import org.telegram.tgnet.TLObject;
 
-    @Override // v54
-    public final void a(Object obj, Object obj2) {
-        nu9 nu9Var = (nu9) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((sb0) nu9Var).b);
-        sb0 sb0Var = (sb0) nu9Var;
-        gy7Var.a(c, sb0Var.c);
-        gy7Var.a(d, sb0Var.d);
-        gy7Var.a(e, sb0Var.e);
-        gy7Var.g(f, sb0Var.f);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class w80 {
+    public static final long a = SystemClock.elapsedRealtime();
+    public static final /* synthetic */ int b = 0;
+
+    public static void a(Task task, Activity activity) {
+        lwd lwdVar = new lwd();
+        int incrementAndGet = lwd.f.incrementAndGet();
+        lwdVar.a = incrementAndGet;
+        lwd.e.put(incrementAndGet, lwdVar);
+        lwd.d.postDelayed(lwdVar, 600000L);
+        task.addOnCompleteListener(lwdVar);
+        FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
+        int i = lwdVar.a;
+        Bundle bundle = new Bundle();
+        bundle.putInt("resolveCallId", i);
+        bundle.putInt("requestCode", 991);
+        bundle.putLong("initializationElapsedRealtime", a);
+        o2e o2eVar = new o2e();
+        o2eVar.setArguments(bundle);
+        int i2 = lwdVar.a;
+        StringBuilder sb = new StringBuilder(58);
+        sb.append("com.google.android.gms.wallet.AutoResolveHelper");
+        sb.append(i2);
+        beginTransaction.add(o2eVar, sb.toString()).commit();
+    }
+
+    public static void b(Activity activity, int i, int i2, Intent intent) {
+        PendingIntent createPendingResult = activity.createPendingResult(i, intent, TLObject.FLAG_30);
+        if (createPendingResult == null) {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Null pending result returned when trying to deliver task result!");
+            }
+        } else {
+            try {
+                createPendingResult.send(i2);
+            } catch (PendingIntent.CanceledException e) {
+                if (Log.isLoggable("AutoResolveHelper", 6)) {
+                    Log.e("AutoResolveHelper", "Exception sending pending result", e);
+                }
+            }
+        }
     }
 }

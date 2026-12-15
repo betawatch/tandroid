@@ -1,147 +1,88 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import androidx.profileinstaller.ProfileInstallerInitializer;
-import java.util.Random;
-import java.util.concurrent.LinkedBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.utils.twidget.z;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class gh1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class gh1 extends jwa {
+    public final /* synthetic */ ih1 U;
 
-    public /* synthetic */ gh1(ProfileInstallerInitializer profileInstallerInitializer, Context context) {
-        this.a = (byte) 6;
-        this.b = context;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gh1(ih1 ih1Var, Context context) {
+        super(context, null);
+        this.U = ih1Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        Context context = this.b;
-        switch (b) {
-            case 0:
-                v11.u(context, jh6.M0(2131752475, null));
-                break;
-            case 1:
-                jwb.J(context, false);
-                break;
-            case 2:
-                new jj5(context).show();
-                break;
-            case 3:
-                fg5.k(context);
-                break;
-            case 4:
-                v11.u(context, jh6.M0(2131744542, null));
-                break;
-            case 5:
-                Activity X = am.X(context);
-                if (X == null) {
-                    X = LaunchActivity.I1;
-                }
-                if (X != null && !X.isFinishing()) {
-                    X.moveTaskToBack(true);
-                    break;
-                }
-                break;
-            case 6:
-                (Build.VERSION.SDK_INT >= 28 ? n29.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new gh1(context, (byte) 7), new Random().nextInt(1000) + 5000);
-                break;
-            case 7:
-                new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new gh1(context, (byte) 8));
-                break;
-            case 8:
-                aqd.b(context, new sc(b2), aqd.a, false);
-                break;
-            case 9:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 10:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 11:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 12:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 13:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 14:
-                v11.u(context, "https://promote.telegram.org/guidelines");
-                break;
-            case 15:
-                new jj5(context).show();
-                break;
-            case 16:
-                v11.u(context, jh6.M0(2131744542, null));
-                break;
-            case 17:
-                v11.u(context, jh6.M0(2131744542, null));
-                break;
-            case 18:
-                v11.u(context, jh6.M0(2131747392, null));
-                break;
-            case 19:
-                v11.u(context, jh6.M0(2131744595, null));
-                break;
-            case 20:
-                v11.u(context, jh6.M0(2131744542, null));
-                break;
-            case 21:
-                v11.u(context, jh6.M0(2131744620, null));
-                break;
-            case 22:
-                Activity X2 = am.X(context);
-                if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, da6.g1(10)));
-                    break;
-                }
-                break;
-            case 23:
-                Activity X3 = am.X(context);
-                if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, da6.g1(9)));
-                    break;
-                }
-                break;
-            case 24:
-                new jj5(context).show();
-                break;
-            case 25:
-                v11.w(context, jh6.M0(2131743768, null), false);
-                break;
-            case 26:
-                v11.w(context, jh6.M0(2131743768, null), false);
-                break;
-            case 27:
-                new jzc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new uc((byte) 10));
-                break;
-            case 28:
-                v11.u(context, jh6.M0(2131742420, null));
-                break;
-            default:
-                z.d(context);
-                break;
+    public final void R(Canvas canvas, RectF rectF) {
+        boolean z;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        ih1 ih1Var = this.U;
+        if (ih1Var.w.e1()) {
+            canvas.save();
+            canvas.clipRect(rectF);
+            drawChild(canvas, ih1Var.w, uptimeMillis);
+            canvas.restore();
+            return;
         }
-    }
-
-    public /* synthetic */ gh1(Context context, byte b) {
-        this.a = b;
-        this.b = context;
+        canvas.save();
+        canvas.clipRect(rectF);
+        canvas.translate(0.0f, ih1Var.w.getY());
+        ih1Var.w.getClass();
+        int i = 0;
+        while (true) {
+            int childCount = ih1Var.w.getChildCount();
+            cv cvVar = ih1Var.w;
+            if (i >= childCount) {
+                cvVar.getClass();
+                canvas.restore();
+                return;
+            }
+            View childAt = cvVar.getChildAt(i);
+            RectF rectF2 = ih1Var.Q0;
+            if (rectF == null || ih1Var.w == null || childAt == null) {
+                z = false;
+            } else {
+                rectF2.set(childAt.getX(), ih1Var.w.getY() + childAt.getY(), childAt.getX() + childAt.getWidth(), ih1Var.w.getY() + childAt.getY() + childAt.getHeight());
+                z = !rectF2.intersect(rectF);
+            }
+            if (!z) {
+                if (childAt instanceof yd2) {
+                    canvas.save();
+                    canvas.translate(childAt.getX(), childAt.getY());
+                    yd2 yd2Var = (yd2) childAt;
+                    if (yd2Var.K0()) {
+                        canvas.save();
+                        canvas.translate(0.0f, yd2Var.W);
+                        yd2Var.L0(canvas, true, false);
+                        canvas.restore();
+                    }
+                    canvas.restore();
+                    ih1Var.w.drawChild(canvas, childAt, uptimeMillis);
+                    if (yd2Var.l2()) {
+                        canvas.save();
+                        canvas.translate(yd2Var.getX(), yd2Var.getY());
+                        yd2Var.h1(canvas);
+                        canvas.restore();
+                    }
+                } else {
+                    boolean z2 = childAt instanceof lm1;
+                    cv cvVar2 = ih1Var.w;
+                    if (z2) {
+                        cvVar2.drawChild(canvas, childAt, uptimeMillis);
+                        canvas.save();
+                        canvas.translate(childAt.getX(), childAt.getY());
+                        ((lm1) childAt).L(canvas);
+                        canvas.restore();
+                    } else {
+                        cvVar2.drawChild(canvas, childAt, uptimeMillis);
+                    }
+                }
+            }
+            i++;
+        }
     }
 }

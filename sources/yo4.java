@@ -1,30 +1,28 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class yo4 {
+    public final String a;
+    public final int b = 2;
+    public final Runnable c;
+    public final float d;
+    public final float e;
+    public final so f;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class yo4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ep4 b;
-
-    public /* synthetic */ yo4(ep4 ep4Var, byte b) {
-        this.a = b;
-        this.b = ep4Var;
+    public yo4(String str, float f, float f2, so soVar) {
+        this.a = str;
+        this.d = f;
+        this.e = f2;
+        this.f = soVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        ep4 ep4Var = this.b;
-        switch (b) {
-            case 0:
-                ep4Var.a.c(false, true);
-                break;
-            default:
-                ep4Var.y = null;
-                break;
-        }
+    public yo4(String str) {
+        this.a = str;
+    }
+
+    public yo4(String str, Runnable runnable) {
+        this.a = str;
+        this.c = runnable;
     }
 }

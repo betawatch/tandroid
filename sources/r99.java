@@ -1,12 +1,32 @@
 // default package
 
-import android.R;
+import android.view.View;
+import java.io.Serializable;
 
-/* loaded from: classes.dex */
-public abstract class r99 {
-    public static final int[] a = {R.attr.color, R.attr.alpha, R.attr.lStar, org.telegram.messenger.beta.R.attr.alpha, org.telegram.messenger.beta.R.attr.lStar};
-    public static final int[] b = {org.telegram.messenger.beta.R.attr.fontProviderAuthority, org.telegram.messenger.beta.R.attr.fontProviderCerts, org.telegram.messenger.beta.R.attr.fontProviderFallbackQuery, org.telegram.messenger.beta.R.attr.fontProviderFetchStrategy, org.telegram.messenger.beta.R.attr.fontProviderFetchTimeout, org.telegram.messenger.beta.R.attr.fontProviderPackage, org.telegram.messenger.beta.R.attr.fontProviderQuery, org.telegram.messenger.beta.R.attr.fontProviderSystemFontFamily};
-    public static final int[] c = {R.attr.font, R.attr.fontWeight, R.attr.fontStyle, R.attr.ttcIndex, R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.font, org.telegram.messenger.beta.R.attr.fontStyle, org.telegram.messenger.beta.R.attr.fontVariationSettings, org.telegram.messenger.beta.R.attr.fontWeight, org.telegram.messenger.beta.R.attr.ttcIndex};
-    public static final int[] d = {R.attr.startColor, R.attr.endColor, R.attr.type, R.attr.centerX, R.attr.centerY, R.attr.gradientRadius, R.attr.tileMode, R.attr.centerColor, R.attr.startX, R.attr.startY, R.attr.endX, R.attr.endY};
-    public static final int[] e = {R.attr.color, R.attr.offset};
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class r99 implements omc, pmc {
+    public final /* synthetic */ w99 a;
+
+    public /* synthetic */ r99(w99 w99Var) {
+        this.a = w99Var;
+    }
+
+    @Override // pmc
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        boolean z = false;
+        if (zhcVar.a == 16) {
+            Object obj = zhcVar.H;
+            if (!(obj instanceof z99) || !((z99) obj).g) {
+                this.a.j0(zhcVar, view);
+                z = true;
+            }
+        }
+        return Boolean.valueOf(z);
+    }
+
+    @Override // omc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.h0((zhc) obj, (View) obj2);
+    }
 }

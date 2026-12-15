@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x72 implements xkc {
+public final /* synthetic */ class x72 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ v82 b;
     public final /* synthetic */ int c;
@@ -13,17 +13,17 @@ public final /* synthetic */ class x72 implements xkc {
         this.c = i;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         int i = this.c;
         v82 v82Var = this.b;
         switch (b) {
             case 0:
-                v82Var.v0(i, (qo8) obj);
+                v82Var.w0(i, (qp8) obj);
                 break;
             default:
-                v82Var.v0(i, new vo8((String) obj));
+                v82Var.w0(i, new vp8((String) obj));
                 break;
         }
     }

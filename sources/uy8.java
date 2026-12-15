@@ -1,78 +1,130 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.app.Activity;
+import android.content.Context;
 import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class uy8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ ProfileActivity c;
+public final class uy8 extends ag9 implements egb {
+    public final /* synthetic */ ProfileActivity g3;
+    public VelocityTracker h3;
+    public final /* synthetic */ ProfileActivity i3;
 
-    public /* synthetic */ uy8(ProfileActivity profileActivity, boolean z, byte b) {
-        this.a = b;
-        this.c = profileActivity;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uy8(ProfileActivity profileActivity, Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        this.i3 = profileActivity;
+        this.g3 = profileActivity;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationCancel(Animator animator) {
-        switch (this.a) {
-            case 1:
-                this.c.g0 = null;
-                break;
-            default:
-                super.onAnimationCancel(animator);
-                break;
+    @Override // ag9
+    public final boolean L0(View view) {
+        return view != this.i3.O;
+    }
+
+    @Override // ag9
+    public final boolean N0(View view, float f, float f2) {
+        return !(view instanceof t1);
+    }
+
+    @Override // egb
+    public final void b(int[] iArr) {
+        a aVar;
+        aVar = ((e) this.g3).actionBar;
+        iArr[0] = aVar.getMeasuredHeight();
+        iArr[1] = getMeasuredHeight() - getPaddingBottom();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        View view = this.i3.fragmentView;
+        if (view != null) {
+            view.invalidate();
         }
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        int i;
-        ih5 ih5Var;
-        byte b = this.a;
-        boolean z = this.b;
-        ProfileActivity profileActivity = this.c;
-        switch (b) {
-            case 0:
-                RectF rectF = ProfileActivity.s7;
-                profileActivity.r4(z);
-                profileActivity.Y.setClickable(true);
-                if (z) {
-                    xta xtaVar = profileActivity.U0;
-                    if (xtaVar.G.getWidth() != 0 && !xtaVar.e.isFocused()) {
-                        xtaVar.e.requestFocus();
-                        am.H3(xtaVar.e);
-                    }
-                }
-                profileActivity.Z2(true);
-                profileActivity.W1 = null;
-                profileActivity.fragmentView.invalidate();
-                if (z) {
-                    profileActivity.Y4 = true;
-                    profileActivity.u3();
-                    Activity parentActivity = profileActivity.getParentActivity();
-                    i = ((e) profileActivity).classGuid;
-                    am.Y2(parentActivity, i);
-                    profileActivity.P.setPreventMoving(false);
-                    break;
-                }
-                break;
-            default:
-                if (profileActivity.g0 != null && (ih5Var = profileActivity.h0) != null) {
-                    if (!z) {
-                        ih5Var.setVisibility(4);
-                    }
-                    profileActivity.g0 = null;
-                    break;
-                }
-                break;
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        sy8 sy8Var = this.i3.O;
+        if (sy8Var == null || !sy8Var.r0()) {
+            return super.onInterceptTouchEvent(motionEvent);
         }
+        return false;
+    }
+
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        RectF rectF = ProfileActivity.s7;
+        this.i3.U3();
+    }
+
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        View m;
+        a aVar;
+        int e2;
+        int action = motionEvent.getAction();
+        ProfileActivity profileActivity = this.i3;
+        if (action == 0) {
+            VelocityTracker velocityTracker2 = this.h3;
+            if (velocityTracker2 == null) {
+                this.h3 = VelocityTracker.obtain();
+            } else {
+                velocityTracker2.clear();
+            }
+            this.h3.addMovement(motionEvent);
+        } else if (action == 2) {
+            VelocityTracker velocityTracker3 = this.h3;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+                this.h3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+        } else if ((action == 1 || action == 3) && (velocityTracker = this.h3) != null) {
+            if (action == 1) {
+                velocityTracker.addMovement(motionEvent);
+                this.h3.computeCurrentVelocity(1000);
+                profileActivity.j2 = this.h3.getYVelocity(motionEvent.getPointerId(motionEvent.getActionIndex()));
+            }
+            this.h3.recycle();
+            this.h3 = null;
+        }
+        boolean onTouchEvent = super.onTouchEvent(motionEvent);
+        if (action == 2) {
+            int currentActionBarHeight = a.getCurrentActionBarHeight();
+            aVar = ((e) profileActivity).actionBar;
+            int i = currentActionBarHeight + (aVar.getOccupyStatusBar() ? bm.m : 0);
+            if (!profileActivity.o2 || profileActivity.J0) {
+                i = profileActivity.a.getMeasuredWidth();
+                e2 = profileActivity.e2();
+            } else {
+                e2 = profileActivity.o2();
+            }
+            if (profileActivity.Q1 >= (e2 + i) - 1.0f) {
+                profileActivity.l3(true);
+                onTouchEvent = false;
+            }
+        }
+        if ((action == 1 || action == 3) && (m = profileActivity.c.m(0)) != null) {
+            if (profileActivity.O1) {
+                profileActivity.O1 = false;
+                profileActivity.a.P0 = true;
+            }
+            profileActivity.L3(m, profileActivity.j2);
+        }
+        return onTouchEvent;
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void w0(View view, View view2) {
     }
 }

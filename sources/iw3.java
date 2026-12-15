@@ -1,81 +1,124 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class iw3 extends hw3 {
-    public final /* synthetic */ int f2;
-    public final /* synthetic */ ewb g2;
-    public final /* synthetic */ boolean h2;
-    public final /* synthetic */ jw3 i2;
+public class iw3 extends View {
+    public final mub a;
+    public final Drawable b;
+    public final ImageReceiver c;
+    public final Rect d;
+    public final RectF e;
+    public rm0 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public iw3(jw3 jw3Var, Context context, ewb ewbVar, int i, ewb ewbVar2, boolean z) {
-        super(context, ewbVar);
-        this.i2 = jw3Var;
-        this.f2 = i;
-        this.g2 = ewbVar2;
-        this.h2 = z;
+    public iw3(Context context, String str) {
+        super(context);
+        this.d = new Rect();
+        this.e = new RectF();
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.c = imageReceiver;
+        imageReceiver.q0(bm.M(22.66f));
+        this.a = new mub(str, 14.0f, bm.o());
+        Drawable e = o40.e(context, R.drawable.arrow_newchat);
+        this.b = e;
+        e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
+    }
+
+    public final void a(TLRPC.Photo photo, Object obj) {
+        TLRPC.PhotoSize x = uf4.x(photo.sizes, bm.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = uf4.x(photo.sizes, bm.M(24.0f), false, x, false);
+        this.c.Z(qt5.i(x, photo), "24_24", qt5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
     @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        jw3 jw3Var = this.i2;
-        ho hoVar = jw3Var.y;
-        hoVar.u(jw3Var.w.a(jwb.w0(jw3Var.x <= 0 ? jwb.p7 : jwb.P5, this.g2), false));
-        hoVar.setBounds(getScrollX(), getHeight() - Math.min(am.M(52.0f), getHeight()), am.M(42.0f) + ((getWidth() + getScrollX()) - getPaddingRight()), getHeight());
-        hoVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (this.h2 && menu.findItem(R.id.menu_bold) == null) {
-            menu.removeItem(android.R.id.shareText);
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(jh6.M0(2131753658, null));
-            spannableStringBuilder.setSpan(new dgc(am.o()), 0, spannableStringBuilder.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-            SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(jh6.M0(2131748817, null));
-            spannableStringBuilder2.setSpan(new dgc(am.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-            SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(jh6.M0(2131744009, null));
-            bvb bvbVar = new bvb();
-            bvbVar.a |= 8;
-            spannableStringBuilder3.setSpan(new cvb(bvbVar, 0), 0, spannableStringBuilder3.length(), 33);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 8, spannableStringBuilder3);
-            menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, jh6.M0(2131745995, null));
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        if (this.d.contains((int) motionEvent.getX(), (int) motionEvent.getY()) || motionEvent.getAction() != 0) {
+            return super.dispatchTouchEvent(motionEvent);
         }
+        return false;
     }
 
-    @Override // hw3, org.telegram.ui.Components.EditTextBoldCursor, mw3, android.widget.TextView, android.view.View
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.c.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.c.K();
+    }
+
+    @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipRect(getPaddingLeft() + getScrollX(), getScrollY(), (getWidth() + getScrollX()) - getPaddingRight(), getHeight() + getScrollY());
-        super.onDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, mw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        jw3 jw3Var = this.i2;
-        ho hoVar = jw3Var.y;
-        if (hoVar == null || this.f2 <= 0) {
-            return;
+        ImageReceiver imageReceiver = this.c;
+        boolean B = imageReceiver.B();
+        int M = bm.M(19.0f) + ((int) Math.ceil(this.a.c)) + bm.M(B ? 30.33f : 11.33f);
+        int M2 = bm.M(24.0f);
+        int width = (getWidth() - M) / 2;
+        int height = getHeight() / 2;
+        int i = height - (M2 / 2);
+        int i2 = M + width;
+        Rect rect = this.d;
+        rect.set(width, i, i2, M2 + i);
+        rect.inset(-bm.M(4.0f), -bm.M(4.0f));
+        rm0 rm0Var = this.f;
+        if (rm0Var != null) {
+            rm0Var.setBounds(rect);
+            this.f.draw(canvas);
         }
-        hoVar.a();
-        jw3Var.c();
+        if (B) {
+            float M3 = bm.M(0.66f) + width;
+            float f = height;
+            float M4 = f - (bm.M(22.66f) / 2.0f);
+            float M5 = bm.M(23.32f) + width;
+            float M6 = (bm.M(22.66f) / 2.0f) + f;
+            RectF rectF = this.e;
+            rectF.set(M3, M4, M5, M6);
+            imageReceiver.k0(rectF);
+            imageReceiver.h(canvas, null);
+        }
+        this.a.c(width + r2, height, 1.0f, -1, canvas);
+        int M7 = i2 - bm.M(17.0f);
+        int M8 = height - bm.M(6.0f);
+        int M9 = i2 - bm.M(5.0f);
+        int M10 = bm.M(6.0f) + height;
+        Drawable drawable = this.b;
+        drawable.setBounds(M7, M8, M9, M10);
+        drawable.draw(canvas);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.i2.y || super.verifyDrawable(drawable);
+    public void setBlurredBackgroundDrawable(rm0 rm0Var) {
+        rm0Var.r(bm.M(4.0f));
+        rm0Var.s(bm.M(11.0f));
+        this.f = rm0Var;
+    }
+
+    public void setImage(String str) {
+        if (str == null) {
+            setImage((Bitmap) null);
+        } else {
+            Utilities.e.b(new uj3(this, str, (byte) 21));
+        }
+    }
+
+    public void setImage(Bitmap bitmap) {
+        this.c.f0(bitmap);
+        invalidate();
     }
 }

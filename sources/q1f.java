@@ -1,23 +1,19 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class q1f {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        l5e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(aze.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+public final class q1f implements cz7 {
+    public static final q1f a = new q1f();
+
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)));
     }
 
-    public static AbstractList b(List list, nv4 nv4Var) {
-        return list instanceof RandomAccess ? new yd6(list, nv4Var) : new zd6(list, nv4Var);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

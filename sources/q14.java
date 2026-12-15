@@ -1,40 +1,21 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.method.TransformationMethod;
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class q14 implements TransformationMethod {
-    public final TransformationMethod a;
-
-    public q14(TransformationMethod transformationMethod) {
-        this.a = transformationMethod;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class q14 extends tt8 {
+    @Override // android.view.View
+    public final void invalidate() {
+        if (yo5.b(this)) {
+            return;
+        }
+        super.invalidate();
     }
 
-    @Override // android.text.method.TransformationMethod
-    public final CharSequence getTransformation(CharSequence charSequence, View view) {
-        if (view.isInEditMode()) {
-            return charSequence;
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (yo5.b(this)) {
+            return;
         }
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            charSequence = transformationMethod.getTransformation(charSequence, view);
-        }
-        if (charSequence == null || rz3.a().b() != 1) {
-            return charSequence;
-        }
-        rz3 a = rz3.a();
-        a.getClass();
-        return a.e(0, charSequence.length(), charSequence);
-    }
-
-    @Override // android.text.method.TransformationMethod
-    public final void onFocusChanged(View view, CharSequence charSequence, boolean z, int i, Rect rect) {
-        TransformationMethod transformationMethod = this.a;
-        if (transformationMethod != null) {
-            transformationMethod.onFocusChanged(view, charSequence, z, i, rect);
-        }
+        super.invalidate(i, i2, i3, i4);
     }
 }

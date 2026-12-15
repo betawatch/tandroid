@@ -1,35 +1,37 @@
 // default package
 
-import android.net.Uri;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qj9 extends rj9 {
-    public final la9 f;
-    public final q79 h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qj9 extends w31 {
+    public final rj9 c;
 
-    public qj9(sr4 sr4Var, bu5 bu5Var, d7a d7aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(sr4Var, bu5Var, d7aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((gi0) bu5Var.get(0)).a);
-        long j = d7aVar.e;
-        la9 la9Var = j <= 0 ? null : new la9(d7aVar.d, j, null);
-        this.f = la9Var;
-        this.h = la9Var == null ? new q79(new la9(0L, -1L, null), (byte) 14) : null;
+    public qj9(Activity activity, String str) {
+        super(activity, null);
+        this.b.setText(str);
+        this.b.setTranslationY(-1.0f);
+        ImageView imageView = this.a;
+        rj9 rj9Var = new rj9();
+        this.c = rj9Var;
+        imageView.setImageDrawable(rj9Var);
     }
 
-    @Override // rj9
-    public final String a() {
-        return null;
+    @Override // i31
+    public final void onEnterTransitionEnd() {
+        super.onEnterTransitionEnd();
+        rj9 rj9Var = this.c;
+        rj9Var.getClass();
+        rj9Var.g = System.currentTimeMillis();
+        rj9Var.invalidateSelf();
     }
 
-    @Override // rj9
-    public final q83 b() {
-        return this.h;
-    }
-
-    @Override // rj9
-    public final la9 c() {
-        return this.f;
+    @Override // i31
+    public final void onExitTransitionEnd() {
+        super.onExitTransitionEnd();
+        rj9 rj9Var = this.c;
+        rj9Var.g = -1L;
+        rj9Var.invalidateSelf();
     }
 }

@@ -1,24 +1,16 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.widget.ScrollView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class va5 extends ScrollView {
-    public final /* synthetic */ short a;
+public final class va5 extends k4e {
+    public final /* synthetic */ o61 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public va5(Context context, int i) {
-        super(context);
-        this.a = i;
+    public va5(o61 o61Var) {
+        this.a = o61Var;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i2), am.M(this.a)), TLObject.FLAG_31));
+    @Override // k4e, qy0
+    public final boolean b() {
+        return !this.a.R;
     }
 }

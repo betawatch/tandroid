@@ -1,225 +1,172 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.content.Intent;
 import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.os.SystemClock;
-import android.text.TextUtils;
+import android.location.Location;
+import android.net.Uri;
+import android.util.Property;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.widget.ImageView;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ti6 extends FrameLayout {
-    public static ao4 y;
-    public final io a;
-    public final io b;
-    public final lf0 c;
-    public final ShapeDrawable d;
-    public boolean e;
-    public final ewb f;
-    public boolean h;
-    public CharSequence n;
-    public String r;
-    public String s;
-    public float w;
-    public ValueAnimator x;
+public final /* synthetic */ class ti6 implements gq5, wp5, vd, iq5, xh0 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lj6 b;
 
-    public ti6(Context context, ewb ewbVar) {
-        super(context);
-        this.w = 0.0f;
-        this.f = ewbVar;
-        lf0 lf0Var = new lf0(context);
-        this.c = lf0Var;
-        ShapeDrawable K = jwb.K(am.M(42.0f), -1);
-        this.d = K;
-        lf0Var.setBackground(K);
-        lf0Var.u(am.M(30.0f), am.M(30.0f));
-        boolean z = jh6.a0;
-        addView(lf0Var, b1f.d(42, 42.0f, (z ? 5 : 3) | 48, z ? 0.0f : 15.0f, 11.0f, z ? 15.0f : 0.0f, 0.0f));
-        io ioVar = new io(context, true, true, true);
-        this.a = ioVar;
-        r63 r63Var = r63.h;
-        ioVar.b(0.4f, 350L, r63Var);
-        ioVar.setScaleProperty(0.6f);
-        ioVar.setTextSize(am.M(16.0f));
-        ioVar.setEllipsizeByGradient(true);
-        hxb.U(ioVar, jwb.G6, ewbVar);
-        ioVar.setTypeface(am.o());
-        ioVar.setGravity(jh6.a0 ? 5 : 3);
-        ioVar.getDrawable().N = am.q.x;
-        ru7.i(ioVar);
-        boolean z2 = jh6.a0;
-        addView(ioVar, b1f.d(-1, 22.0f, (z2 ? 5 : 3) | 48, z2 ? 16 : 73, 10.0f, z2 ? 73 : 16, 0.0f));
-        io ioVar2 = new io(context, true, true, true);
-        this.b = ioVar2;
-        ioVar2.setScaleProperty(0.6f);
-        ioVar2.b(0.4f, 350L, r63Var);
-        ioVar2.setTextSize(am.M(14.0f));
-        ioVar2.setEllipsizeByGradient(true);
-        hxb.U(ioVar2, jwb.A6, ewbVar);
-        ioVar2.setGravity(jh6.a0 ? 5 : 3);
-        boolean z3 = jh6.a0;
-        addView(ioVar2, b1f.d(-1, 20.0f, (z3 ? 5 : 3) | 48, z3 ? 16 : 73, 35.0f, z3 ? 73 : 16, 0.0f));
-        lf0Var.setAlpha(this.w);
-        ioVar.setAlpha(this.w);
-        ioVar2.setAlpha(this.w);
+    public /* synthetic */ ti6(lj6 lj6Var, byte b) {
+        this.a = b;
+        this.b = lj6Var;
     }
 
-    public final void a(TLRPC.TL_messageMediaVenue tL_messageMediaVenue, int i, boolean z, boolean z2) {
-        String str;
-        CharSequence charSequence;
-        this.e = z;
-        io ioVar = this.a;
-        if (tL_messageMediaVenue != null) {
-            if (TextUtils.equals(this.r, tL_messageMediaVenue.emoji) && TextUtils.equals(this.s, tL_messageMediaVenue.title)) {
-                charSequence = this.n;
-            } else {
-                charSequence = tL_messageMediaVenue.title;
-                if (!TextUtils.isEmpty(tL_messageMediaVenue.emoji)) {
-                    charSequence = ay3.m(tL_messageMediaVenue.emoji + " " + ((Object) charSequence), ioVar.getPaint().getFontMetricsInt(), false, null, 0);
-                }
-                this.r = tL_messageMediaVenue.emoji;
-                this.s = tL_messageMediaVenue.title;
-                this.n = charSequence;
-            }
-            ioVar.c(charSequence, this.h && !jh6.a0 && z2, true);
-        }
-        io ioVar2 = this.b;
-        if (tL_messageMediaVenue != null) {
-            ioVar2.c(tL_messageMediaVenue.address, this.h && !jh6.a0 && z2, true);
-        }
-        int i2 = i % 7;
-        int i3 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? i2 != 4 ? i2 != 5 ? -1285237 : -12338729 : -7900675 : -13187226 : -12214795 : -868277 : -1351584;
-        lf0 lf0Var = this.c;
-        if (tL_messageMediaVenue != null && (str = tL_messageMediaVenue.icon) != null) {
-            if ("pin".equals(str) || "city".equals(tL_messageMediaVenue.icon) || "country".equals(tL_messageMediaVenue.icon) || tL_messageMediaVenue.icon.startsWith("emoji")) {
-                Drawable mutate = getResources().getDrawable("city".equals(tL_messageMediaVenue.icon) ? R.drawable.location_city : "country".equals(tL_messageMediaVenue.icon) ? R.drawable.location_country : R.drawable.pin).mutate();
-                hxb.x(this, mutate, jwb.cj, this.f, PorterDuff.Mode.MULTIPLY);
-                zo2 zo2Var = new zo2(jwb.K(am.M(42.0f), 0), mutate);
-                int M = am.M(42.0f);
-                int M2 = am.M(42.0f);
-                zo2Var.h = M;
-                zo2Var.n = M2;
-                int M3 = am.M(24.0f);
-                int M4 = am.M(24.0f);
-                zo2Var.e = M3;
-                zo2Var.f = M4;
-                lf0Var.setImageDrawable(zo2Var);
-            } else {
-                lf0Var.p(tL_messageMediaVenue.icon, null, null);
-            }
-        }
-        this.d.getPaint().setColor(i3);
-        setWillNotDraw(false);
-        setClickable(tL_messageMediaVenue == null);
-        ValueAnimator valueAnimator = this.x;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        boolean z3 = tL_messageMediaVenue == null;
-        final float f = this.w;
-        final float f2 = z3 ? 0.0f : 1.0f;
-        final long abs = (long) (Math.abs(f - f2) * 150.0f);
-        this.x = ValueAnimator.ofFloat(f, f2);
-        final long elapsedRealtime = SystemClock.elapsedRealtime();
-        this.x.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: si6
-            @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-            public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
-                float elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-                long j = abs;
-                float U1 = am.U1(f, f2, j > 0 ? Math.min(Math.max(elapsedRealtime2 / j, 0.0f), 1.0f) : 1.0f);
-                ti6 ti6Var = ti6.this;
-                ti6Var.w = U1;
-                ti6Var.c.setAlpha(U1);
-                ti6Var.a.setAlpha(ti6Var.w);
-                ti6Var.b.setAlpha(ti6Var.w);
-                ti6Var.invalidate();
-            }
-        });
-        this.x.setDuration(z3 ? Long.MAX_VALUE : abs);
-        this.x.start();
-        lf0Var.setAlpha(f);
-        ioVar.setAlpha(f);
-        ioVar2.setAlpha(f);
-        try {
-            try {
-                if (tL_messageMediaVenue == null) {
-                    setContentDescription(null);
+    @Override // gq5
+    public final boolean a(MotionEvent motionEvent, t65 t65Var) {
+        MotionEvent motionEvent2;
+        Location location;
+        byte b = this.a;
+        lj6 lj6Var = this.b;
+        switch (b) {
+            case 0:
+                lj6Var.E0();
+                if (lj6Var.K != 0.0f) {
+                    motionEvent = MotionEvent.obtain(motionEvent);
+                    motionEvent.offsetLocation(0.0f, (-lj6Var.K) / 2.0f);
+                    motionEvent2 = motionEvent;
                 } else {
-                    StringBuilder sb = new StringBuilder();
-                    if (tL_messageMediaVenue != null && !TextUtils.isEmpty(tL_messageMediaVenue.title)) {
-                        sb.append(tL_messageMediaVenue.title);
-                    }
-                    String str2 = tL_messageMediaVenue != null ? tL_messageMediaVenue.address : null;
-                    if (!TextUtils.isEmpty(str2)) {
-                        if (sb.length() > 0) {
-                            sb.append(", ");
-                        }
-                        sb.append((CharSequence) str2);
-                    }
-                    setContentDescription(sb.length() > 0 ? sb.toString() : null);
+                    motionEvent2 = null;
                 }
-            } catch (Exception unused) {
+                boolean booleanValue = t65Var.a(motionEvent).booleanValue();
+                if (motionEvent2 != null) {
+                    motionEvent2.recycle();
+                }
+                return booleanValue;
+            default:
+                if (lj6Var.J0 == null && lj6Var.H0 == null) {
+                    if (motionEvent.getAction() == 0) {
+                        AnimatorSet animatorSet = lj6Var.s0;
+                        if (animatorSet != null) {
+                            animatorSet.cancel();
+                        }
+                        AnimatorSet animatorSet2 = new AnimatorSet();
+                        lj6Var.s0 = animatorSet2;
+                        animatorSet2.setDuration(200L);
+                        lj6Var.s0.playTogether(ObjectAnimator.ofFloat(lj6Var.U, (Property<View, Float>) View.TRANSLATION_Y, lj6Var.B0 - bm.M(10.0f)));
+                        lj6Var.s0.start();
+                    } else if (motionEvent.getAction() == 1) {
+                        AnimatorSet animatorSet3 = lj6Var.s0;
+                        if (animatorSet3 != null) {
+                            animatorSet3.cancel();
+                        }
+                        lj6Var.K = 0.0f;
+                        AnimatorSet animatorSet4 = new AnimatorSet();
+                        lj6Var.s0 = animatorSet4;
+                        animatorSet4.setDuration(200L);
+                        lj6Var.s0.playTogether(ObjectAnimator.ofFloat(lj6Var.U, (Property<View, Float>) View.TRANSLATION_Y, lj6Var.B0));
+                        lj6Var.s0.start();
+                        lj6Var.Q.H();
+                    }
+                    if (motionEvent.getAction() == 2) {
+                        if (!lj6Var.K0) {
+                            ImageView imageView = lj6Var.a;
+                            int i = vxb.dj;
+                            xyb.s(imageView, i, lj6Var.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+                            lj6Var.a.setTag(Integer.valueOf(i));
+                            lj6Var.K0 = true;
+                        }
+                        q65 q65Var = lj6Var.F;
+                        if (q65Var != null && (location = lj6Var.A0) != null) {
+                            location.setLatitude(((hq5) q65Var.d().b).a);
+                            lj6Var.A0.setLongitude(((hq5) lj6Var.F.d().b).b);
+                        }
+                        lj6Var.Q.L(lj6Var.A0);
+                    }
+                }
+                return t65Var.a(motionEvent).booleanValue();
+        }
+    }
+
+    @Override // xh0
+    public final void b() {
+        lj6 lj6Var = this.b;
+        lj6Var.w0 = false;
+        lj6Var.P0();
+    }
+
+    @Override // iq5
+    public final void c(int i) {
+        View childAt;
+        lj6 lj6Var = this.b;
+        byte b = lj6Var.N0;
+        if (i == 1) {
+            lj6Var.q0 = -1L;
+            if (lj6Var.r0) {
+                lj6Var.r0 = false;
+                lj6Var.S0();
             }
-        } catch (Exception unused2) {
-            setContentDescription(null);
-        }
-        invalidate();
-    }
-
-    public lf0 getImageView() {
-        return this.c;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        ao4 ao4Var = y;
-        ewb ewbVar = this.f;
-        if (ao4Var == null) {
-            ao4 ao4Var2 = new ao4(getContext(), ewbVar);
-            y = ao4Var2;
-            ao4Var2.setIsSingleCell(true);
-        }
-        int indexOfChild = getParent() instanceof ViewGroup ? ((ViewGroup) getParent()).indexOfChild(this) : 0;
-        ao4 ao4Var3 = y;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        int M = am.M(56.0f);
-        ao4Var3.P = measuredWidth;
-        ao4Var3.Q = measuredHeight;
-        ao4Var3.R = M * (-indexOfChild);
-        y.setViewType(4);
-        y.updateColors();
-        y.f();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - this.w) * 255.0f), 31);
-        canvas.translate(am.M(2.0f), zr8.E(56.0f, getMeasuredHeight(), 2));
-        y.draw(canvas);
-        canvas.restore();
-        super.onDraw(canvas);
-        if (this.e) {
-            Paint e = ewbVar == null ? null : ewbVar.e("paintDivider");
-            if (e == null) {
-                e = jwb.j0;
+            if (lj6Var.N) {
+                return;
             }
-            canvas.drawLine(jh6.a0 ? 0.0f : am.M(72.0f), getHeight() - 1, jh6.a0 ? getWidth() - am.M(72.0f) : getWidth(), getHeight() - 1, e);
+            if ((b == 0 || b == 1) && lj6Var.R.getChildCount() > 0 && (childAt = lj6Var.R.getChildAt(0)) != null) {
+                cv cvVar = lj6Var.R;
+                View H = cvVar.H(childAt);
+                bh9 V = H == null ? null : cvVar.V(H);
+                if (V == null || V.b() != 0) {
+                    return;
+                }
+                int M = b == 0 ? 0 : bm.M(66.0f);
+                int top = childAt.getTop();
+                if (top < (-M)) {
+                    f15 d = lj6Var.F.d();
+                    lj6Var.I = ((oef) a.j()).newCameraUpdateLatLngZoom((hq5) d.b, d.a);
+                    lj6Var.R.B0(0, top + M, null);
+                }
+            }
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(64.0f) + (this.e ? 1 : 0), TLObject.FLAG_30));
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        lj6 lj6Var = this.b;
+        switch (b) {
+            case 4:
+                if (lj6Var.getParentActivity() != null) {
+                    try {
+                        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        lj6Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception e) {
+                        zf4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            default:
+                if (lj6Var.getParentActivity() != null) {
+                    try {
+                        lj6Var.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
+                    }
+                }
+                break;
+        }
     }
 
-    public void setAllowTextAnimation(boolean z) {
-        this.h = z;
+    @Override // wp5
+    public final void onLocationChanged(Location location) {
+        if (location == null) {
+            return;
+        }
+        lj6 lj6Var = this.b;
+        lj6Var.F0(location);
+        lj6Var.getLocationController().n(location, lj6Var.l0);
+        lj6Var.l0 = false;
     }
 }

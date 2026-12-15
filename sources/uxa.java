@@ -1,76 +1,42 @@
 // default package
 
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class uxa extends GestureDetector.SimpleOnGestureListener {
-    public final /* synthetic */ View a;
-    public final /* synthetic */ ArrayList b;
-    public final /* synthetic */ vxa c;
-    public final /* synthetic */ xl0 d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class uxa extends o3 {
+    public static final /* synthetic */ vl4 f;
+    public static final /* synthetic */ vl4 h;
+    public float e;
 
-    public uxa(xl0 xl0Var, View view, ArrayList arrayList, vxa vxaVar) {
-        this.d = xl0Var;
-        this.a = view;
-        this.b = arrayList;
-        this.c = vxaVar;
+    static {
+        pb4 pb4Var = new pb4(uxa.class, "SoundMediaHeaderBox.java");
+        f = pb4Var.e(pb4Var.d("getBalance", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "float"));
+        h = pb4Var.e(pb4Var.d("toString", "com.coremedia.iso.boxes.SoundMediaHeaderBox", "", "", "java.lang.String"));
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        int x = (int) motionEvent.getX();
-        int y = (int) motionEvent.getY();
-        View view = this.a;
-        int scrollY = view.getScrollY() + y;
-        int paddingLeft = x - view.getPaddingLeft();
-        int paddingTop = scrollY - view.getPaddingTop();
-        xl0 xl0Var = this.d;
-        int i = paddingLeft - xl0Var.b;
-        int i2 = paddingTop - xl0Var.c;
-        ArrayList arrayList = this.b;
-        int size = arrayList.size();
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            if (((qxa) obj).getBounds().contains(i, i2)) {
-                xl0Var.a = true;
-                return true;
-            }
-        }
-        return false;
+    @Override // h2, z1
+    public final void _parseDetails(ByteBuffer byteBuffer) {
+        f(byteBuffer);
+        this.e = w0f.e(byteBuffer);
+        w0f.f(byteBuffer);
     }
 
-    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        xl0 xl0Var = this.d;
-        if (xl0Var.a) {
-            View view = this.a;
-            view.playSoundEffect(0);
-            xl0Var.a = false;
-            int x = (int) motionEvent.getX();
-            int scrollY = view.getScrollY() + ((int) motionEvent.getY());
-            int paddingLeft = x - view.getPaddingLeft();
-            int paddingTop = scrollY - view.getPaddingTop();
-            int i = paddingLeft - xl0Var.b;
-            int i2 = paddingTop - xl0Var.c;
-            ArrayList arrayList = this.b;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (i3 < size) {
-                Object obj = arrayList.get(i3);
-                i3++;
-                qxa qxaVar = (qxa) obj;
-                if (qxaVar.getBounds().contains(i, i2)) {
-                    this.c.k(qxaVar, i, i2);
-                    return true;
-                }
-            }
-        }
-        return false;
+    @Override // h2, z1
+    public final void getContent(ByteBuffer byteBuffer) {
+        i(byteBuffer);
+        x0f.c(byteBuffer, this.e);
+        x0f.d(0, byteBuffer);
+    }
+
+    public final String toString() {
+        wha b = pb4.b(h, this, this);
+        yk9.a().getClass();
+        yk9.b(b);
+        StringBuilder sb = new StringBuilder("SoundMediaHeaderBox[balance=");
+        ds1.s(pb4.b(f, this, this));
+        sb.append(this.e);
+        sb.append("]");
+        return sb.toString();
     }
 }

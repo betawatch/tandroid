@@ -1,92 +1,58 @@
 // default package
 
-import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class dw8 {
-    public final Context a;
-    public final cpb b;
-    public final int c;
-    public final cpb d;
-    public final cpb e;
-    public boolean f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dw8 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fw8 b;
 
-    public dw8(Context context, dlc dlcVar) {
-        context.getClass();
-        dlcVar.getClass();
-        this.a = context;
-        final byte b = 0;
-        this.b = new cpb(new bv4(this) { // from class: cw8
-            public final /* synthetic */ dw8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // bv4
-            public final Object invoke() {
-                byte b2 = b;
-                dw8 dw8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return ((ew8) dw8Var.e.getValue()).a;
-                    default:
-                        return t4.g(dw8Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new cpb(new fs2(dlcVar, (byte) 2));
-        final byte b2 = 1;
-        this.e = new cpb(new bv4(this) { // from class: cw8
-            public final /* synthetic */ dw8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // bv4
-            public final Object invoke() {
-                byte b22 = b2;
-                dw8 dw8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return ((ew8) dw8Var.e.getValue()).a;
-                    default:
-                        return t4.g(dw8Var.a);
-                }
-            }
-        });
+    public /* synthetic */ dw8(fw8 fw8Var, byte b) {
+        this.a = b;
+        this.b = fw8Var;
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
-    }
-
-    public final Map b(Map map) {
-        cpb cpbVar = this.d;
-        if (map == null) {
-            Map singletonMap = Collections.singletonMap(a(), new bw8(Process.myPid(), (String) cpbVar.getValue()));
-            singletonMap.getClass();
-            return singletonMap;
+    @Override // qmc
+    public final void a(Object obj) {
+        TL_account.TL_birthday tL_birthday;
+        int i;
+        int i2;
+        byte b = this.a;
+        fw8 fw8Var = this.b;
+        switch (b) {
+            case 0:
+                PrivacyControlActivity privacyControlActivity = fw8Var.d;
+                privacyControlActivity.N = ((Integer) obj).intValue();
+                bm.X3(privacyControlActivity.l0, privacyControlActivity.c);
+                privacyControlActivity.P0();
+                break;
+            default:
+                TL_account.TL_birthday tL_birthday2 = (TL_account.TL_birthday) obj;
+                TL_account.updateBirthday updatebirthday = new TL_account.updateBirthday();
+                updatebirthday.flags |= 1;
+                updatebirthday.birthday = tL_birthday2;
+                PrivacyControlActivity privacyControlActivity2 = fw8Var.d;
+                TLRPC.UserFull Y1 = privacyControlActivity2.getMessagesController().Y1(privacyControlActivity2.getUserConfig().e());
+                if (Y1 != null) {
+                    tL_birthday = Y1.birthday;
+                    Y1.flags2 |= 32;
+                    Y1.birthday = tL_birthday2;
+                    privacyControlActivity2.getMessagesStorage().o2(Y1, false);
+                } else {
+                    tL_birthday = null;
+                }
+                privacyControlActivity2.getMessagesController().j2();
+                privacyControlActivity2.getConnectionsManager().sendRequest(updatebirthday, new ew8(fw8Var, Y1, tL_birthday, (byte) 0), 1024);
+                i = ((e) privacyControlActivity2).currentAccount;
+                ij7.s1(i).w4(0L, "BIRTHDAY_SETUP");
+                i2 = ((e) privacyControlActivity2).currentAccount;
+                ov7.f(i2).k(ov7.l5, new Object[0]);
+                privacyControlActivity2.R0(true);
+                break;
         }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-        linkedHashMap.put(a(), new bw8(Process.myPid(), (String) cpbVar.getValue()));
-        int size = linkedHashMap.size();
-        if (size == 0) {
-            return i54.a;
-        }
-        if (size != 1) {
-            return new LinkedHashMap(linkedHashMap);
-        }
-        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
-        singletonMap2.getClass();
-        return singletonMap2;
     }
 }

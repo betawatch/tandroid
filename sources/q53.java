@@ -1,145 +1,102 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import android.widget.FrameLayout;
-import org.telegram.ui.PhotoViewer;
+import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.ServiceInfo;
+import android.os.Build;
+import android.os.Bundle;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class q53 implements z53 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class q53 {
+    public final Context a;
 
-    public /* synthetic */ q53(FrameLayout frameLayout, byte b) {
-        this.a = b;
-        this.b = frameLayout;
+    public q53(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.a = context;
+                break;
+            default:
+                context.getClass();
+                this.a = context;
+                break;
+        }
     }
 
-    @Override // z53
-    public final boolean a() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                s53 s53Var = (s53) frameLayout;
-                s53Var.d.invalidate();
-                return s53Var.f.j();
-            case 1:
-                x53 x53Var = (x53) frameLayout;
-                x53Var.e.invalidate();
-                return x53Var.h.j();
-            default:
-                vf8 vf8Var = ((wf8) frameLayout).a;
-                if (vf8Var == null) {
-                    return false;
+    public static e53 a(q53 q53Var, Object obj) {
+        if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
+            return q53Var.c();
+        }
+        if (obj instanceof oz4) {
+            Iterator it = ((oz4) obj).a.iterator();
+            while (it.hasNext()) {
+                if (((d53) it.next()) instanceof qz4) {
+                    return q53Var.c();
                 }
-                PhotoViewer photoViewer = ((gi8) vf8Var).a;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return photoViewer.K();
+            }
         }
+        Context context = q53Var.a;
+        context.getClass();
+        if (context.getPackageManager().hasSystemFeature("android.software.leanback") || context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
+            return q53Var.c();
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 34) {
+            t53 t53Var = new t53(context);
+            t53 t53Var2 = t53Var.isAvailableOnDevice() ? t53Var : null;
+            return t53Var2 == null ? q53Var.c() : t53Var2;
+        }
+        if (i <= 33) {
+            return q53Var.c();
+        }
+        return null;
     }
 
-    @Override // z53
-    public final void b() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((s53) frameLayout).f.o();
-                break;
-            case 1:
-                ((x53) frameLayout).h.o();
-                break;
-            default:
-                ((wf8) frameLayout).b.o();
-                break;
-        }
+    public final PackageInfo b(int i, String str) {
+        return this.a.getPackageManager().getPackageInfo(str, i);
     }
 
-    @Override // z53
-    public final void c() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((s53) frameLayout).f.a.g(1, true);
-                break;
-            case 1:
-                ((x53) frameLayout).h.a.g(1, true);
-                break;
-            default:
-                ((wf8) frameLayout).b.a.g(1, true);
-                break;
-        }
-    }
-
-    @Override // z53
-    public final boolean d() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                s53 s53Var = (s53) frameLayout;
-                p53 p53Var = s53Var.f;
-                boolean m = p53Var.m(-90.0f);
-                p53Var.i();
-                s53Var.d.invalidate();
-                return m;
-            case 1:
-                x53 x53Var = (x53) frameLayout;
-                p53 p53Var2 = x53Var.h;
-                boolean m2 = p53Var2.m(-90.0f);
-                p53Var2.i();
-                x53Var.e.invalidate();
-                return m2;
-            default:
-                vf8 vf8Var = ((wf8) frameLayout).a;
-                if (vf8Var == null) {
-                    return false;
+    public final e53 c() {
+        String string;
+        Context context = this.a;
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), ov7.P1);
+        ArrayList arrayList = new ArrayList();
+        ServiceInfo[] serviceInfoArr = packageInfo.services;
+        if (serviceInfoArr != null) {
+            for (ServiceInfo serviceInfo : serviceInfoArr) {
+                Bundle bundle = serviceInfo.metaData;
+                if (bundle != null && (string = bundle.getString("androidx.credentials.CREDENTIAL_PROVIDER_KEY")) != null) {
+                    arrayList.add(string);
                 }
-                PhotoViewer photoViewer = ((gi8) vf8Var).a;
-                Drawable[] drawableArr = PhotoViewer.f9;
-                return photoViewer.L(-90.0f, false, null);
+            }
         }
-    }
-
-    @Override // z53
-    public final void e() {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((s53) frameLayout).f.k();
-                break;
-            case 1:
-                ((x53) frameLayout).h.k();
-                break;
-            default:
-                ((wf8) frameLayout).b.k();
-                break;
+        List k = eo2.k(arrayList);
+        if (k.isEmpty()) {
+            return null;
         }
-    }
-
-    @Override // z53
-    public final void f(float f) {
-        byte b = this.a;
-        FrameLayout frameLayout = this.b;
-        switch (b) {
-            case 0:
-                ((s53) frameLayout).f.setRotation(f);
-                break;
-            case 1:
-                ((x53) frameLayout).h.setRotation(f);
-                break;
-            default:
-                wf8 wf8Var = (wf8) frameLayout;
-                wf8Var.b.setRotation(f);
-                vf8 vf8Var = wf8Var.a;
-                if (vf8Var != null) {
-                    ((gi8) vf8Var).b(false);
-                    break;
+        Iterator it = k.iterator();
+        e53 e53Var = null;
+        while (it.hasNext()) {
+            try {
+                Object newInstance = Class.forName((String) it.next()).getConstructor(Context.class).newInstance(context);
+                newInstance.getClass();
+                e53 e53Var2 = (e53) newInstance;
+                if (!e53Var2.isAvailableOnDevice()) {
+                    continue;
+                } else {
+                    if (e53Var != null) {
+                        Log.i("CredProviderFactory", "Only one active OEM CredentialProvider allowed");
+                        return null;
+                    }
+                    e53Var = e53Var2;
                 }
-                break;
+            } catch (Throwable unused) {
+            }
         }
+        return e53Var;
     }
 }

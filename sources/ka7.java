@@ -1,103 +1,194 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Point;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.scilab.forge.jlatexmath.TeXFormulaSettingsParser;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ka7 extends FrameLayout implements bwb {
-    public final ewb a;
-    public final ho b;
-    public final ho c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class ka7 {
+    public static final char[] a;
 
-    public ka7(Context context, ewb ewbVar) {
-        super(context);
-        this.a = ewbVar;
-        ho hoVar = new ho(true, true, true);
-        this.b = hoVar;
-        r63 r63Var = r63.h;
-        hoVar.n(0.3f, 430L, r63Var);
-        hoVar.x(am.o());
-        hoVar.u(jwb.w0(jwb.A8, ewbVar));
-        hoVar.w(am.M(18.0f));
-        hoVar.q(!jh6.a0);
-        hoVar.setCallback(this);
-        Point point = am.q;
-        hoVar.N = point.x;
-        ho hoVar2 = new ho(true, true, true);
-        this.c = hoVar2;
-        hoVar2.n(0.3f, 430L, r63Var);
-        hoVar2.u(jwb.w0(jwb.B8, ewbVar));
-        hoVar2.w(am.M(14.0f));
-        hoVar2.q(!jh6.a0);
-        hoVar2.setCallback(this);
-        hoVar2.N = point.x;
+    static {
+        char[] cArr = new char[80];
+        a = cArr;
+        Arrays.fill(cArr, ' ');
     }
 
-    public final void a(CharSequence charSequence, boolean z) {
-        this.c.t(charSequence, z && !jh6.a0, true);
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.A8));
-        hashSet.add(Integer.valueOf(jwb.B8));
-    }
-
-    public final void b(CharSequence charSequence, boolean z) {
-        this.b.t(charSequence, z && !jh6.a0, true);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        int M = am.M(29.0f);
-        int M2 = am.M(18.83f);
-        ho hoVar = this.c;
-        float X1 = am.X1(hoVar.i(), M, M2);
-        int paddingLeft = getPaddingLeft();
-        int i = (int) X1;
-        int M3 = i - am.M(32.0f);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        int M4 = am.M(32.0f) + i;
-        ho hoVar2 = this.b;
-        hoVar2.setBounds(paddingLeft, M3, measuredWidth, M4);
-        hoVar2.draw(canvas);
-        hoVar.setBounds(getPaddingLeft(), r0 - am.M(32.0f), getMeasuredWidth() - getPaddingRight(), am.M(32.0f) + r0);
-        hoVar.draw(canvas);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(56.0f), TLObject.FLAG_30));
-        setPadding(am.M(18.0f), 0, am.M(18.0f), 0);
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            ho hoVar = this.b;
-            ewb ewbVar = this.a;
-            if (hoVar != null) {
-                hoVar.u(jwb.w0(jwb.A8, ewbVar));
+    public static void a(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
             }
-            ho hoVar2 = this.c;
-            if (hoVar2 != null) {
-                hoVar2.u(jwb.w0(jwb.B8, ewbVar));
-            }
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+            sb.append(a, 0, i2);
+            i -= i2;
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
+    public static void b(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            Iterator it = ((List) obj).iterator();
+            while (it.hasNext()) {
+                b(sb, i, str, it.next());
+            }
+            return;
+        }
+        if (obj instanceof Map) {
+            Iterator it2 = ((Map) obj).entrySet().iterator();
+            while (it2.hasNext()) {
+                b(sb, i, str, (Map.Entry) it2.next());
+            }
+            return;
+        }
+        sb.append('\n');
+        a(i, sb);
+        if (!str.isEmpty()) {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(Character.toLowerCase(str.charAt(0)));
+            for (int i2 = 1; i2 < str.length(); i2++) {
+                char charAt = str.charAt(i2);
+                if (Character.isUpperCase(charAt)) {
+                    sb2.append("_");
+                }
+                sb2.append(Character.toLowerCase(charAt));
+            }
+            str = sb2.toString();
+        }
+        sb.append(str);
+        if (obj instanceof String) {
+            sb.append(": \"");
+            z61 z61Var = z61.c;
+            sb.append(xaf.a(new z61(((String) obj).getBytes(wx5.a))));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof z61) {
+            sb.append(": \"");
+            sb.append(xaf.a((z61) obj));
+            sb.append('\"');
+            return;
+        }
+        if (obj instanceof xy4) {
+            sb.append(" {");
+            c((xy4) obj, sb, i + 2);
+            sb.append("\n");
+            a(i, sb);
+            sb.append("}");
+            return;
+        }
+        if (!(obj instanceof Map.Entry)) {
+            sb.append(": ");
+            sb.append(obj);
+            return;
+        }
+        sb.append(" {");
+        Map.Entry entry = (Map.Entry) obj;
+        int i3 = i + 2;
+        b(sb, i3, "key", entry.getKey());
+        b(sb, i3, "value", entry.getValue());
+        sb.append("\n");
+        a(i, sb);
+        sb.append("}");
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:84:0x017d, code lost:
+    
+        if (((java.lang.Integer) r7).intValue() == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:86:0x01de, code lost:
+    
+        r13 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:90:0x018f, code lost:
+    
+        if (java.lang.Float.floatToRawIntBits(((java.lang.Float) r7).floatValue()) == 0) goto L94;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:94:0x01a5, code lost:
+    
+        if (java.lang.Double.doubleToRawLongBits(((java.lang.Double) r7).doubleValue()) == 0) goto L94;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static void c(xy4 xy4Var, StringBuilder sb, int i) {
+        int i2;
+        boolean booleanValue;
+        boolean equals;
+        Method method;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = xy4Var.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring = ((String) entry.getKey()).substring(i2);
+            if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                b(sb, i, zu2.l(4, 0, substring), xy4.e(method2, xy4Var, new Object[0]));
+            } else if (substring.endsWith(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && !substring.equals(TeXFormulaSettingsParser.CHARTODEL_MAPPING_EL) && (method = (Method) entry.getValue()) != null && method.getReturnType().equals(Map.class) && !method.isAnnotationPresent(Deprecated.class) && Modifier.isPublic(method.getModifiers())) {
+                b(sb, i, zu2.l(3, 0, substring), xy4.e(method, xy4Var, new Object[0]));
+            } else if (hashSet.contains("set".concat(substring)) && (!substring.endsWith("Bytes") || !treeMap.containsKey("get".concat(substring.substring(0, substring.length() - 5))))) {
+                Method method4 = (Method) entry.getValue();
+                Method method5 = (Method) hashMap.get("has".concat(substring));
+                if (method4 != null) {
+                    Object e = xy4.e(method4, xy4Var, new Object[0]);
+                    if (method5 == null) {
+                        booleanValue = true;
+                        if (e instanceof Boolean) {
+                            equals = !((Boolean) e).booleanValue();
+                        } else if (!(e instanceof Integer)) {
+                            if (!(e instanceof Float)) {
+                                if (!(e instanceof Double)) {
+                                    equals = e instanceof String ? e.equals("") : e instanceof z61 ? e.equals(z61.c) : !(e instanceof p3) ? false : false;
+                                }
+                            }
+                        }
+                        if (equals) {
+                            booleanValue = false;
+                        }
+                    } else {
+                        booleanValue = ((Boolean) xy4.e(method5, xy4Var, new Object[0])).booleanValue();
+                    }
+                    if (booleanValue) {
+                        b(sb, i, substring, e);
+                    }
+                }
+            }
+            i2 = 3;
+        }
+        rjc rjcVar = xy4Var.unknownFields;
+        if (rjcVar != null) {
+            for (int i4 = 0; i4 < rjcVar.a; i4++) {
+                b(sb, i, String.valueOf(rjcVar.b[i4] >>> 3), rjcVar.c[i4]);
+            }
+        }
     }
 }

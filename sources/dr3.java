@@ -1,137 +1,80 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.os.Process;
-import android.os.SystemClock;
-import java.util.concurrent.CountDownLatch;
+import android.graphics.LinearGradient;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class dr3 extends Thread {
-    private static final int THREAD_PRIORITY_DEFAULT = -1000;
-    private static int indexPointer;
-    public final int index;
-    private long lastTaskTime;
-    private int threadPriority;
-    private volatile Handler handler = null;
-    private CountDownLatch syncLatch = new CountDownLatch(1);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class dr3 extends CharacterStyle implements UpdateAppearance {
+    public final /* synthetic */ byte a;
+    public final Object b;
 
-    public dr3(String str, boolean z) {
-        int i = indexPointer;
-        indexPointer = i + 1;
-        this.index = i;
-        this.threadPriority = THREAD_PRIORITY_DEFAULT;
-        setName(str);
-        if (z) {
-            start();
+    public /* synthetic */ dr3(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        float z;
+        float z2;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                er3 er3Var = (er3) obj;
+                LinearGradient linearGradient = er3Var.k;
+                if (linearGradient != null && er3Var.m > 0.0f) {
+                    textPaint.setShader(linearGradient);
+                    textPaint.setColor(-1);
+                    break;
+                }
+                break;
+            case 1:
+                lxc lxcVar = (lxc) obj;
+                float f = (nxc.T3 - lxcVar.c) / 360.0f;
+                if (f <= 0.0f) {
+                    z = lxcVar.d;
+                } else if (f >= 1.0f) {
+                    z = 1.0f;
+                } else {
+                    float f2 = lxcVar.d;
+                    z = go4.z(1.0f, (float) Math.pow(1.0f - f, 3.0d), 1.0f - f2, f2);
+                }
+                float max = Math.max(0.0f, Math.min(1.0f, (((nxc.T3 - lxcVar.c) / 1500.0f) - 0.2f) / 0.8f));
+                float z3 = c4c.z(max, 2.0f, 3.0f, max * max);
+                int alpha = textPaint.getAlpha();
+                textPaint.setColor(hp2.f(z3, nxc.U3, nxc.V3));
+                textPaint.setAlpha((int) (alpha * z));
+                float f3 = nxc.W3;
+                if (f3 > 0.0f && z3 < 1.0f) {
+                    textPaint.setShadowLayer(f3, 0.0f, 0.0f, vxb.p1((1.0f - z3) * 0.55f * z, nxc.U3));
+                    break;
+                }
+                break;
+            default:
+                yxc yxcVar = (yxc) obj;
+                float f4 = (zxc.e2 - yxcVar.c) / 360.0f;
+                if (f4 <= 0.0f) {
+                    z2 = yxcVar.d;
+                } else if (f4 >= 1.0f) {
+                    z2 = 1.0f;
+                } else {
+                    float f5 = yxcVar.d;
+                    z2 = go4.z(1.0f, (float) Math.pow(1.0f - f4, 3.0d), 1.0f - f5, f5);
+                }
+                float b2 = zxc.b((((zxc.e2 - yxcVar.c) / 1900.0f) - 0.2f) / 0.8f);
+                float z4 = c4c.z(b2, 2.0f, 3.0f, b2 * b2);
+                int alpha2 = textPaint.getAlpha();
+                textPaint.setColor(hp2.f(z4, zxc.a2, zxc.b2));
+                textPaint.setAlpha((int) (alpha2 * z2));
+                if (z4 < 1.0f) {
+                    textPaint.setShadowLayer(zxc.c2, 0.0f, 0.0f, vxb.p1((1.0f - z4) * 0.55f * z2, zxc.a2));
+                    break;
+                }
+                break;
         }
-    }
-
-    public void cancelRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacks(runnable);
-        } catch (Exception e) {
-            lf4.g(e, false);
-        }
-    }
-
-    public void cancelRunnables(Runnable[] runnableArr) {
-        try {
-            this.syncLatch.await();
-            for (Runnable runnable : runnableArr) {
-                this.handler.removeCallbacks(runnable);
-            }
-        } catch (Exception e) {
-            lf4.g(e, false);
-        }
-    }
-
-    public void cleanupQueue() {
-        try {
-            this.syncLatch.await();
-            this.handler.removeCallbacksAndMessages(null);
-        } catch (Exception e) {
-            lf4.g(e, false);
-        }
-    }
-
-    public Handler getHandler() {
-        return this.handler;
-    }
-
-    public long getLastTaskTime() {
-        return this.lastTaskTime;
-    }
-
-    public boolean isReady() {
-        return this.syncLatch.getCount() == 0;
-    }
-
-    public boolean postRunnable(Runnable runnable, long j) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            lf4.g(e, false);
-        }
-        Handler handler = this.handler;
-        return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
-    }
-
-    public boolean postToFrontRunnable(Runnable runnable) {
-        try {
-            this.syncLatch.await();
-        } catch (Exception e) {
-            lf4.g(e, false);
-        }
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    public void recycle() {
-        this.handler.getLooper().quit();
-    }
-
-    @Override // java.lang.Thread, java.lang.Runnable
-    public void run() {
-        Looper.prepare();
-        this.handler = new Handler(Looper.myLooper(), new zq3(this, (byte) 0));
-        this.syncLatch.countDown();
-        int i = this.threadPriority;
-        if (i != THREAD_PRIORITY_DEFAULT) {
-            Process.setThreadPriority(i);
-        }
-        Looper.loop();
-    }
-
-    public void sendMessage(Message message, int i) {
-        try {
-            this.syncLatch.await();
-            Handler handler = this.handler;
-            if (i <= 0) {
-                handler.sendMessage(message);
-            } else {
-                handler.sendMessageDelayed(message, i);
-            }
-        } catch (Exception unused) {
-        }
-    }
-
-    public void handleMessage(Message message) {
-    }
-
-    public boolean postRunnable(Runnable runnable) {
-        this.lastTaskTime = SystemClock.elapsedRealtime();
-        return postRunnable(runnable, 0L);
-    }
-
-    public dr3(String str, int i) {
-        int i2 = indexPointer;
-        indexPointer = i2 + 1;
-        this.index = i2;
-        this.threadPriority = i;
-        setName(str);
-        start();
     }
 }

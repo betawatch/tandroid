@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ct1 extends n17 {
-    public final /* synthetic */ hw1 l;
+public final class ct1 extends h27 {
+    public final /* synthetic */ gw1 l;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ct1(hw1 hw1Var, fs1 fs1Var, is1 is1Var) {
-        super(fs1Var, is1Var);
-        this.l = hw1Var;
+    public ct1(gw1 gw1Var, es1 es1Var, hs1 hs1Var) {
+        super(es1Var, hs1Var);
+        this.l = gw1Var;
     }
 
-    @Override // n17
+    @Override // h27
     public final void e(int i) {
-        if (this.l.tb) {
+        if (this.l.sb) {
             if (i == 0) {
                 i = 1;
             } else if (i == 1) {

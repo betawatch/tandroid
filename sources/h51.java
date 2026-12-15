@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class h51 {
     public static volatile h51[] g = new h51[4];
@@ -49,17 +49,17 @@ public final class h51 {
         c(null);
     }
 
-    public final void c(xkc xkcVar) {
+    public final void c(qmc qmcVar) {
         boolean z;
-        if (xkcVar != null) {
-            this.d.add(xkcVar);
+        if (qmcVar != null) {
+            this.d.add(qmcVar);
         }
         if (this.e) {
             return;
         }
         if (System.currentTimeMillis() - this.b > 60000 || !(z = this.f)) {
             this.e = true;
-            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new sf(this, (byte) 8));
+            ConnectionsManager.getInstance(this.a).sendRequest(new TL_account.getConnectedBots(), new tf(this, (byte) 8));
         } else if (z) {
             d();
         }
@@ -71,11 +71,11 @@ public final class h51 {
             ArrayList arrayList = this.d;
             if (i >= arrayList.size()) {
                 arrayList.clear();
-                ru7.f(this.a).k(ru7.d4, new Object[0]);
+                ov7.f(this.a).k(ov7.d4, new Object[0]);
                 return;
             } else {
                 if (arrayList.get(i) != null) {
-                    ((xkc) arrayList.get(i)).a(this.c);
+                    ((qmc) arrayList.get(i)).a(this.c);
                 }
                 i++;
             }

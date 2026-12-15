@@ -7,7 +7,7 @@ import androidx.car.app.model.DateTimeWithZone;
 import androidx.car.app.model.Distance;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class TravelEstimate {
     public static final long REMAINING_TIME_UNKNOWN = -1;
@@ -81,7 +81,7 @@ public final class TravelEstimate {
         return "[ remaining distance: " + this.mRemainingDistance + ", time (s): " + this.mRemainingTimeSeconds + ", ETA: " + this.mArrivalTimeAtDestination + "]";
     }
 
-    public TravelEstimate(sdc sdcVar) {
+    public TravelEstimate(lfc lfcVar) {
         throw null;
     }
 }

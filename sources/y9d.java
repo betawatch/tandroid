@@ -1,30 +1,15 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.Utilities;
-import org.telegram.utils.twidget.x;
+import android.webkit.WebView;
+import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
+import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class y9d implements qr4 {
-    public final /* synthetic */ Context a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface y9d {
+    String[] M0();
 
-    public y9d(Context context) {
-        this.a = context;
-    }
+    WebViewProviderBoundaryInterface createWebView(WebView webView);
 
-    @Override // qr4
-    public final void a() {
-        x xVar = x.w;
-        synchronized (xVar.a) {
-            xVar.l = false;
-        }
-        xVar.b.removeCallbacks(xVar.v);
-        xVar.b.postDelayed(xVar.v, 30000L);
-    }
-
-    @Override // qr4
-    public final void b() {
-        Utilities.e.b(new gh1(this.a, (byte) 29));
-    }
+    StaticsBoundaryInterface getStatics();
 }

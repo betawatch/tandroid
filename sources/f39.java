@@ -1,112 +1,38 @@
 // default package
 
-import android.text.SpannableStringBuilder;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import android.content.Context;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class f39 extends uqc {
-    public boolean a;
-    public final /* synthetic */ doa b;
+public final class f39 extends vy0 {
+    public long h1;
 
-    public f39(doa doaVar) {
-        this.b = doaVar;
-    }
-
-    @Override // uqc
-    public final void a(ArrayList arrayList) {
-        doa doaVar = this.b;
-        brc brcVar = doaVar.b;
-        ArrayList arrayList2 = new ArrayList();
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Integer num = (Integer) obj;
-            int intValue = num.intValue();
-            if (intValue != -1 && intValue != -2 && intValue != 0) {
-                arrayList2.add(num);
-            }
-        }
-        int f = f(brcVar.getCurrentPosition());
-        doaVar.c.e(arrayList2);
-        if (f >= 0) {
-            int i2 = i(f);
-            brcVar.g(0.0f, i2, i2);
-        }
-    }
-
-    @Override // uqc
-    public final boolean c(int i) {
-        if (i == 0) {
-            return false;
-        }
-        return (this.a && i == e() - 1) ? false : true;
-    }
-
-    @Override // uqc
-    public final View d(int i) {
-        if (i == -1) {
-            return null;
-        }
-        return new View(this.b.getContext());
-    }
-
-    @Override // uqc
-    public final int e() {
-        return this.b.c.h.size() + 1 + (this.a ? 1 : 0);
-    }
-
-    @Override // uqc
-    public final int f(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return ((geb) this.b.c.h.get(i - 1)).a;
-    }
-
-    @Override // uqc
-    public final CharSequence g(int i) {
-        if (i == 0) {
-            return jh6.M0(2131744362, null);
-        }
-        if (!this.a || i != e() - 1) {
-            return ((geb) this.b.c.h.get(i - 1)).b;
-        }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("+ ");
-        spannableStringBuilder.append((CharSequence) jh6.M0(2131744383, null));
-        wo2 wo2Var = new wo2(R.drawable.poll_add_plus, 0);
-        wo2Var.H = 0.8f;
-        spannableStringBuilder.setSpan(wo2Var, 0, 1, 33);
-        return spannableStringBuilder;
-    }
-
-    @Override // uqc
-    public final int h(int i) {
-        if (this.a && i == e() - 1) {
-            return -1;
-        }
-        return i;
-    }
-
-    public final int i(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        int c = this.b.c.c(i);
-        if (c == -1) {
-            return -1;
-        }
-        return c + 1;
-    }
-
-    @Override // uqc
-    public final void b(View view, int i, int i2) {
+    public f39(Context context, long j, TL_stars.SavedStarGift savedStarGift, rxb rxbVar, imc imcVar) {
+        super(1, rxbVar, context, false);
+        this.h1 = 0L;
+        G();
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(1);
+        TextView b = abf.b(context, 20.0f, vxb.A6, true, rxbVar);
+        b.setText(fi6.M0(2131749818, null));
+        linearLayout.addView(b, x2f.k(22.0f, 12.0f, 22.0f, 0.0f, -1, -2));
+        TextView b2 = abf.b(context, 14.0f, vxb.s6, false, rxbVar);
+        b2.setText(fi6.M0(2131749819, null));
+        linearLayout.addView(b2, x2f.k(22.0f, 4.33f, 22.0f, 10.0f, -1, -2));
+        o61 o61Var = new o61(rxbVar, context, true);
+        r6b D = a7b.v(this.a, false).D(j, true);
+        e39 e39Var = new e39(context, this.a, 0, false, new yg7(this, D, (byte) 9), new me8((Object) this, (Object) o61Var, (byte) 17), null, rxbVar);
+        e39Var.setSpanCount(3);
+        e39Var.setOverScrollMode(2);
+        e39Var.setScrollEnabled(false);
+        linearLayout.addView(e39Var, x2f.k(11.0f, 0.0f, 11.0f, 0.0f, -1, -2));
+        o61Var.i(fi6.M0(2131749820, null), false, true);
+        linearLayout.addView(o61Var, x2f.k(22.0f, 9.0f, 22.0f, 9.0f, -1, 48));
+        o61Var.setEnabled(false);
+        o61Var.setOnClickListener(new wg((Object) this, (Object) D, (Object) savedStarGift, (Object) imcVar, (byte) 16));
+        this.N = linearLayout;
     }
 }

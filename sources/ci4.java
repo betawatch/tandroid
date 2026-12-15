@@ -1,370 +1,38 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.SurfaceTexture;
-import android.text.SpannableStringBuilder;
-import android.util.Pair;
-import android.view.View;
-import android.widget.ImageView;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessaging;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Iterator;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessagesController;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_chatlists;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.WalletEngine2;
-import org.telegram.ui.Wallet.c;
+import android.content.DialogInterface;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ci4 implements Runnable {
+public final /* synthetic */ class ci4 implements DialogInterface.OnShowListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    public /* synthetic */ ci4(Object obj, Object obj2, byte b) {
+    public /* synthetic */ ci4(EditTextBoldCursor editTextBoldCursor, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        n05 n05Var;
-        TL_stars.StarsTransaction starsTransaction;
-        TL_stars.StarsAmount starsAmount;
+    @Override // android.content.DialogInterface.OnShowListener
+    public final void onShow(DialogInterface dialogInterface) {
         byte b = this.a;
-        byte b2 = 3;
-        byte b3 = 4;
-        SurfaceTexture surfaceTexture = null;
-        byte b4 = 1;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        EditTextBoldCursor editTextBoldCursor = this.b;
         switch (b) {
             case 0:
-                yi4 yi4Var = (yi4) obj2;
-                TLObject tLObject = (TLObject) obj;
-                ArrayList arrayList = yi4Var.M;
-                yi4Var.O = false;
-                if (tLObject instanceof TL_chatlists.TL_chatlists_exportedInvites) {
-                    TL_chatlists.TL_chatlists_exportedInvites tL_chatlists_exportedInvites = (TL_chatlists.TL_chatlists_exportedInvites) tLObject;
-                    yi4Var.getMessagesController().d4(tL_chatlists_exportedInvites.chats, false);
-                    yi4Var.getMessagesController().k4(tL_chatlists_exportedInvites.users, false);
-                    arrayList.clear();
-                    arrayList.addAll(tL_chatlists_exportedInvites.invites);
-                    yi4Var.D0();
-                }
-                yi4Var.N = 0;
+                bm.f3(new l(editTextBoldCursor, (byte) 1));
                 break;
             case 1:
-                yi4 yi4Var2 = (yi4) obj2;
-                ce ceVar = (ce) obj;
-                qh7 qh7Var = yi4Var2.r;
-                if (ceVar != null) {
-                    try {
-                        ceVar.dismiss();
-                    } catch (Exception e) {
-                        lf4.g(e, true);
-                    }
-                }
-                yi4Var2.getMessagesController().t4(qh7Var);
-                zk7 messagesStorage = yi4Var2.getMessagesStorage();
-                messagesStorage.a.b(new zd7(messagesStorage, qh7Var, (byte) 27));
-                yi4Var2.finishFragment();
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
+                editTextBoldCursor.setSelection(0, editTextBoldCursor.length());
                 break;
             case 2:
-                yi4 yi4Var3 = (yi4) obj2;
-                yi4Var3.getClass();
-                yi4Var3.t0(((TL_chatlists.TL_chatlists_exportedChatlistInvite) obj).invite);
-                break;
-            case 3:
-                cj4 cj4Var = (cj4) obj2;
-                jgb jgbVar = (jgb) obj;
-                cj4Var.a();
-                cj4Var.e(jgbVar);
-                gj4 gj4Var = cj4Var.K;
-                gj4Var.h1 = jgbVar;
-                gj4Var.j();
-                break;
-            case 4:
-                ((cj4) obj2).K.f1 = (ej4) obj;
-                break;
-            case 5:
-                FiltersSetupActivity filtersSetupActivity = (FiltersSetupActivity) obj2;
-                filtersSetupActivity.getClass();
-                if (((TLRPC.TL_messages_toggleDialogFilterTags) obj).enabled && !filtersSetupActivity.y) {
-                    filtersSetupActivity.y = true;
-                    filtersSetupActivity.g0(new nk4(filtersSetupActivity, b2));
-                    break;
-                }
-                break;
-            case 6:
-                FiltersSetupActivity filtersSetupActivity2 = ((tk4) obj2).e;
-                filtersSetupActivity2.getMessagesController().O0.remove((TLRPC.TL_dialogFilterSuggested) obj);
-                filtersSetupActivity2.getNotificationCenter().k(ru7.P2, new Object[0]);
-                break;
-            case 7:
-                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj;
-                try {
-                    taskCompletionSource.setResult(((FirebaseMessaging) obj2).a());
-                    break;
-                } catch (Exception e2) {
-                    taskCompletionSource.setException(e2);
-                    return;
-                }
-            case 8:
-                ((yn4) obj2).e(0.0f, 240L, (Runnable) obj);
-                break;
-            case 9:
-                ep4 ep4Var = (ep4) obj2;
-                em8 em8Var = (em8) obj;
-                am8 am8Var = ep4Var.b;
-                if (ep4Var.l == em8Var) {
-                    ImageView imageView = ep4Var.n;
-                    if (imageView != null && imageView.getVisibility() == 0) {
-                        em8Var.setFirstFrameCallback(new uo4(ep4Var, b3));
-                    }
-                    if (am8Var.b0()) {
-                        am8Var.i();
-                        break;
-                    } else if (!am8Var.f()) {
-                        am8Var.e(am8Var.k());
-                        break;
-                    }
-                }
-                break;
-            case 10:
-                ep4 ep4Var2 = (ep4) obj2;
-                xkc xkcVar = (xkc) obj;
-                ep4Var2.m();
-                em8 em8Var2 = ep4Var2.l;
-                ep4Var2.l = null;
-                if (em8Var2 != null) {
-                    am.E2(em8Var2);
-                    SurfaceTexture surfaceTexture2 = em8Var2.a;
-                    em8Var2.a = null;
-                    surfaceTexture = surfaceTexture2;
-                }
-                xkcVar.a(surfaceTexture);
-                break;
-            case 11:
-                ((xq4) obj2).q2 = -1;
-                ((Runnable) ((Pair) obj).first).run();
-                break;
-            case 12:
-                ((tx1) obj2).a((e) obj);
-                break;
-            case 13:
-                k7d k7dVar = (k7d) obj2;
-                yi9 yi9Var = (yi9) obj;
-                if (k7dVar != null && (n05Var = (n05) k7dVar.d) != null) {
-                    n05Var.b(false);
-                }
-                yi9Var.run();
-                break;
-            case 14:
-                ((z05) obj2).getOverlay().remove((View) obj);
-                break;
-            case 15:
-                ((o25) obj2).j().g0((TLRPC.TL_error) obj, false);
-                break;
-            case 16:
-                u25 u25Var = (u25) obj2;
-                u25Var.getClass();
-                if (!((TL_stars.SavedStarGift) obj).unsaved) {
-                    u25Var.G.setVisibility(8);
-                    break;
-                }
-                break;
-            case 17:
-                b75 b75Var = (b75) obj2;
-                TLObject tLObject2 = (TLObject) obj;
-                int i = b75Var.a;
-                if (c75.b[i] == b75Var) {
-                    if (tLObject2 instanceof TL_stars.StarsStatus) {
-                        TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject2;
-                        li7.s1(i).k4(starsStatus.users, false);
-                        li7.s1(i).d4(starsStatus.chats, false);
-                        ArrayList<TL_stars.StarsTransaction> arrayList2 = starsStatus.history;
-                        int size = arrayList2.size();
-                        int i2 = 0;
-                        while (true) {
-                            if (i2 < size) {
-                                TL_stars.StarsTransaction starsTransaction2 = arrayList2.get(i2);
-                                i2++;
-                                starsTransaction = starsTransaction2;
-                                String str = b75Var.g;
-                                if (str != null) {
-                                    if (str.equals(starsTransaction.id)) {
-                                    }
-                                } else if (starsTransaction != null && starsTransaction.id != null && (starsTransaction.peer instanceof TL_stars.TL_starsTransactionPeerFragment) && (starsAmount = starsTransaction.amount) != null && starsAmount.amount < 0 && starsTransaction.date >= b75Var.d - 120 && !c75.e(i).contains(starsTransaction.id)) {
-                                }
-                            } else {
-                                starsTransaction = null;
-                            }
-                        }
-                        if (starsTransaction != null) {
-                            if (b75Var.g == null) {
-                                String str2 = starsTransaction.id;
-                                b75Var.g = str2;
-                                HashSet e3 = c75.e(i);
-                                if (e3.add(str2)) {
-                                    if (e3.size() > 100) {
-                                        Iterator it = e3.iterator();
-                                        while (e3.size() > 100 && it.hasNext()) {
-                                            if (!((String) it.next()).equals(str2)) {
-                                                it.remove();
-                                            }
-                                        }
-                                    }
-                                    li7.s1(i).a4.edit().putStringSet("gram_earnings_wallet_withdraws", new HashSet(e3)).apply();
-                                }
-                            }
-                            o5b v = o5b.v(i, true);
-                            int[] iArr = {0, 2};
-                            for (int i3 = 0; i3 < 2; i3++) {
-                                ArrayList arrayList3 = v.q[iArr[i3]];
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 >= arrayList3.size()) {
-                                        arrayList3.add(0, starsTransaction);
-                                    } else if (starsTransaction.id.equals(((TL_stars.StarsTransaction) arrayList3.get(i4)).id)) {
-                                        arrayList3.set(i4, starsTransaction);
-                                    } else {
-                                        i4++;
-                                    }
-                                }
-                            }
-                            ru7.f(i).k(ru7.C3, new Object[0]);
-                            if (!starsTransaction.pending) {
-                                b75Var.h = true;
-                                o5b.v(i, true).L();
-                                tu0.g(i).j(djc.h(i).e(), true);
-                                c.D(i).M();
-                                e eVar = (e) b75Var.f.get();
-                                if (eVar != null && eVar.getParentActivity() != null && LaunchActivity.Q() == eVar) {
-                                    long j = b75Var.c;
-                                    m41 b0 = m41.b0(eVar);
-                                    String a0 = jh6.a0(null, null, 2131749247, c.w(j, false));
-                                    SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(jh6.M0(2131749246, null));
-                                    c75.f(spannableStringBuilder, "⚙", R.drawable.msg_settings, -1);
-                                    c75.f(spannableStringBuilder, "💎", R.drawable.mini_gram_16, jwb.v6);
-                                    e41 L = b0.L(R.raw.contact_check, a0, spannableStringBuilder, jh6.M0(2131747475, null), new hh0(eVar, b2));
-                                    L.j = 5000;
-                                    L.j();
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    am.g3(new x65(b75Var, b4), 4000L);
-                    break;
-                }
-                break;
-            case 18:
-                c cVar = (c) obj2;
-                c.S("enable backup: ready! getting secret phrase...");
-                cVar.F(false, true, false, new og2((Object) cVar, obj, (byte) 17));
-                break;
-            case 19:
-                li7.s1(((c) obj2).a).Z3((TLRPC.Updates) obj, false);
-                break;
-            case 20:
-                c cVar2 = (c) obj2;
-                p pVar = (p) obj;
-                c.S("emulate disable backup: ready");
-                if (cVar2.A() <= 0) {
-                    pVar.a(500000L, null);
-                    break;
-                } else {
-                    WalletEngine2 walletEngine2 = cVar2.b;
-                    if (walletEngine2 == null) {
-                        c.m("emulate disable backup: no engine!");
-                        pVar.a(null, "NULL_ENGINE");
-                        break;
-                    } else {
-                        walletEngine2.emulateRotateKey(new qx4(cVar2, pVar));
-                        break;
-                    }
-                }
-            case 21:
-                boolean[] zArr = (boolean[]) obj2;
-                g75 g75Var = (g75) obj;
-                if (!zArr[0]) {
-                    zArr[0] = true;
-                    g75Var.run();
-                    break;
-                }
-                break;
-            case 22:
-                ((s85) obj2).h((TL_wallet.walletStakingInfo) obj);
-                break;
-            case 23:
-                li7.s1(((la5) obj2).a).Z3((TLRPC.Updates) obj, false);
-                break;
-            case 24:
-                ya5 ya5Var = (ya5) obj2;
-                hq7 hq7Var = (hq7) obj;
-                if (!ya5Var.e) {
-                    hq7Var.c0 = true;
-                    Runnable runnable = ya5Var.g;
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    }
-                }
-                break;
-            case 25:
-                ArrayList arrayList4 = (ArrayList) obj;
-                ArrayList arrayList5 = ((xe5) obj2).N3;
-                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
-                    if (((yf5) arrayList5.get(i5)).x != null) {
-                        arrayList4.remove(((yf5) arrayList5.get(i5)).x);
-                    }
-                }
-                for (int i6 = 0; i6 < arrayList4.size(); i6++) {
-                    ue2 ue2Var = (ue2) arrayList4.get(i6);
-                    if (ue2Var.a.self) {
-                        if (VoIPService.getSharedInstance() != null) {
-                            VoIPService.getSharedInstance().setLocalSink(null, ue2Var.b);
-                        }
-                    } else if (VoIPService.getSharedInstance() != null) {
-                        VoIPService.getSharedInstance().removeRemoteSink(ue2Var.a, ue2Var.b);
-                    }
-                }
-                break;
-            case 26:
-                xe5 xe5Var = (xe5) obj2;
-                ru7.f(xe5Var.j1.a).k(78, 6, ((TLRPC.TL_error) obj).text);
-                xe5Var.dismiss();
-                break;
-            case 27:
-                ((GroupCallMessagesController) obj2).lambda$sendCallMessage$5((String) obj);
-                break;
-            case 28:
-                yf5 yf5Var = (yf5) obj2;
-                Bitmap bitmap = (Bitmap) obj;
-                HashMap hashMap = yf5Var.G.h;
-                ue2 ue2Var2 = yf5Var.x;
-                boolean z = ue2Var2.b;
-                TLRPC.GroupCallParticipant groupCallParticipant = ue2Var2.a;
-                hashMap.put(z ? groupCallParticipant.presentationEndpoint : groupCallParticipant.videoEndpoint, bitmap);
+                editTextBoldCursor.requestFocus();
+                bm.H3(editTextBoldCursor);
                 break;
             default:
-                yf5 yf5Var2 = (yf5) obj;
-                ((zg5) obj2).getClass();
-                yf5Var2.animate().alpha(1.0f).scaleY(1.0f).scaleX(1.0f).setListener(new wf5(yf5Var2, b3)).setDuration(150L).start();
+                bm.f3(new l(editTextBoldCursor, (byte) 7));
                 break;
         }
     }

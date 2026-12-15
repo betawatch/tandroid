@@ -1,33 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class vef {
-    public cxd a(i2e i2eVar) {
-        return (cxd) hxd.d.getAndSet(i2eVar, cxd.d);
-    }
-
-    public kxd b(i2e i2eVar) {
-        return (kxd) hxd.c.getAndSet(i2eVar, kxd.c);
-    }
-
-    public void c(kxd kxdVar, kxd kxdVar2) {
-        hxd.b.lazySet(kxdVar, kxdVar2);
-    }
-
-    public void d(kxd kxdVar, Thread thread) {
-        hxd.a.lazySet(kxdVar, thread);
-    }
-
-    public boolean e(i2e i2eVar, cxd cxdVar, cxd cxdVar2) {
-        return wef.a(hxd.d, i2eVar, cxdVar, cxdVar2);
-    }
-
-    public boolean f(qxd qxdVar, Object obj, Object obj2) {
-        return wef.a(hxd.e, qxdVar, obj, obj2);
-    }
-
-    public boolean g(qxd qxdVar, kxd kxdVar, kxd kxdVar2) {
-        return wef.a(hxd.c, qxdVar, kxdVar, kxdVar2);
+    public static String a(int i) {
+        if (i == 100) {
+            return "HIGH_ACCURACY";
+        }
+        if (i == 102) {
+            return "BALANCED_POWER_ACCURACY";
+        }
+        if (i == 104) {
+            return "LOW_POWER";
+        }
+        if (i == 105) {
+            return "PASSIVE";
+        }
+        fd8.h();
+        return null;
     }
 }

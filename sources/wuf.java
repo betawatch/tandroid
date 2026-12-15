@@ -1,158 +1,172 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import j$.util.DesugarCollections;
+import java.nio.charset.Charset;
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class wuf {
-    public static final dpd a;
+public final class wuf extends rsf implements RandomAccess, yuf {
+    public final List b;
 
     static {
-        if (tuf.e && tuf.d) {
-            int i = arf.a;
-        }
-        a = new dpd((byte) 4);
+        new wuf();
     }
 
-    public static /* bridge */ /* synthetic */ int a(byte[] bArr, int i, int i2) {
-        int i3;
-        int i4 = i2 - i;
-        int i5 = bArr[i - 1];
-        if (i4 == 0) {
-            if (i5 <= -12) {
-                return i5;
-            }
-            return -1;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wuf(int i) {
+        super(true);
+        ArrayList arrayList = new ArrayList(i);
+        this.b = arrayList;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final /* bridge */ /* synthetic */ void add(int i, Object obj) {
+        h();
+        this.b.add(i, (String) obj);
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // rsf, java.util.AbstractList, java.util.List
+    public final boolean addAll(int i, Collection collection) {
+        h();
+        if (collection instanceof yuf) {
+            collection = ((yuf) collection).zzh();
         }
-        if (i4 == 1) {
-            int i6 = bArr[i];
-            if (i5 > -12 || i6 > -65) {
-                return -1;
+        boolean addAll = this.b.addAll(i, collection);
+        ((AbstractList) this).modCount++;
+        return addAll;
+    }
+
+    @Override // yuf
+    public final Object b(int i) {
+        return this.b.get(i);
+    }
+
+    @Override // rsf, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final void clear() {
+        h();
+        this.b.clear();
+        ((AbstractList) this).modCount++;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    /* renamed from: i, reason: merged with bridge method [inline-methods] */
+    public final String get(int i) {
+        String str;
+        List list = this.b;
+        Object obj = list.get(i);
+        if (obj instanceof String) {
+            return (String) obj;
+        }
+        if (!(obj instanceof dtf)) {
+            byte[] bArr = (byte[]) obj;
+            String str2 = new String(bArr, kuf.a);
+            vqd vqdVar = owf.a;
+            int length = bArr.length;
+            vqdVar.getClass();
+            if (vqd.b(length, bArr)) {
+                list.set(i, str2);
             }
-            i3 = i6 << 8;
+            return str2;
+        }
+        dtf dtfVar = (dtf) obj;
+        Charset charset = kuf.a;
+        if (dtfVar.j() == 0) {
+            str = "";
         } else {
-            if (i4 != 2) {
-                pb5.h();
-                return 0;
-            }
-            int i7 = bArr[i];
-            int i8 = bArr[i + 1];
-            if (i5 > -12 || i7 > -65 || i8 > -65) {
-                return -1;
-            }
-            i3 = i8 << 16;
-            i5 ^= i7 << 8;
+            str = new String(dtfVar.b, 0, dtfVar.j(), charset);
         }
-        return i5 ^ i3;
+        int j = dtfVar.j();
+        byte[] bArr2 = dtfVar.b;
+        owf.a.getClass();
+        if (vqd.b(j, bArr2)) {
+            list.set(i, str);
+        }
+        return str;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001f, code lost:
-    
-        return r11 + r0;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int b(String str, byte[] bArr, int i, int i2) {
-        int i3;
-        int i4;
-        int i5;
-        char charAt;
-        int length = str.length();
-        int i6 = 0;
-        while (true) {
-            i3 = i + i2;
-            if (i6 >= length || (i5 = i6 + i) >= i3 || (charAt = str.charAt(i6)) >= 128) {
-                break;
-            }
-            bArr[i5] = (byte) charAt;
-            i6++;
+    @Override // rsf, java.util.AbstractList, java.util.List
+    public final Object remove(int i) {
+        h();
+        Object remove = this.b.remove(i);
+        ((AbstractList) this).modCount++;
+        if (remove instanceof String) {
+            return (String) remove;
         }
-        int i7 = i + i6;
-        while (i6 < length) {
-            char charAt2 = str.charAt(i6);
-            if (charAt2 < 128 && i7 < i3) {
-                bArr[i7] = (byte) charAt2;
-                i7++;
-            } else if (charAt2 < 2048 && i7 <= i3 - 2) {
-                bArr[i7] = (byte) ((charAt2 >>> 6) | 960);
-                bArr[i7 + 1] = (byte) ((charAt2 & '?') | 128);
-                i7 += 2;
-            } else {
-                if ((charAt2 >= 55296 && charAt2 <= 57343) || i7 > i3 - 3) {
-                    if (i7 > i3 - 4) {
-                        if (charAt2 >= 55296 && charAt2 <= 57343 && ((i4 = i6 + 1) == str.length() || !Character.isSurrogatePair(charAt2, str.charAt(i4)))) {
-                            throw new uuf(i6, length);
-                        }
-                        vuf.a(charAt2, i7);
-                        return 0;
-                    }
-                    int i8 = i6 + 1;
-                    if (i8 != str.length()) {
-                        char charAt3 = str.charAt(i8);
-                        if (Character.isSurrogatePair(charAt2, charAt3)) {
-                            int i9 = i7 + 3;
-                            int codePoint = Character.toCodePoint(charAt2, charAt3);
-                            bArr[i7] = (byte) ((codePoint >>> 18) | ru7.O3);
-                            bArr[i7 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
-                            bArr[i7 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
-                            i7 += 4;
-                            bArr[i9] = (byte) ((codePoint & 63) | 128);
-                            i6 = i8;
-                        } else {
-                            i6 = i8;
-                        }
-                    }
-                    throw new uuf(i6 - 1, length);
-                }
-                bArr[i7] = (byte) ((charAt2 >>> '\f') | 480);
-                bArr[i7 + 1] = (byte) (((charAt2 >>> 6) & 63) | 128);
-                bArr[i7 + 2] = (byte) ((charAt2 & '?') | 128);
-                i7 += 3;
-            }
-            i6++;
+        if (!(remove instanceof dtf)) {
+            return new String((byte[]) remove, kuf.a);
         }
-        return i7;
+        dtf dtfVar = (dtf) remove;
+        Charset charset = kuf.a;
+        if (dtfVar.j() == 0) {
+            return "";
+        }
+        return new String(dtfVar.b, 0, dtfVar.j(), charset);
     }
 
-    public static int c(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length && str.charAt(i) < 128) {
-            i++;
+    @Override // java.util.AbstractList, java.util.List
+    public final Object set(int i, Object obj) {
+        h();
+        Object obj2 = this.b.set(i, (String) obj);
+        if (obj2 instanceof String) {
+            return (String) obj2;
         }
-        int i2 = length;
-        while (true) {
-            if (i >= length) {
-                break;
-            }
-            char charAt = str.charAt(i);
-            if (charAt < 2048) {
-                i2 += (127 - charAt) >>> 31;
-                i++;
-            } else {
-                int length2 = str.length();
-                int i3 = 0;
-                while (i < length2) {
-                    char charAt2 = str.charAt(i);
-                    if (charAt2 < 2048) {
-                        i3 += (127 - charAt2) >>> 31;
-                    } else {
-                        i3 += 2;
-                        if (charAt2 >= 55296 && charAt2 <= 57343) {
-                            if (Character.codePointAt(str, i) < 65536) {
-                                throw new uuf(i, length2);
-                            }
-                            i++;
-                        }
-                    }
-                    i++;
-                }
-                i2 += i3;
-            }
+        if (!(obj2 instanceof dtf)) {
+            return new String((byte[]) obj2, kuf.a);
         }
-        if (i2 >= length) {
-            return i2;
+        dtf dtfVar = (dtf) obj2;
+        Charset charset = kuf.a;
+        if (dtfVar.j() == 0) {
+            return "";
         }
-        vuf.b(i2 + 4294967296L);
-        return 0;
+        return new String(dtfVar.b, 0, dtfVar.j(), charset);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.b.size();
+    }
+
+    @Override // yuf
+    public final yuf zzd() {
+        return this.a ? new kwf(this) : this;
+    }
+
+    @Override // juf
+    public final juf zzg(int i) {
+        List list = this.b;
+        if (i < list.size()) {
+            fd8.h();
+            return null;
+        }
+        ArrayList arrayList = new ArrayList(i);
+        arrayList.addAll(list);
+        return new wuf(arrayList);
+    }
+
+    @Override // yuf
+    public final List zzh() {
+        return DesugarCollections.unmodifiableList(this.b);
+    }
+
+    public wuf(ArrayList arrayList) {
+        super(true);
+        this.b = arrayList;
+    }
+
+    public wuf() {
+        super(false);
+        this.b = Collections.EMPTY_LIST;
+    }
+
+    @Override // rsf, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean addAll(Collection collection) {
+        return addAll(this.b.size(), collection);
     }
 }

@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tae implements fy7 {
+public final class tae implements cz7 {
     public static final tae a = new tae();
+    public static final pe4 b = new pe4("errorCode", o40.o(c4c.q(szd.class, new kyd(1))));
+    public static final pe4 c = new pe4("isColdCall", o40.o(c4c.q(szd.class, new kyd(2))));
+    public static final pe4 d = new pe4("imageInfo", o40.o(c4c.q(szd.class, new kyd(3))));
+    public static final pe4 e = new pe4("detectorOptions", o40.o(c4c.q(szd.class, new kyd(4))));
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
-    }
-
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // j64
+    public final void a(Object obj, Object obj2) {
+        j4e j4eVar = (j4e) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, j4eVar.a);
+        dz7Var.a(c, j4eVar.b);
+        dz7Var.a(d, null);
+        dz7Var.a(e, j4eVar.c);
     }
 }

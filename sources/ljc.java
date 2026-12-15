@@ -1,18 +1,20 @@
 // default package
 
-import android.graphics.RectF;
+import android.view.View;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ljc {
-    public final ysb a;
-    public ysb b;
-    public final boolean c;
-    public final RectF d = new RectF();
+public final /* synthetic */ class ljc implements omc, pmc {
+    public final /* synthetic */ mjc a;
 
-    public ljc(CharSequence charSequence, String str, boolean z) {
-        this.a = new ysb(str, 12.0f, null);
-        this.b = new ysb(charSequence, 12.0f, am.o());
-        this.c = z;
+    @Override // pmc
+    public final Boolean i(zhc zhcVar, View view, Integer num, Float f, Float f2) {
+        return Boolean.valueOf(this.a.d0(zhcVar, view));
+    }
+
+    @Override // omc
+    public final void j(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        this.a.c0((zhc) obj, (View) obj2);
     }
 }

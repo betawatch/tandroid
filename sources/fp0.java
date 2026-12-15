@@ -4,9 +4,9 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fp0 implements xkc {
+public final /* synthetic */ class fp0 implements qmc {
     public final /* synthetic */ jp0 a;
     public final /* synthetic */ TL_stories.TL_prepaidStarsGiveaway b;
     public final /* synthetic */ long c;
@@ -21,19 +21,19 @@ public final /* synthetic */ class fp0 implements xkc {
         this.e = prepaidGiveaway;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         jp0 jp0Var = this.a;
         jp0Var.dismiss();
         if (this.b == null) {
-            am.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
+            bm.g3(new d40(jp0Var, this.e, (byte) 14), 220L);
             return;
         }
         e S = LaunchActivity.S();
         if (S != null) {
-            hw1 ha = hw1.ha(this.c);
-            ha.whenFullyVisible(new gp0(ha, this.d, (byte) 0));
-            S.presentFragment(ha);
+            gw1 da = gw1.da(this.c);
+            da.whenFullyVisible(new gp0(da, this.d, (byte) 0));
+            S.presentFragment(da);
         }
     }
 }

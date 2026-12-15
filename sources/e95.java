@@ -1,44 +1,117 @@
 // default package
 
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.graphics.Bitmap;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import java.util.NoSuchElementException;
+import java.util.concurrent.ExecutorService;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class e95 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ f95 c;
+public final /* synthetic */ class e95 implements g95, hy7, bs5, bz4, eo4, vd, ew2 {
+    public final /* synthetic */ byte a;
 
-    public e95(f95 f95Var, int i, long j) {
-        this.c = f95Var;
-        this.a = i;
-        this.b = j;
+    public /* synthetic */ e95(byte b) {
+        this.a = b;
     }
 
-    public final void a(p7d p7dVar, t7d t7dVar, t7d t7dVar2, boolean z) {
-        StringBuilder sb = new StringBuilder("websocket disconnected; closedByServer=");
-        sb.append(z);
-        sb.append(", serverCloseCode=");
-        sb.append(t7dVar == null ? "none" : Integer.valueOf(t7dVar.b()));
-        sb.append(", clientCloseCode=");
-        sb.append(t7dVar2 != null ? Integer.valueOf(t7dVar2.b()) : "none");
-        am.f3(new ou6((Object) this.c, (Object) p7dVar, this.a, (Object) sb.toString(), (byte) 25));
+    public static /* bridge */ /* synthetic */ BlendMode f(Object obj) {
+        return (BlendMode) obj;
     }
 
-    public final void b(p7d p7dVar, String str) {
-        StringBuilder sb = new StringBuilder("[gram-wallet-streaming] account=");
-        sb.append(this.c.a);
-        sb.append(" generation=");
-        int i = this.a;
-        sb.append(i);
-        sb.append(" receive <- ");
-        sb.append(str);
-        lf4.b(sb.toString());
-        try {
-            am.f3(new ou6((Object) this, (Object) p7dVar, i, (Object) new JSONObject(str), (byte) 26));
-        } catch (JSONException unused) {
-            am.f3(new pk7((Object) this, (Object) p7dVar, i, (byte) 29));
+    public static /* synthetic */ void i() {
+        throw new AssertionError();
+    }
+
+    public static /* synthetic */ void j(Object obj, String str) {
+        throw new IllegalStateException((str + obj).toString());
+    }
+
+    public static /* synthetic */ void k(String str, int i, Object obj, int i2) {
+        throw new IndexOutOfBoundsException(str + i + obj + i2);
+    }
+
+    public static /* synthetic */ void p() {
+        throw new NoSuchElementException();
+    }
+
+    public static /* synthetic */ void q(Object obj, String str) {
+        throw new IllegalStateException(str + obj);
+    }
+
+    @Override // g95
+    public final long a(TL_wallet.walletStakingPrepared walletstakingprepared) {
+        return -(walletstakingprepared.value - 1000000000);
+    }
+
+    @Override // ew2
+    public final void accept(Object obj) {
+        ((ExecutorService) obj).shutdown();
+    }
+
+    @Override // bs5
+    public final boolean b(int i, int i2, int i3, int i4, int i5) {
+        switch (this.a) {
+            case 3:
+                return false;
+            default:
+                return i != 2 ? !(i2 == 65 && i3 == 80 && i4 == 73 && i5 == 67) : !(i2 == 80 && i3 == 73 && i4 == 67);
         }
+    }
+
+    @Override // hy7
+    public final String c(int i) {
+        switch (this.a) {
+        }
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+    @Override // bz4
+    public final Object n(Object obj) {
+        switch (this.a) {
+            case 14:
+                int M = bm.M(150.0f);
+                Bitmap createBitmap = Bitmap.createBitmap(bm.M(200.0f), M, Bitmap.Config.ARGB_8888);
+                Canvas canvas = new Canvas(createBitmap);
+                canvas.drawColor(vxb.v0(null, vxb.X5, false));
+                Paint paint = new Paint(1);
+                paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                canvas.drawCircle(createBitmap.getWidth() / 2.0f, createBitmap.getHeight() / 2.0f, M / 2.0f, paint);
+                return createBitmap;
+            case 15:
+                Paint paint2 = new Paint(1);
+                paint2.setColor(-14509328);
+                int M2 = bm.M(150.0f);
+                Bitmap createBitmap2 = Bitmap.createBitmap(M2, M2, Bitmap.Config.ARGB_8888);
+                float f = M2 / 2.0f;
+                new Canvas(createBitmap2).drawCircle(f, f, f, paint2);
+                return createBitmap2;
+            default:
+                String str = LaunchActivity.D1;
+                return new wp6();
+        }
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        switch (this.a) {
+            case 21:
+                deVar.dismiss();
+                break;
+            default:
+                deVar.dismiss();
+                break;
+        }
+    }
+
+    @Override // eo4
+    public final boolean run() {
+        String str = LaunchActivity.D1;
+        return doa.r.length() > 0 && !doa.z;
     }
 }

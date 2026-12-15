@@ -1,57 +1,35 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class cmd extends ild {
-    public final transient vkd r;
-    public final transient Object[] s;
-    public final transient int w;
+public final class cmd extends c4 {
+    public static final Parcelable.Creator<cmd> CREATOR = new dkd((byte) 18);
+    public final String a;
 
-    public cmd(vkd vkdVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = vkdVar;
-        this.s = objArr;
-        this.w = i;
+    public cmd(String str) {
+        z6f.h(str);
+        this.a = str;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
+    public final boolean equals(Object obj) {
+        if (obj instanceof cmd) {
+            return this.a.equals(((cmd) obj).a);
         }
         return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        hkd hkdVar = this.n;
-        if (hkdVar == null) {
-            hkdVar = new yld(this);
-            this.n = hkdVar;
-        }
-        return hkdVar.listIterator(0);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 
-    @Override // zcd
-    public final int p(Object[] objArr) {
-        hkd hkdVar = this.n;
-        if (hkdVar == null) {
-            hkdVar = new yld(this);
-            this.n = hkdVar;
-        }
-        return hkdVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

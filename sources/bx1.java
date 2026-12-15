@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bx1 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -31,7 +31,7 @@ public final /* synthetic */ class bx1 implements Runnable {
         Object obj = this.f;
         switch (b) {
             case 0:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 ((ChatActivityEnterView) obj).E1(this.c, this.b, this.e, this.d, false);
                 break;
             default:
@@ -43,10 +43,10 @@ public final /* synthetic */ class bx1 implements Runnable {
                 final int i3 = this.e;
                 final long j = this.d;
                 final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: k08
+                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: p18
                     @Override // org.telegram.tgnet.RequestDelegate
                     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        am.f3(new cx1(tLObject, i2, z, j, i3, str));
+                        bm.f3(new cx1(tLObject, i2, z, j, i3, str));
                     }
                 });
                 break;

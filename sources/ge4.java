@@ -1,98 +1,148 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ge4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qe4 b;
+public final class ge4 {
+    public final zd4 a;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public int i;
+    public int k;
+    public ee4 l;
+    public final ArrayList b = new ArrayList();
+    public final HashMap c = new HashMap();
+    public final ty3 d = new ty3((Object) this, (byte) 18);
+    public int j = 100;
 
-    public /* synthetic */ ge4(qe4 qe4Var, byte b) {
-        this.a = b;
-        this.b = qe4Var;
+    public ge4(zd4 zd4Var) {
+        this.a = zd4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = 0;
-        qe4 qe4Var = this.b;
-        switch (b) {
-            case 0:
-                if (qe4Var.Y == 1 && !qe4Var.Z) {
-                    qe4Var.q(-1);
-                    break;
+    public final void a(int i, int i2, ArrayList arrayList) {
+        if (i == this.k && this.f) {
+            this.f = false;
+            int size = arrayList.size();
+            HashMap hashMap = this.c;
+            ArrayList arrayList2 = this.b;
+            if (i2 == -1 || i2 == -2) {
+                arrayList2.subList(0, size).clear();
+                int size2 = arrayList.size();
+                int i3 = 0;
+                while (i3 < size2) {
+                    Object obj = arrayList.get(i3);
+                    i3++;
+                    hashMap.remove(Long.valueOf(((ee4) obj).c));
                 }
-                break;
-            case 1:
-                if (qe4Var.j) {
-                    if (o21.a) {
-                        lf4.b("debug_loading: " + qe4Var.L0.getName() + " pause operation, clear requests");
-                    }
-                    qe4Var.c(null, false, true);
-                    break;
-                } else {
-                    while (i < qe4Var.G0.size()) {
-                        ConnectionsManager.getInstance(qe4Var.R).failNotRunningRequest(((pe4) qe4Var.G0.get(i)).a);
-                        i++;
-                    }
-                    break;
+                c();
+                this.j = 100;
+                this.i = 0;
+                if (arrayList2.isEmpty()) {
+                    return;
                 }
-            case 2:
-                if (qe4Var.Y == 5) {
-                    qe4Var.h(1, false);
-                    break;
+                d(0L);
+                return;
+            }
+            if (i2 >= 0) {
+                d(Math.max(i2 * 1000, 2000L));
+                return;
+            }
+            if (i2 == -3) {
+                if (size > 1) {
+                    this.j = size / 2;
+                    d(0L);
+                    return;
                 }
-                break;
-            case 3:
-                qe4Var.F0.clear();
-                break;
-            case 4:
-                qe4Var.j();
-                gf4.H(qe4Var.R).e(null, null, null, null, null, qe4Var.r);
-                break;
-            case 5:
-                qe4Var.h(0, false);
-                break;
-            case 6:
-                qe4Var.q(-1);
-                break;
-            default:
-                if (qe4Var.Y != 3) {
-                    byte b2 = 2;
-                    if (qe4Var.Y != 2) {
-                        qe4Var.Y = (byte) 5;
-                        ge4 ge4Var = new ge4(qe4Var, b2);
-                        lf4.b("cancelRequests with callback");
-                        if (qe4Var.G0 != null) {
-                            int[] iArr = new int[1];
-                            int[] iArr2 = new int[8];
-                            for (int i2 = 0; i2 < qe4Var.G0.size(); i2++) {
-                                pe4 pe4Var = (pe4) qe4Var.G0.get(i2);
-                                if (pe4Var.a != 0) {
-                                    pe4Var.j = true;
-                                    pe4Var.l = new d13(pe4Var, iArr, ge4Var, (byte) 23);
-                                    iArr[0] = iArr[0] + 1;
-                                    lf4.b("cancelRequests cancel " + pe4Var.a + " with callback");
-                                    ConnectionsManager.getInstance(qe4Var.R).cancelRequest(pe4Var.a, true, new ke4(pe4Var, (byte) 1));
-                                    int i3 = pe4Var.d >>> 16;
-                                    iArr2[i3] = iArr2[i3] + pe4Var.c;
-                                }
-                            }
-                            while (i < 8) {
-                                int i4 = (i << 16) | 2;
-                                if (iArr2[i] > ((!qe4Var.j || ys3.d()) ? TLObject.FLAG_20 : 262144)) {
-                                    ConnectionsManager.getInstance(qe4Var.R).discardConnection(qe4Var.u0 ? qe4Var.y0 : qe4Var.T, i4);
-                                }
-                                i++;
-                            }
-                            break;
-                        }
+                ee4 ee4Var = (ee4) arrayList2.remove(0);
+                Integer num = (Integer) hashMap.remove(Long.valueOf(ee4Var.c));
+                int intValue = num == null ? 1 : num.intValue() + 1;
+                if (intValue < 3) {
+                    arrayList2.add(ee4Var);
+                    hashMap.put(Long.valueOf(ee4Var.c), Integer.valueOf(intValue));
+                }
+                c();
+                this.j = 100;
+                int size3 = arrayList2.size();
+                int i4 = 0;
+                while (i4 < size3) {
+                    Object obj2 = arrayList2.get(i4);
+                    i4++;
+                    if (!hashMap.containsKey(Long.valueOf(((ee4) obj2).c))) {
+                        d(0L);
+                        return;
                     }
                 }
-                break;
+            }
+            if (i2 != -5) {
+                this.i = Math.min(this.i + 1, 8);
+            }
+            this.h = i2 == -3;
+            d(i2 != -5 ? 2000 << (this.i - 1) : 2000L);
         }
+    }
+
+    public final void b() {
+        zd4 zd4Var = this.a;
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        ArrayList arrayList = new ArrayList();
+        String[] split = a.b.getSharedPreferences("feed_events", 0).getString("outbox" + zd4Var.a, "").split("\n");
+        int length = split.length;
+        boolean z = false;
+        for (int i = 0; i < length; i++) {
+            String trim = split[i].trim();
+            if (!trim.isEmpty()) {
+                try {
+                    boolean startsWith = trim.startsWith("~");
+                    if (startsWith) {
+                        trim = trim.substring(1);
+                    }
+                    arrayList.add(ee4.a(trim));
+                    z |= startsWith;
+                } catch (RuntimeException unused) {
+                    z = true;
+                }
+            }
+        }
+        this.b.addAll(0, arrayList);
+        if (z) {
+            c();
+        }
+    }
+
+    public final void c() {
+        StringBuilder sb = new StringBuilder();
+        ArrayList arrayList = this.b;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sb.append(((ee4) obj).b());
+            sb.append('\n');
+        }
+        if (this.l != null) {
+            sb.append('~');
+            sb.append(this.l.b());
+            sb.append('\n');
+        }
+        zd4 zd4Var = this.a;
+        String sb2 = sb.toString();
+        a.b.getSharedPreferences("feed_events", 0).edit().putString("outbox" + zd4Var.a, sb2).apply();
+    }
+
+    public final void d(long j) {
+        if (this.g || this.f) {
+            return;
+        }
+        this.g = true;
+        be4.e.postRunnable(this.d, j);
     }
 }

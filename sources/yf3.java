@@ -1,297 +1,267 @@
 // default package
 
-import android.view.Surface;
-import java.util.ArrayDeque;
-import java.util.List;
-import java.util.concurrent.Executor;
+import android.text.TextUtils;
+import j$.util.Objects;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yf3 implements ooc {
-    public final cnc a;
-    public final dnc b;
-    public final inc c;
-    public final ArrayDeque d;
-    public final gn4 e;
-    public Surface f;
-    public sr4 g;
-    public long h;
-    public moc i;
-    public Executor j;
-    public anc k;
+public final class yf3 extends fg3 implements Comparable {
+    public final boolean E;
+    public final boolean F;
+    public final int G;
+    public final int H;
+    public final boolean I;
+    public final int J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final boolean N;
+    public final boolean O;
+    public final boolean P;
+    public final byte e;
+    public final boolean f;
+    public final String h;
+    public final cg3 n;
+    public final boolean r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public yf3(cnc cncVar, dnc dncVar, epb epbVar) {
-        this.a = cncVar;
-        this.b = dncVar;
-        cncVar.k = epbVar;
-        gn4 gn4Var = new gn4(new lv2(cncVar, (byte) 21));
-        this.e = gn4Var;
-        this.c = new inc(new jj2(this), cncVar, dncVar, gn4Var);
-        this.d = new ArrayDeque();
-        this.g = new sr4(new rr4());
-        this.h = -9223372036854775807L;
-        this.i = moc.C;
-        this.j = new sc((byte) 2);
-        this.k = new wf3();
-    }
-
-    @Override // ooc
-    public final boolean a() {
-        inc incVar = this.c;
-        long j = incVar.k;
-        return j != -9223372036854775807L && incVar.j == j;
-    }
-
-    @Override // ooc
-    public final Surface b() {
-        Surface surface = this.f;
-        surface.getClass();
-        return surface;
-    }
-
-    @Override // ooc
-    public final void c(Surface surface, xua xuaVar) {
-        this.f = surface;
-        this.a.f(surface);
-    }
-
-    @Override // ooc
-    public final void d(float f) {
-        this.a.g(f);
-    }
-
-    @Override // ooc
-    public final void e() {
-        this.b.b();
-        cnc cncVar = this.a;
-        cncVar.d = false;
-        cncVar.h = -9223372036854775807L;
-        hnc hncVar = cncVar.b;
-        hncVar.d = false;
-        enc encVar = hncVar.c;
-        if (encVar != null) {
-            encVar.b();
-        }
-        hncVar.a();
-    }
-
-    @Override // ooc
-    public final void f() {
-        this.b.b();
-        this.a.d();
-    }
-
-    @Override // ooc
-    public final void g(sr4 sr4Var, long j, int i, List list) {
-        g5f.p(list.isEmpty());
-        int i2 = sr4Var.A;
-        int i3 = sr4Var.B;
-        sr4 sr4Var2 = this.g;
-        int i4 = sr4Var2.A;
-        inc incVar = this.c;
-        if (i2 != i4 || i3 != sr4Var2.B) {
-            hr hrVar = incVar.d;
-            long j2 = incVar.i;
-            hrVar.b(j2 == -9223372036854775807L ? 0L : j2 + 1, new poc(i2, i3));
-        }
-        float f = sr4Var.F;
-        if (f != this.g.F) {
-            gn4 gn4Var = this.e;
-            gn4Var.f = f;
-            gn4Var.a.c();
-            gn4Var.b.c();
-            gn4Var.c = false;
-            gn4Var.d = -9223372036854775807L;
-            gn4Var.e = 0;
-            gn4Var.c();
-        }
-        this.g = sr4Var;
-        if (j != this.h) {
-            if (incVar.f.c == 0) {
-                incVar.b.e(i);
-                incVar.m = j;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00da  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x010f  */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x011a  */
+    /* JADX WARN: Removed duplicated region for block: B:89:0x011c  */
+    /* JADX WARN: Removed duplicated region for block: B:90:0x0111  */
+    /* JADX WARN: Removed duplicated region for block: B:94:0x0107 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:95:0x00e7 A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public yf3(int i, sbc sbcVar, int i2, cg3 cg3Var, int i3, boolean z, wf3 wf3Var, int i4) {
+        super(i, sbcVar, i2);
+        int i5;
+        int i6;
+        boolean z2;
+        String[] I;
+        int i7;
+        int i8;
+        int i9;
+        fs4 fs4Var;
+        boolean z3;
+        cg3 cg3Var2;
+        boolean z4;
+        zbc zbcVar;
+        boolean z5;
+        this.n = cg3Var;
+        boolean z6 = cg3Var.z0;
+        fi9 fi9Var = cg3Var.v;
+        fi9 fi9Var2 = cg3Var.q;
+        int i10 = z6 ? 24 : 16;
+        byte b = 0;
+        this.E = false;
+        this.h = hg3.h(this.d.d);
+        this.r = a37.c(i3, false);
+        int i11 = 0;
+        while (true) {
+            int i12 = fi9Var2.d;
+            i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            if (i11 >= i12) {
+                i6 = 0;
+                i11 = Integer.MAX_VALUE;
+                break;
             } else {
-                hr hrVar2 = incVar.e;
-                long j3 = incVar.i;
-                hrVar2.b(j3 == -9223372036854775807L ? -4611686018427387904L : j3 + 1, Long.valueOf(j));
+                i6 = hg3.g(this.d, (String) fi9Var2.get(i11), false);
+                if (i6 > 0) {
+                    break;
+                } else {
+                    i11++;
+                }
             }
-            this.h = j;
         }
-    }
-
-    @Override // ooc
-    public final void h(long j) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // ooc
-    public final void i() {
-        inc incVar = this.c;
-        long j = incVar.i;
-        if (j == -9223372036854775807L) {
-            j = Long.MIN_VALUE;
-            incVar.i = Long.MIN_VALUE;
-            incVar.j = Long.MIN_VALUE;
-        }
-        incVar.k = j;
-    }
-
-    @Override // ooc
-    public final void j(int i) {
-        hnc hncVar = this.a.b;
-        if (hncVar.i == i) {
-            return;
-        }
-        hncVar.i = i;
-        hncVar.c(true);
-    }
-
-    @Override // ooc
-    public final void k() {
-        this.f = null;
-        this.a.f(null);
-    }
-
-    /* JADX WARN: Type inference failed for: r5v1, types: [java.io.Serializable, java.lang.Object, long[]] */
-    @Override // ooc
-    public final boolean l(long j, ts6 ts6Var) {
-        this.d.add(ts6Var);
-        inc incVar = this.c;
-        tw4 tw4Var = incVar.f;
-        int i = tw4Var.c;
-        long[] jArr = (long[]) tw4Var.e;
-        byte b = 1;
-        if (i == jArr.length) {
-            int length = jArr.length << 1;
-            if (length < 0) {
-                xpb.b();
-                return false;
+        this.w = i11;
+        this.s = i6;
+        int i13 = this.d.f;
+        int i14 = cg3Var.s;
+        this.x = (i13 == 0 || i13 != i14) ? Integer.bitCount(i13 & i14) : Integer.MAX_VALUE;
+        this.y = hg3.f(this.d, cg3Var.r);
+        fs4 fs4Var2 = this.d;
+        int i15 = fs4Var2.f;
+        this.F = i15 == 0 || (i15 & 1) != 0;
+        this.I = (fs4Var2.e & 1) != 0;
+        String str = fs4Var2.t;
+        if (str != null) {
+            switch (str.hashCode()) {
+                case -2123537834:
+                    if (str.equals("audio/eac3-joc")) {
+                        z5 = false;
+                        break;
+                    }
+                    z5 = -1;
+                    break;
+                case 187078297:
+                    if (str.equals("audio/ac4")) {
+                        z5 = true;
+                        break;
+                    }
+                    z5 = -1;
+                    break;
+                case 1504698186:
+                    if (str.equals("audio/iamf")) {
+                        z5 = 2;
+                        break;
+                    }
+                    z5 = -1;
+                    break;
+                default:
+                    z5 = -1;
+                    break;
             }
-            ?? r5 = new long[length];
-            int length2 = jArr.length;
-            int i2 = tw4Var.a;
-            int i3 = length2 - i2;
-            System.arraycopy(jArr, i2, r5, 0, i3);
-            System.arraycopy((long[]) tw4Var.e, 0, r5, i3, i2);
-            tw4Var.a = 0;
-            int i4 = tw4Var.c;
-            tw4Var.b = i4 - 1;
-            tw4Var.e = r5;
-            tw4Var.d = length - 1;
-            i = i4;
-            jArr = r5;
-        }
-        int i5 = (tw4Var.b + 1) & tw4Var.d;
-        tw4Var.b = i5;
-        jArr[i5] = j;
-        tw4Var.c = i + 1;
-        incVar.i = j;
-        incVar.k = -9223372036854775807L;
-        this.j.execute(new kf3(this, b));
-        return true;
-    }
-
-    @Override // ooc
-    public final boolean m(sr4 sr4Var) {
-        return true;
-    }
-
-    @Override // ooc
-    public final void n(boolean z) {
-        if (z) {
-            cnc cncVar = this.a;
-            cncVar.b.b();
-            cncVar.f = -9223372036854775807L;
-            cncVar.e = Math.min(cncVar.e, 1);
-            cncVar.h = -9223372036854775807L;
-            cncVar.m = false;
-        }
-        this.b.b();
-        inc incVar = this.c;
-        hr hrVar = incVar.d;
-        tw4 tw4Var = incVar.f;
-        tw4Var.a = 0;
-        tw4Var.b = -1;
-        tw4Var.c = 0;
-        incVar.i = -9223372036854775807L;
-        incVar.j = -9223372036854775807L;
-        incVar.k = -9223372036854775807L;
-        hr hrVar2 = incVar.e;
-        if (hrVar2.s() > 0) {
-            g5f.f(hrVar2.s() > 0);
-            while (hrVar2.s() > 1) {
-                hrVar2.l();
+            switch (z5) {
+                case false:
+                case true:
+                case true:
+                    z2 = true;
+                    break;
             }
-            Object l = hrVar2.l();
-            l.getClass();
-            incVar.m = ((Long) l).longValue();
-        }
-        if (hrVar.s() > 0) {
-            g5f.f(hrVar.s() > 0);
-            while (hrVar.s() > 1) {
-                hrVar.l();
+            this.P = z2;
+            int i16 = fs4Var2.N;
+            this.J = i16;
+            this.K = fs4Var2.P;
+            int i17 = fs4Var2.k;
+            this.L = i17;
+            this.f = (i17 != -1 || i17 <= cg3Var.u) && (i16 == -1 || i16 <= cg3Var.t) && wf3Var.apply(fs4Var2);
+            I = gmc.I();
+            i7 = 0;
+            while (true) {
+                if (i7 >= I.length) {
+                    i8 = hg3.g(this.d, I[i7], false);
+                    if (i8 <= 0) {
+                        i7++;
+                    }
+                } else {
+                    i8 = 0;
+                    i7 = Integer.MAX_VALUE;
+                }
             }
-            Object l2 = hrVar.l();
-            l2.getClass();
-            hrVar.b(0L, (poc) l2);
+            this.G = i7;
+            this.H = i8;
+            i9 = 0;
+            while (true) {
+                if (i9 < fi9Var.d) {
+                    String str2 = this.d.t;
+                    if (str2 == null || !str2.equals(fi9Var.get(i9))) {
+                        i9++;
+                    } else {
+                        i5 = i9;
+                    }
+                }
+            }
+            this.M = i5;
+            this.N = (i3 & 384) != 128;
+            this.O = (i3 & 64) != 64;
+            fs4Var = this.d;
+            z3 = this.f;
+            cg3Var2 = this.n;
+            z4 = cg3Var2.B0;
+            zbcVar = cg3Var2.w;
+            if (a37.c(i3, z4) && ((z3 || cg3Var2.y0) && (zbcVar.a != 2 || hg3.j(cg3Var2, i3, fs4Var)))) {
+                b = (a37.c(i3, false) || !z3 || fs4Var.k == -1 || cg3Var2.G || cg3Var2.F || (!cg3Var2.C0 && z) || zbcVar.a == 2 || (i3 & i10) == 0) ? (byte) 1 : (byte) 2;
+            }
+            this.e = b;
         }
-        this.d.clear();
-    }
-
-    @Override // ooc
-    public final void o(List list) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // ooc
-    public final void p(long j, long j2) {
-        try {
-            this.c.a(j, j2);
-        } catch (m84 e) {
-            throw new noc(e, this.g);
+        z2 = false;
+        this.P = z2;
+        int i162 = fs4Var2.N;
+        this.J = i162;
+        this.K = fs4Var2.P;
+        int i172 = fs4Var2.k;
+        this.L = i172;
+        this.f = (i172 != -1 || i172 <= cg3Var.u) && (i162 == -1 || i162 <= cg3Var.t) && wf3Var.apply(fs4Var2);
+        I = gmc.I();
+        i7 = 0;
+        while (true) {
+            if (i7 >= I.length) {
+            }
+            i7++;
         }
-    }
-
-    @Override // ooc
-    public final void q(w64 w64Var) {
-        this.i = w64Var;
-        this.j = vq3.a;
-    }
-
-    @Override // ooc
-    public final void r(boolean z) {
-        this.a.c(z);
-    }
-
-    @Override // ooc
-    public final boolean s(boolean z) {
-        return this.a.b(z);
-    }
-
-    @Override // ooc
-    public final void t(anc ancVar) {
-        this.k = ancVar;
-    }
-
-    @Override // ooc
-    public final void u() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // ooc
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // ooc
-    public final void w() {
-        cnc cncVar = this.a;
-        if (cncVar.e == 0) {
-            cncVar.e = 1;
+        this.G = i7;
+        this.H = i8;
+        i9 = 0;
+        while (true) {
+            if (i9 < fi9Var.d) {
+            }
+            i9++;
         }
+        this.M = i5;
+        this.N = (i3 & 384) != 128;
+        this.O = (i3 & 64) != 64;
+        fs4Var = this.d;
+        z3 = this.f;
+        cg3Var2 = this.n;
+        z4 = cg3Var2.B0;
+        zbcVar = cg3Var2.w;
+        if (a37.c(i3, z4)) {
+            if (a37.c(i3, false)) {
+            }
+        }
+        this.e = b;
     }
 
-    @Override // ooc
-    public final void release() {
+    @Override // fg3
+    public final int a() {
+        return this.e;
+    }
+
+    @Override // fg3
+    public final boolean b(fg3 fg3Var) {
+        int i;
+        String str;
+        yf3 yf3Var = (yf3) fg3Var;
+        fs4 fs4Var = yf3Var.d;
+        this.n.getClass();
+        fs4 fs4Var2 = this.d;
+        int i2 = fs4Var2.N;
+        if (i2 == -1 || i2 != fs4Var.N) {
+            return false;
+        }
+        return (this.E || ((str = fs4Var2.t) != null && TextUtils.equals(str, fs4Var.t))) && (i = fs4Var2.P) != -1 && i == fs4Var.P && this.N == yf3Var.N && this.O == yf3Var.O;
+    }
+
+    @Override // java.lang.Comparable
+    /* renamed from: c, reason: merged with bridge method [inline-methods] */
+    public final int compareTo(yf3 yf3Var) {
+        n28 n28Var;
+        n28 a;
+        boolean z = this.r;
+        boolean z2 = this.f;
+        if (z2 && z) {
+            a = hg3.l;
+            n28Var = a;
+        } else {
+            n28 n28Var2 = hg3.l;
+            n28Var = n28Var2;
+            a = n28Var2.a();
+        }
+        boolean z3 = yf3Var.r;
+        int i = yf3Var.L;
+        as2 c = as2.a.c(z, z3);
+        Integer valueOf = Integer.valueOf(this.w);
+        Integer valueOf2 = Integer.valueOf(yf3Var.w);
+        ar7 ar7Var = ar7.c;
+        as2 b = c.b(valueOf, valueOf2, ar7Var).a(this.s, yf3Var.s).a(this.x, yf3Var.x).b(Integer.valueOf(this.y), Integer.valueOf(yf3Var.y), ar7Var).c(this.I, yf3Var.I).c(this.F, yf3Var.F).b(Integer.valueOf(this.G), Integer.valueOf(yf3Var.G), ar7Var).a(this.H, yf3Var.H).c(z2, yf3Var.f).b(Integer.valueOf(this.M), Integer.valueOf(yf3Var.M), ar7Var);
+        boolean z4 = this.n.F;
+        int i2 = this.L;
+        if (z4) {
+            b = b.b(Integer.valueOf(i2), Integer.valueOf(i), n28Var.a());
+        }
+        as2 b2 = b.c(this.N, yf3Var.N).c(this.O, yf3Var.O).c(this.P, yf3Var.P).b(Integer.valueOf(this.J), Integer.valueOf(yf3Var.J), a).b(Integer.valueOf(this.K), Integer.valueOf(yf3Var.K), a);
+        if (Objects.equals(this.h, yf3Var.h)) {
+            b2 = b2.b(Integer.valueOf(i2), Integer.valueOf(i), a);
+        }
+        return b2.e();
     }
 }

@@ -1,24 +1,13 @@
 // default package
 
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class q1a {
+    public final fs4 a;
+    public final lu3 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public abstract class q1a {
-    public final String a;
-
-    public q1a(String str) {
-        this.a = str;
+    public q1a(fs4 fs4Var, lu3 lu3Var) {
+        this.a = fs4Var;
+        this.b = lu3Var;
     }
-
-    public String a() {
-        return jh6.M0(2131743117, null);
-    }
-
-    public abstract String b();
-
-    public abstract void c(e eVar);
-
-    public abstract void d(ImageReceiver imageReceiver);
 }

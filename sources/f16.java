@@ -1,17 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f16 extends dw4 implements tv4 {
-    public static final f16 a = new f16(3, h16.class, "onAwaitInternalProcessResFunc", "onAwaitInternalProcessResFunc(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", 0);
+public final class f16 extends y1 {
+    public final e16 a = new e16();
+    public final StringBuilder b = new StringBuilder();
+    public final int c;
 
-    @Override // tv4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        int i = h16.c;
-        ((h16) obj).getClass();
-        if (obj3 instanceof xr2) {
-            throw ((xr2) obj3).a;
+    public f16(int i) {
+        this.c = i;
+    }
+
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        StringBuilder sb = this.b;
+        sb.append(charSequence);
+        sb.append('\n');
+    }
+
+    @Override // y1
+    public final void d() {
+        this.a.g = this.b.toString();
+    }
+
+    @Override // y1
+    public final rl0 e() {
+        return this.a;
+    }
+
+    @Override // y1
+    public final cn2 h(js3 js3Var) {
+        int i;
+        int i2 = js3Var.e;
+        String str = js3Var.a;
+        int length = str.length();
+        if (js3Var.g < 4) {
+            int i3 = i2;
+            while (true) {
+                if (i3 >= length) {
+                    i = length - i2;
+                    break;
+                }
+                if ('$' != str.charAt(i3)) {
+                    i = i3 - i2;
+                    break;
+                }
+                i3++;
+            }
+            int i4 = this.c;
+            if (i == i4 && h6f.b(' ', str, i2 + i4, length) == length) {
+                return new cn2(-1, -1, true);
+            }
         }
-        return obj3;
+        return cn2.a(js3Var.b);
     }
 }

@@ -1,99 +1,49 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.LaunchActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i56 implements ul3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ TLRPC.User c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ int e;
+public final class i56 {
+    public static final String c;
+    public static final String d;
+    public final String a;
+    public final String b;
 
-    public /* synthetic */ i56(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
-        this.b = launchActivity;
-        this.d = str;
-        this.e = i;
-        this.c = user;
+    static {
+        String str = gmc.a;
+        c = "0";
+        d = "1";
     }
 
-    @Override // ul3
-    public final boolean F() {
-        byte b = this.a;
-        return false;
+    public i56(String str, String str2) {
+        this.a = gmc.U(str);
+        this.b = str2;
     }
 
-    @Override // ul3
-    public final boolean t(am3 am3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, z7c z7cVar) {
-        byte b = this.a;
-        int i3 = this.e;
-        String str = this.d;
-        TLRPC.User user = this.c;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.D1;
-                long j = ((yk7) arrayList.get(0)).a;
-                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
-                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
-                tL_inputMediaGame.id = tL_inputGameShortName;
-                tL_inputGameShortName.short_name = str;
-                tL_inputGameShortName.bot_id = li7.s1(i3).q1(user);
-                ifa.B(i3).o0(li7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
-                Bundle k = ku2.k("scrollToTopOnResume", true);
-                if (fi3.B(j)) {
-                    k.putInt("enc_id", (int) (j & 4294967295L));
-                } else if (fi3.D(j)) {
-                    k.putLong("user_id", j);
-                } else {
-                    k.putLong("chat_id", -j);
-                }
-                if (li7.s1(i3).C(k, am3Var, null, null)) {
-                    ru7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).T(new hw1(k), true, false);
-                    break;
-                }
-                break;
-            default:
-                String str3 = LaunchActivity.D1;
-                long j2 = ((yk7) arrayList.get(0)).a;
-                Bundle k2 = ku2.k("scrollToTopOnResume", true);
-                if (fi3.B(j2)) {
-                    k2.putInt("enc_id", (int) (j2 & 4294967295L));
-                } else if (fi3.D(j2)) {
-                    k2.putLong("user_id", j2);
-                } else {
-                    k2.putLong("chat_id", -j2);
-                }
-                k2.putString("attach_bot", rjc.p(user));
-                if (str != null) {
-                    k2.putString("attach_bot_start_command", str);
-                }
-                if (li7.s1(i3).C(k2, am3Var, null, null)) {
-                    ru7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).T(new hw1(k2), true, false);
-                    break;
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return true;
-    }
-
-    @Override // ul3
-    public final boolean u(am3 am3Var) {
-        byte b = this.a;
+        if (obj != null && i56.class == obj.getClass()) {
+            i56 i56Var = (i56) obj;
+            if (Objects.equals(this.a, i56Var.a) && Objects.equals(this.b, i56Var.b)) {
+                return true;
+            }
+        }
         return false;
     }
 
-    public /* synthetic */ i56(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
-        this.b = launchActivity;
-        this.c = user;
-        this.d = str;
-        this.e = i;
+    public final int hashCode() {
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.a;
+        return hashCode + (str != null ? str.hashCode() : 0);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("{ lang=");
+        sb.append(this.a);
+        sb.append(", '");
+        return o40.l(sb, this.b, "' }");
     }
 }

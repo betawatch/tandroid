@@ -1,26 +1,16 @@
 // default package
 
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
+import android.content.ClipData;
+import android.view.ContentInfo;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class qy2 extends o8 {
-    public final /* synthetic */ ry2 p;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface qy2 {
+    int a();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qy2(ry2 ry2Var, ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout) {
-        super(actionBarPopupWindow$ActionBarPopupWindowLayout, -2, -2);
-        this.p = ry2Var;
-    }
+    ClipData b();
 
-    @Override // o8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        vy2 vy2Var = this.p.a;
-        vy2Var.k = null;
-        vy2Var.K = false;
-        if (vy2Var.R) {
-            vy2Var.b();
-        }
-    }
+    ContentInfo e();
+
+    int f();
 }

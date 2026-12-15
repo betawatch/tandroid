@@ -1,101 +1,92 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class x06 extends qj6 implements nr3, tu5 {
-    public h16 d;
+public final class x06 extends ujc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ byte d;
+    public final Iterator e;
+    public final /* synthetic */ Object f;
 
-    @Override // tu5
-    public final yt7 b() {
-        return null;
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public x06(fka fkaVar) {
+        this();
+        this.d = (byte) 1;
+        this.f = fkaVar;
+        this.e = fkaVar.a.iterator();
     }
 
-    @Override // nr3
-    public final void dispose() {
-        x06 x06Var;
-        Unsafe unsafe;
-        long j;
-        h16 j2 = j();
-        while (true) {
-            Object v = j2.v();
-            if (v instanceof x06) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = ay.a;
-                    j = h16.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, cod.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof tu5) || ((tu5) v).b() == null) {
-                    return;
-                }
-                while (true) {
-                    Object f = this.f();
-                    if (f instanceof zh9) {
-                        return;
-                    }
-                    if (f == this) {
-                        return;
-                    }
-                    f.getClass();
-                    qj6 qj6Var = (qj6) f;
-                    Unsafe unsafe2 = ay.a;
-                    long j3 = qj6.c;
-                    zh9 zh9Var = (zh9) unsafe2.getObjectVolatile(qj6Var, j3);
-                    if (zh9Var == null) {
-                        zh9Var = new zh9(qj6Var);
-                        unsafe2.putObjectVolatile(qj6Var, j3, zh9Var);
-                    }
-                    zh9 zh9Var2 = zh9Var;
-                    while (true) {
-                        Unsafe unsafe3 = ay.a;
-                        long j4 = qj6.a;
-                        x06Var = this;
-                        if (unsafe3.compareAndSwapObject(x06Var, j4, f, zh9Var2)) {
-                            qj6Var.d();
-                            return;
-                        } else if (unsafe3.getObjectVolatile(x06Var, j4) != f) {
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        Object next;
+        a7f.p(this.b != 4);
+        int F = zs8.F(this.b);
+        if (F == 0) {
+            return true;
+        }
+        if (F != 2) {
+            this.b = 4;
+            byte b = this.d;
+            Object obj = null;
+            Object obj2 = this.f;
+            Iterator it = this.e;
+            switch (b) {
+                case 0:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((gs8) obj2).apply(next)) {
+                            obj = next;
                             break;
-                        } else {
-                            this = x06Var;
                         }
                     }
-                    this = x06Var;
-                }
+                    this.b = 3;
+                    break;
+                default:
+                    while (it.hasNext()) {
+                        next = it.next();
+                        if (((fka) obj2).b.contains(next)) {
+                            obj = next;
+                            break;
+                        }
+                    }
+                    this.b = 3;
+                    break;
+            }
+            this.c = obj;
+            if (this.b != 3) {
+                this.b = 1;
+                return true;
             }
         }
-    }
-
-    @Override // tu5
-    public final boolean isActive() {
-        return true;
-    }
-
-    public final h16 j() {
-        h16 h16Var = this.d;
-        if (h16Var != null) {
-            return h16Var;
-        }
-        fx5.e("job");
-        throw null;
-    }
-
-    public boolean k() {
         return false;
     }
 
-    public void l(Throwable th) {
-        throw null;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            e95.p();
+            return null;
+        }
+        this.b = 2;
+        Object obj = this.c;
+        this.c = null;
+        return obj;
     }
 
-    @Override // qj6
-    public final String toString() {
-        return getClass().getSimpleName() + '@' + sb3.a(this) + "[job@" + sb3.a(j()) + ']';
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public x06(Iterator it, gs8 gs8Var) {
+        this();
+        this.d = (byte) 0;
+        this.e = it;
+        this.f = gs8Var;
+    }
+
+    public x06() {
+        super((byte) 0);
+        this.b = 2;
     }
 }

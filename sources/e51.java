@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class e51 {
     public static final ArrayMap a;
@@ -73,20 +73,20 @@ public abstract class e51 {
     public static Object b(Bundle bundle, c51 c51Var) {
         String string = bundle.getString("tag_value");
         if (string == null) {
-            throw new d51(ah4.y("Missing enum name [", string, "]"), c51Var);
+            throw new d51(go4.x("Missing enum name [", string, "]"), c51Var);
         }
         String string2 = bundle.getString("tag_class_name");
         if (string2 == null) {
-            throw new d51(ah4.y("Missing enum className [", string2, "]"), c51Var);
+            throw new d51(go4.x("Missing enum className [", string2, "]"), c51Var);
         }
         try {
             return g(Class.forName(string2), "valueOf", c51Var).invoke(null, string);
         } catch (ClassNotFoundException e) {
-            throw new d51(ah4.y("Enum class [", string2, "] not found"), c51Var, e);
+            throw new d51(go4.x("Enum class [", string2, "] not found"), c51Var, e);
         } catch (IllegalArgumentException e2) {
-            throw new d51(j10.j("Enum value [", string, "] does not exist in enum class [", string2, "]"), c51Var, e2);
+            throw new d51(o40.k("Enum value [", string, "] does not exist in enum class [", string2, "]"), c51Var, e2);
         } catch (ReflectiveOperationException e3) {
-            throw new d51(ah4.y("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
+            throw new d51(go4.x("Enum of class [", string2, "] missing valueOf method"), c51Var, e3);
         }
     }
 
@@ -253,7 +253,7 @@ public abstract class e51 {
                     c51Var2.close();
                     return obj;
                 case 10:
-                    obj = me8.a(bundle);
+                    obj = of8.a(bundle);
                     c51Var2.close();
                     return obj;
                 default:
@@ -358,14 +358,14 @@ public abstract class e51 {
                 i++;
                 Field field = (Field) obj2;
                 field.setAccessible(true);
-                String i2 = j10.i(field.getDeclaringClass().getName(), field.getName());
+                String j = o40.j(field.getDeclaringClass().getName(), field.getName());
                 try {
                     Object obj3 = field.get(obj);
                     if (obj3 != null) {
-                        bundle.putParcelable(i2, o(obj3, field.getName(), c51Var));
+                        bundle.putParcelable(j, o(obj3, field.getName(), c51Var));
                     }
                 } catch (IllegalAccessException e) {
-                    throw new d51("Field is not accessible: ".concat(i2), c51Var, e);
+                    throw new d51("Field is not accessible: ".concat(j), c51Var, e);
                 }
             }
             return bundle;
@@ -469,8 +469,8 @@ public abstract class e51 {
                     if (obj.getClass().isArray()) {
                         throw new d51("Object serializing contains an array, use a list or a set instead", c51Var2);
                     }
-                    if (obj instanceof me8) {
-                        n = ((me8) obj).b();
+                    if (obj instanceof of8) {
+                        n = ((of8) obj).b();
                         n.putInt("tag_class_type", 10);
                     } else {
                         n = m(obj, c51Var2);

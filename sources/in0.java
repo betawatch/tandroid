@@ -2,84 +2,84 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class in0 implements la4 {
+public final class in0 implements za4 {
     public final /* synthetic */ byte a;
-    public final rua b;
+    public final zva b;
 
     public in0(byte b) {
         this.a = b;
         switch (b) {
             case 1:
-                this.b = new rua(35152, 2, "image/png");
+                this.b = new zva(35152, 2, "image/png");
                 break;
             default:
-                this.b = new rua(16973, 2, "image/bmp");
+                this.b = new zva(16973, 2, "image/bmp");
                 break;
         }
     }
 
-    @Override // la4
-    public final la4 a() {
+    @Override // za4
+    public final za4 a() {
         byte b = this.a;
         return this;
     }
 
-    @Override // la4
-    public final int b(ma4 ma4Var, e31 e31Var) {
+    @Override // za4
+    public final int b(ab4 ab4Var, e31 e31Var) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
         }
-        return ruaVar.b(ma4Var, e31Var);
+        return zvaVar.b(ab4Var, e31Var);
     }
 
-    @Override // la4
-    public final boolean c(ma4 ma4Var) {
+    @Override // za4
+    public final boolean c(ab4 ab4Var) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
         }
-        return ruaVar.c(ma4Var);
+        return zvaVar.c(ab4Var);
     }
 
-    @Override // la4
+    @Override // za4
     public final void d(long j, long j2) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
             case 0:
-                ruaVar.d(j, j2);
+                zvaVar.d(j, j2);
                 break;
             default:
-                ruaVar.d(j, j2);
+                zvaVar.d(j, j2);
                 break;
         }
     }
 
-    @Override // la4
+    @Override // za4
     public final List e() {
         byte b = this.a;
-        zt5 zt5Var = bu5.b;
-        return dh9.e;
+        uu5 uu5Var = wu5.b;
+        return fi9.e;
     }
 
-    @Override // la4
-    public final void f(na4 na4Var) {
+    @Override // za4
+    public final void f(bb4 bb4Var) {
         byte b = this.a;
-        rua ruaVar = this.b;
+        zva zvaVar = this.b;
         switch (b) {
             case 0:
-                ruaVar.f(na4Var);
+                zvaVar.f(bb4Var);
                 break;
             default:
-                ruaVar.f(na4Var);
+                zvaVar.f(bb4Var);
                 break;
         }
     }
 
-    @Override // la4
+    @Override // za4
     public final void release() {
         byte b = this.a;
     }

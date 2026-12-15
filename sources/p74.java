@@ -1,95 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.app.DialogFragment;
+import android.content.DialogInterface;
+import android.os.Bundle;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class p74 implements o0a {
-    public final sr4 a;
-    public long[] c;
-    public boolean d;
-    public q74 e;
-    public boolean f;
-    public int h;
-    public final jj2 b = new jj2((byte) 26);
-    public long n = -9223372036854775807L;
+public class p74 extends DialogFragment {
+    public AlertDialog a;
+    public DialogInterface.OnCancelListener b;
+    public AlertDialog c;
 
-    public p74(q74 q74Var, sr4 sr4Var, boolean z) {
-        this.a = sr4Var;
-        this.e = q74Var;
-        this.c = q74Var.b;
-        b(q74Var, z);
-    }
-
-    @Override // o0a
-    public final int a() {
-        return 0;
-    }
-
-    public final void b(q74 q74Var, boolean z) {
-        int i = this.h;
-        long j = -9223372036854775807L;
-        long j2 = i == 0 ? -9223372036854775807L : this.c[i - 1];
-        this.d = z;
-        this.e = q74Var;
-        long[] jArr = q74Var.b;
-        this.c = jArr;
-        long j3 = this.n;
-        if (j3 == -9223372036854775807L) {
-            if (j2 != -9223372036854775807L) {
-                this.h = nkc.b(jArr, j2, false);
-            }
-        } else {
-            int b = nkc.b(jArr, j3, true);
-            this.h = b;
-            if (this.d && b == this.c.length) {
-                j = j3;
-            }
-            this.n = j;
+    @Override // android.app.DialogFragment, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.b;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
         }
     }
 
-    @Override // o0a
-    public final boolean j() {
-        return true;
-    }
-
-    @Override // o0a
-    public final int n(long j) {
-        int max = Math.max(this.h, nkc.b(this.c, j, true));
-        int i = max - this.h;
-        this.h = max;
-        return i;
-    }
-
-    @Override // o0a
-    public final int r(bq4 bq4Var, zb3 zb3Var, int i) {
-        int i2 = this.h;
-        boolean z = i2 == this.c.length;
-        if (z && !this.d) {
-            zb3Var.setFlags(4);
-            return -4;
+    @Override // android.app.DialogFragment
+    public final Dialog onCreateDialog(Bundle bundle) {
+        AlertDialog alertDialog = this.a;
+        if (alertDialog != null) {
+            return alertDialog;
         }
-        if ((i & 2) != 0 || !this.f) {
-            bq4Var.c = this.a;
-            this.f = true;
-            return -5;
+        setShowsDialog(false);
+        AlertDialog alertDialog2 = this.c;
+        if (alertDialog2 != null) {
+            return alertDialog2;
         }
-        if (z) {
-            return -3;
-        }
-        if ((i & 1) == 0) {
-            this.h = i2 + 1;
-        }
-        if ((i & 4) == 0) {
-            byte[] u = this.b.u(this.e.a[i2]);
-            zb3Var.b(u.length);
-            zb3Var.c.put(u);
-        }
-        zb3Var.e = this.c[i2];
-        zb3Var.setFlags(1);
-        return -4;
-    }
-
-    @Override // o0a
-    public final void f() {
+        Activity activity = getActivity();
+        z6f.h(activity);
+        AlertDialog create = new AlertDialog.Builder(activity).create();
+        this.c = create;
+        return create;
     }
 }

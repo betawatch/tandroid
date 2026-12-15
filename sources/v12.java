@@ -10,7 +10,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class v12 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -58,7 +58,7 @@ public final class v12 extends FrameLayout {
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, 0.0f);
                             b32Var.b3 = ofFloat;
                             ofFloat.addUpdateListener(new h02(this, (byte) 2));
-                            b32Var.b3.setInterpolator(r63.f);
+                            b32Var.b3.setInterpolator(f73.f);
                             b32Var.b3.setDuration(200L);
                             b32Var.b3.start();
                             b32Var.a3 = 0.0f;
@@ -82,15 +82,15 @@ public final class v12 extends FrameLayout {
                 p22 p22Var = b32Var.H1;
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = b32Var.p1;
                 if (p22Var == chatAttachAlertPhotoLayout) {
-                    accessibilityNodeInfo.setText(jh6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
+                    accessibilityNodeInfo.setText(fi6.G(chatAttachAlertPhotoLayout.getSelectedItemsCount(), "AccDescrSendPhotos", new Object[0]));
                 } else {
                     h52 h52Var = b32Var.v1;
                     if (p22Var == h52Var) {
-                        accessibilityNodeInfo.setText(jh6.G(h52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
+                        accessibilityNodeInfo.setText(fi6.G(h52Var.getSelectedItemsCount(), "AccDescrSendFiles", new Object[0]));
                     } else {
                         l32 l32Var = b32Var.r1;
                         if (p22Var == l32Var) {
-                            accessibilityNodeInfo.setText(jh6.G(l32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
+                            accessibilityNodeInfo.setText(fi6.G(l32Var.getSelectedItemsCount(), "AccDescrSendAudio", new Object[0]));
                         }
                     }
                 }
@@ -110,7 +110,7 @@ public final class v12 extends FrameLayout {
             case 0:
                 b32 b32Var = this.b;
                 if (b32Var.I0 && b32Var.J0 != 0) {
-                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), am.M(36.0f) + (am.M(80.0f) * Integer.bitCount(b32Var.J0))), TLObject.FLAG_30), i2);
+                    super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), bm.M(36.0f) + (bm.M(80.0f) * Integer.bitCount(b32Var.J0))), TLObject.FLAG_30), i2);
                     break;
                 } else {
                     super.onMeasure(i, i2);

@@ -1,19 +1,22 @@
 // default package
 
-import android.animation.TimeInterpolator;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lc1 implements TimeInterpolator {
-    public final /* synthetic */ byte a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class lc1 extends js2 {
+    public static final /* synthetic */ long c = cy.a.objectFieldOffset(lc1.class.getDeclaredField("_resumed$volatile"));
+    private volatile /* synthetic */ int _resumed$volatile;
 
-    @Override // android.animation.TimeInterpolator
-    public final float getInterpolation(float f) {
-        switch (this.a) {
-            case 0:
-                return ((((6.0f * f) - 15.0f) * f) + 10.0f) * f * f * f;
-            default:
-                return f;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public lc1(jc1 jc1Var, Throwable th, boolean z) {
+        super(th, z);
+        if (th == null) {
+            th = new CancellationException("Continuation " + jc1Var + " was cancelled normally");
         }
+        this._resumed$volatile = 0;
     }
 }

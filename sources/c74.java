@@ -1,51 +1,33 @@
 // default package
 
-import java.util.UUID;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface c74 {
+    void A(e74 e74Var);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class c74 implements st3 {
-    public final rt3 a;
+    void B(boolean z);
 
-    public c74(rt3 rt3Var) {
-        this.a = rt3Var;
-    }
+    void C();
 
-    @Override // st3
-    public final UUID a() {
-        return x61.b;
-    }
+    void d(boolean z);
 
-    @Override // st3
-    public final boolean b() {
-        return false;
-    }
+    void e(boolean z);
 
-    @Override // st3
-    public final int e() {
-        return 1;
-    }
+    void f();
 
-    @Override // st3
-    public final boolean f(String str) {
-        return false;
-    }
+    void g();
 
-    @Override // st3
-    public final rt3 g() {
-        return this.a;
-    }
+    boolean i(e74 e74Var);
 
-    @Override // st3
-    public final wu4 h() {
-        return null;
-    }
+    void j(boolean z);
 
-    @Override // st3
-    public final void c(vt3 vt3Var) {
-    }
+    boolean o();
 
-    @Override // st3
-    public final void d(vt3 vt3Var) {
-    }
+    boolean p();
+
+    void u(float f, float f2, float[] fArr);
+
+    int[] v(e74 e74Var);
+
+    void x();
 }

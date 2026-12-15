@@ -1,49 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ll1 extends kl1 {
-    public final /* synthetic */ byte a;
-    public final char b;
+public final class ll1 extends nl1 {
+    public static final ll1 c = new ll1("CharMatcher.any()", (byte) 0);
+    public static final ll1 d = new ll1("CharMatcher.ascii()", (byte) 1);
+    public static final ll1 e = new ll1("CharMatcher.javaIsoControl()", (byte) 2);
+    public static final ll1 f = new ll1("CharMatcher.none()", (byte) 3);
+    public final String a;
+    public final /* synthetic */ byte b;
 
-    public /* synthetic */ ll1(char c, byte b) {
-        this.a = b;
-        this.b = c;
+    public ll1(String str, byte b) {
+        this.b = b;
+        this.a = str;
     }
 
-    @Override // ol1
-    public final boolean b(char c) {
-        switch (this.a) {
+    @Override // rl1
+    public final boolean b(char c2) {
+        switch (this.b) {
             case 0:
-                if (c == this.b) {
-                }
-                break;
+                return true;
+            case 1:
+                return c2 <= 127;
+            case 2:
+                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
             default:
-                if (c != this.b) {
-                }
-                break;
+                return false;
         }
-        return false;
     }
 
-    @Override // kl1, ol1
-    public final ol1 c() {
-        switch (this.a) {
+    @Override // nl1, rl1
+    public final rl1 c() {
+        switch (this.b) {
             case 0:
-                return new ll1(this.b, (byte) 1);
+                return f;
+            case 3:
+                return c;
             default:
-                return new ll1(this.b, (byte) 0);
+                return super.c();
         }
     }
 
     public final String toString() {
-        byte b = this.a;
-        char c = this.b;
-        switch (b) {
-            case 0:
-                return "CharMatcher.is('" + ol1.d(c) + "')";
-            default:
-                return "CharMatcher.isNot('" + ol1.d(c) + "')";
-        }
+        return this.a;
     }
 }

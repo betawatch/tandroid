@@ -1,33 +1,67 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final class w57 {
-    public byte a = 0;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public String e;
-    public float f;
-    public TLRPC.Photo g;
-    public TLRPC.Document h;
-    public TLRPC.Document i;
-    public int j;
-    public int k;
-    public int l;
-    public int m;
-    public boolean n;
+    public final Object a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public final boolean a() {
-        return this.a == 1;
+    public w57(Object obj, int i, int i2, long j, int i3) {
+        this.a = obj;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = i3;
     }
 
-    public final boolean b() {
-        if (this.a == 2) {
-            return (this.b || this.c || this.d) ? this.h != null : this.g != null;
+    public final w57 a(Object obj) {
+        if (this.a.equals(obj)) {
+            return this;
         }
-        return false;
+        return new w57(obj, this.b, this.c, this.d, this.e);
+    }
+
+    public final boolean b(w57 w57Var) {
+        if (w57Var == null) {
+            return false;
+        }
+        if (this == w57Var) {
+            return true;
+        }
+        return this.a.equals(w57Var.a) && this.b == w57Var.b && this.c == w57Var.c && this.d == w57Var.d;
+    }
+
+    public final boolean c() {
+        return this.b != -1;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof w57)) {
+            return false;
+        }
+        w57 w57Var = (w57) obj;
+        return b(w57Var) && this.e == w57Var.e;
+    }
+
+    public final int hashCode() {
+        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
+    }
+
+    public w57(long j, Object obj) {
+        this(obj, -1, -1, j, -1);
+    }
+
+    public w57(Object obj, long j, int i) {
+        this(obj, -1, -1, j, i);
+    }
+
+    public w57(Object obj) {
+        this(-1L, obj);
     }
 }

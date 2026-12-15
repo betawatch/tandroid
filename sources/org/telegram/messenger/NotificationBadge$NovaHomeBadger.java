@@ -5,18 +5,18 @@ import android.net.Uri;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class NotificationBadge$NovaHomeBadger implements fu7 {
-    @Override // fu7
+public class NotificationBadge$NovaHomeBadger implements cv7 {
+    @Override // cv7
     public final void a(int i) {
         ContentValues contentValues = new ContentValues();
-        contentValues.put("tag", hu7.d.getPackageName() + "/" + hu7.d.getClassName());
+        contentValues.put("tag", ev7.d.getPackageName() + "/" + ev7.d.getClassName());
         contentValues.put("count", Integer.valueOf(i));
         a.b.getContentResolver().insert(Uri.parse("content://com.teslacoilsw.notifier/unread_count"), contentValues);
     }
 
-    @Override // fu7
+    @Override // cv7
     public final List b() {
         return Arrays.asList("com.teslacoilsw.launcher");
     }

@@ -1,68 +1,136 @@
 // default package
 
-import android.os.SystemClock;
-import j$.util.Objects;
+import android.view.SurfaceView;
+import org.telegram.messenger.video.VideoPlayerHolderBase;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class fmb {
-    public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public boolean e;
-    public long f;
-    public final /* synthetic */ ya0 g;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class fmb extends VideoPlayerHolderBase {
+    public boolean a;
+    public final /* synthetic */ gmb b;
 
-    public fmb(ya0 ya0Var, int i) {
-        this.g = ya0Var;
-        this.a = i;
+    public fmb(gmb gmbVar, SurfaceView surfaceView, ylb ylbVar) {
+        this.b = gmbVar;
+        if (gmbVar.a) {
+            with(surfaceView);
+        } else {
+            with(ylbVar);
+        }
     }
 
-    public final void a() {
-        long duration;
-        ya0 ya0Var = this.g;
-        g0c g0cVar = (g0c) ya0Var.e;
-        gpb gpbVar = (gpb) ya0Var.f;
-        a94 a94Var = (a94) ya0Var.a;
-        j0c y0 = a94Var.y0();
-        Object l = y0.p() ? null : y0.l(a94Var.A());
-        int k0 = a94Var.k0();
-        int L = a94Var.L();
-        long k = a94Var.k();
-        if (l == null || k0 != -1) {
-            duration = k0 != -1 ? a94Var.getDuration() : -9223372036854775807L;
-        } else {
-            y0.g(l, g0cVar);
-            k -= nkc.i0(g0cVar.e);
-            duration = nkc.i0(g0cVar.d);
-        }
-        boolean f = a94Var.f();
-        if (!f || duration == -9223372036854775807L || k < duration) {
-            gpbVar.g(3);
-            if (f && duration != -9223372036854775807L) {
-                gpbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - k) / a94Var.j().a));
-            }
-            this.e = false;
-            return;
-        }
-        ((epb) ya0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.e;
-        int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            if (elapsedRealtime - this.f >= i) {
-                ((v84) ya0Var.c).a.t1(new m84(2, new hmb(3, i), 1003));
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final boolean needRepeat() {
+        return this.b.m1;
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onRenderedFirstFrame() {
+        gmb gmbVar = this.b;
+        k40 k40Var = gmbVar.G0;
+        if (k40Var != null) {
+            k40Var.a = true;
+            this.firstFrameRendered = true;
+            k40Var.m();
+            if (!this.paused || gmbVar.D0 == null) {
                 return;
             }
-            return;
+            prepareStub();
         }
-        this.e = true;
-        this.f = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        gpbVar.g(3);
-        gpbVar.a.sendEmptyMessageDelayed(3, i);
+    }
+
+    @Override // org.telegram.messenger.video.VideoPlayerHolderBase
+    public final void onStateChanged(boolean z, int i) {
+        if (i == 3 || i == 2) {
+            if (this.firstFrameRendered && i == 2) {
+                this.a = true;
+                final byte b = 0;
+                bm.f3(new Runnable(this) { // from class: emb
+                    public final /* synthetic */ fmb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b2 = b;
+                        fmb fmbVar = this.b;
+                        switch (b2) {
+                            case 0:
+                                bf8 w = fmbVar.b.w();
+                                if (w != null) {
+                                    af8 af8Var = w.p1;
+                                    if (af8Var.a != null) {
+                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
+                                        sb.append(w.getCurrentPeer());
+                                        sb.append(" storyId=");
+                                        o40.q(af8Var.a.id, sb);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                bf8 w2 = fmbVar.b.w();
+                                if (w2 != null) {
+                                    af8 af8Var2 = w2.p1;
+                                    if (af8Var2.a != null) {
+                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
+                                        sb2.append(w2.getCurrentPeer());
+                                        sb2.append(" storyId=");
+                                        o40.q(af8Var2.a.id, sb2);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+            }
+            if (this.a && i == 3) {
+                this.a = false;
+                final byte b2 = 1;
+                bm.f3(new Runnable(this) { // from class: emb
+                    public final /* synthetic */ fmb b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b22 = b2;
+                        fmb fmbVar = this.b;
+                        switch (b22) {
+                            case 0:
+                                bf8 w = fmbVar.b.w();
+                                if (w != null) {
+                                    af8 af8Var = w.p1;
+                                    if (af8Var.a != null) {
+                                        StringBuilder sb = new StringBuilder("StoryViewer displayed story buffering dialogId=");
+                                        sb.append(w.getCurrentPeer());
+                                        sb.append(" storyId=");
+                                        o40.q(af8Var.a.id, sb);
+                                        break;
+                                    }
+                                }
+                                break;
+                            default:
+                                bf8 w2 = fmbVar.b.w();
+                                if (w2 != null) {
+                                    af8 af8Var2 = w2.p1;
+                                    if (af8Var2.a != null) {
+                                        StringBuilder sb2 = new StringBuilder("StoryViewer displayed story playing dialogId=");
+                                        sb2.append(w2.getCurrentPeer());
+                                        sb2.append(" storyId=");
+                                        o40.q(af8Var2.a.id, sb2);
+                                        break;
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                });
+            }
+        }
     }
 }

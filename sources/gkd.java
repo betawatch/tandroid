@@ -1,60 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.IInterface;
+import android.os.Parcel;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gkd extends qkd {
-    public final transient qkd r;
-
-    public gkd(qkd qkdVar) {
-        super((byte) 3);
-        this.r = qkdVar;
+public abstract class gkd extends ked implements IInterface {
+    public gkd() {
+        super("com.google.android.gms.wearable.internal.IWearableCallbacks", (byte) 12);
     }
 
-    @Override // qkd, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.r.contains(obj);
+    public void T(kse kseVar) {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        qkd qkdVar = this.r;
-        cif.a(i, qkdVar.size());
-        return qkdVar.get((qkdVar.size() - 1) - i);
+    public void U() {
+        throw new UnsupportedOperationException();
     }
 
-    @Override // qkd, java.util.List
-    public final int indexOf(Object obj) {
-        int lastIndexOf = this.r.lastIndexOf(obj);
-        if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+    @Override // ked
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (i) {
+            case 2:
+                throw c4c.m(parcel);
+            case 3:
+                throw c4c.m(parcel);
+            case 4:
+                throw c4c.m(parcel);
+            case 5:
+                throw c4c.m(parcel);
+            case 6:
+                throw c4c.m(parcel);
+            case 7:
+                kse kseVar = (kse) iwd.a(parcel, kse.CREATOR);
+                iwd.b(parcel);
+                T(kseVar);
+                break;
+            case 8:
+                throw c4c.m(parcel);
+            case 9:
+                throw c4c.m(parcel);
+            case 10:
+                throw c4c.m(parcel);
+            case 11:
+                iwd.b(parcel);
+                U();
+                break;
+            case 12:
+                throw c4c.m(parcel);
+            case 13:
+                throw c4c.m(parcel);
+            case 14:
+                throw c4c.m(parcel);
+            case 15:
+                throw c4c.m(parcel);
+            case 16:
+                throw c4c.m(parcel);
+            case 17:
+                throw c4c.m(parcel);
+            case 18:
+                throw c4c.m(parcel);
+            case 19:
+                throw c4c.m(parcel);
+            case 20:
+                throw c4c.m(parcel);
+            case 21:
+            case 24:
+            case 25:
+            case 31:
+            case 32:
+            case 33:
+            default:
+                return false;
+            case 22:
+                throw c4c.m(parcel);
+            case 23:
+                throw c4c.m(parcel);
+            case 26:
+                throw c4c.m(parcel);
+            case 27:
+                throw c4c.m(parcel);
+            case 28:
+                throw c4c.m(parcel);
+            case 29:
+                throw c4c.m(parcel);
+            case ov7.S /* 30 */:
+                throw c4c.m(parcel);
+            case 34:
+                throw c4c.m(parcel);
+            case 35:
+                throw c4c.m(parcel);
+            case 36:
+                throw c4c.m(parcel);
+            case 37:
+                throw c4c.m(parcel);
+            case 38:
+                throw c4c.m(parcel);
+            case 39:
+                throw c4c.m(parcel);
+            case 40:
+                throw c4c.m(parcel);
         }
-        return -1;
-    }
-
-    @Override // qkd, java.util.List
-    public final int lastIndexOf(Object obj) {
-        int indexOf = this.r.indexOf(obj);
-        if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
-        }
-        return -1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r.size();
-    }
-
-    @Override // qkd
-    public final qkd y() {
-        return this.r;
-    }
-
-    @Override // qkd, java.util.List
-    /* renamed from: z */
-    public final qkd subList(int i, int i2) {
-        qkd qkdVar = this.r;
-        cif.b(i, i2, qkdVar.size());
-        return qkdVar.subList(qkdVar.size() - i2, qkdVar.size() - i).y();
+        parcel2.writeNoException();
+        return true;
     }
 }

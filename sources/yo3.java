@@ -1,15 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class yo3 {
-    public final String a;
-    public final int[] b;
-    public final int c;
+import java.util.Comparator;
+import org.telegram.ui.Dictation.DictationAsr;
 
-    public yo3(int i, String str, int[] iArr) {
-        this.a = str;
-        this.b = iArr;
-        this.c = i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class yo3 implements Comparator {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float[] b;
+
+    public /* synthetic */ yo3(float[] fArr, byte b) {
+        this.a = b;
+        this.b = fArr;
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        byte b = this.a;
+        float[] fArr = this.b;
+        Integer num = (Integer) obj;
+        Integer num2 = (Integer) obj2;
+        switch (b) {
+            case 0:
+                hp3[] hp3VarArr = DictationAsr.a;
+                break;
+            case 3:
+                float f = fArr[num.intValue()];
+                float log = f > 0.0f ? (float) Math.log(f) : 0.0f;
+                float f2 = fArr[num2.intValue()];
+                break;
+        }
+        return Float.compare(fArr[(num.intValue() * 3) + 2], fArr[(num2.intValue() * 3) + 2]);
     }
 }

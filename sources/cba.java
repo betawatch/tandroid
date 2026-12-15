@@ -1,219 +1,188 @@
 // default package
 
-import android.graphics.drawable.ColorDrawable;
-import android.text.TextUtils;
-import android.view.View;
-import java.util.ArrayList;
+import android.app.Activity;
+import android.content.Context;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cba implements oe9 {
-    public final /* synthetic */ ukb a;
-    public final /* synthetic */ qba b;
+public final class cba extends wz0 implements kv7 {
+    public final int O1;
+    public final r6b P1;
+    public final HashSet Q1;
+    public final ma4 R1;
+    public final FrameLayout S1;
+    public final o61 T1;
+    public q06 U1;
+    public final g55 V1;
+    public final g55 W1;
+    public kjc X1;
+    public sw5 Y1;
+    public boolean Z1;
+    public int a2;
 
-    public cba(qba qbaVar, ukb ukbVar) {
-        this.b = qbaVar;
-        this.a = ukbVar;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public cba(e eVar, long j, int i, u71 u71Var) {
+        super(r3, eVar, new vz0(r4));
+        Activity parentActivity = eVar.getParentActivity();
+        vz0 vz0Var = new vz0();
+        vz0Var.f = 2;
+        vz0Var.b = 3;
+        vz0Var.g = eVar.getResourceProvider();
+        this.Q1 = new HashSet();
+        this.Y1 = sw5.e;
+        Context context = getContext();
+        g55 g55Var = new g55();
+        this.V1 = g55Var;
+        g55Var.a(vxb.u0(vxb.X5, this.H0));
+        tm0 tm0Var = new tm0(g55Var, g55Var, g55Var);
+        g55 g55Var2 = new g55();
+        this.W1 = g55Var2;
+        int i2 = vxb.U6;
+        g55Var2.a(vxb.u0(i2, this.H0));
+        tm0 tm0Var2 = new tm0(g55Var2, g55Var2, g55Var2);
+        this.B1 = false;
+        this.A1 = bm.M(12.0f);
+        o0(vxb.u0(i2, this.H0));
+        O0();
+        this.O1 = i;
+        this.P1 = new r6b(this.a, j, true);
+        this.k1.setActionBarMenuOnItemClick(new bba(this, this.k1.x().a(1, R.drawable.ic_ab_other), j));
+        o61 o61Var = new o61(this.H0, getContext(), true);
+        this.T1 = o61Var;
+        o61Var.i(fi6.M0(2131750199, null), false, true);
+        o61Var.setEnabled(false);
+        o61Var.setStateListAnimator(null);
+        o61Var.f();
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.S1 = frameLayout;
+        int i3 = this.s0;
+        frameLayout.setPadding(i3, 0, i3, 0);
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(bm.M(8.0f), bm.M(8.0f), bm.M(8.0f), bm.M(8.0f));
+        frameLayout2.addView(o61Var, x2f.c(-1.0f, -1));
+        frameLayout2.setOnClickListener(new gy8(this, u71Var, (byte) 10));
+        rm0 c = tm0Var.c(frameLayout2, null, false);
+        c.q(g4e.j(this.H0));
+        c.s(bm.M(28.0f));
+        c.r(bm.M(5.0f));
+        frameLayout2.setBackground(c);
+        h9f.b(frameLayout2, 0.02f, 1.5f);
+        frameLayout.addView(frameLayout2, x2f.d(-1, 64.0f, 80, 4.0f, 0.0f, 4.0f, 0.0f));
+        an0 an0Var = new an0(tm0Var2.c(frameLayout, null, false));
+        an0Var.b(bm.M(40.0f), true);
+        an0Var.H = ov7.w3;
+        frameLayout.setBackground(an0Var);
+        this.b.addView(frameLayout, x2f.e(-1, -2, 80));
+        getContext();
+        ma4 ma4Var = new ma4(3, false);
+        this.R1 = ma4Var;
+        ma4Var.O = new is1(this, (byte) 15);
+        this.j1.setPadding(bm.M(9.0f) + this.s0, 0, bm.M(9.0f) + this.s0, 0);
+        this.j1.setClipToPadding(false);
+        this.j1.setSelectorType(9);
+        this.j1.setSelectorDrawableColor(0);
+        this.j1.setLayoutManager(ma4Var);
+        this.j1.setOnItemClickListener(new dc9(this, (byte) 6));
+        this.j1.k(new wo7(this, (byte) 20));
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        this.X1.O(true);
+        ov7.f(this.a).b(this, ov7.J3);
+        T0();
     }
 
-    @Override // oe9
-    public final boolean d(int i, View view) {
-        final TL_stories.StoryView storyView;
-        final li7 s1;
-        final TLRPC.User X1;
-        boolean z;
-        TLRPC.InputStickerSet c;
-        qba qbaVar = this.b;
-        e83 e83Var = qbaVar.s;
-        int i2 = qbaVar.w;
-        if (!(view instanceof bb9)) {
-            return false;
-        }
-        final bb9 bb9Var = (bb9) view;
-        ukb ukbVar = this.a;
-        if (ukbVar.w == null || (storyView = ((jba) qbaVar.x.c.get(i)).b) == null || (X1 = (s1 = li7.s1(i2)).X1(Long.valueOf(storyView.user_id))) == null) {
-            return false;
-        }
-        boolean z2 = s1.z0.indexOfKey(X1.id) >= 0;
-        boolean z3 = X1.contact || px2.r(i2).g0.get(Long.valueOf(X1.id)) != null;
-        boolean b = qbaVar.b(storyView);
-        boolean M = s1.O1().M(storyView);
-        boolean D = rjc.D(X1);
-        String str = TextUtils.isEmpty(X1.first_name) ? TextUtils.isEmpty(X1.last_name) ? "" : X1.last_name : X1.first_name;
-        int indexOf = str.indexOf(" ");
-        if (indexOf > 2) {
-            str = str.substring(0, indexOf);
-        }
-        if (D) {
-            return false;
-        }
-        uz5 I = uz5.I(ukbVar.w, e83Var, view);
-        I.i = (byte) 3;
-        I.j = true;
-        I.Z(new ColorDrawable(jwb.w0(jwb.h5, e83Var)));
-        I.s = (short) 133;
-        boolean z4 = (!b || M || z2 || D) ? false : true;
-        final byte b2 = 0;
-        final String str2 = str;
-        I.l(R.drawable.msg_stories_myhide, jh6.a0(null, null, 2131744235, str), new Runnable(this) { // from class: aba
-            public final /* synthetic */ cba b;
+    @Override // wz0
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, false, new cr8(this, (byte) 20), this.H0);
+        this.X1 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // wz0
+    public final CharSequence E0() {
+        return fi6.M0(2131750198, null);
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b3 = b2;
-                TL_stories.StoryView storyView2 = storyView;
-                bb9 bb9Var2 = bb9Var;
-                String str3 = str2;
-                TLRPC.User user = X1;
-                li7 li7Var = s1;
-                cba cbaVar = this.b;
-                switch (b3) {
-                    case 0:
-                        li7Var.O1().m0(user.id, true, true);
-                        qba qbaVar2 = cbaVar.b;
-                        new m41(qbaVar2, qbaVar2.s).Q(R.raw.ic_ban, 36, jh6.a0(null, null, 2131744236, str3)).j();
-                        bb9Var2.a(true, qbaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        li7Var.O1().m0(user.id, false, true);
-                        qba qbaVar3 = cbaVar.b;
-                        new m41(qbaVar3, qbaVar3.s).Q(R.raw.contact_check, 36, jh6.a0(null, null, 2131744034, str3)).j();
-                        bb9Var2.a(true, qbaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
+    public final void T0() {
+        this.j1.setPadding(bm.M(9.0f) + this.Y1.a + this.s0, 0, bm.M(9.0f) + this.Y1.c + this.s0, this.Y1.d);
+        sw5 sw5Var = this.Y1;
+        int i = sw5Var.a;
+        int i2 = this.s0;
+        int i3 = sw5Var.c + i2;
+        int i4 = sw5Var.d;
+        this.S1.setPadding(i + i2, 0, i3, i4);
+    }
+
+    public final boolean U0() {
+        ag9 ag9Var = this.j1;
+        if (ag9Var != null && ag9Var.H) {
+            for (int i = 0; i < ag9Var.getChildCount(); i++) {
+                if (ag9Var.getChildAt(i) instanceof oo4) {
+                    return true;
                 }
             }
-        }, z4);
-        I.H();
-        I.u();
-        final byte b3 = 1;
-        I.l(R.drawable.msg_menu_stories, jh6.a0(null, null, 2131744035, str2), new Runnable(this) { // from class: aba
-            public final /* synthetic */ cba b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b32 = b3;
-                TL_stories.StoryView storyView2 = storyView;
-                bb9 bb9Var2 = bb9Var;
-                String str3 = str2;
-                TLRPC.User user = X1;
-                li7 li7Var = s1;
-                cba cbaVar = this.b;
-                switch (b32) {
-                    case 0:
-                        li7Var.O1().m0(user.id, true, true);
-                        qba qbaVar2 = cbaVar.b;
-                        new m41(qbaVar2, qbaVar2.s).Q(R.raw.ic_ban, 36, jh6.a0(null, null, 2131744236, str3)).j();
-                        bb9Var2.a(true, qbaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        li7Var.O1().m0(user.id, false, true);
-                        qba qbaVar3 = cbaVar.b;
-                        new m41(qbaVar3, qbaVar3.s).Q(R.raw.contact_check, 36, jh6.a0(null, null, 2131744034, str3)).j();
-                        bb9Var2.a(true, qbaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (!M || z2 || D) ? false : true);
-        I.H();
-        I.u();
-        final byte b4 = 0;
-        I.m(R.drawable.msg_user_remove, new Runnable(this) { // from class: bba
-            public final /* synthetic */ cba b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b5 = b4;
-                TL_stories.StoryView storyView2 = storyView;
-                bb9 bb9Var2 = bb9Var;
-                TLRPC.User user = X1;
-                li7 li7Var = s1;
-                cba cbaVar = this.b;
-                switch (b5) {
-                    case 0:
-                        li7Var.u(user.id);
-                        qba qbaVar2 = cbaVar.b;
-                        new m41(qbaVar2, qbaVar2.s).e(true).j();
-                        bb9Var2.a(true, qbaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        li7Var.O1().m0(user.id, false, true);
-                        li7Var.u5(null, user.id);
-                        qba qbaVar3 = cbaVar.b;
-                        new m41(qbaVar3, qbaVar3.s).e(false).j();
-                        bb9Var2.a(true, qbaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, jh6.M0(2131753678, null), (z3 || z2 || D) ? false : true, true);
-        final byte b5 = 1;
-        I.l(R.drawable.msg_block, jh6.M0(2131743485, null), new Runnable(this) { // from class: bba
-            public final /* synthetic */ cba b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b52 = b5;
-                TL_stories.StoryView storyView2 = storyView;
-                bb9 bb9Var2 = bb9Var;
-                TLRPC.User user = X1;
-                li7 li7Var = s1;
-                cba cbaVar = this.b;
-                switch (b52) {
-                    case 0:
-                        li7Var.u(user.id);
-                        qba qbaVar2 = cbaVar.b;
-                        new m41(qbaVar2, qbaVar2.s).e(true).j();
-                        bb9Var2.a(true, qbaVar2.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                    default:
-                        li7Var.O1().m0(user.id, false, true);
-                        li7Var.u5(null, user.id);
-                        qba qbaVar3 = cbaVar.b;
-                        new m41(qbaVar3, qbaVar3.s).e(false).j();
-                        bb9Var2.a(true, qbaVar3.b(storyView2) ? 1.0f : 0.5f);
-                        break;
-                }
-            }
-        }, (z3 || !z2 || D) ? false : true);
-        I.m(R.drawable.msg_user_remove, new w78((Object) this, (Object) X1, (Object) str2, (Object) bb9Var, (Object) storyView, (byte) 20), jh6.M0(2131744260, null), z3 && !D, true);
-        TLRPC.Reaction reaction = storyView.reaction;
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji) || (c = pm.g(i2).c(((TLRPC.TL_reactionCustomEmoji) reaction).document_id)) == null) {
-            z = false;
-        } else {
-            I.k();
-            ArrayList arrayList = new ArrayList();
-            arrayList.add(c);
-            x87 x87Var = new x87(qbaVar.w, 3, e83Var, qbaVar.getContext(), arrayList);
-            x87Var.setOnClickListener(new n15(this, arrayList, I, (byte) 21));
-            I.q(x87Var);
-            z = true;
         }
-        if (I.A() <= 0 && !z) {
-            return false;
+        return false;
+    }
+
+    @Override // vy0
+    public final edd V(edd eddVar) {
+        this.Y1 = bm.I0(eddVar, false);
+        T0();
+        return edd.b;
+    }
+
+    @Override // kv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        kjc kjcVar;
+        if (i != ov7.J3 || (kjcVar = this.X1) == null) {
+            return;
         }
-        I.c0();
+        kjcVar.O(true);
+        if (U0()) {
+            this.P1.a();
+        }
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        ov7.f(this.a).n(this, ov7.J3);
+        super.dismiss();
+    }
+
+    @Override // vy0
+    public final void l0() {
+        super.l0();
         try {
-            qbaVar.performHapticFeedback(0, 1);
-        } catch (Exception unused) {
+            g55 g55Var = this.V1;
+            if (g55Var != null) {
+                g55Var.a(vxb.u0(vxb.X5, this.H0));
+            }
+            g55 g55Var2 = this.W1;
+            if (g55Var2 != null) {
+                g55Var2.a(vxb.u0(vxb.U6, this.H0));
+            }
+            int u0 = vxb.u0(vxb.U6, this.H0);
+            if (this.Z1 && u0 == this.a2) {
+                return;
+            }
+            this.Z1 = true;
+            this.a2 = u0;
+            o0(u0);
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        return true;
     }
 }

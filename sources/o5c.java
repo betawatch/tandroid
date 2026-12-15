@@ -1,21 +1,18 @@
 // default package
 
-import android.view.ViewGroup;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class o5c extends ViewGroup.MarginLayoutParams {
-    public int a;
-    public byte b;
-
-    public o5c(o5c o5cVar) {
-        super((ViewGroup.MarginLayoutParams) o5cVar);
-        this.a = 0;
-        this.a = o5cVar.a;
+public enum o5c extends t6c {
+    public o5c() {
+        super("BogusComment", 42);
     }
 
-    public o5c(ViewGroup.LayoutParams layoutParams) {
-        super(layoutParams);
-        this.a = 0;
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        ul1Var.q();
+        s3c s3cVar = new s3c();
+        s3cVar.e.append(ul1Var.f('>'));
+        d4cVar.g(s3cVar);
+        d4cVar.a(t6c.a);
     }
 }

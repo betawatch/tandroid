@@ -4,7 +4,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.text.style.ImageSpan;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class q82 implements TextWatcher {
     public final /* synthetic */ p82 a;
@@ -26,15 +26,15 @@ public final class q82 implements TextWatcher {
         }
         int i = this.b;
         int i2 = i == 11 ? v82Var.z0 : v82Var.y0;
-        zf9 L = v82Var.L.L(i2);
-        if (L != null && v82Var.O != null) {
+        bh9 M = v82Var.L.M(i2);
+        if (M != null && v82Var.O != null) {
             for (ImageSpan imageSpan : (ImageSpan[]) editable.getSpans(0, editable.length(), ImageSpan.class)) {
                 editable.removeSpan(imageSpan);
             }
-            ay3.l(editable, p82Var.getEditField().getPaint().getFontMetricsInt(), false);
+            oy3.l(editable, p82Var.getEditField().getPaint().getFontMetricsInt(), false);
             v82Var.O.setDirection(1);
             v82Var.O.setDelegate(p82Var);
-            v82Var.O.setTranslationY(L.a.getY());
+            v82Var.O.setTranslationY(M.a.getY());
             v82Var.O.e();
         }
         if (i == 11) {
@@ -42,10 +42,10 @@ public final class q82 implements TextWatcher {
         } else {
             v82Var.c0 = editable;
         }
-        if (L != null) {
-            v82Var.w0(i2, L.a);
+        if (M != null) {
+            v82Var.x0(i2, M.a);
         }
-        v82Var.h0();
+        v82Var.i0();
     }
 
     @Override // android.text.TextWatcher

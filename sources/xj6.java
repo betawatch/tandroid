@@ -1,25 +1,114 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public enum xj6 implements l49 {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6);
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.os.Bundle;
+import android.os.SystemClock;
+import org.telegram.messenger.a;
+import org.telegram.ui.ThemeActivity;
 
-    public final byte a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class xj6 implements LocationListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    xj6(int i) {
-        this.a = i;
+    public /* synthetic */ xj6(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // l49
-    public final int a() {
-        return this.a;
+    @Override // android.location.LocationListener
+    public final void onLocationChanged(Location location) {
+        switch (this.a) {
+            case 0:
+                zj6 zj6Var = (zj6) this.b;
+                if (location != null) {
+                    Location location2 = zj6Var.s;
+                    if (location2 != null && (this == zj6Var.h || this == zj6Var.n)) {
+                        if (!zj6Var.E && location.distanceTo(location2) > 20.0f) {
+                            zj6Var.m(location);
+                            zj6Var.w = SystemClock.elapsedRealtime() - 25000;
+                            break;
+                        }
+                    } else {
+                        zj6Var.m(location);
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                eq eqVar = (eq) this.b;
+                if (location != null && ((wea) eqVar.e) != null) {
+                    if (o21.a) {
+                        zf4.b("found location " + location);
+                    }
+                    eqVar.f = location;
+                    if (location.getAccuracy() < 100.0f) {
+                        ((jga) eqVar.a).q1(location);
+                        wea weaVar = (wea) eqVar.e;
+                        if (weaVar != null) {
+                            bm.r(weaVar);
+                        }
+                        eqVar.c();
+                        break;
+                    }
+                }
+                break;
+            default:
+                ThemeActivity themeActivity = (ThemeActivity) this.b;
+                if (location != null) {
+                    themeActivity.P0 = false;
+                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
+                    locationManager.removeUpdates(themeActivity.V0);
+                    locationManager.removeUpdates(themeActivity.W0);
+                    themeActivity.I0(location, false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.location.LocationListener
+    public final void onProviderDisabled(String str) {
+        byte b = this.a;
+    }
+
+    @Override // android.location.LocationListener
+    public final void onProviderEnabled(String str) {
+        byte b = this.a;
+    }
+
+    @Override // android.location.LocationListener
+    public final void onStatusChanged(String str, int i, Bundle bundle) {
+        byte b = this.a;
+    }
+
+    private final void a(String str) {
+    }
+
+    private final void b(String str) {
+    }
+
+    private final void c(String str) {
+    }
+
+    private final void d(String str) {
+    }
+
+    private final void e(String str) {
+    }
+
+    private final void f(String str) {
+    }
+
+    private final void g(String str, int i, Bundle bundle) {
+    }
+
+    private final void h(String str, int i, Bundle bundle) {
+    }
+
+    private final void i(String str, int i, Bundle bundle) {
     }
 }

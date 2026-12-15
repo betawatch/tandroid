@@ -1,39 +1,53 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class bb0 extends n94 {
-    public final byte[] a;
-    public final byte[] b;
+public final class bb0 {
+    public static final bb0 f = new bb0(10485760, ov7.d3, 10000, 81920, 604800000);
+    public final long a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final int e;
 
-    public bb0(byte[] bArr, byte[] bArr2) {
-        this.a = bArr;
-        this.b = bArr2;
+    public bb0(long j, int i, int i2, int i3, long j2) {
+        this.a = j;
+        this.b = i;
+        this.c = i2;
+        this.d = j2;
+        this.e = i3;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof n94) {
-            n94 n94Var = (n94) obj;
-            boolean z = n94Var instanceof bb0;
-            if (Arrays.equals(this.a, ((bb0) n94Var).a)) {
-                if (Arrays.equals(this.b, ((bb0) n94Var).b)) {
-                    return true;
-                }
+        if (obj instanceof bb0) {
+            bb0 bb0Var = (bb0) obj;
+            if (this.a == bb0Var.a && this.b == bb0Var.b && this.c == bb0Var.c && this.d == bb0Var.d && this.e == bb0Var.e) {
+                return true;
             }
         }
         return false;
     }
 
     public final int hashCode() {
-        return ((Arrays.hashCode(this.a) ^ 1000003) * 1000003) ^ Arrays.hashCode(this.b);
+        long j = this.a;
+        int i = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ this.b) * 1000003) ^ this.c) * 1000003;
+        long j2 = this.d;
+        return ((i ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.e;
     }
 
     public final String toString() {
-        return "ExperimentIds{clearBlob=" + Arrays.toString(this.a) + ", encryptedBlob=" + Arrays.toString(this.b) + "}";
+        StringBuilder sb = new StringBuilder("EventStoreConfig{maxStorageSizeInBytes=");
+        sb.append(this.a);
+        sb.append(", loadBatchSize=");
+        sb.append(this.b);
+        sb.append(", criticalSectionEnterTimeoutMs=");
+        sb.append(this.c);
+        sb.append(", eventCleanUpAge=");
+        sb.append(this.d);
+        sb.append(", maxBlobByteSizePerRow=");
+        return ms9.k(sb, this.e, "}");
     }
 }

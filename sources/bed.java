@@ -1,8 +1,43 @@
 // default package
 
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface bed extends IInterface {
+public final class bed {
+    public static final bed c;
+    public static final bed d;
+    public static final bed e;
+    public static final bed f;
+    public static final /* synthetic */ bed[] h;
+    public static final /* synthetic */ g74 n;
+    public final char a;
+    public final char b;
+
+    static {
+        bed bedVar = new bed("OBJ", 0, '{', '}');
+        c = bedVar;
+        bed bedVar2 = new bed("LIST", 1, '[', ']');
+        d = bedVar2;
+        bed bedVar3 = new bed("MAP", 2, '{', '}');
+        e = bedVar3;
+        bed bedVar4 = new bed("POLY_OBJ", 3, '[', ']');
+        f = bedVar4;
+        bed[] bedVarArr = {bedVar, bedVar2, bedVar3, bedVar4};
+        h = bedVarArr;
+        n = new g74(bedVarArr);
+    }
+
+    public bed(String str, int i, char c2, char c3) {
+        this.a = c2;
+        this.b = c3;
+    }
+
+    public static bed valueOf(String str) {
+        return (bed) Enum.valueOf(bed.class, str);
+    }
+
+    public static bed[] values() {
+        return (bed[]) h.clone();
+    }
 }

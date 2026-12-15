@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class no0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class no0 implements Runnable {
                 cp0Var.a(null);
                 break;
             default:
-                am.f3(new no0(cp0Var, (byte) 0));
+                bm.f3(new no0(cp0Var, (byte) 0));
                 break;
         }
     }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import com.google.android.recaptcha.RecaptchaAction;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzeo extends hob implements rv4 {
+final class zzeo extends spb implements ew4 {
     int zza;
     final /* synthetic */ zzeq zzb;
     final /* synthetic */ long zzc;
@@ -12,23 +12,23 @@ final class zzeo extends hob implements rv4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzeo(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzeo(zzeq zzeqVar, long j, RecaptchaAction recaptchaAction, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzb = zzeqVar;
         this.zzc = j;
         this.zzd = recaptchaAction;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzeo zzeoVar = new zzeo(this.zzb, this.zzc, this.zzd, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzeo zzeoVar = new zzeo(this.zzb, this.zzc, this.zzd, qz2Var);
         zzeoVar.zze = obj;
         return zzeoVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzeo) create((zzgr) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzeo) create((zzgr) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x004e, code lost:
@@ -52,10 +52,10 @@ final class zzeo extends hob implements rv4 {
         zzdw zzdwVar;
         zzeo zzeoVar;
         int i = this.zza;
-        zz2 zz2Var = zz2.a;
+        m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                w6f.b(obj);
+                q8f.b(obj);
                 zzgrVar = (zzgr) this.zze;
                 zzeq zzeqVar = this.zzb;
                 long j = this.zzc;
@@ -69,7 +69,7 @@ final class zzeo extends hob implements rv4 {
                 obj = zzdwVar.zza(zzb, recaptchaAction, j, zzeoVar);
             } else {
                 if (i != 1) {
-                    w6f.b(obj);
+                    q8f.b(obj);
                     String str = (String) obj;
                     if (str.length() != 0) {
                         return str;
@@ -77,7 +77,7 @@ final class zzeo extends hob implements rv4 {
                     throw new zzcg(zzce.zzb, zzcd.zzaW, null, null, 12, null);
                 }
                 zzgrVar = (zzgr) this.zze;
-                w6f.b(obj);
+                q8f.b(obj);
                 zzeoVar = this;
             }
             zzeoVar.zze = null;

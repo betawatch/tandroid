@@ -1,159 +1,66 @@
 // default package
 
-import java.util.Locale;
+import android.graphics.RectF;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class f2c extends xz5 {
-    public String e;
-    public String f;
-    public String g;
-    public final StringBuilder h;
-    public String i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public oz m;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class f2c {
+    public int a;
+    public boolean b;
+    public i2c c;
+    public String d;
+    public long e;
+    public long f;
+    public float g;
+    public float h;
+    public float i;
+    public final RectF j = new RectF();
+    public final gn k;
+    public final /* synthetic */ k2c l;
 
-    public f2c(int i) {
-        super(i, (byte) 2);
-        this.h = new StringBuilder();
-        this.j = false;
-        this.k = false;
-        this.l = false;
+    public f2c(k2c k2cVar) {
+        this.l = k2cVar;
+        this.k = new gn(360L, k2cVar, f73.h);
     }
 
-    public final void A() {
-        if (this.m == null) {
-            this.m = new oz();
-        }
-        String str = this.g;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            String trim = str.trim();
-            this.g = trim;
-            if (trim.length() > 0) {
-                String sb2 = this.k ? sb.length() > 0 ? sb.toString() : this.i : this.j ? "" : null;
-                oz ozVar = this.m;
-                String str2 = this.g;
-                int h = ozVar.h(str2);
-                if (h != -1) {
-                    ozVar.c[h] = sb2;
-                } else {
-                    int i = ozVar.a;
-                    int i2 = i + 1;
-                    if (i2 < i) {
-                        ih6.i("Must be true");
-                        return;
-                    }
-                    String[] strArr = ozVar.b;
-                    int length = strArr.length;
-                    if (length < i2) {
-                        int i3 = length >= 4 ? i << 1 : 4;
-                        if (i2 <= i3) {
-                            i2 = i3;
-                        }
-                        String[] strArr2 = new String[i2];
-                        System.arraycopy(strArr, 0, strArr2, 0, Math.min(strArr.length, i2));
-                        ozVar.b = strArr2;
-                        String[] strArr3 = ozVar.c;
-                        String[] strArr4 = new String[i2];
-                        System.arraycopy(strArr3, 0, strArr4, 0, Math.min(strArr3.length, i2));
-                        ozVar.c = strArr4;
-                    }
-                    String[] strArr5 = ozVar.b;
-                    int i4 = ozVar.a;
-                    strArr5[i4] = str2;
-                    ozVar.c[i4] = sb2;
-                    ozVar.a = i4 + 1;
+    public final void a(boolean z) {
+        k2c k2cVar = this.l;
+        if (k2cVar.getMeasuredWidth() > 0) {
+            i2c i2cVar = this.c;
+            if (i2cVar != null) {
+                if (!z) {
+                    return;
                 }
+                i2cVar.a();
+                this.c = null;
             }
-        }
-        this.g = null;
-        this.j = false;
-        this.k = false;
-        xz5.t(sb);
-        this.i = null;
-    }
-
-    @Override // xz5
-    /* renamed from: B, reason: merged with bridge method [inline-methods] */
-    public f2c s() {
-        this.e = null;
-        this.f = null;
-        this.g = null;
-        xz5.t(this.h);
-        this.i = null;
-        this.j = false;
-        this.k = false;
-        this.l = false;
-        this.m = null;
-        return this;
-    }
-
-    public final void u(char c) {
-        String valueOf = String.valueOf(c);
-        String str = this.g;
-        if (str != null) {
-            valueOf = str.concat(valueOf);
-        }
-        this.g = valueOf;
-    }
-
-    public final void v(char c) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
-        }
-        sb.append(c);
-    }
-
-    public final void w(String str) {
-        this.k = true;
-        String str2 = this.i;
-        StringBuilder sb = this.h;
-        if (str2 != null) {
-            sb.append(str2);
-            this.i = null;
-        }
-        if (sb.length() == 0) {
-            this.i = str;
-        } else {
-            sb.append(str);
+            Long l = null;
+            boolean z2 = this.b;
+            String str = this.d;
+            int i = k2cVar.w1;
+            int i2 = k2cVar.z1;
+            int i3 = (i - i2) - i2;
+            int M = bm.M(38.0f);
+            long j = this.e;
+            if (j > 2) {
+                l = Long.valueOf(j);
+            }
+            this.c = new i2c(k2cVar, z2, str, i3, M, l, k2cVar.getMaxScrollDuration(), k2cVar.a1, k2cVar.b1, new vtb(this, (byte) 12));
         }
     }
 
-    public final void x(int[] iArr) {
-        this.k = true;
-        String str = this.i;
-        StringBuilder sb = this.h;
-        if (str != null) {
-            sb.append(str);
-            this.i = null;
+    public final void b() {
+        k2c k2cVar = this.l;
+        ArrayList arrayList = k2cVar.r;
+        int i = this.a;
+        if (i < 0 || i >= arrayList.size()) {
+            return;
         }
-        for (int i : iArr) {
-            sb.appendCodePoint(i);
+        d2c d2cVar = (d2c) arrayList.get(this.a);
+        if (k2cVar.getMeasuredWidth() <= 0 || d2cVar != null) {
+            return;
         }
-    }
-
-    public final void y(String str) {
-        String str2 = this.e;
-        if (str2 != null) {
-            str = str2.concat(str);
-        }
-        this.e = str;
-        this.f = str != null ? str.toLowerCase(Locale.ENGLISH) : "";
-    }
-
-    public final String z() {
-        String str = this.e;
-        if (str != null && str.length() != 0) {
-            return this.e;
-        }
-        ih6.i("Must be false");
-        return null;
+        arrayList.set(this.a, new d2c(k2cVar, this.d, (k2cVar.getMeasuredWidth() - k2cVar.getPaddingLeft()) - k2cVar.getPaddingRight()));
     }
 }

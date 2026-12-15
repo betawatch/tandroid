@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class p3e implements fy7 {
-    public static final p3e a = new p3e();
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
 
-    static {
-        gwb.y(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, gwb.r(gwb.n(wkd.class, new tjd(1)), 2)), 3)), 4)));
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class p3e extends ConnectivityManager.NetworkCallback {
+    public final /* synthetic */ w3e a;
+
+    public p3e(w3e w3eVar) {
+        this.a = w3eVar;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLinkPropertiesChanged(Network network, LinkProperties linkProperties) {
+        this.a.a(network, linkProperties);
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onLost(Network network) {
+        w3e w3eVar = this.a;
+        synchronized (w3eVar.h) {
+            if (w3eVar.d == null || w3eVar.e == null) {
+                return;
+            }
+            w3e.j.b("the network is lost", new Object[0]);
+            if (w3eVar.e.remove(network)) {
+                w3eVar.d.remove(network);
+            }
+            w3eVar.b();
         }
-        throw null;
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onUnavailable() {
+        w3e w3eVar = this.a;
+        synchronized (w3eVar.h) {
+            if (w3eVar.d == null || w3eVar.e == null) {
+                return;
+            }
+            w3e.j.b("all networks are unavailable.", new Object[0]);
+            w3eVar.d.clear();
+            w3eVar.e.clear();
+            w3eVar.b();
+        }
+    }
+
+    @Override // android.net.ConnectivityManager.NetworkCallback
+    public final void onAvailable(Network network) {
     }
 }

@@ -1,100 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class jc2 extends xe9 {
-    public final Context c;
-    public ArrayList d = new ArrayList();
-    public ArrayList e = new ArrayList();
-    public ic2 f;
-    public final /* synthetic */ kc2 h;
+public final /* synthetic */ class jc2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lc2 b;
 
-    public jc2(kc2 kc2Var, Context context) {
-        this.h = kc2Var;
-        this.c = context;
+    public /* synthetic */ jc2(lc2 lc2Var, byte b) {
+        this.a = b;
+        this.b = lc2Var;
     }
 
-    @Override // df9
-    public final void A(zf9 zf9Var) {
-        View view = zf9Var.a;
-        if (view instanceof ip6) {
-            ((ip6) view).a();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        lc2 lc2Var = this.b;
+        switch (b) {
+            case 0:
+                lc2Var.y.d.Q = false;
+                break;
+            default:
+                lc2Var.y.d.Q = false;
+                break;
         }
-    }
-
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        return zf9Var.f != 1;
-    }
-
-    public final void E(ArrayList arrayList, ArrayList arrayList2) {
-        kc2 kc2Var = this.h;
-        if (kc2Var.O) {
-            this.d = arrayList;
-            this.e = arrayList2;
-            if (kc2Var.b.getAdapter() == kc2Var.e) {
-                kc2Var.d.c();
-            }
-            super.f();
-        }
-    }
-
-    public final void F(String str) {
-        if (this.f != null) {
-            Utilities.g.a(this.f);
-            this.f = null;
-        }
-        if (TextUtils.isEmpty(str)) {
-            this.d.clear();
-            this.e.clear();
-            super.f();
-        } else {
-            cr3 cr3Var = Utilities.g;
-            ic2 ic2Var = new ic2(this, str, (byte) 0);
-            this.f = ic2Var;
-            cr3Var.c(ic2Var, 300L);
-        }
-    }
-
-    @Override // df9
-    public final int b() {
-        return this.d.size();
-    }
-
-    @Override // df9
-    public final int d(int i) {
-        return 0;
-    }
-
-    @Override // df9
-    public final void t(zf9 zf9Var, int i) {
-        TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
-        String K = ve2.K(chat, false);
-        CharSequence charSequence = (CharSequence) this.e.get(i);
-        CharSequence charSequence2 = null;
-        if (charSequence != null && !TextUtils.isEmpty(K)) {
-            if (charSequence.toString().startsWith("@" + K)) {
-                charSequence2 = charSequence;
-                charSequence = null;
-            }
-        }
-        ip6 ip6Var = (ip6) zf9Var.a;
-        ip6Var.setTag(Integer.valueOf(i));
-        ip6Var.c(chat, charSequence, charSequence2, false);
-    }
-
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        ip6 ip6Var = new ip6(this.c, 6, 2, false, null);
-        hxb.h(jwb.d6, null, ip6Var);
-        return new ie9(ip6Var);
     }
 }

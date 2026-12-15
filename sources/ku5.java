@@ -1,87 +1,56 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ku5 extends nu5 {
-    public final /* synthetic */ byte d;
-    public final /* synthetic */ lu5 e;
+public final class ku5 implements le6 {
+    public static final ku5 b = new ku5(null);
+    public static final w86 c = new w86(ku5.class, (byte) 0);
+    public final Object a;
 
-    public /* synthetic */ ku5(lu5 lu5Var, byte b) {
-        this.d = b;
-        this.e = lu5Var;
+    public ku5(Object obj) {
+        this.a = obj;
     }
 
-    @Override // vt5, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        byte b = this.d;
-        lu5 lu5Var = this.e;
-        switch (b) {
-            case 0:
-                if (obj instanceof by7) {
-                    by7 by7Var = (by7) obj;
-                    if (by7Var.a() > 0) {
-                        if (((jh9) lu5Var).e.b(by7Var.a) == by7Var.a()) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return ((jh9) lu5Var).contains(obj);
+    @Override // le6
+    public final void b(Runnable runnable, Executor executor) {
+        try {
+            executor.execute(runnable);
+        } catch (Exception e) {
+            c.a().log(Level.SEVERE, "RuntimeException while executing runnable " + runnable + " with executor " + executor, (Throwable) e);
         }
     }
 
-    @Override // nu5, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        switch (this.d) {
-            case 0:
-                return this.e.hashCode();
-            default:
-                return super.hashCode();
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        return false;
     }
 
-    @Override // vt5
-    public final int i(int i, Object[] objArr) {
-        return h().i(i, objArr);
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        timeUnit.getClass();
+        return this.a;
     }
 
-    @Override // vt5
-    public final boolean m() {
-        switch (this.d) {
-            case 0:
-                return false;
-            default:
-                return true;
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n, reason: merged with bridge method [inline-methods] */
-    public final bic iterator() {
-        return h().listIterator(0);
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return true;
     }
 
-    @Override // nu5
-    public final bu5 r() {
-        return new zu5(this);
+    public final String toString() {
+        return super.toString() + "[status=SUCCESS, result=[" + this.a + "]]";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.d;
-        lu5 lu5Var = this.e;
-        switch (b) {
-            case 0:
-                jh9 jh9Var = (jh9) lu5Var;
-                ku5 ku5Var = jh9Var.h;
-                if (ku5Var == null) {
-                    ku5Var = new ku5(jh9Var, (byte) 1);
-                    jh9Var.h = ku5Var;
-                }
-                return ku5Var.size();
-            default:
-                return ((jh9) lu5Var).e.c;
-        }
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.a;
     }
 }

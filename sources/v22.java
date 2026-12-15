@@ -4,24 +4,24 @@ import android.text.Editable;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public interface v22 {
-    void D0(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
+    void A(p1 p1Var);
 
-    boolean E0();
+    void B0();
 
-    void a0();
+    void C1(int i, boolean z, boolean z2, int i2, int i3, long j, boolean z3, boolean z4, long j2);
 
-    void h0();
+    void M0();
 
-    void m(p1 p1Var);
+    void T0(Object obj);
 
-    void o0(Object obj);
+    boolean U1();
 
-    boolean w();
+    boolean V();
 
-    void y0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
+    void V0(ArrayList arrayList, Editable editable, boolean z, int i, int i2, long j, boolean z2, long j2);
 
-    void z0(TLRPC.User user);
+    void i1(TLRPC.User user);
 }

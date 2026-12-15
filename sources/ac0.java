@@ -1,16 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Build;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class ac0 {
-    public final String a;
-    public final long b;
-    public final int c;
+    public final boolean a;
 
-    public ac0(String str, long j, int i) {
-        this.a = str;
-        this.b = j;
-        this.c = i;
+    public ac0(boolean z) {
+        String str = Build.VERSION.RELEASE;
+        String str2 = Build.VERSION.CODENAME;
+        if (str == null) {
+            oad.f("Null osRelease");
+            throw null;
+        }
+        if (str2 != null) {
+            this.a = z;
+        } else {
+            oad.f("Null osCodeName");
+            throw null;
+        }
     }
 
     public final boolean equals(Object obj) {
@@ -21,41 +30,19 @@ public final class ac0 {
             return false;
         }
         ac0 ac0Var = (ac0) obj;
-        String str = ac0Var.a;
-        String str2 = this.a;
-        if (str2 == null) {
-            if (str != null) {
-                return false;
-            }
-        } else if (!str2.equals(str)) {
+        String str = Build.VERSION.RELEASE;
+        if (!str.equals(str)) {
             return false;
         }
-        if (this.b != ac0Var.b) {
-            return false;
-        }
-        int i = ac0Var.c;
-        int i2 = this.c;
-        return i2 == 0 ? i == 0 : zr8.c(i2, i);
+        String str2 = Build.VERSION.CODENAME;
+        return str2.equals(str2) && this.a == ac0Var.a;
     }
 
     public final int hashCode() {
-        String str = this.a;
-        int hashCode = str == null ? 0 : str.hashCode();
-        long j = this.b;
-        int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
-        int i2 = this.c;
-        return i ^ (i2 != 0 ? zr8.F(i2) : 0);
+        return ((((Build.VERSION.RELEASE.hashCode() ^ 1000003) * 1000003) ^ Build.VERSION.CODENAME.hashCode()) * 1000003) ^ (this.a ? 1231 : 1237);
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("TokenResult{token=");
-        sb.append(this.a);
-        sb.append(", tokenExpirationTimestamp=");
-        sb.append(this.b);
-        sb.append(", responseCode=");
-        int i = this.c;
-        sb.append(i != 1 ? i != 2 ? i != 3 ? "null" : "AUTH_ERROR" : "BAD_CONFIG" : "OK");
-        sb.append("}");
-        return sb.toString();
+        return "OsData{osRelease=" + Build.VERSION.RELEASE + ", osCodeName=" + Build.VERSION.CODENAME + ", isRooted=" + this.a + "}";
     }
 }

@@ -1,23 +1,16 @@
 // default package
 
-import android.app.PendingIntent;
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class oif extends c4 {
-    public static final Parcelable.Creator<oif> CREATOR = new qdf((byte) 13);
-    public final PendingIntent a;
-
-    public oif(PendingIntent pendingIntent) {
-        this.a = pendingIntent;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.k(parcel, 1, this.a, i);
-        i7f.s(parcel, r);
+public abstract class oif {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, ekf ekfVar, Object obj, Object obj2) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(ekfVar, obj, obj2)) {
+            if (atomicReferenceFieldUpdater.get(ekfVar) != obj && atomicReferenceFieldUpdater.get(ekfVar) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

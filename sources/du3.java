@@ -1,21 +1,80 @@
 // default package
 
-import android.widget.AbsListView;
-import java.lang.reflect.Field;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.Objects;
+import java.util.Arrays;
+import java.util.UUID;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class du3 {
-    public static final Field a;
+public final class du3 implements Parcelable {
+    public static final Parcelable.Creator<du3> CREATOR = new p41((byte) 16);
+    public int a;
+    public final UUID b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
 
-    static {
-        Field field = null;
-        try {
-            field = AbsListView.class.getDeclaredField("mIsChildViewEnabled");
-            field.setAccessible(true);
-        } catch (NoSuchFieldException e) {
-            e.printStackTrace();
+    public du3(Parcel parcel) {
+        this.b = new UUID(parcel.readLong(), parcel.readLong());
+        this.c = parcel.readString();
+        String readString = parcel.readString();
+        String str = gmc.a;
+        this.d = readString;
+        this.e = parcel.createByteArray();
+    }
+
+    public final boolean a(UUID uuid) {
+        UUID uuid2 = a71.b;
+        UUID uuid3 = this.b;
+        return uuid2.equals(uuid3) || uuid.equals(uuid3);
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof du3)) {
+            return false;
         }
-        a = field;
+        if (obj == this) {
+            return true;
+        }
+        du3 du3Var = (du3) obj;
+        return Objects.equals(this.c, du3Var.c) && Objects.equals(this.d, du3Var.d) && Objects.equals(this.b, du3Var.b) && Arrays.equals(this.e, du3Var.e);
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int hashCode = this.b.hashCode() * 31;
+        String str = this.c;
+        int hashCode2 = Arrays.hashCode(this.e) + zu2.h((hashCode + (str == null ? 0 : str.hashCode())) * 31, 31, this.d);
+        this.a = hashCode2;
+        return hashCode2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        UUID uuid = this.b;
+        parcel.writeLong(uuid.getMostSignificantBits());
+        parcel.writeLong(uuid.getLeastSignificantBits());
+        parcel.writeString(this.c);
+        parcel.writeString(this.d);
+        parcel.writeByteArray(this.e);
+    }
+
+    public du3(UUID uuid, String str, String str2, byte[] bArr) {
+        uuid.getClass();
+        this.b = uuid;
+        this.c = str;
+        str2.getClass();
+        this.d = qm7.n(str2);
+        this.e = bArr;
     }
 }

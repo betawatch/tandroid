@@ -1,81 +1,98 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import android.widget.PopupWindow;
+import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class a04 {
-    public static final ThreadLocal d = new ThreadLocal();
-    public final int a;
-    public final k7d b;
-    public volatile byte c = 0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class a04 extends PopupWindow {
+    public static Field f;
+    public static final g8 g = new g8();
+    public ViewTreeObserver.OnScrollChangedListener a;
+    public ViewTreeObserver b;
+    public final zz3 c;
+    public boolean d;
+    public final int e;
 
-    public a04(k7d k7dVar, int i) {
-        this.b = k7dVar;
-        this.a = i;
+    public a04(zz3 zz3Var) {
+        super(zz3Var);
+        this.e = bm.M(bm.R1() ? 40.0f : 32.0f);
+        this.c = zz3Var;
+        setOutsideTouchable(true);
+        setClippingEnabled(true);
+        setInputMethodMode(2);
+        setSoftInputMode(0);
+        zz3Var.setFocusableInTouchMode(true);
+        zz3Var.setOnKeyListener(new y6(this, (byte) 3));
     }
 
-    public final int a(int i) {
-        nl7 b = b();
-        int a = b.a(16);
-        if (a == 0) {
-            return 0;
-        }
-        ByteBuffer byteBuffer = b.b;
-        int i2 = a + b.a;
-        return byteBuffer.getInt(byteBuffer.getInt(i2) + i2 + 4 + (i << 2));
-    }
-
-    public final nl7 b() {
-        ThreadLocal threadLocal = d;
-        nl7 nl7Var = (nl7) threadLocal.get();
-        if (nl7Var == null) {
-            nl7Var = new nl7();
-            threadLocal.set(nl7Var);
-        }
-        ol7 ol7Var = (ol7) this.b.a;
-        int a = ol7Var.a(6);
-        if (a != 0) {
-            int i = a + ol7Var.a;
-            int i2 = ol7Var.b.getInt(i) + i + 4 + (this.a << 2);
-            int i3 = ol7Var.b.getInt(i2) + i2;
-            ByteBuffer byteBuffer = ol7Var.b;
-            nl7Var.b = byteBuffer;
-            if (byteBuffer != null) {
-                nl7Var.a = i3;
-                int i4 = i3 - byteBuffer.getInt(i3);
-                nl7Var.c = i4;
-                nl7Var.d = nl7Var.b.getShort(i4);
-                return nl7Var;
+    public final void a(View view) {
+        if (this.a != null) {
+            ViewTreeObserver viewTreeObserver = view.getWindowToken() != null ? view.getViewTreeObserver() : null;
+            ViewTreeObserver viewTreeObserver2 = this.b;
+            if (viewTreeObserver != viewTreeObserver2) {
+                if (viewTreeObserver2 != null && viewTreeObserver2.isAlive()) {
+                    this.b.removeOnScrollChangedListener(this.a);
+                }
+                this.b = viewTreeObserver;
+                if (viewTreeObserver != null) {
+                    viewTreeObserver.addOnScrollChangedListener(this.a);
+                }
             }
-            nl7Var.a = 0;
-            nl7Var.c = 0;
-            nl7Var.d = 0;
         }
-        return nl7Var;
     }
 
-    public final String toString() {
-        int i;
-        StringBuilder sb = new StringBuilder();
-        sb.append(super.toString());
-        sb.append(", id:");
-        nl7 b = b();
-        int a = b.a(4);
-        sb.append(Integer.toHexString(a != 0 ? b.b.getInt(a + b.a) : 0));
-        sb.append(", codepoints:");
-        nl7 b2 = b();
-        int a2 = b2.a(16);
-        if (a2 != 0) {
-            int i2 = a2 + b2.a;
-            i = b2.b.getInt(b2.b.getInt(i2) + i2);
-        } else {
-            i = 0;
+    @Override // android.widget.PopupWindow
+    public final void dismiss() {
+        ViewTreeObserver viewTreeObserver;
+        setFocusable(false);
+        try {
+            super.dismiss();
+        } catch (Exception unused) {
         }
-        for (int i3 = 0; i3 < i; i3++) {
-            sb.append(Integer.toHexString(a(i3)));
-            sb.append(" ");
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
         }
-        return sb.toString();
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAsDropDown(View view, int i, int i2) {
+        try {
+            super.showAsDropDown(view, i, i2);
+            a(view);
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void showAtLocation(View view, int i, int i2, int i3) {
+        ViewTreeObserver viewTreeObserver;
+        super.showAtLocation(view, i, i2, i3);
+        if (this.a == null || (viewTreeObserver = this.b) == null) {
+            return;
+        }
+        if (viewTreeObserver.isAlive()) {
+            this.b.removeOnScrollChangedListener(this.a);
+        }
+        this.b = null;
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2, int i3, int i4) {
+        super.update(view, i, i2, i3, i4);
+        a(view);
+    }
+
+    @Override // android.widget.PopupWindow
+    public final void update(View view, int i, int i2) {
+        super.update(view, i, i2);
+        a(view);
     }
 }

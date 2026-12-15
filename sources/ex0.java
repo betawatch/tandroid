@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class ex0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,25 +29,25 @@ public final /* synthetic */ class ex0 implements Runnable {
             case 1:
                 if (!fy0Var.e0 && fy0Var.L != 0) {
                     TLRPC.TL_messages_prolongWebView tL_messages_prolongWebView = new TLRPC.TL_messages_prolongWebView();
-                    tL_messages_prolongWebView.bot = li7.s1(fy0Var.I).o1(fy0Var.J);
-                    tL_messages_prolongWebView.peer = li7.s1(fy0Var.I).j1(fy0Var.K);
+                    tL_messages_prolongWebView.bot = ij7.s1(fy0Var.I).o1(fy0Var.J);
+                    tL_messages_prolongWebView.peer = ij7.s1(fy0Var.I).j1(fy0Var.K);
                     tL_messages_prolongWebView.query_id = fy0Var.L;
                     tL_messages_prolongWebView.silent = false;
                     if (fy0Var.M != 0) {
-                        ifa.B(fy0Var.I);
+                        nga.B(fy0Var.I);
                         int i = fy0Var.M;
                         TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = new TLRPC.TL_inputReplyToMessage();
                         tL_inputReplyToMessage.reply_to_msg_id = i;
                         tL_messages_prolongWebView.reply_to = tL_inputReplyToMessage;
                         if (fy0Var.N != 0) {
-                            tL_inputReplyToMessage.monoforum_peer_id = li7.s1(fy0Var.I).j1(fy0Var.N);
+                            tL_inputReplyToMessage.monoforum_peer_id = ij7.s1(fy0Var.I).j1(fy0Var.N);
                             tL_messages_prolongWebView.reply_to.flags |= 32;
                         }
                         tL_messages_prolongWebView.flags |= 1;
                     } else if (fy0Var.N != 0) {
                         TLRPC.TL_inputReplyToMonoForum tL_inputReplyToMonoForum = new TLRPC.TL_inputReplyToMonoForum();
                         tL_messages_prolongWebView.reply_to = tL_inputReplyToMonoForum;
-                        tL_inputReplyToMonoForum.monoforum_peer_id = li7.s1(fy0Var.I).j1(fy0Var.N);
+                        tL_inputReplyToMonoForum.monoforum_peer_id = ij7.s1(fy0Var.I).j1(fy0Var.N);
                         tL_messages_prolongWebView.flags |= 1;
                     }
                     ConnectionsManager.getInstance(fy0Var.I).sendRequest(tL_messages_prolongWebView, new bx0(fy0Var, b2));
@@ -78,7 +78,7 @@ public final /* synthetic */ class ex0 implements Runnable {
                 float swipeOffsetY = wx0Var.getSwipeOffsetY();
                 Paint paint = fy0Var.Q;
                 if (swipeOffsetY > 0.0f) {
-                    paint.setAlpha((int) ((1.0f - i2f.a(wx0Var.getSwipeOffsetY() / wx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
+                    paint.setAlpha((int) ((1.0f - c4f.a(wx0Var.getSwipeOffsetY() / wx0Var.getHeight(), 0.0f, 1.0f)) * 64.0f));
                 } else {
                     paint.setAlpha(64);
                 }
@@ -86,11 +86,11 @@ public final /* synthetic */ class ex0 implements Runnable {
                 fy0Var.E.l(false, false);
                 if (fy0Var.d != null) {
                     float f = (1.0f - (Math.min(wx0Var.getTopActionBarOffsetY(), wx0Var.getTranslationY() - wx0Var.getTopActionBarOffsetY()) / wx0Var.getTopActionBarOffsetY()) > 0.5f ? 1 : 0) * 100.0f;
-                    zxa zxaVar = fy0Var.d;
-                    aya ayaVar = zxaVar.m;
-                    if (((float) ayaVar.i) != f) {
-                        ayaVar.i = f;
-                        zxaVar.h();
+                    jza jzaVar = fy0Var.d;
+                    kza kzaVar = jzaVar.m;
+                    if (((float) kzaVar.i) != f) {
+                        kzaVar.i = f;
+                        jzaVar.h();
                     }
                 }
                 if (fy0Var.f0) {
@@ -106,7 +106,7 @@ public final /* synthetic */ class ex0 implements Runnable {
             case 9:
                 Activity activity = fy0Var.m0;
                 if (activity instanceof LaunchActivity) {
-                    ((LaunchActivity) activity).t0(hw1.ha(fy0Var.J));
+                    ((LaunchActivity) activity).t0(gw1.da(fy0Var.J));
                 }
                 fy0Var.m(true);
                 break;
@@ -117,13 +117,13 @@ public final /* synthetic */ class ex0 implements Runnable {
                 xx0Var.v("settings_button_pressed", null);
                 break;
             case 11:
-                rx6.d0(fy0Var.I).z0(fy0Var.J, rx6.f2 ? 1 : 0, null);
+                my6.d0(fy0Var.I).z0(fy0Var.J, my6.f2 ? 1 : 0, null);
                 break;
             case 12:
-                v11.u(fy0Var.getContext(), jh6.M0(2131752868, null));
+                v11.u(fy0Var.getContext(), fi6.M0(2131752868, null));
                 break;
             case 13:
-                kj9.z0(fy0Var.I, fy0Var.getContext(), new m41(x21.a(fy0Var.getContext()), fy0Var.G), fy0Var.J);
+                lk9.z0(fy0Var.I, fy0Var.getContext(), new m41(x21.a(fy0Var.getContext()), fy0Var.G), fy0Var.J);
                 break;
             case 14:
                 fy0.l(fy0Var.I, fy0Var.J, new ex0(fy0Var, (byte) 15));

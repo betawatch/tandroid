@@ -1,98 +1,76 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.CornerPathEffect;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class et3 extends View {
-    public final Paint a;
-    public final TextPaint b;
-    public final StaticLayout c;
-    public final float d;
-    public final float e;
-    private final Path f;
-    public kf3 h;
-    public boolean n;
-    public final fn r;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class et3 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ it3 b;
 
-    public et3(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        TextPaint textPaint = new TextPaint(1);
-        this.b = textPaint;
-        this.f = new Path();
-        fn fnVar = new fn(this);
-        this.r = fnVar;
-        paint.setColor(-869783512);
-        paint.setPathEffect(new CornerPathEffect(am.M(6.0f)));
-        textPaint.setTextSize(am.M(14.0f));
-        textPaint.setColor(-1);
-        StaticLayout staticLayout = new StaticLayout(TextUtils.ellipsize(jh6.N0("StoryDraftSaved"), textPaint, r1.x, TextUtils.TruncateAt.END), textPaint, am.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        this.c = staticLayout;
-        this.d = staticLayout.getLineCount() > 0 ? staticLayout.getLineWidth(0) : 0.0f;
-        this.e = staticLayout.getLineCount() > 0 ? staticLayout.getLineLeft(0) : 0.0f;
-        fnVar.e(true, 0.0f);
+    public /* synthetic */ et3(it3 it3Var, byte b) {
+        this.a = b;
+        this.b = it3Var;
     }
 
-    public final void a(boolean z) {
-        kf3 kf3Var;
-        if (!z && (kf3Var = this.h) != null) {
-            am.r(kf3Var);
-            this.h = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        it3 it3Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = new ArrayList();
+                ArrayList arrayList2 = new ArrayList();
+                ArrayList arrayList3 = new ArrayList();
+                try {
+                    it3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1 AND rowid NOT IN (SELECT rowid FROM downloading_documents WHERE state = 1 ORDER BY date DESC LIMIT 100)").stepThis().dispose();
+                    SQLiteCursor queryFinalized = it3Var.getMessagesStorage().b.queryFinalized("SELECT data, state FROM downloading_documents ORDER BY date DESC", new Object[0]);
+                    while (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        int intValue = queryFinalized.intValue(1);
+                        if (byteBufferValue != null) {
+                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            if (TLdeserialize != null) {
+                                TLdeserialize.readAttachPath(byteBufferValue, wkc.h(it3Var.currentAccount).n);
+                                xa7 xa7Var = new xa7(it3Var.currentAccount, TLdeserialize, false, false);
+                                arrayList3.add(xa7Var);
+                                if (intValue == 0) {
+                                    arrayList.add(xa7Var);
+                                } else {
+                                    arrayList2.add(xa7Var);
+                                }
+                            }
+                            byteBufferValue.reuse();
+                        }
+                    }
+                    queryFinalized.dispose();
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                }
+                it3Var.getFileLoader().m(arrayList);
+                it3Var.getFileLoader().m(arrayList2);
+                bm.f3(new g33(it3Var, arrayList, arrayList2, (byte) 11));
+                break;
+            case 1:
+                it3Var.getNotificationCenter().a(it3Var, ov7.b2);
+                it3Var.getNotificationCenter().a(it3Var, ov7.a2);
+                it3Var.getNotificationCenter().a(it3Var, ov7.Z1);
+                it3Var.getNotificationCenter().a(it3Var, ov7.Y1);
+                it3Var.getNotificationCenter().a(it3Var, ov7.T1);
+                it3Var.getNotificationCenter().a(it3Var, ov7.U1);
+                it3Var.s(false);
+                break;
+            default:
+                try {
+                    it3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
         }
-        this.n = z;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float d = this.r.d(this.n);
-        if (d <= 0.0f) {
-            return;
-        }
-        canvas.save();
-        canvas.translate(0.0f, (this.n ? r63.k.getInterpolation(d) : 1.0f) * am.M(12.0f));
-        float interpolation = r63.h.getInterpolation(d);
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        float M = am.M(22.0f) + this.d;
-        float min = (measuredWidth / 2.0f) - Math.min(am.M(135.0f), 0.35f * measuredWidth);
-        float w = kq1.w(M, 2.0f, min, am.M(8.0f));
-        this.f.rewind();
-        this.f.moveTo(w, 0.0f);
-        float f = M + w;
-        this.f.lineTo(f, 0.0f);
-        this.f.lineTo(f, measuredHeight - am.M(18.0f));
-        this.f.lineTo(am.M(7.0f) + min, measuredHeight - am.M(18.0f));
-        this.f.lineTo(am.M(1.0f) + min, measuredHeight - am.M(12.0f));
-        this.f.lineTo(min - am.M(1.0f), measuredHeight - am.M(12.0f));
-        this.f.lineTo(min - am.M(7.0f), measuredHeight - am.M(18.0f));
-        this.f.lineTo(w, measuredHeight - am.M(18.0f));
-        this.f.close();
-        Paint paint = this.a;
-        paint.setAlpha((int) (204.0f * interpolation));
-        canvas.drawPath(this.f, paint);
-        canvas.save();
-        StaticLayout staticLayout = this.c;
-        canvas.translate((w + am.M(11.0f)) - this.e, ((measuredHeight - am.M(18.0f)) - staticLayout.getHeight()) / 2.0f);
-        this.b.setAlpha((int) (interpolation * 255.0f));
-        staticLayout.draw(canvas);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        setMeasuredDimension(View.MeasureSpec.getSize(i), am.M(50.0f));
     }
 }

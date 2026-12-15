@@ -1,51 +1,35 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cvc implements ValueAnimator.AnimatorUpdateListener {
+public final class cvc implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ evc b;
+    public final /* synthetic */ fvc b;
 
-    public /* synthetic */ cvc(evc evcVar, byte b) {
+    public /* synthetic */ cvc(fvc fvcVar, byte b) {
         this.a = b;
-        this.b = evcVar;
+        this.b = fvcVar;
     }
 
     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
     public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        evc evcVar = this.b;
+        fvc fvcVar = this.b;
         switch (b) {
             case 0:
-                evcVar.getClass();
-                evcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
-                evcVar.U.c();
-                break;
-            case 1:
-                evcVar.J = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                evcVar.invalidate();
-                evcVar.U.c();
-                break;
-            case 2:
-                evcVar.getClass();
-                evcVar.I = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
-                evcVar.U.c();
-                break;
-            case 3:
-                evcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
-                break;
-            case 4:
-                evcVar.G = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = fvcVar.d;
+                layoutParams.x = (int) floatValue;
+                bm.Q3(fvcVar.c, fvcVar.a, layoutParams);
                 break;
             default:
-                evcVar.F = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                evcVar.invalidate();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = fvcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                bm.Q3(fvcVar.c, fvcVar.a, layoutParams2);
                 break;
         }
     }

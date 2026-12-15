@@ -1,81 +1,79 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jdb implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class jdb extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ jdb(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        yhc.h(new jdb());
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        Object obj = this.c;
-        Object obj2 = this.b;
-        switch (b) {
-            case 0:
-                kdb kdbVar = (kdb) obj2;
-                v85[] v85VarArr = (v85[]) obj;
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                for (int i = 0; i < v85VarArr.length; i++) {
-                    kdbVar.c[i] = (kdbVar.d[i] * floatValue) + ((1.0f - floatValue) * kdbVar.e[i]);
-                }
-                kdbVar.invalidate();
-                break;
-            case 1:
-                tnb tnbVar = (tnb) obj2;
-                tnbVar.getClass();
-                ((snb) obj).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                tnbVar.i();
-                break;
-            case 2:
-                ((View) ((oad) ((uj9) obj2).b).d.getParent()).invalidate();
-                break;
-            case 3:
-                View view = (View) obj2;
-                View view2 = (View) obj;
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                float f = 1.0f - floatValue2;
-                view.setTranslationY(am.M(8.0f) * f);
-                view.setAlpha(floatValue2);
-                view2.setTranslationY((-am.M(6.0f)) * floatValue2);
-                view2.setAlpha(f);
-                break;
-            case 4:
-                evc evcVar = (evc) obj2;
-                rrc rrcVar = (rrc) obj;
-                rrcVar.h = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                rrcVar.c();
-                int i2 = rrcVar.h;
-                if (((i2 >= 0 && i2 <= 2) || (i2 >= 180 && i2 <= 182)) && evcVar.S) {
-                    evcVar.R.pause();
-                    AnimatorSet animatorSet = evcVar.Q;
-                    if (animatorSet != null) {
-                        animatorSet.pause();
-                        break;
-                    }
-                }
-                break;
-            case 5:
-                ((jwc) obj2).d = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ((d97) obj).invalidate();
-                break;
-            default:
-                qwc qwcVar = (qwc) obj2;
-                qwcVar.g = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (qwcVar.c - r0)) + qwcVar.e);
-                qwcVar.h = (int) ((((Float) valueAnimator.getAnimatedValue()).floatValue() * (qwcVar.d - r0)) + qwcVar.f);
-                ((bvc) obj).invalidate();
-                break;
+    @Override // yhc
+    public final void a(ag9 ag9Var, View view, zhc zhcVar) {
+        kdb kdbVar = (kdb) view;
+        boolean z = false;
+        kdbVar.b(zhcVar != null && zhcVar.e, true);
+        if ((ag9Var instanceof pjc) && ((pjc) ag9Var).l3) {
+            z = true;
         }
+        kdbVar.c(z);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:23:0x0078  */
+    @Override // yhc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        int i = kjcVar.f;
+        kdb kdbVar = (kdb) view;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) zhcVar.H;
+        boolean z2 = false;
+        kdbVar.d(tL_messages_stickerSet, z, false);
+        kdbVar.b(zhcVar.e, false);
+        kdbVar.c(pjcVar.l3);
+        kdbVar.setOnOptionsClick(zhcVar.E);
+        kdbVar.E.setOnClickListener(zhcVar.F);
+        kdbVar.F.setOnClickListener(zhcVar.F);
+        kdbVar.G.setOnClickListener(zhcVar.F);
+        TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+        if (stickerSet == null || !stickerSet.emojis) {
+            return;
+        }
+        int i2 = 1;
+        boolean D0 = my6.d0(i).D0(tL_messages_stickerSet.set.id, true);
+        boolean p = wkc.h(i).p();
+        boolean z3 = !p;
+        if (!p) {
+            for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                if (xa7.o3(tL_messages_stickerSet.documents.get(i3))) {
+                }
+            }
+            if (z2) {
+                i2 = D0 ? 4 : 3;
+            } else if (D0 && !tL_messages_stickerSet.set.official) {
+                i2 = 2;
+            }
+            kdbVar.e(i2);
+        }
+        z2 = z3;
+        if (z2) {
+        }
+        kdbVar.e(i2);
+    }
+
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        kdb kdbVar = new kdb(context, 1);
+        if (ag9Var instanceof pjc) {
+            kdbVar.setOnReorderButtonTouchListener(new h8((pjc) ag9Var, kdbVar, (byte) 7));
+        }
+        return kdbVar;
     }
 }

@@ -1,219 +1,215 @@
 // default package
 
+import android.content.Context;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.SparseArray;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ieb implements RequestDelegate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ leb b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ieb extends zf9 {
+    public final Context c;
+    public int d;
+    public final SparseArray e = new SparseArray();
+    public final SparseArray f = new SparseArray();
+    public int h;
+    public int n;
+    public final /* synthetic */ meb r;
 
-    public /* synthetic */ ieb(leb lebVar, byte b) {
-        this.a = b;
-        this.b = lebVar;
+    public ieb(meb mebVar, Context context) {
+        this.r = mebVar;
+        this.c = context;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        xs7 xs7Var;
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        return false;
+    }
+
+    @Override // fg9
+    public final int b() {
+        return this.h;
+    }
+
+    @Override // fg9
+    public final int d(int i) {
+        meb mebVar = this.r;
+        if (mebVar.M1 == null) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = mebVar.I1;
+            return (tL_messages_stickerSet == null || tL_messages_stickerSet.documents.size() != i) ? 0 : 3;
+        }
+        Object obj = this.e.get(i);
+        if (obj != null) {
+            return !(obj instanceof TLRPC.Document) ? 2 : 0;
+        }
+        return 1;
+    }
+
+    @Override // fg9
+    public final void f() {
         int i;
-        boolean z;
         int i2;
         int i3;
-        boolean z2;
-        int i4;
-        int i5;
-        ArrayList arrayList;
-        int i6;
-        switch (this.a) {
-            case 0:
-                leb lebVar = this.b;
-                long j = lebVar.K;
-                String str = lebVar.f;
-                boolean z3 = lebVar.b;
-                kgb kgbVar = lebVar.c;
-                int i7 = lebVar.N.a;
-                byte b = 1;
-                cib cibVar = null;
-                if (tLObject instanceof TLRPC.Updates) {
-                    lebVar.J = false;
-                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
-                    if (kgbVar.b0) {
-                        li7.s1(i7).Z3(updates, false);
-                        am.f3(new jeb(lebVar, b));
-                        break;
+        meb mebVar = this.r;
+        if (mebVar.M1 != null) {
+            int measuredWidth = mebVar.i1.getMeasuredWidth();
+            if (measuredWidth == 0) {
+                measuredWidth = bm.q.x;
+            }
+            int M = measuredWidth / bm.M(72.0f);
+            this.d = M;
+            mebVar.C1.x1(M);
+            SparseArray sparseArray = this.e;
+            sparseArray.clear();
+            SparseArray sparseArray2 = this.f;
+            sparseArray2.clear();
+            this.h = 0;
+            this.n = 0;
+            for (int i4 = 0; i4 < mebVar.M1.size(); i4++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) mebVar.M1.get(i4);
+                List list = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
+                if (list != null) {
+                    list = list.subList(0, Math.min(list.size(), this.d));
+                }
+                if (list != null && (!list.isEmpty() || stickerSetCovered.cover != null)) {
+                    this.n++;
+                    sparseArray2.put(this.h, stickerSetCovered);
+                    int i5 = this.h;
+                    this.h = i5 + 1;
+                    sparseArray.put(i5, Integer.valueOf(i4));
+                    int i6 = this.h / this.d;
+                    if (list.isEmpty()) {
+                        sparseArray.put(this.h, stickerSetCovered.cover);
+                        i = 1;
                     } else {
-                        int i8 = 0;
-                        int i9 = 0;
-                        TL_stories.StoryItem storyItem = null;
-                        while (i8 < updates.updates.size()) {
-                            if (updates.updates.get(i8) instanceof TL_stories.TL_updateStory) {
-                                TL_stories.StoryItem storyItem2 = ((TL_stories.TL_updateStory) updates.updates.get(i8)).story;
-                                storyItem2.attachPath = lebVar.e;
-                                storyItem2.firstFramePath = str;
-                                storyItem2.justUploaded = !z3;
-                                int i10 = storyItem2.id;
-                                if (storyItem == null) {
-                                    storyItem = storyItem2;
-                                } else {
-                                    storyItem.media = storyItem2.media;
-                                }
-                                i9 = i10;
-                            }
-                            if (updates.updates.get(i8) instanceof TL_update.TL_updateStoryID) {
-                                TL_update.TL_updateStoryID tL_updateStoryID = (TL_update.TL_updateStoryID) updates.updates.get(i8);
-                                if (storyItem == null) {
-                                    storyItem = new TL_stories.TL_storyItem();
-                                    int currentTime = ConnectionsManager.getInstance(i7).getCurrentTime();
-                                    storyItem.date = currentTime;
-                                    int i11 = kgbVar.I0;
-                                    if (i11 == Integer.MAX_VALUE) {
-                                        i11 = 86400;
-                                    }
-                                    storyItem.expire_date = currentTime + i11;
-                                    storyItem.parsedPrivacy = cibVar;
-                                    ArrayList arrayList2 = kgbVar.F0;
-                                    ArrayList<TLRPC.PrivacyRule> arrayList3 = new ArrayList<>();
-                                    int i12 = 0;
-                                    while (i12 < arrayList2.size()) {
-                                        TLRPC.InputPrivacyRule inputPrivacyRule = (TLRPC.InputPrivacyRule) arrayList2.get(i12);
-                                        int i13 = i8;
-                                        if (inputPrivacyRule != null) {
-                                            if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowAll) {
-                                                arrayList3.add(new TLRPC.TL_privacyValueAllowAll());
-                                            } else if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowCloseFriends) {
-                                                arrayList3.add(new TLRPC.TL_privacyValueAllowCloseFriends());
-                                            } else if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowContacts) {
-                                                arrayList3.add(new TLRPC.TL_privacyValueAllowContacts());
-                                            } else {
-                                                if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueDisallowUsers) {
-                                                    TLRPC.TL_inputPrivacyValueDisallowUsers tL_inputPrivacyValueDisallowUsers = (TLRPC.TL_inputPrivacyValueDisallowUsers) inputPrivacyRule;
-                                                    TLRPC.TL_privacyValueDisallowUsers tL_privacyValueDisallowUsers = new TLRPC.TL_privacyValueDisallowUsers();
-                                                    z2 = z3;
-                                                    i4 = i9;
-                                                    int i14 = 0;
-                                                    while (i14 < tL_inputPrivacyValueDisallowUsers.users.size()) {
-                                                        i14 = z7f.c(i14, 1, tL_inputPrivacyValueDisallowUsers.users.get(i14).user_id, tL_privacyValueDisallowUsers.users);
-                                                        i7 = i7;
-                                                        arrayList2 = arrayList2;
-                                                        i12 = i12;
-                                                    }
-                                                    i5 = i7;
-                                                    arrayList = arrayList2;
-                                                    i6 = i12;
-                                                    arrayList3.add(tL_privacyValueDisallowUsers);
-                                                } else {
-                                                    z2 = z3;
-                                                    i4 = i9;
-                                                    i5 = i7;
-                                                    arrayList = arrayList2;
-                                                    i6 = i12;
-                                                    if (inputPrivacyRule instanceof TLRPC.TL_inputPrivacyValueAllowUsers) {
-                                                        TLRPC.TL_inputPrivacyValueAllowUsers tL_inputPrivacyValueAllowUsers = (TLRPC.TL_inputPrivacyValueAllowUsers) inputPrivacyRule;
-                                                        TLRPC.TL_privacyValueAllowUsers tL_privacyValueAllowUsers = new TLRPC.TL_privacyValueAllowUsers();
-                                                        for (int i15 = 0; i15 < tL_inputPrivacyValueAllowUsers.users.size(); i15 = z7f.c(i15, 1, tL_inputPrivacyValueAllowUsers.users.get(i15).user_id, tL_privacyValueAllowUsers.users)) {
-                                                        }
-                                                        arrayList3.add(tL_privacyValueAllowUsers);
-                                                    }
-                                                }
-                                                i12 = i6 + 1;
-                                                i8 = i13;
-                                                z3 = z2;
-                                                i9 = i4;
-                                                i7 = i5;
-                                                arrayList2 = arrayList;
-                                            }
-                                        }
-                                        z2 = z3;
-                                        i4 = i9;
-                                        i5 = i7;
-                                        arrayList = arrayList2;
-                                        i6 = i12;
-                                        i12 = i6 + 1;
-                                        i8 = i13;
-                                        z3 = z2;
-                                        i9 = i4;
-                                        i7 = i5;
-                                        arrayList2 = arrayList;
-                                    }
-                                    i = i8;
-                                    z = z3;
-                                    i2 = i9;
-                                    i3 = i7;
-                                    storyItem.privacy = arrayList3;
-                                    storyItem.pinned = kgbVar.I0 == Integer.MAX_VALUE;
-                                    storyItem.dialogId = djc.h(i3).n;
-                                    storyItem.attachPath = lebVar.e;
-                                    storyItem.firstFramePath = str;
-                                    storyItem.id = tL_updateStoryID.id;
-                                    storyItem.justUploaded = !z;
-                                    i8 = i + 1;
-                                    z3 = z;
-                                    i9 = i2;
-                                    i7 = i3;
-                                    cibVar = null;
-                                }
-                            }
-                            i = i8;
-                            z = z3;
-                            i2 = i9;
-                            i3 = i7;
-                            i8 = i + 1;
-                            z3 = z;
-                            i9 = i2;
-                            i7 = i3;
-                            cibVar = null;
-                        }
-                        boolean z4 = z3;
-                        int i16 = i7;
-                        if (lebVar.w) {
-                            TL_stories.TL_stories_deleteStories tL_stories_deleteStories = new TL_stories.TL_stories_deleteStories();
-                            tL_stories_deleteStories.peer = li7.s1(i16).j1(j);
-                            tL_stories_deleteStories.id.add(Integer.valueOf(i9));
-                            ConnectionsManager.getInstance(i16).sendRequest(tL_stories_deleteStories, new ieb(lebVar, (byte) 1));
-                        } else {
-                            if ((i9 == 0 || z4) && storyItem != null) {
-                                TL_stories.TL_updateStory tL_updateStory = new TL_stories.TL_updateStory();
-                                tL_updateStory.peer = li7.s1(i16).y1(j);
-                                tL_updateStory.story = storyItem;
-                                am.f3(new sdb(lebVar, tL_updateStory, (byte) 5));
-                            }
-                            TLRPC.MessageMedia messageMedia = storyItem.media;
-                            if (messageMedia != null && storyItem.attachPath != null) {
-                                if (messageMedia.document != null) {
-                                    gf4.H(i16).g0(storyItem.attachPath, storyItem.media.document);
-                                } else {
-                                    TLRPC.Photo photo = messageMedia.photo;
-                                    if (photo != null) {
-                                        gf4.H(i16).g0(storyItem.attachPath, gf4.x(photo.sizes, ConnectionsManager.DEFAULT_DATACENTER_ID, false, null, false));
-                                    }
-                                }
-                            }
-                            am.f3(new tdb((Object) lebVar, j, (Object) storyItem, (byte) 1));
-                            li7.s1(i16).Y3(updates.updates, updates.users, updates.chats, false, updates.date);
+                        i = (int) Math.ceil(list.size() / this.d);
+                        for (int i7 = 0; i7 < list.size(); i7++) {
+                            sparseArray.put(this.h + i7, list.get(i7));
                         }
                     }
-                } else if (tLObject instanceof TL_bots.botPreviewMedia) {
-                    lebVar.M = (TL_bots.botPreviewMedia) tLObject;
-                } else if (tL_error != null && hg4.r(tL_error.text) && kgbVar.c0 != null && (xs7Var = kgbVar.d0) != null) {
-                    xs7Var.a(new keb(lebVar, (byte) 0));
-                    kgbVar.d0 = null;
-                    break;
-                } else if (tL_error != null && !z3) {
-                    am.f3(new sdb(lebVar, tL_error, (byte) 6));
+                    int i8 = 0;
+                    while (true) {
+                        i2 = this.d * i;
+                        i3 = this.h;
+                        if (i8 >= i2) {
+                            break;
+                        }
+                        sparseArray2.put(i3 + i8, stickerSetCovered);
+                        i8++;
+                    }
+                    this.h = i2 + i3;
                 }
-                am.f3(new jeb(lebVar, (byte) 1));
-                break;
-            default:
-                am.f3(new odb(this.b.N, (byte) 2));
-                break;
+            }
+        } else {
+            ArrayList arrayList = mebVar.O1;
+            if (arrayList != null) {
+                this.h = arrayList.size();
+            } else {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = mebVar.I1;
+                this.h = tL_messages_stickerSet != null ? tL_messages_stickerSet.documents.size() : 0;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = mebVar.I1;
+                if (tL_messages_stickerSet2 != null && tL_messages_stickerSet2.set.creator && tL_messages_stickerSet2.documents.size() < 120) {
+                    TLRPC.StickerSet stickerSet = mebVar.I1.set;
+                    if (!stickerSet.masks && !stickerSet.emojis) {
+                        this.h++;
+                    }
+                }
+            }
         }
+        super.f();
+    }
+
+    @Override // fg9
+    public final void s(int i) {
+        ArrayList arrayList = this.r.O1;
+        if (arrayList != null) {
+            this.h = arrayList.size();
+        }
+        super.s(i);
+    }
+
+    @Override // fg9
+    public final void t(bh9 bh9Var, int i) {
+        View view = bh9Var.a;
+        meb mebVar = this.r;
+        ArrayList arrayList = mebVar.M1;
+        if (arrayList == null) {
+            if (mebVar.N1 != null) {
+                ((rcb) view).setSticker((gga) mebVar.O1.get(i));
+                return;
+            }
+            if (bh9Var.f != 3) {
+                rcb rcbVar = (rcb) view;
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = mebVar.I1;
+                if (tL_messages_stickerSet != null) {
+                    rcbVar.d(tL_messages_stickerSet.documents.get(i), null, mebVar.I1, null, mebVar.X1, mebVar.H1);
+                    rcbVar.K.setOnClickListener(new gy8(this, rcbVar, (byte) 27));
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        int i2 = bh9Var.f;
+        SparseArray sparseArray = this.e;
+        if (i2 == 0) {
+            ((rcb) view).d((TLRPC.Document) sparseArray.get(i), null, this.f.get(i), null, false, false);
+        } else if (i2 == 1) {
+            ((r54) view).setHeight(bm.M(82.0f));
+        } else if (i2 == 2) {
+            ((cc4) view).c((TLRPC.StickerSetCovered) arrayList.get(((Integer) sparseArray.get(i)).intValue()), false, false, 0, 0, false);
+        }
+    }
+
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        FrameLayout frameLayout;
+        meb mebVar = this.r;
+        Context context = this.c;
+        if (i == 0) {
+            heb hebVar = new heb(this, context, mebVar.H0);
+            hebVar.getImageView().m0(7);
+            frameLayout = hebVar;
+        } else if (i == 1) {
+            frameLayout = new r54(context);
+        } else if (i == 2) {
+            frameLayout = new cc4(8, mebVar.H0, this.c, true, false);
+        } else if (i != 3) {
+            frameLayout = null;
+        } else {
+            rxb rxbVar = mebVar.H0;
+            geb gebVar = new geb(context);
+            gebVar.a = rxbVar;
+            View view = new View(context);
+            gebVar.c = view;
+            int M = bm.M(28.0f);
+            int i2 = vxb.yf;
+            ShapeDrawable Y = vxb.Y(M, vxb.p1(0.12f, vxb.u0(i2, rxbVar)));
+            gebVar.b = Y;
+            Drawable e = o40.e(context, R.drawable.filled_add_sticker);
+            xyb.x(gebVar, e, i2, rxbVar, PorterDuff.Mode.MULTIPLY);
+            lp2 lp2Var = new lp2(Y, e);
+            int M2 = bm.M(56.0f);
+            int M3 = bm.M(56.0f);
+            lp2Var.h = M2;
+            lp2Var.n = M3;
+            int M4 = bm.M(24.0f);
+            int M5 = bm.M(24.0f);
+            lp2Var.e = M4;
+            lp2Var.f = M5;
+            view.setBackground(lp2Var);
+            h9f.a(view);
+            gebVar.addView(view, x2f.e(56, 56, 17));
+            frameLayout = gebVar;
+        }
+        return new kf9(frameLayout);
     }
 }

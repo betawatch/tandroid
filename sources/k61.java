@@ -1,32 +1,108 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextUtils;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class k61 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l61 b;
+public class k61 extends dd6 {
+    private final Path M;
+    public final RectF N;
+    public l61 O;
+    public l61 P;
 
-    public /* synthetic */ k61(l61 l61Var, byte b) {
-        this.a = b;
-        this.b = l61Var;
+    public k61(Context context) {
+        super(context, null);
+        this.M = new Path();
+        this.N = new RectF();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        l61 l61Var = this.b;
-        switch (b) {
-            case 0:
-                l61Var.N = false;
-                l61Var.e.t(null, false, true);
-                break;
-            default:
-                l61Var.U = 1.0f;
-                l61Var.invalidate();
-                break;
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        if (this.P == null || getMeasuredWidth() <= 0) {
+            return;
         }
+        SpannableString spannableString = new SpannableString(" btn");
+        spannableString.setSpan(this.P, 1, spannableString.length(), 33);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(TextUtils.ellipsize(getText(), getPaint(), (((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - this.P.a()) - bm.M(4.0f), TextUtils.TruncateAt.END));
+        spannableStringBuilder.append((CharSequence) spannableString);
+        setText(spannableStringBuilder);
+        this.P = null;
+    }
+
+    @Override // dd6, android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        l61 l61Var;
+        Runnable runnable;
+        l61 l61Var2;
+        Layout layout;
+        int action = motionEvent.getAction();
+        float x = motionEvent.getX() - getPaddingLeft();
+        int y = ((int) motionEvent.getY()) - getPaddingTop();
+        if ((getText() instanceof Spanned) && (layout = getLayout()) != null && y >= 0 && y < layout.getHeight()) {
+            int lineForVertical = layout.getLineForVertical(y);
+            Spanned spanned = (Spanned) getText();
+            l61[] l61VarArr = (l61[]) spanned.getSpans(layout.getLineStart(lineForVertical), layout.getLineEnd(lineForVertical), l61.class);
+            for (int i = 0; i < l61VarArr.length; i++) {
+                l61Var = l61VarArr[i];
+                layout.getSelectionPath(spanned.getSpanStart(l61Var), spanned.getSpanEnd(l61Var), this.M);
+                Path path = this.M;
+                RectF rectF = this.N;
+                path.computeBounds(rectF, true);
+                if (rectF.contains(x, y)) {
+                    break;
+                }
+            }
+        }
+        l61Var = null;
+        if (action == 0) {
+            this.O = l61Var;
+            if (l61Var != null) {
+                e61 e61Var = l61Var.e;
+                if (e61Var == null) {
+                    e61Var = new e61(this);
+                    l61Var.e = e61Var;
+                }
+                e61Var.c(true);
+                return true;
+            }
+        } else if (action == 1 || action == 3) {
+            l61 l61Var3 = this.O;
+            if (l61Var3 != null) {
+                e61 e61Var2 = l61Var3.e;
+                if (e61Var2 == null) {
+                    e61Var2 = new e61(this);
+                    l61Var3.e = e61Var2;
+                }
+                e61Var2.c(false);
+                if (action == 1 && (runnable = this.O.d) != null) {
+                    runnable.run();
+                }
+            }
+            this.O = null;
+        } else if (action == 2 && (l61Var2 = this.O) != null && l61Var2 != l61Var) {
+            e61 e61Var3 = l61Var2.e;
+            if (e61Var3 == null) {
+                e61Var3 = new e61(this);
+                l61Var2.e = e61Var3;
+            }
+            e61Var3.c(false);
+            this.O = null;
+        }
+        return this.O != null || super.onTouchEvent(motionEvent);
+    }
+
+    public k61(Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        this.M = new Path();
+        this.N = new RectF();
     }
 }

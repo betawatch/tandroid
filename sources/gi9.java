@@ -1,45 +1,38 @@
 // default package
 
-import android.os.Looper;
+import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class gi9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hi9 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class gi9 extends wu5 {
+    public final /* synthetic */ hi9 c;
 
-    public /* synthetic */ gi9(hi9 hi9Var, byte b) {
-        this.a = b;
-        this.b = hi9Var;
+    public gi9(hi9 hi9Var) {
+        this.c = hi9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        hi9 hi9Var = this.b;
-        switch (b) {
-            case 0:
-                ic7 ic7Var = hi9Var.x;
-                gi9 gi9Var = hi9Var.s;
-                if (gi9Var != null) {
-                    hi9Var.cancelRunnable(gi9Var);
-                    hi9Var.s = null;
-                }
-                hi9Var.cancelRunnable(ic7Var);
-                hi9Var.postRunnable(ic7Var);
-                break;
-            case 1:
-                hi9Var.finish();
-                Looper myLooper = Looper.myLooper();
-                if (myLooper != null) {
-                    myLooper.quit();
-                    break;
-                }
-                break;
-            default:
-                hi9Var.s = null;
-                hi9Var.x.run();
-                break;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        hi9 hi9Var = this.c;
+        a7f.j(i, hi9Var.h);
+        Object[] objArr = hi9Var.e;
+        int i2 = i << 1;
+        boolean z = hi9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
+        Objects.requireNonNull(obj);
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    }
+
+    @Override // qu5
+    public final boolean m() {
+        return true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.c.h;
     }
 }

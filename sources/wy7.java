@@ -1,27 +1,16 @@
 // default package
 
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class wy7 extends k4e {
+    public final /* synthetic */ o61 a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class wy7 {
-    public static final wy7 a = new wy7();
-
-    public final OnBackInvokedCallback a(bv4 bv4Var) {
-        bv4Var.getClass();
-        return new tp(bv4Var, (byte) 1);
+    public wy7(o61 o61Var) {
+        this.a = o61Var;
     }
 
-    public final void b(Object obj, int i, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(i, (OnBackInvokedCallback) obj2);
-    }
-
-    public final void c(Object obj, Object obj2) {
-        obj.getClass();
-        obj2.getClass();
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override // k4e, qy0
+    public final boolean b() {
+        return !this.a.R;
     }
 }

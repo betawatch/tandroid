@@ -1,107 +1,259 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.PointF;
-import android.graphics.RectF;
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.e;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Process;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sj3 implements ko5 {
+public final /* synthetic */ class sj3 implements pf9, qf9, mk4, vd, f45, sz7, g45, xna, df9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
-    public final /* synthetic */ FrameLayout c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ nm3 b;
 
-    public /* synthetic */ sj3(e eVar, FrameLayout frameLayout, Object obj, byte b) {
+    public /* synthetic */ sj3(nm3 nm3Var, byte b) {
         this.a = b;
-        this.b = eVar;
-        this.c = frameLayout;
-        this.d = obj;
+        this.b = nm3Var;
     }
 
-    @Override // ko5
-    public final void a(anb anbVar, RectF rectF) {
-        byte b = this.a;
-        anbVar.b = true;
+    @Override // qf9
+    public final boolean c(int i, View view) {
+        this.b.O3(i);
+        return false;
     }
 
-    @Override // ko5
-    public final void f(Canvas canvas, RectF rectF) {
-        Canvas canvas2;
-        RectF rectF2;
+    @Override // df9
+    public final void e() {
+        nm3 nm3Var = this.b;
+        nm3Var.R = true;
+        nm3Var.fragmentView.invalidate();
+    }
+
+    public final void f(int i) {
+        vk3 vk3Var = this.b.D1;
+        if (vk3Var == null) {
+            return;
+        }
+        if (i == 0) {
+            vk3Var.Q0(true);
+        } else {
+            vk3Var.l2(true, false);
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
+    @Override // pf9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(float f, float f2, int i, View view) {
+        TLRPC.Chat chat;
         byte b = this.a;
-        Object obj = this.d;
-        FrameLayout frameLayout = this.c;
-        e eVar = this.b;
+        nm3 nm3Var = this.b;
         switch (b) {
             case 0:
-                am3 am3Var = (am3) eVar;
-                tl3 tl3Var = (tl3) frameLayout;
-                PointF pointF = (PointF) obj;
-                hl3 hl3Var = am3Var.D0;
-                int i = 0;
-                int alpha = hl3Var != null ? (int) (hl3Var.getAlpha() * 255.0f) : 0;
-                zl3[] zl3VarArr = am3Var.f0;
-                int length = zl3VarArr.length;
-                while (i < length) {
-                    zl3 zl3Var = zl3VarArr[i];
-                    if (zl3Var != null && zl3Var.getVisibility() == 0 && zl3Var.getAlpha() > 0.0f) {
-                        float t3 = am3Var.t3();
-                        if (zl3Var.G != null && t3 > 0.0f) {
-                            if (!frc.b(zl3Var.a, tl3Var, pointF)) {
-                                break;
-                            } else {
-                                canvas.save();
-                                canvas.clipRect(rectF);
-                                canvas.translate(pointF.x, pointF.y);
-                                zl3Var.a.dispatchDraw(canvas);
-                                canvas.restore();
-                            }
+                zhc G = nm3Var.D0.m0.G(i);
+                Object obj = G != null ? G.H : null;
+                if (!(obj instanceof TLRPC.Chat)) {
+                    if (obj instanceof xa7) {
+                        xa7 xa7Var = (xa7) obj;
+                        Bundle bundle = new Bundle();
+                        long B0 = xa7.B0(xa7Var.k);
+                        TLRPC.Message message = xa7Var.k;
+                        if (B0 >= 0) {
+                            bundle.putLong("user_id", xa7.B0(message));
                         } else {
-                            wl3 wl3Var = zl3Var.a;
-                            canvas2 = canvas;
-                            rectF2 = rectF;
-                            em0.b(wl3Var, canvas2, rectF2, wl3Var, tl3Var, 255 - alpha);
-                            i++;
-                            canvas = canvas2;
-                            rectF = rectF2;
+                            bundle.putLong("chat_id", -xa7.B0(message));
+                        }
+                        bundle.putInt("message_id", xa7Var.f1());
+                        gw1 gw1Var = new gw1(bundle);
+                        nm3.C3(gw1Var, xa7Var);
+                        nm3Var.presentFragment(gw1Var);
+                        break;
+                    }
+                } else {
+                    Bundle bundle2 = new Bundle();
+                    bundle2.putLong("chat_id", ((TLRPC.Chat) obj).id);
+                    gw1 gw1Var2 = new gw1(bundle2);
+                    b6a b6aVar = nm3Var.D0.m0;
+                    b6aVar.getClass();
+                    ArrayList arrayList = new ArrayList();
+                    while (true) {
+                        i++;
+                        if (i >= b6aVar.E.size()) {
+                            gw1Var2.cc = arrayList;
+                            nm3Var.presentFragment(gw1Var2);
+                            break;
+                        } else {
+                            zhc G2 = b6aVar.G(i);
+                            if (G2 != null) {
+                                Object obj2 = G2.H;
+                                if (obj2 instanceof TLRPC.Chat) {
+                                    chat = (TLRPC.Chat) obj2;
+                                    if (chat == null) {
+                                        arrayList.add(chat);
+                                    }
+                                }
+                            }
+                            chat = null;
+                            if (chat == null) {
+                            }
                         }
                     }
-                    canvas2 = canvas;
-                    rectF2 = rectF;
-                    i++;
-                    canvas = canvas2;
-                    rectF = rectF2;
                 }
-                Canvas canvas3 = canvas;
-                RectF rectF3 = rectF;
-                hl3 hl3Var2 = am3Var.D0;
-                if (hl3Var2 != null && hl3Var2.getVisibility() == 0 && am3Var.D0.getAlpha() > 0.0f) {
-                    hl3 hl3Var3 = am3Var.D0;
-                    em0.b(hl3Var3, canvas3, rectF3, hl3Var3, tl3Var, alpha);
-                    break;
-                }
+                break;
+            case 1:
+                nm3Var.N3(i);
                 break;
             default:
-                cab cabVar = (cab) eVar;
-                ee eeVar = (ee) obj;
-                c9b c9bVar = cabVar.T;
-                if (c9bVar != null) {
-                    em0.a(c9bVar, canvas, rectF, c9bVar, frameLayout);
-                }
-                ci1 ci1Var = cabVar.j0;
-                if (ci1Var != null) {
-                    ye9 ye9Var = ci1Var.G;
-                    em0.a(ye9Var, canvas, rectF, ye9Var, frameLayout);
-                }
-                sk1 sk1Var = cabVar.k0;
-                if (sk1Var != null && sk1Var.getParent() == cabVar.i0 && cabVar.k0.getVisibility() == 0) {
-                    cabVar.k0.d(canvas, rectF, eeVar);
+                Object I = nm3Var.D0.e0.I(i);
+                if (!(I instanceof TLRPC.TL_sponsoredPeer)) {
+                    if (view instanceof d49) {
+                        d49 d49Var = (d49) view;
+                        if (d49Var.o0) {
+                            nm3Var.j5(d49Var.getDialogId(), view);
+                            break;
+                        }
+                    }
+                    int i2 = nm3Var.T0;
+                    ul3 ul3Var = nm3Var.D0;
+                    if (i2 != 10) {
+                        nm3Var.D4(view, i, ul3Var.e0);
+                        break;
+                    } else {
+                        tc9 tc9Var = ul3Var.b0;
+                        nm3Var.E4(view, i, f, ul3Var.e0);
+                        break;
+                    }
+                } else {
+                    TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) I;
+                    nm3Var.presentFragment(gw1.da(ri3.n(tL_sponsoredPeer.peer)));
+                    z5a z5aVar = nm3Var.D0.e0;
+                    z5aVar.getClass();
+                    TLRPC.TL_messages_clickSponsoredMessage tL_messages_clickSponsoredMessage = new TLRPC.TL_messages_clickSponsoredMessage();
+                    tL_messages_clickSponsoredMessage.random_id = tL_sponsoredPeer.random_id;
+                    ConnectionsManager.getInstance(z5aVar.t0).sendRequest(tL_messages_clickSponsoredMessage, null);
                     break;
                 }
-                break;
         }
+    }
+
+    @Override // g45
+    public final int h() {
+        return this.b.getThemedColor(vxb.X5);
+    }
+
+    public final void i(boolean z, ArrayList arrayList, ArrayList arrayList2, boolean z2) {
+        this.b.u5(z, arrayList, arrayList2, z2, true);
+    }
+
+    @Override // pf9
+    public final void l(View view, float f, float f2) {
+        byte b = this.a;
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        nm3 nm3Var = this.b;
+        switch (b) {
+            case 5:
+                nm3Var.h4();
+                break;
+            case 6:
+            case 7:
+            default:
+                nm3Var.getMessagesController().g2();
+                nm3Var.A3(false);
+                break;
+            case 8:
+                Intent intent = new Intent("miui.intent.action.APP_PERM_EDITOR");
+                intent.setPackage("com.miui.securitycenter");
+                intent.putExtra("extra_package_uid", Process.myUid());
+                intent.putExtra("extra_pkgname", a.b.getPackageName());
+                try {
+                    try {
+                        nm3Var.getParentActivity().startActivity(intent);
+                        break;
+                    } catch (Exception unused) {
+                        Intent intent2 = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                        intent2.setData(Uri.parse("package:" + a.b.getPackageName()));
+                        nm3Var.getParentActivity().startActivity(intent2);
+                        return;
+                    }
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 9:
+                Intent intent3 = new Intent("android.settings.MANAGE_APP_USE_FULL_SCREEN_INTENT");
+                intent3.setData(Uri.parse("package:" + a.b.getPackageName()));
+                try {
+                    nm3Var.getParentActivity().startActivity(intent3);
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
+        }
+    }
+
+    @Override // f45
+    public final void q(int i) {
+        this.b.D3(i);
+    }
+
+    @Override // sz7
+    public final edd r1(View view, edd eddVar) {
+        nm3 nm3Var = this.b;
+        nm3Var.w.j(eddVar);
+        sw5 I0 = bm.I0(eddVar, false);
+        nm3Var.l4 = I0.b;
+        nm3Var.m4 = I0.d;
+        int i = eddVar.a.f(8).d;
+        if (nm3Var.n4 != i) {
+            nm3Var.n4 = i;
+            nm3Var.fragmentView.requestLayout();
+        }
+        nm3Var.G0.setPadding(0, nm3Var.l4, 0, 0);
+        nm3Var.v5();
+        for (UndoView undoView : nm3Var.z0) {
+            if (undoView != null) {
+                int i2 = nm3Var.m4 + nm3Var.o4;
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) undoView.getLayoutParams();
+                if (marginLayoutParams != null && marginLayoutParams.bottomMargin != i2) {
+                    marginLayoutParams.bottomMargin = i2;
+                    undoView.setLayoutParams(marginLayoutParams);
+                }
+            }
+        }
+        fl3 fl3Var = nm3Var.H3;
+        if (fl3Var != null) {
+            jrc.b(fl3Var, eddVar);
+        }
+        return edd.b;
+    }
+
+    @Override // pf9
+    public final boolean z(View view) {
+        byte b = this.a;
+        return false;
+    }
+
+    private final void a(View view, float f, float f2) {
+    }
+
+    private final void b(View view, float f, float f2) {
+    }
+
+    private final void d(View view, float f, float f2) {
     }
 }

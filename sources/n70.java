@@ -1,26 +1,26 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class n70 implements fy7 {
+public final class n70 implements cz7 {
     public static final n70 a = new n70();
-    public static final be4 b = be4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final be4 c = be4.c("reason");
-    public static final be4 d = be4.c("frames");
-    public static final be4 e = be4.c("causedBy");
-    public static final be4 f = be4.c("overflowCount");
+    public static final pe4 b = pe4.c("threads");
+    public static final pe4 c = pe4.c("exception");
+    public static final pe4 d = pe4.c("appExitInfo");
+    public static final pe4 e = pe4.c("profilingManagerInfo");
+    public static final pe4 f = pe4.c("signal");
+    public static final pe4 g = pe4.c("binaries");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        q13 q13Var = (q13) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.a(b, ((ga0) q13Var).a);
-        ga0 ga0Var = (ga0) q13Var;
-        gy7Var.a(c, ga0Var.b);
-        gy7Var.a(d, ga0Var.c);
-        gy7Var.a(e, ga0Var.d);
-        gy7Var.e(f, ga0Var.e);
+        g23 g23Var = (g23) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((fa0) g23Var).a);
+        fa0 fa0Var = (fa0) g23Var;
+        dz7Var.a(c, fa0Var.b);
+        dz7Var.a(d, fa0Var.c);
+        dz7Var.a(e, fa0Var.d);
+        dz7Var.a(f, fa0Var.e);
+        dz7Var.a(g, fa0Var.f);
     }
 }

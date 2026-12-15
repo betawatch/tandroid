@@ -1,44 +1,19 @@
 // default package
 
-import android.view.DisplayCutout;
-import android.view.WindowInsets;
-import j$.util.Objects;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class dbd {
+    public final int a;
+    public final long b;
+    public final long c;
+    public long d;
+    public int f;
+    public int e = 30;
+    public final q2d g = new q2d(this, (byte) 13);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class dbd extends cbd {
-    public dbd(kbd kbdVar, WindowInsets windowInsets) {
-        super(kbdVar, windowInsets);
-    }
-
-    @Override // hbd
-    public kbd a() {
-        return kbd.h(null, this.c.consumeDisplayCutout());
-    }
-
-    @Override // hbd
-    public lr3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
-        }
-        return new lr3(displayCutout);
-    }
-
-    @Override // bbd, hbd
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof dbd)) {
-            return false;
-        }
-        dbd dbdVar = (dbd) obj;
-        return Objects.equals(this.c, dbdVar.c) && Objects.equals(this.g, dbdVar.g) && bbd.B(this.h, dbdVar.h);
-    }
-
-    @Override // hbd
-    public int hashCode() {
-        return this.c.hashCode();
+    public dbd(long j, int i, long j2) {
+        this.a = i;
+        this.b = j;
+        this.c = j2;
     }
 }

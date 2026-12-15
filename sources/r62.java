@@ -7,10 +7,10 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r62 implements Runnable {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a = 0;
     public final /* synthetic */ int b;
     public final /* synthetic */ byte c;
     public final /* synthetic */ Object d;
@@ -19,8 +19,8 @@ public final /* synthetic */ class r62 implements Runnable {
     public final /* synthetic */ Object h;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ r62(es5 es5Var, File file, String str, int i, Object obj, int i2) {
-        this.d = es5Var;
+    public /* synthetic */ r62(zs5 zs5Var, File file, String str, int i, Object obj, int i2) {
+        this.d = zs5Var;
         this.e = file;
         this.f = str;
         this.b = i;
@@ -31,7 +31,7 @@ public final /* synthetic */ class r62 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         byte b;
-        rf4 F;
+        fg4 F;
         byte b2 = this.a;
         Object obj = this.h;
         Object obj2 = this.f;
@@ -42,8 +42,8 @@ public final /* synthetic */ class r62 implements Runnable {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) obj4;
                 e eVar = (e) obj3;
                 List list = (List) obj2;
-                hw1 hw1Var = (hw1) obj;
-                boolean z = ChatAttachAlertPhotoLayout.J1;
+                gw1 gw1Var = (gw1) obj;
+                boolean z = ChatAttachAlertPhotoLayout.W1;
                 b32 b32Var = chatAttachAlertPhotoLayout.d;
                 if (!b32Var.G0 || b32Var.H0) {
                     b = this.c;
@@ -57,7 +57,7 @@ public final /* synthetic */ class r62 implements Runnable {
                 if (b32Var.I0) {
                     b = 13;
                 }
-                PhotoViewer.r0().o1(list, this.b, b, false, chatAttachAlertPhotoLayout.w1, b32Var.I0 ? null : hw1Var);
+                PhotoViewer.r0().o1(list, this.b, b, false, chatAttachAlertPhotoLayout.I1, b32Var.I0 ? null : gw1Var);
                 PhotoViewer.r0().G1(b32Var.R0);
                 if (b32Var.G0 && !b32Var.H0) {
                     PhotoViewer.r0().P = false;
@@ -68,7 +68,7 @@ public final /* synthetic */ class r62 implements Runnable {
                 if (b32Var.H0) {
                     PhotoViewer.r0().V(null, null, false, b32Var.K0);
                 }
-                if (ChatAttachAlertPhotoLayout.i0()) {
+                if (ChatAttachAlertPhotoLayout.k0()) {
                     PhotoViewer r02 = PhotoViewer.r0();
                     Editable text = b32Var.j0().getText();
                     r02.w7 = true;
@@ -79,32 +79,32 @@ public final /* synthetic */ class r62 implements Runnable {
                 }
                 break;
             default:
-                es5 es5Var = (es5) obj4;
+                zs5 zs5Var = (zs5) obj4;
                 File file = (File) obj3;
                 String str = (String) obj2;
-                es5Var.getClass();
+                zs5Var.getClass();
                 int i = this.b;
-                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = gf4.F(obj)) != null)) {
-                    ca7 ca7Var = obj instanceof ca7 ? (ca7) obj : null;
+                if (file != null && ((str.endsWith(".mp4") || str.endsWith(".jpg")) && (F = uf4.F(obj)) != null)) {
+                    xa7 xa7Var = obj instanceof xa7 ? (xa7) obj : null;
                     long j = F.a;
-                    if (k7f.d(j >= 0 ? 1 : ve2.V(li7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, ca7Var, i)) {
-                        am.e(file.toString());
+                    if (f9f.d(j >= 0 ? 1 : bf2.V(ij7.s1(i).M0(Long.valueOf(-j))) ? 4 : 2, F, xa7Var, i)) {
+                        bm.e(file.toString());
                     }
                 }
-                ru7.f(i).k(ru7.a2, str, file);
-                us5 us5Var = es5Var.b;
-                us5Var.s.b(new fx2(us5Var, str, this.c, file, (byte) 1));
+                ov7.f(i).k(ov7.a2, str, file);
+                pt5 pt5Var = zs5Var.b;
+                pt5Var.s.b(new sx2(pt5Var, str, this.c, file, (byte) 1));
                 break;
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ r62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, List list, int i2, hw1 hw1Var) {
+    public /* synthetic */ r62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, int i, e eVar, List list, int i2, gw1 gw1Var) {
         this.d = chatAttachAlertPhotoLayout;
         this.c = i;
         this.e = eVar;
         this.f = list;
         this.b = i2;
-        this.h = hw1Var;
+        this.h = gw1Var;
     }
 }

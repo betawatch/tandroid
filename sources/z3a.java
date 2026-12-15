@@ -1,33 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class z3a extends xre {
-    public final /* synthetic */ d4a a;
+import j$.util.Objects;
 
-    public z3a(d4a d4aVar) {
-        this.a = d4aVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class z3a {
+    public static final z3a b;
+    public final iv5 a;
+
+    static {
+        uz8 uz8Var = new uz8((byte) 10);
+        uz8Var.b = iv5.p(2, 1, 5);
+        b = new z3a(uz8Var);
     }
 
-    @Override // xre
-    public final boolean a(int i, int i2) {
-        d4a d4aVar = this.a;
-        return ((a4a) d4aVar.n.get(i)).equals(d4aVar.r.get(i2));
+    public z3a(uz8 uz8Var) {
+        this.a = (iv5) uz8Var.b;
     }
 
-    @Override // xre
-    public final boolean b(int i, int i2) {
-        d4a d4aVar = this.a;
-        return ((a4a) d4aVar.n.get(i)).a.h == ((a4a) d4aVar.r.get(i2)).a.h;
+    public final boolean equals(Object obj) {
+        return (obj instanceof z3a) && this.a.equals(((z3a) obj).a);
     }
 
-    @Override // xre
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override // xre
-    public final int d() {
-        return this.a.n.size();
+    public final int hashCode() {
+        Boolean bool = Boolean.TRUE;
+        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
     }
 }

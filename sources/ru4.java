@@ -1,78 +1,131 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.Choreographer;
-import org.telegram.utils.twidget.z;
-import org.webrtc.RenderSynchronizer;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class ru4 implements Choreographer.FrameCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ru4 implements Parcelable {
+    public static final Parcelable.Creator<ru4> CREATOR = new p41((byte) 20);
+    public final int E;
+    public final boolean F;
+    public final String a;
+    public final String b;
+    public final boolean c;
+    public final boolean d;
+    public final int e;
+    public final int f;
+    public final String h;
+    public final boolean n;
+    public final boolean r;
+    public final boolean s;
+    public final boolean w;
+    public final int x;
+    public final String y;
 
-    public /* synthetic */ ru4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ru4(Parcel parcel) {
+        this.a = parcel.readString();
+        this.b = parcel.readString();
+        this.c = parcel.readInt() != 0;
+        this.d = parcel.readInt() != 0;
+        this.e = parcel.readInt();
+        this.f = parcel.readInt();
+        this.h = parcel.readString();
+        this.n = parcel.readInt() != 0;
+        this.r = parcel.readInt() != 0;
+        this.s = parcel.readInt() != 0;
+        this.w = parcel.readInt() != 0;
+        this.x = parcel.readInt();
+        this.y = parcel.readString();
+        this.E = parcel.readInt();
+        this.F = parcel.readInt() != 0;
     }
 
-    @Override // android.view.Choreographer.FrameCallback
-    public final void doFrame(long j) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                uu4 uu4Var = (uu4) obj;
-                if (uu4Var.G.get()) {
-                    long j2 = uu4Var.b;
-                    if (j2 == 0) {
-                        uu4Var.b = j;
-                    } else {
-                        long j3 = j - j2;
-                        int i = uu4Var.a;
-                        if (j3 >= 1000000000) {
-                            uu4Var.c = i;
-                            uu4Var.f = uu4Var.e.getAndSet(0);
-                            uu4Var.a = 0;
-                            uu4Var.b = j;
-                        } else {
-                            uu4Var.a = i + 1;
-                        }
-                    }
-                    Choreographer.getInstance().postFrameCallback(uu4Var.d);
-                    break;
-                }
-                break;
-            case 1:
-                gq6 gq6Var = (gq6) obj;
-                gq6Var.j = false;
-                gq6Var.e();
-                break;
-            case 2:
-                ((Runnable) obj).run();
-                break;
-            case 3:
-                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
-                break;
-            default:
-                z zVar = (z) obj;
-                zVar.J = false;
-                long j4 = zVar.v;
-                if (!zVar.A && j4 != 0 && zVar.o.compareAndSet(false, true)) {
-                    boolean z = zVar.L && (zVar.r.getAndSet(false) || zVar.q.get());
-                    boolean z2 = zVar.L && zVar.p.getAndSet(false);
-                    if (z2) {
-                        zVar.c0 = j;
-                    }
-                    zVar.Z = SystemClock.uptimeMillis();
-                    if (!zVar.a0) {
-                        zVar.a0 = true;
-                        zVar.a.postDelayed(zVar.b0, 5000L);
-                    }
-                    zVar.c.j(j4, (j - zVar.m) / 1000000.0f, z2, z, zVar.n.getAndSet(false));
-                    break;
-                }
-                break;
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder(128);
+        sb.append("FragmentState{");
+        sb.append(this.a);
+        sb.append(" (");
+        sb.append(this.b);
+        sb.append(")}:");
+        if (this.c) {
+            sb.append(" fromLayout");
         }
+        if (this.d) {
+            sb.append(" dynamicContainer");
+        }
+        int i = this.f;
+        if (i != 0) {
+            sb.append(" id=0x");
+            sb.append(Integer.toHexString(i));
+        }
+        String str = this.h;
+        if (str != null && !str.isEmpty()) {
+            sb.append(" tag=");
+            sb.append(str);
+        }
+        if (this.n) {
+            sb.append(" retainInstance");
+        }
+        if (this.r) {
+            sb.append(" removing");
+        }
+        if (this.s) {
+            sb.append(" detached");
+        }
+        if (this.w) {
+            sb.append(" hidden");
+        }
+        String str2 = this.y;
+        if (str2 != null) {
+            zs8.A(" targetWho=", str2, " targetRequestCode=", sb);
+            sb.append(this.E);
+        }
+        if (this.F) {
+            sb.append(" userVisibleHint");
+        }
+        return sb.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+        parcel.writeString(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
+        parcel.writeInt(this.d ? 1 : 0);
+        parcel.writeInt(this.e);
+        parcel.writeInt(this.f);
+        parcel.writeString(this.h);
+        parcel.writeInt(this.n ? 1 : 0);
+        parcel.writeInt(this.r ? 1 : 0);
+        parcel.writeInt(this.s ? 1 : 0);
+        parcel.writeInt(this.w ? 1 : 0);
+        parcel.writeInt(this.x);
+        parcel.writeString(this.y);
+        parcel.writeInt(this.E);
+        parcel.writeInt(this.F ? 1 : 0);
+    }
+
+    public ru4(bt4 bt4Var) {
+        this.a = bt4Var.getClass().getName();
+        this.b = bt4Var.e;
+        this.c = bt4Var.E;
+        this.d = bt4Var.G;
+        this.e = bt4Var.O;
+        this.f = bt4Var.P;
+        this.h = bt4Var.Q;
+        this.n = bt4Var.T;
+        this.r = bt4Var.x;
+        this.s = bt4Var.S;
+        this.w = bt4Var.R;
+        this.x = bt4Var.d0.ordinal();
+        this.y = bt4Var.n;
+        this.E = bt4Var.r;
+        this.F = bt4Var.Y;
     }
 }

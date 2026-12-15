@@ -1,201 +1,26 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.FrameLayout;
-import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class tq4 extends FrameLayout implements bwb {
-    public float E;
-    public boolean F;
-    public ValueAnimator G;
-    public bk2 H;
-    public int I;
-    public boolean J;
-    public Paint a;
-    public ho b;
-    public ho c;
-    public float d;
-    public fn e;
-    public View f;
-    public ShapeDrawable h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
-    public float w;
-    public ValueAnimator x;
-    public int y;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class tq4 extends rz2 {
+    public uq4 a;
+    public Object b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ uq4 d;
+    public int e;
 
-    public final void a(boolean z) {
-        if (this.r != z) {
-            ValueAnimator valueAnimator = this.s;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.s = null;
-            }
-            float f = this.n;
-            this.r = z;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
-            this.s = ofFloat;
-            ofFloat.addUpdateListener(new rq4(this, (byte) 2));
-            this.s.addListener(new ri4((byte) 2, this, z));
-            this.s.setDuration(320L);
-            this.s.setInterpolator(r63.h);
-            this.s.start();
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tq4(uq4 uq4Var, qz2 qz2Var) {
+        super(qz2Var);
+        this.d = uq4Var;
     }
 
-    public final void b(CharSequence charSequence, boolean z) {
-        ho hoVar = this.b;
-        if (z) {
-            hoVar.a();
-        }
-        hoVar.t(charSequence, z, true);
-        invalidate();
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        return false;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        Paint paint = this.a;
-        ho hoVar = this.c;
-        ho hoVar2 = this.b;
-        this.f.draw(canvas);
-        if (this.n > 0.0f) {
-            if (this.H == null) {
-                this.H = new bk2(hoVar2.a.getColor());
-            }
-            int M = (int) ((1.0f - this.n) * am.M(24.0f));
-            this.H.setBounds(0, M, getWidth(), getHeight() + M);
-            this.H.setAlpha((int) (this.n * 255.0f));
-            this.H.draw(canvas);
-            invalidate();
-        }
-        float f = this.n;
-        if (f < 1.0f) {
-            if (f != 0.0f) {
-                canvas.save();
-                canvas.translate(0.0f, (int) (this.n * am.M(-24.0f)));
-                canvas.scale(1.0f, 1.0f - (this.n * 0.4f));
-                z = true;
-            } else {
-                z = false;
-            }
-            float c = hoVar2.c();
-            float e = this.e.e(false, this.d);
-            float c2 = ((hoVar.c() + am.M(15.66f)) * e) + c;
-            Rect rect = am.Q;
-            rect.set((int) (((getMeasuredWidth() - c2) - getWidth()) / 2.0f), (int) (((getMeasuredHeight() - hoVar2.e) / 2.0f) - am.M(1.0f)), (int) ah4.e(getMeasuredWidth() - c2, getWidth(), 2.0f, c), (int) (((getMeasuredHeight() + hoVar2.e) / 2.0f) - am.M(1.0f)));
-            hoVar2.C = (int) (am.U1(0.5f, 1.0f, this.E) * (1.0f - this.n) * 255.0f);
-            hoVar2.setBounds(rect);
-            hoVar2.draw(canvas);
-            rect.set((int) (kq1.y(getMeasuredWidth(), c2, 2.0f, c) + am.M(5.0f)), (int) ((getMeasuredHeight() - am.M(18.0f)) / 2.0f), (int) (Math.max(am.M(9.0f), hoVar.c()) + kq1.y(getMeasuredWidth(), c2, 2.0f, c) + am.M(13.0f)), (int) ((am.M(18.0f) + getMeasuredHeight()) / 2.0f));
-            RectF rectF = am.P;
-            rectF.set(rect);
-            if (this.w != 1.0f) {
-                canvas.save();
-                float f2 = this.w;
-                canvas.scale(f2, f2, rect.centerX(), rect.centerY());
-            }
-            paint.setAlpha((int) ((1.0f - this.n) * 255.0f * e * e));
-            canvas.drawRoundRect(rectF, am.M(10.0f), am.M(10.0f), paint);
-            rect.offset(-am.M(0.3f), -am.M(0.4f));
-            hoVar.C = (int) ah4.z(1.0f, this.n, 255.0f, e);
-            hoVar.setBounds(rect);
-            hoVar.draw(canvas);
-            if (this.w != 1.0f) {
-                canvas.restore();
-            }
-            if (z) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setClassName("android.widget.Button");
-        StringBuilder sb = new StringBuilder();
-        sb.append((Object) this.b.i);
-        sb.append(this.y > 0 ? ", ".concat(jh6.G(this.y, "Chats", new Object[0])) : "");
-        accessibilityNodeInfo.setContentDescription(sb.toString());
-    }
-
-    @Override // android.view.View
-    public final void setEnabled(boolean z) {
-        if (this.F != z) {
-            ValueAnimator valueAnimator = this.G;
-            if (valueAnimator != null) {
-                valueAnimator.cancel();
-                this.G = null;
-            }
-            float f = this.E;
-            this.F = z;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(f, z ? 1.0f : 0.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new rq4(this, (byte) 0));
-            this.G.addListener(new sq4());
-            this.G.start();
-        }
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        ShapeDrawable shapeDrawable = this.h;
-        ho hoVar = this.b;
-        Paint paint = this.a;
-        if (paint == null || hoVar == null) {
-            return;
-        }
-        int i = jwb.Di;
-        int x0 = jwb.x0(null, i, false);
-        if (x0 != this.I || this.J != jwb.I.o()) {
-            this.I = x0;
-            this.J = jwb.I.o();
-            View view = this.f;
-            if (view != null) {
-                view.setBackground(awb.d(0, awb.b(x0), 8.0f));
-            }
-            if (shapeDrawable != null) {
-                shapeDrawable.getPaint().setColor(x0);
-                shapeDrawable.invalidateSelf();
-            }
-        }
-        int i2 = jwb.Hi;
-        paint.setColor(jwb.x0(null, i2, false));
-        hoVar.u(jwb.x0(null, i2, false));
-        try {
-            ho hoVar2 = this.c;
-            if (hoVar2 != null) {
-                hoVar2.u(jwb.x0(null, i, false));
-            }
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-        invalidate();
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.b == drawable || this.c == drawable || super.verifyDrawable(drawable);
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.c(null, this);
     }
 }

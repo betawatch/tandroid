@@ -1,18 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class h7f {
-    public static final v6f a;
-    public static final v6f b;
-
-    static {
-        v6f v6fVar = null;
-        try {
-            v6fVar = (v6f) Class.forName("com.google.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
-        } catch (Exception unused) {
-        }
-        a = v6fVar;
-        b = new v6f();
-    }
+public final class h7f extends led implements ywe {
 }

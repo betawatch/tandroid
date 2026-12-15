@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class nne {
-    public static final bz2 a(qz2 qz2Var) {
-        if (qz2Var.get(cl5.c) == null) {
-            qz2Var = qz2Var.plus(new v06());
-        }
-        return new bz2(qz2Var);
+public final class nne implements cz7 {
+    public static final nne a = new nne();
+
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)));
     }
 
-    public static final Object b(rv4 rv4Var, dz2 dz2Var) {
-        x1a x1aVar = new x1a(dz2Var, dz2Var.getContext());
-        return ibf.a(x1aVar, x1aVar, rv4Var);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,33 +1,11 @@
 // default package
 
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class xd5 implements nu7 {
-    public final /* synthetic */ long a;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ k5 c;
+public final class xd5 {
+    public final /* synthetic */ sf5 a;
 
-    public xd5(long j, LaunchActivity launchActivity, k5 k5Var) {
-        this.a = j;
-        this.b = launchActivity;
-        this.c = k5Var;
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        te2 te2Var;
-        TLRPC.GroupCall groupCall;
-        if (VoIPService.getSharedInstance() != null) {
-            ru7.e().n(this, ru7.w2);
-            VoIPService sharedInstance = VoIPService.getSharedInstance();
-            if (sharedInstance == null || (te2Var = sharedInstance.groupCall) == null || (groupCall = te2Var.b) == null || groupCall.id != this.a || this.b.isFinishing()) {
-                return;
-            }
-            xe5.N0(this.b, this.c, null, null, false, null);
-        }
+    public xd5(sf5 sf5Var) {
+        this.a = sf5Var;
     }
 }

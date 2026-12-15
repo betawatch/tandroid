@@ -4,64 +4,64 @@ import android.content.Context;
 import android.text.TextUtils;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ht1 extends d4a {
-    public final /* synthetic */ hw1 J;
+public final class ht1 extends i5a {
+    public final /* synthetic */ gw1 J;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ht1(hw1 hw1Var, Context context, hw1 hw1Var2, int i, long j, ewb ewbVar) {
-        super(context, hw1Var2, i, j, ewbVar);
-        this.J = hw1Var;
+    public ht1(gw1 gw1Var, Context context, gw1 gw1Var2, int i, long j, rxb rxbVar) {
+        super(context, gw1Var2, i, j, rxbVar);
+        this.J = gw1Var;
     }
 
-    @Override // d4a
+    @Override // i5a
     public final void b(boolean z) {
-        hw1 hw1Var = this.J;
-        hw1Var.G5();
-        hw1Var.E5();
-        nt1 nt1Var = hw1Var.Zb;
+        gw1 gw1Var = this.J;
+        gw1Var.E5();
+        gw1Var.C5();
+        nt1 nt1Var = gw1Var.Yb;
         if (nt1Var != null) {
-            nt1Var.setTranslationY(hw1Var.V9 + getCurrentHeight());
+            nt1Var.setTranslationY(gw1Var.V9 + getCurrentHeight());
         }
         if (z) {
-            hw1Var.ga = true;
-            hw1Var.Tc();
+            gw1Var.fa = true;
+            gw1Var.Qc();
         }
     }
 
-    @Override // d4a
-    public final boolean f(sc9 sc9Var) {
+    @Override // i5a
+    public final boolean f(ud9 ud9Var) {
         int i;
-        hw1 hw1Var = this.J;
-        hw1Var.F3 = sc9Var;
-        hw1Var.G3 = sc9Var != null;
-        if (sc9Var == null) {
-            rx6 mediaDataController = hw1Var.getMediaDataController();
+        gw1 gw1Var = this.J;
+        gw1Var.F3 = ud9Var;
+        gw1Var.G3 = ud9Var != null;
+        if (ud9Var == null) {
+            my6 mediaDataController = gw1Var.getMediaDataController();
             mediaDataController.Z0.clear();
             mediaDataController.a1.clear();
             mediaDataController.b1.clear();
-            hw1Var.Lb(false);
-            hw1Var.qd(0, 0, -1);
+            gw1Var.Hb(false);
+            gw1Var.od(0, 0, -1);
         }
-        hw1Var.td();
-        hw1Var.gd();
-        hw1Var.I3 = hw1Var.k0.getSearchField().getText().toString();
-        rx6 mediaDataController2 = hw1Var.getMediaDataController();
-        String str = hw1Var.I3;
-        long j = hw1Var.l6;
-        long j2 = hw1Var.d7;
-        i = ((e) hw1Var).classGuid;
-        mediaDataController2.a2(str, j, j2, i, 0, hw1Var.s4, false, hw1Var.D3, hw1Var.E3, (TextUtils.isEmpty(hw1Var.I3) && hw1Var.F3 == null) ? false : true, hw1Var.F3);
-        am.w1(hw1Var.k0.getSearchField());
+        gw1Var.rd();
+        gw1Var.ed();
+        gw1Var.I3 = gw1Var.k0.getSearchField().getText().toString();
+        my6 mediaDataController2 = gw1Var.getMediaDataController();
+        String str = gw1Var.I3;
+        long j = gw1Var.l6;
+        long j2 = gw1Var.d7;
+        i = ((e) gw1Var).classGuid;
+        mediaDataController2.a2(str, j, j2, i, 0, gw1Var.s4, false, gw1Var.D3, gw1Var.E3, (TextUtils.isEmpty(gw1Var.I3) && gw1Var.F3 == null) ? false : true, gw1Var.F3);
+        bm.w1(gw1Var.k0.getSearchField());
         return true;
     }
 
-    @Override // d4a
+    @Override // i5a
     public final void h(boolean z) {
         super.h(z);
-        hw1 hw1Var = this.J;
-        t7 t7Var = hw1Var.k0;
-        g(t7Var != null && t7Var.w() && a() && hw1Var.J3 == null);
+        gw1 gw1Var = this.J;
+        t7 t7Var = gw1Var.k0;
+        g(t7Var != null && t7Var.w() && a() && gw1Var.J3 == null);
     }
 }

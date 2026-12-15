@@ -1,107 +1,149 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.R;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ll6 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ ol6 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ Bundle d;
-    public final /* synthetic */ TLObject e;
+public class ll6 extends TextView implements oxb {
+    public final tv9 a;
+    public final lh6 b;
+    public int c;
+    public final /* synthetic */ io6 d;
 
-    public /* synthetic */ ll6(ol6 ol6Var, TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error) {
-        this.b = ol6Var;
-        this.e = tLObject;
-        this.d = bundle;
-        this.c = tL_error;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ll6(io6 io6Var, Context context) {
+        super(context);
+        this.d = io6Var;
+        int i = vxb.C6;
+        tv9 c0 = vxb.c0(vxb.p1(0.1f, vxb.v0(null, i, false)), 7, -1);
+        this.a = c0;
+        lh6 lh6Var = new lh6();
+        this.b = lh6Var;
+        wyb wybVar = xyb.a;
+        this.c = vxb.p1(0.1f, vxb.v0(null, i, false));
+        c0.setCallback(this);
+        lh6Var.D = true;
+        lh6Var.u = 0.8f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        String str;
-        byte b = this.a;
-        TLObject tLObject = this.e;
-        Bundle bundle = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        ol6 ol6Var = this.b;
-        switch (b) {
-            case 0:
-                nn6 nn6Var = ol6Var.b0;
-                ol6Var.N = false;
-                ol6Var.w.invalidate();
-                if (tLObject == null) {
-                    if (tL_error != null && (str = tL_error.text) != null) {
-                        if (!str.contains("PHONE_NUMBER_INVALID")) {
-                            if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
-                                if (!tL_error.text.contains("PHONE_CODE_EXPIRED")) {
-                                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                                        if (tL_error.code != -1000) {
-                                            nn6Var.A1(jh6.M0(2131745726, null), jh6.M0(2131751064, null) + "\n" + tL_error.text);
-                                            break;
-                                        }
-                                    } else {
-                                        nn6Var.A1(jh6.M0(2131745726, null), jh6.M0(2131750641, null));
-                                        break;
-                                    }
-                                } else {
-                                    ol6Var.c(true);
-                                    nn6Var.L1(0, true, null, true);
-                                    nn6Var.A1(jh6.M0(2131745726, null), jh6.M0(2131751980, null));
-                                    break;
-                                }
-                            } else {
-                                nn6Var.A1(jh6.M0(2131745726, null), jh6.M0(2131748913, null));
-                                break;
-                            }
-                        } else {
-                            nn6Var.A1(jh6.M0(2131745726, null), jh6.M0(2131748909, null));
-                            break;
-                        }
-                    }
-                } else {
-                    ol6Var.T = bundle;
-                    TLRPC.TL_auth_sentCode tL_auth_sentCode = (TLRPC.TL_auth_sentCode) tLObject;
-                    ol6Var.U = tL_auth_sentCode;
-                    nn6Var.r1(bundle, tL_auth_sentCode, true);
-                    break;
-                }
-                break;
-            default:
-                nn6 nn6Var2 = ol6Var.b0;
-                ol6Var.S = false;
-                if (tL_error == null) {
-                    nn6Var2.r1(bundle, (TLRPC.TL_auth_sentCode) tLObject, true);
-                } else {
-                    String str2 = tL_error.text;
-                    if (str2 != null) {
-                        if (str2.contains("PHONE_NUMBER_INVALID")) {
-                            nn6Var2.A1(jh6.M0(2131745726, null), jh6.M0(2131748909, null));
-                        } else if (tL_error.text.contains("PHONE_CODE_EMPTY") || tL_error.text.contains("PHONE_CODE_INVALID")) {
-                            nn6Var2.A1(jh6.M0(2131745726, null), jh6.M0(2131748913, null));
-                        } else if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
-                            ol6Var.c(true);
-                            nn6Var2.L1(0, true, null, true);
-                            nn6Var2.A1(jh6.M0(2131745726, null), jh6.M0(2131751980, null));
-                        } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
-                            nn6Var2.A1(jh6.M0(2131745726, null), jh6.M0(2131750641, null));
-                        } else if (tL_error.code != -1000) {
-                            nn6Var2.A1(jh6.M0(2131745726, null), jh6.M0(2131751064, null) + "\n" + tL_error.text);
-                        }
-                    }
-                }
-                nn6Var2.z1(false, true);
-                break;
+    public boolean a() {
+        return false;
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.C6));
+        hashSet.add(Integer.valueOf(vxb.we));
+    }
+
+    public boolean b() {
+        return true;
+    }
+
+    public final void c() {
+        CharSequence text;
+        Layout layout = getLayout();
+        if (layout == null || (text = layout.getText()) == null) {
+            return;
+        }
+        tc6 tc6Var = new tc6(true);
+        float M = bm.M(3.0f);
+        float M2 = bm.M(6.0f);
+        tc6Var.q = M;
+        tc6Var.r = M2;
+        int length = text.length();
+        tc6Var.d(layout, 0, 0.0f);
+        layout.getSelectionPath(0, length, tc6Var);
+        RectF rectF = bm.P;
+        rectF.set(tc6Var.s, tc6Var.u, tc6Var.t, tc6Var.v);
+        this.a.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+        lh6 lh6Var = this.b;
+        lh6Var.m(tc6Var);
+        lh6Var.k(4.0f);
+        int themedColor = this.d.getThemedColor(vxb.we);
+        lh6Var.h(vxb.p1(0.85f, themedColor), vxb.p1(2.0f, themedColor), vxb.p1(3.5f, themedColor), vxb.p1(6.0f, themedColor));
+        lh6Var.l();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        float paddingTop;
+        canvas.save();
+        if ((getGravity() & 16) == 0 || getLayout() == null) {
+            paddingTop = getPaddingTop();
+        } else {
+            paddingTop = ((((getHeight() - getPaddingTop()) - getPaddingBottom()) - getLayout().getHeight()) / 2.0f) + getPaddingTop();
+        }
+        canvas.translate(getPaddingLeft(), paddingTop);
+        this.a.draw(canvas);
+        canvas.restore();
+        super.onDraw(canvas);
+        boolean a = a();
+        lh6 lh6Var = this.b;
+        if (a || lh6Var.d()) {
+            canvas.save();
+            canvas.translate(getPaddingLeft(), paddingTop);
+            lh6Var.draw(canvas);
+            canvas.restore();
+            invalidate();
         }
     }
 
-    public /* synthetic */ ll6(ol6 ol6Var, TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject) {
-        this.b = ol6Var;
-        this.c = tL_error;
-        this.d = bundle;
-        this.e = tLObject;
+    @Override // android.widget.TextView, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        c();
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        boolean b = b();
+        tv9 tv9Var = this.a;
+        if (b && motionEvent.getAction() == 0) {
+            tv9Var.setHotspot(motionEvent.getX(), motionEvent.getY());
+            tv9Var.setState(new int[]{R.attr.state_enabled, R.attr.state_pressed});
+        } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 1) {
+            tv9Var.setState(new int[0]);
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        c();
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        try {
+            int p1 = vxb.p1(0.1f, vxb.v0(null, vxb.C6, false));
+            tv9 tv9Var = this.a;
+            if (tv9Var != null && p1 != this.c) {
+                vxb.F1(tv9Var, p1, true);
+            }
+            this.c = p1;
+            lh6 lh6Var = this.b;
+            if (lh6Var != null) {
+                int themedColor = this.d.getThemedColor(vxb.we);
+                lh6Var.h(vxb.p1(0.85f, themedColor), vxb.p1(2.0f, themedColor), vxb.p1(3.5f, themedColor), vxb.p1(6.0f, themedColor));
+            }
+            invalidate();
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // android.widget.TextView, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

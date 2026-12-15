@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n30 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -31,10 +31,10 @@ public final /* synthetic */ class n30 implements Runnable {
                 o30Var.getClass();
                 String lowerCase = str3.trim().toLowerCase();
                 if (lowerCase.length() == 0) {
-                    am.f3(new n30(o30Var, new ArrayList(), str3));
+                    bm.f3(new n30(o30Var, new ArrayList(), str3));
                     break;
                 } else {
-                    String S0 = jh6.D0().S0(lowerCase, true, false);
+                    String S0 = fi6.D0().S0(lowerCase, true, false);
                     if (!lowerCase.equals(S0) && S0.length() != 0) {
                         str2 = S0;
                     }
@@ -46,18 +46,18 @@ public final /* synthetic */ class n30 implements Runnable {
                     }
                     ArrayList arrayList2 = new ArrayList();
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                        ca7 ca7Var = (ca7) arrayList.get(i2);
+                        xa7 xa7Var = (xa7) arrayList.get(i2);
                         int i3 = 0;
                         while (true) {
                             if (i3 < i) {
                                 String str4 = strArr[i3];
-                                String J0 = ca7Var.J0();
+                                String J0 = xa7Var.J0();
                                 if (J0 != null && J0.length() != 0) {
                                     if (J0.toLowerCase().contains(str4)) {
-                                        arrayList2.add(ca7Var);
+                                        arrayList2.add(xa7Var);
                                     } else {
-                                        int i4 = ca7Var.D;
-                                        TLRPC.Message message = ca7Var.k;
+                                        int i4 = xa7Var.D;
+                                        TLRPC.Message message = xa7Var.k;
                                         TLRPC.Document document = i4 == 0 ? message.media.webpage.document : message.media.document;
                                         int i5 = 0;
                                         while (true) {
@@ -77,7 +77,7 @@ public final /* synthetic */ class n30 implements Runnable {
                                             }
                                         }
                                         if (z) {
-                                            arrayList2.add(ca7Var);
+                                            arrayList2.add(xa7Var);
                                         }
                                     }
                                 }
@@ -85,7 +85,7 @@ public final /* synthetic */ class n30 implements Runnable {
                             }
                         }
                     }
-                    am.f3(new n30(o30Var, arrayList2, str3));
+                    bm.f3(new n30(o30Var, arrayList2, str3));
                     break;
                 }
                 break;
@@ -97,7 +97,7 @@ public final /* synthetic */ class n30 implements Runnable {
                     o30Var.e = str3;
                     o30Var.f();
                     p30Var.o1.m0(0);
-                    gp9.r(null, null, 2131747902, new Object[]{str3}, p30Var.s1);
+                    ms9.q(null, null, 2131747886, new Object[]{str3}, p30Var.s1);
                     break;
                 }
                 break;

@@ -1,24 +1,70 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class jx7 extends j6a {
-    public final /* synthetic */ ox7 d;
+import android.net.Uri;
+import org.telegram.tgnet.TLRPC;
 
-    public jx7(ox7 ox7Var) {
-        this.d = ox7Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class jx7 {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public final String d;
+    public final TLRPC.User e;
+    public final TLRPC.Chat f;
+    public final bw7 g;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ String i;
+    public final /* synthetic */ long[] j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ Uri l;
+    public final /* synthetic */ byte m;
+    public final /* synthetic */ boolean n;
+    public final /* synthetic */ boolean o;
+    public final /* synthetic */ boolean p;
+    public final /* synthetic */ byte q;
+    public final /* synthetic */ mx7 r;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public jx7(mx7 mx7Var, int i, long j, boolean z, String str, TLRPC.User user, TLRPC.Chat chat, bw7 bw7Var, long j2, String str2, long[] jArr, int i2, Uri uri, int i3, boolean z2, boolean z3, boolean z4, int i4) {
+        this.r = mx7Var;
+        this.h = j2;
+        this.i = str2;
+        this.j = jArr;
+        this.k = i2;
+        this.l = uri;
+        this.m = i3;
+        this.n = z2;
+        this.o = z3;
+        this.p = z4;
+        this.q = i4;
+        this.a = i;
+        this.d = str;
+        this.e = user;
+        this.f = chat;
+        this.g = bw7Var;
+        this.b = j;
+        this.c = z;
     }
 
-    @Override // j6a
-    public final void c(boolean z) {
-        this.d.a(!z);
-    }
-
-    @Override // j6a
-    public final CharSequence d() {
-        ox7 ox7Var = this.d;
-        ykc ykcVar = ox7Var.v0;
-        int i = ox7Var.I;
-        return ykcVar != null ? (CharSequence) ykcVar.a(Integer.valueOf(i)) : ox7Var.d(i);
+    public final void a() {
+        bw7 bw7Var = this.g;
+        boolean z = o21.a;
+        int i = this.a;
+        if (z) {
+            StringBuilder l = ms9.l(i, "show dialog notification with id ", " ");
+            l.append(this.b);
+            l.append(" user=");
+            l.append(this.e);
+            l.append(" chat=");
+            l.append(this.f);
+            zf4.l(l.toString());
+        }
+        try {
+            mx7.m0.e(null, i, bw7Var.b());
+        } catch (SecurityException e) {
+            zf4.g(e, true);
+            this.r.P(bw7Var, this.b, this.h, this.i, this.j, this.k, this.l, this.m, this.n, this.o, this.p, this.q);
+        }
     }
 }

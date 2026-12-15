@@ -1,32 +1,34 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jgd extends c4 implements wl9 {
-    public static final Parcelable.Creator<jgd> CREATOR = new qed((byte) 10);
-    public final ArrayList a;
-    public final String b;
+public final class jgd extends xgd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
 
-    public jgd(String str, ArrayList arrayList) {
-        this.a = arrayList;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jgd(kgd kgdVar, kgd kgdVar2) {
+        super(kgdVar2);
+        this.c = kgdVar;
     }
 
-    @Override // wl9
-    public final Status a() {
-        return this.b != null ? Status.e : Status.r;
+    @Override // xgd
+    public final void a() {
+        byte b = this.b;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                ((kgd) obj).J0(1);
+                break;
+            default:
+                ((ph0) obj).a(new mv2(16, null, null));
+                break;
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.n(parcel, 1, this.a);
-        i7f.l(parcel, 2, this.b);
-        i7f.s(parcel, r);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jgd(ngd ngdVar, wgd wgdVar, ph0 ph0Var) {
+        super(wgdVar);
+        this.c = ph0Var;
     }
 }

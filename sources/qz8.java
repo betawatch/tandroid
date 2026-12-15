@@ -1,22 +1,151 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qz8 extends View {
-    public final /* synthetic */ int a;
+public final class qz8 extends ol8 {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qz8(Context context, int i) {
-        super(context);
-        this.a = i;
+    public qz8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(this.a, TLObject.FLAG_30));
+    @Override // ol8, ul8
+    public final void F() {
+        this.a.f0.getImageReceiver().v0(true, true);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:25:0x0073  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x00a2  */
+    /* JADX WARN: Removed duplicated region for block: B:56:0x00f3  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x0115  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x012c  */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x012e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0118  */
+    /* JADX WARN: Removed duplicated region for block: B:73:0x00f6  */
+    /* JADX WARN: Type inference failed for: r12v8, types: [mf0] */
+    @Override // ol8, ul8
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        boolean z3;
+        ez8 ez8Var;
+        int i2;
+        boolean z4;
+        long j;
+        ez8 ez8Var2;
+        ez8 ez8Var3;
+        g29 g29Var;
+        TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated;
+        if (fileLocation != null) {
+            ProfileActivity profileActivity = this.a;
+            if (profileActivity.Y.getScaleX() <= 0.96f || !z2) {
+                if (profileActivity.e1 != 0) {
+                    TLRPC.FileLocation fileLocation2 = null;
+                    boolean z5 = false;
+                    z3 = fileLocation2 == null && fileLocation2.local_id == fileLocation.local_id && fileLocation2.volume_id == fileLocation.volume_id && fileLocation2.dc_id == fileLocation.dc_id;
+                    ez8Var = profileActivity.o0;
+                    if (ez8Var != null) {
+                        int realCount = ez8Var.getRealCount();
+                        i2 = 0;
+                        while (i2 < realCount) {
+                            qt5 G = profileActivity.o0.G(i2);
+                            if (G != null && (tL_fileLocationToBeDeprecated = G.f) != null && tL_fileLocationToBeDeprecated.local_id == fileLocation.local_id && tL_fileLocationToBeDeprecated.volume_id == fileLocation.volume_id && G.a == fileLocation.dc_id) {
+                                z3 = true;
+                                break;
+                            }
+                            i2++;
+                        }
+                    }
+                    i2 = -1;
+                    if (z3) {
+                        dz8 dz8Var = profileActivity.f0;
+                        if (i2 >= 0 && (ez8Var2 = profileActivity.o0) != null && ez8Var2.getVisibility() == 0) {
+                            if (i2 != profileActivity.o0.getRealPosition() && (g29Var = (ez8Var3 = profileActivity.o0).E0) != null) {
+                                ez8Var3.x(g29Var.j() + i2, false);
+                            }
+                            ?? currentItemView = profileActivity.o0.getCurrentItemView();
+                            if (currentItemView != 0) {
+                                dz8Var = currentItemView;
+                                z4 = true;
+                                int[] iArr = new int[2];
+                                dz8Var.getLocationInWindow(iArr);
+                                vl8 vl8Var = new vl8();
+                                vl8Var.b = iArr[0];
+                                vl8Var.c = iArr[1];
+                                vl8Var.d = dz8Var;
+                                ImageReceiver imageReceiver = dz8Var.getImageReceiver();
+                                vl8Var.a = imageReceiver;
+                                j = profileActivity.e1;
+                                if (j == 0) {
+                                    vl8Var.f = j;
+                                } else {
+                                    long j2 = profileActivity.f1;
+                                    if (j2 != 0) {
+                                        vl8Var.f = -j2;
+                                    }
+                                }
+                                vl8Var.e = imageReceiver.p();
+                                vl8Var.g = -1L;
+                                vl8Var.h = dz8Var.getImageReceiver().z();
+                                vl8Var.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
+                                vl8Var.p = profileActivity.e1 != profileActivity.getUserConfig().n;
+                                if (!z4 && profileActivity.Y.getScaleX() > 0.96f) {
+                                    z5 = true;
+                                }
+                                vl8Var.r = z5;
+                                vl8Var.s = z4;
+                                return vl8Var;
+                            }
+                        }
+                        z4 = false;
+                        int[] iArr2 = new int[2];
+                        dz8Var.getLocationInWindow(iArr2);
+                        vl8 vl8Var2 = new vl8();
+                        vl8Var2.b = iArr2[0];
+                        vl8Var2.c = iArr2[1];
+                        vl8Var2.d = dz8Var;
+                        ImageReceiver imageReceiver2 = dz8Var.getImageReceiver();
+                        vl8Var2.a = imageReceiver2;
+                        j = profileActivity.e1;
+                        if (j == 0) {
+                        }
+                        vl8Var2.e = imageReceiver2.p();
+                        vl8Var2.g = -1L;
+                        vl8Var2.h = dz8Var.getImageReceiver().z();
+                        vl8Var2.k = !z4 ? 1.0f : profileActivity.Y.getScaleX();
+                        vl8Var2.p = profileActivity.e1 != profileActivity.getUserConfig().n;
+                        if (!z4) {
+                            z5 = true;
+                        }
+                        vl8Var2.r = z5;
+                        vl8Var2.s = z4;
+                        return vl8Var2;
+                    }
+                } else {
+                    TLRPC.FileLocation fileLocation22 = null;
+                    boolean z52 = false;
+                    if (fileLocation22 == null) {
+                    }
+                    ez8Var = profileActivity.o0;
+                    if (ez8Var != null) {
+                    }
+                    i2 = -1;
+                    if (z3) {
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // ol8, ul8
+    public final void g(String str, String str2, boolean z) {
+        this.a.r0.p(str, str2, z);
     }
 }

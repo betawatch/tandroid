@@ -1,49 +1,44 @@
 // default package
 
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class pq1 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nm b;
+public final class pq1 implements i80 {
+    public final /* synthetic */ gw1 a;
 
-    public /* synthetic */ pq1(nm nmVar, byte b) {
-        this.a = b;
-        this.b = nmVar;
+    public pq1(gw1 gw1Var) {
+        this.a = gw1Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        nm nmVar = this.b;
-        switch (b) {
-            case 0:
-                nmVar.a();
-                break;
-            case 1:
-                nmVar.a();
-                break;
-            default:
-                nmVar.a();
-                break;
+    @Override // i80
+    public final void dismiss() {
+        o8 o8Var = this.a.i9;
+        if (o8Var != null) {
+            o8Var.dismiss();
         }
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        nm nmVar = this.b;
-        switch (b) {
-            case 0:
-                nmVar.b();
-                break;
-            case 1:
-                nmVar.b();
-                break;
-            default:
-                nmVar.b();
-                break;
+    @Override // i80
+    public final void u(int i, int i2) {
+        gw1 gw1Var = this.a;
+        gw1Var.getMessagesController().W4(i, gw1Var.l6);
+        if (gw1Var.t8 == null && gw1Var.s8 == null) {
+            return;
         }
+        gw1Var.h6();
+        UndoView undoView = gw1Var.N3;
+        if (undoView == null) {
+            return;
+        }
+        long j = gw1Var.l6;
+        TLRPC.User user = gw1Var.f;
+        TLRPC.UserFull userFull = gw1Var.t8;
+        undoView.k(j, i2, user, Integer.valueOf(userFull != null ? userFull.ttl_period : gw1Var.s8.ttl_period), null, null);
+    }
+
+    @Override // i80
+    public final void v() {
     }
 }

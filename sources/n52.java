@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class n52 implements qkc {
+public final /* synthetic */ class n52 implements jmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ u52 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class n52 implements qkc {
         this.b = u52Var;
     }
 
-    @Override // qkc
+    @Override // jmc
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         u52 u52Var = this.b;
@@ -34,8 +34,8 @@ public final /* synthetic */ class n52 implements qkc {
                         u52Var.T = walletuseraddress.public_key;
                     }
                     u52Var.M.a(u52Var.S, user);
-                    u52Var.w0();
-                    u52Var.m0();
+                    u52Var.x0();
+                    u52Var.n0();
                     break;
                 }
                 break;
@@ -43,7 +43,7 @@ public final /* synthetic */ class n52 implements qkc {
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 if (!u52Var.W && wallettransaction != null) {
                     u52Var.s0 = wallettransaction.fee;
-                    u52Var.x0();
+                    u52Var.y0();
                     break;
                 }
                 break;

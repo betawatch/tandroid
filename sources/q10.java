@@ -34,7 +34,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.voip.CallAudioDevice;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class q10 {
     public static AudioManager a;
@@ -504,9 +504,9 @@ public abstract class q10 {
                 audioManager2.getClass();
                 return audioManager2;
             }
-            st2 st2Var = new st2();
-            ze0.a().execute(new tg2(applicationContext, st2Var, (byte) 29));
-            st2Var.b();
+            eu2 eu2Var = new eu2();
+            af0.a().execute(new ch2(applicationContext, eu2Var, (byte) 29));
+            eu2Var.b();
             AudioManager audioManager3 = a;
             audioManager3.getClass();
             return audioManager3;
@@ -544,7 +544,7 @@ public abstract class q10 {
     }
 
     public static Intent h(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter, int i) {
-        return (i & 4) != 0 ? context.registerReceiver(broadcastReceiver, intentFilter, sd.l(context), null) : context.registerReceiver(broadcastReceiver, intentFilter, null, null, i & 1);
+        return (i & 4) != 0 ? context.registerReceiver(broadcastReceiver, intentFilter, td.l(context), null) : context.registerReceiver(broadcastReceiver, intentFilter, null, null, i & 1);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:25:0x0025, code lost:
@@ -563,16 +563,16 @@ public abstract class q10 {
             return audioManager.requestAudioFocus((AudioFocusRequest) obj);
         }
         AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener = n10Var.b;
-        x00 x00Var = n10Var.d;
-        x00Var.getClass();
+        y00 y00Var = n10Var.d;
+        y00Var.getClass();
         if (i >= 26) {
             try {
-                volumeControlStream = x00Var.b().getVolumeControlStream();
+                volumeControlStream = y00Var.b().getVolumeControlStream();
             } catch (RuntimeException unused) {
             }
         } else {
-            if ((x00Var.b & 1) != 1) {
-                switch (x00Var.c) {
+            if ((y00Var.b & 1) != 1) {
+                switch (y00Var.c) {
                     case 2:
                         volumeControlStream = 0;
                         break;

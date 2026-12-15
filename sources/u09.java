@@ -1,182 +1,120 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class u09 extends FrameLayout implements bwb {
-    public final ez8 a;
-    public final TextView b;
-    public final cl2 c;
-    public final xh3 d;
-    public boolean e;
-    public final fn f;
-    public final pg6 h;
-    public boolean n;
+public final class u09 extends jla {
+    public final /* synthetic */ v09 h;
 
-    public u09(e eVar, ez8 ez8Var) {
-        super(eVar.getContext());
-        r63 r63Var = r63.h;
-        this.f = new fn(320L, r63Var);
-        this.n = false;
-        Context context = eVar.getContext();
-        this.a = ez8Var;
-        LinearLayout j = gp9.j(context, 0);
-        addView(j, b1f.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public u09(v09 v09Var, Context context, f09 f09Var) {
+        super(context);
+        this.h = v09Var;
+        this.f = wkc.t0;
+        final byte b = 1;
+        setOrientation(1);
         TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(am.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setText(jh6.M0(2131746343, null));
-        j.addView(textView, b1f.r(-2, -2, 51));
-        cl2 cl2Var = new cl2(context);
-        this.c = cl2Var;
-        cl2Var.getDrawable().r(true, true);
-        cl2Var.b(0.3f, 165L, r63Var);
-        cl2Var.setTypeface(am.o());
-        cl2Var.setTextSize(am.M(11.0f));
-        cl2Var.setPadding(am.M(4.33f), 0, am.M(4.33f), 0);
-        cl2Var.setGravity(3);
-        j.addView(cl2Var, b1f.t(-1, 17, 51, 4, 1, 4, 0));
-        xh3 xh3Var = new xh3(null, context, true, djc.t0, ez8Var);
-        this.d = xh3Var;
-        xh3Var.setBackgroundColor(0);
-        xh3Var.setDialogCellDelegate(new r09((kz8) this, eVar, context));
-        xh3Var.H = (byte) 15;
-        xh3Var.I = (byte) 83;
-        addView(xh3Var, b1f.e(-1, -2, 87));
-        updateColors();
-        setWillNotDraw(false);
-        pg6 pg6Var = new pg6();
-        this.h = pg6Var;
-        int i = jwb.i6;
-        pg6Var.f(jwb.r1(1.25f, jwb.w0(i, ez8Var)), jwb.r1(0.8f, jwb.w0(i, ez8Var)));
-        pg6Var.j(8.0f);
-    }
+        this.a = textView;
+        zu2.r(textView, 1, 15.0f);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity((fi6.a0 ? 5 : 3) | 16);
+        xyb.X(textView, vxb.F6, f09Var);
+        addView(textView, x2f.t(-1, -2, (fi6.a0 ? 5 : 3) | 48, 21, 15, 21, 0));
+        dd6 dd6Var = new dd6(context, f09Var);
+        this.b = dd6Var;
+        xyb.X(dd6Var, vxb.A6, f09Var);
+        dd6Var.setTextSize(1, 14.0f);
+        xyb.G(dd6Var, vxb.D6, f09Var);
+        xyb.C(dd6Var, vxb.E6, f09Var);
+        final byte b2 = 0;
+        dd6Var.setMovementMethod(new xl((byte) 0));
+        dd6Var.setGravity(fi6.a0 ? 5 : 3);
+        addView(dd6Var, x2f.t(-2, -2, fi6.a0 ? 5 : 3, 21, 14, 21, 0));
+        LinearLayout linearLayout = new LinearLayout(context);
+        linearLayout.setOrientation(0);
+        addView(linearLayout, x2f.k(21.0f, 16.0f, 21.0f, 15.0f, -1, 44));
+        int i = 0;
+        while (i < 2) {
+            TextView textView2 = new TextView(context);
+            textView2.setBackground(nxb.f(vxb.xi, 8.0f));
+            h9f.b(textView2, 0.02f, 1.5f);
+            textView2.setLines(1);
+            textView2.setSingleLine(true);
+            textView2.setGravity(1);
+            textView2.setEllipsize(TextUtils.TruncateAt.END);
+            textView2.setGravity(17);
+            xyb.X(textView2, vxb.Bi, f09Var);
+            textView2.setTextSize(1, 14.0f);
+            textView2.setTypeface(bm.o());
+            linearLayout.addView(textView2, x2f.m(0.5f, 0, 44, i == 0 ? 0 : 4, i == 0 ? 4 : 0, 0));
+            if (i == 0) {
+                this.c = textView2;
+                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: ila
+                    public final /* synthetic */ u09 b;
 
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
-        String S;
-        boolean z = this.n;
-        boolean z2 = chat == null || chat.participants_count > 0;
-        cl2 cl2Var = this.c;
-        cl2Var.a();
-        cl2Var.setPivotX(0.0f);
-        if (z) {
-            cl2Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(r63.h).start();
-        } else {
-            cl2Var.setAlpha(z2 ? 1.0f : 0.0f);
-            cl2Var.setScaleX(z2 ? 1.0f : 0.0f);
-            cl2Var.setScaleY(z2 ? 1.0f : 0.0f);
-        }
-        if (chat != null) {
-            int[] iArr = new int[1];
-            boolean D1 = am.D1();
-            int i = chat.participants_count;
-            if (D1) {
-                iArr[0] = i;
-                S = String.valueOf(i);
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b2;
+                        u09 u09Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                bm.f3(new gi7(u09Var, u09Var.e, (byte) 13));
+                                break;
+                            default:
+                                int i2 = u09Var.e;
+                                ProfileActivity profileActivity = u09Var.h.f;
+                                if (i2 != 0) {
+                                    profileActivity.presentFragment(new mhc(8, null));
+                                    break;
+                                } else {
+                                    profileActivity.presentFragment(new x8(3));
+                                    break;
+                                }
+                        }
+                    }
+                });
             } else {
-                S = jh6.S(iArr, i);
+                this.d = textView2;
+                textView2.setOnClickListener(new View.OnClickListener(this) { // from class: ila
+                    public final /* synthetic */ u09 b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view) {
+                        byte b3 = b;
+                        u09 u09Var = this.b;
+                        switch (b3) {
+                            case 0:
+                                bm.f3(new gi7(u09Var, u09Var.e, (byte) 13));
+                                break;
+                            default:
+                                int i2 = u09Var.e;
+                                ProfileActivity profileActivity = u09Var.h.f;
+                                if (i2 != 0) {
+                                    profileActivity.presentFragment(new mhc(8, null));
+                                    break;
+                                } else {
+                                    profileActivity.presentFragment(new x8(3));
+                                    break;
+                                }
+                        }
+                    }
+                });
             }
-            cl2Var.c(jh6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
-            boolean z3 = arrayList == null || arrayList.isEmpty();
-            this.e = z3;
-            xh3 xh3Var = this.d;
-            if (z3) {
-                xh3Var.d0(-chat.id, null, 0, false, z);
-            } else {
-                ca7 ca7Var = (ca7) j10.g(1, arrayList);
-                long j = -chat.id;
-                int i2 = ca7Var.k.date;
-                if (xh3Var.H0 != j) {
-                    xh3Var.x4 = -1;
-                }
-                xh3Var.H0 = j;
-                xh3Var.B4 = System.currentTimeMillis();
-                xh3Var.f1 = ca7Var;
-                xh3Var.u2 = false;
-                xh3Var.N0 = false;
-                xh3Var.R0 = i2;
-                int i3 = ca7Var.k.edit_date;
-                xh3Var.S0 = 0;
-                xh3Var.T0 = false;
-                xh3Var.l1 = ca7Var.f1();
-                xh3Var.U0 = 0;
-                xh3Var.V0 = 0;
-                xh3Var.W0 = 0;
-                xh3Var.X0 = ca7Var.F4();
-                xh3Var.g1 = arrayList;
-                ca7 ca7Var2 = xh3Var.f1;
-                if (ca7Var2 != null) {
-                    xh3Var.Y0 = ca7Var2.k.send_state;
-                }
-                xh3Var.i0(0, z);
-            }
+            i++;
         }
-        if (!z) {
-            this.f.f(this.e, true);
-        }
-        invalidate();
-        this.n = true;
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.L6));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            pg6 pg6Var = this.h;
-            pg6Var.setAlpha((int) (d * 255.0f));
-            RectF rectF = am.P;
-            xh3 xh3Var = this.d;
-            rectF.set(xh3Var.getX() + am.M(xh3Var.I + 6), xh3Var.getY() + am.M(38.0f), (getWidth() * 0.5f) + xh3Var.getX() + am.M(xh3Var.I + 6), xh3Var.getY() + am.M(46.33f));
-            pg6Var.e(rectF);
-            pg6Var.draw(canvas);
-            rectF.set(xh3Var.getX() + am.M(xh3Var.I + 6), xh3Var.getY() + am.M(56.0f), (getWidth() * 0.36f) + xh3Var.getX() + am.M(xh3Var.I + 6), xh3Var.getY() + am.M(64.33f));
-            pg6Var.e(rectF);
-            pg6Var.draw(canvas);
-            rectF.set(((xh3Var.getX() + xh3Var.getWidth()) - am.M(16.0f)) - am.M(43.0f), xh3Var.getY() + am.M(12.0f), (xh3Var.getX() + xh3Var.getWidth()) - am.M(16.0f), xh3Var.getY() + am.M(20.33f));
-            pg6Var.e(rectF);
-            pg6Var.draw(canvas);
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(102.0f), TLObject.FLAG_30));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        int w0 = jwb.w0(jwb.L6, this.a);
-        RectF rectF = ProfileActivity.s7;
-        cl2 cl2Var = this.c;
-        cl2Var.setTextColor(w0);
-        cl2Var.setBackground(jwb.c0(am.M(9.0f), am.M(9.0f), jwb.r1(0.1f, w0)));
-        this.b.setTextColor(w0);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.h == drawable || super.verifyDrawable(drawable);
     }
 }

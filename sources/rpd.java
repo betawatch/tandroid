@@ -1,42 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class rpd implements xh1 {
-    public final imd a;
+public final class rpd extends c4 {
+    public static final Parcelable.Creator<rpd> CREATOR = new tod((byte) 7);
+    public final String a;
 
-    public rpd(imd imdVar) {
-        this.a = imdVar;
-    }
-
-    @Override // xh1
-    public final void a(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
-    }
-
-    @Override // xh1
-    public final void b(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
-    }
-
-    @Override // xh1
-    public final void c(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
-    }
-
-    @Override // xh1
-    public final void d(fsd fsdVar) {
-        f5f.i(fsdVar, "channel must not be null");
+    public rpd(String str) {
+        this.a = str;
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+        if (obj instanceof rpd) {
+            return x5f.a(this.a, ((rpd) obj).a);
         }
-        return obj != null && rpd.class == obj.getClass() && this.a == ((rpd) obj).a;
+        return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Arrays.hashCode(new Object[]{this.a});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.l(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

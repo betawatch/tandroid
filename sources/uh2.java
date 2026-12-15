@@ -1,59 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uh2 implements hp6, dva {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vh2 b;
+public final class uh2 implements uf2 {
+    public final /* synthetic */ TLObject a;
+    public final /* synthetic */ ji2 b;
 
-    public /* synthetic */ uh2(vh2 vh2Var, byte b) {
-        this.a = b;
-        this.b = vh2Var;
+    public uh2(ji2 ji2Var, TLObject tLObject) {
+        this.b = ji2Var;
+        this.a = tLObject;
     }
 
-    @Override // hp6
-    public final boolean c(ip6 ip6Var, boolean z) {
-        zh2 zh2Var = this.b.d;
-        return zh2Var.j0(zh2Var.a.E(((Integer) ip6Var.getTag()).intValue()), !z, ip6Var);
+    @Override // uf2
+    public final void a(TLRPC.User user) {
+        this.b.x0(user);
     }
 
-    @Override // dva
-    public final void k(int i) {
-        byte b = this.a;
-        boolean z = true;
-        vh2 vh2Var = this.b;
-        switch (b) {
-            case 1:
-                zh2 zh2Var = vh2Var.d;
-                if (zh2Var.r != null) {
-                    int i2 = zh2Var.p1;
-                    if ((i2 <= 0 || i != 0) && (i2 != 0 || i <= 0)) {
-                        z = false;
-                    }
-                    zh2Var.p1 = i;
-                    if (z) {
-                        th2 B0 = zh2Var.B0();
-                        zh2Var.G0();
-                        zh2Var.E0(B0);
-                    }
-                    zh2Var.a.g(zh2Var.P0);
-                    break;
-                }
-                break;
-            default:
-                vh2Var.d.s1 = i + 1;
-                break;
+    @Override // uf2
+    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
+        TLObject tLObject = this.a;
+        if (tLObject instanceof TLRPC.ChannelParticipant) {
+            TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject;
+            channelParticipant.admin_rights = tL_chatAdminRights;
+            channelParticipant.banned_rights = tL_chatBannedRights;
+            channelParticipant.rank = str;
+            this.b.F0(channelParticipant, tL_chatAdminRights, tL_chatBannedRights);
         }
-    }
-
-    @Override // dva
-    public final void n() {
-        byte b = this.a;
-    }
-
-    private final void a() {
-    }
-
-    private final void b() {
     }
 }

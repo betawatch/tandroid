@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cp0 implements xkc {
+public final /* synthetic */ class cp0 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ jp0 b;
 
@@ -15,7 +15,7 @@ public final /* synthetic */ class cp0 implements xkc {
         this.b = jp0Var;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
         byte b2 = 1;
@@ -23,7 +23,7 @@ public final /* synthetic */ class cp0 implements xkc {
         switch (b) {
             case 0:
                 jp0Var.dismiss();
-                am.g3(new ap0(jp0Var, (byte) 2), 220L);
+                bm.g3(new ap0(jp0Var, (byte) 2), 220L);
                 break;
             case 1:
                 jp0Var.h2.b(false);
@@ -36,7 +36,7 @@ public final /* synthetic */ class cp0 implements xkc {
                 break;
             case 3:
                 jp0Var.dismiss();
-                am.g3(new ap0(jp0Var, b2), 220L);
+                bm.g3(new ap0(jp0Var, b2), 220L);
                 break;
             case 4:
                 jp0Var.h2.b(false);

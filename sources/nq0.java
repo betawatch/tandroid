@@ -16,20 +16,20 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class nq0 extends View implements bwb {
-    public final pg0 E;
+public final class nq0 extends View implements oxb {
+    public final tv9 E;
     public boolean F;
     public int G;
-    public z99 H;
+    public ab9 H;
     public int I;
     public int J;
     public final RectF a;
     public final Paint b;
     public final TextPaint c;
     public final kq0 d;
-    public final z99 e;
+    public final ab9 e;
     public boolean f;
     public float h;
     public String n;
@@ -47,34 +47,34 @@ public final class nq0 extends View implements bwb {
         this.c = textPaint;
         kq0 kq0Var = new kq0(this);
         this.d = kq0Var;
-        z99 z99Var = new z99(R.raw.bot_webview_sheet_to_cross, am.M(20.0f), am.M(20.0f));
-        this.e = z99Var;
-        this.n = jh6.M0(2131752866, null);
+        ab9 ab9Var = new ab9(R.raw.bot_webview_sheet_to_cross, bm.M(20.0f), bm.M(20.0f));
+        this.e = ab9Var;
+        this.n = fi6.M0(2131752866, null);
         this.F = true;
         updateColors();
         kq0Var.n = true;
         kq0Var.h = false;
         kq0Var.a(false, 0.0f);
         kq0Var.setCallback(this);
-        textPaint.setTypeface(am.o());
+        textPaint.setTypeface(bm.o());
         kq0Var.a.setStrokeCap(Paint.Cap.ROUND);
         kq0Var.l = true;
-        int M = am.M(16.0f);
-        int x0 = jwb.x0(null, jwb.Fi, false);
-        this.G = x0;
-        pg0 i0 = jwb.i0(M, M, M, M, 0, x0, x0);
-        this.E = i0;
-        i0.setCallback(this);
-        z99Var.setCallback(this);
-        z99Var.N(this);
-        setContentDescription(jh6.M0(2131754913, "AccDescrBotMenu"));
+        int M = bm.M(16.0f);
+        int v0 = vxb.v0(null, vxb.zi, false);
+        this.G = v0;
+        tv9 g0 = vxb.g0(M, M, M, M, 0, v0, v0);
+        this.E = g0;
+        g0.setCallback(this);
+        ab9Var.setCallback(this);
+        ab9Var.N(this);
+        setContentDescription(fi6.M0(2131754913, "AccDescrBotMenu"));
     }
 
-    @Override // bwb
+    @Override // oxb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.Uf));
-        hashSet.add(Integer.valueOf(jwb.Wf));
-        hashSet.add(Integer.valueOf(jwb.Fi));
+        hashSet.add(Integer.valueOf(vxb.Of));
+        hashSet.add(Integer.valueOf(vxb.Qf));
+        hashSet.add(Integer.valueOf(vxb.zi));
     }
 
     @Override // android.view.View
@@ -108,43 +108,43 @@ public final class nq0 extends View implements bwb {
                 }
                 z = false;
             }
-            float interpolation = r63.f.getInterpolation(this.h);
+            float interpolation = f73.f.getInterpolation(this.h);
             if (z && interpolation > 0.0f) {
                 this.c.setAlpha((int) (255.0f * interpolation));
             }
             if (this.F) {
-                this.a.set(0.0f, 0.0f, gp9.v(this.s, am.M(4.0f), interpolation, am.M(40.0f)), getMeasuredHeight());
-                canvas.drawRoundRect(this.a, am.M(16.0f), am.M(16.0f), this.b);
-                int x0 = jwb.x0(null, jwb.Fi, false);
-                if (x0 != this.G) {
-                    pg0 pg0Var = this.E;
-                    this.G = x0;
-                    jwb.H1(pg0Var, x0, true);
+                this.a.set(0.0f, 0.0f, ms9.u(this.s, bm.M(4.0f), interpolation, bm.M(40.0f)), getMeasuredHeight());
+                canvas.drawRoundRect(this.a, bm.M(16.0f), bm.M(16.0f), this.b);
+                int v0 = vxb.v0(null, vxb.zi, false);
+                if (v0 != this.G) {
+                    tv9 tv9Var = this.E;
+                    this.G = v0;
+                    vxb.F1(tv9Var, v0, true);
                 }
-                pg0 pg0Var2 = this.E;
+                tv9 tv9Var2 = this.E;
                 RectF rectF = this.a;
-                pg0Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                tv9Var2.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
                 this.E.draw(canvas);
             }
             if (this.x) {
                 canvas.save();
-                canvas.translate(am.M(9.5f), am.M(6.0f));
-                z99 z99Var = this.e;
-                z99Var.setBounds(0, 0, z99Var.b, z99Var.c);
-                z99Var.draw(canvas);
+                canvas.translate(bm.M(9.5f), bm.M(6.0f));
+                ab9 ab9Var = this.e;
+                ab9Var.setBounds(0, 0, ab9Var.b, ab9Var.c);
+                ab9Var.draw(canvas);
                 canvas.restore();
-                if (z99Var.l0) {
+                if (ab9Var.l0) {
                     invalidate();
                 }
             } else {
                 canvas.save();
-                canvas.translate(am.M(8.0f), am.M(4.0f));
+                canvas.translate(bm.M(8.0f), bm.M(4.0f));
                 this.d.draw(canvas);
                 canvas.restore();
             }
             if (interpolation > 0.0f) {
                 canvas.save();
-                canvas.translate(am.M(34.0f), (getMeasuredHeight() - this.r.getHeight()) / 2.0f);
+                canvas.translate(bm.M(34.0f), (getMeasuredHeight() - this.r.getHeight()) / 2.0f);
                 this.r.draw(canvas);
                 canvas.restore();
             }
@@ -169,20 +169,20 @@ public final class nq0 extends View implements bwb {
         int size = (View.MeasureSpec.getSize(i2) + View.MeasureSpec.getSize(i)) << 16;
         if (this.J != size || this.r == null) {
             this.d.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
-            float M = am.M(15.0f);
+            float M = bm.M(15.0f);
             TextPaint textPaint = this.c;
             textPaint.setTextSize(M);
             this.J = size;
-            int i3 = (int) (am.q.x * 0.6f);
-            StaticLayout c = u8b.c(ay3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0), textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
+            int i3 = (int) (bm.q.x * 0.6f);
+            StaticLayout c = hab.c(oy3.m(this.n, textPaint.getFontMetricsInt(), false, null, 0), textPaint, i3, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, i3, 1, true);
             this.r = c;
             this.s = c.getLineCount() > 0 ? this.r.getLineWidth(0) : 0.0f;
         }
-        int M2 = am.M(40.0f);
+        int M2 = bm.M(40.0f);
         if (this.f) {
-            M2 = gp9.w(4.0f, (int) this.s, M2);
+            M2 = ms9.v(4.0f, (int) this.s, M2);
         }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(32.0f), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(M2, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
     }
 
     public void setDrawBackgroundDrawable(boolean z) {
@@ -199,11 +199,11 @@ public final class nq0 extends View implements bwb {
             return;
         }
         if (this.y != z) {
-            z99 z99Var = this.e;
-            z99Var.stop();
-            z99Var.h = true;
-            z99Var.L(z ? z99Var.e[0] : 1);
-            z99Var.start();
+            ab9 ab9Var = this.e;
+            ab9Var.stop();
+            ab9Var.h = true;
+            ab9Var.L(z ? ab9Var.e[0] : 1);
+            ab9Var.start();
             this.y = z;
         }
     }
@@ -213,29 +213,29 @@ public final class nq0 extends View implements bwb {
         invalidate();
     }
 
-    @Override // bwb
+    @Override // oxb
     public final void updateColors() {
         TextPaint textPaint = this.c;
         try {
-            this.b.setColor(jwb.x0(null, jwb.Uf, false));
-            int x0 = jwb.x0(null, jwb.Wf, false);
+            this.b.setColor(vxb.v0(null, vxb.Of, false));
+            int v0 = vxb.v0(null, vxb.Qf, false);
             kq0 kq0Var = this.d;
-            kq0Var.k = x0;
-            kq0Var.j = x0;
-            z99 z99Var = this.e;
-            if (z99Var != null && (z99Var != this.H || x0 != this.I)) {
-                this.H = z99Var;
-                this.I = x0;
-                z99Var.setColorFilter(new PorterDuffColorFilter(x0, PorterDuff.Mode.SRC_IN));
+            kq0Var.k = v0;
+            kq0Var.j = v0;
+            ab9 ab9Var = this.e;
+            if (ab9Var != null && (ab9Var != this.H || v0 != this.I)) {
+                this.H = ab9Var;
+                this.I = v0;
+                ab9Var.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
             }
             int alpha = textPaint.getAlpha();
-            textPaint.setColor(x0);
+            textPaint.setColor(v0);
             if (alpha != 255) {
                 textPaint.setAlpha(alpha);
             }
             invalidate();
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
         }
     }
 

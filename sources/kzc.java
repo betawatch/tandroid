@@ -1,28 +1,84 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class kzc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nzc b;
+import android.view.View;
+import java.util.Locale;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ kzc(nzc nzcVar, byte b) {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class kzc implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ z0d b;
+
+    public /* synthetic */ kzc(z0d z0dVar, byte b) {
         this.a = b;
-        this.b = nzcVar;
+        this.b = z0dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // qmc
+    public final void a(Object obj) {
         byte b = this.a;
-        nzc nzcVar = this.b;
+        z0d z0dVar = this.b;
         switch (b) {
             case 0:
-                nzcVar.performClick();
+                Boolean bool = (Boolean) obj;
+                z0dVar.J0.setClickable(!bool.booleanValue());
+                z0dVar.K0.setClickable(!bool.booleanValue());
+                if (bool.booleanValue()) {
+                    z0dVar.k0 = 1;
+                    z0dVar.x0.setPosition(1);
+                    z0dVar.x0.post(new gzc(z0dVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 1:
+                z0dVar.q0 = ((String) obj).trim().toLowerCase(Locale.ROOT);
+                pjc[] pjcVarArr = z0dVar.z0;
+                pjc pjcVar = pjcVarArr[1];
+                if (pjcVar != null) {
+                    z0d.h1(pjcVar, true);
+                    pjcVarArr[1].A0(0);
+                    pjcVarArr[1].post(new gzc(z0dVar, (byte) 9));
+                    break;
+                }
+                break;
+            case 2:
+                float floatValue = ((Float) obj).floatValue();
+                if (z0dVar.I0 != floatValue) {
+                    z0dVar.I0 = floatValue;
+                    float w = ds1.w(floatValue, 0.6f, 1.0f, 0.0f);
+                    int i = 0;
+                    while (true) {
+                        int childCount = z0dVar.H0.getChildCount();
+                        jyb jybVar = z0dVar.H0;
+                        if (i >= childCount) {
+                            jybVar.setImportantForAccessibility(floatValue != 0.0f ? 4 : 0);
+                            z0dVar.H0.requestLayout();
+                            break;
+                        } else {
+                            View childAt = jybVar.getChildAt(i);
+                            childAt.setAlpha(w);
+                            childAt.setPivotY(0.0f);
+                            childAt.setScaleY(1.0f - floatValue);
+                            i++;
+                        }
+                    }
+                }
+                break;
+            case 3:
+                z0dVar.I0((String) obj);
                 break;
             default:
-                nzcVar.h.invalidate();
-                nzcVar.n.invalidate();
-                nzcVar.e.invalidate();
+                TLRPC.User user = (TLRPC.User) obj;
+                if (!z0dVar.isFinished) {
+                    if (user != null) {
+                        z0dVar.presentFragment(new j4d(user));
+                        break;
+                    } else {
+                        bm.f3(new gzc(z0dVar, (byte) 17));
+                        break;
+                    }
+                }
                 break;
         }
     }

@@ -1,40 +1,27 @@
 // default package
 
-import org.telegram.ui.Wallet.WalletEngine2;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class t0d implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ WalletEngine2 b;
-    public final /* synthetic */ xkc c;
-    public final /* synthetic */ String d;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ u0d b;
 
-    public /* synthetic */ t0d(WalletEngine2 walletEngine2, xkc xkcVar, String str) {
-        this.b = walletEngine2;
-        this.c = xkcVar;
-        this.d = str;
+    public /* synthetic */ t0d(u0d u0dVar, byte b) {
+        this.a = b;
+        this.b = u0dVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        String str = this.d;
-        xkc xkcVar = this.c;
-        WalletEngine2 walletEngine2 = this.b;
+        u0d u0dVar = this.b;
         switch (b) {
             case 0:
-                walletEngine2.lambda$getTransactionByHash$42(str, xkcVar);
+                bm.f3(new t0d(u0dVar, (byte) 1));
                 break;
             default:
-                walletEngine2.lambda$previewSignMessage$10(xkcVar, str);
+                u0dVar.a();
                 break;
         }
-    }
-
-    public /* synthetic */ t0d(WalletEngine2 walletEngine2, String str, xkc xkcVar) {
-        this.b = walletEngine2;
-        this.d = str;
-        this.c = xkcVar;
     }
 }

@@ -1,27 +1,21 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class aia {
-    public static final aia a;
-    public static final aia b;
-    public static final /* synthetic */ aia[] c;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-    static {
-        aia aiaVar = new aia("CRASHLYTICS", 0);
-        a = aiaVar;
-        aia aiaVar2 = new aia("PERFORMANCE", 1);
-        b = aiaVar2;
-        c = new aia[]{aiaVar, aiaVar2, new aia("MATT_SAYS_HI", 2)};
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class aia implements View.OnClickListener {
+    public final /* synthetic */ TLRPC.TL_authorization a;
+    public final /* synthetic */ hia b;
+
+    public aia(hia hiaVar, TLRPC.TL_authorization tL_authorization) {
+        this.b = hiaVar;
+        this.a = tL_authorization;
     }
 
-    public static aia valueOf(String str) {
-        return (aia) Enum.valueOf(aia.class, str);
-    }
-
-    public static aia[] values() {
-        return (aia[]) c.clone();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        this.b.y0(this.a.country);
     }
 }

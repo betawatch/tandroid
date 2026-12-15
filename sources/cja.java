@@ -1,61 +1,47 @@
 // default package
 
-import android.view.View;
-import android.widget.Toast;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class cja {
+    public final String a;
+    public final String b;
+    public final int c;
+    public final long d;
+    public final o93 e;
+    public final String f;
+    public final String g;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class cja implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ mja b;
-
-    public /* synthetic */ cja(mja mjaVar, byte b) {
-        this.a = b;
-        this.b = mjaVar;
+    public cja(String str, String str2, int i, long j, o93 o93Var, String str3, String str4) {
+        str.getClass();
+        str2.getClass();
+        str4.getClass();
+        this.a = str;
+        this.b = str2;
+        this.c = i;
+        this.d = j;
+        this.e = o93Var;
+        this.f = str3;
+        this.g = str4;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        mja mjaVar = this.b;
-        switch (b) {
-            case 0:
-                v11.u(mjaVar.getParentActivity(), mjaVar.getMessagesController().n4.y2.f);
-                mjaVar.getMessagesController().w4(0L, "PREMIUM_GRACE");
-                break;
-            case 1:
-                mjaVar.getClass();
-                mjaVar.presentFragment(new w8(3));
-                break;
-            case 2:
-                mjaVar.getMessagesController().w4(0L, "VALIDATE_PHONE_NUMBER");
-                break;
-            case 3:
-                mjaVar.getClass();
-                mjaVar.presentFragment(new tfc(8, null));
-                break;
-            case 4:
-                mjaVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                break;
-            case 5:
-                mjaVar.e0();
-                break;
-            default:
-                int i = mjaVar.R + 1;
-                mjaVar.R = i;
-                if (i >= 2) {
-                    mjaVar.presentFragment(new rb3());
-                    break;
-                } else {
-                    boolean z = o21.a;
-                    try {
-                        Toast.makeText(mjaVar.getParentActivity(), jh6.M0(2131751584, null), 0).show();
-                        break;
-                    } catch (Exception e) {
-                        lf4.g(e, true);
-                        return;
-                    }
-                }
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (!(obj instanceof cja)) {
+            return false;
+        }
+        cja cjaVar = (cja) obj;
+        return by5.a(this.a, cjaVar.a) && by5.a(this.b, cjaVar.b) && this.c == cjaVar.c && this.d == cjaVar.d && this.e.equals(cjaVar.e) && this.f.equals(cjaVar.f) && by5.a(this.g, cjaVar.g);
+    }
+
+    public final int hashCode() {
+        int h = (zu2.h(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
+        long j = this.d;
+        return this.g.hashCode() + zu2.h((this.e.hashCode() + ((h + ((int) (j ^ (j >>> 32)))) * 31)) * 31, 31, this.f);
+    }
+
+    public final String toString() {
+        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
     }
 }

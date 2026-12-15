@@ -1,54 +1,59 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g47 implements s47, t47 {
+public final /* synthetic */ class g47 implements q47 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ y47 b;
+    public final /* synthetic */ r47 b;
     public final /* synthetic */ int c;
 
-    public /* synthetic */ g47(y47 y47Var, int i, byte b) {
+    public /* synthetic */ g47(r47 r47Var, int i, byte b) {
         this.a = b;
-        this.b = y47Var;
+        this.b = r47Var;
         this.c = i;
     }
 
-    @Override // t47
-    public final void b(fo8 fo8Var, d27 d27Var, List list) {
+    @Override // q47
+    public final void a(x27 x27Var) {
         byte b = this.a;
-        int i = this.c;
-        y47 y47Var = this.b;
-        switch (b) {
-            case 1:
-                fo8Var.Z(y47Var.f(d27Var, fo8Var, i), list);
-                break;
-            case 2:
-                if (list.size() != 1) {
-                    fo8Var.r0(list, y47Var.f(d27Var, fo8Var, i), y47Var.f(d27Var, fo8Var, i + 1));
-                    break;
-                } else {
-                    fo8Var.A0(y47Var.f(d27Var, fo8Var, i), (my6) list.get(0));
-                    break;
-                }
-            default:
-                fo8Var.Z(y47Var.f(d27Var, fo8Var, i), list);
-                break;
-        }
-    }
-
-    @Override // s47
-    public final void f(fo8 fo8Var, d27 d27Var) {
-        byte b = this.a;
-        int i = this.c;
-        y47 y47Var = this.b;
+        int i = 0;
+        r0 = false;
+        boolean z = false;
+        i = 0;
+        i = 0;
+        int i2 = this.c;
+        r47 r47Var = this.b;
         switch (b) {
             case 0:
-                fo8Var.W(y47Var.f(d27Var, fo8Var, i));
+                a47 a47Var = r47Var.j;
+                a47Var.t();
+                fp8 fp8Var = a47Var.t;
+                int i3 = a96.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 == 1) {
+                        i = 1;
+                    } else if (i2 == 2 || i2 == 3) {
+                        i = 2;
+                    } else {
+                        zpd.f("LegacyConversions", "Unrecognized PlaybackStateCompat.RepeatMode: " + i2 + " was converted to `Player.REPEAT_MODE_OFF`");
+                    }
+                }
+                fp8Var.n0(i);
                 break;
             default:
-                fo8Var.O(y47Var.f(d27Var, fo8Var, i));
+                a47 a47Var2 = r47Var.j;
+                a47Var2.t();
+                fp8 fp8Var2 = a47Var2.t;
+                int i4 = a96.a;
+                if (i2 != -1 && i2 != 0) {
+                    if (i2 != 1 && i2 != 2) {
+                        ei6.j(ms9.j(i2, "Unrecognized ShuffleMode: "));
+                        break;
+                    } else {
+                        z = true;
+                    }
+                }
+                fp8Var2.v(z);
                 break;
         }
     }

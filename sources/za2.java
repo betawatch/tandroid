@@ -1,42 +1,52 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import org.telegram.ui.ProfileActivity;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class za2 extends btb {
-    public final /* synthetic */ byte b0 = 0;
+public final /* synthetic */ class za2 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fb2 b;
 
-    public za2(uz8 uz8Var, Context context, ez8 ez8Var) {
-        super(18, ez8Var, context, false, false);
+    public /* synthetic */ za2(fb2 fb2Var, byte b) {
+        this.a = b;
+        this.b = fb2Var;
     }
 
-    @Override // btb
-    public final int e(int i) {
-        switch (this.b0) {
-            case 1:
-                RectF rectF = ProfileActivity.s7;
-                break;
-        }
-        return i;
-    }
-
-    @Override // btb, android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.b0) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        fb2 fb2Var = this.b;
+        switch (b) {
             case 0:
-                canvas.drawLine(jh6.a0 ? 0.0f : am.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (jh6.a0 ? am.M(20.0f) : 0), getMeasuredHeight() - 1, jwb.j0);
+                fb2Var.m0();
+                break;
+            case 1:
+                fb2Var.l0();
+                break;
+            case 2:
+                fb2Var.b.dismiss();
+                fb2Var.finishFragment();
+                break;
+            case 3:
+                fb2Var.N.setChecked(fb2Var.x0.autotranslation);
                 break;
             default:
-                super.onDraw(canvas);
+                fb2Var.e.setImageDrawable(fb2Var.r);
+                fb2Var.c0.o(R.drawable.msg_addphoto, fi6.M0(2131752171, "ChatSetPhotoOrVideo"), true);
+                TLRPC.User user = fb2Var.D0;
+                if (user != null) {
+                    user.photo = null;
+                    fb2Var.getMessagesController().j4(fb2Var.D0, true, false);
+                }
+                fb2Var.P0 = true;
+                if (fb2Var.S0 == null) {
+                    fb2Var.S0 = new ab9(R.raw.camera_outline, bm.M(50.0f), bm.M(50.0f), false, null);
+                }
+                fb2Var.c0.e.setTranslationX(-bm.M(8.0f));
+                fb2Var.c0.e.setAnimation(fb2Var.S0);
                 break;
         }
-    }
-
-    public /* synthetic */ za2(Context context) {
-        super(context);
     }
 }

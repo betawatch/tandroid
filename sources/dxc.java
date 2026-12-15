@@ -1,7 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class dxc {
-    public static final zo a = new zo("Wallet.API", new cx5((byte) 12), new xo());
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class dxc extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fxc b;
+
+    public /* synthetic */ dxc(fxc fxcVar, byte b) {
+        this.a = b;
+        this.b = fxcVar;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fxc fxcVar = this.b;
+        switch (b) {
+            case 0:
+                fxcVar.r = 0;
+                fxcVar.invalidate();
+                break;
+            default:
+                fxcVar.s = 0;
+                fxcVar.invalidate();
+                break;
+        }
+    }
 }

@@ -1,66 +1,35 @@
 // default package
 
-import java.util.Locale;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class vvc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dwc b;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ vvc(dwc dwcVar, byte b) {
+    public /* synthetic */ vvc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
         this.a = b;
-        this.b = dwcVar;
+        this.b = voIPService;
+        this.c = updates;
+        this.d = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 0;
-        dwc dwcVar = this.b;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                if (dwcVar.c == 2) {
-                    if (dwcVar.y != 0) {
-                        StringBuilder sb = new StringBuilder("VoiceLive: self-check ok: chunks=");
-                        sb.append(dwcVar.y);
-                        sb.append(" in=");
-                        sb.append(dwcVar.w);
-                        sb.append("B out=");
-                        sb.append(dwcVar.x);
-                        sb.append("B (ratio ");
-                        sb.append(dwcVar.x > 0 ? String.format(Locale.US, "%.2f", Double.valueOf(dwcVar.w / dwcVar.x)) : "-");
-                        sb.append(", expect 3.00 at 48 kHz) source=");
-                        gp9.s(dwcVar.F == 2 ? "AudioRecorderV2" : "none", sb);
-                        break;
-                    } else {
-                        lf4.l("VoiceLive: SELF-CHECK FAILED: no PCM from the recorder tap 1.5 s after lock (neither MediaController nor AudioCapture fed it)");
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (dwcVar.c == 2) {
-                    dwcVar.u();
-                    break;
-                }
-                break;
-            case 2:
-                dwcVar.t();
-                hw1 hw1Var = dwcVar.b.a.E3;
-                if (hw1Var != null) {
-                    hw1Var.presentFragment(new zwa());
-                    break;
-                }
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
                 break;
             default:
-                boolean z = dwcVar.c == 4;
-                dwcVar.i("field send preview", false);
-                uvc uvcVar = dwcVar.L;
-                if (uvcVar != null) {
-                    am.g3(new xvc(dwcVar, uvcVar, b2), z ? 470L : 60L);
-                    break;
-                }
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
                 break;
         }
     }

@@ -1,37 +1,30 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class kba extends View {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kba implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mba b;
+    public final /* synthetic */ oba b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ kba(mba mbaVar, Context context, byte b) {
-        super(context);
+    public /* synthetic */ kba(oba obaVar, byte b) {
         this.a = b;
-        this.b = mbaVar;
+        this.b = obaVar;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        mba mbaVar = this.b;
+        oba obaVar = this.b;
         switch (b) {
             case 0:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(mbaVar.d.e), TLObject.FLAG_30));
+                obaVar.V1.clear();
+                obaVar.P1.d.b(true);
+                obaVar.d1(true, false);
                 break;
             default:
-                qba qbaVar = mbaVar.d;
-                int i3 = qbaVar.y.J;
-                if (i3 >= qbaVar.r.getPaddingTop() && !qbaVar.S) {
-                    i3 = 0;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
+                obaVar.Y0(false);
                 break;
         }
     }

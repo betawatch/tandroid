@@ -1,50 +1,86 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.view.View;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class pf5 extends he3 {
-    public final /* synthetic */ rf5 F;
+public final class pf5 extends Drawable {
+    public long b;
+    public boolean d;
+    public final View e;
+    public final Paint a = new Paint(1);
+    public float c = 1.0f;
 
-    public pf5(rf5 rf5Var) {
-        this.F = rf5Var;
+    public pf5(View view) {
+        this.e = view;
     }
 
-    @Override // he3
-    public final float A(View view) {
-        return 0.6f;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int M;
+        int centerX = getBounds().centerX();
+        int centerY = getBounds().centerY();
+        View view = this.e;
+        if (view instanceof sva) {
+            M = bm.M(1.0f) + centerY;
+            centerX -= bm.M(3.0f);
+        } else {
+            M = bm.M(2.0f) + centerY;
+        }
+        Paint paint = this.a;
+        paint.setColor(-1147527);
+        paint.setAlpha((int) (this.c * 255.0f));
+        canvas.drawCircle(centerX, M, bm.M(4.0f), paint);
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j = elapsedRealtime - this.b;
+        if (j > 17) {
+            j = 17;
+        }
+        this.b = elapsedRealtime;
+        boolean z = this.d;
+        if (!z) {
+            float f = (j / 2000.0f) + this.c;
+            this.c = f;
+            if (f >= 1.0f) {
+                this.c = 1.0f;
+                this.d = true;
+            }
+        } else if (z) {
+            float f2 = this.c - (j / 2000.0f);
+            this.c = f2;
+            if (f2 < 0.5f) {
+                this.c = 0.5f;
+                this.d = false;
+            }
+        }
+        view.invalidate();
     }
 
-    @Override // iua
-    public final void w(zf9 zf9Var) {
-        sc9 sc9Var;
-        qf5 qf5Var;
-        rf5 rf5Var = this.F;
-        of5 of5Var = rf5Var.T0;
-        int b = zf9Var.b();
-        List list = of5Var.c;
-        GroupCallMessage groupCallMessage = null;
-        if (list != null && b >= 0 && b < list.size()) {
-            groupCallMessage = (GroupCallMessage) of5Var.c.get(b);
-        }
-        if (groupCallMessage == null || (sc9Var = groupCallMessage.visibleReaction) == null) {
-            return;
-        }
-        View view = zf9Var.a;
-        if (!(view instanceof jf5) || (qf5Var = rf5Var.Y0) == null) {
-            return;
-        }
-        xe5 xe5Var = ((ad5) qf5Var).a;
-        oc9 oc9Var = new oc9(xe5Var.getContext(), null, xe5Var.z1, (jf5) view, null, 0.0f, 0.0f, sc9Var, xe5Var.a, 1, false);
-        oc9.B = oc9Var;
-        lc9 lc9Var = oc9Var.i;
-        lc9Var.setTag(R.id.parent_tag, 1);
-        xe5Var.c.addView(lc9Var);
-        oc9Var.s = true;
-        oc9Var.y = System.currentTimeMillis();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

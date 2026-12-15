@@ -1,72 +1,48 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class gu9 implements Iterator {
-    public byte a;
-    public Object b;
-    public int c;
-    public int d;
-    public final /* synthetic */ hu9 e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class gu9 extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    public gu9(hu9 hu9Var) {
-        this.e = hu9Var;
-        this.c = hu9Var.d;
-        this.d = hu9Var.c;
+    static {
+        yhc.h(new gu9());
     }
 
-    public final boolean a() {
-        this.a = (byte) 3;
-        int i = this.c;
-        if (i == 0) {
-            this.a = (byte) 2;
-            return false;
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        TL_iv.RichText richText;
+        hu9 hu9Var = (hu9) view;
+        wl0 wl0Var = (wl0) zhcVar.H;
+        fu9 fu9Var = (fu9) zhcVar.I;
+        vo9 vo9Var = hu9Var.r;
+        hu9Var.a = wl0Var;
+        hu9Var.s = fu9Var;
+        hu9Var.f(bm.M(16.0f), bm.M(1.0f), bm.M(16.0f), bm.M(8.0f));
+        hu9Var.c(wl0Var);
+        if (fu9Var != null) {
+            richText = (TL_iv.RichText) ((nq9) fu9Var).a.v3.get(Long.valueOf(wl0Var.t));
+        } else {
+            richText = null;
         }
-        hu9 hu9Var = this.e;
-        Object[] objArr = hu9Var.a;
-        int i2 = this.d;
-        this.b = objArr[i2];
-        this.a = (byte) 1;
-        this.d = (i2 + 1) % hu9Var.b;
-        this.c = i - 1;
-        return true;
+        if (String.valueOf(vo9Var.getText()).equals(ev9.l(richText))) {
+            return;
+        }
+        vo9Var.setTextSilently(oy3.m(ev9.r(richText, null, true), vo9Var.getPaint().getFontMetricsInt(), false, null, 0));
+        vo9Var.f();
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        byte b = this.a;
-        if (b == 0) {
-            return a();
-        }
-        if (b == 1) {
-            return true;
-        }
-        if (b == 2) {
-            return false;
-        }
-        ih6.i("hasNext called when the iterator is in the FAILED state.");
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        return new hu9(context, rxbVar);
+    }
+
+    @Override // yhc
+    public final boolean f() {
         return false;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        byte b = this.a;
-        if (b == 1) {
-            this.a = (byte) 0;
-            return this.b;
-        }
-        if (b == 2 || !a()) {
-            pb5.n();
-            return null;
-        }
-        this.a = (byte) 0;
-        return this.b;
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

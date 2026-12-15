@@ -1,56 +1,54 @@
 // default package
 
-import android.content.DialogInterface;
-import android.content.SharedPreferences;
-import org.telegram.ui.NotificationsSettingsActivity;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yw3 implements DialogInterface.OnClickListener {
+public final /* synthetic */ class yw3 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ zw3 b;
 
-    public /* synthetic */ yw3(Object obj, int i, byte b) {
+    public /* synthetic */ yw3(zw3 zw3Var, byte b) {
         this.a = b;
-        this.c = obj;
-        this.b = i;
+        this.b = zw3Var;
     }
 
-    @Override // android.content.DialogInterface.OnClickListener
-    public final void onClick(DialogInterface dialogInterface, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        int i2 = this.b;
-        Object obj = this.c;
+        int i = 0;
+        byte b2 = 1;
+        zw3 zw3Var = this.b;
         switch (b) {
             case 0:
-                dx3 dx3Var = (dx3) ((jj2) obj).c;
-                if (i == 0) {
-                    dx3Var.e.remove(i2 - dx3Var.n);
-                    dx3Var.f0();
-                    cx3 cx3Var = dx3Var.f;
-                    if (cx3Var != null) {
-                        cx3Var.a();
-                        break;
-                    }
-                }
+                zw3Var.post(new yw3(zw3Var, b2));
                 break;
             case 1:
-                ((NotificationsSettingsActivity) obj).D0(i2, i);
+                zw3Var.h();
+                zw3Var.d();
                 break;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) obj;
-                themeActivity.getClass();
-                SharedPreferences.Editor edit = li7.e1().edit();
-                edit.putInt("sortContactsBy", i);
-                edit.commit();
-                f0 f0Var = themeActivity.a;
-                if (f0Var != null) {
-                    f0Var.g(i2);
+            case 2:
+                zw3Var.y = false;
+                zw3Var.d = false;
+                zw3Var.h();
+                ArrayList arrayList = zw3Var.a;
+                if (!arrayList.isEmpty()) {
+                    ((zya) arrayList.get(0)).q = new yw3(zw3Var, (byte) 3);
+                    float sqrt = (float) Math.sqrt(Math.pow(zw3Var.getHeight(), 2.0d) + Math.pow(zw3Var.getWidth(), 2.0d));
+                    int size = arrayList.size();
+                    while (i < size) {
+                        Object obj = arrayList.get(i);
+                        i++;
+                        ((zya) obj).j(zw3Var.w, zw3Var.x, sqrt, true);
+                    }
                     break;
                 }
+                break;
+            case 3:
+                zw3Var.post(new yw3(zw3Var, (byte) 4));
+                break;
+            default:
+                zw3Var.j(false, true);
                 break;
         }
     }

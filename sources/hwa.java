@@ -1,43 +1,43 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface hwa {
-    void a(int i, ByteBuffer byteBuffer);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class hwa extends FrameLayout {
+    public final gwa a;
+    public float b;
+    public float c;
+    public boolean d;
+    public final /* synthetic */ jwa e;
 
-    void b(int i, ByteBuffer byteBuffer);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hwa(jwa jwaVar, Context context) {
+        super(context);
+        this.e = jwaVar;
+        setVisibility(4);
+        gwa gwaVar = new gwa(jwaVar, context, (byte) 1);
+        this.a = gwaVar;
+        addView(gwaVar, new FrameLayout.LayoutParams(0, 0, 51));
+    }
 
-    void c(int i, int i2);
+    public final void a() {
+        if (this.e.M == null) {
+            return;
+        }
+        setTranslationX((r1.getLeft() + this.b) - ((getWidth() / 2.0f) + getLeft()));
+        setTranslationY((r0.M.getTop() + this.c) - ((getHeight() / 2.0f) + getTop()));
+    }
 
-    void d(int i, int i2);
+    public final void b() {
+        gwa gwaVar;
+        setVisibility(((!this.d || (gwaVar = this.e.M) == null) ? 4 : gwaVar.getVisibility()) == 0 ? 0 : 4);
+    }
 
-    int e(int i, int i2, int i3);
-
-    void f();
-
-    void flush();
-
-    Object g();
-
-    Object h();
-
-    void i(int i);
-
-    boolean j();
-
-    void k(long j, int i, long j2);
-
-    Object l();
-
-    void m(int i, int i2, int i3, int i4, int i5);
-
-    void n(int i);
-
-    int o();
-
-    void p(int i);
-
-    int q(int i, int i2);
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        a();
+    }
 }

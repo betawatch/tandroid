@@ -1,30 +1,18 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class uf8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ wf8 b;
+public final /* synthetic */ class uf8 implements ir7, bk {
+    public final /* synthetic */ eg8 a;
 
-    public /* synthetic */ uf8(wf8 wf8Var, byte b) {
-        this.a = b;
-        this.b = wf8Var;
+    public /* synthetic */ uf8(eg8 eg8Var) {
+        this.a = eg8Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        wf8 wf8Var = this.b;
-        switch (b) {
-            case 0:
-                wf8Var.s = null;
-                break;
-            default:
-                wf8Var.w = null;
-                break;
-        }
+    @Override // bk
+    public final void H(int i, int i2, boolean z) {
+        eg8 eg8Var = this.a;
+        eg8Var.A1.b(eg8Var.D1, z, i, 0L);
+        eg8Var.dismiss();
     }
 }

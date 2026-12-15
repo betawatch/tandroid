@@ -4,25 +4,25 @@ import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class xv0 implements nu7, ou7 {
+public final class xv0 implements kv7, lv7 {
     public final /* synthetic */ byte a;
     public final Object b;
     public final Object c;
 
-    public xv0(ru7 ru7Var, nu7 nu7Var) {
+    public xv0(ov7 ov7Var, kv7 kv7Var) {
         this.a = (byte) 2;
-        this.b = new k7d(ru7Var, this);
-        this.c = new WeakReference(nu7Var);
+        this.b = new f9d(ov7Var, this);
+        this.c = new WeakReference(kv7Var);
     }
 
-    @Override // ou7
+    @Override // lv7
     public final void a() {
-        ((k7d) this.b).a();
+        ((f9d) this.b).a();
     }
 
-    @Override // nu7
+    @Override // kv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         byte b = this.a;
         Object obj = this.b;
@@ -33,7 +33,7 @@ public final class xv0 implements nu7, ou7 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        ru7.e().n(this, ru7.i5);
+                        ov7.e().n(this, ov7.i5);
                         zw0 zw0Var = (zw0) obj2;
                         if (iArr[0] != 0) {
                             zw0Var.u((ww0) obj, "scan_qr_popup_closed", new JSONObject());
@@ -41,7 +41,7 @@ public final class xv0 implements nu7, ou7 {
                         } else {
                             Activity activity = zw0Var.a0;
                             if (activity != null) {
-                                zw0Var.h0 = wb1.k0(activity, 3, new no6(zw0Var));
+                                zw0Var.h0 = zb1.k0(activity, 3, new ui9(zw0Var));
                                 break;
                             }
                         }
@@ -50,28 +50,28 @@ public final class xv0 implements nu7, ou7 {
                 break;
             case 1:
                 if (i == 280) {
-                    ((ce) obj).dismiss();
-                    ru7.e().n(this, i);
-                    am.g3(new cb5(this, (byte) 22), 100L);
+                    ((de) obj).dismiss();
+                    ov7.e().n(this, i);
+                    bm.g3(new ub5(this, (byte) 23), 100L);
                     break;
                 }
                 break;
             default:
-                nu7 nu7Var = (nu7) ((WeakReference) obj2).get();
-                if (nu7Var == null) {
-                    lf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                kv7 kv7Var = (kv7) ((WeakReference) obj2).get();
+                if (kv7Var == null) {
+                    zf4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
                     a();
                     break;
                 } else {
-                    nu7Var.didReceivedNotification(i, i2, objArr);
+                    kv7Var.didReceivedNotification(i, i2, objArr);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ xv0(nu7 nu7Var, Object obj, byte b) {
+    public /* synthetic */ xv0(kv7 kv7Var, Object obj, byte b) {
         this.a = b;
-        this.c = nu7Var;
+        this.c = kv7Var;
         this.b = obj;
     }
 }

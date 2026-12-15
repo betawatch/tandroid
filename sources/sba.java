@@ -1,87 +1,39 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class sba extends mqc {
-    public boolean x0;
-    public final /* synthetic */ xba y0;
-    public final /* synthetic */ xba z0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class sba extends FrameLayout {
+    public final rxb a;
+    public final TextView b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sba(xba xbaVar, Context context) {
+    public sba(Context context, rxb rxbVar) {
         super(context);
-        this.z0 = xbaVar;
-        this.y0 = xbaVar;
+        this.a = rxbVar;
+        xyb.h(vxb.Y6, rxbVar, this);
+        TextView textView = new TextView(getContext());
+        this.b = textView;
+        zu2.r(textView, 1, 14.0f);
+        xyb.X(textView, vxb.Z6, rxbVar);
+        textView.setGravity((fi6.a0 ? 5 : 3) | 16);
+        addView(textView, x2f.d(-1, -1.0f, (fi6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
     }
 
-    public final boolean A(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (this.x0 && this.y0.y <= 0) {
-            try {
-                return super.onInterceptTouchEvent(motionEvent);
-            } catch (Exception unused) {
-            }
-        }
-        return false;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(32.0f), TLObject.FLAG_30));
     }
 
-    public final boolean B(MotionEvent motionEvent) {
-        if (motionEvent.getAction() == 0) {
-            this.x0 = true;
-        }
-        if (!this.x0 || this.y0.y > 0) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
+    public void setLetter(CharSequence charSequence) {
+        this.b.setText(charSequence);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float y = motionEvent.getY();
-        currentTopOffset = this.z0.getCurrentTopOffset();
-        if (y >= currentTopOffset || motionEvent.getAction() != 0) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
-    }
-
-    @Override // mqc, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        xba xbaVar = this.z0;
-        currentTopOffset = xbaVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = xbaVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - xbaVar.d) > am.M(1.0f)) {
-            return false;
-        }
-        return A(motionEvent);
-    }
-
-    @Override // mqc, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        float currentTopOffset;
-        float currentTopOffset2;
-        float y = motionEvent.getY();
-        xba xbaVar = this.z0;
-        currentTopOffset = xbaVar.getCurrentTopOffset();
-        if (y < currentTopOffset) {
-            return false;
-        }
-        currentTopOffset2 = xbaVar.getCurrentTopOffset();
-        if (Math.abs(currentTopOffset2 - xbaVar.d) > am.M(1.0f)) {
-            return false;
-        }
-        return B(motionEvent);
+    public void setTextColor(int i) {
+        xyb.X(this.b, i, this.a);
     }
 }

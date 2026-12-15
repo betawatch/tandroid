@@ -1,54 +1,49 @@
 // default package
 
-import androidx.datastore.core.NativeSharedCounter;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class jo7 extends hob implements rv4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ no7 b;
+public final class jo7 implements fm7 {
+    public final float a;
+    public final float b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jo7(no7 no7Var, dz2 dz2Var, byte b) {
-        super(2, dz2Var);
-        this.a = b;
-        this.b = no7Var;
+    public jo7(float f, float f2) {
+        a7f.e("Invalid latitude or longitude", f >= -90.0f && f <= 90.0f && f2 >= -180.0f && f2 <= 180.0f);
+        this.a = f;
+        this.b = f2;
     }
 
-    @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        byte b = this.a;
-        no7 no7Var = this.b;
-        switch (b) {
-            case 0:
-                return new jo7(no7Var, dz2Var, (byte) 0);
-            default:
-                return new jo7(no7Var, dz2Var, (byte) 1);
-        }
+    @Override // fm7
+    public final fs4 a() {
+        return null;
     }
 
-    @Override // rv4
-    public final Object invoke(Object obj, Object obj2) {
-        byte b = this.a;
-        mhc mhcVar = mhc.a;
-        yz2 yz2Var = (yz2) obj;
-        dz2 dz2Var = (dz2) obj2;
-        switch (b) {
-        }
-        return ((jo7) create(yz2Var, dz2Var)).invokeSuspend(mhcVar);
+    @Override // fm7
+    public final byte[] c() {
+        return null;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        byte b = this.a;
-        NativeSharedCounter nativeSharedCounter = vma.b;
-        no7 no7Var = this.b;
-        w6f.b(obj);
-        switch (b) {
-            case 0:
-                return new Integer(nativeSharedCounter.nativeGetCounterValue(((vma) no7Var.i.getValue()).a));
-            default:
-                return new Integer(nativeSharedCounter.nativeIncrementAndGetCounterValue(((vma) no7Var.i.getValue()).a));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj != null && jo7.class == obj.getClass()) {
+            jo7 jo7Var = (jo7) obj;
+            if (this.a == jo7Var.a && this.b == jo7Var.b) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Float.valueOf(this.b).hashCode() + ((Float.valueOf(this.a).hashCode() + 527) * 31);
+    }
+
+    public final String toString() {
+        return "xyz: latitude=" + this.a + ", longitude=" + this.b;
+    }
+
+    @Override // fm7
+    public final void b(nz6 nz6Var) {
     }
 }

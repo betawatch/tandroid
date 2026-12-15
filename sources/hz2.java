@@ -1,31 +1,28 @@
 // default package
 
-import androidx.car.app.messaging.model.ConversationItem;
-import androidx.car.app.model.CarIcon;
-import androidx.car.app.model.CarText;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
+import android.widget.LinearLayout;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class hz2 {
-    public final String a;
-    public final CarText b;
-    public final me8 c;
-    public final CarIcon d;
-    public final boolean e;
-    public List f;
-    public final gz2 g;
-    public final ArrayList h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class hz2 extends LinearLayout {
+    public final mf0 a;
+    public final sva b;
+    public final rxb c;
+    public TLRPC.StickerSetCovered d;
 
-    public hz2(ConversationItem conversationItem) {
-        this.a = conversationItem.getId();
-        this.b = conversationItem.getTitle();
-        this.c = conversationItem.getSelf();
-        this.d = conversationItem.getIcon();
-        this.e = conversationItem.isGroupConversation();
-        this.g = conversationItem.getConversationCallbackDelegate();
-        this.f = conversationItem.getMessages();
-        this.h = new ArrayList(conversationItem.getActions());
+    public hz2(Context context, rxb rxbVar) {
+        super(context);
+        this.c = rxbVar;
+        mf0 mf0Var = new mf0(context);
+        this.a = mf0Var;
+        sva svaVar = new sva(context);
+        this.b = svaVar;
+        svaVar.setTextSize(16);
+        svaVar.setTextColor(-1);
+        setOrientation(0);
+        addView(mf0Var, x2f.t(24, 24, 17, 17, 0, 17, 0));
+        addView(svaVar, x2f.t(-2, -2, 17, 0, 0, 12, 0));
     }
 }

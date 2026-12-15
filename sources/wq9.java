@@ -1,218 +1,86 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.VelocityTracker;
+import android.view.KeyEvent;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wq9 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zq9 b;
+public final class wq9 extends bbf {
+    public final /* synthetic */ er9 a;
+    public final /* synthetic */ gr9 b;
 
-    public /* synthetic */ wq9(zq9 zq9Var, byte b) {
-        this.a = b;
-        this.b = zq9Var;
+    public wq9(gr9 gr9Var, er9 er9Var) {
+        this.b = gr9Var;
+        this.a = er9Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        int i;
-        int i2;
-        wl0 wl0Var;
-        wl0 wl0Var2;
-        TL_iv.pageBlockSlideshow pageblockslideshow;
-        byte b = this.a;
-        final byte b2 = 1;
-        final zq9 zq9Var = this.b;
-        final byte b3 = 0;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = zq9Var.F;
-                int indexOf = arrayList.indexOf(view);
-                if (zq9Var.O != null && zq9Var.a != null) {
-                    List o = zq9Var.o();
-                    if (indexOf >= 0 && indexOf < o.size() && indexOf < arrayList.size()) {
-                        final w57 w57Var = (w57) o.get(indexOf);
-                        uz5 J = zq9Var.O.a.q3.J((View) arrayList.get(indexOf));
-                        if (w57Var.n) {
-                            i = R.drawable.msg_spoiler_off;
-                            i2 = 2131751389;
-                        } else {
-                            i = R.drawable.msg_spoiler;
-                            i2 = 2131751113;
-                        }
-                        J.b(i, jh6.M0(i2, null), new Runnable() { // from class: xq9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                wl0 wl0Var3;
-                                wl0 wl0Var4;
-                                byte b4 = b3;
-                                w57 w57Var2 = w57Var;
-                                zq9 zq9Var2 = zq9Var;
-                                switch (b4) {
-                                    case 0:
-                                        vp9 vp9Var = zq9Var2.O;
-                                        if (vp9Var != null && (wl0Var3 = zq9Var2.a) != null) {
-                                            cq9 cq9Var = vp9Var.a;
-                                            oo9 oo9Var = cq9Var.S3;
-                                            if (oo9Var != null) {
-                                                oo9Var.d();
-                                            }
-                                            w57Var2.n = !w57Var2.n;
-                                            TL_iv.PageBlock Q3 = cq9.Q3(wl0Var3, w57Var2);
-                                            if (Q3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) Q3).spoiler = w57Var2.n;
-                                            } else if (Q3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) Q3).spoiler = w57Var2.n;
-                                            }
-                                            cq9Var.v4(wl0Var3);
-                                            oo9 oo9Var2 = cq9Var.S3;
-                                            if (oo9Var2 != null) {
-                                                oo9Var2.h();
-                                            }
-                                            cq9Var.q3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        vp9 vp9Var2 = zq9Var2.O;
-                                        if (vp9Var2 != null && (wl0Var4 = zq9Var2.a) != null) {
-                                            vp9Var2.a.u2(wl0Var4, w57Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
+    @Override // bbf
+    public final void a(boolean z) {
+        this.a.n();
+        gr9 gr9Var = this.b;
+        if (z) {
+            uq9 uq9Var = gr9Var.w3;
+            gr9Var.y3 = uq9Var.B0;
+            gr9Var.z3 = uq9Var.C0;
+            gr9Var.A3 = uq9Var.D0;
+            gr9Var.setEditTextsLocked(true);
+            gr9Var.q3();
+            gr9Var.Y2();
+            return;
+        }
+        final int i = gr9Var.y3;
+        final int i2 = gr9Var.z3;
+        final int i3 = gr9Var.A3;
+        gr9Var.y3 = -1;
+        gr9Var.z3 = -1;
+        gr9Var.A3 = 0;
+        boolean z2 = gr9Var.B3;
+        final float f = gr9Var.C3;
+        final float f2 = gr9Var.D3;
+        gr9Var.B3 = false;
+        gr9Var.setEditTextsLocked(false);
+        gr9Var.Y2();
+        if (z2) {
+            gr9Var.post(new Runnable() { // from class: vq9
+                @Override // java.lang.Runnable
+                public final void run() {
+                    gr9 gr9Var2 = wq9.this.b;
+                    for (int i4 = 0; i4 < gr9Var2.getChildCount(); i4++) {
+                        KeyEvent.Callback childAt = gr9Var2.getChildAt(i4);
+                        boolean z3 = childAt instanceof cv9;
+                        float f3 = f;
+                        float f4 = f2;
+                        if (z3) {
+                            cv9 cv9Var = (cv9) childAt;
+                            if (gr9.o4(cv9Var.getEditText(), f3, f4)) {
+                                return;
                             }
-                        }, false);
-                        J.b(R.drawable.msg_delete, jh6.M0(2131751557, null), new Runnable() { // from class: xq9
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                wl0 wl0Var3;
-                                wl0 wl0Var4;
-                                byte b4 = b2;
-                                w57 w57Var2 = w57Var;
-                                zq9 zq9Var2 = zq9Var;
-                                switch (b4) {
-                                    case 0:
-                                        vp9 vp9Var = zq9Var2.O;
-                                        if (vp9Var != null && (wl0Var3 = zq9Var2.a) != null) {
-                                            cq9 cq9Var = vp9Var.a;
-                                            oo9 oo9Var = cq9Var.S3;
-                                            if (oo9Var != null) {
-                                                oo9Var.d();
-                                            }
-                                            w57Var2.n = !w57Var2.n;
-                                            TL_iv.PageBlock Q3 = cq9.Q3(wl0Var3, w57Var2);
-                                            if (Q3 instanceof TL_iv.pageBlockPhoto) {
-                                                ((TL_iv.pageBlockPhoto) Q3).spoiler = w57Var2.n;
-                                            } else if (Q3 instanceof TL_iv.pageBlockVideo) {
-                                                ((TL_iv.pageBlockVideo) Q3).spoiler = w57Var2.n;
-                                            }
-                                            cq9Var.v4(wl0Var3);
-                                            oo9 oo9Var2 = cq9Var.S3;
-                                            if (oo9Var2 != null) {
-                                                oo9Var2.h();
-                                            }
-                                            cq9Var.q3.onContentChanged();
-                                            break;
-                                        }
-                                        break;
-                                    default:
-                                        vp9 vp9Var2 = zq9Var2.O;
-                                        if (vp9Var2 != null && (wl0Var4 = zq9Var2.a) != null) {
-                                            vp9Var2.a.u2(wl0Var4, w57Var2);
-                                            break;
-                                        }
-                                        break;
-                                }
+                            if (cv9Var.l() && gr9.o4(cv9Var.getAuthorEditText(), f3, f4)) {
+                                return;
                             }
-                        }, true);
-                        J.d0(0.0f, -am.M(38.0f));
-                        if (zq9Var.I) {
-                            J.u = false;
-                            J.v = true;
-                            J.s = (short) 0;
-                        }
-                        J.c0();
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                vp9 vp9Var = zq9Var.O;
-                if (vp9Var != null && (wl0Var = zq9Var.a) != null) {
-                    cq9 cq9Var = vp9Var.a;
-                    cq9Var.k4 = wl0Var;
-                    cq9Var.q3.c(0);
-                    break;
-                }
-                break;
-            default:
-                vp9 vp9Var2 = zq9Var.O;
-                if (vp9Var2 != null && (wl0Var2 = zq9Var.a) != null) {
-                    cq9 cq9Var2 = vp9Var2.a;
-                    if (cq9.E3(wl0Var2.b)) {
-                        oo9 oo9Var = cq9Var2.S3;
-                        if (oo9Var != null) {
-                            oo9Var.d();
-                        }
-                        ArrayList<TL_iv.PageBlock> j3 = cq9.j3(wl0Var2.b);
-                        TL_iv.PageBlock pageBlock = wl0Var2.b;
-                        TL_iv.PageCaption pageCaption = pageBlock.caption;
-                        if (pageBlock instanceof TL_iv.pageBlockSlideshow) {
-                            TL_iv.pageBlockCollage pageblockcollage = new TL_iv.pageBlockCollage();
-                            if (j3 == null) {
-                                j3 = new ArrayList<>();
+                        } else if (childAt instanceof bo9) {
+                            if (gr9.o4(((bo9) childAt).getCaptionEditText(), f3, f4)) {
+                                return;
                             }
-                            pageblockcollage.items = j3;
-                            pageblockcollage.caption = pageCaption;
-                            pageblockslideshow = pageblockcollage;
-                        } else {
-                            TL_iv.pageBlockSlideshow pageblockslideshow2 = new TL_iv.pageBlockSlideshow();
-                            if (j3 == null) {
-                                j3 = new ArrayList<>();
-                            }
-                            pageblockslideshow2.items = j3;
-                            pageblockslideshow2.caption = pageCaption;
-                            pageblockslideshow = pageblockslideshow2;
-                        }
-                        wl0Var2.b = pageblockslideshow;
-                        oo9 oo9Var2 = cq9Var2.S3;
-                        if (oo9Var2 != null) {
-                            oo9Var2.h();
-                        }
-                        View J1 = cq9Var2.J1(wl0Var2);
-                        if (J1 instanceof zq9) {
-                            zq9 zq9Var2 = (zq9) J1;
-                            ValueAnimator valueAnimator = zq9Var2.j0;
-                            if (valueAnimator != null) {
-                                valueAnimator.cancel();
-                                zq9Var2.j0 = null;
-                            }
-                            if (zq9Var2.getParent() != null) {
-                                zq9Var2.getParent().requestDisallowInterceptTouchEvent(false);
-                            }
-                            VelocityTracker velocityTracker = zq9Var2.i0;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                zq9Var2.i0 = null;
-                            }
-                            zq9Var2.a0 = 0;
-                            zq9Var2.b0 = 0.0f;
-                            zq9Var2.q(true);
-                            zq9Var2.requestLayout();
-                            zq9Var2.invalidate();
-                            break;
+                        } else if ((childAt instanceof io9) && gr9.o4(((io9) childAt).getEditText(), f3, f4)) {
+                            return;
                         }
                     }
+                    int i5 = i;
+                    if (i5 >= 0) {
+                        gr9Var2.F4(i5, i3, i2);
+                    }
                 }
-                break;
+            });
+            return;
+        }
+        if (i >= 0) {
+            gr9Var.post(new tn2(this, i, i3, i2, (byte) 3));
+            return;
+        }
+        View findFocus = gr9Var.findFocus();
+        if (findFocus instanceof vo9) {
+            gr9Var.post(new po9((vo9) findFocus, (byte) 2));
         }
     }
 }

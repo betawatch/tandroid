@@ -1,29 +1,147 @@
 // default package
 
-import org.telegram.messenger.video.VideoPlayerRewinder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class znc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoPlayerRewinder b;
+public abstract class znc {
+    public final pt a;
+    public final pt b;
+    public final pt c;
 
-    public /* synthetic */ znc(VideoPlayerRewinder videoPlayerRewinder, byte b) {
-        this.a = b;
-        this.b = videoPlayerRewinder;
+    public znc(pt ptVar, pt ptVar2, pt ptVar3) {
+        this.a = ptVar;
+        this.b = ptVar2;
+        this.c = ptVar3;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoPlayerRewinder videoPlayerRewinder = this.b;
-        switch (b) {
-            case 0:
-                videoPlayerRewinder.lambda$updateRewindSpeed$0();
-                break;
-            default:
-                videoPlayerRewinder.lambda$cancelRewind$1();
-                break;
+    public abstract aoc a();
+
+    public final Class b(Class cls) {
+        String name = cls.getName();
+        pt ptVar = this.c;
+        Class cls2 = (Class) ptVar.get(name);
+        if (cls2 != null) {
+            return cls2;
+        }
+        Class<?> cls3 = Class.forName(cls.getPackage().getName() + "." + cls.getSimpleName() + "Parcelizer", false, cls.getClassLoader());
+        ptVar.put(cls.getName(), cls3);
+        return cls3;
+    }
+
+    public final Method c(String str) {
+        pt ptVar = this.a;
+        Method method = (Method) ptVar.get(str);
+        if (method != null) {
+            return method;
+        }
+        System.currentTimeMillis();
+        Method declaredMethod = Class.forName(str, true, znc.class.getClassLoader()).getDeclaredMethod("read", znc.class);
+        ptVar.put(str, declaredMethod);
+        return declaredMethod;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public final Method d(Class cls) {
+        String name = cls.getName();
+        pt ptVar = this.b;
+        Method method = (Method) ptVar.get(name);
+        if (method != null) {
+            return method;
+        }
+        Class b = b(cls);
+        System.currentTimeMillis();
+        Method declaredMethod = b.getDeclaredMethod("write", cls, znc.class);
+        ptVar.put(cls.getName(), declaredMethod);
+        return declaredMethod;
+    }
+
+    public abstract boolean e(int i);
+
+    public final int f(int i, int i2) {
+        return !e(i2) ? i : ((aoc) this).e.readInt();
+    }
+
+    public final Parcelable g(Parcelable parcelable, int i) {
+        if (!e(i)) {
+            return parcelable;
+        }
+        return ((aoc) this).e.readParcelable(aoc.class.getClassLoader());
+    }
+
+    public final boc h() {
+        String readString = ((aoc) this).e.readString();
+        if (readString == null) {
+            return null;
+        }
+        try {
+            return (boc) c(readString).invoke(null, a());
+        } catch (ClassNotFoundException e) {
+            gfc.h("VersionedParcel encountered ClassNotFoundException", e);
+            return null;
+        } catch (IllegalAccessException e2) {
+            gfc.h("VersionedParcel encountered IllegalAccessException", e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            gfc.h("VersionedParcel encountered NoSuchMethodException", e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            if (e4.getCause() instanceof RuntimeException) {
+                throw ((RuntimeException) e4.getCause());
+            }
+            gfc.h("VersionedParcel encountered InvocationTargetException", e4);
+            return null;
+        }
+    }
+
+    public abstract void i(int i);
+
+    public final void j(int i, int i2) {
+        i(i2);
+        ((aoc) this).e.writeInt(i);
+    }
+
+    public final void k(Parcelable parcelable, int i) {
+        i(i);
+        ((aoc) this).e.writeParcelable(parcelable, 0);
+    }
+
+    public final void l(boc bocVar) {
+        if (bocVar == null) {
+            ((aoc) this).e.writeString(null);
+            return;
+        }
+        try {
+            ((aoc) this).e.writeString(b(bocVar.getClass()).getName());
+            aoc a = a();
+            try {
+                d(bocVar.getClass()).invoke(null, bocVar, a);
+                Parcel parcel = a.e;
+                int i = a.i;
+                if (i >= 0) {
+                    int i2 = a.d.get(i);
+                    int dataPosition = parcel.dataPosition();
+                    parcel.setDataPosition(i2);
+                    parcel.writeInt(dataPosition - i2);
+                    parcel.setDataPosition(dataPosition);
+                }
+            } catch (ClassNotFoundException e) {
+                gfc.h("VersionedParcel encountered ClassNotFoundException", e);
+            } catch (IllegalAccessException e2) {
+                gfc.h("VersionedParcel encountered IllegalAccessException", e2);
+            } catch (NoSuchMethodException e3) {
+                gfc.h("VersionedParcel encountered NoSuchMethodException", e3);
+            } catch (InvocationTargetException e4) {
+                if (e4.getCause() instanceof RuntimeException) {
+                    throw ((RuntimeException) e4.getCause());
+                }
+                gfc.h("VersionedParcel encountered InvocationTargetException", e4);
+            }
+        } catch (ClassNotFoundException e5) {
+            gfc.h(bocVar.getClass().getSimpleName().concat(" does not have a Parcelizer"), e5);
         }
     }
 }

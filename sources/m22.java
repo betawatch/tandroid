@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class m22 extends d6 {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final class m22 extends d6 {
             case 0:
                 p22 p22Var2 = b32Var.H1;
                 if (i != -1) {
-                    p22Var2.J(i);
+                    p22Var2.K(i);
                     break;
                 } else if (!p22Var2.s()) {
                     b32Var.dismiss();
@@ -28,20 +28,20 @@ public final class m22 extends d6 {
                 }
                 break;
             default:
-                qta qtaVar = b32Var.h2;
+                yua yuaVar = b32Var.h2;
                 if (i != -100) {
                     if (i != -101) {
                         if (i != -102) {
                             if (i != -103) {
                                 if (i != -1 && (p22Var = b32Var.j4) != null) {
-                                    p22Var.J(i);
+                                    p22Var.K(i);
                                     break;
                                 } else {
                                     b32Var.g2.getActionBarMenuOnItemClick().b(i);
                                     break;
                                 }
                             } else {
-                                qtaVar.T(b32Var.o2, b32Var.w2);
+                                yuaVar.T(b32Var.o2, b32Var.w2);
                                 break;
                             }
                         } else {
@@ -56,7 +56,7 @@ public final class m22 extends d6 {
                         break;
                     }
                 } else {
-                    qtaVar.T(b32Var.l2, b32Var.q2);
+                    yuaVar.T(b32Var.l2, b32Var.q2);
                     break;
                 }
                 break;

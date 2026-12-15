@@ -1,44 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class bmf extends isf {
-    private static final bmf zzb;
-    private int zzd;
-    private long zze;
-    private osf zzf;
-    private osf zzg;
+public final class bmf extends buf {
+    private static final fuf zzb = new zjd();
+    private static final bmf zzd;
+    private int zze;
+    private boolean zzg;
+    private boolean zzh;
+    private oqf zzi;
+    private boolean zzj;
+    private long zzl;
+    private long zzm;
+    private String zzf = "";
+    private euf zzk = cuf.d;
 
     static {
         bmf bmfVar = new bmf();
-        zzb = bmfVar;
-        isf.e(bmf.class, bmfVar);
+        zzd = bmfVar;
+        buf.e(bmf.class, bmfVar);
     }
 
-    public bmf() {
-        mtf mtfVar = mtf.d;
-        this.zzf = mtfVar;
-        this.zzg = mtfVar;
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
+    @Override // buf
+    public final Object h(int i, buf bufVar) {
         int i2 = i - 1;
         if (i2 == 0) {
             return (byte) 1;
         }
         if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0002\u0000\u0001စ\u0000\u0002\u0017\u0003\u0017", new Object[]{"zzd", "zze", "zzf", "zzg"});
+            return new yvf(zzd, "\u0001\b\u0000\u0001\u0001\b\b\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဇ\u0001\u0003ဉ\u0003\u0004ဇ\u0004\u0005ࠬ\u0006ဇ\u0002\u0007ဂ\u0005\bဂ\u0006", new Object[]{"zze", "zzf", "zzg", "zzi", "zzj", "zzk", en7.y, "zzh", "zzl", "zzm"});
         }
         if (i2 == 3) {
             return new bmf();
         }
         if (i2 == 4) {
-            return new ime(zzb);
+            return new boe(zzd);
         }
         if (i2 != 5) {
             return null;
         }
-        return zzb;
+        return zzd;
     }
 }

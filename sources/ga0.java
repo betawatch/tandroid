@@ -1,43 +1,31 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ga0 extends q13 {
-    public final String a;
-    public final String b;
-    public final List c;
-    public final q13 d;
-    public final int e;
+public final class ga0 extends b23 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public final String d;
 
-    public ga0(String str, String str2, List list, q13 q13Var, int i) {
-        this.a = str;
-        this.b = str2;
-        this.c = list;
-        this.d = q13Var;
-        this.e = i;
+    public ga0(String str, String str2, long j, long j2) {
+        this.a = j;
+        this.b = j2;
+        this.c = str;
+        this.d = str2;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof q13) {
-            ga0 ga0Var = (ga0) ((q13) obj);
-            if (this.a.equals(ga0Var.a)) {
-                String str = ga0Var.b;
-                String str2 = this.b;
+        if (obj instanceof b23) {
+            ga0 ga0Var = (ga0) ((b23) obj);
+            if (this.a == ga0Var.a && this.b == ga0Var.b && this.c.equals(ga0Var.c)) {
+                String str = ga0Var.d;
+                String str2 = this.d;
                 if (str2 != null ? str2.equals(str) : str == null) {
-                    if (this.c.equals(ga0Var.c)) {
-                        q13 q13Var = ga0Var.d;
-                        q13 q13Var2 = this.d;
-                        if (q13Var2 != null ? q13Var2.equals(q13Var) : q13Var == null) {
-                            if (this.e == ga0Var.e) {
-                                return true;
-                            }
-                        }
-                    }
+                    return true;
                 }
             }
         }
@@ -45,23 +33,21 @@ public final class ga0 extends q13 {
     }
 
     public final int hashCode() {
-        int hashCode = (this.a.hashCode() ^ 1000003) * 1000003;
-        String str = this.b;
-        int hashCode2 = (((hashCode ^ (str == null ? 0 : str.hashCode())) * 1000003) ^ this.c.hashCode()) * 1000003;
-        q13 q13Var = this.d;
-        return ((hashCode2 ^ (q13Var != null ? q13Var.hashCode() : 0)) * 1000003) ^ this.e;
+        long j = this.a;
+        long j2 = this.b;
+        int hashCode = (((((((int) ((j >>> 32) ^ j)) ^ 1000003) * 1000003) ^ ((int) ((j2 >>> 32) ^ j2))) * 1000003) ^ this.c.hashCode()) * 1000003;
+        String str = this.d;
+        return hashCode ^ (str == null ? 0 : str.hashCode());
     }
 
     public final String toString() {
-        StringBuilder sb = new StringBuilder("Exception{type=");
+        StringBuilder sb = new StringBuilder("BinaryImage{baseAddress=");
         sb.append(this.a);
-        sb.append(", reason=");
+        sb.append(", size=");
         sb.append(this.b);
-        sb.append(", frames=");
+        sb.append(", name=");
         sb.append(this.c);
-        sb.append(", causedBy=");
-        sb.append(this.d);
-        sb.append(", overflowCount=");
-        return gp9.l(sb, this.e, "}");
+        sb.append(", uuid=");
+        return o40.l(sb, this.d, "}");
     }
 }

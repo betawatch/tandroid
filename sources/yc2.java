@@ -1,64 +1,46 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yc2 extends FrameLayout implements bwb {
-    public final f6a a;
-    public final RadialProgressView b;
-    public final ewb c;
-    public float d;
-    public int e;
+public final class yc2 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ cd2 c;
+    public final /* synthetic */ View d;
 
-    public yc2(Context context, ewb ewbVar) {
-        super(context);
-        this.c = ewbVar;
-        f6a f6aVar = new f6a(this, context);
-        this.a = f6aVar;
-        f6aVar.setWillNotDraw(false);
-        addView(f6aVar, b1f.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, ewbVar);
-        this.b = radialProgressView;
-        radialProgressView.setSize(am.M(28.0f));
-        radialProgressView.setProgressColor(jwb.w0(jwb.i1(ewbVar) ? jwb.Ka : jwb.Zc, ewbVar));
-        f6aVar.addView(radialProgressView, b1f.e(32, 32, 17));
+    public /* synthetic */ yc2(cd2 cd2Var, View view, float f, byte b) {
+        this.a = b;
+        this.c = cd2Var;
+        this.d = view;
+        this.b = f;
     }
 
-    public final void a(float f, int i) {
-        if (this.d != f) {
-            invalidate();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        float f = this.b;
+        View view = this.d;
+        cd2 cd2Var = this.c;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight = cd2Var.G.getMeasuredHeight();
+                gw1 gw1Var = cd2Var.F;
+                nr0 nr0Var = (nr0) view;
+                float measuredHeight2 = ((((measuredHeight - gw1Var.R9) - gw1Var.db) / 2.0f) - (nr0Var.getMeasuredHeight() / 2.0f)) + gw1Var.R9;
+                nr0Var.setTranslationY(((((float) nr0Var.getTop()) > measuredHeight2 ? measuredHeight2 - nr0Var.getTop() : 0.0f) * floatValue) + ((1.0f - floatValue) * f));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float measuredHeight3 = cd2Var.G.getMeasuredHeight();
+                gw1 gw1Var2 = cd2Var.F;
+                flc flcVar = (flc) view;
+                float measuredHeight4 = ((((measuredHeight3 - gw1Var2.R9) - gw1Var2.db) / 2.0f) - (flcVar.getMeasuredHeight() / 2.0f)) + gw1Var2.R9;
+                flcVar.setTranslationY(((((float) flcVar.getTop()) > measuredHeight4 ? measuredHeight4 - flcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
+                break;
         }
-        this.d = f;
-        this.e = i;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(44.0f), TLObject.FLAG_30));
-    }
-
-    public void setProgressVisible(boolean z) {
-        this.a.setVisibility(z ? 0 : 4);
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        ewb ewbVar = this.c;
-        try {
-            this.b.setProgressColor(jwb.w0(jwb.i1(ewbVar) ? jwb.Ka : jwb.Zc, ewbVar));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

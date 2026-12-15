@@ -1,72 +1,29 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class f69 extends Drawable {
-    private Path a = new Path();
-    public final Paint b = new Paint(1);
-    public float c;
+public final /* synthetic */ class f69 implements qf9, vd {
+    public final /* synthetic */ ProxyListActivity a;
 
-    public f69() {
-        a();
+    public /* synthetic */ f69(ProxyListActivity proxyListActivity) {
+        this.a = proxyListActivity;
     }
 
-    public final void a() {
-        int M = am.M(18.0f);
-        this.a.reset();
-        float f = M >> 1;
-        this.a.moveTo(f, am.O(4.98f));
-        this.a.lineTo(am.O(4.95f), am.O(9.0f));
-        this.a.lineTo(M - am.O(4.95f), am.O(9.0f));
-        this.a.lineTo(f, am.O(4.98f));
-        Paint.Style style = Paint.Style.FILL_AND_STROKE;
-        Paint paint = this.b;
-        paint.setStyle(style);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(am.O(1.0f));
-        this.c = am.p;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.c != am.p) {
-            a();
+    @Override // qf9
+    public final boolean c(int i, View view) {
+        ProxyListActivity proxyListActivity = this.a;
+        if (i < proxyListActivity.n || i >= proxyListActivity.r) {
+            return false;
         }
-        canvas.save();
-        canvas.translate(getBounds().left, getBounds().top);
-        Path path = this.a;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.drawRect(am.O(7.56f), am.O(8.0f), am.M(18.0f) - am.O(7.56f), am.O(11.1f), paint);
-        canvas.restore();
+        proxyListActivity.a.N(i);
+        return true;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return am.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return am.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // vd
+    public final void o(de deVar, int i) {
+        this.a.g0();
     }
 }

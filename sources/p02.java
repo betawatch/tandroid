@@ -5,10 +5,10 @@ import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class p02 extends ca9 {
-    public final fn E;
+public class p02 extends db9 {
+    public final gn E;
     public final m02 F;
     public n02 r;
     public o02 s;
@@ -19,7 +19,7 @@ public class p02 extends ca9 {
     /* JADX WARN: Multi-variable type inference failed */
     public p02(Context context, int i) {
         super(context);
-        this.E = new fn(this, 0L, 320L, r63.h);
+        this.E = new gn(this, 0L, 320L, f73.h);
         this.F = new m02(this, (byte) 0);
         this.w = i;
     }
@@ -79,30 +79,30 @@ public class p02 extends ca9 {
                 }
                 if (o02Var3 != this.s) {
                     this.s = o02Var3;
-                    z99 z99Var = (z99) m02Var.get(o02Var3);
-                    z99Var.stop();
+                    ab9 ab9Var = (ab9) m02Var.get(o02Var3);
+                    ab9Var.stop();
                     if (o02Var3 == o02.e) {
-                        z99Var.L(30);
-                        z99Var.P(false, 0.0f);
+                        ab9Var.L(30);
+                        ab9Var.P(false, 0.0f);
                     } else if (o02Var3 == o02.d) {
-                        z99Var.L(60);
-                        z99Var.P(false, 0.5f);
+                        ab9Var.L(60);
+                        ab9Var.P(false, 0.5f);
                     } else {
-                        z99Var.P(false, 0.0f);
+                        ab9Var.P(false, 0.0f);
                     }
-                    z99Var.G(0);
-                    z99Var.u0 = new jp1(this, (byte) 19);
-                    setAnimation(z99Var);
-                    am.f3(new im1(z99Var, (byte) 8));
+                    ab9Var.G(0);
+                    ab9Var.u0 = new hp1(this, (byte) 19);
+                    setAnimation(ab9Var);
+                    bm.f3(new d05(ab9Var, (byte) 8));
                     ordinal = n02Var.ordinal();
                     if (ordinal != 0) {
-                        setContentDescription(jh6.M0(2131754729, null));
+                        setContentDescription(fi6.M0(2131754729, null));
                         return;
                     } else {
                         if (ordinal != 1) {
                             return;
                         }
-                        setContentDescription(jh6.M0(2131754731, null));
+                        setContentDescription(fi6.M0(2131754731, null));
                         return;
                     }
                 }
@@ -125,10 +125,10 @@ public class p02 extends ca9 {
                 i3++;
             }
         }
-        z99 z99Var2 = (z99) m02Var.get(o02Var);
-        z99Var2.stop();
-        z99Var2.P(false, n02Var != n02.a ? 0.0f : 0.5f);
-        setAnimation(z99Var2);
+        ab9 ab9Var2 = (ab9) m02Var.get(o02Var);
+        ab9Var2.stop();
+        ab9Var2.P(false, n02Var != n02.a ? 0.0f : 0.5f);
+        setAnimation(ab9Var2);
         ordinal = n02Var.ordinal();
         if (ordinal != 0) {
         }
@@ -148,8 +148,8 @@ public class p02 extends ca9 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float A = ah4.A(1.0f, d, 0.6f, 0.4f);
-            canvas2.scale(A, A, width, height);
+            float z = go4.z(1.0f, d, 0.6f, 0.4f);
+            canvas2.scale(z, z, width, height);
             super.onDraw(canvas);
             canvas2.restore();
         } else {

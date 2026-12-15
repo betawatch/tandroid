@@ -1,65 +1,57 @@
 // default package
 
-import java.io.FilterInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class mk2 extends FilterInputStream {
-    public int a;
-    public int b;
+public final class mk2 {
+    public final RectF a = new RectF();
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public int[] i;
+    public int j;
+    public float k;
+    public float l;
+    public float m;
+    public boolean n;
+    Path o;
+    public float p;
+    public float q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
 
-    public mk2(InputStream inputStream) {
-        super(inputStream);
-        this.a = -1;
-        this.b = -1;
+    public mk2() {
+        Paint paint = new Paint();
+        this.b = paint;
+        Paint paint2 = new Paint();
+        this.c = paint2;
+        Paint paint3 = new Paint();
+        this.d = paint3;
+        this.e = 0.0f;
+        this.f = 0.0f;
+        this.g = 0.0f;
+        this.h = 5.0f;
+        this.p = 1.0f;
+        this.t = ov7.d4;
+        paint.setStrokeCap(Paint.Cap.SQUARE);
+        paint.setAntiAlias(true);
+        paint.setStyle(Paint.Style.STROKE);
+        paint2.setStyle(Paint.Style.FILL);
+        paint2.setAntiAlias(true);
+        paint3.setColor(0);
     }
 
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final boolean markSupported() {
-        return false;
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        bArr.getClass();
-        if (i < 0 || i2 < 0 || i2 > bArr.length - i) {
-            throw new IndexOutOfBoundsException();
-        }
-        if (i2 == 0) {
-            return 0;
-        }
-        int read = read();
-        if (read == -1) {
-            return -1;
-        }
-        bArr[i] = (byte) read;
-        int i3 = 1;
-        while (i3 < i2) {
-            try {
-                int read2 = read();
-                if (read2 == -1) {
-                    break;
-                }
-                bArr[i + i3] = (byte) read2;
-                i3++;
-            } catch (IOException unused) {
-            }
-        }
-        return i3;
-    }
-
-    @Override // java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        int read = super.read();
-        if (read == 3 && this.a == 0 && this.b == 0) {
-            this.a = -1;
-            this.b = -1;
-            read = super.read();
-        }
-        this.a = this.b;
-        this.b = read;
-        return read;
+    public final void a(int i) {
+        this.j = i;
+        this.u = this.i[i];
     }
 }

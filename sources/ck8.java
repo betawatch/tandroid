@@ -1,86 +1,194 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.webkit.CookieManager;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.ui.Components.RadialProgressView;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.ViewPropertyAnimator;
+import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.z;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ck8 extends gl8 {
-    public final Rect N;
-    public final /* synthetic */ PhotoViewer O;
+public final class ck8 extends hd1 {
+    private final Path t1;
+    public final /* synthetic */ PhotoViewer u1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ck8(PhotoViewer photoViewer, PhotoViewer photoViewer2, Context context, c8 c8Var) {
-        super(context);
-        this.O = photoViewer;
-        this.a = djc.t0;
-        this.w = new ArrayList();
-        this.M = new ok8(this, (byte) 4);
-        this.b = photoViewer2;
-        this.r = c8Var;
-        px3 px3Var = new px3(this, context, context, (byte) 1);
-        this.f = px3Var;
-        px3Var.getSettings().setJavaScriptEnabled(true);
-        px3Var.getSettings().setDomStorageEnabled(true);
-        px3Var.getSettings().setMediaPlaybackRequiresUserGesture(false);
-        px3Var.getSettings().setMixedContentMode(0);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(px3Var, true);
-        px3Var.setWebViewClient(new ov(this, (byte) 2));
-        addView(px3Var, b1f.e(-1, -1, 51));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.c = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setGravity(17);
-        linearLayout.setVisibility(8);
-        addView(linearLayout, b1f.e(-2, -2, 17));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 16.0f);
-        hxb.X(textView, jwb.y6, null);
-        textView.setGravity(17);
-        linearLayout.addView(textView, b1f.r(-2, -2, 1));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 16.0f);
-        int i = jwb.n6;
-        hxb.X(textView2, i, null);
-        textView2.setPadding(am.M(12.0f), am.M(8.0f), am.M(12.0f), am.M(8.0f));
-        int i2 = awb.a;
-        textView2.setBackground(awb.d(0, awb.b(jwb.x0(null, i, false)), 12.0f));
-        textView2.setVisibility(8);
-        linearLayout.addView(textView2, b1f.t(-2, -2, 1, 0, 8, 0, 0));
-        vb vbVar = new vb((byte) 28, context, this);
-        this.h = vbVar;
-        vbVar.setBackgroundColor(-16777216);
-        vbVar.setVisibility(4);
-        addView(vbVar, b1f.c(-1.0f, -1));
-        RadialProgressView radialProgressView = new RadialProgressView(context, null);
-        this.n = radialProgressView;
-        radialProgressView.setVisibility(4);
-        addView(radialProgressView, b1f.e(-2, -2, 17));
-        this.N = new Rect();
+    public ck8(PhotoViewer photoViewer, Context context, z zVar, jwa jwaVar, FrameLayout frameLayout, rxb rxbVar, cn0 cn0Var, li8 li8Var) {
+        super(context, zVar, jwaVar, frameLayout, rxbVar, cn0Var, li8Var);
+        this.u1 = photoViewer;
+        this.t1 = new Path();
     }
 
-    public final void j(Canvas canvas, int i, int i2) {
-        Bitmap n = this.O.B4.n();
-        if (n != null) {
-            float min = Math.min(i / n.getWidth(), i2 / n.getHeight());
-            int width = (int) (n.getWidth() * min);
-            int height = (int) (n.getHeight() * min);
-            int i3 = (i2 - height) / 2;
-            int i4 = (i - width) / 2;
-            Rect rect = this.N;
-            rect.set(i4, i3, width + i4, height + i3);
-            canvas.drawBitmap(n, (Rect) null, rect, (Paint) null);
+    @Override // hd1
+    public final void A() {
+        Drawable[] drawableArr = PhotoViewer.f9;
+        this.u1.v2();
+    }
+
+    @Override // hd1
+    public final void B() {
+        z();
+        dk8 dk8Var = this.u1.W1;
+        if (dk8Var != null) {
+            dk8Var.z();
+        }
+    }
+
+    @Override // hd1
+    public final boolean G() {
+        ul8 ul8Var = this.u1.d;
+        return ul8Var != null && ul8Var.l();
+    }
+
+    public final void I() {
+        PhotoViewer photoViewer = this.u1;
+        ul8 ul8Var = photoViewer.d;
+        D(ul8Var != null && ul8Var.l() && (photoViewer.V1.M.c() || !(photoViewer.s1 || TextUtils.isEmpty(photoViewer.d0().getText()))), true);
+    }
+
+    @Override // dd1
+    public final boolean e() {
+        PhotoViewer photoViewer = this.u1;
+        e41 e41Var = photoViewer.t7;
+        if (e41Var == null || e41.x != e41Var) {
+            return photoViewer.c2(photoViewer.f0);
+        }
+        return false;
+    }
+
+    @Override // dd1
+    public final void h(gn0 gn0Var, Canvas canvas, RectF rectF, float f, boolean z, float f2, float f3, boolean z2) {
+        canvas.save();
+        this.t1.rewind();
+        this.t1.addRoundRect(rectF, f, f, Path.Direction.CW);
+        canvas.clipPath(this.t1);
+        PhotoViewer photoViewer = this.u1;
+        if (z2) {
+            canvas.translate(((-getX()) - photoViewer.Y1.getX()) + f2, ((-getY()) - photoViewer.Y1.getY()) + f3);
+        } else {
+            canvas.translate(f2, f3);
+        }
+        int p1 = vxb.p1(1.0f, z ? -8882056 : -14277082);
+        boolean z3 = false;
+        int p12 = vxb.p1(1.0f, z2 ? z ? 0 : 855638016 : 1140850688);
+        boolean z4 = !z;
+        if (!z && z2) {
+            z3 = true;
+        }
+        photoViewer.Q(canvas, gn0Var, p1, p12, false, z4, z3);
+        canvas.restore();
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        byte b;
+        if (doa.Y && ((b = this.u1.m4) == 1 || b == 2 || b == 3)) {
+            return;
+        }
+        super.invalidate();
+    }
+
+    @Override // dd1
+    public final boolean l(float f, float f2) {
+        return (this.p0 || this.u1.t4 == 0) ? false : true;
+    }
+
+    @Override // hd1, dd1
+    public final void setText(CharSequence charSequence) {
+        super.setText(charSequence);
+        I();
+    }
+
+    @Override // hd1, dd1
+    public final void u(float f) {
+        super.u(f);
+        PhotoViewer photoViewer = this.u1;
+        e7 e7Var = photoViewer.f1;
+        float f2 = 1.0f - f;
+        e7Var.setAlpha((e7Var.getTag() != null ? 1 : 0) * f2);
+        jg6 jg6Var = photoViewer.g1;
+        jg6Var.setAlpha((jg6Var.getTag() != null ? 1 : 0) * f2);
+        FrameLayout frameLayout = photoViewer.Y7;
+        frameLayout.setAlpha(f2 * (frameLayout.getTag() != null ? 1 : 0));
+    }
+
+    @Override // dd1
+    public final void w() {
+        this.N.getAdapter().c = false;
+        this.N.getAdapter().d = false;
+        this.N.getAdapter().e = false;
+        PhotoViewer photoViewer = this.u1;
+        gw1 gw1Var = photoViewer.k4;
+        zc1 zc1Var = this.N;
+        if (gw1Var != null) {
+            zc1Var.getAdapter().n0 = false;
+            this.N.getAdapter().V(photoViewer.k4.s8);
+            this.N.getAdapter().f0 = photoViewer.k4.e != null;
+        } else {
+            zc1Var.getAdapter().n0 = true;
+            this.N.getAdapter().V(null);
+            this.N.getAdapter().f0 = false;
+        }
+        this.N.getAdapter().g0 = false;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x006e  */
+    /* JADX WARN: Removed duplicated region for block: B:26:? A[RETURN, SYNTHETIC] */
+    @Override // hd1, dd1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void x(int i) {
+        float f;
+        PhotoViewer photoViewer = this.u1;
+        super.x(i - photoViewer.t2.bottom);
+        e41 e41Var = e41.x;
+        if (e41Var != null) {
+            e41Var.l();
+        }
+        I();
+        FrameLayout frameLayout = photoViewer.S0;
+        boolean z = false;
+        if (frameLayout != null) {
+            frameLayout.animate().translationY(-Math.max(0, (i - r1.bottom) - photoViewer.Q0.getHeight())).setDuration(250L).setInterpolator(kb.w).start();
+        }
+        ViewPropertyAnimator animate = photoViewer.G.animate();
+        if (photoViewer.K) {
+            hd1 d0 = photoViewer.d0();
+            dk8 dk8Var = photoViewer.W1;
+            if (d0 != dk8Var || !dk8Var.M.c()) {
+                f = 1.0f;
+                animate.alpha(f).start();
+                if (photoViewer.Q0.getVisibility() != 0) {
+                    if (photoViewer.K) {
+                        hd1 d02 = photoViewer.d0();
+                        dk8 dk8Var2 = photoViewer.W1;
+                        if (d02 != dk8Var2 || !dk8Var2.M.c()) {
+                            z = true;
+                        }
+                    }
+                    photoViewer.z2(z);
+                    return;
+                }
+                return;
+            }
+        }
+        f = 0.0f;
+        animate.alpha(f).start();
+        if (photoViewer.Q0.getVisibility() != 0) {
+        }
+    }
+
+    @Override // dd1
+    public final void y() {
+        zc1 zc1Var = this.N;
+        if (zc1Var != null) {
+            zc1Var.setTranslationY(((-getEditTextHeight()) - bm.M(14.0f)) - this.M.l);
         }
     }
 }

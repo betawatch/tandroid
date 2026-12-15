@@ -2,63 +2,58 @@
 
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class x41 implements na4 {
+public final class x41 implements bb4 {
     public static final e31 s = new e31();
-    public final la4 a;
+    public final za4 a;
     public final int b;
-    public final sr4 c;
+    public final fs4 c;
     public final SparseArray d = new SparseArray();
     public boolean e;
-    public jj2 f;
+    public vj2 f;
     public long h;
-    public q6a n;
-    public sr4[] r;
+    public u7a n;
+    public fs4[] r;
 
-    public x41(la4 la4Var, int i, sr4 sr4Var) {
-        this.a = la4Var;
+    public x41(za4 za4Var, int i, fs4 fs4Var) {
+        this.a = za4Var;
         this.b = i;
-        this.c = sr4Var;
+        this.c = fs4Var;
     }
 
-    @Override // na4
-    public final void B() {
+    @Override // bb4
+    public final void C() {
         SparseArray sparseArray = this.d;
-        sr4[] sr4VarArr = new sr4[sparseArray.size()];
+        fs4[] fs4VarArr = new fs4[sparseArray.size()];
         for (int i = 0; i < sparseArray.size(); i++) {
-            sr4 sr4Var = ((v41) sparseArray.valueAt(i)).d;
-            sr4Var.getClass();
-            sr4VarArr[i] = sr4Var;
+            fs4 fs4Var = ((v41) sparseArray.valueAt(i)).d;
+            fs4Var.getClass();
+            fs4VarArr[i] = fs4Var;
         }
-        this.r = sr4VarArr;
+        this.r = fs4VarArr;
     }
 
-    @Override // na4
-    public final void Q0(q6a q6aVar) {
-        this.n = q6aVar;
-    }
-
-    public final qj2 a() {
-        q6a q6aVar = this.n;
-        if (q6aVar instanceof qj2) {
-            return (qj2) q6aVar;
+    public final ck2 a() {
+        u7a u7aVar = this.n;
+        if (u7aVar instanceof ck2) {
+            return (ck2) u7aVar;
         }
-        if (q6aVar instanceof pr6) {
-            return ((pr6) q6aVar).a;
+        if (u7aVar instanceof js6) {
+            return ((js6) u7aVar).a;
         }
         return null;
     }
 
-    public final void b(jj2 jj2Var, long j, long j2) {
-        this.f = jj2Var;
+    public final void b(vj2 vj2Var, long j, long j2) {
+        this.f = vj2Var;
         this.h = j2;
         boolean z = this.e;
-        la4 la4Var = this.a;
+        za4 za4Var = this.a;
         if (!z) {
-            la4Var.f(this);
+            za4Var.f(this);
             if (j != -9223372036854775807L) {
-                la4Var.d(0L, j);
+                za4Var.d(0L, j);
             }
             this.e = true;
             return;
@@ -66,7 +61,7 @@ public final class x41 implements na4 {
         if (j == -9223372036854775807L) {
             j = 0;
         }
-        la4Var.d(0L, j);
+        za4Var.d(0L, j);
         int i = 0;
         while (true) {
             SparseArray sparseArray = this.d;
@@ -74,43 +69,48 @@ public final class x41 implements na4 {
                 return;
             }
             v41 v41Var = (v41) sparseArray.valueAt(i);
-            if (jj2Var == null) {
+            if (vj2Var == null) {
                 v41Var.e = v41Var.c;
             } else {
                 v41Var.f = j2;
-                dac Q = jj2Var.Q(v41Var.a);
-                v41Var.e = Q;
-                sr4 sr4Var = v41Var.d;
-                if (sr4Var != null) {
-                    Q.g(sr4Var);
+                wbc P = vj2Var.P(v41Var.a);
+                v41Var.e = P;
+                fs4 fs4Var = v41Var.d;
+                if (fs4Var != null) {
+                    P.g(fs4Var);
                 }
             }
             i++;
         }
     }
 
-    @Override // na4
-    public final dac o0(int i, int i2) {
+    @Override // bb4
+    public final wbc m0(int i, int i2) {
         SparseArray sparseArray = this.d;
         v41 v41Var = (v41) sparseArray.get(i);
         if (v41Var == null) {
-            g5f.p(this.r == null);
+            a7f.p(this.r == null);
             v41Var = new v41(i, i2, i2 == this.b ? this.c : null);
-            jj2 jj2Var = this.f;
+            vj2 vj2Var = this.f;
             long j = this.h;
-            if (jj2Var == null) {
+            if (vj2Var == null) {
                 v41Var.e = v41Var.c;
             } else {
                 v41Var.f = j;
-                dac Q = jj2Var.Q(i2);
-                v41Var.e = Q;
-                sr4 sr4Var = v41Var.d;
-                if (sr4Var != null) {
-                    Q.g(sr4Var);
+                wbc P = vj2Var.P(i2);
+                v41Var.e = P;
+                fs4 fs4Var = v41Var.d;
+                if (fs4Var != null) {
+                    P.g(fs4Var);
                 }
             }
             sparseArray.put(i, v41Var);
         }
         return v41Var;
+    }
+
+    @Override // bb4
+    public final void w0(u7a u7aVar) {
+        this.n = u7aVar;
     }
 }

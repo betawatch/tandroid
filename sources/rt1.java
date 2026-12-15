@@ -4,77 +4,77 @@ import android.content.Context;
 import android.os.Bundle;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class rt1 extends eb7 {
-    public final /* synthetic */ hw1 I;
+public final class rt1 extends yb7 {
+    public final /* synthetic */ gw1 I;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rt1(hw1 hw1Var, Context context, hw1 hw1Var2, tm0 tm0Var, ga7 ga7Var, TLRPC.User user, TLRPC.Chat chat, int i, ab7 ab7Var, int i2, boolean z) {
-        super(context, hw1Var2, tm0Var, ga7Var, user, chat, i, ab7Var, i2, z);
-        this.I = hw1Var;
+    public rt1(gw1 gw1Var, Context context, gw1 gw1Var2, tm0 tm0Var, bb7 bb7Var, TLRPC.User user, TLRPC.Chat chat, int i, ub7 ub7Var, int i2, boolean z) {
+        super(context, gw1Var2, tm0Var, bb7Var, user, chat, i, ub7Var, i2, z);
+        this.I = gw1Var;
     }
 
-    @Override // eb7
+    @Override // yb7
     public final void b() {
-        ca7 ca7Var;
-        wv1 wv1Var;
-        hw1 hw1Var = this.I;
-        wv1 wv1Var2 = hw1Var.D5;
-        if (wv1Var2 == null || (ca7Var = wv1Var2.a) == null || !((wv1Var = hw1Var.x5.d) == null || wv1Var.a == null || ca7Var.f1() == hw1Var.x5.d.a.f1())) {
-            hw1Var.D5 = hw1Var.x5.d;
+        xa7 xa7Var;
+        vv1 vv1Var;
+        gw1 gw1Var = this.I;
+        vv1 vv1Var2 = gw1Var.D5;
+        if (vv1Var2 == null || (xa7Var = vv1Var2.a) == null || !((vv1Var = gw1Var.x5.d) == null || vv1Var.a == null || xa7Var.f1() == gw1Var.x5.d.a.f1())) {
+            gw1Var.D5 = gw1Var.x5.d;
         }
     }
 
-    @Override // eb7
+    @Override // yb7
     public final void c(boolean z) {
         int i;
         boolean z2;
-        ea7 ea7Var;
+        za7 za7Var;
         a(false);
-        hw1 hw1Var = this.I;
-        ga7 ga7Var = hw1Var.x5;
-        if (ga7Var != null) {
+        gw1 gw1Var = this.I;
+        bb7 bb7Var = gw1Var.x5;
+        if (bb7Var != null) {
             if (!z) {
-                hw1Var.E5 = true;
+                gw1Var.E5 = true;
             }
-            ea7 ea7Var2 = ga7Var.b;
-            if (ea7Var2 != null) {
-                int size = ea7Var2.e.size();
+            za7 za7Var2 = bb7Var.b;
+            if (za7Var2 != null) {
+                int size = za7Var2.e.size();
                 i = 0;
                 z2 = false;
                 for (int i2 = 0; i2 < size; i2++) {
-                    ca7 ca7Var = (ca7) hw1Var.x5.b.e.get(i2);
-                    if (ca7Var.D4()) {
+                    xa7 xa7Var = (xa7) gw1Var.x5.b.e.get(i2);
+                    if (xa7Var.E4()) {
                         i = 3;
-                    } else if (ca7Var.T3()) {
+                    } else if (xa7Var.U3()) {
                         if (i != 2) {
-                            i = ca7Var.Z3() ? 2 : 1;
+                            i = xa7Var.a4() ? 2 : 1;
                         }
-                    } else if (ca7Var.A3()) {
+                    } else if (xa7Var.B3()) {
                         z2 = true;
                     }
-                    hw1Var.o6[0].put(ca7Var.f1(), ca7Var);
+                    gw1Var.o6[0].put(xa7Var.f1(), xa7Var);
                 }
             } else {
                 i = 0;
                 z2 = false;
             }
-            Bundle j = ah4.j(3, "onlySelect", "dialogsType", true);
+            Bundle j = go4.j(3, "onlySelect", "dialogsType", true);
             j.putBoolean("quote", !z);
-            boolean z3 = (z || (ea7Var = hw1Var.x5.a) == null || ea7Var.e.isEmpty() || hw1Var.x5.d != null) ? false : true;
+            boolean z3 = (z || (za7Var = gw1Var.x5.a) == null || za7Var.e.isEmpty() || gw1Var.x5.d != null) ? false : true;
             j.putBoolean("reply_to", z3);
             if (z3) {
-                hw1Var.Xa(j, (ca7) hw1Var.x5.a.e.get(0));
+                gw1Var.Ta(j, (xa7) gw1Var.x5.a.e.get(0));
             }
             j.putInt("hasPoll", i);
             j.putBoolean("hasInvoice", z2);
-            ea7 ea7Var3 = hw1Var.x5.b;
-            j.putInt("messagesCount", ea7Var3 != null ? ea7Var3.e.size() : 0);
+            za7 za7Var3 = gw1Var.x5.b;
+            j.putInt("messagesCount", za7Var3 != null ? za7Var3.e.size() : 0);
             j.putBoolean("canSelectTopics", true);
-            am3 am3Var = new am3(j);
-            am3Var.E2 = hw1Var;
-            hw1Var.presentFragment(am3Var);
+            nm3 nm3Var = new nm3(j);
+            nm3Var.E2 = gw1Var;
+            gw1Var.presentFragment(nm3Var);
         }
     }
 }

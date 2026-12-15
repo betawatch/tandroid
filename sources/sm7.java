@@ -1,47 +1,45 @@
 // default package
 
-import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class sm7 extends pm7 implements ScheduledExecutorService {
-    public final ScheduledExecutorService b;
+public final class sm7 {
+    public final cn7 a;
+    public final int b;
+    public final int c;
+    public final byte d;
+    public final sm7 e;
+    public final int f;
 
-    public sm7(ScheduledExecutorService scheduledExecutorService) {
-        super(scheduledExecutorService);
-        this.b = scheduledExecutorService;
-    }
-
-    @Override // pm7, java.lang.AutoCloseable
-    public final /* synthetic */ void close() {
-        a3.g(this);
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Runnable runnable, long j, TimeUnit timeUnit) {
-        pec pecVar = new pec(Executors.callable(runnable, null));
-        return new qm7(pecVar, this.b.schedule(pecVar, j, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleAtFixedRate(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rm7 rm7Var = new rm7(runnable);
-        return new qm7(rm7Var, this.b.scheduleAtFixedRate(rm7Var, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture scheduleWithFixedDelay(Runnable runnable, long j, long j2, TimeUnit timeUnit) {
-        rm7 rm7Var = new rm7(runnable);
-        return new qm7(rm7Var, this.b.scheduleWithFixedDelay(rm7Var, j, j2, timeUnit));
-    }
-
-    @Override // java.util.concurrent.ScheduledExecutorService
-    public final ScheduledFuture schedule(Callable callable, long j, TimeUnit timeUnit) {
-        pec pecVar = new pec(callable);
-        return new qm7(pecVar, this.b.schedule(pecVar, j, timeUnit));
+    /* JADX WARN: Multi-variable type inference failed */
+    public sm7(tl4 tl4Var, cn7 cn7Var, int i, int i2, int i3, sm7 sm7Var, ync yncVar) {
+        this.a = cn7Var;
+        this.b = i;
+        cn7 cn7Var2 = cn7.h;
+        int i4 = (cn7Var == cn7Var2 || sm7Var == null) ? i2 : sm7Var.c;
+        this.c = i4;
+        this.d = i3;
+        this.e = sm7Var;
+        boolean z = false;
+        int i5 = sm7Var != null ? sm7Var.f : 0;
+        if ((cn7Var == cn7Var2 && sm7Var == null && i4 != 0) || (sm7Var != null && i4 != sm7Var.c)) {
+            z = true;
+        }
+        i5 = (sm7Var == null || cn7Var != sm7Var.a || z) ? i5 + cn7Var.a(yncVar) + 4 : i5;
+        int ordinal = cn7Var.ordinal();
+        if (ordinal != 1) {
+            if (ordinal == 2) {
+                i5 += i3 != 1 ? 11 : 6;
+            } else if (ordinal == 4) {
+                i5 += ((String) tl4Var.b).substring(i, i3 + i).getBytes(((vv3) tl4Var.c).a[i2].charset()).length << 3;
+                if (z) {
+                    i5 += 12;
+                }
+            } else if (ordinal == 6) {
+                i5 += 13;
+            }
+        } else {
+            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
+        }
+        this.f = i5;
     }
 }

@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class EncryptedFileDataSource extends ah0 {
     private int bytesRemaining;
@@ -16,7 +16,7 @@ public final class EncryptedFileDataSource extends ah0 {
     private boolean opened;
     private Uri uri;
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public static class EncryptedFileDataSourceException extends IOException {
         public EncryptedFileDataSourceException(Throwable th) {
             super(th);
@@ -24,14 +24,14 @@ public final class EncryptedFileDataSource extends ah0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(bbc bbcVar) {
+    public EncryptedFileDataSource(ucc uccVar) {
         this();
-        if (bbcVar != null) {
-            addTransferListener(bbcVar);
+        if (uccVar != null) {
+            addTransferListener(uccVar);
         }
     }
 
-    @Override // o93
+    @Override // ca3
     public void close() {
         try {
             this.fileInputStream.close();
@@ -46,45 +46,45 @@ public final class EncryptedFileDataSource extends ah0 {
         this.uri = null;
     }
 
-    @Override // ah0, o93
+    @Override // ah0, ca3
     public Map getResponseHeaders() {
         return Collections.EMPTY_MAP;
     }
 
-    @Override // o93
+    @Override // ca3
     public Uri getUri() {
         return this.uri;
     }
 
-    @Override // o93
-    public long open(u93 u93Var) {
-        this.uri = u93Var.a;
-        File file = new File(u93Var.a.getPath());
+    @Override // ca3
+    public long open(ia3 ia3Var) {
+        this.uri = ia3Var.a;
+        File file = new File(ia3Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = gf4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), ah4.o(name, ".key")));
+        Pattern pattern = uf4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), go4.o(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
-        encryptedFileInputStream.skip(u93Var.e);
+        encryptedFileInputStream.skip(ia3Var.e);
         int length = (int) file.length();
-        transferInitializing(u93Var);
-        long j = u93Var.e;
+        transferInitializing(ia3Var);
+        long j = ia3Var.e;
         long j2 = length;
         if (j > j2) {
-            throw new r93(2008);
+            throw new fa3(2008);
         }
         int i = (int) (j2 - j);
         this.bytesRemaining = i;
-        long j3 = u93Var.f;
+        long j3 = ia3Var.f;
         if (j3 != -1) {
             this.bytesRemaining = (int) Math.min(i, j3);
         }
         this.opened = true;
-        transferStarted(u93Var);
-        long j4 = u93Var.f;
+        transferStarted(ia3Var);
+        long j4 = ia3Var.f;
         return j4 != -1 ? j4 : this.bytesRemaining;
     }
 
-    @Override // g93
+    @Override // u93
     public int read(byte[] bArr, int i, int i2) {
         if (i2 == 0) {
             return 0;

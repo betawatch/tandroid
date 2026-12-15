@@ -1,178 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import org.telegram.messenger.Utilities;
+import android.opengl.Matrix;
+import android.util.Log;
+import j$.util.DesugarCollections;
+import java.io.File;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class eh4 extends View {
-    public final Paint a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public int e;
-    public ysb[] f;
-    public RectF[] h;
-    public float n;
-    public pa8 r;
-    public int s;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class eh4 implements v59 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public Object d;
+    public Object e;
+    public Object f;
+    public Object h;
 
-    public eh4(Context context) {
-        super(context);
-        this.a = new Paint(1);
-        this.b = new Paint(1);
-        this.c = new Path();
-        this.d = -1;
-        this.e = -1;
-        this.s = -1;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r2v3, types: [java.util.Map] */
+    public eh4(Set set, pt ptVar, String str, String str2, hua huaVar) {
+        Set unmodifiableSet = set == null ? Collections.EMPTY_SET : DesugarCollections.unmodifiableSet(set);
+        this.b = unmodifiableSet;
+        pt ptVar2 = ptVar == null ? Collections.EMPTY_MAP : ptVar;
+        this.d = ptVar2;
+        this.a = str;
+        this.e = str2;
+        this.f = huaVar == null ? hua.a : huaVar;
+        HashSet hashSet = new HashSet(unmodifiableSet);
+        Iterator it = ptVar2.values().iterator();
+        if (it.hasNext()) {
+            throw a37.l(it);
+        }
+        this.c = DesugarCollections.unmodifiableSet(hashSet);
     }
 
-    public final void a(float f, int i, int i2, Canvas canvas) {
-        ysb[] ysbVarArr = this.f;
-        int length = ysbVarArr.length;
-        int i3 = 0;
-        float f2 = f;
-        while (i3 < length) {
-            ysb ysbVar = ysbVarArr[i3];
-            int i4 = i2;
-            ysbVar.c(f2, i / 2.0f, 1.0f, i4, canvas);
-            f2 += ysbVar.j() + am.M(24.0f);
-            i3++;
-            i2 = i4;
-        }
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.f == null) {
-            return;
-        }
-        int width = getWidth();
-        int height = getHeight();
-        float f = 4.0f;
-        int M = am.M(4.0f) + gp9.y(24.0f, this.f.length, am.M(4.0f));
-        int i = 0;
-        while (true) {
-            ysb[] ysbVarArr = this.f;
-            if (i >= ysbVarArr.length) {
-                break;
+    public static synchronized void c(File file) {
+        synchronized (eh4.class) {
+            if (file.exists()) {
+                if (file.isDirectory()) {
+                    return;
+                }
+                String str = "Unexpected non-directory file: " + file + "; deleting file and creating new directory.";
+                if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                    Log.d("FirebaseCrashlytics", str, null);
+                }
+                file.delete();
             }
-            M = (int) (ysbVarArr[i].j() + M);
-            i++;
-        }
-        float M2 = (height - am.M(36.0f)) / 2.0f;
-        float M3 = (am.M(36.0f) + height) / 2.0f;
-        float f2 = (width - M) / 2.0f;
-        float M4 = am.M(16.0f) + f2;
-        RectF rectF = am.P;
-        rectF.set(f2, M2, M + f2, M3);
-        canvas.drawRoundRect(rectF, am.M(18.0f), am.M(18.0f), this.a);
-        float M5 = f2 + am.M(16.0f);
-        int i2 = 0;
-        while (i2 < this.f.length) {
-            this.h[i2].set(M5 - am.M(16.0f), M2, this.f[i2].j() + M5 + am.M(16.0f), M3);
-            M5 += this.f[i2].j() + am.M(24.0f);
-            i2++;
-            f = f;
-        }
-        am.M(f);
-        int j = Utilities.j((int) Math.floor(this.n), this.f.length - 1, 0);
-        int j2 = Utilities.j((int) Math.ceil(this.n), this.f.length - 1, 0);
-        float M6 = this.h[j].left + am.M(r16);
-        float M7 = this.h[j2].left + am.M(r16);
-        float f3 = this.n;
-        float U1 = am.U1(M6, M7, (float) (f3 - Math.floor(f3)));
-        float M8 = this.h[j].right - am.M(r16);
-        float M9 = this.h[j2].right - am.M(r16);
-        float f4 = this.n;
-        float U12 = am.U1(M8, M9, (float) (f4 - Math.floor(f4)));
-        RectF rectF2 = am.P;
-        rectF2.set(U1, (height - am.M(28.0f)) / 2.0f, U12, (am.M(28.0f) + height) / 2.0f);
-        this.c.rewind();
-        this.c.addRoundRect(rectF2, am.M(15.0f), am.M(15.0f), Path.Direction.CW);
-        canvas.drawRoundRect(rectF2, am.M(15.0f), am.M(15.0f), this.b);
-        a(M4, height, this.d, canvas);
-        canvas.save();
-        canvas.clipPath(this.c);
-        a(M4, height, this.e, canvas);
-        canvas.restore();
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        rs1 rs1Var;
-        int i = 0;
-        if (this.f == null || this.h == null) {
-            return false;
-        }
-        while (true) {
-            RectF[] rectFArr = this.h;
-            if (i >= rectFArr.length) {
-                i = -1;
-                break;
-            }
-            if (rectFArr[i].contains(motionEvent.getX(), motionEvent.getY())) {
-                break;
-            }
-            i++;
-        }
-        if (i >= 0 && i != this.s) {
-            this.s = i;
-            pa8 pa8Var = this.r;
-            if (pa8Var != null && (rs1Var = pa8Var.b.J) != null) {
-                rs1Var.C(i);
+            if (!file.mkdirs()) {
+                Log.e("FirebaseCrashlytics", "Could not create Crashlytics-specific directory: " + file, null);
             }
         }
-        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-            this.s = -1;
+    }
+
+    public static boolean f(File file) {
+        File[] listFiles = file.listFiles();
+        if (listFiles != null) {
+            for (File file2 : listFiles) {
+                f(file2);
+            }
         }
-        if (motionEvent.getAction() != 0 || i < 0) {
-            return super.onTouchEvent(motionEvent);
+        return file.delete();
+    }
+
+    public static List g(Object[] objArr) {
+        return objArr == null ? Collections.EMPTY_LIST : Arrays.asList(objArr);
+    }
+
+    public final void a(String str) {
+        File file = new File((File) this.b, str);
+        if (file.exists() && f(file)) {
+            String str2 = "Deleted previous Crashlytics file system: " + file.getPath();
+            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
+                Log.d("FirebaseCrashlytics", str2, null);
+            }
         }
-        return true;
     }
 
-    @Override // android.view.View
-    public void setBackgroundColor(int i) {
-        this.a.setColor(i);
-        invalidate();
+    public final File b(String str, String str2) {
+        File file = new File((File) this.d, str);
+        file.mkdirs();
+        return new File(file, str2);
     }
 
-    public void setSelected(float f) {
-        if (Math.abs(f - this.n) > 0.001f) {
-            invalidate();
+    public final void d(int i, int i2, float f, float f2, boolean z, float[] fArr) {
+        float f3;
+        float f4;
+        float[] fArr2 = (float[]) this.d;
+        float[] fArr3 = (float[]) this.c;
+        float[] fArr4 = (float[]) this.b;
+        float[] fArr5 = (float[]) this.a;
+        float f5 = (i - i2) / 0.3902439f;
+        if (f5 <= 0.0f || f5 > i) {
+            f5 = i;
         }
-        this.n = f;
-    }
-
-    public void setSelectedColor(int i) {
-        this.b.setColor(i);
-        invalidate();
-    }
-
-    public void setSelectedTextColor(int i) {
-        this.e = i;
-        invalidate();
-    }
-
-    public void setTabs(CharSequence... charSequenceArr) {
-        this.f = new ysb[charSequenceArr.length];
-        this.h = new RectF[charSequenceArr.length];
-        for (int i = 0; i < charSequenceArr.length; i++) {
-            this.f[i] = new ysb(charSequenceArr[i], 14.0f, am.o());
-            this.h[i] = new RectF();
+        Matrix.perspectiveM(fArr5, 0, (float) Math.toDegrees(Math.atan(0.09100712590841677d * (i2 / Math.max(1.0f, f5 / 1.64f))) * 2.0d), i / Math.max(1, i2), 0.1f, 20.0f);
+        Matrix.setLookAtM(fArr4, 0, 0.0f, 0.0f, 6.7f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(fArr3, 0);
+        Matrix.rotateM(fArr3, 0, -f, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, -f2, 0.0f, 1.0f, 0.0f);
+        Matrix.rotateM(fArr3, 0, 90.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.translateM(fArr3, 0, -0.02f, 0.0f, 0.0f);
+        Matrix.scaleM(fArr3, 0, 0.965f, 0.965f, 0.965f);
+        Matrix.multiplyMM(fArr2, 0, fArr4, 0, fArr3, 0);
+        Matrix.multiplyMM((float[]) this.e, 0, fArr5, 0, fArr2, 0);
+        if (z) {
+            f3 = 0.0125f;
+            f4 = 1.0f;
+        } else {
+            f3 = -0.0125f;
+            f4 = -1.0f;
         }
-        invalidate();
+        float f6 = -f4;
+        e(f3, 0.618561f, f4, i, i2, fArr, 0);
+        e(f3, 0.618561f, f6, i, i2, fArr, 2);
+        e(f3, -0.593561f, f6, i, i2, fArr, 4);
+        e(f3, -0.593561f, f4, i, i2, fArr, 6);
     }
 
-    public void setTextColor(int i) {
-        this.d = i;
-        invalidate();
+    public final float e(float f, float f2, float f3, int i, int i2, float[] fArr, int i3) {
+        float[] fArr2 = (float[]) this.f;
+        fArr2[0] = f;
+        fArr2[1] = f2;
+        fArr2[2] = f3;
+        fArr2[3] = 1.0f;
+        float[] fArr3 = (float[]) this.h;
+        Matrix.multiplyMV(fArr3, 0, (float[]) this.e, 0, fArr2, 0);
+        float f4 = 1.0f / fArr3[3];
+        fArr[i3] = o40.y(fArr3[0], f4, 0.5f, 0.5f) * i;
+        fArr[i3 + 1] = ds1.i(fArr3[1], f4, 0.5f, 0.5f) * i2;
+        return fArr3[2] * f4;
+    }
+
+    @Override // w59
+    public final Object get() {
+        return new fta((eka) ((v59) this.a).get(), (bja) ((v59) this.b).get(), (aja) ((v59) this.c).get(), (s1c) ((v59) this.d).get(), (ja3) ((v59) this.e).get(), (cx8) ((v59) this.f).get(), (d03) ((vw5) this.h).a);
+    }
+
+    public eh4() {
+        this.a = new float[16];
+        this.b = new float[16];
+        this.c = new float[16];
+        this.d = new float[16];
+        this.e = new float[16];
+        this.f = new float[4];
+        this.h = new float[4];
     }
 }

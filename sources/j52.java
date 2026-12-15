@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j52 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,19 +25,19 @@ public final /* synthetic */ class j52 implements Runnable {
                 }
                 break;
             case 1:
-                u52Var.n0();
+                u52Var.o0();
                 break;
             case 2:
                 EditTextBoldCursor editTextBoldCursor = u52Var.h0;
                 b32 b32Var = u52Var.d;
                 if (!u52Var.W && !u52Var.Y0 && !b32Var.N && u52Var.W0 && u52Var.e1 == null && editTextBoldCursor.hasFocus() && u52Var.isShown()) {
-                    b32Var.w(editTextBoldCursor);
+                    b32Var.v(editTextBoldCursor);
                     break;
                 }
                 break;
             case 3:
                 if (!u52Var.W && u52Var.W0 && u52Var.isShown()) {
-                    u52Var.q0();
+                    u52Var.r0();
                     break;
                 }
                 break;
@@ -45,12 +45,12 @@ public final /* synthetic */ class j52 implements Runnable {
                 if (!u52Var.W) {
                     float f = u52Var.y0;
                     if (f < 1.0f && u52Var.x0 == null) {
-                        zxa zxaVar = new zxa(new eo4(f));
-                        u52Var.x0 = zxaVar;
-                        aya ayaVar = new aya(1.0f);
-                        ayaVar.a(0.55f);
-                        ayaVar.b(65.0f);
-                        zxaVar.m = ayaVar;
+                        jza jzaVar = new jza(new so4(f));
+                        u52Var.x0 = jzaVar;
+                        kza kzaVar = new kza(1.0f);
+                        kzaVar.a(0.55f);
+                        kzaVar.b(65.0f);
+                        jzaVar.m = kzaVar;
                         u52Var.x0.f(0.001f);
                         u52Var.x0.b(new p20(u52Var, (byte) 3));
                         u52Var.x0.a(new qx0(u52Var, (byte) 5));
@@ -64,9 +64,9 @@ public final /* synthetic */ class j52 implements Runnable {
                 break;
             default:
                 if (u52Var.W0 && !u52Var.W) {
-                    u52Var.p0();
+                    u52Var.q0();
                     if (u52Var.X0) {
-                        u52Var.q0();
+                        u52Var.r0();
                         break;
                     }
                 }

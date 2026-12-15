@@ -1,28 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class e2c extends f2c {
-    @Override // f2c
-    /* renamed from: B */
-    public final f2c s() {
-        super.s();
-        this.m = new oz();
-        return this;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public interface e2c {
+    void B(boolean z, float f);
 
-    @Override // f2c, xz5
-    public final /* bridge */ /* synthetic */ xz5 s() {
-        s();
-        return this;
-    }
+    void F(float f);
 
-    @Override // xz5
-    public final String toString() {
-        oz ozVar = this.m;
-        if (ozVar == null || ozVar.a <= 0) {
-            return "<" + z() + ">";
-        }
-        return "<" + z() + " " + this.m.toString() + ">";
-    }
+    void G(boolean z);
+
+    void I(float f, int i);
+
+    void L(float f);
+
+    void P(long j);
+
+    void Q(boolean z);
+
+    void R(float f, int i);
+
+    void U(float f);
+
+    void X(float f);
+
+    void Z(float f, int i);
+
+    void a0(float f);
+
+    void b0();
+
+    void c(int i);
+
+    void e0(float f);
+
+    void f0(int i, long j);
+
+    void j(float f);
+
+    void k0(long j);
+
+    void n(float f);
+
+    void p(long j, boolean z);
+
+    void y();
 }

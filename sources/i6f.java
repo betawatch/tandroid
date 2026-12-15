@@ -1,28 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class i6f implements r7f {
-    public r7f[] a;
+public final class i6f implements cz7 {
+    public static final i6f a = new i6f();
 
-    @Override // r7f
-    public final boolean zza(Class cls) {
-        for (r7f r7fVar : this.a) {
-            if (r7fVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)), 3)), 4)));
     }
 
-    @Override // r7f
-    public final faf zzb(Class cls) {
-        for (r7f r7fVar : this.a) {
-            if (r7fVar.zza(cls)) {
-                return r7fVar.zzb(cls);
-            }
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+        throw null;
     }
 }

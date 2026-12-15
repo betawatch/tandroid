@@ -1,84 +1,41 @@
 // default package
 
-import android.media.AudioRecordingConfiguration;
-import com.google.firebase.datatransport.TransportRegistrar;
-import java.io.InputStream;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.InputSerializedData;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.Vector;
-import org.webrtc.NativeLifecycleLock;
-import org.webrtc.TurnCustomizer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class odc implements ss2, NativeLifecycleLock.NativeDisposer, Vector.TLDeserializer, ud, h4d {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class odc extends View {
     public final /* synthetic */ byte a;
 
-    public /* synthetic */ odc(byte b) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ odc(Context context, byte b) {
+        super(context);
         this.a = b;
     }
 
-    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
-        return (AudioRecordingConfiguration) obj;
-    }
-
-    public static /* synthetic */ void d() {
-        throw new ClassCastException();
-    }
-
-    public static /* synthetic */ void e(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    public static /* synthetic */ void f(String str) {
-        throw new UnsupportedOperationException(str);
-    }
-
-    public static /* synthetic */ void g(String str, Throwable th) {
-        throw new RuntimeException(str, th);
-    }
-
-    public static /* synthetic */ void h(StringBuilder sb, Object obj) {
-        sb.append(obj);
-        throw new IllegalStateException(sb.toString());
-    }
-
-    public static /* synthetic */ void j(Object obj, String str) {
-        throw new RuntimeException(str + obj);
-    }
-
-    @Override // h4d
-    public final InputStream a() {
-        return a.b.getResources().openRawResource(R.raw.default_pattern);
-    }
-
-    @Override // ss2
-    public final Object d0(ao2 ao2Var) {
-        ldc lambda$getComponents$2;
-        lambda$getComponents$2 = TransportRegistrar.lambda$getComponents$2(ao2Var);
-        return lambda$getComponents$2;
-    }
-
-    @Override // org.telegram.tgnet.Vector.TLDeserializer
-    public final TLObject deserialize(InputSerializedData inputSerializedData, int i, boolean z) {
-        return Vector.Int.TLDeserialize(inputSerializedData, i, z);
-    }
-
-    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
-    public final void dispose(long j) {
-        TurnCustomizer.lambda$dispose$0(j);
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
         switch (this.a) {
-            case 11:
-                ceVar.dismiss();
+            case 1:
+                canvas.drawLine(fi6.a0 ? 0.0f : bm.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (fi6.a0 ? bm.M(20.0f) : 0), getMeasuredHeight() - 1, vxb.h0);
                 break;
             default:
-                ceVar.dismiss();
+                super.onDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) (bm.q.y * 0.4f), TLObject.FLAG_30));
+                break;
+            default:
+                super.onMeasure(i, i2);
                 break;
         }
     }

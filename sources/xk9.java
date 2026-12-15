@@ -1,28 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xk9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ al9 b;
+public final class xk9 {
+    public final boolean a;
+    public final CharSequence b;
 
-    public /* synthetic */ xk9(al9 al9Var, byte b) {
-        this.a = b;
-        this.b = al9Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public xk9(int i, CharSequence charSequence) {
+        this.b = charSequence;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        al9 al9Var = this.b;
-        switch (b) {
-            case 0:
-                al9Var.T0();
-                break;
-            default:
-                al9Var.Z1.O(true);
-                am.g3(new xk9(al9Var, (byte) 0), 150L);
-                break;
-        }
+    public static xk9 a(CharSequence charSequence) {
+        return new xk9(0, charSequence);
     }
 }

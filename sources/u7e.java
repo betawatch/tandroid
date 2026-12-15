@@ -1,12 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class u7e {
-    public final lwd a;
-    public final v7e b;
+public final class u7e implements cz7 {
+    public static final u7e a = new u7e();
 
-    public u7e(lwd lwdVar, String str, Object[] objArr) {
-        this.a = lwdVar;
-        this.b = new v7e(lwdVar.getClass(), str, objArr);
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

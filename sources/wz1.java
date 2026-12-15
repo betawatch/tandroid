@@ -4,18 +4,18 @@ import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wz1 extends wdc {
+public final class wz1 extends pfc {
     public final /* synthetic */ xz1 l1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wz1(xz1 xz1Var, Context context, e eVar, kec kecVar, ewb ewbVar) {
-        super(context, eVar, kecVar, ewbVar);
+    public wz1(xz1 xz1Var, Context context, e eVar, dgc dgcVar, rxb rxbVar) {
+        super(context, eVar, dgcVar, rxbVar);
         this.l1 = xz1Var;
     }
 
-    @Override // wdc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    @Override // pfc, vy0, android.app.Dialog, android.content.DialogInterface, jh0
     public final void dismiss() {
         super.dismiss();
         ChatActivityEnterView chatActivityEnterView = this.l1.a;
@@ -24,7 +24,7 @@ public final class wz1 extends wdc {
         }
         e02 e02Var = chatActivityEnterView.O3;
         if (e02Var != null) {
-            e02Var.o(false);
+            e02Var.k(false);
         }
     }
 }

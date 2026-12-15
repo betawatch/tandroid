@@ -2,13 +2,13 @@ package org.webrtc;
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public class DataChannel {
     private final NativeLifecycleLock lifecycleLock;
     private long nativeObserver;
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public static class Buffer {
         public final boolean binary;
         public final ByteBuffer data;
@@ -19,7 +19,8 @@ public class DataChannel {
         }
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+    /* loaded from: classes2.dex */
     public static class Init {
         public boolean negotiated;
         public boolean ordered = true;
@@ -53,7 +54,7 @@ public class DataChannel {
         }
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     interface Natives {
         long bufferedAmount(DataChannel dataChannel);
 
@@ -72,7 +73,7 @@ public class DataChannel {
         void unregisterObserver(DataChannel dataChannel, long j);
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public interface Observer {
         void onBufferedAmountChange(long j);
 
@@ -81,7 +82,7 @@ public class DataChannel {
         void onStateChange();
     }
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     public enum State {
         CONNECTING,
         OPEN,
@@ -144,11 +145,11 @@ public class DataChannel {
     }
 
     public long bufferedAmount() {
-        return ((Long) this.lifecycleLock.call(new v83(this, (byte) 5))).longValue();
+        return ((Long) this.lifecycleLock.call(new j93(this, (byte) 5))).longValue();
     }
 
     public void close() {
-        this.lifecycleLock.runIfAlive(new v83(this, (byte) 0));
+        this.lifecycleLock.runIfAlive(new j93(this, (byte) 0));
     }
 
     public void dispose() {
@@ -158,7 +159,7 @@ public class DataChannel {
         if (this.nativeObserver != 0) {
             unregisterObserver();
         }
-        this.lifecycleLock.dispose(new lw2((byte) 15));
+        this.lifecycleLock.dispose(new yw2((byte) 15));
     }
 
     public long getNativeDataChannel() {
@@ -166,11 +167,11 @@ public class DataChannel {
     }
 
     public int id() {
-        return ((Integer) this.lifecycleLock.call(new v83(this, (byte) 4))).intValue();
+        return ((Integer) this.lifecycleLock.call(new j93(this, (byte) 4))).intValue();
     }
 
     public String label() {
-        return (String) this.lifecycleLock.call(new v83(this, (byte) 3));
+        return (String) this.lifecycleLock.call(new j93(this, (byte) 3));
     }
 
     public void registerObserver(Observer observer) {
@@ -182,10 +183,10 @@ public class DataChannel {
     }
 
     public State state() {
-        return (State) this.lifecycleLock.call(new v83(this, (byte) 1));
+        return (State) this.lifecycleLock.call(new j93(this, (byte) 1));
     }
 
     public void unregisterObserver() {
-        this.lifecycleLock.runIfAlive(new v83(this, (byte) 2));
+        this.lifecycleLock.runIfAlive(new j93(this, (byte) 2));
     }
 }

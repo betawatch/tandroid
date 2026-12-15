@@ -1,67 +1,95 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class htc extends FrameLayout {
-    public String a;
-    public final ImageView b;
-    public final TextView c;
-    public boolean d;
-    public final rrc e;
-    public final RectF f;
+public class htc {
+    public static long g;
+    public final yfb a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final koc f = new koc(this, (byte) 9);
 
-    public htc(Context context, rrc rrcVar, int i) {
-        super(context);
-        this.f = new RectF();
-        setFocusable(true);
-        setFocusableInTouchMode(true);
-        this.e = rrcVar;
-        rrcVar.a(this);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        addView(imageView, b1f.d(24, 24.0f, 16, 8.0f, 2.0f, 8.0f, 2.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 14.0f);
-        addView(textView, b1f.d(-2, -2.0f, 16, i != 0 ? 36.0f : 14.0f, 2.0f, 14.0f, 2.0f));
+    public htc(int i, long j, yfb yfbVar) {
+        this.b = i;
+        this.a = yfbVar;
+        this.c = j;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.f;
-        rectF.set(0.0f, 0.0f, width, height);
-        float x = ((View) getParent()).getX() + getX();
-        float y = ((View) getParent()).getY() + getY();
-        rrc rrcVar = this.e;
-        rrcVar.d(x, y);
-        Paint paint = rrcVar.l;
-        int alpha = (this.d ? paint : rrcVar.b()).getAlpha();
-        canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), alpha, 31);
-        (this.d ? paint : rrcVar.b()).setAlpha(ru7.d4);
-        canvas.drawRoundRect(rectF, am.M(16.0f), am.M(16.0f), this.d ? paint : rrcVar.b());
-        if (!this.d) {
-            paint = rrcVar.b();
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x == null || x.stories == null) {
+            return;
         }
-        paint.setAlpha(alpha);
-        if (rrcVar.e) {
-            int alpha2 = ((Paint) rrcVar.d.a).getAlpha();
-            ((Paint) rrcVar.d.a).setAlpha(ru7.d4);
-            canvas.drawRoundRect(rectF, am.M(16.0f), am.M(16.0f), (Paint) rrcVar.d.a);
-            ((Paint) rrcVar.d.a).setAlpha(alpha2);
+        int i = 0;
+        while (i < x.stories.size()) {
+            i = go4.g(x.stories.get(i).id, i, 1, arrayList);
         }
-        canvas.restore();
-        super.dispatchDraw(canvas);
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+        } else {
+            this.e = false;
+            bm.r(this.f);
+            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+            this.d = 0;
+        }
+    }
+
+    public final void c() {
+        if (this.e) {
+            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+            if (currentTimeMillis > 0) {
+                koc kocVar = this.f;
+                bm.r(kocVar);
+                bm.g3(kocVar, currentTimeMillis);
+                return;
+            }
+            if (this.d == 0) {
+                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+                a(tL_stories_getStoriesViews.id);
+                if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                    int i = this.b;
+                    tL_stories_getStoriesViews.peer = ij7.s1(i).j1(this.c);
+                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new q2b(this, tL_stories_getStoriesViews, (byte) 21));
+                    return;
+                }
+            }
+            this.d = 0;
+            this.e = false;
+        }
+    }
+
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        byte b = 0;
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            yfb yfbVar = this.a;
+            TL_stories.PeerStories x = yfbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
+                }
+                jgb jgbVar = yfbVar.k;
+                jgbVar.b.a.b(new igb(jgbVar, x, b));
+                return true;
+            }
+        }
+        return false;
     }
 }

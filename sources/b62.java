@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b62 implements ak {
+public final /* synthetic */ class b62 implements bk {
     public final /* synthetic */ byte a;
     public final /* synthetic */ i62 b;
     public final /* synthetic */ TLRPC.TL_messageMediaVenue c;
@@ -15,8 +15,8 @@ public final /* synthetic */ class b62 implements ak {
         this.c = tL_messageMediaVenue;
     }
 
-    @Override // ak
-    public final void s(int i, int i2, boolean z) {
+    @Override // bk
+    public final void H(int i, int i2, boolean z) {
         byte b = this.a;
         i62 i62Var = this.b;
         switch (b) {

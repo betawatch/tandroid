@@ -1,21 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class e7a {
-    public final la9 a;
-    public final long b;
-    public final long c;
+public interface e7a {
+    void b(p68 p68Var);
 
-    public e7a(la9 la9Var, long j, long j2) {
-        this.a = la9Var;
-        this.b = j;
-        this.c = j2;
-    }
-
-    public abstract e7a a();
-
-    public la9 b(rj9 rj9Var) {
-        return this.a;
-    }
+    void c(u2c u2cVar, bb4 bb4Var, mgc mgcVar);
 }

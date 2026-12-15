@@ -30,7 +30,7 @@ import java.util.Iterator;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class pz0 extends View {
     public float E;
@@ -62,14 +62,14 @@ public final class pz0 extends View {
     public final RectF d0;
     public float e;
     public final RectF e0;
-    public final fn f;
+    public final gn f;
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public ysb h0;
+    public mub h0;
     public boolean i0;
-    public pg0 j0;
-    public wo3 k0;
+    public tv9 j0;
+    public jp3 k0;
     public final int n;
     public final int r;
     public int s;
@@ -79,7 +79,7 @@ public final class pz0 extends View {
 
     public pz0(LaunchActivity launchActivity) {
         super(launchActivity);
-        this.f = new fn(this, 0L, 350L, r63.h);
+        this.f = new gn(this, 0L, 350L, f73.h);
         this.R = new RectF();
         this.S = new ArrayList();
         this.b0 = new int[2];
@@ -95,9 +95,9 @@ public final class pz0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         lz0 lz0Var = new lz0(this, this);
         this.w = lz0Var;
-        qpc.l(this, lz0Var);
+        jrc.l(this, lz0Var);
         setImportantForAccessibility(2);
-        ipc.i(this, new mh0(this, (byte) 16));
+        brc.i(this, new mh0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
@@ -105,7 +105,7 @@ public final class pz0 extends View {
             y0Var.a(null);
             return;
         }
-        final SurfaceTexture d = zk.d();
+        final SurfaceTexture d = al.d();
         d.setDefaultBufferSize(viewGroup.getWidth(), viewGroup.getHeight());
         final Surface surface = new Surface(d);
         final Bitmap createBitmap = Bitmap.createBitmap(viewGroup.getWidth(), viewGroup.getHeight(), Bitmap.Config.ARGB_8888);
@@ -133,7 +133,7 @@ public final class pz0 extends View {
     }
 
     private float getScrollStep() {
-        return am.M(200.0f);
+        return bm.M(200.0f);
     }
 
     private void setModalAccessibility(boolean z) {
@@ -177,7 +177,7 @@ public final class pz0 extends View {
         this.a0 = ofFloat;
         ofFloat.addUpdateListener(new iz0(this, (byte) 0));
         this.a0.addListener(new h0(this, (byte) 29));
-        this.a0.setInterpolator(r63.h);
+        this.a0.setInterpolator(f73.h);
         this.a0.setDuration(320L);
         this.a0.start();
     }
@@ -229,7 +229,7 @@ public final class pz0 extends View {
         this.d = ofFloat;
         ofFloat.addUpdateListener(new iz0(this, (byte) 2));
         this.d.addListener(new k8(this, c, mz0Var, (byte) 2));
-        am.n(this.d, 220.0d, 30.0d);
+        bm.n(this.d, 220.0d, 30.0d);
         this.d.setDuration((long) (r11.getDuration() * 1.1f));
         this.d.start();
     }
@@ -256,7 +256,7 @@ public final class pz0 extends View {
         RectF rectF;
         ArrayList arrayList;
         float f;
-        pg0 i0;
+        tv9 g0;
         int i;
         float f2;
         int i2;
@@ -291,8 +291,8 @@ public final class pz0 extends View {
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float B = xz6.B(1.0f, this.e, am.M(50.0f), rectF3.top);
-                rectF2.set(rectF3.left, B, rectF3.right, am.M(50.0f) + B);
+                float z = a37.z(1.0f, this.e, bm.M(50.0f), rectF3.top);
+                rectF2.set(rectF3.left, z, rectF3.right, bm.M(50.0f) + z);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
                 canvas2 = canvas;
@@ -335,11 +335,11 @@ public final class pz0 extends View {
             canvas2.drawRect(0.0f, 0.0f, width, height, this.P);
         }
         Canvas canvas3 = canvas;
-        canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, ru7.d4, 31);
-        float M = am.M(55.0f) + am.M(40.0f) + am.m;
-        float M2 = am.M(68.0f);
-        int min = (int) Math.min(am.M(340.0f), 0.95f * width);
-        int height2 = (int) (am.R1() ? rectF4.height() * 0.5f : 0.75f * height);
+        canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, ov7.d4, 31);
+        float M = bm.M(55.0f) + bm.M(40.0f) + bm.m;
+        float M2 = bm.M(68.0f);
+        int min = (int) Math.min(bm.M(340.0f), 0.95f * width);
+        int height2 = (int) (bm.R1() ? rectF4.height() * 0.5f : 0.75f * height);
         float f10 = width / 2.0f;
         float f11 = 0.0f;
         int i6 = 0;
@@ -354,7 +354,7 @@ public final class pz0 extends View {
             f9 = f;
         }
         float e = this.f.e(false, f11);
-        float U1 = am.U1(0.0f, 1.0f - Utilities.i(getScrollWindow() <= 0.0f ? 0.0f : ((getScrollMin() - getScrollOffset()) / (getScrollWindow() * 0.15f)) * 0.2f, 1.0f, 0.0f), this.W);
+        float U1 = bm.U1(0.0f, 1.0f - Utilities.i(getScrollWindow() <= 0.0f ? 0.0f : ((getScrollMin() - getScrollOffset()) / (getScrollWindow() * 0.15f)) * 0.2f, 1.0f, 0.0f), this.W);
         int i7 = 0;
         while (true) {
             int i8 = i5;
@@ -387,7 +387,7 @@ public final class pz0 extends View {
                 f2 = M2;
                 i2 = i7;
                 float max = (c - Math.max(getScrollMin(), getScrollOffset())) / getScrollWindow();
-                float min2 = (Math.min(5.0f, c) * am.M(6.0f)) + f14;
+                float min2 = (Math.min(5.0f, c) * bm.M(6.0f)) + f14;
                 float f15 = height2;
                 float f16 = ((((height - f2) - (0.26f * f15)) - min2) * max) + min2;
                 float f17 = min / 2.0f;
@@ -395,10 +395,10 @@ public final class pz0 extends View {
                 arrayList2 = arrayList;
                 RectF rectF5 = this.e0;
                 rectF5.set(f10 - f17, f16, f10 + f17, f16 + f15);
-                boolean z = ((rectF5.top > height || rectF5.bottom < f13 || U1 < 0.1f) && c < e - 3.0f) ? i : i8;
+                boolean z2 = ((rectF5.top > height || rectF5.bottom < f13 || U1 < 0.1f) && c < e - 3.0f) ? i : i8;
                 this.a.d(rectF, Utilities.i(ez0Var2.c(), f12, f13));
                 rectF.offset(this.a.getX(), this.a.getY());
-                am.d2(U1, rectF, rectF5, rectF5);
+                bm.d2(U1, rectF, rectF5, rectF5);
                 hz0 hz0Var = this.a;
                 if (hz0Var != null) {
                     hz0Var.setupTab(ez0Var2);
@@ -422,23 +422,23 @@ public final class pz0 extends View {
                     fArr2[6] = rectF5.left;
                     fArr2[7] = (rectF5.height() * 1.0f) + rectF5.top;
                     fArr[i8] = rectF5.left;
-                    fArr[i] = rectF5.top - am.M(0.0f);
+                    fArr[i] = rectF5.top - bm.M(0.0f);
                     fArr[2] = rectF5.right;
-                    fArr[3] = rectF5.top - am.M(0.0f);
+                    fArr[3] = rectF5.top - bm.M(0.0f);
                     float f20 = U1 * 1.0f;
-                    fArr[4] = (am.U1(1.0f, 0.83f, f20) * (rectF5.width() / 2.0f)) + rectF5.centerX();
-                    fArr[5] = (am.U1(1.0f, 0.6f, f20) * ((rectF5.height() * 1.0f) + am.M(0.0f))) + (rectF5.top - am.M(0.0f));
-                    fArr[6] = rectF5.centerX() - (am.U1(1.0f, 0.83f, f20) * (rectF5.width() / 2.0f));
-                    fArr[7] = (am.U1(1.0f, 0.6f, f20) * ((rectF5.height() * 1.0f) + am.M(0.0f))) + (rectF5.top - am.M(0.0f));
+                    fArr[4] = (bm.U1(1.0f, 0.83f, f20) * (rectF5.width() / 2.0f)) + rectF5.centerX();
+                    fArr[5] = (bm.U1(1.0f, 0.6f, f20) * ((rectF5.height() * 1.0f) + bm.M(0.0f))) + (rectF5.top - bm.M(0.0f));
+                    fArr[6] = rectF5.centerX() - (bm.U1(1.0f, 0.83f, f20) * (rectF5.width() / 2.0f));
+                    fArr[7] = (bm.U1(1.0f, 0.6f, f20) * ((rectF5.height() * 1.0f) + bm.M(0.0f))) + (rectF5.top - bm.M(0.0f));
                     matrix.setPolyToPoly(fArr2, 0, fArr, 0, 4);
                     canvas3.concat(matrix);
-                    float U12 = am.U1(ez0Var2.b(), 1.0f, this.W);
-                    float U13 = am.U1(Utilities.l((c - e) + 2.0f), 1.0f, Utilities.l((U1 - 0.1f) / 0.8f));
+                    float U12 = bm.U1(ez0Var2.b(), 1.0f, this.W);
+                    float U13 = bm.U1(Utilities.l((c - e) + 2.0f), 1.0f, Utilities.l((U1 - 0.1f) / 0.8f));
                     f5 = 1.0f;
                     f3 = U1;
                     f4 = f14;
                     Canvas canvas4 = canvas3;
-                    oz0Var.b(canvas4, rectF5, z, U12, f20, U13);
+                    oz0Var.b(canvas4, rectF5, z2, U12, f20, U13);
                     canvas3 = canvas4;
                     canvas3.restore();
                 }
@@ -458,34 +458,34 @@ public final class pz0 extends View {
         int i9 = i4;
         canvas3.save();
         if (this.k0 == null) {
-            this.k0 = new wo3((byte) 8);
+            this.k0 = new jp3((byte) 8);
         }
-        RectF rectF6 = am.P;
+        RectF rectF6 = bm.P;
         rectF6.set(0.0f, 0.0f, width, f21);
-        this.k0.r(canvas3, rectF6, i9, this.W);
+        this.k0.q(canvas3, rectF6, i9, this.W);
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new ysb(jh6.M0(2131753086, null), 14.0f, am.o());
+            this.h0 = new mub(fi6.M0(2131753086, null), 14.0f, bm.o());
         }
-        if (this.j0 == null || this.i0 != jwb.I.o()) {
-            boolean o = jwb.I.o();
+        if (this.j0 == null || this.i0 != vxb.I.o()) {
+            boolean o = vxb.I.o();
             this.i0 = o;
             if (o) {
-                i0 = jwb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
-                this.j0 = i0;
+                g0 = vxb.g0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                this.j0 = g0;
             } else {
-                i0 = jwb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
-                this.j0 = i0;
+                g0 = vxb.g0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                this.j0 = g0;
             }
-            i0.setCallback(this);
+            g0.setCallback(this);
         }
-        float M3 = this.h0.c + am.M(24.0f);
+        float M3 = this.h0.c + bm.M(24.0f);
         float f22 = (width - M3) / 2.0f;
-        this.j0.setBounds((int) f22, (int) ((f21 - (am.M(95.0f) / 2.0f)) - am.M(14.0f)), (int) ((M3 + width) / 2.0f), (int) ((f21 - (am.M(95.0f) / 2.0f)) + am.M(14.0f)));
+        this.j0.setBounds((int) f22, (int) ((f21 - (bm.M(95.0f) / 2.0f)) - bm.M(14.0f)), (int) ((M3 + width) / 2.0f), (int) ((f21 - (bm.M(95.0f) / 2.0f)) + bm.M(14.0f)));
         this.j0.setAlpha((int) (this.W * f));
         this.j0.draw(canvas3);
-        this.h0.c(f22 + am.M(12.0f), f21 - (am.M(95.0f) / 2.0f), this.W, -1, canvas3);
+        this.h0.c(f22 + bm.M(12.0f), f21 - (bm.M(95.0f) / 2.0f), this.W, -1, canvas3);
         canvas.restore();
     }
 
@@ -520,7 +520,7 @@ public final class pz0 extends View {
         boolean z2;
         oz0 oz0Var;
         final byte b = 0;
-        if ((am.R1() && motionEvent.getAction() == 0 && !this.R.contains(motionEvent.getX(), motionEvent.getY())) || this.W <= 0.0f) {
+        if ((bm.R1() && motionEvent.getAction() == 0 && !this.R.contains(motionEvent.getX(), motionEvent.getY())) || this.W <= 0.0f) {
             return false;
         }
         VelocityTracker velocityTracker3 = this.J;
@@ -548,15 +548,15 @@ public final class pz0 extends View {
             }
             oz0Var = null;
             this.x = oz0Var;
-            pg0 pg0Var = this.j0;
-            boolean z3 = pg0Var != null && pg0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+            tv9 tv9Var = this.j0;
+            boolean z3 = tv9Var != null && tv9Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
             this.L = z3;
             if (z3) {
                 this.x = null;
             }
-            pg0 pg0Var2 = this.j0;
-            if (pg0Var2 != null) {
-                pg0Var2.setHotspot(motionEvent.getX(), motionEvent.getY());
+            tv9 tv9Var2 = this.j0;
+            if (tv9Var2 != null) {
+                tv9Var2.setHotspot(motionEvent.getX(), motionEvent.getY());
                 this.j0.setState(this.L ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
             }
             this.H = false;
@@ -568,13 +568,13 @@ public final class pz0 extends View {
                 if (valueAnimator != null) {
                     valueAnimator.cancel();
                 }
-                boolean contains = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - am.M(24.0f)));
+                boolean contains = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - bm.M(24.0f)));
                 this.y = contains;
                 if (contains) {
-                    pg0 pg0Var3 = this.x.d.l;
+                    tv9 tv9Var3 = this.x.d.l;
                     float x2 = motionEvent.getX();
                     RectF rectF = this.d0;
-                    pg0Var3.setHotspot((int) (x2 - rectF.left), (int) (motionEvent.getY() - rectF.centerY()));
+                    tv9Var3.setHotspot((int) (x2 - rectF.left), (int) (motionEvent.getY() - rectF.centerY()));
                 }
                 this.x.k.c(!this.y);
                 this.x.d.l.setState(this.y ? new int[]{R.attr.state_pressed, R.attr.state_enabled} : new int[0]);
@@ -595,10 +595,10 @@ public final class pz0 extends View {
             oz0 oz0Var3 = this.x;
             if (oz0Var3 != null) {
                 if (oz0Var3.k.i) {
-                    if (!this.I && !this.H && e2f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > am.e) {
+                    if (!this.I && !this.H && b4f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         this.I = true;
                     }
-                    if (!this.H && !this.I && e2f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > am.e) {
+                    if (!this.H && !this.I && b4f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -617,10 +617,10 @@ public final class pz0 extends View {
                         }
                     }
                 } else {
-                    if (!this.y && !this.I && !this.H && e2f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > am.e) {
+                    if (!this.y && !this.I && !this.H && b4f.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         this.I = true;
                     }
-                    if (!this.y && !this.H && !this.I && e2f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > am.e) {
+                    if (!this.y && !this.H && !this.I && b4f.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > bm.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -632,7 +632,7 @@ public final class pz0 extends View {
                         this.H = true;
                     }
                     if (this.y) {
-                        boolean contains2 = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - am.M(24.0f)));
+                        boolean contains2 = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - bm.M(24.0f)));
                         this.y = contains2;
                         if (!contains2) {
                             this.x.d.l.setState(new int[0]);
@@ -642,7 +642,7 @@ public final class pz0 extends View {
                 oz0 oz0Var4 = this.x;
                 if (!oz0Var4.k.i) {
                     if (this.I) {
-                        oz0Var4.i = (motionEvent.getX() - this.F) / am.M(300.0f);
+                        oz0Var4.i = (motionEvent.getX() - this.F) / bm.M(300.0f);
                     } else if (this.H) {
                         float y2 = motionEvent.getY() - this.K;
                         if (this.M < getScrollMin()) {
@@ -654,9 +654,9 @@ public final class pz0 extends View {
                 }
                 invalidate();
             }
-            pg0 pg0Var4 = this.j0;
-            if (pg0Var4 != null && this.L) {
-                boolean z4 = this.x == null && pg0Var4.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
+            tv9 tv9Var4 = this.j0;
+            if (tv9Var4 != null && this.L) {
+                boolean z4 = this.x == null && tv9Var4.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
                 this.L = z4;
                 if (!z4) {
                     this.j0.setState(new int[0]);
@@ -683,11 +683,11 @@ public final class pz0 extends View {
                 this.J = null;
             }
             this.L = false;
-            pg0 pg0Var5 = this.j0;
-            if (pg0Var5 == null) {
+            tv9 tv9Var5 = this.j0;
+            if (tv9Var5 == null) {
                 return true;
             }
-            pg0Var5.setState(new int[0]);
+            tv9Var5.setState(new int[0]);
             return true;
         }
         oz0 oz0Var6 = this.x;
@@ -723,7 +723,7 @@ public final class pz0 extends View {
                         this.x.k.c(false);
                         z2 = this.y;
                         if (z2) {
-                            z2 = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - am.M(24.0f)));
+                            z2 = this.x.d.l.getBounds().contains((int) (motionEvent.getX() - this.x.a.left), (int) ((motionEvent.getY() - this.x.a.top) - bm.M(24.0f)));
                             this.y = z2;
                         }
                         if (z2) {
@@ -731,14 +731,14 @@ public final class pz0 extends View {
                             hz0 hz0Var = this.a;
                             gz0 gz0Var = oz0Var8.c;
                             final byte b2 = z ? (byte) 1 : (byte) 0;
-                            hz0Var.g(gz0Var, new xkc(this) { // from class: jz0
+                            hz0Var.g(gz0Var, new qmc(this) { // from class: jz0
                                 public final /* synthetic */ pz0 b;
 
                                 {
                                     this.b = this;
                                 }
 
-                                @Override // xkc
+                                @Override // qmc
                                 public final void a(Object obj) {
                                     byte b3 = b2;
                                     oz0 oz0Var9 = oz0Var8;
@@ -795,14 +795,14 @@ public final class pz0 extends View {
                 }
             } else {
                 final oz0 oz0Var9 = this.x;
-                this.a.g(oz0Var9.c, new xkc(this) { // from class: jz0
+                this.a.g(oz0Var9.c, new qmc(this) { // from class: jz0
                     public final /* synthetic */ pz0 b;
 
                     {
                         this.b = this;
                     }
 
-                    @Override // xkc
+                    @Override // qmc
                     public final void a(Object obj) {
                         byte b3 = b;
                         oz0 oz0Var92 = oz0Var9;
@@ -858,7 +858,7 @@ public final class pz0 extends View {
                 r8 = obj;
             } else {
                 r8 = obj;
-                if (e2f.a(this.F, this.E, motionEvent.getX(), motionEvent.getY()) <= am.e) {
+                if (b4f.a(this.F, this.E, motionEvent.getX(), motionEvent.getY()) <= bm.e) {
                     r8 = obj;
                     if (!this.H) {
                         r8 = obj;
@@ -881,11 +881,11 @@ public final class pz0 extends View {
             this.J = r8;
         }
         this.L = false;
-        pg0 pg0Var6 = this.j0;
-        if (pg0Var6 == null) {
+        tv9 tv9Var6 = this.j0;
+        if (tv9Var6 == null) {
             return z;
         }
-        pg0Var6.setState(new int[0]);
+        tv9Var6.setState(new int[0]);
         return z;
     }
 
@@ -915,7 +915,7 @@ public final class pz0 extends View {
             while (it.hasNext()) {
                 ((fy0) it.next()).m(true);
             }
-            am.g3(new ct0(this, (byte) 10), 100L);
+            bm.g3(new ct0(this, (byte) 10), 100L);
             return;
         }
         ValueAnimator valueAnimator = this.d;
@@ -936,9 +936,9 @@ public final class pz0 extends View {
         getLocationOnScreen(iArr2);
         this.R.set(iArr[0] - iArr2[0], iArr[1] - iArr2[1], this.T.getWidth() + r5, this.T.getHeight() + (iArr[1] - iArr2[1]));
         View view2 = this.T;
-        am.n0 = true;
-        this.N = am.k2(14.0f, 14, view2);
-        am.n0 = false;
+        bm.n0 = true;
+        this.N = bm.k2(14.0f, 14, view2);
+        bm.n0 = false;
         Paint paint = new Paint(1);
         this.P = paint;
         Bitmap bitmap = this.N;
@@ -947,7 +947,7 @@ public final class pz0 extends View {
         this.O = bitmapShader;
         paint.setShader(bitmapShader);
         ColorMatrix colorMatrix = new ColorMatrix();
-        am.i(colorMatrix, jwb.I.o() ? 0.08f : 0.25f);
+        bm.i(colorMatrix, vxb.I.o() ? 0.08f : 0.25f);
         this.P.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
         this.Q = new Matrix();
         ArrayList arrayList = this.S;
@@ -1008,7 +1008,7 @@ public final class pz0 extends View {
         this.U = ofFloat;
         ofFloat.addUpdateListener(new iz0(this, (byte) 1));
         this.U.setDuration(250L);
-        this.U.setInterpolator(r63.h);
+        this.U.setInterpolator(f73.h);
         this.U.start();
     }
 

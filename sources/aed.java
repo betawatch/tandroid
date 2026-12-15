@@ -1,7 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class aed extends idd implements bed {
-    public static final /* synthetic */ int i = 0;
+public final class aed {
+    public final int a;
+    public final byte[] b;
+    public final boolean c;
+
+    public aed(int i, boolean z, byte[] bArr) {
+        this.a = i;
+        this.b = bArr;
+        this.c = z;
+    }
 }

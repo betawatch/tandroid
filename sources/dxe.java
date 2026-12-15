@@ -1,42 +1,8 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Looper;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class dxe {
-    public static zd4 a(Context context, GoogleSignInOptions googleSignInOptions) {
-        f5f.h(googleSignInOptions);
-        return new zd4(context, x50.a, googleSignInOptions, new j55(new rrf((byte) 13), Looper.getMainLooper()));
-    }
-
-    public static Task b(Intent intent) {
-        i65 i65Var;
-        GoogleSignInAccount googleSignInAccount;
-        vi0 vi0Var = whd.a;
-        Status status = Status.h;
-        if (intent == null) {
-            i65Var = new i65(null, status);
-        } else {
-            Status status2 = (Status) intent.getParcelableExtra("googleSignInStatus");
-            GoogleSignInAccount googleSignInAccount2 = (GoogleSignInAccount) intent.getParcelableExtra("googleSignInAccount");
-            if (googleSignInAccount2 == null) {
-                if (status2 != null) {
-                    status = status2;
-                }
-                i65Var = new i65(null, status);
-            } else {
-                i65Var = new i65(googleSignInAccount2, Status.e);
-            }
-        }
-        Status status3 = i65Var.a;
-        return (!status3.b() || (googleSignInAccount = i65Var.b) == null) ? Tasks.forException(wzd.a(status3)) : Tasks.forResult(googleSignInAccount);
-    }
+public interface dxe extends IInterface {
 }

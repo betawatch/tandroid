@@ -1,37 +1,32 @@
 // default package
 
-import java.lang.reflect.Method;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class wm8 {
-    public static final Method a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class wm8 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ym8 b;
 
-    static {
-        Method method;
-        Method[] methods = Throwable.class.getMethods();
-        methods.getClass();
-        int length = methods.length;
-        int i = 0;
-        while (true) {
-            method = null;
-            if (i >= length) {
+    public /* synthetic */ wm8(ym8 ym8Var, byte b) {
+        this.a = b;
+        this.b = ym8Var;
+    }
+
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        ym8 ym8Var = this.b;
+        switch (b) {
+            case 0:
+                ym8Var.getClass();
+                ym8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ym8Var.invalidate();
                 break;
-            }
-            Method method2 = methods[i];
-            if (fx5.a(method2.getName(), "addSuppressed")) {
-                Class<?>[] parameterTypes = method2.getParameterTypes();
-                parameterTypes.getClass();
-                if (fx5.a(parameterTypes.length == 1 ? parameterTypes[0] : null, Throwable.class)) {
-                    method = method2;
-                    break;
-                }
-            }
-            i++;
-        }
-        a = method;
-        int length2 = methods.length;
-        for (int i2 = 0; i2 < length2 && !fx5.a(methods[i2].getName(), "getSuppressed"); i2++) {
+            default:
+                ym8Var.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ym8Var.invalidate();
+                break;
         }
     }
 }

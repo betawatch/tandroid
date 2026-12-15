@@ -1,29 +1,40 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class xj4 extends ao4 {
-    public final /* synthetic */ byte V;
-    public final /* synthetic */ Object W;
+public final class xj4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dk4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ xj4(byte b, Context context, Object obj) {
-        super(context, null);
-        this.V = b;
-        this.W = obj;
+    public /* synthetic */ xj4(dk4 dk4Var, byte b) {
+        this.a = b;
+        this.b = dk4Var;
     }
 
-    @Override // ao4
-    public final int getColumnsCount() {
-        byte b = this.V;
-        Object obj = this.W;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        dk4 dk4Var = this.b;
         switch (b) {
             case 0:
-                return ((kk4) obj).s;
+                if (dk4Var.D0 == animator) {
+                    dk4Var.D0 = null;
+                    break;
+                }
+                break;
             default:
-                return ((ik4) obj).d.s;
+                dk4Var.W = dk4Var.e0;
+                dk4Var.d0 = dk4Var.h0;
+                dk4Var.a0 = dk4Var.f0;
+                dk4Var.b0 = dk4Var.g0;
+                dk4Var.e0 = -1;
+                dk4Var.f0 = -1;
+                dk4Var.g0 = -1;
+                dk4Var.h0 = -1;
+                break;
         }
     }
 }

@@ -1,89 +1,76 @@
 // default package
 
-import java.io.IOException;
+import android.hardware.fingerprint.FingerprintManager;
+import java.lang.ref.WeakReference;
+import java.security.Signature;
+import javax.crypto.Cipher;
+import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class zl4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ am4 b;
+public final class zl4 extends FingerprintManager.AuthenticationCallback {
+    public final /* synthetic */ rjd a;
 
-    public /* synthetic */ zl4(am4 am4Var, byte b) {
-        this.a = b;
-        this.b = am4Var;
+    public zl4(rjd rjdVar) {
+        this.a = rjdVar;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:26:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0058  */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x0061  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        qb0 D;
-        qb0 j;
-        int i;
-        byte b = this.a;
-        am4 am4Var = this.b;
-        switch (b) {
-            case 0:
-                am4Var.c();
-                return;
-            case 1:
-                am4Var.c();
-                return;
-            default:
-                synchronized (am4.l) {
-                    sl4 sl4Var = am4Var.a;
-                    sl4Var.a();
-                    w27 d = w27.d(sl4Var.a);
-                    try {
-                        D = am4Var.c.D();
-                    } finally {
-                        if (d != null) {
-                            d.N();
-                        }
-                    }
-                }
-                try {
-                    int i2 = D.b;
-                    if (!(i2 == 5)) {
-                        if (!(i2 == 3)) {
-                            if (am4Var.d.a(D)) {
-                                j = am4Var.d(D);
-                                am4Var.g(j);
-                                am4Var.b(D, j);
-                                if (j.b == 4) {
-                                    am4Var.m(j.a);
-                                }
-                                i = j.b;
-                                if (i != 5) {
-                                    am4Var.k(new cm4());
-                                    return;
-                                } else if (i == 2 || i == 1) {
-                                    am4Var.k(new IOException("Installation ID could not be validated with the Firebase servers (maybe it was deleted). Firebase Installations will need to create a new Installation ID and auth token. Please retry your last request."));
-                                    return;
-                                } else {
-                                    am4Var.l(j);
-                                    return;
-                                }
-                            }
-                            return;
-                        }
-                    }
-                    j = am4Var.j(D);
-                    am4Var.g(j);
-                    am4Var.b(D, j);
-                    if (j.b == 4) {
-                    }
-                    i = j.b;
-                    if (i != 5) {
-                    }
-                } catch (cm4 e) {
-                    am4Var.k(e);
-                    return;
-                }
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationError(int i, CharSequence charSequence) {
+        ((e60) this.a.a).c.a(i, charSequence);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationFailed() {
+        WeakReference weakReference = ((e60) this.a.a).c.a;
+        if (weakReference.get() == null || !((wk0) weakReference.get()).l) {
+            return;
         }
+        wk0 wk0Var = (wk0) weakReference.get();
+        zp7 zp7Var = wk0Var.s;
+        if (zp7Var == null) {
+            zp7Var = new zp7();
+            wk0Var.s = zp7Var;
+        }
+        wk0.f(zp7Var, Boolean.TRUE);
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationHelp(int i, CharSequence charSequence) {
+        WeakReference weakReference = ((e60) this.a.a).c.a;
+        if (weakReference.get() != null) {
+            wk0 wk0Var = (wk0) weakReference.get();
+            zp7 zp7Var = wk0Var.r;
+            if (zp7Var == null) {
+                zp7Var = new zp7();
+                wk0Var.r = zp7Var;
+            }
+            wk0.f(zp7Var, charSequence);
+        }
+    }
+
+    @Override // android.hardware.fingerprint.FingerprintManager.AuthenticationCallback
+    public final void onAuthenticationSucceeded(FingerprintManager.AuthenticationResult authenticationResult) {
+        rjd rjdVar = this.a;
+        jp3 f = am4.f(am4.b(authenticationResult));
+        rjdVar.getClass();
+        rk0 rk0Var = null;
+        if (f != null) {
+            Cipher cipher = (Cipher) f.c;
+            if (cipher != null) {
+                rk0Var = new rk0(cipher);
+            } else {
+                Signature signature = (Signature) f.b;
+                if (signature != null) {
+                    rk0Var = new rk0(signature);
+                } else {
+                    Mac mac = (Mac) f.d;
+                    if (mac != null) {
+                        rk0Var = new rk0(mac);
+                    }
+                }
+            }
+        }
+        ((e60) rjdVar.a).c.b(new qk0(rk0Var, 2));
     }
 }

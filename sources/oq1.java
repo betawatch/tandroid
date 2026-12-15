@@ -1,97 +1,66 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.ui.Components.NumberTextView;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class oq1 extends AnimatorListenerAdapter {
-    public final /* synthetic */ gw1 a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ kua c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ vv1 e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ hw1 h;
+public final class oq1 implements ViewTreeObserver.OnPreDrawListener {
+    public final /* synthetic */ byte a = 0;
+    public boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public oq1(hw1 hw1Var, gw1 gw1Var, boolean z, kua kuaVar, boolean z2, vv1 vv1Var, boolean z3) {
-        this.h = hw1Var;
-        this.a = gw1Var;
+    public oq1(sf5 sf5Var, af2 af2Var, boolean z) {
+        this.d = sf5Var;
+        this.c = af2Var;
         this.b = z;
-        this.c = kuaVar;
-        this.d = z2;
-        this.e = vv1Var;
-        this.f = z3;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        hw1 hw1Var = this.h;
-        gw1[] gw1VarArr = hw1Var.R2;
-        kua[] kuaVarArr = hw1Var.S2;
-        lf0[] lf0VarArr = hw1Var.Q2;
-        Object tag = hw1Var.U2.getTag();
-        NumberTextView numberTextView = hw1Var.U2;
-        if (tag != null) {
-            numberTextView.setVisibility(4);
-            int c7 = hw1Var.c7();
-            hw1Var.U2.a(Math.min(c7 - 1, Math.max(1, c7 - hw1Var.a5[0])), false);
-        } else {
-            numberTextView.setAlpha(1.0f);
+    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+    public final boolean onPreDraw() {
+        byte b = this.a;
+        Object obj = this.c;
+        Object obj2 = this.d;
+        switch (b) {
+            case 0:
+                gw1 gw1Var = (gw1) obj2;
+                ViewTreeObserver viewTreeObserver = (ViewTreeObserver) obj;
+                if (viewTreeObserver.isAlive()) {
+                    viewTreeObserver.removeOnPreDrawListener(this);
+                }
+                yr1 yr1Var = gw1Var.p1;
+                if (yr1Var != null) {
+                    yr1Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                if (this.b) {
+                    return true;
+                }
+                this.b = true;
+                return gw1Var.N6();
+            default:
+                sf5 sf5Var = (sf5) obj2;
+                bf5 bf5Var = sf5Var.F1;
+                bf5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                sf5Var.e4 = null;
+                af2 af2Var = (af2) obj;
+                sf5Var.P3.h(af2Var);
+                if (sf5Var.h2) {
+                    sf5Var.h2 = false;
+                    sf5Var.y0(true);
+                    if (this.b && af2Var != null) {
+                        bf5Var.A0(0);
+                    }
+                    sf5Var.h2 = true;
+                } else {
+                    sf5Var.y0(true);
+                }
+                sf5Var.b.requestLayout();
+                return false;
         }
-        hw1Var.U2.setTranslationY(0.0f);
-        kuaVarArr[0].setTranslationX(0.0f);
-        kuaVarArr[1].setTranslationX(0.0f);
-        hw1Var.U2.setTranslationX(hw1Var.V2 + 0.0f);
-        gw1 gw1Var = this.a;
-        gw1Var.setTranslationY(0.0f);
-        kua kuaVar = this.c;
-        if (!this.b) {
-            gw1Var.setTranslationY(0.0f);
-            kuaVar.setTranslationY(0.0f);
-        }
-        boolean z = this.d;
-        vv1 vv1Var = this.e;
-        if (!z) {
-            vv1Var.setTranslationY(0.0f);
-        }
-        gw1VarArr[0].setTranslationX(0.0f);
-        gw1VarArr[1].setTranslationX(0.0f);
-        lf0VarArr[1].setAlpha(1.0f);
-        lf0VarArr[1].setScaleX(1.0f);
-        lf0VarArr[1].setScaleY(1.0f);
-        lf0VarArr[0].setAlpha(1.0f);
-        lf0VarArr[0].setScaleX(1.0f);
-        lf0VarArr[0].setScaleY(1.0f);
-        kua kuaVar2 = kuaVarArr[0];
-        kuaVarArr[1] = kuaVar2;
-        kuaVarArr[0] = kuaVar;
-        kuaVar2.setVisibility(4);
-        vv1[] vv1VarArr = hw1Var.T2;
-        vv1 vv1Var2 = vv1VarArr[0];
-        vv1VarArr[1] = vv1Var2;
-        vv1VarArr[0] = vv1Var;
-        vv1Var2.setVisibility(4);
-        gw1 gw1Var2 = gw1VarArr[0];
-        if (gw1Var != gw1Var2) {
-            gw1VarArr[1] = gw1Var2;
-            gw1VarArr[0] = gw1Var;
-            gw1Var2.setVisibility(4);
-        }
-        if (this.f) {
-            lf0VarArr[1].setImageBitmap(null);
-            lf0VarArr[1].setVisibility(4);
-        }
-        lf0 lf0Var = lf0VarArr[1];
-        lf0 lf0Var2 = lf0VarArr[0];
-        lf0VarArr[1] = lf0Var2;
-        lf0VarArr[0] = lf0Var;
-        lf0Var2.setAlpha(1.0f);
-        lf0VarArr[1].setScaleX(1.0f);
-        lf0VarArr[1].setScaleY(1.0f);
-        lf0VarArr[1].setVisibility(4);
-        hw1Var.W2[0] = null;
-        hw1Var.P2 = false;
+    }
+
+    public oq1(gw1 gw1Var, ViewTreeObserver viewTreeObserver) {
+        this.d = gw1Var;
+        this.c = viewTreeObserver;
     }
 }

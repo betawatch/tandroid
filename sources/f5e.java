@@ -1,21 +1,25 @@
 // default package
 
-import java.io.Closeable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public abstract class f5e {
-    public static final void a(Closeable closeable, Throwable th) {
-        if (closeable != null) {
-            if (th == null) {
-                closeable.close();
-                return;
+public final class f5e {
+    public static s4e a(Object obj, Object obj2) {
+        s4e s4eVar = (s4e) obj;
+        s4e s4eVar2 = (s4e) obj2;
+        if (!s4eVar2.isEmpty()) {
+            if (!s4eVar.a) {
+                if (s4eVar.isEmpty()) {
+                    s4eVar = new s4e();
+                } else {
+                    s4e s4eVar3 = new s4e(s4eVar);
+                    s4eVar3.a = true;
+                    s4eVar = s4eVar3;
+                }
             }
-            try {
-                closeable.close();
-            } catch (Throwable th2) {
-                mte.a(th, th2);
+            s4eVar.b();
+            if (!s4eVar2.isEmpty()) {
+                s4eVar.putAll(s4eVar2);
             }
         }
+        return s4eVar;
     }
 }

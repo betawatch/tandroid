@@ -1,34 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import org.telegram.tgnet.tl.TL_chatlists;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class li4 extends io {
-    public final Paint s;
-    public final /* synthetic */ mi4 w;
+public final /* synthetic */ class li4 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kj4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public li4(mi4 mi4Var, Context context) {
-        super(context, false, true, true);
-        this.w = mi4Var;
-        this.s = new Paint(1);
+    public /* synthetic */ li4(kj4 kj4Var, byte b) {
+        this.a = b;
+        this.b = kj4Var;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        mi4 mi4Var = this.w;
-        int a = mi4Var.x.a(mi4Var.w, false);
-        setTextColor(a);
-        int r1 = jwb.r1(jwb.I.o() ? 0.2f : 0.1f, a);
-        Paint paint = this.s;
-        paint.setColor(r1);
-        RectF rectF = am.P;
-        rectF.set((getWidth() - getDrawable().c()) - am.O(9.32f), (getHeight() - am.O(14.66f)) / 2.0f, getWidth(), (am.O(14.66f) + getHeight()) / 2.0f);
-        canvas.drawRoundRect(rectF, am.M(4.0f), am.M(4.0f), paint);
-        super.dispatchDraw(canvas);
+    @Override // qmc
+    public final void a(Object obj) {
+        byte b = this.a;
+        kj4 kj4Var = this.b;
+        switch (b) {
+            case 0:
+                kj4Var.finishFragment();
+                break;
+            case 1:
+            case 3:
+                kj4Var.t0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+            case 2:
+            default:
+                kj4Var.s0((TL_chatlists.TL_exportedChatlistInvite) obj);
+                break;
+        }
     }
 }

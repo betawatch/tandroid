@@ -1,112 +1,84 @@
 // default package
 
-import android.os.Environment;
-import android.provider.MediaStore;
-import java.util.ArrayList;
-import org.telegram.messenger.a;
+import java.util.AbstractList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class zx4 {
-    public static volatile zx4 n;
-    public static final xi2 o = new xi2((byte) 2);
-    public final ay4 b;
-    public vx4 d;
-    public boolean e;
-    public boolean f;
-    public boolean i;
-    public boolean j;
-    public final a01 l;
-    public volatile boolean m;
-    public final dr3 a = new dr3("galleryStore", 10);
-    public final ArrayList c = new ArrayList();
-    public int g = -1;
-    public final ArrayList h = new ArrayList();
-    public final wk4 k = new wk4(this, 13);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class zx4 extends AbstractList implements List, RandomAccess {
+    public final Object[] a;
+    public final ix4[] b;
+    public final pd3 c;
 
-    public zx4() {
-        String str;
-        a01 a01Var = new a01();
-        a01Var.a = -1L;
-        a01Var.b = -4611686018427387904L;
-        this.l = a01Var;
-        try {
-            str = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM).getAbsolutePath() + "/Camera/";
-        } catch (Exception e) {
-            lf4.g(e, true);
-            str = null;
-        }
-        this.b = new ay4(new q57(a.b), new ux4(jh6.M0(2131754284, null), jh6.M0(2131754277, null), jh6.M0(2131754272, null), jh6.M0(2131748918, null), o), str);
+    public zx4(List list, ix4[] ix4VarArr, pd3 pd3Var) {
+        this.a = list.toArray();
+        this.b = ix4VarArr;
+        this.c = pd3Var;
     }
 
-    public static zx4 a() {
-        zx4 zx4Var;
-        zx4 zx4Var2 = n;
-        if (zx4Var2 != null) {
-            return zx4Var2;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return indexOf(obj) >= 0;
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final Object get(int i) {
+        Object[] objArr = this.a;
+        if (i < objArr.length) {
+            return objArr[i];
         }
-        synchronized (zx4.class) {
-            zx4Var = n;
-            if (zx4Var == null) {
-                zx4Var = new zx4();
-                n = zx4Var;
+        return this.c.B(this.b[i - objArr.length]);
+    }
+
+    @Override // java.util.AbstractList, java.util.List
+    public final int indexOf(Object obj) {
+        int binarySearch;
+        int i = 0;
+        while (true) {
+            Object[] objArr = this.a;
+            if (i >= objArr.length) {
+                if (!(obj instanceof qu6)) {
+                    return -1;
+                }
+                ix4 G = this.c.G((qu6) obj);
+                ix4[] ix4VarArr = this.b;
+                if (G != null && (binarySearch = Arrays.binarySearch(ix4VarArr, G, ix4.k)) >= 0 && ix4VarArr[binarySearch] == G) {
+                    return objArr.length + binarySearch;
+                }
+                if (G == null) {
+                    return -1;
+                }
+                for (int i2 = 0; i2 < ix4VarArr.length; i2++) {
+                    if (ix4VarArr[i2].a == G.a) {
+                        return objArr.length + i2;
+                    }
+                }
+                return -1;
             }
-        }
-        return zx4Var;
-    }
-
-    public final void b(int i) {
-        int i2 = 1;
-        this.e = true;
-        if (!this.j) {
-            this.j = true;
-            a73 a73Var = new a73(this, (byte) 1);
-            try {
-                a.b.getContentResolver().registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, true, a73Var);
-                a.b.getContentResolver().registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, a73Var);
-            } catch (Exception e) {
-                lf4.g(e, true);
+            if (objArr[i] == obj) {
+                return i;
             }
+            i++;
         }
-        if (this.d == null && !this.f) {
-            i2 = 2;
-        }
-        d(i2, i);
     }
 
-    public final void c(yx4 yx4Var) {
-        this.c.remove(yx4Var);
+    @Override // java.util.AbstractList, java.util.List
+    public final int lastIndexOf(Object obj) {
+        return indexOf(obj);
     }
 
-    public final void d(int i, int i2) {
-        if (i2 != 0) {
-            Integer valueOf = Integer.valueOf(i2);
-            ArrayList arrayList = this.h;
-            if (!arrayList.contains(valueOf)) {
-                arrayList.add(Integer.valueOf(i2));
-            }
-        }
-        this.g = Math.max(this.g, i);
-        if (this.f) {
-            return;
-        }
-        e();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.a.length + this.b.length;
     }
 
-    public final void e() {
-        int i = this.g;
-        if (i < 0) {
-            return;
-        }
-        this.g = -1;
-        ArrayList arrayList = this.h;
-        int size = arrayList.size();
-        int[] iArr = new int[size];
-        for (int i2 = 0; i2 < size; i2++) {
-            iArr[i2] = ((Integer) arrayList.get(i2)).intValue();
-        }
-        arrayList.clear();
-        this.f = true;
-        this.a.postRunnable(new ad7((Object) this, i, (Object) this.d, this.c.toArray(new yx4[0]), (Object) iArr, (byte) 15));
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("GalleryPhotoList[");
+        sb.append(this.a.length);
+        sb.append(" + ");
+        return ms9.k(sb, this.b.length, "]");
     }
 }

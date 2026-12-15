@@ -1,93 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.AbstractMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_ephemeral;
+import org.telegram.tgnet.tl.TL_update;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class k74 implements Runnable, Comparable, nr3 {
-    private volatile Object _heap;
-    public long a;
-    public int b = -1;
+public final class k74 {
+    public final i74 a = new i74();
+    public final i74 b = new i74();
+    public final j74 c = new j74();
+    public final j74 d = new j74();
+    public final j74 e = new j74();
 
-    public k74(long j) {
-        this.a = j;
-    }
-
-    public final nzb b() {
-        Object obj = this._heap;
-        if (obj instanceof nzb) {
-            return (nzb) obj;
+    public final void a(TL_update.TL_updateEditEphemeralMessage tL_updateEditEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateEditEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
+            return;
         }
-        return null;
-    }
-
-    public final int c(long j, l74 l74Var, m74 m74Var) {
-        synchronized (this) {
-            if (this._heap == rmd.a) {
-                return 2;
-            }
-            synchronized (l74Var) {
-                k74[] k74VarArr = l74Var.a;
-                k74 k74Var = k74VarArr != null ? k74VarArr[0] : null;
-                int i = m74.s;
-                if (ay.a.getIntVolatile(m74Var, m74.n) != 0) {
-                    return 1;
-                }
-                if (k74Var == null) {
-                    l74Var.c = j;
-                } else {
-                    long j2 = k74Var.a;
-                    if (j2 - j < 0) {
-                        j = j2;
-                    }
-                    long j3 = l74Var.c;
-                    if (j - j3 > 0) {
-                        l74Var.c = j;
-                    } else {
-                        j = j3;
-                    }
-                }
-                if (this.a - j < 0) {
-                    this.a = j;
-                }
-                l74Var.a(this);
-                return 0;
-            }
+        if (!ephemeralMessage.welcome) {
+            this.d.a.add(ephemeralMessage);
+            return;
         }
+        TLRPC.TL_message b = l74.b(ephemeralMessage);
+        xa7 xa7Var = new xa7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true);
+        b.edit_date = ConnectionsManager.getInstance(i).getCurrentTime();
+        b.flags |= 32768;
+        this.b.a(ephemeralMessage, b, xa7Var);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        long j = this.a - ((k74) obj).a;
-        if (j > 0) {
-            return 1;
-        }
-        return j < 0 ? -1 : 0;
-    }
-
-    public final void d(l74 l74Var) {
-        if (this._heap != rmd.a) {
-            this._heap = l74Var;
+    public final void b(TL_update.TL_updateNewEphemeralMessage tL_updateNewEphemeralMessage, int i, ConcurrentHashMap concurrentHashMap, ConcurrentHashMap concurrentHashMap2) {
+        TL_ephemeral.EphemeralMessage ephemeralMessage = tL_updateNewEphemeralMessage.message;
+        if (ephemeralMessage.anchor_msg_id != 0) {
+            this.e.a.add(ephemeralMessage);
         } else {
-            ih6.i("Failed requirement.");
-        }
-    }
-
-    @Override // nr3
-    public final void dispose() {
-        synchronized (this) {
-            Object obj = this._heap;
-            qv2 qv2Var = rmd.a;
-            if (obj == qv2Var) {
+            if (!ephemeralMessage.welcome) {
+                this.c.a.add(ephemeralMessage);
                 return;
             }
-            l74 l74Var = obj instanceof l74 ? (l74) obj : null;
-            if (l74Var != null) {
-                l74Var.c(this);
-            }
-            this._heap = qv2Var;
+            TLRPC.TL_message b = l74.b(ephemeralMessage);
+            this.a.a(ephemeralMessage, b, new xa7(i, (TLRPC.Message) b, (AbstractMap) concurrentHashMap, (AbstractMap) concurrentHashMap2, true, true));
         }
-    }
-
-    public String toString() {
-        return "Delayed[nanos=" + this.a + ']';
     }
 }

@@ -1,47 +1,30 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class a56 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class a56 extends lj9 {
+    public final /* synthetic */ Bitmap F;
+    public final /* synthetic */ vk8 G;
 
-    public /* synthetic */ a56(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public a56(vk8 vk8Var, Context context, y58 y58Var, Bitmap bitmap, Bitmap bitmap2) {
+        super(context, y58Var, bitmap, null, null);
+        this.G = vk8Var;
+        this.F = bitmap2;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                return str2 != null && str2.equals(str);
+    @Override // lj9
+    public final void g(e21 e21Var) {
+        int indexOf = e21.a.indexOf(e21Var);
+        int i = indexOf + 1;
+        if (i <= 1 || this.F != null) {
+            indexOf = i;
         }
+        vk8 vk8Var = this.G;
+        vk8Var.U0.b(indexOf);
+        vk8Var.s(e21Var);
     }
 }

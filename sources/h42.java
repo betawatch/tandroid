@@ -2,7 +2,7 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class h42 implements m42 {
     public final /* synthetic */ byte a;
@@ -15,23 +15,23 @@ public final /* synthetic */ class h42 implements m42 {
 
     @Override // m42
     public final String run() {
-        qe8 g;
+        sf8 g;
         StringBuilder sb;
         String str;
         byte b = this.a;
         TLRPC.User user = this.b;
         switch (b) {
             case 0:
-                g = qe8.g();
+                g = sf8.g();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
             default:
-                g = qe8.g();
+                g = sf8.g();
                 sb = new StringBuilder("+");
                 str = user.phone;
                 break;
         }
-        return gwb.k(sb, str, g);
+        return c4c.k(sb, str, g);
     }
 }

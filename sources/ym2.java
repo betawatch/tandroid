@@ -1,28 +1,91 @@
 // default package
 
-import android.text.InputFilter;
-import android.text.Spanned;
+import android.R;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuItem;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class ym2 implements InputFilter {
-    public final short a;
+public final class ym2 implements ActionMode.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ EditTextBoldCursor b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ym2(int i) {
-        this.a = i;
+    public /* synthetic */ ym2(EditTextBoldCursor editTextBoldCursor, byte b) {
+        this.a = b;
+        this.b = editTextBoldCursor;
     }
 
-    @Override // android.text.InputFilter
-    public CharSequence filter(CharSequence charSequence, int i, int i2, Spanned spanned, int i3, int i4) {
-        int codePointCount = this.a - (Character.codePointCount(spanned, 0, spanned.length()) - Character.codePointCount(spanned, i3, i4));
-        if (codePointCount <= 0) {
-            return "";
+    @Override // android.view.ActionMode.Callback
+    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        ClipboardManager clipboardManager;
+        ClipData primaryClip;
+        int i;
+        switch (this.a) {
+            case 0:
+                zm2 zm2Var = (zm2) this.b;
+                if (menuItem.getItemId() == 16908322) {
+                    lm2 lm2Var = zm2Var.getParent() instanceof lm2 ? (lm2) zm2Var.getParent() : null;
+                    if (lm2Var != null && (clipboardManager = (ClipboardManager) zm2Var.getContext().getSystemService(ClipboardManager.class)) != null && (primaryClip = clipboardManager.getPrimaryClip()) != null) {
+                        String charSequence = primaryClip.getItemAt(0).getText().toString();
+                        try {
+                            i = Integer.parseInt(charSequence);
+                        } catch (Exception unused) {
+                            i = -1;
+                        }
+                        if (i > 0) {
+                            lm2Var.c(charSequence, true);
+                        }
+                    }
+                    zm2Var.m();
+                }
+                return true;
+            default:
+                return false;
         }
-        if (codePointCount >= Character.codePointCount(charSequence, i, i2)) {
-            return null;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                menu.add(0, R.id.paste, 0, R.string.paste);
+                break;
         }
-        int i5 = codePointCount + i;
-        return (Character.isHighSurrogate(charSequence.charAt(i5 + (-1))) && (i5 = i5 + (-1)) == i) ? "" : charSequence.subSequence(i, i5);
+        return true;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final void onDestroyActionMode(ActionMode actionMode) {
+        byte b = this.a;
+    }
+
+    @Override // android.view.ActionMode.Callback
+    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        switch (this.a) {
+            case 0:
+                break;
+            default:
+                if (((vo9) this.b).length() == 0) {
+                    for (int size = menu.size() - 1; size >= 0; size--) {
+                        int itemId = menu.getItem(size).getItemId();
+                        if (itemId != 16908322 && itemId != 16908337) {
+                            menu.removeItem(itemId);
+                        }
+                    }
+                    break;
+                }
+                break;
+        }
+        return true;
+    }
+
+    private final void a(ActionMode actionMode) {
+    }
+
+    private final void b(ActionMode actionMode) {
     }
 }

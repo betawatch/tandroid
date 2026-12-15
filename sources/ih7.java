@@ -2,39 +2,34 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ih7 extends k81 {
-    public final /* synthetic */ li7 e;
+public final /* synthetic */ class ih7 implements pl7 {
+    public final /* synthetic */ ij7 a;
+    public final /* synthetic */ long b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ TLRPC.InputPeer e;
+    public final /* synthetic */ long f;
 
-    public ih7(li7 li7Var) {
-        this.e = li7Var;
+    public /* synthetic */ ih7(ij7 ij7Var, long j, int i, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        this.a = ij7Var;
+        this.b = j;
+        this.c = i;
+        this.d = z;
+        this.e = inputPeer;
+        this.f = j2;
     }
 
-    @Override // k81
-    public final boolean b(Object obj) {
-        return true;
-    }
-
-    @Override // k81
-    public final void e(int i, Object obj, qkc qkcVar) {
-        this.e.getMessagesStorage().a.b(new eh7(i, (f) qkcVar, (byte) 1));
-    }
-
-    @Override // k81
-    public final void f(int i, Object obj, long j, j81 j81Var) {
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new fh7(j81Var, (byte) 1));
-    }
-
-    @Override // k81
-    public final void g(int i, Object obj, Object obj2) {
-        zk7.a0(i).a.b(new t23(i, obj2, (byte) 28));
-    }
-
-    @Override // k81
-    public final void h(int i, long j) {
-        this.e.a4.edit().putLong("effects_last_" + i, j).apply();
+    @Override // pl7
+    public final void a(int i) {
+        ij7 ij7Var = this.a;
+        long e = ij7Var.getUserConfig().e();
+        long j = this.b;
+        if (j == e) {
+            ij7Var.F1().b();
+        }
+        ij7Var.W(j, 2, this.c, Math.max(0, i), this.d, this.e, this.f);
+        ij7Var.H(1);
     }
 }

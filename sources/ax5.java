@@ -1,36 +1,40 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class ax5 {
-    public static final Charset a;
-    public static final byte[] b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ax5 extends mf0 {
+    public final tf1 H;
+    public final /* synthetic */ Paint I;
+    public final /* synthetic */ r J;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new tm2(bArr, 0, 0, false).e(0);
-        } catch (nx5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ax5(r rVar, Context context, Paint paint) {
+        super(context);
+        this.J = rVar;
+        this.I = paint;
+        this.H = new tf1();
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    @Override // mf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.J.o0) {
+            float min = Math.min(getWidth(), getHeight()) * 0.5f;
+            RectF rectF = bm.P;
+            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+            canvas.drawRoundRect(rectF, min, min, this.I);
+            rectF.inset(bm.M(1.0f), bm.M(1.0f));
+            int width = getWidth();
+            tf1 tf1Var = this.H;
+            tf1Var.f = width;
+            tf1Var.a(min, canvas, rectF, null);
+            invalidate();
         }
-        t8d.i(str);
-    }
-
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
     }
 }

@@ -1,54 +1,71 @@
 // default package
 
-import android.os.Bundle;
-import java.util.Map;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class e1a implements i1a {
-    public final np a;
-    public boolean b;
-    public Bundle c;
-    public final cpb d;
+public final class e1a extends h1a implements Iterator {
+    public f1a a;
+    public f1a b;
+    public final /* synthetic */ byte c;
 
-    public e1a(np npVar, aqc aqcVar) {
-        npVar.getClass();
-        this.a = npVar;
-        this.d = new cpb(new kg4(aqcVar, (byte) 3));
+    public e1a(f1a f1aVar, f1a f1aVar2, byte b) {
+        this.c = b;
+        this.a = f1aVar2;
+        this.b = f1aVar;
     }
 
-    public final void a() {
-        if (this.b) {
-            return;
+    @Override // h1a
+    public final void a(f1a f1aVar) {
+        f1a f1aVar2;
+        f1a f1aVar3 = this.a;
+        f1a f1aVar4 = null;
+        if (f1aVar3 == f1aVar && f1aVar == this.b) {
+            this.b = null;
+            this.a = null;
+            f1aVar3 = null;
         }
-        Bundle c = this.a.c("androidx.lifecycle.internal.SavedStateHandlesProvider");
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        if (c != null) {
-            bundle.putAll(c);
-        }
-        this.c = bundle;
-        this.b = true;
-    }
-
-    @Override // i1a
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        Bundle bundle2 = this.c;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
-        }
-        for (Map.Entry entry : ((f1a) this.d.getValue()).b.entrySet()) {
-            String str = (String) entry.getKey();
-            Bundle c = ((c1a) entry.getValue()).e.c();
-            if (!fx5.a(c, Bundle.EMPTY)) {
-                bundle.putBundle(str, c);
+        f1a f1aVar5 = f1aVar3;
+        if (f1aVar3 == f1aVar) {
+            switch (this.c) {
+                case 0:
+                    f1aVar2 = f1aVar3.d;
+                    break;
+                default:
+                    f1aVar2 = f1aVar3.c;
+                    break;
             }
+            f1aVar5 = f1aVar2;
+            this.a = f1aVar5;
         }
-        this.b = false;
-        return bundle;
+        f1a f1aVar6 = this.b;
+        if (f1aVar6 == f1aVar) {
+            if (f1aVar6 != f1aVar5 && f1aVar5 != null) {
+                f1aVar4 = b(f1aVar6);
+            }
+            this.b = f1aVar4;
+        }
+    }
+
+    public final f1a b(f1a f1aVar) {
+        switch (this.c) {
+            case 0:
+                return f1aVar.c;
+            default:
+                return f1aVar.d;
+        }
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != null;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        f1a f1aVar = this.b;
+        f1a f1aVar2 = this.a;
+        this.b = (f1aVar == f1aVar2 || f1aVar2 == null) ? null : b(f1aVar);
+        return f1aVar;
     }
 }

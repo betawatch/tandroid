@@ -1,27 +1,35 @@
 // default package
 
-import android.view.View;
-import android.window.OnBackInvokedCallback;
-import android.window.OnBackInvokedDispatcher;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class m5c {
-    public static OnBackInvokedDispatcher a(View view) {
-        return view.findOnBackInvokedDispatcher();
+public enum m5c extends t6c {
+    public m5c() {
+        super("AfterAttributeValue_quoted", 40);
     }
 
-    public static OnBackInvokedCallback b(Runnable runnable) {
-        Objects.requireNonNull(runnable);
-        return new tp(runnable, (byte) 5);
-    }
-
-    public static void c(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).registerOnBackInvokedCallback(1000000, (OnBackInvokedCallback) obj2);
-    }
-
-    public static void d(Object obj, Object obj2) {
-        ((OnBackInvokedDispatcher) obj).unregisterOnBackInvokedCallback((OnBackInvokedCallback) obj2);
+    @Override // t6c
+    public final void c(d4c d4cVar, ul1 ul1Var) {
+        char d = ul1Var.d();
+        e5c e5cVar = t6c.X;
+        if (d == '\t' || d == '\n' || d == '\f' || d == '\r' || d == ' ') {
+            d4cVar.c = e5cVar;
+            return;
+        }
+        if (d == '/') {
+            d4cVar.c = t6c.f0;
+            return;
+        }
+        o4c o4cVar = t6c.a;
+        if (d == '>') {
+            d4cVar.k();
+            d4cVar.c = o4cVar;
+        } else if (d == 65535) {
+            d4cVar.l(this);
+            d4cVar.c = o4cVar;
+        } else {
+            d4cVar.m(this);
+            ul1Var.q();
+            d4cVar.c = e5cVar;
+        }
     }
 }

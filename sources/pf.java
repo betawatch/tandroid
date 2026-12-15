@@ -1,29 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pf implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xkc b;
-    public final /* synthetic */ long c;
+    public final /* synthetic */ nl7 b;
 
-    public /* synthetic */ pf(xkc xkcVar, long j, byte b) {
+    public /* synthetic */ pf(nl7 nl7Var, byte b) {
         this.a = b;
-        this.b = xkcVar;
-        this.c = j;
+        this.b = nl7Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.c;
-        xkc xkcVar = this.b;
+        nl7 nl7Var = this.b;
         switch (b) {
             case 0:
-                xkcVar.a(Long.valueOf(j));
+                nl7Var.n(false);
+                break;
+            case 1:
+                nl7Var.n(false);
                 break;
             default:
-                xkcVar.a(Long.valueOf(j));
+                nl7Var.n(true);
                 break;
         }
     }

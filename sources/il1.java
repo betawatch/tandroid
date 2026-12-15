@@ -1,47 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class il1 extends kl1 {
-    public static final il1 c = new il1("CharMatcher.any()", (byte) 0);
-    public static final il1 d = new il1("CharMatcher.ascii()", (byte) 1);
-    public static final il1 e = new il1("CharMatcher.javaIsoControl()", (byte) 2);
-    public static final il1 f = new il1("CharMatcher.none()", (byte) 3);
-    public final String a;
-    public final /* synthetic */ byte b;
+public final class il1 {
+    public final /* synthetic */ byte a;
+    public char[] b;
+    public int c;
 
-    public il1(String str, byte b) {
-        this.b = b;
-        this.a = str;
-    }
-
-    @Override // ol1
-    public final boolean b(char c2) {
-        switch (this.b) {
-            case 0:
-                return true;
-            case 1:
-                return c2 <= 127;
-            case 2:
-                return c2 <= 31 || (c2 >= 127 && c2 <= 159);
-            default:
-                return false;
+    public final void a(int i, int i2) {
+        int i3 = i2 + i;
+        char[] cArr = this.b;
+        if (cArr.length <= i3) {
+            int i4 = i << 1;
+            if (i3 < i4) {
+                i3 = i4;
+            }
+            this.b = Arrays.copyOf(cArr, i3);
         }
     }
 
-    @Override // kl1, ol1
-    public final ol1 c() {
-        switch (this.b) {
-            case 0:
-                return f;
-            case 3:
-                return c;
-            default:
-                return super.c();
+    public final void b() {
+        hl1 hl1Var = hl1.c;
+        char[] cArr = this.b;
+        hl1Var.getClass();
+        cArr.getClass();
+        synchronized (hl1Var) {
+            int i = hl1Var.b;
+            if (cArr.length + i < qt.a) {
+                hl1Var.b = i + cArr.length;
+                hl1Var.a.addLast(cArr);
+            }
         }
+    }
+
+    public final void c(String str) {
+        str.getClass();
+        int length = str.length();
+        if (length == 0) {
+            return;
+        }
+        a(this.c, length);
+        str.getChars(0, str.length(), this.b, this.c);
+        this.c += length;
     }
 
     public final String toString() {
-        return this.a;
+        switch (this.a) {
+        }
+        return new String(this.b, 0, this.c);
     }
 }

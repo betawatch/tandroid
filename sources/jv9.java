@@ -1,118 +1,49 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.util.Size;
-import java.util.concurrent.CountDownLatch;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class jv9 implements Runnable {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class jv9 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ lv9 b;
-    public final /* synthetic */ Size c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ boolean e;
-    public final /* synthetic */ RuntimeException[] f;
-    public final /* synthetic */ CountDownLatch h;
+    public final /* synthetic */ kv9 b;
 
-    public /* synthetic */ jv9(lv9 lv9Var, Size size, int i, boolean z, RuntimeException[] runtimeExceptionArr, CountDownLatch countDownLatch, byte b) {
+    public /* synthetic */ jv9(kv9 kv9Var, byte b) {
         this.a = b;
-        this.b = lv9Var;
-        this.c = size;
-        this.d = i;
-        this.e = z;
-        this.f = runtimeExceptionArr;
-        this.h = countDownLatch;
+        this.b = kv9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        CountDownLatch countDownLatch = this.h;
-        RuntimeException[] runtimeExceptionArr = this.f;
-        boolean z = this.e;
-        int i = this.d;
-        Size size = this.c;
-        lv9 lv9Var = this.b;
+        kv9 kv9Var = this.b;
         switch (b) {
             case 0:
-                lv9Var.getClass();
-                try {
-                    try {
-                        lv9Var.c = size;
-                        lv9Var.l = i;
-                        lv9Var.o = z;
-                        SurfaceTexture surfaceTexture = lv9Var.x;
-                        if (surfaceTexture != null) {
-                            surfaceTexture.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        int i2 = lv9Var.E;
-                        if (i2 != 0) {
-                            lv9Var.k(i2, i);
-                        }
-                        gv9 gv9Var = lv9Var.i;
-                        StringBuilder sb = new StringBuilder("GL secondary input configured: input=");
-                        sb.append(size);
-                        sb.append(", crop=");
-                        sb.append(i);
-                        sb.append(", filter=");
-                        sb.append(i == lv9Var.g ? "NEAREST" : "LINEAR");
-                        sb.append(", timestampRealtime=");
-                        sb.append(z);
-                        gv9Var.b(sb.toString());
-                    } finally {
+                if (kv9Var.h != null) {
+                    kv9Var.h = null;
+                    kv9Var.e = 0.0f;
+                    kv9Var.g();
+                    kv9Var.n.e();
+                    ml3 ml3Var = kv9Var.a;
+                    if (ml3Var != null) {
+                        ml3Var.onPause();
+                        kv9Var.a.onFragmentDestroy();
+                        kv9Var.removeAllViews();
+                        kv9Var.a = null;
+                        ov7.e().k(ov7.w4, new Object[0]);
                     }
-                } catch (RuntimeException e) {
-                    runtimeExceptionArr[0] = e;
+                    kv9Var.d(false);
+                    break;
                 }
-                return;
+                break;
             default:
-                try {
-                    try {
-                        lv9Var.a = size;
-                        lv9Var.b = size;
-                        lv9Var.c = size;
-                        lv9Var.j = i;
-                        lv9Var.k = i;
-                        lv9Var.l = i;
-                        lv9Var.m = z;
-                        lv9Var.n = z;
-                        lv9Var.o = z;
-                        SurfaceTexture surfaceTexture2 = lv9Var.v;
-                        if (surfaceTexture2 != null) {
-                            surfaceTexture2.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        SurfaceTexture surfaceTexture3 = lv9Var.x;
-                        if (surfaceTexture3 != null) {
-                            surfaceTexture3.setDefaultBufferSize(size.getWidth(), size.getHeight());
-                        }
-                        lv9Var.k(lv9Var.D, lv9Var.k);
-                        int i3 = lv9Var.E;
-                        if (i3 != 0) {
-                            lv9Var.k(i3, lv9Var.l);
-                        }
-                        vv9 vv9Var = lv9Var.N;
-                        if (vv9Var != null) {
-                            vv9Var.c = size;
-                            vv9Var.d = i;
-                            vv9Var.v();
-                            vv9Var.B = false;
-                            vv9Var.A = 0L;
-                        }
-                        gv9 gv9Var2 = lv9Var.i;
-                        StringBuilder sb2 = new StringBuilder("GL input updated: input=");
-                        sb2.append(size);
-                        sb2.append(", crop=");
-                        sb2.append(i);
-                        sb2.append(", filter=");
-                        sb2.append(lv9Var.j == lv9Var.g ? "NEAREST" : "LINEAR");
-                        gv9Var2.b(sb2.toString());
-                    } catch (RuntimeException e2) {
-                        runtimeExceptionArr[0] = e2;
-                    }
-                    return;
-                } finally {
+                if (kv9Var.h != null) {
+                    kv9Var.h = null;
+                    kv9Var.d(true);
+                    break;
                 }
+                break;
         }
     }
 }

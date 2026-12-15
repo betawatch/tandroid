@@ -1,190 +1,70 @@
 // default package
 
-import android.util.SparseIntArray;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.RectF;
 import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class p9b extends xre {
-    public int a;
-    public final h9b b;
-    public final pa6 c;
-    public final SparseIntArray d = new SparseIntArray();
-    public int e = -1;
-    public int f = -1;
-    public int g = -1;
-    public int h = -1;
-    public int i = -1;
-    public int j = -1;
-    public int k = -1;
-    public int l = -1;
-    public int m = -1;
-    public int n = -1;
-    public int o = -1;
-    public int p = -1;
-    public int q = -1;
-    public int r = -1;
-    public int s = -1;
-    public int t = -1;
-    public int u = -1;
-    public int v = -1;
-    public int w = -1;
-    public int x = -1;
+public final class p9b extends AnimatorListenerAdapter {
+    public final /* synthetic */ sd9 a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ yf6[] c;
+    public final /* synthetic */ boolean[] d;
+    public final /* synthetic */ RectF e;
+    public final /* synthetic */ w6b f;
+    public final /* synthetic */ x9b h;
 
-    public p9b(h9b h9bVar, pa6 pa6Var) {
-        this.b = h9bVar;
-        this.c = pa6Var;
+    public p9b(x9b x9bVar, sd9 sd9Var, View view, yf6[] yf6VarArr, boolean[] zArr, RectF rectF, w6b w6bVar) {
+        this.h = x9bVar;
+        this.a = sd9Var;
+        this.b = view;
+        this.c = yf6VarArr;
+        this.d = zArr;
+        this.e = rectF;
+        this.f = w6bVar;
     }
 
-    @Override // xre
-    public final boolean a(int i, int i2) {
-        return this.d.get(i) == this.b.d(i2);
-    }
-
-    @Override // xre
-    public final boolean b(int i, int i2) {
-        SparseIntArray sparseIntArray = this.d;
-        int i3 = sparseIntArray.get(i);
-        h9b h9bVar = this.b;
-        if (i3 == 13 && h9bVar.d(i2) == 13) {
-            return true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        l86 l86Var;
+        x9b x9bVar = this.h;
+        dc4 dc4Var = x9bVar.A1;
+        dc4Var.setVisibility(4);
+        dc4Var.setPaused(true);
+        sd9 sd9Var = this.a;
+        if (sd9Var != null) {
+            sd9Var.k = true;
         }
-        if (sparseIntArray.get(i) == 10 && h9bVar.d(i2) == 10) {
-            return true;
+        View view = this.b;
+        if (view != null) {
+            view.invalidate();
         }
-        int i4 = this.w;
-        if (i >= i4 && i <= this.x) {
-            return i - i4 == i2 - h9bVar.J;
+        yf6 yf6Var = this.c[0];
+        if (yf6Var != null) {
+            yf6Var.setDrawStar(true);
         }
-        if (i == this.e && i2 == h9bVar.e) {
-            return true;
-        }
-        if (i == this.f && i2 == h9bVar.h) {
-            return true;
-        }
-        if (i == this.g && i2 == h9bVar.r) {
-            return true;
-        }
-        if (i == this.h && i2 == h9bVar.s) {
-            return true;
-        }
-        if (i == this.i && i2 == h9bVar.w) {
-            return true;
-        }
-        if (i == this.j && i2 == h9bVar.x) {
-            return true;
-        }
-        if (i == this.k && i2 == h9bVar.y) {
-            return true;
-        }
-        if (i == this.l && i2 == h9bVar.n) {
-            return true;
-        }
-        if (i == this.m && i2 == h9bVar.E) {
-            return true;
-        }
-        if (i == this.q && i2 == h9bVar.L) {
-            return true;
-        }
-        if (i == this.r && i2 == h9bVar.M) {
-            return true;
-        }
-        if (i == this.s && i2 == h9bVar.N) {
-            return true;
-        }
-        if (i == this.t && i2 == h9bVar.O) {
-            return true;
-        }
-        if (i == this.u && i2 == h9bVar.P) {
-            return true;
-        }
-        if (i == this.v && i2 == h9bVar.Q) {
-            return true;
-        }
-        if (i == this.n && i2 == h9bVar.F) {
-            return true;
-        }
-        if (i == this.o && i2 == h9bVar.G) {
-            return true;
-        }
-        return i == this.p && i2 == h9bVar.H;
-    }
-
-    @Override // xre
-    public final int c() {
-        return this.b.d0;
-    }
-
-    @Override // xre
-    public final int d() {
-        return this.a;
-    }
-
-    public final void e() {
-        int i;
-        long j;
-        View m;
-        SparseIntArray sparseIntArray = this.d;
-        sparseIntArray.clear();
-        h9b h9bVar = this.b;
-        this.a = h9bVar.d0;
-        int i2 = 0;
-        for (int i3 = 0; i3 < this.a; i3++) {
-            sparseIntArray.put(i3, h9bVar.d(i3));
-        }
-        this.e = h9bVar.e;
-        this.f = h9bVar.h;
-        this.g = h9bVar.r;
-        this.h = h9bVar.s;
-        this.i = h9bVar.w;
-        this.j = h9bVar.x;
-        this.k = h9bVar.y;
-        this.l = h9bVar.n;
-        this.m = h9bVar.E;
-        this.w = h9bVar.J;
-        this.x = h9bVar.K;
-        this.n = h9bVar.F;
-        this.o = h9bVar.G;
-        this.p = h9bVar.H;
-        this.q = h9bVar.L;
-        this.r = h9bVar.M;
-        this.s = h9bVar.N;
-        this.t = h9bVar.O;
-        this.u = h9bVar.P;
-        this.v = h9bVar.Q;
-        h9bVar.E();
-        pa6 pa6Var = this.c;
-        int K0 = pa6Var.K0();
-        int M0 = pa6Var.M0();
-        while (true) {
-            if (K0 > M0) {
-                i = 0;
-                j = -1;
-                break;
-            } else {
-                if (h9bVar.c(K0) != -1 && (m = pa6Var.m(K0)) != null) {
-                    j = h9bVar.c(K0);
-                    i = m.getTop();
-                    break;
-                }
-                K0++;
+        super/*vy0*/.E();
+        boolean[] zArr = this.d;
+        if (!zArr[0]) {
+            zArr[0] = true;
+            RectF rectF = this.e;
+            LaunchActivity.a0(rectF.centerX(), rectF.centerY(), 1.5f);
+            try {
+                x9bVar.c.performHapticFeedback(0, 1);
+            } catch (Exception unused) {
+            }
+            w6b w6bVar = this.f;
+            if (w6bVar != null) {
+                w6bVar.run();
             }
         }
-        m58.a(this, true).c(h9bVar);
-        if (j != -1) {
-            while (true) {
-                if (i2 >= h9bVar.d0) {
-                    i2 = -1;
-                    break;
-                } else if (h9bVar.c(i2) == j) {
-                    break;
-                } else {
-                    i2++;
-                }
-            }
-            if (i2 > 0) {
-                pa6Var.g1(i2, i);
-            }
+        LaunchActivity launchActivity = LaunchActivity.I1;
+        if (launchActivity == null || (l86Var = launchActivity.w0) == null) {
+            return;
         }
+        l86Var.c(true);
     }
 }

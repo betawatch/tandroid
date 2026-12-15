@@ -1,27 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class z68 implements dz2 {
-    public final /* synthetic */ ap1 a;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.PasscodeActivity;
 
-    public z68(ap1 ap1Var) {
-        this.a = ap1Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class z68 extends jwa {
+    public final /* synthetic */ FrameLayout U;
+    public final /* synthetic */ PasscodeActivity V;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z68(PasscodeActivity passcodeActivity, Context context, FrameLayout frameLayout) {
+        super(context, null);
+        this.V = passcodeActivity;
+        this.U = frameLayout;
     }
 
-    @Override // dz2
-    public final qz2 getContext() {
-        return e54.a;
-    }
-
-    @Override // dz2
-    public final void resumeWith(Object obj) {
-        boolean z = obj instanceof ul9;
-        ap1 ap1Var = this.a;
-        if (z) {
-            ap1Var.a(null, ((ul9) obj).a);
+    @Override // jwa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int measuredHeight;
+        yua yuaVar;
+        PasscodeActivity passcodeActivity = this.V;
+        int visibility = passcodeActivity.w.getVisibility();
+        FrameLayout frameLayout = this.U;
+        if (visibility == 8 || J() < bm.M(20.0f)) {
+            if (passcodeActivity.w.getVisibility() != 8) {
+                int measuredWidth = getMeasuredWidth();
+                measuredHeight = getMeasuredHeight() - bm.M(230.0f);
+                frameLayout.layout(0, 0, measuredWidth, measuredHeight);
+            } else {
+                int measuredWidth2 = getMeasuredWidth();
+                measuredHeight = getMeasuredHeight();
+                frameLayout.layout(0, 0, measuredWidth2, measuredHeight);
+            }
+        } else if (passcodeActivity.p0()) {
+            int measuredWidth3 = getMeasuredWidth();
+            measuredHeight = J() + (getMeasuredHeight() - bm.M(230.0f));
+            frameLayout.layout(0, 0, measuredWidth3, measuredHeight);
         } else {
-            ap1Var.a(obj, null);
+            int measuredWidth4 = getMeasuredWidth();
+            measuredHeight = getMeasuredHeight();
+            frameLayout.layout(0, 0, measuredWidth4, measuredHeight);
         }
+        yuaVar = ((e) passcodeActivity).simpleActionBar;
+        View view = yuaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view != null && view.getParent() == this) {
+            view.layout(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
+        }
+        passcodeActivity.w.layout(0, measuredHeight, getMeasuredWidth(), bm.M(230.0f) + measuredHeight);
+        K();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        yua yuaVar;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        PasscodeActivity passcodeActivity = this.V;
+        this.U.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((passcodeActivity.w.getVisibility() == 8 || J() >= bm.M(20.0f)) ? size2 : size2 - bm.M(230.0f), TLObject.FLAG_30));
+        passcodeActivity.w.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(230.0f), TLObject.FLAG_30));
+        yuaVar = ((e) passcodeActivity).simpleActionBar;
+        View view = yuaVar != null ? ((e) passcodeActivity).simpleActionBar : ((e) passcodeActivity).actionBar;
+        if (view == null || view.getParent() != this) {
+            return;
+        }
+        view.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
     }
 }

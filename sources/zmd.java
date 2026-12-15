@@ -1,7 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.util.Log;
+
 /* loaded from: classes.dex */
-public abstract class zmd {
-    public static final wcf a = new wcf(19);
+public final class zmd extends qld {
+    public final /* synthetic */ byte i;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zmd(ym9 ym9Var, String str, Object obj, byte b) {
+        super(ym9Var, str, obj);
+        this.i = b;
+    }
+
+    @Override // qld
+    public final /* synthetic */ Object d(String str) {
+        switch (this.i) {
+            case 0:
+                if (wwf.c.matcher(str).matches()) {
+                    return Boolean.TRUE;
+                }
+                if (wwf.d.matcher(str).matches()) {
+                    return Boolean.FALSE;
+                }
+                String str2 = this.b;
+                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
+                sb.append("Invalid boolean value for ");
+                sb.append(str2);
+                sb.append(": ");
+                sb.append(str);
+                Log.e("PhenotypeFlag", sb.toString());
+                return null;
+            default:
+                return str;
+        }
+    }
 }

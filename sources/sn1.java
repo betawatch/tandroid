@@ -1,80 +1,130 @@
 // default package
 
-import android.os.Bundle;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sn1 implements lb9, ud {
+public final /* synthetic */ class sn1 implements mc9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw1 b;
-    public final /* synthetic */ ca7 c;
+    public final /* synthetic */ gw1 b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ xa7 d;
 
-    public /* synthetic */ sn1(hw1 hw1Var, ca7 ca7Var, byte b) {
+    public /* synthetic */ sn1(gw1 gw1Var, boolean z, xa7 xa7Var, byte b) {
         this.a = b;
-        this.b = hw1Var;
-        this.c = ca7Var;
+        this.b = gw1Var;
+        this.c = z;
+        this.d = xa7Var;
     }
 
-    @Override // lb9
-    public final void i(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
+    @Override // mc9
+    public final void j(long j, TLRPC.MessagePeerReaction messagePeerReaction) {
         byte b = this.a;
-        ca7 ca7Var = this.c;
-        hw1 hw1Var = this.b;
+        byte b2 = 0;
+        xa7 xa7Var = this.d;
+        boolean z = this.c;
         switch (b) {
             case 0:
-                hw1Var.getClass();
-                Bundle bundle = new Bundle();
-                if (j > 0) {
-                    bundle.putLong("user_id", j);
-                } else {
-                    bundle.putLong("chat_id", -j);
+                final gw1 gw1Var = this.b;
+                gw1Var.getClass();
+                if (messagePeerReaction != null && messagePeerReaction.reaction != null && j != gw1Var.getUserConfig().e() && z) {
+                    final ArrayList arrayList = new ArrayList(1);
+                    arrayList.add(xa7Var);
+                    TLObject b22 = gw1Var.getMessagesController().b2(j);
+                    final ArrayList arrayList2 = new ArrayList(1);
+                    arrayList2.add(b22);
+                    final TLRPC.ChannelParticipant[] channelParticipantArr = new TLRPC.ChannelParticipant[1];
+                    TLRPC.TL_channels_getParticipant tL_channels_getParticipant = new TLRPC.TL_channels_getParticipant();
+                    tL_channels_getParticipant.channel = ij7.i1(gw1Var.e);
+                    tL_channels_getParticipant.participant = ij7.k1(b22);
+                    final byte b3 = 0;
+                    gw1Var.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant, new tc(b2), new jmc() { // from class: lp1
+                        @Override // jmc
+                        public final void a(Object obj, Object obj2) {
+                            switch (b3) {
+                                case 0:
+                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
+                                    gw1 gw1Var2 = gw1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr2 = channelParticipantArr;
+                                    if (tL_channels_channelParticipant != null) {
+                                        gw1Var2.getMessagesController().k4(tL_channels_channelParticipant.users, false);
+                                        gw1Var2.getMessagesController().d4(tL_channels_channelParticipant.chats, false);
+                                        channelParticipantArr2[0] = tL_channels_channelParticipant.participant;
+                                    } else {
+                                        gw1Var2.getClass();
+                                    }
+                                    new hh3(gw1Var2, gw1Var2.e, arrayList, arrayList2, channelParticipantArr2, gw1Var2.d7, (int) gw1Var2.c(), gw1Var2.g4, true, new vc((byte) 10)).show();
+                                    break;
+                                default:
+                                    TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
+                                    gw1 gw1Var3 = gw1Var;
+                                    TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr;
+                                    if (tL_channels_channelParticipant2 != null) {
+                                        gw1Var3.getMessagesController().k4(tL_channels_channelParticipant2.users, false);
+                                        gw1Var3.getMessagesController().d4(tL_channels_channelParticipant2.chats, false);
+                                        channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
+                                    }
+                                    new hh3(gw1Var3, gw1Var3.e, arrayList, arrayList2, channelParticipantArr3, gw1Var3.d7, (int) gw1Var3.c(), gw1Var3.g4, true, new vc((byte) 10)).show();
+                                    break;
+                            }
+                        }
+                    });
+                    gw1Var.L5(true);
+                    break;
                 }
-                if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle.putInt("report_reaction_message_id", ca7Var.f1());
-                    bundle.putLong("report_reaction_from_dialog_id", hw1Var.l6);
-                }
-                hw1Var.presentFragment(new ProfileActivity(bundle, null));
-                hw1Var.N5(true);
                 break;
             default:
-                Bundle bundle2 = new Bundle();
-                if (j > 0) {
-                    bundle2.putLong("user_id", j);
-                } else {
-                    bundle2.putLong("chat_id", -j);
-                }
                 if (messagePeerReaction != null && messagePeerReaction.reaction != null) {
-                    bundle2.putInt("report_reaction_message_id", ca7Var.f1());
-                    bundle2.putLong("report_reaction_from_dialog_id", hw1Var.l6);
+                    final gw1 gw1Var2 = this.b;
+                    if (j != gw1Var2.getUserConfig().e() && z) {
+                        final ArrayList arrayList3 = new ArrayList(1);
+                        arrayList3.add(xa7Var);
+                        TLObject b23 = gw1Var2.getMessagesController().b2(j);
+                        final ArrayList arrayList4 = new ArrayList(1);
+                        arrayList4.add(b23);
+                        final TLRPC.ChannelParticipant[] channelParticipantArr2 = new TLRPC.ChannelParticipant[1];
+                        TLRPC.TL_channels_getParticipant tL_channels_getParticipant2 = new TLRPC.TL_channels_getParticipant();
+                        tL_channels_getParticipant2.channel = ij7.i1(gw1Var2.e);
+                        tL_channels_getParticipant2.participant = ij7.k1(b23);
+                        final byte b4 = 1;
+                        gw1Var2.getConnectionsManager().sendRequestTyped(tL_channels_getParticipant2, new tc(b2), new jmc() { // from class: lp1
+                            @Override // jmc
+                            public final void a(Object obj, Object obj2) {
+                                switch (b4) {
+                                    case 0:
+                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant = (TLRPC.TL_channels_channelParticipant) obj;
+                                        gw1 gw1Var22 = gw1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr22 = channelParticipantArr2;
+                                        if (tL_channels_channelParticipant != null) {
+                                            gw1Var22.getMessagesController().k4(tL_channels_channelParticipant.users, false);
+                                            gw1Var22.getMessagesController().d4(tL_channels_channelParticipant.chats, false);
+                                            channelParticipantArr22[0] = tL_channels_channelParticipant.participant;
+                                        } else {
+                                            gw1Var22.getClass();
+                                        }
+                                        new hh3(gw1Var22, gw1Var22.e, arrayList3, arrayList4, channelParticipantArr22, gw1Var22.d7, (int) gw1Var22.c(), gw1Var22.g4, true, new vc((byte) 10)).show();
+                                        break;
+                                    default:
+                                        TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant2 = (TLRPC.TL_channels_channelParticipant) obj;
+                                        gw1 gw1Var3 = gw1Var2;
+                                        TLRPC.ChannelParticipant[] channelParticipantArr3 = channelParticipantArr2;
+                                        if (tL_channels_channelParticipant2 != null) {
+                                            gw1Var3.getMessagesController().k4(tL_channels_channelParticipant2.users, false);
+                                            gw1Var3.getMessagesController().d4(tL_channels_channelParticipant2.chats, false);
+                                            channelParticipantArr3[0] = tL_channels_channelParticipant2.participant;
+                                        }
+                                        new hh3(gw1Var3, gw1Var3.e, arrayList3, arrayList4, channelParticipantArr3, gw1Var3.d7, (int) gw1Var3.c(), gw1Var3.g4, true, new vc((byte) 10)).show();
+                                        break;
+                                }
+                            }
+                        });
+                        gw1Var2.L5(true);
+                        break;
+                    }
                 }
-                hw1Var.presentFragment(new ProfileActivity(bundle2, null));
-                hw1Var.N5(true);
                 break;
         }
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        hw1 hw1Var = this.b;
-        ce[] ceVarArr = {new ce(3, hw1Var.Ha, hw1Var.getParentActivity())};
-        TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
-        ca7 ca7Var = this.c;
-        TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) ca7Var.k.media;
-        TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
-        TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
-        tL_inputMediaPoll.poll = tL_poll;
-        TLRPC.Poll poll = tL_messageMediaPoll.poll;
-        tL_poll.id = poll.id;
-        tL_poll.question = poll.question;
-        tL_poll.answers = poll.answers;
-        tL_poll.closed = true;
-        tL_messages_editMessage.media = tL_inputMediaPoll;
-        tL_messages_editMessage.peer = hw1Var.getMessagesController().j1(hw1Var.l6);
-        tL_messages_editMessage.id = ca7Var.f1();
-        tL_messages_editMessage.flags |= TLObject.FLAG_14;
-        am.g3(new ho1(hw1Var, ceVarArr, hw1Var.getConnectionsManager().sendRequest(tL_messages_editMessage, new oo0((Object) hw1Var, (Object) ceVarArr, (Object) tL_messages_editMessage, (byte) 16)), (byte) 2), 500L);
     }
 }

@@ -1,24 +1,52 @@
 // default package
 
-import android.content.Context;
 import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ty8 extends qta {
-    public final /* synthetic */ ProfileActivity Q0;
+public final class ty8 implements q7, i80 {
+    public final /* synthetic */ ProfileActivity a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ty8(ProfileActivity profileActivity, Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.Q0 = profileActivity;
+    public /* synthetic */ ty8(ProfileActivity profileActivity) {
+        this.a = profileActivity;
     }
 
-    @Override // qta, za4
-    public final void q(int i, float f, float f2, ab4 ab4Var) {
-        super.q(i, f, f2, ab4Var);
+    @Override // q7
+    public final void B() {
         RectF rectF = ProfileActivity.s7;
-        this.Q0.d4();
+        g3a.d(new cr8(this.a, (byte) 5));
+    }
+
+    @Override // i80
+    public final void dismiss() {
+        this.a.T0.U(null, null);
+    }
+
+    @Override // i80
+    public final void u(int i, int i2) {
+        RectF rectF = ProfileActivity.s7;
+        ProfileActivity profileActivity = this.a;
+        long a = profileActivity.a();
+        profileActivity.getMessagesController().W4(i, a);
+        if (profileActivity.w2 == null && profileActivity.v2 == null) {
+            return;
+        }
+        UndoView undoView = profileActivity.M;
+        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(a));
+        TLRPC.UserFull userFull = profileActivity.w2;
+        undoView.k(a, i2, X1, Integer.valueOf(userFull != null ? userFull.ttl_period : profileActivity.v2.ttl_period), null, null);
+    }
+
+    @Override // i80
+    public final void v() {
+        this.a.presentFragment(new f80());
+        dismiss();
+    }
+
+    @Override // q7
+    public final void m() {
     }
 }

@@ -1,45 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wc6 extends y1 {
-    public final uc6 a;
-    public boolean b;
-    public int c;
+public final class wc6 extends pp6 {
+    public String g;
+    public String h;
+    public String i;
 
-    public wc6(uc6 uc6Var) {
-        this.a = uc6Var;
-    }
-
-    @Override // y1
-    public final boolean b(rl0 rl0Var) {
-        if (!(rl0Var instanceof bd6)) {
-            return false;
-        }
-        if (this.b && this.c == 1) {
-            this.b = false;
-        }
-        return true;
-    }
-
-    @Override // y1
-    public final rl0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // y1
-    public final qm2 h(vr3 vr3Var) {
-        if (vr3Var.h) {
-            this.b = true;
-            this.c = 0;
-        } else if (this.b) {
-            this.c++;
-        }
-        return qm2.a(vr3Var.b);
+    @Override // pp6
+    public final void a(z0e z0eVar) {
+        z0eVar.v(this);
     }
 }

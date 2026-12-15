@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class p72 {
     public float a;
@@ -19,13 +19,13 @@ public final class p72 {
     public Object g;
     public final Object h;
 
-    public p72(Context context, av4 av4Var) {
+    public p72(Context context, t64 t64Var) {
         this.b = -1;
         this.c = -1;
         this.d = -1;
         this.h = new int[]{ConnectionsManager.DEFAULT_DATACENTER_ID, 0};
         this.e = context;
-        this.f = av4Var;
+        this.f = t64Var;
     }
 
     public static float b(int i, int i2, float[] fArr) {
@@ -86,25 +86,25 @@ public final class p72 {
         boolean z3 = false;
         float f5 = 1.0f;
         while (i6 < size) {
-            vt6 vt6Var = (vt6) arrayList.get(i6);
-            u97 u97Var = new u97();
-            u97Var.h = i6 == size + (-1) ? true : z2;
-            nt6 nt6Var = vt6Var.A;
-            if (nt6Var != null) {
-                i4 = nt6Var.s;
-                i5 = nt6Var.t;
+            qu6 qu6Var = (qu6) arrayList.get(i6);
+            pa7 pa7Var = new pa7();
+            pa7Var.h = i6 == size + (-1) ? true : z2;
+            iu6 iu6Var = qu6Var.A;
+            if (iu6Var != null) {
+                i4 = iu6Var.s;
+                i5 = iu6Var.t;
             } else {
-                i4 = vt6Var.F;
-                i5 = vt6Var.G;
+                i4 = qu6Var.F;
+                i5 = qu6Var.G;
             }
             HashMap hashMap2 = v72.k0;
-            if (hashMap2.containsKey(vt6Var)) {
-                z = ((Boolean) hashMap2.get(vt6Var)).booleanValue();
+            if (hashMap2.containsKey(qu6Var)) {
+                z = ((Boolean) hashMap2.get(qu6Var)).booleanValue();
                 v72Var = v72Var2;
             } else {
-                if (vt6Var.b) {
+                if (qu6Var.b) {
                     MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-                    mediaMetadataRetriever.setDataSource(vt6Var.I);
+                    mediaMetadataRetriever.setDataSource(qu6Var.I);
                     String extractMetadata = mediaMetadataRetriever.extractMetadata(24);
                     if (extractMetadata != null) {
                         if (!extractMetadata.equals("90")) {
@@ -114,15 +114,15 @@ public final class p72 {
                     }
                     z = false;
                     v72Var = v72Var2;
-                    v72.k0.put(vt6Var, Boolean.valueOf(z));
+                    v72.k0.put(qu6Var, Boolean.valueOf(z));
                 } else {
-                    int c = new g84(vt6Var.I).c();
+                    int c = new u84(qu6Var.I).c();
                     if (c != 6) {
                     }
                 }
                 z = true;
                 v72Var = v72Var2;
-                v72.k0.put(vt6Var, Boolean.valueOf(z));
+                v72.k0.put(qu6Var, Boolean.valueOf(z));
             }
             if (z) {
                 int i7 = i5;
@@ -130,14 +130,14 @@ public final class p72 {
                 i4 = i7;
             }
             float f6 = i4 / i5;
-            u97Var.g = f6;
+            pa7Var.g = f6;
             cArr[i6] = f6 > 1.2f ? 'w' : f6 < 0.8f ? 'n' : 'q';
             f5 += f6;
             if (f6 > 2.0f) {
                 z3 = true;
             }
-            hashMap.put(vt6Var, u97Var);
-            arrayList2.add(u97Var);
+            hashMap.put(qu6Var, pa7Var);
+            arrayList2.add(pa7Var);
             i6++;
             v72Var2 = v72Var;
             z2 = false;
@@ -145,20 +145,20 @@ public final class p72 {
         v72 v72Var3 = v72Var2;
         float f7 = 1.0f;
         String str = new String(cArr);
-        int M = am.M(120.0f);
-        float M2 = am.M(120.0f);
+        int M = bm.M(120.0f);
+        float M2 = bm.M(120.0f);
         columnWidth = v72Var3.getColumnWidth();
         int i8 = (int) (M2 / (columnWidth / 1000.0f));
-        float M3 = am.M(40.0f);
+        float M3 = bm.M(40.0f);
         columnWidth2 = v72Var3.getColumnWidth();
         int i9 = (int) (M3 / (columnWidth2 / 1000.0f));
         float f8 = f5 / size;
-        float M4 = am.M(100.0f) / 814.0f;
+        float M4 = bm.M(100.0f) / 814.0f;
         if (size == 1) {
-            u97 u97Var2 = (u97) arrayList2.get(0);
+            pa7 pa7Var2 = (pa7) arrayList2.get(0);
             columnWidth3 = v72Var3.getColumnWidth();
             groupHeightUnit = v72Var3.getGroupHeightUnit();
-            u97Var2.a(((columnWidth3 * 0.8f) / u97Var2.g) / groupHeightUnit, 0, 0, 0, 0, 800, 15);
+            pa7Var2.a(((columnWidth3 * 0.8f) / pa7Var2.g) / groupHeightUnit, 0, 0, 0, 0, 800, 15);
         } else {
             int i10 = 3;
             if (z3 || !(size == 2 || size == 3 || size == 4)) {
@@ -169,10 +169,10 @@ public final class p72 {
                 while (i12 < size) {
                     if (f8 > 1.1f) {
                         f3 = f7;
-                        fArr[i12] = Math.max(f3, ((u97) arrayList2.get(i12)).g);
+                        fArr[i12] = Math.max(f3, ((pa7) arrayList2.get(i12)).g);
                     } else {
                         f3 = f7;
-                        fArr[i12] = Math.min(f3, ((u97) arrayList2.get(i12)).g);
+                        fArr[i12] = Math.min(f3, ((pa7) arrayList2.get(i12)).g);
                     }
                     fArr[i12] = Math.max(0.66667f, Math.min(1.7f, fArr[i12]));
                     i12++;
@@ -332,113 +332,113 @@ public final class p72 {
                     int i36 = i34;
                     int i37 = 1000;
                     int i38 = 0;
-                    u97 u97Var3 = null;
+                    pa7 pa7Var3 = null;
                     while (i38 < i35) {
                         int i39 = (int) (fArr[i36] * f13);
                         int i40 = i37 - i39;
-                        u97 u97Var4 = (u97) arrayList2.get(i36);
+                        pa7 pa7Var4 = (pa7) arrayList2.get(i36);
                         int i41 = i33 == 0 ? 4 : 0;
                         if (i33 == iArr2.length - 1) {
                             i41 |= 8;
                         }
                         if (i38 == 0) {
                             i41 |= 1;
-                            u97Var3 = u97Var4;
+                            pa7Var3 = pa7Var4;
                         }
                         if (i38 == i35 - 1) {
                             i41 |= 2;
-                            u97Var3 = u97Var4;
+                            pa7Var3 = pa7Var4;
                         }
                         int i42 = i38;
-                        u97Var4.a(Math.max(M4, f13 / 814.0f), i42, i38, i33, i33, i39, i41);
+                        pa7Var4.a(Math.max(M4, f13 / 814.0f), i42, i38, i33, i33, i39, i41);
                         i36++;
                         i38 = i42 + 1;
                         i37 = i40;
                     }
                     int i43 = i33;
-                    if (u97Var3 != null) {
-                        u97Var3.e += i37;
-                        u97Var3.i += i37;
+                    if (pa7Var3 != null) {
+                        pa7Var3.e += i37;
+                        pa7Var3.i += i37;
                     }
                     i33 = i43 + 1;
                     i34 = i36;
                 }
             } else if (size == 2) {
-                u97 u97Var5 = (u97) arrayList2.get(0);
-                u97 u97Var6 = (u97) arrayList2.get(1);
+                pa7 pa7Var5 = (pa7) arrayList2.get(0);
+                pa7 pa7Var6 = (pa7) arrayList2.get(1);
                 if (!str.equals("ww") || f8 <= 1.71990168094635d) {
                     f4 = 500.0f;
                 } else {
-                    float f14 = u97Var5.g;
-                    float f15 = u97Var6.g;
+                    float f14 = pa7Var5.g;
+                    float f15 = pa7Var6.g;
                     f4 = 500.0f;
                     if (f14 - f15 < 0.2d) {
                         float round = Math.round(Math.min(1000.0f / f14, Math.min(1000.0f / f15, 407.0f))) / 814.0f;
-                        u97Var5.a(round, 0, 0, 0, 0, 1000, 7);
-                        u97Var6.a(round, 0, 0, 1, 1, 1000, 11);
+                        pa7Var5.a(round, 0, 0, 0, 0, 1000, 7);
+                        pa7Var6.a(round, 0, 0, 1, 1, 1000, 11);
                     } else {
-                        u97Var6 = u97Var6;
+                        pa7Var6 = pa7Var6;
                     }
                 }
                 if (str.equals("ww") || str.equals("qq")) {
-                    float round2 = Math.round(Math.min(f4 / u97Var5.g, Math.min(f4 / u97Var6.g, 814.0f))) / 814.0f;
-                    u97Var5.a(round2, 0, 0, 0, 0, 500, 13);
-                    u97Var6.a(round2, 1, 1, 0, 0, 500, 14);
+                    float round2 = Math.round(Math.min(f4 / pa7Var5.g, Math.min(f4 / pa7Var6.g, 814.0f))) / 814.0f;
+                    pa7Var5.a(round2, 0, 0, 0, 0, 500, 13);
+                    pa7Var6.a(round2, 1, 1, 0, 0, 500, 14);
                 } else {
-                    float f16 = u97Var5.g;
-                    int max = (int) Math.max(400.0f, Math.round((1000.0f / f16) / ((1.0f / u97Var6.g) + (1.0f / f16))));
+                    float f16 = pa7Var5.g;
+                    int max = (int) Math.max(400.0f, Math.round((1000.0f / f16) / ((1.0f / pa7Var6.g) + (1.0f / f16))));
                     int i44 = 1000 - max;
                     if (i44 < i8) {
                         max -= i8 - i44;
                     } else {
                         i8 = i44;
                     }
-                    float min = Math.min(814.0f, Math.round(Math.min(i8 / u97Var5.g, max / u97Var6.g))) / 814.0f;
-                    u97Var5.a(min, 0, 0, 0, 0, i8, 13);
-                    u97Var6.a(min, 1, 1, 0, 0, max, 14);
+                    float min = Math.min(814.0f, Math.round(Math.min(i8 / pa7Var5.g, max / pa7Var6.g))) / 814.0f;
+                    pa7Var5.a(min, 0, 0, 0, 0, i8, 13);
+                    pa7Var6.a(min, 1, 1, 0, 0, max, 14);
                 }
             } else if (size == 3) {
-                u97 u97Var7 = (u97) arrayList2.get(0);
-                u97 u97Var8 = (u97) arrayList2.get(1);
-                u97 u97Var9 = (u97) arrayList2.get(2);
+                pa7 pa7Var7 = (pa7) arrayList2.get(0);
+                pa7 pa7Var8 = (pa7) arrayList2.get(1);
+                pa7 pa7Var9 = (pa7) arrayList2.get(2);
                 if (str.charAt(0) == 'n') {
-                    float f17 = u97Var8.g;
-                    float min2 = Math.min(407.0f, Math.round((f17 * 1000.0f) / (u97Var9.g + f17)));
-                    int max2 = (int) Math.max(i8, Math.min(500.0f, Math.round(Math.min(u97Var9.g * min2, u97Var8.g * r7))));
-                    float f18 = (u97Var7.g * 814.0f) + i9;
+                    float f17 = pa7Var8.g;
+                    float min2 = Math.min(407.0f, Math.round((f17 * 1000.0f) / (pa7Var9.g + f17)));
+                    int max2 = (int) Math.max(i8, Math.min(500.0f, Math.round(Math.min(pa7Var9.g * min2, pa7Var8.g * r7))));
+                    float f18 = (pa7Var7.g * 814.0f) + i9;
                     int i45 = 1000 - max2;
-                    u97Var7.a(1.0f, 0, 0, 0, 1, Math.round(Math.min(f18, i45)), 13);
+                    pa7Var7.a(1.0f, 0, 0, 0, 1, Math.round(Math.min(f18, i45)), 13);
                     float f19 = (814.0f - min2) / 814.0f;
-                    u97Var8.a(f19, 1, 1, 0, 0, max2, 6);
+                    pa7Var8.a(f19, 1, 1, 0, 0, max2, 6);
                     float f20 = min2 / 814.0f;
-                    u97Var9.a(f20, 1, 1, 1, 1, max2, 10);
-                    u97Var9.i = 1000;
-                    u97Var7.m = new float[]{f20, f19};
-                    u97Var7.i = i45;
+                    pa7Var9.a(f20, 1, 1, 1, 1, max2, 10);
+                    pa7Var9.i = 1000;
+                    pa7Var7.m = new float[]{f20, f19};
+                    pa7Var7.i = i45;
                 } else {
-                    float round3 = Math.round(Math.min(1000.0f / u97Var7.g, 537.24005f)) / 814.0f;
-                    u97Var7.a(round3, 0, 1, 0, 0, 1000, 7);
-                    float min3 = Math.min(814.0f - round3, Math.round(Math.min(500.0f / u97Var8.g, 500.0f / u97Var9.g))) / 814.0f;
+                    float round3 = Math.round(Math.min(1000.0f / pa7Var7.g, 537.24005f)) / 814.0f;
+                    pa7Var7.a(round3, 0, 1, 0, 0, 1000, 7);
+                    float min3 = Math.min(814.0f - round3, Math.round(Math.min(500.0f / pa7Var8.g, 500.0f / pa7Var9.g))) / 814.0f;
                     float f21 = min3 < M4 ? M4 : min3;
-                    u97Var8.a(f21, 0, 0, 1, 1, 500, 9);
-                    u97Var9.a(f21, 1, 1, 1, 1, 500, 10);
+                    pa7Var8.a(f21, 0, 0, 1, 1, 500, 9);
+                    pa7Var9.a(f21, 1, 1, 1, 1, 500, 10);
                 }
             } else {
-                u97 u97Var10 = (u97) arrayList2.get(0);
-                u97 u97Var11 = (u97) arrayList2.get(1);
-                u97 u97Var12 = (u97) arrayList2.get(2);
-                u97 u97Var13 = (u97) arrayList2.get(3);
+                pa7 pa7Var10 = (pa7) arrayList2.get(0);
+                pa7 pa7Var11 = (pa7) arrayList2.get(1);
+                pa7 pa7Var12 = (pa7) arrayList2.get(2);
+                pa7 pa7Var13 = (pa7) arrayList2.get(3);
                 if (str.charAt(0) == 'w') {
-                    float round4 = Math.round(Math.min(1000.0f / u97Var10.g, 537.24005f)) / 814.0f;
-                    u97Var10.a(round4, 0, 2, 0, 0, 1000, 7);
-                    float round5 = Math.round(1000.0f / ((u97Var11.g + u97Var12.g) + u97Var13.g));
+                    float round4 = Math.round(Math.min(1000.0f / pa7Var10.g, 537.24005f)) / 814.0f;
+                    pa7Var10.a(round4, 0, 2, 0, 0, 1000, 7);
+                    float round5 = Math.round(1000.0f / ((pa7Var11.g + pa7Var12.g) + pa7Var13.g));
                     float f22 = i8;
-                    int max3 = (int) Math.max(f22, Math.min(400.0f, u97Var11.g * round5));
-                    int max4 = (int) Math.max(Math.max(f22, 330.0f), u97Var13.g * round5);
+                    int max3 = (int) Math.max(f22, Math.min(400.0f, pa7Var11.g * round5));
+                    int max4 = (int) Math.max(Math.max(f22, 330.0f), pa7Var13.g * round5);
                     int i46 = (1000 - max3) - max4;
-                    if (i46 < am.M(58.0f)) {
-                        int M5 = am.M(58.0f) - i46;
-                        i46 = am.M(58.0f);
+                    if (i46 < bm.M(58.0f)) {
+                        int M5 = bm.M(58.0f) - i46;
+                        i46 = bm.M(58.0f);
                         int i47 = M5 / 2;
                         max3 -= i47;
                         max4 -= M5 - i47;
@@ -446,55 +446,55 @@ public final class p72 {
                     int i48 = max3;
                     float min4 = Math.min(814.0f - round4, round5) / 814.0f;
                     float f23 = min4 < M4 ? M4 : min4;
-                    u97Var11.a(f23, 0, 0, 1, 1, i48, 9);
-                    u97Var12.a(f23, 1, 1, 1, 1, i46, 8);
-                    u97Var13.a(f23, 2, 2, 1, 1, max4, 10);
+                    pa7Var11.a(f23, 0, 0, 1, 1, i48, 9);
+                    pa7Var12.a(f23, 1, 1, 1, 1, i46, 8);
+                    pa7Var13.a(f23, 2, 2, 1, 1, max4, 10);
                 } else {
-                    int max5 = Math.max(i8, Math.round(814.0f / ((1.0f / u97Var13.g) + ((1.0f / u97Var12.g) + (1.0f / u97Var11.g)))));
+                    int max5 = Math.max(i8, Math.round(814.0f / ((1.0f / pa7Var13.g) + ((1.0f / pa7Var12.g) + (1.0f / pa7Var11.g)))));
                     float f24 = M;
                     float f25 = max5;
-                    float min5 = Math.min(0.33f, Math.max(f24, f25 / u97Var11.g) / 814.0f);
-                    float min6 = Math.min(0.33f, Math.max(f24, f25 / u97Var12.g) / 814.0f);
+                    float min5 = Math.min(0.33f, Math.max(f24, f25 / pa7Var11.g) / 814.0f);
+                    float min6 = Math.min(0.33f, Math.max(f24, f25 / pa7Var12.g) / 814.0f);
                     float f26 = (1.0f - min5) - min6;
-                    float f27 = (u97Var10.g * 814.0f) + i9;
+                    float f27 = (pa7Var10.g * 814.0f) + i9;
                     int i49 = 1000 - max5;
-                    u97Var10.a(min5 + min6 + f26, 0, 0, 0, 2, Math.round(Math.min(f27, i49)), 13);
-                    u97Var11.a(min5, 1, 1, 0, 0, max5, 6);
-                    u97Var12.a(min6, 1, 1, 1, 1, max5, 2);
-                    u97Var12.i = 1000;
-                    u97Var13.a(f26, 1, 1, 2, 2, max5, 10);
-                    u97Var13.i = 1000;
-                    u97Var10.i = i49;
-                    u97Var10.m = new float[]{min5, min6, f26};
+                    pa7Var10.a(min5 + min6 + f26, 0, 0, 0, 2, Math.round(Math.min(f27, i49)), 13);
+                    pa7Var11.a(min5, 1, 1, 0, 0, max5, 6);
+                    pa7Var12.a(min6, 1, 1, 1, 1, max5, 2);
+                    pa7Var12.i = 1000;
+                    pa7Var13.a(f26, 1, 1, 2, 2, max5, 10);
+                    pa7Var13.i = 1000;
+                    pa7Var10.i = i49;
+                    pa7Var10.m = new float[]{min5, min6, f26};
                 }
             }
         }
         int i50 = 0;
         while (i50 < size) {
-            u97 u97Var14 = (u97) arrayList2.get(i50);
-            if (u97Var14.a == 0) {
-                u97Var14.i += ru7.d3;
+            pa7 pa7Var14 = (pa7) arrayList2.get(i50);
+            if (pa7Var14.a == 0) {
+                pa7Var14.i += ov7.d3;
             }
-            if ((u97Var14.l & 2) != 0) {
-                u97Var14.k = true;
+            if ((pa7Var14.l & 2) != 0) {
+                pa7Var14.k = true;
             }
-            this.c = Math.max(this.c, (int) u97Var14.b);
-            this.d = Math.max(this.d, (int) u97Var14.d);
-            byte b10 = u97Var14.c;
-            byte b11 = u97Var14.d;
-            byte b12 = u97Var14.a;
+            this.c = Math.max(this.c, (int) pa7Var14.b);
+            this.d = Math.max(this.d, (int) pa7Var14.d);
+            byte b10 = pa7Var14.c;
+            byte b11 = pa7Var14.d;
+            byte b12 = pa7Var14.a;
             int i51 = (b11 - b10) + 1;
             float[] fArr5 = new float[i51];
             Arrays.fill(fArr5, 0.0f);
             int size3 = arrayList2.size();
             int i52 = 0;
             while (i52 < size3) {
-                u97 u97Var15 = (u97) arrayList2.get(i52);
-                if (u97Var15 != u97Var14 && u97Var15.b < b12) {
-                    int min7 = Math.min((int) u97Var15.d, (int) b11) - b10;
-                    int max6 = Math.max(u97Var15.c - b10, 0);
+                pa7 pa7Var15 = (pa7) arrayList2.get(i52);
+                if (pa7Var15 != pa7Var14 && pa7Var15.b < b12) {
+                    int min7 = Math.min((int) pa7Var15.d, (int) b11) - b10;
+                    int max6 = Math.max(pa7Var15.c - b10, 0);
                     while (max6 <= min7) {
-                        fArr5[max6] = fArr5[max6] + u97Var15.e;
+                        fArr5[max6] = fArr5[max6] + pa7Var15.e;
                         max6++;
                         i50 = i50;
                     }
@@ -510,21 +510,21 @@ public final class p72 {
                     f28 = f29;
                 }
             }
-            u97Var14.o = f28;
+            pa7Var14.o = f28;
             i50 = i53 + 1;
         }
         for (int i55 = 0; i55 < size; i55++) {
-            u97 u97Var16 = (u97) arrayList2.get(i55);
-            byte b13 = u97Var16.c;
+            pa7 pa7Var16 = (pa7) arrayList2.get(i55);
+            byte b13 = pa7Var16.c;
             int i56 = this.c + 1;
             float[] fArr6 = new float[i56];
             Arrays.fill(fArr6, 0.0f);
             int size4 = arrayList2.size();
             for (int i57 = 0; i57 < size4; i57++) {
-                u97 u97Var17 = (u97) arrayList2.get(i57);
-                if (u97Var17 != u97Var16 && u97Var17.d < b13) {
-                    for (int i58 = u97Var17.a; i58 <= u97Var17.b; i58++) {
-                        fArr6[i58] = fArr6[i58] + u97Var17.f;
+                pa7 pa7Var17 = (pa7) arrayList2.get(i57);
+                if (pa7Var17 != pa7Var16 && pa7Var17.d < b13) {
+                    for (int i58 = pa7Var17.a; i58 <= pa7Var17.b; i58++) {
+                        fArr6[i58] = fArr6[i58] + pa7Var17.f;
                     }
                 }
             }
@@ -535,15 +535,15 @@ public final class p72 {
                     f30 = f31;
                 }
             }
-            u97Var16.n = f30;
+            pa7Var16.n = f30;
         }
         int[] iArr3 = new int[10];
         Arrays.fill(iArr3, 0);
         int size5 = arrayList2.size();
         for (int i60 = 0; i60 < size5; i60++) {
-            u97 u97Var18 = (u97) arrayList2.get(i60);
-            int i61 = u97Var18.e;
-            for (int i62 = u97Var18.c; i62 <= u97Var18.d; i62++) {
+            pa7 pa7Var18 = (pa7) arrayList2.get(i60);
+            int i61 = pa7Var18.e;
+            for (int i62 = pa7Var18.c; i62 <= pa7Var18.d; i62++) {
                 iArr3[i62] = iArr3[i62] + i61;
             }
         }
@@ -559,9 +559,9 @@ public final class p72 {
         Arrays.fill(fArr7, 0.0f);
         int size6 = arrayList2.size();
         for (int i66 = 0; i66 < size6; i66++) {
-            u97 u97Var19 = (u97) arrayList2.get(i66);
-            float f32 = u97Var19.f;
-            for (int i67 = u97Var19.a; i67 <= u97Var19.b; i67++) {
+            pa7 pa7Var19 = (pa7) arrayList2.get(i66);
+            float f32 = pa7Var19.f;
+            for (int i67 = pa7Var19.a; i67 <= pa7Var19.b; i67++) {
                 fArr7[i67] = fArr7[i67] + f32;
             }
         }

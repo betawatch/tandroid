@@ -1,52 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.widget.LinearLayout;
-import java.util.HashSet;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class lja {
+    public static final lja a;
+    public static final lja b;
+    public static final /* synthetic */ lja[] c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class lja extends LinearLayout implements bwb {
-    public final ewb a;
-    public final hc6 b;
-    public final hc6 c;
-    public final l61 d;
-    public final l61 e;
-
-    public lja(Context context, ewb ewbVar) {
-        super(context);
-        this.a = ewbVar;
-        setOrientation(1);
-        int i = jwb.G6;
-        hc6 a = e9f.a(context, 15.0f, i, true, ewbVar);
-        this.b = a;
-        a.setGravity(17);
-        addView(a, b1f.t(-1, -2, 55, 32, 20, 32, 0));
-        hc6 a2 = e9f.a(context, 13.0f, i, false, ewbVar);
-        this.c = a2;
-        a2.setGravity(17);
-        addView(a2, b1f.s(-1, -2, 55, 32.0f, 9.33f, 32.0f, 0.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(0);
-        l61 i2 = gwb.i(24, ewbVar, context, true);
-        this.d = i2;
-        l61 i3 = gwb.i(24, ewbVar, context, true);
-        this.e = i3;
-        linearLayout.addView(i2, b1f.q(0, 42, 1.0f, ru7.w1, 0, 0, 12, 0));
-        linearLayout.addView(i3, b1f.q(0, 42, 1.0f, ru7.w1, 0, 0, 0, 0));
-        addView(linearLayout, b1f.t(-1, -2, 55, 24, 18, 24, 16));
+    static {
+        lja ljaVar = new lja("CRASHLYTICS", 0);
+        a = ljaVar;
+        lja ljaVar2 = new lja("PERFORMANCE", 1);
+        b = ljaVar2;
+        c = new lja[]{ljaVar, ljaVar2, new lja("MATT_SAYS_HI", 2)};
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.G6));
+    public static lja valueOf(String str) {
+        return (lja) Enum.valueOf(lja.class, str);
     }
 
-    @Override // bwb
-    public final void updateColors() {
-        int i = jwb.G6;
-        ewb ewbVar = this.a;
-        this.b.setTextColor(jwb.w0(i, ewbVar));
-        this.c.setTextColor(jwb.w0(i, ewbVar));
+    public static lja[] values() {
+        return (lja[]) c.clone();
     }
 }

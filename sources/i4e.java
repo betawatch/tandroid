@@ -1,16 +1,19 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class i4e {
-    public static String a(String str) {
-        List list = null;
-        if (str != null) {
-            return sxa.m(new sxa(str, list));
+public final class i4e implements cz7 {
+    public static final i4e a = new i4e();
+
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        ih6.i("applicationId cannot be null");
-        return null;
+        throw null;
     }
 }

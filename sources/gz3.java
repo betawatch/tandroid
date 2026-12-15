@@ -1,71 +1,76 @@
 // default package
 
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import java.net.Socket;
-import java.util.ArrayDeque;
-import java.util.TimerTask;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class gz3 extends TimerTask {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class gz3 extends ma4 {
+    public final ewa X;
+    public final /* synthetic */ hz3 Y;
 
-    public /* synthetic */ gz3(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gz3(hz3 hz3Var) {
+        super(100, true);
+        this.Y = hz3Var;
+        this.X = new ewa();
+        this.O = new is1(this, (byte) 3);
     }
 
-    @Override // java.util.TimerTask, java.lang.Runnable
-    public final void run() {
-        BasePendingResult basePendingResult;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                am.f3(new fy3((Object) this, (byte) 4));
-                break;
-            case 1:
-                if (((ol6) obj).O != null) {
-                    am.f3(new s76(this, (byte) 13));
-                    break;
+    @Override // ma4
+    public final ewa B1(int i) {
+        TLRPC.Document document;
+        ArrayList<TLRPC.DocumentAttribute> arrayList;
+        TLRPC.PhotoSize x;
+        int i2;
+        int i3;
+        ewa ewaVar = this.X;
+        ewaVar.c = false;
+        Object E = this.Y.c.E(i);
+        if (E instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
+            document = botInlineResult.document;
+            if (document != null) {
+                arrayList = document.attributes;
+            } else {
+                TLRPC.WebDocument webDocument = botInlineResult.content;
+                if (webDocument != null) {
+                    arrayList = webDocument.attributes;
+                } else {
+                    TLRPC.WebDocument webDocument2 = botInlineResult.thumb;
+                    arrayList = webDocument2 != null ? webDocument2.attributes : null;
                 }
-                break;
-            case 2:
-                am.f3(new w48(this, (byte) 6));
-                break;
-            case 3:
-                try {
-                    Socket socket = ((yc9) obj).a.a.g;
-                    if (socket != null) {
-                        socket.close();
-                        break;
-                    }
-                } catch (Throwable unused) {
-                    return;
-                }
-                break;
-            default:
-                iz6 iz6Var = (iz6) obj;
-                ArrayDeque arrayDeque = iz6Var.h;
-                if (!arrayDeque.isEmpty() && iz6Var.k == null && iz6Var.b != 0) {
-                    ph9 ph9Var = iz6Var.c;
-                    int[] e = af1.e(arrayDeque);
-                    ph9Var.getClass();
-                    f5f.e("Must be called from the main thread.");
-                    if (ph9Var.w()) {
-                        gnd gndVar = new gnd(ph9Var, e);
-                        ph9.x(gndVar);
-                        basePendingResult = gndVar;
-                    } else {
-                        basePendingResult = ph9.t();
-                    }
-                    iz6Var.k = basePendingResult;
-                    basePendingResult.i(new yif(iz6Var, (byte) 1));
-                    arrayDeque.clear();
-                    break;
-                }
-                break;
+            }
+        } else {
+            if (!(E instanceof TLRPC.Document)) {
+                ewaVar.c = true;
+                return ewaVar;
+            }
+            document = (TLRPC.Document) E;
+            arrayList = document.attributes;
         }
+        ewaVar.b = 100.0f;
+        ewaVar.a = 100.0f;
+        ewaVar.c = false;
+        if (document != null && (x = uf4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            ewaVar.a = i2;
+            ewaVar.b = i3;
+        }
+        if (arrayList != null) {
+            for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
+                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
+                    ewaVar.a = documentAttribute.w;
+                    ewaVar.b = documentAttribute.h;
+                    break;
+                }
+            }
+        }
+        return ewaVar;
+    }
+
+    @Override // mg9
+    public final int z() {
+        return A();
     }
 }

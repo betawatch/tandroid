@@ -1,18 +1,25 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class pk extends MetricAffectingSpan {
-    public String a;
+public interface pk {
+    void a(lz6 lz6Var);
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-    }
+    void i(kc3 kc3Var);
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-    }
+    void k(o94 o94Var, r37 r37Var);
+
+    void n(ok okVar, int i, long j);
+
+    void onRenderedFirstFrame(ok okVar);
+
+    void onSeekStarted(ok okVar);
+
+    void s(iqc iqcVar);
+
+    void u(a94 a94Var);
+
+    void w(ok okVar, lz6 lz6Var);
+
+    void y(ok okVar, int i);
 }

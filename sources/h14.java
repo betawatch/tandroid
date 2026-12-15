@@ -1,70 +1,97 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class h14 extends q2a {
-    public int h;
-    public boolean n;
-    public float r;
-    public final /* synthetic */ i14 s;
+public abstract class h14 implements kv7 {
+    public final ArrayList a;
+    public ArrayList b;
+    public ArrayList[] c;
+    public final int d;
+    public boolean e = false;
+    public final /* synthetic */ j14 f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h14(i14 i14Var, Context context) {
-        super(context);
-        this.s = i14Var;
-        boolean z = i14Var.h;
-        this.n = z;
-        this.r = z ? 1.0f : 0.0f;
-        setSmoothScrollingEnabled(true);
-        setHorizontalScrollBarEnabled(false);
-        setVerticalScrollBarEnabled(false);
-        setNestedScrollingEnabled(true);
-        xwb xwbVar = new xwb((byte) 5, context, this);
-        this.b = xwbVar;
-        xwbVar.setOrientation(0);
-        addView(this.b, new FrameLayout.LayoutParams(-2, -1));
-        for (int i = 0; i < 8; i++) {
-            int i2 = i14.e0[i];
-            g14 g14Var = new g14(this, context, i14.f0[i]);
-            g14Var.setContentDescription(i14.f(i));
-            this.b.addView(g14Var);
-        }
+    public h14(j14 j14Var, int i, ArrayList arrayList) {
+        this.f = j14Var;
+        this.d = i;
+        this.a = arrayList == null ? new ArrayList() : arrayList;
     }
 
-    public final void d(MotionEvent motionEvent) {
-        if (!this.n || this.d) {
-            return;
-        }
-        int action = motionEvent.getAction();
-        if (action != 0) {
-            if (action == 1) {
-                this.a = false;
-                return;
-            } else if (action != 2) {
-                return;
+    public final void a(int i, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        ArrayList<Long> arrayList;
+        if (i >= 0) {
+            ArrayList[] arrayListArr = this.c;
+            if (i < arrayListArr.length) {
+                if (tL_messages_stickerSet == null || tL_messages_stickerSet.documents == null) {
+                    arrayListArr[i] = new ArrayList(12);
+                    for (int i2 = 0; i2 < 12; i2++) {
+                        this.c[i].add(null);
+                    }
+                    return;
+                }
+                arrayListArr[i] = new ArrayList();
+                for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
+                    if (document == null) {
+                        this.c[i].add(null);
+                    } else {
+                        s34 s34Var = new s34();
+                        long j = document.id;
+                        for (int i4 = 0; i4 < tL_messages_stickerSet.packs.size() && ((arrayList = tL_messages_stickerSet.packs.get(i4).documents) == null || !arrayList.contains(Long.valueOf(j))); i4++) {
+                        }
+                        s34Var.a = tL_messages_stickerSet;
+                        s34Var.b = document.id;
+                        this.c[i].add(s34Var);
+                        if (this.f.x1) {
+                            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                            if (this.c[i].size() >= ((stickerSet == null || stickerSet.emojis) ? 16 : 10)) {
+                                return;
+                            }
+                        } else {
+                            continue;
+                        }
+                    }
+                }
             }
         }
-        this.a = true;
-        if (!this.d) {
-            this.e = -1;
+    }
+
+    @Override // kv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TLRPC.StickerSet stickerSet;
+        if (i == ov7.D0) {
+            for (int i3 = 0; i3 < this.b.size(); i3++) {
+                if (this.b.get(i3) == null) {
+                    my6 d0 = my6.d0(this.d);
+                    ArrayList arrayList = this.a;
+                    TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
+                    if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
+                        j14 j14Var = this.f;
+                        j14Var.dismiss();
+                        Context context = j14Var.getContext();
+                        e eVar = j14Var.i1;
+                        TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                        e eVar2 = j14Var.i1;
+                        new meb(context, eVar, inputStickerSet, null, eVar2 instanceof gw1 ? ((gw1) eVar2).a0 : null, j14Var.H0).show();
+                        return;
+                    }
+                    this.b.set(i3, n0);
+                    if (n0 != null) {
+                        a(i3, n0);
+                    }
+                }
+            }
+            j14 j14Var2 = ((v04) this).h;
+            j14Var2.D0();
+            ex exVar = j14Var2.m1;
+            if (exVar == null || exVar.getAdapter() == null) {
+                return;
+            }
+            exVar.getAdapter().f();
         }
-        this.s.requestDisallowInterceptTouchEvent(true);
-    }
-
-    @Override // android.widget.HorizontalScrollView, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.X1(this.r, am.M(30.0f), am.M(Math.min(5.7f, this.b.getChildCount()) * 32.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // q2a, android.widget.HorizontalScrollView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        d(motionEvent);
-        return super.onTouchEvent(motionEvent);
     }
 }

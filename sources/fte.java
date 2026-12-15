@@ -1,41 +1,18 @@
 // default package
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.util.Arrays;
+import android.os.Build;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class fte implements Comparable {
-    public static int c(byte b) {
-        return (b >> 5) & 7;
-    }
-
-    public static fte d(byte... bArr) {
-        bArr.getClass();
-        ute uteVar = new ute(new ByteArrayInputStream(Arrays.copyOf(bArr, bArr.length)));
-        try {
-            return ogf.a(uteVar);
-        } finally {
-            try {
-                uteVar.close();
-            } catch (IOException unused) {
-            }
+public abstract class fte {
+    public static boolean a(int i) {
+        if (i == 8 || i == 7) {
+            return true;
         }
-    }
-
-    public int a() {
-        return 0;
-    }
-
-    public final fte b(Class cls) {
-        if (cls.isInstance(this)) {
-            return (fte) cls.cast(this);
+        int i2 = Build.VERSION.SDK_INT;
+        if (i2 < 31 || !(i == 26 || i == 27)) {
+            return i2 >= 33 && i == 30;
         }
-        throw new vse(ah4.q("Expected a ", cls.getName(), " value, but got ", getClass().getName()));
-    }
-
-    public int zza() {
-        return c(Byte.MIN_VALUE);
+        return true;
     }
 }

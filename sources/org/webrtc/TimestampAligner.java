@@ -1,11 +1,11 @@
 package org.webrtc;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
 public class TimestampAligner {
     private final NativeLifecycleLock lifecycleLock;
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+    /* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
     interface Natives {
         long createTimestampAligner(long j);
 
@@ -34,11 +34,11 @@ public class TimestampAligner {
     }
 
     public void dispose() {
-        this.lifecycleLock.dispose(new xpb((byte) 19));
+        this.lifecycleLock.dispose(new irb((byte) 22));
     }
 
     public long translateTimestamp(long j) {
-        return ((Long) this.lifecycleLock.call(new o50((byte) 6, j))).longValue();
+        return ((Long) this.lifecycleLock.call(new p50((byte) 6, j))).longValue();
     }
 
     @Deprecated

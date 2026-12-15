@@ -1,18 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vmb implements Comparable {
-    public final long a;
-    public final byte[] b;
+public final class vmb implements r36 {
+    public static final vmb a = new vmb();
+    public static final iv8 b = new iv8("kotlin.String", hv8.f);
 
-    public vmb(long j, byte[] bArr) {
-        this.a = j;
-        this.b = bArr;
+    @Override // r36
+    public final void b(k40 k40Var, Object obj) {
+        String str = (String) obj;
+        str.getClass();
+        k40Var.k(str);
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Long.compare(this.a, ((vmb) obj).a);
+    @Override // r36
+    public final Object c(ovf ovfVar) {
+        return ovfVar.m();
+    }
+
+    @Override // r36
+    public final lha d() {
+        return b;
     }
 }

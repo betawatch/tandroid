@@ -1,36 +1,14 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ic2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jc2 b;
-    public final /* synthetic */ String c;
-
-    public /* synthetic */ ic2(jc2 jc2Var, String str, byte b) {
-        this.a = b;
-        this.b = jc2Var;
-        this.c = str;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                jc2 jc2Var = this.b;
-                String str = this.c;
-                jc2Var.getClass();
-                am.f3(new ic2(jc2Var, str, (byte) 1));
-                break;
-            default:
-                jc2 jc2Var2 = this.b;
-                String str2 = this.c;
-                jc2Var2.f = null;
-                Utilities.g.b(new wo1((Object) jc2Var2, str2, (Object) new ArrayList(jc2Var2.h.w), (byte) 16));
-                break;
-        }
+public final class ic2 extends FrameLayout {
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 }

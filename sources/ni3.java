@@ -1,36 +1,45 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
+import android.app.Dialog;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ni3 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yi3 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ni3 extends cye {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ bt4 b;
 
-    public /* synthetic */ ni3(yi3 yi3Var, byte b) {
-        this.a = b;
-        this.b = yi3Var;
+    public ni3(oi3 oi3Var, ni3 ni3Var) {
+        this.b = oi3Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // cye
+    public final View b(int i) {
         byte b = this.a;
-        yi3 yi3Var = this.b;
+        bt4 bt4Var = this.b;
         switch (b) {
             case 0:
-                yi3Var.p(true, false);
-                break;
-            case 1:
-                xl5 xl5Var = yi3Var.K;
-                if (xl5Var != null) {
-                    xl5Var.f(true);
+                Dialog dialog = ((oi3) bt4Var).w0;
+                if (dialog != null) {
+                    return dialog.findViewById(i);
                 }
-                yi3Var.f0.presentFragment(new PremiumPreviewFragment(0, "stories"));
-                break;
+                return null;
             default:
-                yi3Var.c();
-                break;
+                throw new IllegalStateException("Fragment " + bt4Var + " does not have a view");
         }
+    }
+
+    @Override // cye
+    public final boolean c() {
+        switch (this.a) {
+            case 0:
+                return ((oi3) this.b).A0;
+            default:
+                return false;
+        }
+    }
+
+    public ni3(bt4 bt4Var) {
+        this.b = bt4Var;
     }
 }

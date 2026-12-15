@@ -1,89 +1,43 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.RectF;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class xd8 {
-    public final Paint a;
-    public final Paint b;
-    public final Paint c;
-    public final Drawable d;
-    public final Drawable e;
-    public final ColorDrawable f;
-    public final dq g = new dq((byte) 1);
-    public final RectF h = new RectF();
-    public final RectF i = new RectF();
-    public final RectF j = new RectF();
-    public final RectF k = new RectF();
-    public final Paint l = new Paint();
-    public final Drawable m;
-    public final Drawable n;
-    public final Drawable o;
-    public final Drawable p;
-    public final Drawable q;
-    public final Drawable r;
-    public final Drawable s;
-    public final z99 t;
-    public final z99 u;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class xd8 implements a87 {
+    public final /* synthetic */ bf8 a;
 
-    public xd8(Context context) {
-        this.m = context.getDrawable(R.drawable.media_share);
-        this.o = context.getDrawable(R.drawable.media_like);
-        this.n = context.getDrawable(R.drawable.media_repost);
-        Drawable drawable = context.getDrawable(R.drawable.media_like_active);
-        this.p = drawable;
-        drawable.setColorFilter(new PorterDuffColorFilter(-53704, PorterDuff.Mode.MULTIPLY));
-        this.q = context.getDrawable(R.drawable.media_more);
-        this.r = context.getDrawable(R.drawable.menu_stream_pip);
-        this.s = context.getDrawable(R.drawable.msg_delete);
-        this.u = new z99(R.raw.media_mute_unmute, am.M(28.0f), am.M(28.0f), true, null);
-        z99 z99Var = new z99(R.raw.media_mute_unmute, am.M(28.0f), am.M(28.0f), true, null);
-        this.t = z99Var;
-        z99Var.J(20, false, true);
-        z99Var.stop();
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(1442840575);
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(-1);
-        int o = vo2.o(-16777216, ru7.m1);
-        this.d = context.getDrawable(R.drawable.shadow_story_top);
-        this.e = context.getDrawable(R.drawable.shadow_story_bottom);
-        Paint paint3 = new Paint();
-        this.c = paint3;
-        paint3.setColor(o);
-        this.f = new ColorDrawable(vo2.f(0.1f, -16777216, -1));
+    public xd8(bf8 bf8Var) {
+        this.a = bf8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        z99 z99Var = this.u;
-        if (!z2) {
-            z99Var.J(z ? 20 : 0, false, false);
-            z99Var.L(z ? 20 : 0);
-            return;
-        }
-        if (z) {
-            if (z99Var.b0 > 20) {
-                z99Var.J(0, false, false);
-            }
-            z99Var.L(20);
-            z99Var.start();
-            return;
-        }
-        int i = z99Var.b0;
-        if (i == 0 || i >= 43) {
-            return;
-        }
-        z99Var.L(43);
-        z99Var.start();
+    @Override // a87
+    public final void E(TLRPC.TL_document tL_document, String str, Object obj) {
+        bf8 bf8Var = this.a;
+        dk.X(bf8Var.d2, bf8Var.c1, 1, new tv0(this, tL_document, str, obj, (byte) 14));
+    }
+
+    @Override // a87
+    public final void J(int i, int i2, CharSequence charSequence, boolean z) {
+        this.a.C1.x1(i, i2, charSequence, z);
+    }
+
+    @Override // a87
+    public final void L(String str) {
+        ud8 ud8Var = this.a.C1;
+        ud8Var.a0();
+        ud8Var.V0.d(str);
+    }
+
+    @Override // a87
+    public final void f(TLRPC.BotInlineResult botInlineResult, boolean z, int i) {
+        bf8 bf8Var = this.a;
+        dk.X(bf8Var.d2, bf8Var.c1, 1, new t42(this, botInlineResult, z, i, (byte) 1));
+    }
+
+    @Override // a87
+    public final Paint.FontMetricsInt u() {
+        return this.a.C1.getEditField().getPaint().getFontMetricsInt();
     }
 }

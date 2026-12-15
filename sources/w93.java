@@ -1,25 +1,43 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class w93 extends ez2 {
-    public mga a;
-    public /* synthetic */ Object b;
-    public final /* synthetic */ mga c;
-    public int d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class w93 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ DataSettingsActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w93(mga mgaVar, ez2 ez2Var) {
-        super(ez2Var);
-        this.c = mgaVar;
+    public /* synthetic */ w93(DataSettingsActivity dataSettingsActivity, byte b) {
+        this.a = b;
+        this.b = dataSettingsActivity;
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.d |= TLObject.FLAG_31;
-        return this.c.k(this);
+    /* JADX WARN: Type inference failed for: r9v3, types: [boolean] */
+    @Override // java.lang.Runnable
+    public final void run() {
+        ?? r9;
+        byte b = this.a;
+        DataSettingsActivity dataSettingsActivity = this.b;
+        byte b2 = 1;
+        switch (b) {
+            case 0:
+                dataSettingsActivity.getMediaDataController().G(true);
+                break;
+            case 1:
+                dataSettingsActivity.X = true;
+                if (dataSettingsActivity.a != null && (r9 = dataSettingsActivity.s) >= 0) {
+                    dataSettingsActivity.t0(r9 == true ? 1 : 0);
+                    break;
+                }
+                break;
+            default:
+                l81.k0 = null;
+                DataSettingsActivity dataSettingsActivity2 = this.b;
+                w93 w93Var = new w93(dataSettingsActivity2, b2);
+                bm.g3(w93Var, 100L);
+                l81.e0(new oec((Object) dataSettingsActivity2, (Object) w93Var, System.currentTimeMillis(), (byte) 1));
+                break;
+        }
     }
 }

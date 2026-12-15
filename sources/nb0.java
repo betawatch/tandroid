@@ -1,42 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class nb0 extends vq7 {
-    public final uq7 a;
-    public final tq7 b;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.BufferedReader;
+import java.io.IOException;
 
-    public nb0(uq7 uq7Var, tq7 tq7Var) {
-        this.a = uq7Var;
-        this.b = tq7Var;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class nb0 {
+    public final long a;
+
+    public nb0(long j) {
+        this.a = j;
+    }
+
+    public static nb0 a(BufferedReader bufferedReader) {
+        JsonReader jsonReader = new JsonReader(bufferedReader);
+        try {
+            jsonReader.beginObject();
+            while (jsonReader.hasNext()) {
+                if (jsonReader.nextName().equals("nextRequestWaitMillis")) {
+                    return jsonReader.peek() == JsonToken.STRING ? new nb0(Long.parseLong(jsonReader.nextString())) : new nb0(jsonReader.nextLong());
+                }
+                jsonReader.skipValue();
+            }
+            throw new IOException("Response is missing nextRequestWaitMillis field.");
+        } finally {
+            jsonReader.close();
+        }
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (obj instanceof vq7) {
-            vq7 vq7Var = (vq7) obj;
-            uq7 uq7Var = this.a;
-            if (uq7Var != null ? uq7Var.equals(((nb0) vq7Var).a) : ((nb0) vq7Var).a == null) {
-                tq7 tq7Var = this.b;
-                nb0 nb0Var = (nb0) vq7Var;
-                if (tq7Var != null ? tq7Var.equals(nb0Var.b) : nb0Var.b == null) {
-                    return true;
-                }
-            }
-        }
-        return false;
+        return (obj instanceof nb0) && this.a == ((nb0) obj).a;
     }
 
     public final int hashCode() {
-        uq7 uq7Var = this.a;
-        int hashCode = ((uq7Var == null ? 0 : uq7Var.hashCode()) ^ 1000003) * 1000003;
-        tq7 tq7Var = this.b;
-        return hashCode ^ (tq7Var != null ? tq7Var.hashCode() : 0);
+        long j = this.a;
+        return 1000003 ^ ((int) ((j >>> 32) ^ j));
     }
 
     public final String toString() {
-        return "NetworkConnectionInfo{networkType=" + this.a + ", mobileSubtype=" + this.b + "}";
+        return a37.p(new StringBuilder("LogResponse{nextRequestWaitMillis="), this.a, "}");
     }
 }

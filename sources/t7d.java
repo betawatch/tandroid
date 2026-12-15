@@ -1,155 +1,74 @@
 // default package
 
-import java.io.UnsupportedEncodingException;
-import java.security.SecureRandom;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class t7d {
-    public boolean a;
-    public boolean b;
-    public boolean c;
-    public boolean d;
-    public int e;
-    public boolean f;
-    public byte[] g;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public abstract class t7d extends Drawable {
+    private final Path a = new Path();
+    public final Paint b;
+    public final gn c;
 
-    public static t7d a(int i, String str) {
-        t7d t7dVar = new t7d();
-        t7dVar.a = true;
-        t7dVar.e = 8;
-        byte[] bArr = {3, (byte) (i & ru7.d4)};
-        if (str == null || str.length() == 0) {
-            t7dVar.c(bArr);
-            return t7dVar;
-        }
-        byte[] a = xl7.a(str);
-        byte[] bArr2 = new byte[a.length + 2];
-        System.arraycopy(bArr, 0, bArr2, 0, 2);
-        System.arraycopy(a, 0, bArr2, 2, a.length);
-        t7dVar.c(bArr2);
-        return t7dVar;
+    public t7d() {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        this.c = new gn(new q2d(this, (byte) 7), 350L, f73.h, 0);
     }
 
-    public final int b() {
-        byte[] bArr = this.g;
-        if (bArr == null || bArr.length < 2) {
-            return 1005;
-        }
-        return ((bArr[0] & 255) << 8) | (bArr[1] & 255);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        float d = this.c.d(true);
+        float centerX = getBounds().centerX();
+        float centerY = getBounds().centerY();
+        float width = getBounds().width();
+        float f = 0.57f * width;
+        this.a.rewind();
+        float f2 = f / 2.0f;
+        this.a.moveTo(centerX - bm.U1(f2, (-f) / 2.0f, d), centerY);
+        float f3 = f2 + centerX;
+        this.a.lineTo(f3, centerY);
+        float f4 = f3 - (0.27f * width);
+        float f5 = (0.54f * width) / 2.0f;
+        this.a.moveTo(f4, centerY - f5);
+        this.a.lineTo(f3, centerY);
+        this.a.lineTo(f4, f5 + centerY);
+        canvas.save();
+        float M = bm.M(2.0f);
+        Paint paint = this.b;
+        paint.setStrokeWidth(M);
+        canvas.translate(0.0f, (-width) * 0.1f * d);
+        canvas.rotate(d * 90.0f, centerX, centerY);
+        canvas.drawPath(this.a, paint);
+        canvas.restore();
     }
 
-    public final void c(byte[] bArr) {
-        if (bArr != null && bArr.length == 0) {
-            bArr = null;
-        }
-        this.g = bArr;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return bm.M(24.0f);
     }
 
-    public final String toString() {
-        String str;
-        StringBuilder r = ah4.r("WebSocketFrame(FIN=");
-        r.append(this.a ? "1" : "0");
-        r.append(",RSV1=");
-        r.append(this.b ? "1" : "0");
-        r.append(",RSV2=");
-        r.append(this.c ? "1" : "0");
-        r.append(",RSV3=");
-        r.append(this.d ? "1" : "0");
-        r.append(",Opcode=");
-        int i = this.e;
-        SecureRandom secureRandom = xl7.a;
-        if (i == 0) {
-            str = "CONTINUATION";
-        } else if (i == 1) {
-            str = "TEXT";
-        } else if (i != 2) {
-            switch (i) {
-                case 8:
-                    str = "CLOSE";
-                    break;
-                case 9:
-                    str = "PING";
-                    break;
-                case 10:
-                    str = "PONG";
-                    break;
-                default:
-                    if (1 <= i && i <= 7) {
-                        str = String.format("DATA(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else if (8 <= i && i <= 15) {
-                        str = String.format("CONTROL(0x%X)", Integer.valueOf(i));
-                        break;
-                    } else {
-                        str = String.format("0x%X", Integer.valueOf(i));
-                        break;
-                    }
-                    break;
-            }
-        } else {
-            str = "BINARY";
-        }
-        r.append(str);
-        r.append(",Length=");
-        byte[] bArr = this.g;
-        r.append(bArr == null ? 0 : bArr.length);
-        int i2 = this.e;
-        String str2 = null;
-        if (i2 == 1) {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                r.append("\"");
-                byte[] bArr2 = this.g;
-                if (bArr2 != null) {
-                    try {
-                        str2 = new String(bArr2, 0, bArr2.length, "UTF-8");
-                    } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused) {
-                    }
-                }
-                r.append(str2);
-                r.append("\"");
-            }
-        } else if (i2 == 2) {
-            r.append(",Payload=");
-            if (this.g == null) {
-                r.append("null");
-            } else if (this.b) {
-                r.append("compressed");
-            } else {
-                int i3 = 0;
-                while (true) {
-                    byte[] bArr3 = this.g;
-                    if (i3 < bArr3.length) {
-                        r.append(String.format("%02X ", Integer.valueOf(bArr3[i3] & 255)));
-                        i3++;
-                    } else if (bArr3.length != 0) {
-                        r.setLength(r.length() - 1);
-                    }
-                }
-            }
-        } else if (i2 == 8) {
-            r.append(",CloseCode=");
-            r.append(b());
-            r.append(",Reason=");
-            byte[] bArr4 = this.g;
-            if (bArr4 != null && bArr4.length >= 3) {
-                try {
-                    str2 = new String(bArr4, 2, bArr4.length - 2, "UTF-8");
-                } catch (UnsupportedEncodingException | IndexOutOfBoundsException unused2) {
-                }
-            }
-            if (str2 == null) {
-                r.append("null");
-            } else {
-                zr8.z("\"", str2, "\"", r);
-            }
-        }
-        r.append(")");
-        return r.toString();
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return bm.M(24.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -1,17 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zt5 extends v2 {
-    public final bu5 d;
+public final class zt5 {
+    public static final zt5 c = new zt5(-9223372036854775807L, -9223372036854775807L);
+    public final long a;
+    public final long b;
 
-    public zt5(bu5 bu5Var, int i) {
-        super(bu5Var.size(), i);
-        this.d = bu5Var;
-    }
-
-    @Override // v2
-    public final Object a(int i) {
-        return this.d.get(i);
+    public zt5(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 }

@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class el0 {
-    public final mq5 a;
+    public final hr5 a;
 
-    public el0(mq5 mq5Var, byte b) {
+    public el0(hr5 hr5Var, byte b) {
         switch (b) {
             case 1:
-                f5f.h(mq5Var);
-                this.a = mq5Var;
+                z6f.h(hr5Var);
+                this.a = hr5Var;
                 break;
             default:
-                f5f.h(mq5Var);
-                this.a = mq5Var;
+                z6f.h(hr5Var);
+                this.a = hr5Var;
                 break;
         }
     }

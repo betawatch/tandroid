@@ -1,36 +1,86 @@
 // default package
 
+import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qe7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ li7 b;
-    public final /* synthetic */ TLRPC.TL_error c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ ij7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ boolean f;
 
-    public /* synthetic */ qe7(li7 li7Var, TLRPC.TL_error tL_error, long j, byte b) {
+    public /* synthetic */ qe7(ij7 ij7Var, long j, int i, int i2, boolean z, byte b) {
         this.a = b;
-        this.b = li7Var;
-        this.c = tL_error;
-        this.d = j;
+        this.b = ij7Var;
+        this.c = j;
+        this.d = i;
+        this.e = i2;
+        this.f = z;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        TLRPC.TL_error tL_error = this.c;
-        li7 li7Var = this.b;
-        switch (b) {
+        long j;
+        int i;
+        switch (this.a) {
             case 0:
-                li7Var.D(j, tL_error.text);
-                ru7.f(li7Var.currentAccount).k(ru7.J5, Long.valueOf(j));
+                bm.f3(new qe7(this.b, this.c, this.d, this.e, this.f, (byte) 1));
                 break;
             default:
-                li7Var.D(j, tL_error.text);
-                li7Var.n1.remove(Long.valueOf(j));
+                ij7 ij7Var = this.b;
+                ro6 ro6Var = ij7Var.T;
+                long j2 = this.c;
+                TLRPC.Dialog dialog = (TLRPC.Dialog) ro6Var.f(j2);
+                int i2 = this.e;
+                if (dialog != null) {
+                    int i3 = dialog.unread_count;
+                    int i4 = this.d;
+                    if (i4 == 0 || i2 >= dialog.top_message) {
+                        dialog.unread_count = 0;
+                    } else {
+                        int max = Math.max(i3 - i4, 0);
+                        dialog.unread_count = max;
+                        if (i2 != Integer.MIN_VALUE && max > (i = dialog.top_message - i2)) {
+                            dialog.unread_count = i;
+                        }
+                    }
+                    boolean z = dialog.unread_mark;
+                    if (z) {
+                        dialog.unread_mark = false;
+                        ij7Var.getMessagesStorage().J1(dialog.id, false);
+                    }
+                    if ((i3 != 0 || z) && dialog.unread_count == 0) {
+                        j = j2;
+                        ij7Var.p2(j, 0L, null);
+                        if (ij7Var.l0()) {
+                            ij7Var.i5(null);
+                            ij7Var.getNotificationCenter().k(3, new Object[0]);
+                        }
+                    } else {
+                        j = j2;
+                    }
+                    ij7Var.getNotificationCenter().k(2, 256);
+                } else {
+                    j = j2;
+                }
+                long j3 = j;
+                if (!this.f) {
+                    ij7Var.getNotificationsController().L(null, j3, 0, i2, false);
+                    LongSparseIntArray longSparseIntArray = new LongSparseIntArray(1);
+                    longSparseIntArray.put(j3, 0);
+                    ij7Var.getNotificationsController().J(longSparseIntArray);
+                    break;
+                } else {
+                    ij7Var.getNotificationsController().L(null, j3, 0, i2, true);
+                    LongSparseIntArray longSparseIntArray2 = new LongSparseIntArray(1);
+                    longSparseIntArray2.put(j3, -1);
+                    ij7Var.getNotificationsController().J(longSparseIntArray2);
+                    break;
+                }
                 break;
         }
     }

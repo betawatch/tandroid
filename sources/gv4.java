@@ -1,6 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface gv4 extends sv4 {
+import android.os.Trace;
+import android.view.View;
+import android.view.ViewTreeObserver;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class gv4 implements ViewTreeObserver.OnDrawListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ View b;
+
+    public /* synthetic */ gv4(View view, byte b) {
+        this.a = b;
+        this.b = view;
+    }
+
+    @Override // android.view.ViewTreeObserver.OnDrawListener
+    public final void onDraw() {
+        byte b = this.a;
+        View view = this.b;
+        switch (b) {
+            case 0:
+                ((iv4) view).e.incrementAndGet();
+                return;
+            default:
+                ls1 ls1Var = (ls1) view;
+                Trace.beginSection("OnDraw");
+                try {
+                    Iterator it = ((nh9) ls1Var.b).iterator();
+                    while (it.hasNext()) {
+                        ((b45) it.next()).a();
+                    }
+                    return;
+                } finally {
+                    Trace.endSection();
+                    ls1Var.forceLayout();
+                }
+        }
+    }
 }

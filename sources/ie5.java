@@ -1,81 +1,43 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ie5 implements kt5 {
-    public float a;
-    public TLRPC.FileLocation b;
-    public TLRPC.FileLocation c;
-    public vs5 d;
-    public final long e;
-    public final /* synthetic */ xe5 f;
+public final class ie5 extends um8 {
+    public final /* synthetic */ sf5 T;
 
-    public ie5(xe5 xe5Var, long j) {
-        this.f = xe5Var;
-        this.e = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ie5(sf5 sf5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = sf5Var;
     }
 
-    @Override // kt5
-    public final void J(float f) {
-        this.f.h1.O(this.d, f);
-        a(f);
-    }
-
-    @Override // kt5
-    public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
-        am.f3(new kj1(this, inputFile, inputFile2, videoSize, d, str, photoSize2, photoSize));
-    }
-
-    public final void a(float f) {
-        this.a = f;
-        ge5 ge5Var = this.f.F1;
-        if (ge5Var != null) {
-            for (int i = 0; i < ge5Var.getChildCount(); i++) {
-                View childAt = ge5Var.getChildAt(i);
-                if (childAt instanceof mh5) {
-                    mh5 mh5Var = (mh5) childAt;
-                    if (mh5Var.c()) {
-                        ih5 ih5Var = mh5Var.y;
-                        ih5Var.setProgress(f);
-                        if (f < 1.0f) {
-                            am.W3(ih5Var, true, 1.0f, true, true);
-                        } else {
-                            am.W3(ih5Var, false, 1.0f, true, true);
-                        }
-                    }
-                }
-            }
+    @Override // um8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        sf5 sf5Var = this.T;
+        qd5 qd5Var = sf5Var.h1;
+        sd5 sd5Var = sf5Var.o4;
+        if (f > 0.0f) {
+            float x = sf5Var.b.getX() + sd5Var.getX();
+            float y = sf5Var.b.getY() + sd5Var.getY();
+            RectF rectF = bm.P;
+            rectF.set(x, y, qd5Var.getMeasuredWidth() + x, qd5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            sd5Var.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // kt5
-    public final boolean e() {
-        return true;
-    }
-
-    @Override // kt5
-    public final vk8 getCloseIntoObject() {
-        return null;
-    }
-
-    @Override // kt5
-    public final String getInitialSearchString() {
-        return null;
-    }
-
-    @Override // kt5
-    public final boolean y() {
-        return false;
-    }
-
-    @Override // kt5
-    public final void U() {
-    }
-
-    @Override // kt5
-    public final void P(boolean z, boolean z2) {
+    @Override // um8
+    public final void f() {
+        qd5 qd5Var = this.T.h1;
+        super.f();
+        for (int i = 0; i < qd5Var.getChildCount(); i++) {
+            qd5Var.getChildAt(i).invalidate();
+        }
     }
 }

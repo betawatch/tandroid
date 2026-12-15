@@ -1,114 +1,49 @@
 // default package
 
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
-import android.os.Bundle;
-import android.os.SystemClock;
-import org.telegram.messenger.a;
-import org.telegram.ui.ThemeActivity;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class bj6 implements LocationListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class bj6 extends mj6 {
+    public boolean e0;
+    public final /* synthetic */ lj6 f0;
 
-    public /* synthetic */ bj6(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bj6(lj6 lj6Var, Context context, int i, long j, rxb rxbVar, boolean z, boolean z2) {
+        super(context, i, j, false, rxbVar, false, z, z2);
+        this.f0 = lj6Var;
+        this.e0 = true;
     }
 
-    @Override // android.location.LocationListener
-    public final void onLocationChanged(Location location) {
-        switch (this.a) {
-            case 0:
-                dj6 dj6Var = (dj6) this.b;
-                if (location != null) {
-                    Location location2 = dj6Var.s;
-                    if (location2 != null && (this == dj6Var.h || this == dj6Var.n)) {
-                        if (!dj6Var.E && location.distanceTo(location2) > 20.0f) {
-                            dj6Var.m(location);
-                            dj6Var.w = SystemClock.elapsedRealtime() - 25000;
-                            break;
-                        }
-                    } else {
-                        dj6Var.m(location);
-                        break;
+    @Override // mj6
+    public final void J() {
+        this.f0.C0(null);
+    }
+
+    @Override // mj6
+    public final void N(ArrayList arrayList) {
+        int i;
+        lj6 lj6Var = this.f0;
+        xa7 xa7Var = lj6Var.J0;
+        if (xa7Var != null && xa7Var.E3()) {
+            if (arrayList != null) {
+                i = 0;
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    gj6 gj6Var = (gj6) arrayList.get(i2);
+                    if (gj6Var != null && !klc.D(gj6Var.c)) {
+                        i++;
                     }
                 }
-                break;
-            case 1:
-                dq dqVar = (dq) this.b;
-                if (location != null && ((mw9) dqVar.e) != null) {
-                    if (o21.a) {
-                        lf4.b("found location " + location);
-                    }
-                    dqVar.f = location;
-                    if (location.getAccuracy() < 100.0f) {
-                        ((efa) dqVar.a).K(location);
-                        mw9 mw9Var = (mw9) dqVar.e;
-                        if (mw9Var != null) {
-                            am.r(mw9Var);
-                        }
-                        dqVar.c();
-                        break;
-                    }
-                }
-                break;
-            default:
-                ThemeActivity themeActivity = (ThemeActivity) this.b;
-                if (location != null) {
-                    themeActivity.L0 = false;
-                    LocationManager locationManager = (LocationManager) a.b.getSystemService("location");
-                    locationManager.removeUpdates(themeActivity.R0);
-                    locationManager.removeUpdates(themeActivity.S0);
-                    themeActivity.H0(location, false);
-                    break;
-                }
-                break;
+            } else {
+                i = 0;
+            }
+            if (this.e0 && i == 1) {
+                lj6Var.q0 = ((gj6) arrayList.get(0)).a;
+            }
+            this.e0 = false;
+            lj6Var.W.setVisibility(i != 1 ? 8 : 0);
         }
-    }
-
-    @Override // android.location.LocationListener
-    public final void onProviderDisabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override // android.location.LocationListener
-    public final void onProviderEnabled(String str) {
-        byte b = this.a;
-    }
-
-    @Override // android.location.LocationListener
-    public final void onStatusChanged(String str, int i, Bundle bundle) {
-        byte b = this.a;
-    }
-
-    private final void a(String str) {
-    }
-
-    private final void b(String str) {
-    }
-
-    private final void c(String str) {
-    }
-
-    private final void d(String str) {
-    }
-
-    private final void e(String str) {
-    }
-
-    private final void f(String str) {
-    }
-
-    private final void g(String str, int i, Bundle bundle) {
-    }
-
-    private final void h(String str, int i, Bundle bundle) {
-    }
-
-    private final void i(String str, int i, Bundle bundle) {
+        super.N(arrayList);
     }
 }

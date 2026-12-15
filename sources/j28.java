@@ -1,36 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class j28 implements x59 {
+    public static final ms7 c = new ms7(9);
+    public static final gt2 d = new gt2(6);
+    public mg3 a;
+    public volatile x59 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class j28 extends View {
-    public final Paint a;
-    public float b;
-
-    public j28(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeWidth(am.M(2.0f));
+    public j28(ms7 ms7Var, x59 x59Var) {
+        this.a = ms7Var;
+        this.b = x59Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        Paint paint = this.a;
-        canvas.drawLine((getWidth() / 2.0f) + am.M(am.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(5.33f, 0.0f, this.b)), (getWidth() / 2.0f) + am.M(am.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(-5.33f, -7.0f, this.b)), paint);
-        canvas.drawLine((getWidth() / 2.0f) + am.M(am.U1(5.33f, 3.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(5.33f, 7.0f, this.b)), (getWidth() / 2.0f) + am.M(am.U1(-5.33f, -4.0f, this.b)), (getHeight() / 2.0f) + am.M(am.U1(-5.33f, 0.0f, this.b)), paint);
+    public final void a(mg3 mg3Var) {
+        x59 x59Var;
+        x59 x59Var2;
+        x59 x59Var3 = this.b;
+        gt2 gt2Var = d;
+        if (x59Var3 != gt2Var) {
+            mg3Var.d(x59Var3);
+            return;
+        }
+        synchronized (this) {
+            x59Var = this.b;
+            if (x59Var != gt2Var) {
+                x59Var2 = x59Var;
+            } else {
+                this.a = new et6(this.a, mg3Var, (byte) 13);
+                x59Var2 = null;
+            }
+        }
+        if (x59Var2 != null) {
+            mg3Var.d(x59Var);
+        }
     }
 
-    public void setProgress(float f) {
-        this.b = f;
-        invalidate();
+    @Override // x59
+    public final Object get() {
+        return this.b.get();
     }
 }

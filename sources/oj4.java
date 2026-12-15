@@ -1,55 +1,59 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.View;
+import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class oj4 extends AnimatorListenerAdapter {
+public final /* synthetic */ class oj4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ View d;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ Object e;
 
-    public oj4(h8b h8bVar, float f, int i) {
-        this.a = (byte) 1;
-        this.d = h8bVar;
-        this.b = f;
-        this.c = i;
+    public /* synthetic */ oj4(Object obj, boolean z, boolean z2, boolean z3, byte b) {
+        this.a = b;
+        this.e = obj;
+        this.b = z;
+        this.c = z2;
+        this.d = z3;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        float f = this.b;
-        int i = this.c;
-        View view = this.d;
-        switch (b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        kbd kbdVar;
+        pbd pbdVar;
+        switch (this.a) {
             case 0:
-                pj4 pj4Var = (pj4) view;
-                pj4Var.b(i == 5 ? 0.0f : -f, i + 1);
-                pj4Var.E = 0.0f;
-                pj4Var.invalidate();
-                break;
-            case 1:
-                h8b h8bVar = (h8b) view;
-                h8bVar.d0 = f;
-                if (h8bVar.getValue() != i) {
-                    h8bVar.e(h8bVar.getValue());
+                pj4 pj4Var = (pj4) this.e;
+                boolean z = this.b;
+                boolean z2 = this.c;
+                boolean z3 = this.d;
+                if (z) {
+                    sj4 sj4Var = pj4Var.K;
+                    sj4Var.a = true;
+                    sj4Var.b = true;
                 }
-                h8bVar.invalidate();
+                if (z2) {
+                    pj4Var.y = true;
+                }
+                long currentTimeMillis = System.currentTimeMillis();
+                if (z3 || Math.abs(pj4Var.b0 - currentTimeMillis) > 30) {
+                    pj4Var.b0 = currentTimeMillis;
+                    pj4Var.e0.run();
+                    break;
+                }
                 break;
             default:
-                ((a6d) view).c(i, f, false);
+                z zVar = (z) this.e;
+                boolean z4 = this.b;
+                boolean z5 = this.c;
+                boolean z6 = this.d;
+                if (!zVar.A && (kbdVar = zVar.R) != null && (pbdVar = kbdVar.g) != null && pbdVar.w && !pbdVar.x) {
+                    pbdVar.l(z4, z5, z6);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ oj4(View view, int i, float f, byte b) {
-        this.a = b;
-        this.d = view;
-        this.c = i;
-        this.b = f;
     }
 }

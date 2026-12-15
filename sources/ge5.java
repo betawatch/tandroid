@@ -1,165 +1,19 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-import org.telegram.messenger.support.LongSparseIntArray;
-import org.telegram.ui.LaunchActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ge5 extends ye9 {
-    public final LongSparseIntArray g3;
-    public final /* synthetic */ xe5 h3;
+public final class ge5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ sf5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ge5(xe5 xe5Var, LaunchActivity launchActivity) {
-        super(launchActivity, null);
-        this.h3 = xe5Var;
-        this.g3 = new LongSparseIntArray();
+    public ge5(sf5 sf5Var) {
+        this.a = sf5Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:31:0x008c  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x00ac  */
-    @Override // ye9, android.view.ViewGroup, android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        int i;
-        int i2;
-        View view;
-        ge5 ge5Var = this;
-        xe5 xe5Var = ge5Var.h3;
-        RectF rectF = xe5Var.l2;
-        LongSparseIntArray longSparseIntArray = xe5Var.n4;
-        ne5 ne5Var = xe5Var.M1;
-        boolean z = ne5Var.K != Float.MAX_VALUE;
-        LongSparseIntArray longSparseIntArray2 = ge5Var.g3;
-        longSparseIntArray2.clear();
-        for (int i3 = 0; i3 < longSparseIntArray.size(); i3++) {
-            longSparseIntArray2.put(longSparseIntArray.keyAt(i3), 1);
-        }
-        longSparseIntArray.clear();
-        int childCount = ge5Var.getChildCount();
-        float f2 = Float.MAX_VALUE;
-        float f3 = 0.0f;
-        int i4 = 0;
-        boolean z2 = false;
-        while (i4 < childCount) {
-            View childAt = ge5Var.getChildAt(i4);
-            zf9 H = ge5Var.H(childAt);
-            if (H == null || (i2 = H.f) == 3 || i2 == 4 || i2 == 5 || i2 == 6 || i2 == 7) {
-                i = childCount;
-            } else {
-                if (i2 == 1) {
-                    View view2 = H.a;
-                    if (view2 instanceof mh5) {
-                        mh5 mh5Var = (mh5) view2;
-                        view = childAt;
-                        i = childCount;
-                        longSparseIntArray.append(mh5Var.getPeerId(), 1);
-                        if (longSparseIntArray2.get(mh5Var.getPeerId(), 0) == 0) {
-                            z2 = true;
-                        } else {
-                            longSparseIntArray2.delete(mh5Var.getPeerId());
-                        }
-                        if (z) {
-                            f3 = Math.max(f3, view.getY() + view.getMeasuredHeight());
-                            f2 = Math.min(f2, Math.max(0.0f, view.getY()));
-                        } else if (!ne5Var.I.contains(H)) {
-                            f2 = Math.min(f2, Math.max(0, view.getTop()));
-                            f3 = Math.max(f3, view.getBottom());
-                        }
-                    }
-                }
-                i = childCount;
-                view = childAt;
-                if (z) {
-                }
-            }
-            i4++;
-            ge5Var = this;
-            childCount = i;
-        }
-        if (longSparseIntArray2.size() > 0) {
-            z2 = true;
-        }
-        if (z2) {
-            xe5Var.H1();
-        }
-        if (z) {
-            float f4 = ne5Var.K;
-            float f5 = ne5Var.F;
-            float f6 = 1.0f - f5;
-            f = (f2 * f5) + (f4 * f6);
-            f3 = (f3 * f5) + (f6 * ne5Var.J);
-        } else {
-            f = f2;
-        }
-        if (f2 != Float.MAX_VALUE) {
-            rectF.set((getMeasuredWidth() - (am.R1() ? Math.min(am.M(420.0f), getMeasuredWidth()) : getMeasuredWidth())) >> 1, f, getMeasuredWidth() - r4, Math.min(getMeasuredHeight() - getTranslationY(), f3));
-            canvas.drawRoundRect(rectF, am.M(13.0f), am.M(13.0f), xe5Var.s2);
-        }
-        canvas.save();
-        canvas.clipRect(0, 0, getMeasuredWidth(), getMeasuredHeight());
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view == this.h3.I4) {
-            return false;
-        }
-        return super.drawChild(canvas, view, j);
-    }
-
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        super.onLayout(z, i, i2, i3, i4);
-        ne5 ne5Var = this.h3.M1;
-        HashSet hashSet = ne5Var.I;
-        xe5 xe5Var = ne5Var.L;
-        HashSet hashSet2 = ne5Var.H;
-        if (ne5Var.G == null) {
-            hashSet2.clear();
-            hashSet2.addAll(ne5Var.q);
-            hashSet.clear();
-            hashSet.addAll(ne5Var.p);
-            ne5Var.J = 0.0f;
-            ne5Var.K = Float.MAX_VALUE;
-            if (hashSet2.isEmpty() && hashSet.isEmpty()) {
-                return;
-            }
-            ge5 ge5Var = xe5Var.F1;
-            int childCount = ge5Var.getChildCount();
-            for (int i6 = 0; i6 < childCount; i6++) {
-                View childAt = ge5Var.getChildAt(i6);
-                zf9 H = ge5Var.H(childAt);
-                if (H != null && (i5 = H.f) != 3 && i5 != 4 && i5 != 5 && i5 != 7 && !hashSet2.contains(H)) {
-                    ne5Var.J = Math.max(ne5Var.J, childAt.getY() + childAt.getMeasuredHeight());
-                    ne5Var.K = Math.min(ne5Var.K, Math.max(0.0f, childAt.getY()));
-                }
-            }
-            ne5Var.F = 0.0f;
-            ge5Var.invalidate();
-        }
-    }
-
-    @Override // ye9, android.view.View
-    public final void setVisibility(int i) {
-        if (getVisibility() != i) {
-            for (int i2 = 0; i2 < getChildCount(); i2++) {
-                View childAt = getChildAt(i2);
-                if (childAt instanceof ef5) {
-                    this.h3.z0((ef5) childAt, childAt.isAttachedToWindow() && i == 0);
-                }
-            }
-        }
-        super.setVisibility(i);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.a.M2 = null;
     }
 }

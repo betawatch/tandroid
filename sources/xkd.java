@@ -1,51 +1,32 @@
 // default package
 
-import java.util.Map;
-import java.util.Set;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class xkd implements isd {
-    public transient tid a;
-    public transient e3 b;
+public final class xkd extends c4 {
+    public static final Parcelable.Creator<xkd> CREATOR = new dkd((byte) 11);
+    public final long a;
 
-    public final Map a() {
-        e3 e3Var = this.b;
-        if (e3Var != null) {
-            return e3Var;
-        }
-        ald aldVar = (ald) this;
-        e3 e3Var2 = new e3(aldVar, aldVar.c, (byte) 2);
-        this.b = e3Var2;
-        return e3Var2;
-    }
-
-    public final Set b() {
-        tid tidVar = this.a;
-        if (tidVar != null) {
-            return tidVar;
-        }
-        ald aldVar = (ald) this;
-        tid tidVar2 = new tid(aldVar, aldVar.c);
-        this.a = tidVar2;
-        return tidVar2;
+    public xkd(long j) {
+        this.a = j;
     }
 
     public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof isd) {
-            return a().equals(((xkd) ((isd) obj)).a());
-        }
-        return false;
+        return (obj instanceof xkd) && this.a == ((xkd) obj).a;
     }
 
     public final int hashCode() {
-        return ((kr2) ((e3) a()).d).hashCode();
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a)});
     }
 
-    public final String toString() {
-        return ((kr2) ((e3) a()).d).toString();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 8);
+        parcel.writeLong(this.a);
+        c9f.s(parcel, r);
     }
 }

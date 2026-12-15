@@ -1,51 +1,30 @@
 // default package
 
-import java.util.ArrayList;
+import java.util.function.LongSupplier;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class uu2 extends v7d {
-    public final /* synthetic */ byte b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class uu2 extends lu2 {
+    public long d;
+    public long e;
+    public long f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ uu2(String str, p7d p7dVar, int i, byte b) {
-        super(str, p7dVar, i);
-        this.b = b;
+    public final vu2 u(yu2 yu2Var) {
+        long j = this.d;
+        r(j >= this.e && j <= this.f, Long.valueOf(j));
+        final long j2 = this.d;
+        vu2 vu2Var = new vu2(s(), new LongSupplier() { // from class: tu2
+            @Override // java.util.function.LongSupplier
+            public final long getAsLong() {
+                return j2;
+            }
+        }, this.e, this.f, this.a);
+        q(yu2Var, vu2Var);
+        return vu2Var;
     }
 
-    @Override // v7d
-    public final void a() {
-        byte b = this.b;
-        p7d p7dVar = this.a;
-        switch (b) {
-            case 0:
-                try {
-                    p7dVar.b();
-                    break;
-                } catch (q7d e) {
-                    hl4 hl4Var = p7dVar.d;
-                    hl4Var.d(e);
-                    ArrayList arrayList = (ArrayList) hl4Var.u();
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (i < size) {
-                        Object obj = arrayList.get(i);
-                        i++;
-                        e95 e95Var = (e95) obj;
-                        try {
-                            try {
-                                am.f3(new ou6((Object) e95Var.c, hl4Var.b, e95Var.a, (Object) "connect error: ".concat(f95.b(e)), (byte) 25));
-                            } catch (Throwable unused) {
-                            }
-                        } catch (Throwable unused2) {
-                            e95Var.getClass();
-                        }
-                    }
-                    return;
-                }
-            default:
-                p7dVar.d();
-                break;
-        }
+    public final void v() {
+        this.e = 0L;
+        this.f = Long.MAX_VALUE;
     }
 }

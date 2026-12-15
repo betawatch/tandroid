@@ -1,23 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public interface kaf {
-    boolean a(Object obj);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public abstract class kaf {
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
+    }
 
-    void b(Object obj);
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, kod kodVar);
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 
-    void d(Object obj, uj9 uj9Var);
+    public static boolean d(String str) {
+        return str == null || str.trim().length() == 0;
+    }
 
-    void e(a1f a1fVar, a1f a1fVar2);
-
-    boolean f(a1f a1fVar, a1f a1fVar2);
-
-    int g(a1f a1fVar);
-
-    Object zza();
-
-    int zzb(Object obj);
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
+    }
 }

@@ -1,387 +1,55 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.media.MediaMetadata;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.SystemClock;
-import android.renderscript.Allocation;
-import android.renderscript.Element;
-import android.renderscript.RenderScript;
-import android.renderscript.ScriptIntrinsicBlur;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$Token;
-import android.support.v4.media.session.a;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.ContextThemeWrapper;
-import android.view.View;
-import android.widget.Button;
-import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import org.telegram.messenger.beta.R;
+import android.app.Dialog;
+import android.content.res.Configuration;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d17 extends cq {
-    public static final /* synthetic */ int k0 = 0;
-    public final Context E;
-    public boolean F;
-    public boolean G;
-    public long H;
-    public final d1 I;
-    public RecyclerView J;
-    public b17 K;
-    public c17 L;
-    public HashMap M;
-    public p17 N;
-    public HashMap O;
-    public boolean P;
-    public boolean Q;
-    public boolean R;
-    public ImageButton S;
-    public Button T;
-    public ImageView U;
-    public View V;
-    public ImageView W;
-    public TextView X;
-    public TextView Y;
-    public String Z;
-    public it4 a0;
-    public final f07 b0;
-    public MediaDescriptionCompat c0;
-    public u07 d0;
-    public Bitmap e0;
-    public final r17 f;
-    public Uri f0;
-    public boolean g0;
-    public final sz6 h;
-    public Bitmap h0;
-    public int i0;
-    public final boolean j0;
-    public j17 n;
-    public p17 r;
-    public final ArrayList s;
-    public final ArrayList w;
-    public final ArrayList x;
-    public final ArrayList y;
+public class d17 extends oi3 {
+    public boolean B0 = false;
+    public dq C0;
+    public d27 D0;
 
-    static {
-        Log.isLoggable("MediaRouteCtrlDialog", 3);
-    }
-
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public d17(Context context) {
-        super(r2, r0 == 0 ? p2f.e(r2) : r0);
-        ContextThemeWrapper a = p2f.a(context, false);
-        int g = p2f.g(a, R.attr.mediaRouteTheme);
-        this.n = j17.c;
-        this.s = new ArrayList();
-        this.w = new ArrayList();
-        this.x = new ArrayList();
-        this.y = new ArrayList();
-        this.I = new d1(this, (byte) 9);
-        Context context2 = getContext();
-        this.E = context2;
-        this.f = r17.d(context2);
-        this.j0 = r17.g();
-        this.h = new sz6(this, (byte) 3);
-        this.r = r17.f();
-        this.b0 = new f07(this, (byte) 1);
-        h(r17.e());
-    }
-
-    public final void e(List list) {
-        for (int size = list.size() - 1; size >= 0; size--) {
-            p17 p17Var = (p17) list.get(size);
-            if (p17Var.d() || !p17Var.g || !p17Var.h(this.n) || this.r == p17Var) {
-                list.remove(size);
-            }
+    public d17() {
+        this.r0 = true;
+        Dialog dialog = this.w0;
+        if (dialog != null) {
+            dialog.setCancelable(true);
         }
     }
 
-    public final void f() {
-        Bitmap bitmap;
-        Uri uri;
-        Uri uri2;
-        Bitmap bitmap2;
-        MediaDescriptionCompat mediaDescriptionCompat = this.c0;
-        if (mediaDescriptionCompat == null) {
-            uri = null;
-            bitmap = null;
-        } else {
-            bitmap = mediaDescriptionCompat.e;
-            uri = mediaDescriptionCompat.f;
-        }
-        u07 u07Var = this.d0;
-        if (u07Var == null) {
-            bitmap2 = this.e0;
-            uri2 = this.f0;
-        } else {
-            Bitmap bitmap3 = u07Var.a;
-            uri2 = u07Var.b;
-            bitmap2 = bitmap3;
-        }
-        if (bitmap2 != bitmap || (bitmap2 == null && !Objects.equals(uri2, uri))) {
-            u07 u07Var2 = this.d0;
-            if (u07Var2 != null) {
-                u07Var2.cancel(true);
-            }
-            u07 u07Var3 = new u07(this);
-            this.d0 = u07Var3;
-            u07Var3.execute(new Void[0]);
-        }
-    }
-
-    public final void h(MediaSessionCompat$Token mediaSessionCompat$Token) {
-        MediaMetadataCompat mediaMetadataCompat;
-        it4 it4Var = this.a0;
-        f07 f07Var = this.b0;
-        if (it4Var != null) {
-            it4Var.T(f07Var);
-            this.a0 = null;
-        }
-        if (mediaSessionCompat$Token == null || !this.G) {
+    @Override // oi3, bt4
+    public final void I() {
+        super.I();
+        dq dqVar = this.C0;
+        if (dqVar == null || this.B0) {
             return;
         }
-        it4 it4Var2 = new it4(this.E, mediaSessionCompat$Token);
-        this.a0 = it4Var2;
-        it4Var2.R(f07Var);
-        MediaMetadata metadata = ((a) this.a0.b).a.getMetadata();
-        if (metadata != null) {
-            ot otVar = MediaMetadataCompat.d;
-            Parcel obtain = Parcel.obtain();
-            metadata.writeToParcel(obtain, 0);
-            obtain.setDataPosition(0);
-            mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-            obtain.recycle();
-            mediaMetadataCompat.b = metadata;
+        ((c17) dqVar).i(false);
+    }
+
+    @Override // oi3
+    public final Dialog P() {
+        if (this.B0) {
+            x17 x17Var = new x17(n());
+            this.C0 = x17Var;
+            x17Var.i(this.D0);
         } else {
-            mediaMetadataCompat = null;
+            this.C0 = new c17(n());
         }
-        this.c0 = mediaMetadataCompat != null ? mediaMetadataCompat.a() : null;
-        f();
-        k();
+        return this.C0;
     }
 
-    public final void i(j17 j17Var) {
-        if (j17Var == null) {
-            ih6.i("selector must not be null");
-            return;
-        }
-        if (this.n.equals(j17Var)) {
-            return;
-        }
-        this.n = j17Var;
-        if (this.G) {
-            r17 r17Var = this.f;
-            sz6 sz6Var = this.h;
-            r17Var.h(sz6Var);
-            r17Var.a(j17Var, sz6Var, 1);
-            l();
-        }
-    }
-
-    public final void j() {
-        Context context = this.E;
-        getWindow().setLayout(!context.getResources().getBoolean(R.bool.is_tablet) ? -1 : o2f.a(context), context.getResources().getBoolean(R.bool.is_tablet) ? -2 : -1);
-        this.e0 = null;
-        this.f0 = null;
-        f();
-        k();
-        n();
-    }
-
-    public final void k() {
-        Bitmap bitmap;
-        if ((this.N != null || this.P) ? true : !this.F) {
-            this.R = true;
-            return;
-        }
-        this.R = false;
-        if (!this.r.g() || this.r.d()) {
-            dismiss();
-        }
-        if (!this.g0 || (((bitmap = this.h0) != null && bitmap.isRecycled()) || this.h0 == null)) {
-            Bitmap bitmap2 = this.h0;
-            if (bitmap2 != null && bitmap2.isRecycled()) {
-                Log.w("MediaRouteCtrlDialog", "Can't set artwork image with recycled bitmap: " + this.h0);
-            }
-            this.W.setVisibility(8);
-            this.V.setVisibility(8);
-            this.U.setImageBitmap(null);
-        } else {
-            this.W.setVisibility(0);
-            this.W.setImageBitmap(this.h0);
-            this.W.setBackgroundColor(this.i0);
-            this.V.setVisibility(0);
-            Bitmap bitmap3 = this.h0;
-            RenderScript create = RenderScript.create(this.E);
-            Allocation createFromBitmap = Allocation.createFromBitmap(create, bitmap3);
-            Allocation createTyped = Allocation.createTyped(create, createFromBitmap.getType());
-            ScriptIntrinsicBlur create2 = ScriptIntrinsicBlur.create(create, Element.U8_4(create));
-            create2.setRadius(10.0f);
-            create2.setInput(createFromBitmap);
-            create2.forEach(createTyped);
-            Bitmap copy = bitmap3.copy(bitmap3.getConfig(), true);
-            createTyped.copyTo(copy);
-            createFromBitmap.destroy();
-            createTyped.destroy();
-            create2.destroy();
-            create.destroy();
-            this.U.setImageBitmap(copy);
-        }
-        this.g0 = false;
-        this.h0 = null;
-        this.i0 = 0;
-        MediaDescriptionCompat mediaDescriptionCompat = this.c0;
-        CharSequence charSequence = mediaDescriptionCompat == null ? null : mediaDescriptionCompat.b;
-        boolean isEmpty = TextUtils.isEmpty(charSequence);
-        MediaDescriptionCompat mediaDescriptionCompat2 = this.c0;
-        CharSequence charSequence2 = mediaDescriptionCompat2 != null ? mediaDescriptionCompat2.c : null;
-        boolean isEmpty2 = TextUtils.isEmpty(charSequence2);
-        TextView textView = this.X;
-        if (isEmpty) {
-            textView.setText(this.Z);
-        } else {
-            textView.setText(charSequence);
-        }
-        TextView textView2 = this.Y;
-        if (isEmpty2) {
-            textView2.setVisibility(8);
-        } else {
-            textView2.setText(charSequence2);
-            this.Y.setVisibility(0);
-        }
-    }
-
-    public final void l() {
-        ArrayList arrayList = this.s;
-        arrayList.clear();
-        ArrayList arrayList2 = this.w;
-        arrayList2.clear();
-        ArrayList arrayList3 = this.x;
-        arrayList3.clear();
-        arrayList.addAll(DesugarCollections.unmodifiableList(this.r.v));
-        o17 o17Var = this.r.a;
-        r17.b();
-        for (p17 p17Var : DesugarCollections.unmodifiableList(o17Var.b)) {
-            w64 b = this.r.b(p17Var);
-            if (b != null) {
-                f17 f17Var = (f17) b.b;
-                if (f17Var != null && f17Var.d) {
-                    arrayList2.add(p17Var);
-                }
-                if (f17Var != null && f17Var.e) {
-                    arrayList3.add(p17Var);
-                }
+    @Override // bt4, android.content.ComponentCallbacks
+    public final void onConfigurationChanged(Configuration configuration) {
+        this.V = true;
+        dq dqVar = this.C0;
+        if (dqVar != null) {
+            if (this.B0) {
+                ((x17) dqVar).j();
+            } else {
+                ((c17) dqVar).s();
             }
         }
-        e(arrayList2);
-        e(arrayList3);
-        uz6 uz6Var = uz6.d;
-        Collections.sort(arrayList, uz6Var);
-        Collections.sort(arrayList2, uz6Var);
-        Collections.sort(arrayList3, uz6Var);
-        this.K.G();
-    }
-
-    public final void n() {
-        if (this.G) {
-            if (SystemClock.uptimeMillis() - this.H < 300) {
-                d1 d1Var = this.I;
-                d1Var.removeMessages(1);
-                d1Var.sendEmptyMessageAtTime(1, this.H + 300);
-                return;
-            }
-            if ((this.N != null || this.P) ? true : !this.F) {
-                this.Q = true;
-                return;
-            }
-            this.Q = false;
-            if (!this.r.g() || this.r.d()) {
-                dismiss();
-            }
-            this.H = SystemClock.uptimeMillis();
-            this.K.F();
-        }
-    }
-
-    public final void o() {
-        if (this.Q) {
-            n();
-        }
-        if (this.R) {
-            k();
-        }
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.G = true;
-        this.f.a(this.n, this.h, 1);
-        l();
-        h(r17.e());
-    }
-
-    @Override // cq, qs2, android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        setContentView(R.layout.mr_cast_dialog);
-        View decorView = getWindow().getDecorView();
-        Context context = this.E;
-        decorView.setBackgroundColor(context.getColor(p2f.h(context) ? R.color.mr_dynamic_dialog_background_light : R.color.mr_dynamic_dialog_background_dark));
-        ImageButton imageButton = (ImageButton) findViewById(R.id.mr_cast_close_button);
-        this.S = imageButton;
-        imageButton.setColorFilter(-1);
-        this.S.setOnClickListener(new t07(this, (byte) 0));
-        Button button = (Button) findViewById(R.id.mr_cast_stop_button);
-        this.T = button;
-        button.setTextColor(-1);
-        this.T.setOnClickListener(new t07(this, (byte) 1));
-        this.K = new b17(this);
-        RecyclerView recyclerView = (RecyclerView) findViewById(R.id.mr_cast_list);
-        this.J = recyclerView;
-        recyclerView.setAdapter(this.K);
-        this.J.setLayoutManager(new pa6());
-        this.L = new c17(this);
-        this.M = new HashMap();
-        this.O = new HashMap();
-        this.U = (ImageView) findViewById(R.id.mr_cast_meta_background);
-        this.V = findViewById(R.id.mr_cast_meta_black_scrim);
-        this.W = (ImageView) findViewById(R.id.mr_cast_meta_art);
-        TextView textView = (TextView) findViewById(R.id.mr_cast_meta_title);
-        this.X = textView;
-        textView.setTextColor(-1);
-        TextView textView2 = (TextView) findViewById(R.id.mr_cast_meta_subtitle);
-        this.Y = textView2;
-        textView2.setTextColor(-1);
-        this.Z = context.getResources().getString(R.string.mr_cast_dialog_title_view_placeholder);
-        this.F = true;
-        j();
-    }
-
-    @Override // android.app.Dialog, android.view.Window.Callback
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.G = false;
-        this.f.h(this.h);
-        this.I.removeCallbacksAndMessages(null);
-        h(null);
     }
 }

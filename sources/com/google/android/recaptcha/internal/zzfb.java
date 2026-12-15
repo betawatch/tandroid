@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzfb extends hob implements rv4 {
+final class zzfb extends spb implements ew4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ zzxn zzc;
@@ -13,23 +13,23 @@ final class zzfb extends hob implements rv4 {
     private /* synthetic */ Object zze;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzfb(zzfp zzfpVar, zzxn zzxnVar, long j, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzfb(zzfp zzfpVar, zzxn zzxnVar, long j, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zzb = zzfpVar;
         this.zzc = zzxnVar;
         this.zzd = j;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        zzfb zzfbVar = new zzfb(this.zzb, this.zzc, this.zzd, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        zzfb zzfbVar = new zzfb(this.zzb, this.zzc, this.zzd, qz2Var);
         zzfbVar.zze = obj;
         return zzfbVar;
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfb) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzfb) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x004f, code lost:
@@ -49,13 +49,13 @@ final class zzfb extends hob implements rv4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        xfa children;
+        cha children;
         zzhk zzhkVar;
         int i = this.zza;
-        zz2 zz2Var = zz2.a;
+        m03 m03Var = m03.a;
         try {
             if (i == 0) {
-                w6f.b(obj);
+                q8f.b(obj);
                 zzhkVar = (zzhk) this.zze;
                 zzfp zzfpVar = this.zzb;
                 zzxn zzxnVar = this.zzc;
@@ -68,31 +68,31 @@ final class zzfb extends hob implements rv4 {
             } else {
                 if (i != 1) {
                     if (i == 2) {
-                        w6f.b(obj);
-                        return mhc.a;
+                        q8f.b(obj);
+                        return fjc.a;
                     }
                     zzcg zzcgVar = (zzcg) this.zze;
-                    w6f.b(obj);
+                    q8f.b(obj);
                     throw zzcgVar;
                 }
                 zzhkVar = (zzhk) this.zze;
-                w6f.b(obj);
+                q8f.b(obj);
             }
             this.zze = null;
             this.zza = 2;
         } catch (zzcg e) {
             zzfp zzfpVar2 = this.zzb;
-            t06 t06Var = (t06) zzfp.zzf(zzfpVar2).zzd().c().get(cl5.c);
-            if (t06Var != null && (children = t06Var.getChildren()) != null) {
+            p16 p16Var = (p16) zzfp.zzf(zzfpVar2).zzd().c().get(xl5.c);
+            if (p16Var != null && (children = p16Var.getChildren()) != null) {
                 Iterator it = children.iterator();
                 while (it.hasNext()) {
-                    ((t06) it.next()).cancel(null);
+                    ((p16) it.next()).cancel(null);
                 }
             }
-            List a = cga.a(nze.b(zzfp.zzf(zzfpVar2).zzd().c()).getChildren());
+            List a = hha.a(i1f.b(zzfp.zzf(zzfpVar2).zzd().c()).getChildren());
             this.zze = e;
             this.zza = 3;
-            if (k1e.b(a, this) != zz2Var) {
+            if (c3e.b(a, this) != m03Var) {
                 throw e;
             }
         }

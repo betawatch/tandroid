@@ -1,74 +1,135 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.widget.TextView;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.Locale;
+import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class bhc extends TextView {
-    public boolean a;
-    public final fn b;
-    public bk2 c;
+public final class bhc extends zf9 {
+    public final Context c;
+    public final /* synthetic */ TwoStepVerificationActivity d;
 
-    public bhc(Activity activity) {
-        super(activity);
-        this.b = new fn(this, 0L, 350L, r63.h);
+    public bhc(TwoStepVerificationActivity twoStepVerificationActivity, Context context) {
+        this.d = twoStepVerificationActivity;
+        this.c = context;
     }
 
-    public final void a(boolean z, boolean z2) {
-        this.a = z;
-        boolean z3 = true;
-        if (!z2) {
-            this.b.f(z, true);
-        }
-        if (!isPressed() && !z) {
-            z3 = false;
-        }
-        super.setPressed(z3);
-        invalidate();
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        return bh9Var.f == 0;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.b.d(this.a);
-        if (d <= 0.0f) {
-            super.onDraw(canvas);
+    @Override // fg9
+    public final int b() {
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (twoStepVerificationActivity.x || twoStepVerificationActivity.E == null) {
+            return 0;
+        }
+        return twoStepVerificationActivity.W;
+    }
+
+    @Override // fg9
+    public final int d(int i) {
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (i == twoStepVerificationActivity.L || i == twoStepVerificationActivity.O || i == twoStepVerificationActivity.V) {
+            return 1;
+        }
+        if (i == twoStepVerificationActivity.P) {
+            return 2;
+        }
+        if (i == twoStepVerificationActivity.R) {
+            return 3;
+        }
+        return i == twoStepVerificationActivity.S ? 4 : 0;
+    }
+
+    @Override // fg9
+    public final void t(bh9 bh9Var, int i) {
+        int i2;
+        int i3;
+        int i4 = bh9Var.f;
+        View view = bh9Var.a;
+        TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+        if (i4 != 0) {
+            if (i4 == 1) {
+                fvb fvbVar = (fvb) view;
+                if (i == twoStepVerificationActivity.L) {
+                    fvbVar.setText(fi6.M0(2131745182, null));
+                    return;
+                }
+                if (i == twoStepVerificationActivity.O) {
+                    fvbVar.setText(fi6.M0(2131751101, null));
+                    return;
+                } else {
+                    if (i == twoStepVerificationActivity.V) {
+                        int max = Math.max(1, twoStepVerificationActivity.E.pending_reset_date - twoStepVerificationActivity.getConnectionsManager().getCurrentTime());
+                        fvbVar.setText(fi6.a0("RestorePasswordResetIn", null, 2131745708, max > 86400 ? fi6.G(max / 86400, "Days", new Object[0]) : max >= 3600 ? fi6.G(max / 3600, "Hours", new Object[0]) : String.format(Locale.US, "%02d:%02d", Integer.valueOf(max / 60), Integer.valueOf(max % 60))));
+                        return;
+                    }
+                    return;
+                }
+            }
             return;
         }
-        if (d < 1.0f) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) ((1.0f - d) * 255.0f), 31);
-            float f = 1.0f - (0.2f * d);
-            canvas2.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
-            canvas2.translate(0.0f, am.M(-12.0f) * d);
-            super.onDraw(canvas2);
-            canvas2.restore();
+        nwb nwbVar = (nwb) view;
+        if (i == twoStepVerificationActivity.T || i == twoStepVerificationActivity.U) {
+            xyb.X(nwbVar.getTextView(), vxb.k6, null);
         } else {
-            canvas2 = canvas;
+            xyb.X(nwbVar.getTextView(), vxb.A6, null);
         }
-        if (this.c == null) {
-            bk2 bk2Var = new bk2(am.M(16.0f), am.M(2.0f), getCurrentTextColor());
-            this.c = bk2Var;
-            bk2Var.setCallback(this);
+        i2 = twoStepVerificationActivity.changePasswordRow;
+        if (i == i2) {
+            nwbVar.b(fi6.M0(2131752516, null), true);
+            return;
         }
-        this.c.b(getCurrentTextColor());
-        float f2 = 1.0f - d;
-        this.c.setBounds(getWidth() / 2, (getHeight() / 2) + ((int) (am.M(12.0f) * f2)), getWidth() / 2, (getHeight() / 2) + ((int) (f2 * am.M(12.0f))));
-        this.c.setAlpha((int) (d * 255.0f));
-        this.c.draw(canvas2);
-        invalidate();
+        if (i == twoStepVerificationActivity.K) {
+            nwbVar.b(fi6.M0(2131745183, null), true);
+            return;
+        }
+        i3 = twoStepVerificationActivity.turnPasswordOffRow;
+        if (i == i3) {
+            nwbVar.b(fi6.M0(2131743500, null), true);
+            return;
+        }
+        if (i == twoStepVerificationActivity.N) {
+            nwbVar.b(fi6.M0(2131752506, null), false);
+            return;
+        }
+        if (i == twoStepVerificationActivity.M) {
+            nwbVar.b(fi6.M0(2131745149, null), false);
+        } else if (i == twoStepVerificationActivity.T) {
+            nwbVar.b(fi6.M0(twoStepVerificationActivity.E.pending_reset_date == 0 ? 2131750545 : 2131745732, null), false);
+        } else if (i == twoStepVerificationActivity.U) {
+            nwbVar.b(fi6.M0(2131752546, null), false);
+        }
     }
 
-    @Override // android.view.View
-    public final void setPressed(boolean z) {
-        super.setPressed(z || this.a);
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.c == drawable || super.verifyDrawable(drawable);
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View nwbVar;
+        Context context = this.c;
+        if (i != 0) {
+            TwoStepVerificationActivity twoStepVerificationActivity = this.d;
+            if (i == 2) {
+                nwbVar = twoStepVerificationActivity.d;
+                bm.E2(nwbVar);
+            } else if (i != 3) {
+                nwbVar = i != 4 ? new fvb(context) : new wla(context, (ms9) null);
+            } else {
+                nwbVar = twoStepVerificationActivity.n;
+                bm.E2(nwbVar);
+            }
+        } else {
+            nwbVar = new nwb(context);
+        }
+        kf9 kf9Var = new kf9(nwbVar);
+        if (i != 2 && i != 3) {
+            return kf9Var;
+        }
+        kf9Var.q(false);
+        return kf9Var;
     }
 }

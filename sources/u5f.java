@@ -1,64 +1,40 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class u5f {
-    /* JADX WARN: Removed duplicated region for block: B:18:0x002e  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0020  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static final Object a(kw8 kw8Var, kg4 kg4Var, ez2 ez2Var) {
-        jw8 jw8Var;
-        int i;
-        try {
-            if (ez2Var instanceof jw8) {
-                jw8Var = (jw8) ez2Var;
-                int i2 = jw8Var.c;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    jw8Var.c = i2 - TLObject.FLAG_31;
-                    Object obj = jw8Var.b;
-                    i = jw8Var.c;
-                    if (i != 0) {
-                        w6f.b(obj);
-                        if (jw8Var.getContext().get(cl5.c) != kw8Var) {
-                            xpb.d("awaitClose() can only be invoked from the producer context");
-                            return null;
-                        }
-                        jw8Var.a = kg4Var;
-                        jw8Var.c = 1;
-                        gc1 gc1Var = new gc1(1, zye.a(jw8Var));
-                        gc1Var.s();
-                        kw8Var.S(new m43(gc1Var, (byte) 1));
-                        Object q = gc1Var.q();
-                        zz2 zz2Var = zz2.a;
-                        if (q == zz2Var) {
-                            return zz2Var;
-                        }
-                    } else {
-                        if (i != 1) {
-                            xpb.d("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        kg4Var = jw8Var.a;
-                        w6f.b(obj);
-                    }
-                    kg4Var.invoke();
-                    return mhc.a;
-                }
-            }
-            if (i != 0) {
-            }
-            kg4Var.invoke();
-            return mhc.a;
-        } catch (Throwable th) {
-            kg4Var.invoke();
-            throw th;
+public final class u5f extends jhe {
+    private static final u5f zzb;
+    private int zzd;
+    private int zze;
+
+    static {
+        u5f u5fVar = new u5f();
+        zzb = u5fVar;
+        jhe.k(u5f.class, u5fVar);
+    }
+
+    public static u5f n() {
+        return zzb;
+    }
+
+    @Override // jhe
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        jw8Var = new jw8(ez2Var);
-        Object obj2 = jw8Var.b;
-        i = jw8Var.c;
+        if (i2 == 2) {
+            return new bqe(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", f6e.i});
+        }
+        if (i2 == 3) {
+            return new u5f();
+        }
+        if (i2 == 4) {
+            return new l4e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
+        }
+        throw null;
     }
 }

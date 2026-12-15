@@ -1,27 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class k0f extends c4 {
-    public static final Parcelable.Creator<k0f> CREATOR = new eve((byte) 17);
-    public Bundle a;
-    public hb4[] b;
-    public int c;
-    public cv2 d;
+public final class k0f implements cz7 {
+    public static final k0f a = new k0f();
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.b(parcel, 1, this.a);
-        i7f.o(parcel, 2, this.b, i);
-        int i2 = this.c;
-        i7f.q(parcel, 3, 4);
-        parcel.writeInt(i2);
-        i7f.k(parcel, 4, this.d, i);
-        i7f.s(parcel, r);
+    static {
+        c4c.y(c4c.p(nxd.class, c4c.t(c4c.p(nxd.class, new ivd(1)), 2)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

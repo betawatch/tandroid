@@ -1,40 +1,42 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.TimeUnit;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vgd implements ce8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ TaskCompletionSource b;
-    public final /* synthetic */ de8 c;
-
-    public vgd(BasePendingResult basePendingResult, TaskCompletionSource taskCompletionSource, de8 de8Var) {
-        this.a = basePendingResult;
-        this.b = taskCompletionSource;
-        this.c = de8Var;
+public final class vgd extends w55 {
+    @Override // rh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        return queryLocalInterface instanceof fid ? (fid) queryLocalInterface : new fid(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
-    @Override // ce8
-    public final void a(Status status) {
-        if (!status.b()) {
-            this.b.setException(wzd.a(status));
-            return;
-        }
-        BasePendingResult basePendingResult = this.a;
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        f5f.j("Result has already been consumed.", !basePendingResult.j);
-        try {
-            if (!basePendingResult.d.await(0L, timeUnit)) {
-                basePendingResult.e(Status.n);
-            }
-        } catch (InterruptedException unused) {
-            basePendingResult.e(Status.f);
-        }
-        f5f.j("Result is not ready.", basePendingResult.g());
-        this.b.setResult(this.c.B(basePendingResult.j()));
+    @Override // rh0
+    public final vb4[] f() {
+        return itd.c;
+    }
+
+    @Override // rh0
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override // rh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override // rh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override // rh0
+    public final boolean p() {
+        return true;
     }
 }

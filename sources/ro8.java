@@ -1,23 +1,25 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ro8 {
+    public final fo4 a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ro8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ so8 a;
-
-    public ro8(so8 so8Var) {
-        this.a = so8Var;
+    public ro8(fo4 fo4Var) {
+        this.a = fo4Var;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.a.c.e();
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj instanceof ro8) {
+            return this.a.equals(((ro8) obj).a);
+        }
+        return false;
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.a.c.f();
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

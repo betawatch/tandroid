@@ -1,157 +1,19 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.util.Log;
-import java.io.File;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wxe extends h55 {
-    public final ExecutorService F;
-    public final sh9 G;
-    public final sh9 H;
-    public final sh9 I;
-    public final sh9 J;
-    public final sh9 K;
-    public final sh9 L;
-    public final sh9 M;
-    public final sh9 N;
-    public final sh9 O;
-    public final sh9 P;
-    public final gze Q;
+public final class wxe implements cz7 {
+    public static final wxe a = new wxe();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wxe(qg4 qg4Var, n55 n55Var, o55 o55Var, Context context, Looper looper) {
-        super(14, qg4Var, n55Var, o55Var, context, looper);
-        ExecutorService unconfigurableExecutorService = Executors.unconfigurableExecutorService(Executors.newCachedThreadPool());
-        gze a = gze.a(context);
-        this.G = new sh9();
-        this.H = new sh9();
-        this.I = new sh9();
-        this.J = new sh9();
-        this.K = new sh9();
-        this.L = new sh9();
-        this.M = new sh9();
-        this.N = new sh9();
-        this.O = new sh9();
-        this.P = new sh9();
-        f5f.h(unconfigurableExecutorService);
-        this.F = unconfigurableExecutorService;
-        this.Q = a;
-        File file = new File(new File(context.getFilesDir(), "wearos_assets"), "streamtmp");
-        file.mkdirs();
-        File[] listFiles = file.listFiles();
-        if (listFiles != null) {
-            for (File file2 : listFiles) {
-                file2.delete();
-            }
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // rh0
-    public final void a(ph0 ph0Var) {
-        hpd hpdVar = this.k;
-        AtomicInteger atomicInteger = this.C;
-        Context context = this.h;
-        if (!v()) {
-            try {
-                Bundle bundle = context.getPackageManager().getApplicationInfo("com.google.android.wearable.app.cn", 128).metaData;
-                int i = bundle != null ? bundle.getInt("com.google.android.wearable.api.version", 0) : 0;
-                if (i < 8600000) {
-                    Log.w("WearableClient", "The Wear OS app is out of date. Requires API version 8600000 but found " + i);
-                    Intent intent = new Intent("com.google.android.wearable.app.cn.UPDATE_ANDROID_WEAR").setPackage("com.google.android.wearable.app.cn");
-                    if (context.getPackageManager().resolveActivity(intent, 65536) == null) {
-                        intent = new Intent("android.intent.action.VIEW", Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.wearable.app.cn").build());
-                    }
-                    PendingIntent activity = PendingIntent.getActivity(context, 0, intent, u0e.a);
-                    f5f.i(ph0Var, "Connection progress callbacks cannot be null.");
-                    this.o = ph0Var;
-                    hpdVar.sendMessage(hpdVar.obtainMessage(3, atomicInteger.get(), 6, activity));
-                    return;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                f5f.i(ph0Var, "Connection progress callbacks cannot be null.");
-                this.o = ph0Var;
-                hpdVar.sendMessage(hpdVar.obtainMessage(3, atomicInteger.get(), 16, null));
-                return;
-            }
-        }
-        super.a(ph0Var);
-    }
-
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
-        return queryLocalInterface instanceof ade ? (ade) queryLocalInterface : new ade(iBinder, "com.google.android.gms.wearable.internal.IWearableService", (byte) 9);
-    }
-
-    @Override // rh0
-    public final hb4[] f() {
-        return osd.a;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 8600000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.wearable.internal.IWearableService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.wearable.BIND";
-    }
-
-    @Override // rh0
-    public final String o() {
-        return this.Q.b() ? "com.google.android.wearable.app.cn" : "com.google.android.gms";
-    }
-
-    @Override // rh0
-    public final void u(int i, IBinder iBinder, Bundle bundle, int i2) {
-        if (Log.isLoggable("WearableClient", 2)) {
-            Log.v("WearableClient", "onPostInitHandler: statusCode " + i);
-        }
-        if (i == 0) {
-            this.G.a(iBinder);
-            this.H.a(iBinder);
-            this.I.a(iBinder);
-            this.K.a(iBinder);
-            this.L.a(iBinder);
-            this.M.a(iBinder);
-            this.N.a(iBinder);
-            this.O.a(iBinder);
-            this.P.a(iBinder);
-            this.J.a(iBinder);
-            i = 0;
-        }
-        super.u(i, iBinder, bundle, i2);
-    }
-
-    @Override // rh0
-    public final boolean v() {
-        return !this.Q.b();
-    }
-
-    @Override // rh0
-    public final boolean x() {
-        return true;
+        throw null;
     }
 }

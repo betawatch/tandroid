@@ -1,76 +1,49 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wi5 extends LinearLayout implements bwb {
-    public final hw3 a;
-    public boolean b;
-    public int c;
-    public ti5 d;
-    public String e;
-    public final vi5 f;
-    public final /* synthetic */ zi5 h;
+public final class wi5 extends tcb {
+    public final /* synthetic */ byte L;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wi5(zi5 zi5Var, Context context) {
-        super(context);
-        this.h = zi5Var;
-        this.f = new vi5(this);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        hxb.X(textView, jwb.j5, null);
-        textView.setText("t.me/addemoji/");
-        hw3 hw3Var = new hw3(context, null);
-        this.a = hw3Var;
-        hw3Var.setLines(1);
-        hw3Var.setSingleLine(true);
-        hw3Var.setInputType(TLObject.FLAG_14);
-        hw3Var.setTextSize(1, 16.0f);
-        hxb.X(hw3Var, jwb.Le, null);
-        hxb.G(hw3Var, jwb.Yc, null);
-        hxb.C(hw3Var, jwb.lg, null);
-        int i = jwb.Me;
-        hxb.l(hw3Var, 34, i, null);
-        hxb.D(hw3Var, i, null);
-        hxb.l(hw3Var, 30, jwb.Ne, null);
-        hxb.l(hw3Var, 36, jwb.mg, null);
-        hw3Var.setBackground(null);
-        hw3Var.setHint(jh6.M0(2131754426, null));
-        addView(textView, b1f.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(hw3Var, b1f.t(-1, -2, 16, -4, 0, 0, 0));
-        hxb.h(jwb.d6, null, this);
-        setPadding(0, am.M(5.0f), 0, am.M(5.0f));
-        setWillNotDraw(false);
+    public /* synthetic */ wi5(Context context, View view, int i, rxb rxbVar, byte b) {
+        super(context, view, i, rxbVar);
+        this.L = b;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.b) {
-            canvas.drawLine(am.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, jwb.j0);
+    @Override // tcb, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.L) {
+            case 0:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().w0(false);
+                break;
+            case 1:
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().w0(false);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
         }
     }
 
-    @Override // bwb
-    public final void updateColors() {
-        hw3 hw3Var = this.a;
-        try {
-            hw3Var.setHintColor(jwb.x0(null, jwb.Me, false));
-            hw3Var.setCursorColor(jwb.x0(null, jwb.Ne, false));
-            hw3Var.setHandlesColor(jwb.x0(null, jwb.mg, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+    @Override // tcb, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.L) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
+                    break;
+                }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

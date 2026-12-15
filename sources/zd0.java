@@ -1,82 +1,107 @@
 // default package
 
-import android.opengl.GLES20;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class zd0 {
-    public int a;
-    public int b;
-    public int c;
+public class zd0 implements u7a {
+    public final /* synthetic */ byte a;
+    public final long b;
+    public final Object c;
 
-    public zd0(String str, String str2) {
-        int l = vv9.l(35633, str);
-        this.b = l;
-        int l2 = vv9.l(35632, str2);
-        this.c = l2;
-        int glCreateProgram = GLES20.glCreateProgram();
-        GLES20.glAttachShader(glCreateProgram, l);
-        GLES20.glAttachShader(glCreateProgram, l2);
-        GLES20.glBindAttribLocation(glCreateProgram, 0, "aPosition");
-        GLES20.glBindAttribLocation(glCreateProgram, 1, "aTextureCoord");
-        GLES20.glLinkProgram(glCreateProgram);
-        int[] iArr = new int[1];
-        GLES20.glGetProgramiv(glCreateProgram, 35714, iArr, 0);
-        if (iArr[0] == 0) {
-            String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
-            GLES20.glDeleteProgram(glCreateProgram);
-            xpb.d(j10.i("Unable to link program: ", glGetProgramInfoLog));
-            throw null;
-        }
-        this.a = glCreateProgram;
-        int glGetUniformLocation = GLES20.glGetUniformLocation(glCreateProgram, "sTexture");
-        GLES20.glUseProgram(glCreateProgram);
-        GLES20.glUniform1i(glGetUniformLocation, 0);
+    public zd0(long j, long j2) {
+        this.a = (byte) 2;
+        this.b = j;
+        w7a w7aVar = j2 == 0 ? w7a.c : new w7a(0L, j2);
+        this.c = new t7a(w7aVar, w7aVar);
     }
 
-    public static zd0 a(int i, byte[] bArr) {
-        kj5 kj5Var = new kj5();
-        kj5Var.a = bArr;
-        kj5Var.b = Math.min(i, bArr.length);
-        if (kj5Var.b() != -1590787827) {
-            return null;
+    @Override // u7a
+    public final boolean d() {
+        switch (this.a) {
+            case 0:
+            case 1:
+                return true;
+            default:
+                return false;
         }
-        kj5Var.c();
-        kj5Var.b();
-        int b = kj5Var.b();
-        if (kj5Var.d || b <= 0) {
-            return null;
-        }
-        int b2 = kj5Var.b();
-        kj5Var.c();
-        int b3 = kj5Var.b();
-        kj5Var.b();
-        if (kj5Var.d || b2 < 0) {
-            return null;
-        }
-        long j = kj5Var.c + b2;
-        if (j > i) {
-            return null;
-        }
-        int i2 = (int) j;
-        return new zd0(b3, i2, i - i2);
     }
 
-    public final void b() {
-        GLES20.glDeleteProgram(this.a);
-        GLES20.glDeleteShader(this.b);
-        GLES20.glDeleteShader(this.c);
+    @Override // u7a
+    public final boolean e() {
+        byte b = this.a;
+        return false;
     }
 
-    public /* synthetic */ zd0(int i, int i2, int i3) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
+    @Override // u7a
+    public final t7a f(long j) {
+        long j2;
+        long j3;
+        byte b = this.a;
+        int i = 1;
+        Object obj = this.c;
+        switch (b) {
+            case 0:
+                be0 be0Var = (be0) obj;
+                t7a b2 = be0Var.i[0].b(j);
+                while (true) {
+                    ek2[] ek2VarArr = be0Var.i;
+                    if (i >= ek2VarArr.length) {
+                        return b2;
+                    }
+                    t7a b3 = ek2VarArr[i].b(j);
+                    if (b3.a.b < b2.a.b) {
+                        b2 = b3;
+                    }
+                    i++;
+                }
+            case 1:
+                bo4 bo4Var = (bo4) obj;
+                bo4Var.k.getClass();
+                r37 r37Var = bo4Var.k;
+                long[] jArr = (long[]) r37Var.b;
+                long[] jArr2 = (long[]) r37Var.c;
+                int f = gmc.f(jArr, gmc.j((bo4Var.e * j) / 1000000, 0L, bo4Var.j - 1), false);
+                if (f == -1) {
+                    j3 = 0;
+                    j2 = 0;
+                } else {
+                    j2 = jArr[f];
+                    j3 = jArr2[f];
+                }
+                int i2 = bo4Var.e;
+                long j4 = (j2 * 1000000) / i2;
+                long j5 = this.b;
+                w7a w7aVar = new w7a(j4, j3 + j5);
+                if (j4 == j || f == jArr.length - 1) {
+                    return new t7a(w7aVar, w7aVar);
+                }
+                int i3 = f + 1;
+                return new t7a(w7aVar, new w7a((jArr[i3] * 1000000) / i2, j5 + jArr2[i3]));
+            default:
+                return (t7a) obj;
+        }
     }
 
-    public zd0() {
-        this.a = 0;
-        this.b = 0;
-        this.c = 0;
+    @Override // u7a
+    public final long h() {
+        switch (this.a) {
+            case 0:
+                return this.b;
+            case 1:
+                return ((bo4) this.c).b();
+            default:
+                return this.b;
+        }
+    }
+
+    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
+    public zd0(long j) {
+        this(j, 0L);
+        this.a = (byte) 2;
+    }
+
+    public /* synthetic */ zd0(Object obj, long j, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = j;
     }
 }

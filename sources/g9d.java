@@ -1,116 +1,92 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_bots;
+import android.util.Base64;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class g9d {
-    public long A;
-    public boolean B;
-    public boolean C;
-    public int D;
-    public int E;
-    public int F;
-    public int G;
-    public double H;
-    public double I;
-    public double J;
-    public long K;
-    public boolean L;
-    public int M;
-    public boolean N;
-    public final Runnable O;
-    public final String a;
-    public final int b;
-    public final long c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final byte[] g;
-    public final boolean h;
-    public final boolean i;
-    public final boolean j;
-    public final boolean k;
-    public final long l;
-    public final String m;
-    public final long n;
-    public final boolean o;
-    public at0 p;
-    public String q;
-    public String r;
-    public long s;
-    public TLRPC.TL_messageMediaWidget t;
-    public String u;
-    public q9d v;
-    public au9 w;
-    public final ArrayList x;
-    public au9 y;
-    public int z;
+public final /* synthetic */ class g9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ j9d b;
 
-    public g9d(String str, int i, long j, int i2, long j2, TLRPC.TL_messageMediaWidget tL_messageMediaWidget, boolean z) {
-        this.x = new ArrayList();
-        this.O = new j2d(this, (byte) 9);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-        this.n = j2;
-        this.e = Math.max(0, tL_messageMediaWidget.width);
-        this.f = Math.max(0, tL_messageMediaWidget.height);
-        this.g = tL_messageMediaWidget.payload;
-        this.k = z;
-        boolean z2 = !z && tL_messageMediaWidget.is_copy;
-        this.h = z2;
-        this.i = !z && tL_messageMediaWidget.can_query && i2 > 0;
-        this.j = !z && tL_messageMediaWidget.background_query && i2 > 0;
-        this.l = tL_messageMediaWidget.widget_id;
-        String str2 = null;
-        if (!z && !z2) {
-            if (fi3.D(j)) {
-                str2 = "private";
-            } else {
-                TLRPC.Chat M0 = li7.s1(i).M0(Long.valueOf(-j));
-                if (M0 != null) {
-                    str2 = !ve2.T(M0) ? "group" : M0.megagroup ? "supergroup" : "channel";
-                }
+    public /* synthetic */ g9d(j9d j9dVar, byte b) {
+        this.a = b;
+        this.b = j9dVar;
+    }
+
+    private final void a() {
+        j9d j9dVar = this.b;
+        j9dVar.g();
+        synchronized (j9dVar.a) {
+            if (j9dVar.u) {
+                return;
             }
+            bm.g3(new g9d(j9dVar, (byte) 2), 1000L);
         }
-        this.m = str2;
-        this.t = tL_messageMediaWidget;
-        this.q = j9d.D(tL_messageMediaWidget.chat_data);
-        this.r = j9d.D(tL_messageMediaWidget.public_data);
-        this.s = tL_messageMediaWidget.public_data_hash;
-        this.o = false;
     }
 
-    public final String a() {
-        long j = this.c;
-        return j9d.C(this.b, this.d, j);
-    }
-
-    public g9d(String str, int i, long j, TL_bots.TL_botProfileWidget tL_botProfileWidget) {
-        this.x = new ArrayList();
-        this.O = new j2d(this, (byte) 9);
-        this.a = str;
-        this.b = i;
-        this.c = j;
-        this.d = 0;
-        this.n = j;
-        this.e = 0;
-        this.f = 0;
-        this.g = tL_botProfileWidget.payload;
-        this.k = false;
-        this.h = false;
-        this.i = tL_botProfileWidget.can_query;
-        this.j = tL_botProfileWidget.background_query;
-        this.l = 0L;
-        this.m = null;
-        this.t = null;
-        this.q = j9d.D(tL_botProfileWidget.chat_data);
-        this.r = j9d.D(tL_botProfileWidget.public_data);
-        this.s = tL_botProfileWidget.public_data_hash;
-        this.o = true;
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x0087, code lost:
+    
+        return;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                j9d j9dVar = this.b;
+                n16 n16Var = j9dVar.p;
+                if (n16Var != null) {
+                    try {
+                        if (!v9d.c.b()) {
+                            throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                        }
+                        n16Var.a.postMessage("{\"t\":\"close\"}");
+                    } catch (Exception unused) {
+                    }
+                }
+                j9dVar.g();
+                return;
+            case 1:
+                this.b.c();
+                return;
+            case 2:
+                this.b.e();
+                return;
+            case 3:
+                a();
+                return;
+            default:
+                j9d j9dVar2 = this.b;
+                while (true) {
+                    synchronized (j9dVar2.a) {
+                        n16 n16Var2 = j9dVar2.p;
+                        if (!j9dVar2.u && n16Var2 != null && j9dVar2.r && !j9dVar2.n.isEmpty()) {
+                            byte[] bArr = (byte[]) j9dVar2.n.removeFirst();
+                            j9dVar2.w -= bArr.length;
+                            try {
+                                if (!j9dVar2.q) {
+                                    String str = "tproxy-base64:" + Base64.encodeToString(bArr, 2);
+                                    if (!v9d.c.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    n16Var2.a.postMessage(str);
+                                } else {
+                                    if (!v9d.a.b()) {
+                                        throw new UnsupportedOperationException("This method is not supported by the current version of the framework and the current WebView APK");
+                                    }
+                                    n16Var2.a.postMessageWithPayload(new xz0(new m8d(bArr)));
+                                }
+                            } catch (Exception e) {
+                                zf4.g(e, true);
+                                j9dVar2.h();
+                                return;
+                            }
+                        }
+                    }
+                }
+                break;
+        }
     }
 }

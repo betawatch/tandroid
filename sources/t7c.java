@@ -1,13 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class t7c {
-    public final byte a;
-    public byte b;
+import org.telegram.ui.ActionBar.e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public t7c(int i) {
-        this.a = i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class t7c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ y7c b;
+
+    public /* synthetic */ t7c(y7c y7cVar, byte b) {
+        this.a = b;
+        this.b = y7cVar;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        y7c y7cVar = this.b;
+        switch (b) {
+            case 0:
+                new ot8((e) y7cVar, 11, false).show();
+                break;
+            default:
+                y7cVar.e.requestFocus();
+                bm.H3(y7cVar.e);
+                break;
+        }
     }
 }

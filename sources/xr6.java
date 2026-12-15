@@ -1,48 +1,138 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Shader;
+import android.os.SystemClock;
 import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class xr6 implements spa {
-    public final /* synthetic */ zr6 a;
+public final class xr6 extends TextView {
+    public final Matrix a;
+    public LinearGradient b;
+    public int c;
+    public boolean d;
+    public boolean e;
+    public float f;
+    public long h;
+    public final d86 n;
+    public boolean r;
+    public int s;
 
-    public xr6(zr6 zr6Var) {
-        this.a = zr6Var;
+    public xr6(Context context) {
+        super(context);
+        this.a = new Matrix();
+        this.n = new d86(this, (byte) 20);
     }
 
-    @Override // spa
-    public final void W() {
-        this.a.g0();
+    public final void a() {
+        float min = Math.min(bm.M(10.0f) / this.c, 0.49f);
+        int currentTextColor = getCurrentTextColor();
+        int i = 1048575 & currentTextColor;
+        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
+        if (this.d) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        this.b.setLocalMatrix(this.a);
+        invalidate();
     }
 
-    @Override // spa
-    public final boolean Y() {
-        return false;
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        boolean z;
+        int measuredWidth = getMeasuredWidth();
+        int M = bm.M(40.0f);
+        float f = this.f;
+        float f2 = measuredWidth;
+        float a = f < f2 ? c4f.a(f / bm.M(10.0f), 0.0f, 1.0f) : 0.0f;
+        Matrix matrix = this.a;
+        matrix.reset();
+        float M2 = bm.M(10.0f);
+        float f3 = this.c;
+        matrix.postScale(go4.z(1.0f, a, M2 / f3, 1.0f), 1.0f, f3, 0.0f);
+        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
+        matrix.postTranslate(this.f, 0.0f);
+        this.b.setLocalMatrix(matrix);
+        canvas.save();
+        canvas.translate(-this.f, 0.0f);
+        super.onDraw(canvas);
+        canvas.restore();
+        if (measuredWidth > 0) {
+            float f4 = this.f;
+            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
+                float f5 = -this.f;
+                float f6 = M;
+                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
+                this.b.setLocalMatrix(matrix);
+                canvas.save();
+                canvas.translate((-this.f) + f2 + f6, 0.0f);
+                super.onDraw(canvas);
+                canvas.restore();
+            }
+        }
+        boolean z2 = ((double) this.f) < 1.0E-4d;
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.h;
+        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
+        this.h = uptimeMillis;
+        boolean z3 = this.d;
+        d86 d86Var = this.n;
+        if ((z3 && this.e) || !z2) {
+            float B = o40.B(min, 1000.0f, bm.M(60.0f), this.f);
+            this.f = B;
+            if (B > measuredWidth + M) {
+                bm.r(d86Var);
+                this.r = false;
+                this.e = false;
+                this.f = 0.0f;
+            }
+            invalidate();
+        }
+        if (!this.d || this.e || (z = this.r) || z) {
+            return;
+        }
+        this.r = true;
+        bm.g3(d86Var, 1500L);
     }
 
-    @Override // spa
-    public final ye9 d() {
-        return null;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(0, i2);
+        this.c = View.MeasureSpec.getSize(i);
+        this.d = getMeasuredWidth() > this.c - this.s;
+        a();
     }
 
-    @Override // spa
-    public final TLRPC.Chat f() {
-        return null;
+    public void setCustomPaddingRight(int i) {
+        this.s = i;
+        boolean z = getMeasuredWidth() > this.c - this.s;
+        this.d = z;
+        if (z) {
+            getPaint().setShader(this.b);
+        } else {
+            getPaint().setShader(null);
+        }
+        invalidate();
     }
 
-    @Override // spa
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
+    @Override // android.widget.TextView
+    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
+        super.setText(charSequence, bufferType);
+        bm.r(this.n);
+        this.r = false;
+        this.e = false;
+        this.f = 0.0f;
     }
 
-    @Override // spa
-    public final boolean v() {
-        return true;
-    }
-
-    @Override // spa
-    public final void K() {
+    @Override // android.widget.TextView
+    public void setTextColor(int i) {
+        super.setTextColor(i);
+        a();
     }
 }

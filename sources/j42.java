@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j42 implements Runnable {
     public final /* synthetic */ byte a;
@@ -26,15 +26,15 @@ public final /* synthetic */ class j42 implements Runnable {
                 String str = this.c;
                 int i = this.d;
                 k42Var.getClass();
-                am.f3(new j42(k42Var, str, i, (byte) 1));
+                bm.f3(new j42(k42Var, str, i, (byte) 1));
                 break;
             default:
                 k42 k42Var2 = this.b;
                 String str2 = this.c;
                 int i2 = this.d;
                 k42Var2.getClass();
-                int i3 = djc.t0;
-                Utilities.g.b(new r01(k42Var2, str2, new ArrayList(px2.r(i3).Z.values()), new ArrayList(px2.r(i3).f0), i3, i2));
+                int i3 = wkc.t0;
+                Utilities.g.b(new r01(k42Var2, str2, new ArrayList(by2.r(i3).Z.values()), new ArrayList(by2.r(i3).f0), i3, i2));
                 break;
         }
     }

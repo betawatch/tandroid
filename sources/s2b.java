@@ -1,31 +1,35 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
+import android.text.TextPaint;
+import android.view.View;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class s2b extends h61 {
-    public final ewb Q;
-    public String R;
-    public int S;
+public final class s2b extends TextView {
+    public final /* synthetic */ float a;
 
-    public s2b(Context context, ewb ewbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s2b(Context context, float f) {
         super(context);
-        this.Q = ewbVar;
-        hxb.X(this, jwb.G6, ewbVar);
-        setTextSize(1, 14.0f);
-        setPadding(0, am.M(4.0f), 0, am.M(4.0f));
+        this.a = f;
     }
 
-    public final void e(String str, int i, sza szaVar) {
-        if (str == this.R && this.S == i) {
-            return;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (View.MeasureSpec.getMode(i) != 0) {
+            int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
+            TextPaint textPaint = new TextPaint(getPaint());
+            float f = this.a;
+            textPaint.setTextSize(f);
+            if (textPaint.measureText("0000 0000 0000 0000") > size && size > 0) {
+                f = (float) Math.floor((f * r3) / r1);
+            }
+            if (getTextSize() != f) {
+                setTextSize(0, f);
+            }
         }
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ay3.m(str, getPaint().getFontMetricsInt(), false, null, 0));
-        spannableStringBuilder.append((CharSequence) " ").append((CharSequence) i61.b(ec.K0(i), szaVar != null ? new hz8(this, szaVar, i, (byte) 16) : null, this.Q, null));
-        setText(spannableStringBuilder);
-        this.R = str;
-        this.S = i;
+        super.onMeasure(i, i2);
     }
 }

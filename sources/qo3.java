@@ -1,29 +1,108 @@
 // default package
 
-import org.telegram.ui.Dictation.DictationAsr;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qo3 implements Runnable {
+public final class qo3 extends GestureDetector.SimpleOnGestureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uo3 b;
+    public final /* synthetic */ View b;
 
-    public /* synthetic */ qo3(uo3 uo3Var, byte b) {
+    public /* synthetic */ qo3(View view, byte b) {
         this.a = b;
-        this.b = uo3Var;
+        this.b = view;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnDoubleTapListener
+    public final boolean onDoubleTap(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 2:
+                r0c r0cVar = (r0c) this.b;
+                int i = r0cVar.d6;
+                boolean z = false;
+                if (r0cVar.me == 2 && my6.d0(i).S() != null) {
+                    boolean L5 = r0cVar.getMessageObject().L5(ud9.b(my6.d0(i).S()), false);
+                    r0cVar.A3(r0cVar.getMessageObject(), null, false, false, false, false);
+                    r0cVar.requestLayout();
+                    qd9.b(false);
+                    z = true;
+                    if (L5) {
+                        u0c u0cVar = r0cVar.ne;
+                        qd9.d(u0cVar.y, null, u0cVar.r[1], null, motionEvent.getX(), motionEvent.getY(), ud9.b(my6.d0(i).S()), r0cVar.d6, 0);
+                        qd9.f();
+                    }
+                    r0cVar.getViewTreeObserver().addOnPreDrawListener(new jb(this, (byte) 10));
+                }
+                return z;
+            default:
+                return super.onDoubleTap(motionEvent);
+        }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        switch (this.a) {
+            case 0:
+                ro3 ro3Var = (ro3) this.b;
+                ro3Var.n = true;
+                ro3Var.a();
+                return true;
+            case 1:
+                return true;
+            default:
+                return super.onDown(motionEvent);
+        }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        switch (this.a) {
+            case 0:
+                uw4 uw4Var = ((ro3) this.b).a;
+                uw4Var.d -= f * 0.5f;
+                uw4Var.i -= f2 * 0.05f;
+                return true;
+            default:
+                return super.onScroll(motionEvent, motionEvent2, f, f2);
+        }
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
         byte b = this.a;
-        uo3 uo3Var = this.b;
+        View view = this.b;
         switch (b) {
             case 0:
-                DictationAsr.Q(uo3Var);
+                ro3 ro3Var = (ro3) view;
+                uw4 uw4Var = ro3Var.a;
+                if (Math.abs(uw4Var.d) <= 10.0f) {
+                    float max = Math.max(1.0f, ro3Var.getWidth() / 2.0f);
+                    float x = ((max - motionEvent.getX()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    float y = ((max - motionEvent.getY()) * ((((float) Math.random()) * 30.0f) + 40.0f)) / max;
+                    ro3Var.a();
+                    float f = uw4Var.d;
+                    float f2 = uw4Var.i;
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+                    ro3Var.d = ofFloat;
+                    ofFloat.setDuration(220L);
+                    ro3Var.d.setInterpolator(new PathInterpolator(0.23f, 1.0f, 0.32f, 1.0f));
+                    ro3Var.d.addUpdateListener(new um(this, f, x, f2, y, (byte) 3));
+                    ro3Var.d.addListener(new zi2(this, (byte) 13));
+                    ro3Var.d.start();
+                    break;
+                }
                 break;
-            default:
-                DictationAsr.Q(uo3Var);
+            case 1:
+                f77 f77Var = ((e77) view).e;
+                if (!f77Var.c.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY()) && (f77Var.f.getLeft() >= motionEvent.getX() || motionEvent.getX() >= f77Var.f.getRight() || f77Var.f.getTop() >= motionEvent.getY() || motionEvent.getY() >= f77Var.f.getBottom())) {
+                    f77Var.e(false);
+                }
                 break;
         }
+        return super.onSingleTapUp(motionEvent);
     }
 }

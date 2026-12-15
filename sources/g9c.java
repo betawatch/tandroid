@@ -1,32 +1,34 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class g9c extends pf9 {
+public final /* synthetic */ class g9c implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ r9c b;
+    public final /* synthetic */ h9c b;
 
-    public /* synthetic */ g9c(r9c r9cVar, byte b) {
+    public /* synthetic */ g9c(h9c h9cVar, byte b) {
         this.a = b;
-        this.b = r9cVar;
+        this.b = h9cVar;
     }
 
-    @Override // pf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        r9c r9cVar = this.b;
+        h9c h9cVar = this.b;
         switch (b) {
             case 0:
-                if (r9cVar.i()) {
-                    r9cVar.j();
+                h9cVar.F = null;
+                if (h9cVar.G != -1) {
+                    h9cVar.H.getNotificationCenter().j(h9cVar.G);
+                    h9cVar.G = -1;
                     break;
                 }
                 break;
             default:
-                if (r9cVar.i()) {
-                    r9cVar.j();
+                h9cVar.F = null;
+                if (h9cVar.G != -1) {
+                    h9cVar.H.getNotificationCenter().j(h9cVar.G);
+                    h9cVar.G = -1;
                     break;
                 }
                 break;

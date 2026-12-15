@@ -1,116 +1,68 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import android.widget.FrameLayout;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class jla extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gma b;
+public abstract class jla extends LinearLayout {
+    public TextView a;
+    public dd6 b;
+    public TextView c;
+    public TextView d;
+    public int e;
+    public int f;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ jla(gma gmaVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        this.b = gmaVar;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                gma gmaVar = this.b;
-                rm0 rm0Var = gmaVar.N2;
-                rm0Var.setBounds(0, (int) gmaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                rm0Var.draw(canvas);
-                canvas.save();
-                canvas.clipRect(0.0f, gmaVar.l2, getMeasuredWidth(), getMeasuredHeight());
-                super.dispatchDraw(canvas);
-                canvas.restore();
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public void setType(int i) {
+        int i2 = this.f;
+        TextView textView = this.c;
+        dd6 dd6Var = this.b;
+        TextView textView2 = this.a;
+        TextView textView3 = this.d;
+        this.e = i;
+        if (i != 0) {
+            if (i == 1) {
+                textView2.setText(fi6.M0(2131742260, null));
+                dd6Var.setText(fi6.M0(2131742259, null));
+                textView.setText(fi6.M0(2131742257, null));
+                textView3.setVisibility(0);
+                textView3.setText(fi6.M0(2131742258, null));
+                return;
+            }
+            if (i == 2) {
+                textView2.setText(fi6.M0(2131749264, null));
+                dd6Var.setText(fi6.M0(2131749265, null));
+                textView.setText(fi6.M0(2131749266, null));
+                textView3.setVisibility(8);
+                return;
+            }
+            return;
         }
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 0:
-                gma gmaVar = this.b;
-                jla jlaVar = gmaVar.i1;
-                float f = gmaVar.m2;
-                if (f != 0.0f && f != jlaVar.getTop() + gmaVar.m2) {
-                    ValueAnimator valueAnimator = gmaVar.n2;
-                    if (valueAnimator != null) {
-                        valueAnimator.cancel();
-                    }
-                    float top = gmaVar.m2 - (jlaVar.getTop() + gmaVar.l2);
-                    gmaVar.l2 = top;
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(top, 0.0f);
-                    gmaVar.n2 = ofFloat;
-                    ofFloat.addUpdateListener(new oaa(this, (byte) 5));
-                    gmaVar.n2.setInterpolator(r63.f);
-                    gmaVar.n2.setDuration(200L);
-                    gmaVar.n2.start();
-                    gmaVar.m2 = 0.0f;
-                }
-                gmaVar.J1[1].setTranslationY((-(jlaVar.getMeasuredHeight() - am.M(48.0f))) + gmaVar.l2 + gmaVar.k2 + ((1.0f - getAlpha()) * (jlaVar.getMeasuredHeight() - am.M(48.0f))));
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+        textView2.setText(fi6.a0(null, null, 2131752115, c4c.k(new StringBuilder("+"), ij7.s1(i2).X1(Long.valueOf(wkc.h(i2).n)).phone, sf8.g())));
+        String M0 = fi6.M0(2131752114, null);
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+        int indexOf = M0.indexOf("**");
+        int lastIndexOf = M0.lastIndexOf("**");
+        if (indexOf >= 0 && lastIndexOf >= 0 && indexOf != lastIndexOf) {
+            spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 2, (CharSequence) "");
+            spannableStringBuilder.replace(indexOf, indexOf + 2, (CharSequence) "");
+            try {
+                spannableStringBuilder.setSpan(new dic(fi6.M0(2131752113, null), (owb) null), indexOf, lastIndexOf - 2, 33);
+            } catch (Exception e) {
+                zf4.g(e, true);
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        switch (this.a) {
-            case 1:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                accessibilityNodeInfo.setText(jh6.G(this.b.L1.m(), "AccDescrShareInChats", new Object[0]));
-                accessibilityNodeInfo.setClassName(Button.class.getName());
-                accessibilityNodeInfo.setLongClickable(true);
-                accessibilityNodeInfo.setClickable(true);
-                break;
-            default:
-                super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        switch (this.a) {
-            case 0:
-                super.setAlpha(f);
-                invalidate();
-                break;
-            default:
-                super.setAlpha(f);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void setVisibility(int i) {
-        switch (this.a) {
-            case 0:
-                super.setVisibility(i);
-                if (i != 0) {
-                    this.b.J1[1].setTranslationY(0.0f);
-                    break;
-                }
-                break;
-            default:
-                super.setVisibility(i);
-                break;
-        }
+        dd6Var.setText(spannableStringBuilder);
+        textView.setText(fi6.M0(2131752111, null));
+        textView3.setVisibility(0);
+        textView3.setText(fi6.M0(2131752112, null));
     }
 }

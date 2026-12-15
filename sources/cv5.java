@@ -1,23 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.Collection;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class cv5 extends c4 {
-    public static final Parcelable.Creator<cv5> CREATOR = new fce((byte) 7);
+public final class cv5 extends qu5 {
+    public final xu5 b;
 
-    public final boolean equals(Object obj) {
-        return this == obj || (obj instanceof cv5);
+    public cv5(xu5 xu5Var) {
+        this.b = xu5Var;
     }
 
-    public final int hashCode() {
-        return 0;
+    @Override // qu5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            Collection collection = (Collection) this.b.a().get(key);
+            if (collection != null && collection.contains(value)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        i7f.s(parcel, i7f.r(parcel, 20293));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* renamed from: n */
+    public final ujc iterator() {
+        xu5 xu5Var = this.b;
+        xu5Var.getClass();
+        return new bv5(xu5Var);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection
+    public final int size() {
+        return this.b.f;
     }
 }

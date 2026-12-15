@@ -1,317 +1,119 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Outline;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
-import androidx.appcompat.widget.ActionBarContainer;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.beta.R;
+import java.io.Serializable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wl5 extends Drawable {
+public final class wl5 extends y1 {
     public final /* synthetic */ byte a;
-    public final Object b;
+    public final rl0 b;
+    public final Serializable c;
 
-    public wl5(Context context) {
-        this.a = (byte) 4;
-        this.b = new Drawable[]{r4, context.getResources().getDrawable(R.drawable.verified_check).mutate()};
-        Drawable e = j10.e(context, R.drawable.verified_area);
-        e.setColorFilter(new PorterDuffColorFilter(-9063442, PorterDuff.Mode.MULTIPLY));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                canvas.save();
-                xl5 xl5Var = (xl5) obj;
-                canvas.drawPath(xl5Var.F0, xl5Var.c0);
-                canvas.restore();
-                break;
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) obj;
-                if (actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.f;
-                    if (drawable != null) {
-                        drawable.draw(canvas);
-                        break;
-                    }
-                } else {
-                    Drawable drawable2 = actionBarContainer.d;
-                    if (drawable2 != null) {
-                        drawable2.draw(canvas);
-                    }
-                    Drawable drawable3 = actionBarContainer.e;
-                    if (drawable3 != null && actionBarContainer.n) {
-                        drawable3.draw(canvas);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                canvas.save();
-                canvas.translate(0.0f, am.M(1.0f));
-                fy0 fy0Var = (fy0) obj;
-                fy0Var.N0.setBounds(getBounds());
-                fy0Var.N0.draw(canvas);
-                canvas.restore();
-                break;
-            case 3:
-                Rect bounds = getBounds();
-                g05 g05Var = (g05) obj;
-                g05Var.q0.setBounds(bounds.left, bounds.top + g05Var.I1, bounds.right, bounds.bottom);
-                g05Var.q0.draw(canvas);
-                break;
-            case 4:
-                Drawable[] drawableArr = (Drawable[]) obj;
-                for (int i = 0; i < drawableArr.length; i++) {
-                    drawableArr[i].setBounds(getBounds());
-                    drawableArr[i].draw(canvas);
-                }
-                break;
-            case 5:
-                rs8 rs8Var = (rs8) obj;
-                Rect bounds2 = getBounds();
-                rs8Var.d(bounds2.left, 0.0f, bounds2.top, bounds2.right, 0.0f, bounds2.bottom);
-                canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), Math.min(getBounds().width(), getBounds().height()) / 2.0f, rs8Var.f);
-                break;
-            case 6:
-                canvas.save();
-                wx3 wx3Var = (wx3) obj;
-                if (wx3Var.getBounds() != null) {
-                    canvas.scale(0.8333333f, 0.8333333f, wx3Var.getBounds().centerX(), wx3Var.getBounds().centerY());
-                }
-                wx3Var.draw(canvas);
-                canvas.restore();
-                break;
-            case 7:
-                canvas.save();
-                canvas.translate(getBounds().left, getBounds().top);
-                ((qjb) obj).draw(canvas);
-                canvas.restore();
-                break;
-            case 8:
-                ImageReceiver imageReceiver = (ImageReceiver) obj;
-                imageReceiver.j0(getBounds());
-                imageReceiver.h(canvas, null);
-                break;
-            default:
-                ((ysb) obj).c(getBounds().centerX() - (((ysb) obj).c / 2.0f), getBounds().centerY(), 1.0f, jwb.x0(null, jwb.G6, false), canvas);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        switch (this.a) {
-            case 2:
-                return am.M(20.0f);
-            case 3:
-            case 5:
-            case 6:
-            default:
-                return super.getIntrinsicHeight();
-            case 4:
-                return ((Drawable[]) this.b)[0].getIntrinsicHeight();
-            case 7:
-                return ((qjb) this.b).getHeight();
-            case 8:
-                return am.M(30.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        switch (this.a) {
-            case 2:
-                return am.M(20.0f);
-            case 3:
-            case 5:
-            case 6:
-            default:
-                return super.getIntrinsicWidth();
-            case 4:
-                return ((Drawable[]) this.b)[0].getIntrinsicWidth();
-            case 7:
-                return ((qjb) this.b).getWidth();
-            case 8:
-                return am.M(30.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        switch (this.a) {
-            case 0:
-                return -2;
-            case 1:
-                return 0;
-            case 2:
-                return -2;
-            case 3:
-                return -3;
-            case 4:
-            case 5:
-                return -2;
-            case 6:
-                return ((wx3) this.b).getOpacity();
-            case 7:
-            case 8:
-            default:
-                return -2;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void getOutline(Outline outline) {
-        switch (this.a) {
-            case 1:
-                ActionBarContainer actionBarContainer = (ActionBarContainer) this.b;
-                if (!actionBarContainer.h) {
-                    Drawable drawable = actionBarContainer.d;
-                    if (drawable != null) {
-                        drawable.getOutline(outline);
-                        break;
-                    }
-                } else if (actionBarContainer.f != null) {
-                    actionBarContainer.d.getOutline(outline);
-                    break;
-                }
-                break;
-            default:
-                super.getOutline(outline);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((fy0) obj).N0.setAlpha(i);
-                break;
-            case 4:
-                int i2 = 0;
-                while (true) {
-                    Drawable[] drawableArr = (Drawable[]) obj;
-                    if (i2 >= drawableArr.length) {
-                        break;
-                    } else {
-                        drawableArr[i2].setAlpha(i);
-                        i2++;
-                    }
-                }
-            case 6:
-                ((wx3) obj).setAlpha(i);
-                break;
-            case 8:
-                ((ImageReceiver) obj).setAlpha(i / 255.0f);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(Rect rect) {
-        switch (this.a) {
-            case 6:
-                ((wx3) this.b).setBounds(rect);
-                break;
-            default:
-                super.setBounds(rect);
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 2:
-                ((fy0) obj).N0.setColorFilter(colorFilter);
-                break;
-            case 6:
-                ((wx3) obj).setColorFilter(colorFilter);
-                break;
-            case 8:
-                ((ImageReceiver) obj).p1 = colorFilter;
-                break;
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setBounds(int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 6:
-                ((wx3) this.b).setBounds(i, i2, i3, i4);
-                break;
-            default:
-                super.setBounds(i, i2, i3, i4);
-                break;
-        }
-    }
-
-    private final void a(int i) {
-    }
-
-    private final void b(int i) {
-    }
-
-    private final void c(int i) {
-    }
-
-    private final void d(int i) {
-    }
-
-    private final void e(int i) {
-    }
-
-    private final void f(int i) {
-    }
-
-    private final void g(ColorFilter colorFilter) {
-    }
-
-    private final void h(ColorFilter colorFilter) {
-    }
-
-    private final void i(ColorFilter colorFilter) {
-    }
-
-    private final void j(ColorFilter colorFilter) {
-    }
-
-    private final void k(ColorFilter colorFilter) {
-    }
-
-    private final void l(ColorFilter colorFilter) {
-    }
-
-    private final void m(ColorFilter colorFilter) {
-    }
-
-    public wl5(ActionBarContainer actionBarContainer) {
+    public wl5() {
         this.a = (byte) 1;
-        this.b = actionBarContainer;
+        this.b = new rv5();
+        this.c = new ArrayList();
     }
 
-    public /* synthetic */ wl5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // y1
+    public final void a(CharSequence charSequence) {
+        switch (this.a) {
+            case 1:
+                ((ArrayList) this.c).add(charSequence);
+                break;
+        }
     }
 
-    public wl5(String str) {
-        this.a = (byte) 9;
-        this.b = new ysb(str.substring(0, !str.isEmpty() ? 1 : 0), 14.0f, am.o());
+    /* JADX WARN: Removed duplicated region for block: B:21:0x003f A[LOOP:2: B:19:0x003b->B:21:0x003f, LOOP_END] */
+    @Override // y1
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d() {
+        int i;
+        int i2;
+        switch (this.a) {
+            case 1:
+                ArrayList arrayList = (ArrayList) this.c;
+                int size = arrayList.size();
+                do {
+                    size--;
+                    if (size >= 0) {
+                        CharSequence charSequence = (CharSequence) arrayList.get(size);
+                        int length = charSequence.length();
+                        i2 = 0;
+                        while (true) {
+                            if (i2 < length) {
+                                char charAt = charSequence.charAt(i2);
+                                if (charAt != ' ') {
+                                    switch (charAt) {
+                                    }
+                                }
+                                i2++;
+                            } else {
+                                i2 = -1;
+                            }
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (i = 0; i < size + 1; i++) {
+                        sb.append((CharSequence) arrayList.get(i));
+                        sb.append('\n');
+                    }
+                    ((rv5) this.b).g = sb.toString();
+                    break;
+                } while (i2 == -1);
+                StringBuilder sb2 = new StringBuilder();
+                while (i < size + 1) {
+                }
+                ((rv5) this.b).g = sb2.toString();
+                break;
+        }
+    }
+
+    @Override // y1
+    public final rl0 e() {
+        byte b = this.a;
+        rl0 rl0Var = this.b;
+        switch (b) {
+            case 0:
+                return (vl5) rl0Var;
+            default:
+                return (rv5) rl0Var;
+        }
+    }
+
+    @Override // y1
+    public final void g(aw5 aw5Var) {
+        switch (this.a) {
+            case 0:
+                aw5Var.a((String) this.c, (vl5) this.b);
+                break;
+        }
+    }
+
+    @Override // y1
+    public final cn2 h(js3 js3Var) {
+        switch (this.a) {
+            case 0:
+                return null;
+            default:
+                if (js3Var.g >= 4) {
+                    return new cn2(-1, js3Var.c + 4, false);
+                }
+                if (js3Var.h) {
+                    return cn2.a(js3Var.e);
+                }
+                return null;
+        }
+    }
+
+    public wl5(int i, String str) {
+        this.a = (byte) 0;
+        vl5 vl5Var = new vl5();
+        this.b = vl5Var;
+        vl5Var.g = i;
+        this.c = str;
     }
 }

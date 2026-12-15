@@ -1,40 +1,57 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class v2b implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z2b b;
+public final class v2b implements a31 {
+    public final int[] a = new int[2];
+    public final /* synthetic */ my0 b;
+    public final /* synthetic */ p4b c;
 
-    public /* synthetic */ v2b(z2b z2bVar, byte b) {
-        this.a = b;
-        this.b = z2bVar;
+    public v2b(p4b p4bVar, my0 my0Var) {
+        this.c = p4bVar;
+        this.b = my0Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        z2b z2bVar = this.b;
-        switch (b) {
-            case 0:
-                z2bVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z2bVar.d(z2bVar.c0);
-                break;
-            case 1:
-                float x = j10.x((float) Math.pow((r5 * 2.0f) - 2.0f, 2.0d), 0.075f, ((Float) valueAnimator.getAnimatedValue()).floatValue(), 1.0f);
-                z2bVar.B0 = x;
-                FrameLayout frameLayout = z2bVar.b;
-                frameLayout.setScaleX(x);
-                frameLayout.setScaleY(z2bVar.B0);
-                z2bVar.invalidate();
-                break;
-            default:
-                z2bVar.A0 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                z2bVar.d(z2bVar.c0);
-                break;
-        }
+    @Override // a31
+    public final boolean a() {
+        return true;
+    }
+
+    @Override // a31
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // a31
+    public final int e(int i) {
+        my0 my0Var = this.b;
+        int[] iArr = this.a;
+        my0Var.getLocationInWindow(iArr);
+        int height = (my0Var.getHeight() + iArr[1]) - my0Var.getPaddingBottom();
+        a3b a3bVar = this.c.P1;
+        a3bVar.getLocationInWindow(iArr);
+        return bm.M(4.0f) + (height - ((int) (a3bVar.b() + iArr[1])));
+    }
+
+    @Override // a31
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // a31
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override // a31
+    public final void b(float f) {
+    }
+
+    @Override // a31
+    public final void c(e41 e41Var) {
+    }
+
+    @Override // a31
+    public final void g(e41 e41Var) {
     }
 }

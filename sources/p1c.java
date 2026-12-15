@@ -1,71 +1,24 @@
 // default package
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ProfileActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class p1c implements View.OnClickListener {
-    public final /* synthetic */ nb7 a;
-    public final /* synthetic */ hw1 b;
-    public final /* synthetic */ ye9 c;
-    public final /* synthetic */ LinearLayout d;
-    public final /* synthetic */ uz5 e;
-    public final /* synthetic */ uz5 f;
-    public final /* synthetic */ t1c h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class p1c extends c4 {
+    public static final Parcelable.Creator<p1c> CREATOR = new xwe(23);
+    public long a;
+    public long b;
 
-    public p1c(t1c t1cVar, nb7 nb7Var, hw1 hw1Var, ye9 ye9Var, LinearLayout linearLayout, uz5 uz5Var, uz5 uz5Var2) {
-        this.h = t1cVar;
-        this.a = nb7Var;
-        this.b = hw1Var;
-        this.c = ye9Var;
-        this.d = linearLayout;
-        this.e = uz5Var;
-        this.f = uz5Var2;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        nb7 nb7Var = this.a;
-        ArrayList arrayList = nb7Var.b;
-        ArrayList arrayList2 = nb7Var.c;
-        if (arrayList2.isEmpty()) {
-            return;
-        }
-        int size = arrayList2.size();
-        t1c t1cVar = this.h;
-        hw1 hw1Var = this.b;
-        if (size == 1 && (arrayList.size() <= 0 || ((Integer) arrayList.get(0)).intValue() <= 0)) {
-            TLObject tLObject = (TLObject) arrayList2.get(0);
-            if (tLObject == null) {
-                return;
-            }
-            Bundle bundle = new Bundle();
-            if (tLObject instanceof TLRPC.User) {
-                bundle.putLong("user_id", ((TLRPC.User) tLObject).id);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                bundle.putLong("chat_id", ((TLRPC.Chat) tLObject).id);
-            }
-            hw1Var.presentFragment(new ProfileActivity(bundle, null));
-            t1cVar.b(false);
-            return;
-        }
-        if (uma.X0 > 0 && hw1Var.m1.getKeyboardHeight() < am.M(20.0f)) {
-            e41 t = new m41(x21.a(t1cVar.getContext()), t1cVar.a).t(am.V2(jh6.M0(2131748215, null)), null);
-            hw1Var.C1 = t;
-            t.j = 4000;
-            t.j();
-            uma.O(uma.X0 - 1);
-        }
-        ye9 ye9Var = this.c;
-        ye9Var.requestLayout();
-        this.d.requestLayout();
-        ye9Var.getAdapter().f();
-        this.e.N(this.f);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        long j = this.a;
+        c9f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        c9f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        c9f.s(parcel, r);
     }
 }

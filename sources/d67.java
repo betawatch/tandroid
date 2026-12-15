@@ -1,53 +1,39 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import android.util.Pair;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class d67 implements RequestDelegate {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class d67 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g67 b;
+    public final /* synthetic */ Pair c;
+    public final /* synthetic */ lz6 d;
 
-    public /* synthetic */ d67(l67 l67Var, boolean z, c67 c67Var, String str, boolean z2) {
-        this.d = l67Var;
-        this.b = z;
-        this.e = c67Var;
-        this.f = str;
-        this.c = z2;
+    public /* synthetic */ d67(g67 g67Var, Pair pair, lz6 lz6Var, byte b) {
+        this.a = b;
+        this.b = g67Var;
+        this.c = pair;
+        this.d = lz6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.f;
-        Object obj2 = this.e;
-        Object obj3 = this.d;
+        lz6 lz6Var = this.d;
+        Pair pair = this.c;
+        g67 g67Var = this.b;
         switch (b) {
             case 0:
-                l67 l67Var = (l67) obj3;
-                l67Var.getClass();
-                am.f3(new lw6(l67Var, this.b, (c67) obj2, (String) obj, tL_error, tLObject, this.c));
+                zc3 zc3Var = g67Var.b.i;
+                int intValue = ((Integer) pair.first).intValue();
+                w57 w57Var = (w57) pair.second;
+                w57Var.getClass();
+                zc3Var.k(intValue, w57Var, lz6Var);
                 break;
             default:
-                d3b d3bVar = (d3b) obj3;
-                d3bVar.getClass();
-                am.f3(new lw6(d3bVar, tLObject, this.b, (TLRPC.Document) obj2, this.c, tL_error, (TL_stars.saveStarGift) obj));
+                g67Var.b.i.i(((Integer) pair.first).intValue(), (w57) pair.second, lz6Var);
                 break;
         }
-    }
-
-    public /* synthetic */ d67(d3b d3bVar, boolean z, TLRPC.Document document, boolean z2, TL_stars.saveStarGift savestargift) {
-        this.d = d3bVar;
-        this.b = z;
-        this.e = document;
-        this.c = z2;
-        this.f = savestargift;
     }
 }

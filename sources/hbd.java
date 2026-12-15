@@ -1,115 +1,112 @@
 // default package
 
-import android.os.Build;
-import android.view.View;
-import j$.util.Objects;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.RemoteException;
+import android.os.SystemClock;
+import android.util.Log;
+import org.telegram.utils.twidget.n;
+import org.telegram.utils.twidget.o;
+import org.telegram.utils.twidget.x;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class hbd {
-    public static final kbd b;
-    public final kbd a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class hbd implements ServiceConnection, IBinder.DeathRecipient {
+    public final /* synthetic */ x E;
+    public final int a;
+    public final boolean b;
+    public final boolean c;
+    public volatile rr5 d;
+    public int e;
+    public int f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public long s;
+    public volatile int w;
+    public final long x = SystemClock.uptimeMillis();
+    public final q2d y = new q2d(this, (byte) 14);
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        b = (i >= 34 ? new zad() : i >= 30 ? new yad() : i >= 29 ? new xad() : new wad()).b().a.a().a.b().a.c();
+    public hbd(x xVar, int i, boolean z, boolean z2) {
+        this.E = xVar;
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    public hbd(kbd kbdVar) {
-        this.a = kbdVar;
+    @Override // android.os.IBinder.DeathRecipient
+    public final void binderDied() {
+        this.E.r(this, "died");
     }
 
-    public kbd a() {
-        return this.a;
+    @Override // android.content.ServiceConnection
+    public final void onBindingDied(ComponentName componentName) {
+        this.E.r(this, "died");
     }
 
-    public kbd b() {
-        return this.a;
+    @Override // android.content.ServiceConnection
+    public final void onNullBinding(ComponentName componentName) {
+        this.E.r(this, "no binding");
     }
 
-    public kbd c() {
-        return this.a;
-    }
-
-    public lr3 e() {
-        return null;
-    }
-
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r1v8, types: [rr5] */
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        qr5 qr5Var;
+        synchronized (this.E.a) {
+            if (this.n) {
+                return;
+            }
+            try {
+                iBinder.linkToDeath(this, 0);
+                int i = n.b;
+                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
+                if (queryLocalInterface == null || !(queryLocalInterface instanceof rr5)) {
+                    qr5 qr5Var2 = new qr5();
+                    qr5Var2.a = iBinder;
+                    qr5Var = qr5Var2;
+                } else {
+                    qr5Var = (rr5) queryLocalInterface;
+                }
+                try {
+                    try {
+                        qr5Var.v(o.b());
+                        this.d = qr5Var;
+                        if (o21.a) {
+                            StringBuilder sb = new StringBuilder("process ");
+                            sb.append(this.a);
+                            sb.append(" up in ");
+                            sb.append(SystemClock.uptimeMillis() - this.x);
+                            sb.append(" ms");
+                            sb.append(this.b ? " (app zygote)" : "");
+                            Log.d("WidgetEngine", sb.toString());
+                        }
+                        if (this.r) {
+                            try {
+                                qr5Var.L();
+                            } catch (RemoteException unused) {
+                            }
+                        }
+                        this.E.a.notifyAll();
+                    } catch (RuntimeException e) {
+                        String message = e.getMessage();
+                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
+                            this.E.t("Widget engine: libtwidget did not load", message);
+                        }
+                        this.E.p(this);
+                    }
+                } catch (RemoteException unused2) {
+                }
+            } catch (RemoteException unused3) {
+            }
         }
-        if (!(obj instanceof hbd)) {
-            return false;
-        }
-        hbd hbdVar = (hbd) obj;
-        return o() == hbdVar.o() && n() == hbdVar.n() && Objects.equals(k(), hbdVar.k()) && Objects.equals(i(), hbdVar.i()) && Objects.equals(e(), hbdVar.e());
     }
 
-    public xv5 f(int i) {
-        return xv5.e;
-    }
-
-    public xv5 g(int i) {
-        if ((i & 8) == 0) {
-            return xv5.e;
-        }
-        ih6.i("Unable to query the maximum insets for IME");
-        return null;
-    }
-
-    public xv5 h() {
-        return k();
-    }
-
-    public int hashCode() {
-        return Objects.hash(Boolean.valueOf(o()), Boolean.valueOf(n()), k(), i(), e());
-    }
-
-    public xv5 i() {
-        return xv5.e;
-    }
-
-    public xv5 j() {
-        return k();
-    }
-
-    public xv5 k() {
-        return xv5.e;
-    }
-
-    public xv5 l() {
-        return k();
-    }
-
-    public kbd m(int i, int i2, int i3, int i4) {
-        return b;
-    }
-
-    public boolean n() {
-        return false;
-    }
-
-    public boolean o() {
-        return false;
-    }
-
-    public boolean p(int i) {
-        return true;
-    }
-
-    public void d(View view) {
-    }
-
-    public void q(xv5[] xv5VarArr) {
-    }
-
-    public void r(kbd kbdVar) {
-    }
-
-    public void s(xv5 xv5Var) {
-    }
-
-    public void t(int i) {
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        this.E.r(this, "died");
     }
 }

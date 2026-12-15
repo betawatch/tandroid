@@ -1,116 +1,52 @@
 // default package
 
-import android.text.TextUtils;
 import android.view.View;
+import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class caa extends ma {
-    public TLRPC.User c;
-    public TLRPC.InputPeer d;
-    public TLRPC.TL_help_country e;
-    public String f;
-    public String g;
-    public byte h;
-    public int i;
-    public boolean j;
-    public int k;
-    public tib l;
-    public tib m;
-    public ujc n;
-    public ujc o;
-    public View p;
+public final /* synthetic */ class caa implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ faa b;
+    public final /* synthetic */ Integer c;
 
-    public caa(int i, boolean z) {
-        super(i, z);
-        this.k = -1;
+    public /* synthetic */ caa(faa faaVar, Integer num, byte b) {
+        this.a = b;
+        this.b = faaVar;
+        this.c = num;
     }
 
-    public static caa b(String str) {
-        caa caaVar = new caa(8, false);
-        caaVar.f = str;
-        return caaVar;
-    }
-
-    public static caa c(TLRPC.User user, boolean z) {
-        caa caaVar = new caa(3, true);
-        caaVar.c = user;
-        caaVar.d = null;
-        caaVar.j = z;
-        return caaVar;
-    }
-
-    @Override // ma
-    public final boolean a(ma maVar) {
-        if (this != maVar) {
-            if (caa.class == maVar.getClass()) {
-                caa caaVar = (caa) maVar;
-                if (this.j == caaVar.j) {
-                    if (this.a == 8) {
-                        if (TextUtils.equals(this.g, caaVar.g)) {
-                            if ((this.l == null) != (caaVar.l == null)) {
-                            }
-                        }
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        faa faaVar = this.b;
+        switch (b) {
+            case 0:
+                faaVar.d(this.c);
+                break;
+            default:
+                Integer num = this.c;
+                if (num != null) {
+                    try {
+                        faaVar.Q.performHapticFeedback(0, 1);
+                    } catch (Exception unused) {
+                    }
+                    x8a x8aVar = (x8a) faaVar;
+                    jaa jaaVar = x8aVar.T.e;
+                    List list = jaa.b2;
+                    jaaVar.k();
+                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+                    View view = x8aVar.R;
+                    long j = ((r9a) view).e.documentId;
+                    tL_emojiStatus.document_id = j;
+                    jaaVar.o(view, Long.valueOf(j), ((r9a) x8aVar.R).e.document, x8aVar.S, num);
+                    if (x8aVar.S == null) {
+                        my6.d0(jaaVar.W).F1(tL_emojiStatus);
+                        break;
                     }
                 }
-            }
-            return false;
+                break;
         }
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        long m;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || caa.class != obj.getClass()) {
-            return false;
-        }
-        caa caaVar = (caa) obj;
-        int i = this.a;
-        if (i != caaVar.a) {
-            return false;
-        }
-        if (i == -1 && this.k != caaVar.k) {
-            return false;
-        }
-        if (i == 3) {
-            TLRPC.User user = this.c;
-            long j = 0;
-            if (user != null) {
-                m = user.id;
-            } else {
-                TLRPC.InputPeer inputPeer = this.d;
-                m = inputPeer != null ? fi3.m(inputPeer) : 0L;
-            }
-            TLRPC.User user2 = caaVar.c;
-            if (user2 != null) {
-                j = user2.id;
-            } else {
-                TLRPC.InputPeer inputPeer2 = caaVar.d;
-                if (inputPeer2 != null) {
-                    j = fi3.m(inputPeer2);
-                }
-            }
-            if (m != j) {
-                return false;
-            }
-        }
-        int i2 = this.a;
-        if (i2 == 6 && this.e != caaVar.e) {
-            return false;
-        }
-        if (i2 == 7 && !TextUtils.equals(this.f, caaVar.f)) {
-            return false;
-        }
-        if (this.a == 8 && !TextUtils.equals(this.f, caaVar.f)) {
-            return false;
-        }
-        if (this.a != 9 || (TextUtils.equals(this.f, caaVar.f) && this.h == caaVar.h && this.i == caaVar.i)) {
-            return this.a != 10 || this.p == caaVar.p;
-        }
-        return false;
     }
 }

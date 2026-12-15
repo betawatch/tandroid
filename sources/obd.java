@@ -1,20 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class obd extends nbd {
-    @Override // nbd, kcf
-    public final boolean b() {
-        return (this.a.getSystemBarsAppearance() & 16) != 0;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public interface obd {
+    void b(boolean z);
 
-    @Override // nbd, kcf
-    public final boolean c() {
-        return (this.a.getSystemBarsAppearance() & 8) != 0;
-    }
+    void d();
 
-    @Override // nbd, kcf
-    public final void f() {
-        this.a.setSystemBarsBehavior(2);
-    }
+    void h();
+
+    void j();
+
+    void setCursor(String str);
 }

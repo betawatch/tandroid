@@ -1,119 +1,147 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.view.MotionEvent;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class dg9 implements of9 {
-    public RecyclerView a;
-    public boolean c;
-    public int d;
-    public int e;
-    public int f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public final cg9 k;
-    public int b = -1;
-    public final int j = am.M(80.0f);
-    public final ic7 l = new ic7(this, (byte) 15);
+public class dg9 extends vsc {
+    public final eua W;
+    public boolean a0;
+    public View b0;
+    public View c0;
 
-    public dg9(cg9 cg9Var) {
-        this.k = cg9Var;
+    public dg9(Context context, rxb rxbVar, eua euaVar) {
+        super(context, rxbVar);
+        this.W = euaVar;
+        setClipChildren(false);
+        setClipToPadding(false);
     }
 
-    @Override // of9
-    public final void a(RecyclerView recyclerView, MotionEvent motionEvent) {
-        View F = recyclerView.F(motionEvent.getX(), motionEvent.getY());
-        int S = F != null ? RecyclerView.S(F) : -1;
+    @Override // vsc
+    public final void A(int i) {
+        eua euaVar = this.W;
+        euaVar.g("PAGER_TAB_END");
+        euaVar.s();
+    }
+
+    @Override // vsc
+    public final boolean B(MotionEvent motionEvent) {
+        boolean z = this.I;
+        boolean B = super.B(motionEvent);
+        if (z && !this.I && motionEvent != null && motionEvent.getActionMasked() == 2) {
+            View[] viewPages = getViewPages();
+            View view = viewPages[0];
+            View view2 = viewPages[1];
+            if (view != null && view2 != null && view.getTranslationX() == 0.0f && view.getMeasuredWidth() > 0 && Math.abs(view2.getTranslationX()) >= view.getMeasuredWidth()) {
+                this.b0 = view;
+                this.c0 = view2;
+                eua euaVar = this.W;
+                euaVar.g("PAGER_DRAG_ABORTED");
+                euaVar.s();
+            }
+        }
+        return B;
+    }
+
+    @Override // vsc
+    public final void F(View view, float f) {
+        if (view.getTranslationX() == f) {
+            return;
+        }
+        super.F(view, f);
+        invalidate();
+    }
+
+    public final void L(View view) {
+        this.b0 = null;
+        this.c0 = null;
+        eua euaVar = this.W;
+        euaVar.f("PAGE_BOUND", view, 0, 0, true);
+        if (euaVar.P == null) {
+            return;
+        }
+        if (euaVar.e0) {
+            euaVar.i("page_bound");
+        }
+        RecyclerView h = euaVar.P.h(view);
+        euaVar.b(h);
+        euaVar.P.r(h);
+        euaVar.s();
+    }
+
+    public final void M(MotionEvent motionEvent) {
+        if (motionEvent == null || motionEvent.getActionMasked() != 0) {
+            return;
+        }
+        float x = motionEvent.getX();
         float y = motionEvent.getY();
-        int action = motionEvent.getAction();
-        cg9 cg9Var = this.k;
-        ic7 ic7Var = this.l;
-        if (action == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            am.r(ic7Var);
-            cg9Var.q(false);
-            return;
-        }
-        if (action == 2) {
-            if (this.j > -1) {
-                if (y >= 0.0f && y <= this.d) {
-                    this.h = false;
-                    if (!this.g) {
-                        this.g = true;
-                        am.r(ic7Var);
-                        am.f3(ic7Var);
-                    }
-                    this.i = ((int) (this.d - (y - 0.0f))) / 2;
-                } else if (y >= this.e && y <= this.f) {
-                    this.g = false;
-                    if (!this.h) {
-                        this.h = true;
-                        am.r(ic7Var);
-                        am.f3(ic7Var);
-                    }
-                    this.i = ((int) ((y + this.f) - (this.e + r11))) / 2;
-                } else if (this.g || this.h) {
-                    am.r(ic7Var);
-                    this.g = false;
-                    this.h = false;
-                }
-            }
-            if (S == -1 || this.b == S) {
-                return;
-            }
-            this.b = S;
-            cg9Var.r0(F, !cg9Var.A0(S));
-        }
+        eua euaVar = this.W;
+        boolean o = euaVar.o(x, y);
+        this.a0 = o;
+        euaVar.g(o ? "PAGER_DOWN_COMMON" : "PAGER_DOWN_PAGE");
     }
 
-    @Override // of9
-    public final boolean b(RecyclerView recyclerView, MotionEvent motionEvent) {
-        boolean z = this.c && !(recyclerView.getAdapter() == null || recyclerView.getAdapter().b() == 0);
-        if (z) {
-            this.a = recyclerView;
-            int i = this.j;
-            if (i > -1) {
-                this.d = i;
-                this.e = recyclerView.getMeasuredHeight() - i;
-                this.f = recyclerView.getMeasuredHeight();
-            }
-        }
-        if (z && motionEvent.getAction() == 1) {
-            this.c = false;
-            this.g = false;
-            this.h = false;
-            am.r(this.l);
-            this.k.q(false);
-        }
-        return z;
+    @Override // vsc
+    public final boolean d(MotionEvent motionEvent) {
+        return !this.a0 && this.W.c();
     }
 
-    public final void d(int i, View view, boolean z) {
-        if (this.c) {
-            return;
-        }
-        this.b = -1;
-        am.r(this.l);
-        this.g = false;
-        this.h = false;
-        cg9 cg9Var = this.k;
-        if (!cg9Var.C(i)) {
-            this.c = false;
-            return;
-        }
-        cg9Var.q(true);
-        cg9Var.r0(view, z);
-        this.c = true;
-        this.b = i;
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        int save = canvas.save();
+        float x = view.getX();
+        eua euaVar = this.W;
+        canvas.clipRect(x, -euaVar.getTopBleed(), view.getX() + view.getWidth(), euaVar.getBottomBleed() + getHeight());
+        boolean drawChild = super.drawChild(canvas, view, j);
+        canvas.restoreToCount(save);
+        return drawChild;
     }
 
-    @Override // of9
-    public final void c(boolean z) {
+    @Override // vsc
+    public float getAvailableTranslationX() {
+        return Math.max(1, getMeasuredWidth());
+    }
+
+    @Override // vsc, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        M(motionEvent);
+        return !this.a0 && super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // vsc, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        eua euaVar = this.W;
+        if (motionEvent == null) {
+            euaVar.g("PAGER_CANCEL_NULL");
+            this.a0 = false;
+            return B(null);
+        }
+        M(motionEvent);
+        if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
+            euaVar.g(motionEvent.getActionMasked() == 1 ? "PAGER_UP" : "PAGER_CANCEL");
+        }
+        return !this.a0 && B(motionEvent);
+    }
+
+    @Override // vsc
+    public final void t() {
+        eua euaVar = this.W;
+        euaVar.g("PAGER_SCROLL_END");
+        euaVar.s();
+    }
+
+    @Override // vsc
+    public final void v() {
+        this.b0 = null;
+        this.c0 = null;
+    }
+
+    @Override // vsc
+    public final void w(boolean z) {
+        this.W.s();
     }
 }

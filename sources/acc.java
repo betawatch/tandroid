@@ -1,71 +1,133 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class acc implements qkc {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hcc b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public class acc {
+    public boolean A;
+    public fi9 B;
+    public int C;
+    public boolean D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public HashMap H;
+    public HashSet I;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public fi9 m;
+    public fi9 n;
+    public fi9 o;
+    public int p;
+    public fi9 q;
+    public fi9 r;
+    public int s;
+    public int t;
+    public int u;
+    public fi9 v;
+    public zbc w;
+    public boolean x;
+    public fi9 y;
+    public int z;
+    public int a = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int b = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int c = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int d = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public int j = ConnectionsManager.DEFAULT_DATACENTER_ID;
+    public boolean k = true;
+    public boolean l = true;
 
-    public /* synthetic */ acc(hcc hccVar, byte b) {
-        this.a = b;
-        this.b = hccVar;
+    public acc() {
+        uu5 uu5Var = wu5.b;
+        fi9 fi9Var = fi9.e;
+        this.m = fi9Var;
+        this.n = fi9Var;
+        this.o = fi9Var;
+        this.p = 0;
+        this.q = fi9Var;
+        this.r = fi9Var;
+        this.s = 0;
+        this.t = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.u = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        this.v = fi9Var;
+        this.w = zbc.d;
+        this.x = false;
+        this.y = fi9Var;
+        this.z = 0;
+        this.A = true;
+        this.B = fi9Var;
+        this.C = 0;
+        this.D = false;
+        this.E = false;
+        this.F = false;
+        this.G = false;
+        this.H = new HashMap();
+        this.I = new HashSet();
     }
 
-    @Override // qkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        hcc hccVar = this.b;
-        byte b2 = 1;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = (ArrayList) obj;
-                rhc rhcVar = (rhc) obj2;
-                String[] strArr = hccVar.Z1;
-                arrayList.add(ggc.D(null));
-                rhcVar.G = true;
-                rhcVar.V();
-                String str = hccVar.V1;
-                arrayList.add(bcc.i(3, "", str != null ? xbc.A0(xbc.F0(str, null, null, false)) : jh6.M0(2131754983, null), null, null));
-                arrayList.add(fcc.i(4, hccVar.R1, hccVar.b2, new tib(hccVar, rhcVar, (byte) 7), new vs8(hccVar, b2), null));
-                StringBuilder sb = new StringBuilder();
-                sb.append(xbc.F0(hccVar.W1, null, null, false));
-                sb.append((hccVar.X1 == 1 || strArr == null) ? "" : j10.k(new StringBuilder(" ("), strArr[hccVar.X1], ")"));
-                arrayList.add(bcc.i(5, "", xbc.A0(sb.toString()), null, new zbc(hccVar, (byte) 4)));
-                arrayList.add(fcc.i(6, hccVar.T1, false, null, new vs8(hccVar, b2), null));
-                rhcVar.U();
-                arrayList.add(ggc.D(null));
-                rhcVar.V();
-                arrayList.add(ggc.c(1, R.drawable.msg_copy, jh6.M0(2131743532, null)));
-                rhcVar.U();
-                break;
-            default:
-                TLRPC.TL_messages_translateResult tL_messages_translateResult = (TLRPC.TL_messages_translateResult) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                hccVar.c2 = -1;
-                l61 l61Var = hccVar.Q1;
-                l61Var.setLoading(false);
-                if (tL_error == null) {
-                    if (tL_messages_translateResult != null && !tL_messages_translateResult.result.isEmpty()) {
-                        hccVar.T1 = ca7.h0(tL_messages_translateResult.result.get(0), false);
-                        hccVar.S1 = false;
-                        hccVar.a2.O(true);
-                        break;
-                    } else {
-                        l61Var.setText(jh6.M0(2131747489, null));
-                        l61Var.setOnClickListener(new zbc(hccVar, (byte) 1));
-                        break;
-                    }
-                } else {
-                    zr8.u(hccVar.E, hccVar.H0, tL_error, false);
-                    l61Var.setText(jh6.M0(2131747489, null));
-                    l61Var.setOnClickListener(new zbc(hccVar, (byte) 0));
-                    break;
-                }
-                break;
+    public static fi9 e(String[] strArr) {
+        tu5 p = wu5.p();
+        for (String str : strArr) {
+            str.getClass();
+            p.c(gmc.U(str));
         }
+        return p.f();
+    }
+
+    public void a(ybc ybcVar) {
+        this.H.put(ybcVar.a, ybcVar);
+    }
+
+    public bcc b() {
+        return new bcc(this);
+    }
+
+    public acc c() {
+        this.H.clear();
+        return this;
+    }
+
+    public final void d(bcc bccVar) {
+        this.a = bccVar.a;
+        this.b = bccVar.b;
+        this.c = bccVar.c;
+        this.d = bccVar.d;
+        this.e = bccVar.e;
+        this.f = bccVar.f;
+        this.g = bccVar.g;
+        this.h = bccVar.h;
+        this.i = bccVar.i;
+        this.j = bccVar.j;
+        this.k = bccVar.k;
+        this.l = bccVar.l;
+        this.n = bccVar.n;
+        this.m = bccVar.m;
+        this.o = bccVar.o;
+        this.p = bccVar.p;
+        this.q = bccVar.q;
+        this.s = bccVar.s;
+        this.r = bccVar.r;
+        this.t = bccVar.t;
+        this.u = bccVar.u;
+        this.v = bccVar.v;
+        this.w = bccVar.w;
+        this.x = bccVar.x;
+        this.y = bccVar.y;
+        this.z = bccVar.A;
+        this.A = bccVar.B;
+        this.B = bccVar.z;
+        this.C = bccVar.C;
+        this.D = bccVar.D;
+        this.E = bccVar.E;
+        this.F = bccVar.F;
+        this.G = bccVar.G;
+        this.I = new HashSet(bccVar.I);
+        this.H = new HashMap(bccVar.H);
     }
 }

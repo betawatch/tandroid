@@ -7,7 +7,7 @@ import android.media.MediaFormat;
 import android.view.Surface;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public class MediaCodecPlayer {
     private final MediaCodec codec;
@@ -42,7 +42,7 @@ public class MediaCodecPlayer {
             }
         }
         if (i == -1 || mediaFormat == null) {
-            ih6.i("No video track found in file.");
+            ei6.j("No video track found in file.");
             throw null;
         }
         this.extractor.selectTrack(i);

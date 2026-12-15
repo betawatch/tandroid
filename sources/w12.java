@@ -13,9 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class w12 extends ye9 {
+public final class w12 extends ag9 {
     public final on0 g3;
     public final on0 h3;
     public final Paint i3;
@@ -28,12 +28,12 @@ public final class w12 extends ye9 {
     public w12(b32 b32Var, Context context) {
         super(context, null);
         this.m3 = b32Var;
-        r63 r63Var = r63.h;
-        this.g3 = new on0(320L, this, r63Var);
-        this.h3 = new on0(320L, this, r63Var);
+        f73 f73Var = f73.h;
+        this.g3 = new on0(320L, this, f73Var);
+        this.h3 = new on0(320L, this, f73Var);
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, am.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
-        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, am.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
+        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, bm.M(8.0f), 0.0f, new int[]{0, -16777216}, (float[]) null, tileMode);
+        LinearGradient linearGradient2 = new LinearGradient(0.0f, 0.0f, bm.M(8.0f), 0.0f, new int[]{-16777216, 0}, (float[]) null, tileMode);
         Paint paint = new Paint(1);
         this.i3 = paint;
         Paint paint2 = new Paint(1);
@@ -45,7 +45,7 @@ public final class w12 extends ye9 {
         paint2.setXfermode(new PorterDuffXfermode(mode));
     }
 
-    @Override // ye9, android.view.ViewGroup, android.view.View
+    @Override // ag9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         this.l3 = false;
         this.k3 = false;
@@ -54,13 +54,13 @@ public final class w12 extends ye9 {
         this.h3.a(this.l3, true);
     }
 
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         float x = view.getX();
         float width = view.getWidth() + x;
         boolean z = true;
-        boolean z2 = x < ((float) am.M(10.0f));
-        boolean z3 = width > ((float) (getMeasuredWidth() - am.M(10.0f)));
+        boolean z2 = x < ((float) bm.M(10.0f));
+        boolean z3 = width > ((float) (getMeasuredWidth() - bm.M(10.0f)));
         if (!z2 && !z3) {
             z = false;
         }
@@ -68,26 +68,26 @@ public final class w12 extends ye9 {
         this.l3 |= z3;
         canvas.save();
         if (z) {
-            canvas.clipRect(am.M(19.0f), 0, getMeasuredWidth() - am.M(19.0f), getMeasuredHeight());
+            canvas.clipRect(bm.M(19.0f), 0, getMeasuredWidth() - bm.M(19.0f), getMeasuredHeight());
         }
         boolean drawChild = super.drawChild(canvas, view, j);
         canvas.restore();
         if (z2) {
-            float M = am.M(11.0f);
-            canvas.saveLayer(M, getPaddingTop(), am.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            float M = bm.M(11.0f);
+            canvas.saveLayer(M, getPaddingTop(), bm.M(19.0f), getMeasuredHeight() - getPaddingBottom(), null);
             super.drawChild(canvas, view, j);
             canvas.save();
-            canvas.translate(xz6.B(1.0f, this.g3.e, am.M(8.0f), M), 0.0f);
+            canvas.translate(a37.z(1.0f, this.g3.e, bm.M(8.0f), M), 0.0f);
             canvas.drawPaint(this.i3);
             canvas.restore();
             canvas.restore();
         }
         if (z3) {
-            float measuredWidth = getMeasuredWidth() - am.M(19.0f);
-            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - am.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
+            float measuredWidth = getMeasuredWidth() - bm.M(19.0f);
+            canvas.saveLayer(measuredWidth, getPaddingTop(), getMeasuredWidth() - bm.M(11.0f), getMeasuredHeight() - getPaddingBottom(), null);
             super.drawChild(canvas, view, j);
             canvas.save();
-            canvas.translate(ah4.A(1.0f, this.h3.e, am.M(8.0f), measuredWidth), 0.0f);
+            canvas.translate(go4.z(1.0f, this.h3.e, bm.M(8.0f), measuredWidth), 0.0f);
             canvas.drawPaint(this.j3);
             canvas.restore();
             canvas.restore();
@@ -95,7 +95,7 @@ public final class w12 extends ye9 {
         return drawChild;
     }
 
-    @Override // ye9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         int size = (View.MeasureSpec.getSize(i) - getPaddingLeft()) - getPaddingRight();
         u22 u22Var = this.m3.E2;
@@ -113,51 +113,51 @@ public final class w12 extends ye9 {
                         r22Var = new r22(b32Var, u22Var.c);
                         u22Var.M = r22Var;
                     }
-                    y45 y45Var = r22Var.a;
+                    n55 n55Var = r22Var.a;
                     String str = "";
                     TLRPC.User user = null;
                     if (u22Var.d(i4) == 1) {
                         int i7 = u22Var.e;
                         if (i4 < i7 || i4 >= u22Var.f) {
                             int i8 = i4 - u22Var.K;
-                            ArrayList arrayList = rx6.d0(i5).k1;
+                            ArrayList arrayList = my6.d0(i5).k1;
                             if (i8 >= 0 && i8 < arrayList.size()) {
-                                user = li7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
+                                user = ij7.s1(i5).X1(Long.valueOf(((TLRPC.TL_topPeer) arrayList.get(i8)).peer.user_id));
                             }
                             if (user != null) {
-                                str = px2.m(0, user.first_name, user.last_name);
+                                str = by2.m(0, user.first_name, user.last_name);
                             }
                         } else {
                             str = ((TLRPC.TL_attachMenuBot) u22Var.h.get(i4 - i7)).short_name;
                         }
                     } else if (i4 == u22Var.d) {
-                        str = jh6.M0(2131752197, null);
+                        str = fi6.M0(2131752197, null);
                     } else if (i4 == u22Var.r) {
-                        str = jh6.M0(2131742764, null);
+                        str = fi6.M0(2131742747, null);
                     } else if (i4 == u22Var.n) {
-                        str = jh6.M0(2131752199, null);
+                        str = fi6.M0(2131752199, null);
                     } else if (i4 == u22Var.F) {
-                        str = jh6.M0(2131752179, null);
+                        str = fi6.M0(2131752179, null);
                     } else if (i4 == u22Var.s) {
-                        str = jh6.M0(2131753937, null);
+                        str = fi6.M0(2131753937, null);
                     } else if (i4 == u22Var.w) {
-                        str = jh6.M0(2131746843, null);
+                        str = fi6.M0(2131746827, null);
                     } else if (i4 == u22Var.y) {
-                        str = jh6.M0(2131753964, null);
+                        str = fi6.M0(2131753964, null);
                     } else if (i4 == u22Var.E) {
-                        str = jh6.M0(2131753927, null);
+                        str = fi6.M0(2131753927, null);
                     } else if (i4 == u22Var.x) {
-                        str = jh6.M0(2131743681, null);
+                        str = fi6.M0(2131743665, null);
                     } else if (i4 == u22Var.G) {
-                        str = jh6.M0(2131752168, null);
+                        str = fi6.M0(2131752168, null);
                     } else if (i4 == u22Var.I) {
-                        str = jh6.M0(2131752185, null);
+                        str = fi6.M0(2131752185, null);
                     } else if (i4 == u22Var.H) {
-                        str = jh6.M0(2131752198, null);
+                        str = fi6.M0(2131752198, null);
                     } else if (i4 == u22Var.J) {
-                        str = jh6.M0(2131753968, null);
+                        str = fi6.M0(2131753968, null);
                     }
-                    y45Var.setText(str);
+                    n55Var.setText(str);
                     i6 = (int) u22Var.M.a.d();
                     sparseIntArray.put(i4, i6);
                 }
@@ -177,7 +177,7 @@ public final class w12 extends ye9 {
             for (int i11 = 0; i11 < childCount; i11++) {
                 View childAt = getChildAt(i11);
                 if (childAt instanceof s22) {
-                    ((s22) childAt).a.setAdditionalWidth(u22Var.E(RecyclerView.S(childAt)));
+                    ((s22) childAt).a.setAdditionalWidth(u22Var.E(RecyclerView.T(childAt)));
                 }
             }
         }

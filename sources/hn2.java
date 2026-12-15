@@ -1,88 +1,72 @@
 // default package
 
-import android.view.KeyEvent;
-import android.view.TextureView;
-import org.telegram.SQLite.SQLitePreparedStatement;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class hn2 {
+    public int a;
+    public lg0 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class hn2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+    public abstract void a(int i);
 
-    public /* synthetic */ hn2(Object obj, int i, int i2, int i3, byte b) {
-        this.a = b;
-        this.e = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
+    public abstract int b();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        int i2 = this.c;
-        int i3 = this.b;
-        Object obj = this.e;
-        switch (b) {
-            case 0:
-                jn2 jn2Var = (jn2) ((in2) obj).b;
-                kgb kgbVar = jn2Var.n;
-                if (kgbVar != null) {
-                    if (kgbVar.k0 == i3 && kgbVar.l0 == i2 && kgbVar.Q == i) {
-                        return;
-                    }
-                    kgbVar.k0 = i3;
-                    kgbVar.l0 = i2;
-                    kgbVar.Q = i;
-                    TextureView textureView = jn2Var.e;
-                    if (textureView != null) {
-                        textureView.requestLayout();
-                        return;
-                    }
-                    return;
-                }
+    public abstract boolean c();
+
+    public abstract void d(int i);
+
+    public abstract int e(int i);
+
+    public abstract boolean f();
+
+    public abstract z61 g();
+
+    public abstract double h();
+
+    public abstract int i();
+
+    public abstract int j();
+
+    public abstract long k();
+
+    public abstract float l();
+
+    public abstract int m();
+
+    public abstract long n();
+
+    public abstract int o();
+
+    public abstract long p();
+
+    public abstract int q();
+
+    public abstract long r();
+
+    public abstract String s();
+
+    public abstract String t();
+
+    public abstract int u();
+
+    public abstract int v();
+
+    public abstract long w();
+
+    public abstract boolean x(int i);
+
+    public final void y() {
+        int u;
+        do {
+            u = u();
+            if (u == 0) {
                 return;
-            case 1:
-                zk7 zk7Var = (zk7) obj;
-                SQLitePreparedStatement sQLitePreparedStatement = null;
-                try {
-                    try {
-                        sQLitePreparedStatement = zk7Var.b.executeFast("REPLACE INTO messages_seq VALUES(?, ?, ?)");
-                        sQLitePreparedStatement.requery();
-                        sQLitePreparedStatement.bindInteger(1, i3);
-                        sQLitePreparedStatement.bindInteger(2, i2);
-                        sQLitePreparedStatement.bindInteger(3, i);
-                        sQLitePreparedStatement.step();
-                    } catch (Exception e) {
-                        zk7Var.p(e, true);
-                        if (sQLitePreparedStatement == null) {
-                            return;
-                        }
-                    }
-                    sQLitePreparedStatement.dispose();
-                    return;
-                } catch (Throwable th) {
-                    if (sQLitePreparedStatement != null) {
-                        sQLitePreparedStatement.dispose();
-                    }
-                    throw th;
-                }
-            case 2:
-                cq9 cq9Var = (cq9) obj;
-                KeyEvent.Callback J4 = cq9Var.J4(i3);
-                if (J4 instanceof kub) {
-                    cq9Var.w3.a0(i2, i, (kub) J4);
-                    return;
-                }
-                return;
-            default:
-                ((sp9) obj).b.F4(i3, i2, i);
-                return;
-        }
+            }
+            int i = this.a;
+            if (i >= 100) {
+                throw new jy5("Protocol message had too many levels of nesting.  May be malicious.  Use setRecursionLimit() to increase the recursion depth limit.");
+            }
+            this.a = i + 1;
+            this.a--;
+        } while (x(u));
     }
 }

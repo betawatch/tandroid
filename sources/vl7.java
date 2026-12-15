@@ -1,45 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class vl7 {
-    public final fm7 a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final vl7 e;
-    public final int f;
+    public long a;
+    public long b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vl7(hl4 hl4Var, fm7 fm7Var, int i, int i2, int i3, vl7 vl7Var, fmc fmcVar) {
-        this.a = fm7Var;
-        this.b = i;
-        fm7 fm7Var2 = fm7.h;
-        int i4 = (fm7Var == fm7Var2 || vl7Var == null) ? i2 : vl7Var.c;
-        this.c = i4;
-        this.d = i3;
-        this.e = vl7Var;
-        boolean z = false;
-        int i5 = vl7Var != null ? vl7Var.f : 0;
-        if ((fm7Var == fm7Var2 && vl7Var == null && i4 != 0) || (vl7Var != null && i4 != vl7Var.c)) {
-            z = true;
+    public static vl7 a(long j, long j2) {
+        vl7 vl7Var = new vl7();
+        vl7Var.a = j;
+        vl7Var.b = j2;
+        return vl7Var;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        i5 = (vl7Var == null || fm7Var != vl7Var.a || z) ? i5 + fm7Var.a(fmcVar) + 4 : i5;
-        int ordinal = fm7Var.ordinal();
-        if (ordinal != 1) {
-            if (ordinal == 2) {
-                i5 += i3 != 1 ? 11 : 6;
-            } else if (ordinal == 4) {
-                i5 += ((String) hl4Var.b).substring(i, i3 + i).getBytes(((hv3) hl4Var.c).a[i2].charset()).length << 3;
-                if (z) {
-                    i5 += 12;
-                }
-            } else if (ordinal == 6) {
-                i5 += 13;
+        if (obj != null && vl7.class == obj.getClass()) {
+            vl7 vl7Var = (vl7) obj;
+            if (this.a == vl7Var.a && this.b == vl7Var.b) {
+                return true;
             }
-        } else {
-            i5 += i3 != 1 ? i3 == 2 ? 7 : 10 : 4;
         }
-        this.f = i5;
+        return false;
+    }
+
+    public final int hashCode() {
+        return Objects.hash(Long.valueOf(this.a), Long.valueOf(this.b));
+    }
+
+    public final String toString() {
+        return "TopicKey{dialogId=" + this.a + ", topicId=" + this.b + '}';
     }
 }

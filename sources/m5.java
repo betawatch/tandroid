@@ -3,17 +3,17 @@
 import android.view.View;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m5 implements me9 {
+public final /* synthetic */ class m5 implements of9 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ m5(byte b) {
         this.a = b;
     }
 
-    @Override // me9
-    public final void d(int i, View view) {
+    @Override // of9
+    public final void c(int i, View view) {
         switch (this.a) {
             case 0:
                 break;
@@ -24,10 +24,10 @@ public final /* synthetic */ class m5 implements me9 {
                 }
                 break;
             default:
-                boolean z = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof of8) {
-                    of8 of8Var = (of8) view;
-                    of8Var.y.c(of8Var);
+                boolean z = ChatAttachAlertPhotoLayout.W1;
+                if (view instanceof qg8) {
+                    qg8 qg8Var = (qg8) view;
+                    qg8Var.y.d(qg8Var);
                     break;
                 }
                 break;

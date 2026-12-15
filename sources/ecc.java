@@ -1,16 +1,59 @@
 // default package
 
-import android.graphics.Canvas;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ecc {
+    public static final ecc b;
+    public static final String c;
+    public final wu5 a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ecc extends xxa {
-    @Override // xxa, android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        canvas.save();
-        canvas.translate(getPaddingLeft(), getPaddingTop());
-        bya.a(canvas, getLayout());
-        canvas.restore();
+    static {
+        uu5 uu5Var = wu5.b;
+        b = new ecc(fi9.e);
+        String str = gmc.a;
+        c = "0";
+    }
+
+    public ecc(fi9 fi9Var) {
+        this.a = wu5.q(fi9Var);
+    }
+
+    public final boolean a(int i) {
+        int i2 = 0;
+        while (true) {
+            wu5 wu5Var = this.a;
+            if (i2 >= wu5Var.size()) {
+                return false;
+            }
+            dcc dccVar = (dcc) wu5Var.get(i2);
+            boolean[] zArr = dccVar.e;
+            int length = zArr.length;
+            int i3 = 0;
+            while (true) {
+                if (i3 >= length) {
+                    break;
+                }
+                if (!zArr[i3]) {
+                    i3++;
+                } else if (dccVar.b.c == i) {
+                    return true;
+                }
+            }
+            i2++;
+        }
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || ecc.class != obj.getClass()) {
+            return false;
+        }
+        return this.a.equals(((ecc) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

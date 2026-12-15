@@ -1,11 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public interface twd {
-    public static final /* synthetic */ int D = 0;
+public final class twd implements cz7 {
+    public static final twd a = new twd();
 
     static {
-        gwd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", qxe.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", qxe.d, "com.android.vending.billing.ALTERNATIVE_BILLING", qxe.e}, null);
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,76 +1,58 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ot7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tt7 b;
-    public final /* synthetic */ TLRPC.Message c;
+public final class ot7 extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ ot7(tt7 tt7Var, TLRPC.Message message, byte b) {
-        this.a = b;
-        this.b = tt7Var;
-        this.c = message;
+    static {
+        yhc.h(new ot7());
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.Message message = this.c;
-        tt7 tt7Var = this.b;
-        switch (b) {
-            case 0:
-                if (!tt7Var.e(message, tt7.l(tt7Var.a))) {
-                    tt7Var.b(message, new ot7(tt7Var, message, (byte) 3));
-                    break;
-                } else {
-                    tt7Var.b.a(message);
-                    break;
-                }
-            case 1:
-                tt7Var.getClass();
-                tt7Var.b(message, new ot7(tt7Var, message, (byte) 2));
-                break;
-            case 2:
-                ArrayList arrayList = tt7Var.i;
-                HashSet hashSet = tt7Var.e;
-                nr7 nr7Var = tt7Var.b;
-                String l = tt7.l(tt7Var.a);
-                if (!tt7Var.e(message, l)) {
-                    String a = tt7.a(message, l);
-                    if (tt7Var.m((String) tt7Var.c.get(tt7.g(message)), l) && !tt7Var.f.contains(a) && !hashSet.contains(a)) {
-                        hashSet.add(a);
-                        arrayList.add(message);
-                        nr7Var.a(message);
-                        tt7Var.k = message.message.length() + tt7Var.k;
-                        if (arrayList.size() < 20 && tt7Var.k < 32000) {
-                            if (tt7Var.j == null) {
-                                qa7 qa7Var = new qa7(tt7Var, (byte) 19);
-                                tt7Var.j = qa7Var;
-                                am.g3(qa7Var, 80L);
-                                break;
-                            }
-                        } else {
-                            qa7 qa7Var2 = tt7Var.j;
-                            if (qa7Var2 != null) {
-                                am.r(qa7Var2);
-                            }
-                            tt7Var.c();
-                            break;
-                        }
-                    }
-                } else {
-                    nr7Var.a(message);
-                    break;
-                }
-                break;
-            default:
-                tt7Var.b.a(message);
-                break;
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        int i;
+        cq6 cq6Var = (cq6) view;
+        long j = zhcVar.y;
+        cq6Var.setDelegate(new m12((jmc) zhcVar.H, j, (byte) 10));
+        TLRPC.Chat M0 = ij7.s1(wkc.t0).M0(Long.valueOf(j));
+        cq6Var.c(M0, M0 != null ? M0.title : "", (M0 == null || (i = M0.participants_count) <= 0) ? fi6.M0(2131752282, null) : fi6.H(',', "Subscribers", i), z);
+    }
+
+    @Override // yhc
+    public final boolean c(zhc zhcVar, zhc zhcVar2) {
+        return zhcVar.y == zhcVar2.y;
+    }
+
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        cq6 cq6Var = new cq6(context, 6, 2, true, rxbVar);
+        for (int i2 = 0; i2 < cq6Var.getChildCount(); i2++) {
+            View childAt = cq6Var.getChildAt(i2);
+            if ((childAt instanceof ImageView) && fi6.M0(2131754735, null).contentEquals(String.valueOf(childAt.getContentDescription()))) {
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
+                layoutParams.width = bm.M(50.0f);
+                childAt.setLayoutParams(layoutParams);
+                childAt.setTranslationX(fi6.a0 ? bm.M(2.7f) : -bm.M(2.7f));
+                childAt.setBackground(vxb.c0(vxb.u0(vxb.c6, rxbVar), 1, -1));
+            }
         }
+        return cq6Var;
+    }
+
+    @Override // yhc
+    public final boolean e(zhc zhcVar, zhc zhcVar2) {
+        return zhcVar.y == zhcVar2.y;
+    }
+
+    @Override // yhc
+    public final boolean f() {
+        return true;
     }
 }

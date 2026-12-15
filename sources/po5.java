@@ -1,21 +1,9 @@
 // default package
 
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum po5 {
-    c(Charset.forName("ISO-8859-1"), 1),
-    d(Charset.forName("UTF-16"), 2),
-    e(Charset.forName("UTF-16BE"), 2),
-    f(Charset.forName("UTF-8"), 1);
-
-    public final Charset a;
-    public final byte b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    po5(Charset charset, int i) {
-        this.a = charset;
-        this.b = i;
+public final class po5 extends qo5 {
+    public final String toString() {
+        return "InlineImpl{name='" + this.a + "', start=" + this.b + ", end=" + this.d + ", attributes=" + this.c + '}';
     }
 }

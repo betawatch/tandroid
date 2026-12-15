@@ -1,28 +1,28 @@
 // default package
 
-import java.io.IOException;
+import java.io.Serializable;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class r93 extends IOException {
-    public final int a;
+public final class r93 extends rz2 {
+    public Serializable a;
+    public Iterator b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ iuf d;
+    public int e;
 
-    public r93(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r93(iuf iufVar, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = iufVar;
     }
 
-    public r93(Exception exc, int i) {
-        super(exc);
-        this.a = i;
-    }
-
-    public r93(String str, int i) {
-        super(str);
-        this.a = i;
-    }
-
-    public r93(String str, Exception exc, int i) {
-        super(str, exc);
-        this.a = i;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return this.d.P(null, null, this);
     }
 }

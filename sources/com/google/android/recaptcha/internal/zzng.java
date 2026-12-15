@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class zzng {
     private static final zznj zza = new zzne();
@@ -30,7 +30,7 @@ public final class zzng {
         zzni zzniVar = zzb;
         zzot.zza(zzmxVar, "key");
         if (!zzmxVar.zzb()) {
-            ih6.i("key must be repeating");
+            ei6.j("key must be repeating");
         } else {
             this.zzc.remove(zzmxVar);
             this.zzd.put(zzmxVar, zzniVar);

@@ -1,38 +1,90 @@
 // default package
 
-import android.content.DialogInterface;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.ui.ExternalActionActivity;
-import org.telegram.ui.LaunchActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.view.accessibility.AccessibilityManager;
+import android.view.accessibility.AccessibilityNodeInfo;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ha4 implements DialogInterface.OnCancelListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int[] c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ha4 extends ui9 {
+    public final /* synthetic */ ia4 e;
 
-    public /* synthetic */ ha4(byte b, int i, int[] iArr) {
-        this.a = b;
-        this.b = i;
-        this.c = iArr;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ha4(ia4 ia4Var) {
+        super((byte) 3);
+        this.e = ia4Var;
     }
 
-    @Override // android.content.DialogInterface.OnCancelListener
-    public final void onCancel(DialogInterface dialogInterface) {
-        byte b = this.a;
-        int[] iArr = this.c;
-        int i = this.b;
-        switch (b) {
-            case 0:
-                ArrayList arrayList = ExternalActionActivity.y;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                break;
-            default:
-                String str = LaunchActivity.D1;
-                ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
-                break;
+    @Override // ui9
+    public final v4 H(int i) {
+        return new v4(AccessibilityNodeInfo.obtain(this.e.j(i).a));
+    }
+
+    @Override // ui9
+    public final v4 N(int i) {
+        ia4 ia4Var = this.e;
+        int i2 = i == 2 ? ia4Var.k : ia4Var.l;
+        if (i2 == Integer.MIN_VALUE) {
+            return null;
         }
+        return H(i2);
+    }
+
+    @Override // ui9
+    public final boolean Q(int i, int i2, Bundle bundle) {
+        int i3;
+        int i4;
+        ia4 ia4Var = this.e;
+        View view = ia4Var.i;
+        if (i == -1) {
+            WeakHashMap weakHashMap = jrc.a;
+            return view.performAccessibilityAction(i2, bundle);
+        }
+        if (i2 != 1) {
+            if (i2 == 2) {
+                if (ia4Var.l != i) {
+                    return false;
+                }
+                ia4Var.l = TLObject.FLAG_31;
+                ia4Var.m(i, 8);
+                return true;
+            }
+            if (i2 != 64) {
+                if (i2 != 128) {
+                    return ia4Var.k(i, i2);
+                }
+                if (ia4Var.k != i) {
+                    return false;
+                }
+                ia4Var.k = TLObject.FLAG_31;
+                view.invalidate();
+                ia4Var.m(i, 65536);
+                return true;
+            }
+            AccessibilityManager accessibilityManager = ia4Var.h;
+            if (accessibilityManager.isEnabled() && accessibilityManager.isTouchExplorationEnabled() && (i4 = ia4Var.k) != i) {
+                if (i4 != Integer.MIN_VALUE) {
+                    ia4Var.k = TLObject.FLAG_31;
+                    view.invalidate();
+                    ia4Var.m(i4, 65536);
+                }
+                ia4Var.k = i;
+                view.invalidate();
+                ia4Var.m(i, 32768);
+                return true;
+            }
+        } else if ((view.isFocused() || view.requestFocus()) && (i3 = ia4Var.l) != i) {
+            if (i3 != Integer.MIN_VALUE) {
+                ia4Var.l = TLObject.FLAG_31;
+                ia4Var.m(i3, 8);
+            }
+            ia4Var.l = i;
+            ia4Var.m(i, 8);
+            return true;
+        }
+        return false;
     }
 }

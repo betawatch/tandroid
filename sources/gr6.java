@@ -1,50 +1,22 @@
 // default package
 
-import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gr6 extends fs4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+public final class gr6 implements aw4 {
+    public final /* synthetic */ ir6 a;
 
-    public gr6(j0c j0cVar, Object obj, Object obj2) {
-        super(j0cVar);
-        this.f = obj;
-        this.g = obj2;
+    public gr6(ir6 ir6Var) {
+        this.a = ir6Var;
     }
 
-    @Override // fs4, j0c
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
-    }
-
-    @Override // fs4, j0c
-    public final g0c f(int i, g0c g0cVar, boolean z) {
-        this.e.f(i, g0cVar, z);
-        if (Objects.equals(g0cVar.b, this.g) && z) {
-            g0cVar.b = h;
-        }
-        return g0cVar;
-    }
-
-    @Override // fs4, j0c
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // fs4, j0c
-    public final i0c m(int i, i0c i0cVar, long j) {
-        this.e.m(i, i0cVar, j);
-        if (Objects.equals(i0cVar.a, this.f)) {
-            i0cVar.a = i0c.p;
-        }
-        return i0cVar;
+    @Override // aw4
+    public final Object apply(Object obj) {
+        Map.Entry entry = (Map.Entry) obj;
+        ir6 ir6Var = this.a;
+        ir6Var.getClass();
+        entry.getClass();
+        return new fr6(entry, ir6Var);
     }
 }

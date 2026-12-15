@@ -2,16 +2,23 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bp0 implements ak, dva, da2, g64 {
+public final /* synthetic */ class bp0 implements bk, lwa, ga2, v64 {
     public final /* synthetic */ jp0 a;
 
     public /* synthetic */ bp0(jp0 jp0Var) {
         this.a = jp0Var;
     }
 
-    @Override // dva
+    @Override // bk
+    public final void H(int i, int i2, boolean z) {
+        jp0 jp0Var = this.a;
+        jp0Var.d2 = i * 1000;
+        jp0Var.a1(false, true);
+    }
+
+    @Override // lwa
     public final void k(int i) {
         jp0 jp0Var = this.a;
         int i2 = jp0Var.Y1;
@@ -31,20 +38,20 @@ public final /* synthetic */ class bp0 implements ak, dva, da2, g64 {
         int V0 = jp0Var.V0();
         for (int i4 = 0; i4 < tn0Var.f.getChildCount(); i4++) {
             View childAt = tn0Var.f.getChildAt(i4);
-            if (childAt instanceof dnb) {
-                io ioVar = ((dnb) childAt).r;
-                String G = V0 <= 0 ? "" : jh6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
-                ioVar.a();
-                ioVar.c(G, true, true);
+            if (childAt instanceof oob) {
+                jo joVar = ((oob) childAt).r;
+                String G = V0 <= 0 ? "" : fi6.G(V0, "BoostingBoostsCountTitle", Integer.valueOf(V0));
+                joVar.a();
+                joVar.c(G, true, true);
             }
-            if (childAt instanceof ea2) {
-                ea2 ea2Var = (ea2) childAt;
-                int F = tn0Var.F(ea2Var.getChat());
-                boolean V = ve2.V(ea2Var.x);
-                if (ea2Var.y) {
-                    ea2Var.setSubtitle(F >= 1 ? jh6.G(F, V ? "Subscribers" : "Members", new Object[0]) : jh6.M0(V ? 2131751349 : 2131754872, null));
+            if (childAt instanceof ha2) {
+                ha2 ha2Var = (ha2) childAt;
+                int F = tn0Var.F(ha2Var.getChat());
+                boolean V = bf2.V(ha2Var.x);
+                if (ha2Var.y) {
+                    ha2Var.setSubtitle(F >= 1 ? fi6.G(F, V ? "Subscribers" : "Members", new Object[0]) : fi6.M0(V ? 2131751349 : 2131754872, null));
                 } else {
-                    ea2Var.setSubtitle(jh6.G(V0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+                    ha2Var.setSubtitle(fi6.G(V0, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
                 }
             }
         }
@@ -52,14 +59,7 @@ public final /* synthetic */ class bp0 implements ak, dva, da2, g64 {
         tn0Var.m(tn0Var.e.size() - 12, 12);
     }
 
-    @Override // ak
-    public final void s(int i, int i2, boolean z) {
-        jp0 jp0Var = this.a;
-        jp0Var.d2 = i * 1000;
-        jp0Var.a1(false, true);
-    }
-
-    @Override // dva
-    public final void n() {
+    @Override // lwa
+    public final void p() {
     }
 }

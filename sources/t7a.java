@@ -1,27 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class t7a {
+    public final w7a a;
+    public final w7a b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class t7a extends a9a {
-    public final /* synthetic */ View R;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
-    public final /* synthetic */ u7a T;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t7a(u7a u7aVar, Context context, t8a t8aVar, View view, n8a n8aVar, ewb ewbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
-        super(u7aVar.e, context, t8aVar, view, n8aVar, ewbVar);
-        this.T = u7aVar;
-        this.R = view2;
-        this.S = tL_starGiftUnique;
+    public t7a(w7a w7aVar, w7a w7aVar2) {
+        this.a = w7aVar;
+        this.b = w7aVar2;
     }
 
-    @Override // a9a, android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        super.dismiss();
-        this.T.e.Y0 = null;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || t7a.class != obj.getClass()) {
+            return false;
+        }
+        t7a t7aVar = (t7a) obj;
+        return this.a.equals(t7aVar.a) && this.b.equals(t7aVar.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (this.a.hashCode() * 31);
+    }
+
+    public final String toString() {
+        String str;
+        StringBuilder sb = new StringBuilder("[");
+        w7a w7aVar = this.a;
+        sb.append(w7aVar);
+        w7a w7aVar2 = this.b;
+        if (w7aVar.equals(w7aVar2)) {
+            str = "";
+        } else {
+            str = ", " + w7aVar2;
+        }
+        return o40.l(sb, str, "]");
     }
 }

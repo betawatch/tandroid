@@ -1,40 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.util.Log;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gn7 implements il7 {
-    public final int a;
+public final class gn7 extends FutureTask {
+    public final /* synthetic */ ly a;
 
-    public gn7(int i) {
-        this.a = i;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public gn7(ly lyVar, fn7 fn7Var) {
+        super(fn7Var);
+        this.a = lyVar;
     }
 
-    @Override // il7
-    public final sr4 a() {
-        return null;
-    }
-
-    @Override // il7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.util.concurrent.FutureTask
+    public final void done() {
+        ly lyVar = this.a;
+        AtomicBoolean atomicBoolean = lyVar.d;
+        try {
+            Object obj = get();
+            if (atomicBoolean.get()) {
+                return;
+            }
+            lyVar.b(obj);
+        } catch (InterruptedException e) {
+            Log.w("AsyncTask", e);
+        } catch (CancellationException unused) {
+            if (atomicBoolean.get()) {
+                return;
+            }
+            lyVar.b(null);
+        } catch (ExecutionException e2) {
+            gfc.h("An error occurred while executing doInBackground()", e2.getCause());
+        } catch (Throwable th) {
+            gfc.h("An error occurred while executing doInBackground()", th);
         }
-        return (obj instanceof gn7) && this.a == ((gn7) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        return "Mp4AlternateGroup: " + this.a;
-    }
-
-    @Override // il7
-    public final void b(sy6 sy6Var) {
     }
 }

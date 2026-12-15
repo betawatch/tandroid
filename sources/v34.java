@@ -1,38 +1,48 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v34 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ Object d;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class v34 implements View.OnClickListener {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ xhd b;
-    public final /* synthetic */ h6 c;
-
-    public v34(h6 h6Var, boolean[] zArr, xhd xhdVar) {
-        this.c = h6Var;
-        this.a = zArr;
-        this.b = xhdVar;
+    public /* synthetic */ v34(Object obj, float f, int i, byte b) {
+        this.a = b;
+        this.d = obj;
+        this.b = f;
+        this.c = i;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        y34 y34Var = (y34) this.c.b;
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        float f = this.b;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                m54 m54Var = ((w34) obj).G;
+                try {
+                    nb6 nb6Var = new nb6(m54Var.Q.getContext(), 0, f);
+                    nb6Var.a = i;
+                    m54Var.R.v0(nb6Var);
+                    break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            default:
+                jaa jaaVar = (jaa) obj;
+                try {
+                    nb6 nb6Var2 = new nb6(jaaVar.i0.getContext(), 0, f);
+                    nb6Var2.a = i;
+                    jaaVar.s0.v0(nb6Var2);
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                }
         }
-        zArr[0] = true;
-        ce[] ceVarArr = {new ce(3, null, y34Var.G.getContext())};
-        TLRPC.TL_messages_getEmojiURL tL_messages_getEmojiURL = new TLRPC.TL_messages_getEmojiURL();
-        y44 y44Var = y34Var.G;
-        String str = y34Var.x;
-        if (str == null) {
-            str = y44Var.X0[0];
-        }
-        tL_messages_getEmojiURL.lang_code = str;
-        am.g3(new pk7((Object) this, (Object) ceVarArr, ConnectionsManager.getInstance(y44Var.d1).sendRequest(tL_messages_getEmojiURL, new oo0((Object) this, (Object) ceVarArr, (Object) this.b, (byte) 23)), (byte) 24), 1000L);
     }
 }

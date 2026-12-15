@@ -1,80 +1,39 @@
 // default package
 
-import j$.util.Collection;
-import java.util.Arrays;
+import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class lu5 extends vt5 implements Collection, java.util.Collection {
-    public static final /* synthetic */ int d = 0;
-    public transient dh9 b;
-    public transient nu5 c;
-
-    @Override // java.util.Collection
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+public final class lu5 extends kq {
+    public final ei9 C() {
+        if (this.b == 0) {
+            return ei9.r;
         }
-        if (!(obj instanceof lu5)) {
-            return false;
-        }
-        lu5 lu5Var = (lu5) obj;
-        jh9 jh9Var = (jh9) this;
-        if (jh9Var.size() != lu5Var.size() || o().size() != lu5Var.o().size()) {
-            return false;
-        }
-        for (by7 by7Var : lu5Var.o()) {
-            if (jh9Var.e.b(by7Var.a) != by7Var.a()) {
-                return false;
-            }
-        }
-        return true;
+        return new ei9(this.b, (Object[]) this.c);
     }
 
-    @Override // vt5
-    public final bu5 h() {
-        dh9 dh9Var = this.b;
-        if (dh9Var != null) {
-            return dh9Var;
-        }
-        bu5 h = super.h();
-        this.b = (dh9) h;
-        return h;
+    public final void D(sbc sbcVar, String str) {
+        super.w(sbcVar, str);
     }
 
-    @Override // java.util.Collection
-    public final int hashCode() {
-        return v7f.c(o());
+    public final void E(Set set) {
+        super.x(set);
     }
 
-    @Override // vt5
-    public final int i(int i, Object[] objArr) {
-        bic it = o().iterator();
-        while (it.hasNext()) {
-            by7 by7Var = (by7) it.next();
-            Arrays.fill(objArr, i, by7Var.a() + i, by7Var.a);
-            i += by7Var.a();
-        }
-        return i;
+    @Override // kq
+    public final av5 f() {
+        throw new UnsupportedOperationException("Not supported for bimaps");
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
-    public final bic iterator() {
-        return new iu5(o().iterator());
+    @Override // kq
+    public final kq w(Object obj, Object obj2) {
+        super.w(obj, obj2);
+        return this;
     }
 
-    public final nu5 o() {
-        nu5 nu5Var = this.c;
-        if (nu5Var == null) {
-            nu5Var = isEmpty() ? kh9.s : new ku5(this, (byte) 0);
-            this.c = nu5Var;
-        }
-        return nu5Var;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return o().toString();
+    @Override // kq
+    public final kq x(Set set) {
+        super.x(set);
+        return this;
     }
 }

@@ -1,83 +1,59 @@
 // default package
 
-import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Set;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rz2 implements dv4 {
-    public final /* synthetic */ byte a;
+public abstract class rz2 extends yg0 {
+    private final d03 _context;
+    private transient qz2 intercepted;
 
-    public /* synthetic */ rz2(gl5 gl5Var) {
-        this.a = (byte) 2;
+    public rz2(qz2 qz2Var) {
+        this(qz2Var, qz2Var != null ? qz2Var.getContext() : null);
     }
 
-    @Override // dv4
-    public final Object invoke(Object obj) {
-        switch (this.a) {
-            case 0:
-                oz2 oz2Var = (oz2) obj;
-                if (oz2Var instanceof tz2) {
-                    return (tz2) oz2Var;
-                }
-                return null;
-            case 1:
-                d03 d03Var = (d03) obj;
-                d03Var.getClass();
-                Log.w("FirebaseSessions", "CorruptionException in session configs DataStore", d03Var);
-                return psf.e;
-            default:
-                ep7 ep7Var = (ep7) obj;
-                Map a = ep7Var.a();
-                LinkedHashMap linkedHashMap = ep7Var.a;
-                Iterator it = a.entrySet().iterator();
-                long j = 0;
-                while (true) {
-                    if (it.hasNext()) {
-                        Map.Entry entry = (Map.Entry) it.next();
-                        if (entry.getValue() instanceof Set) {
-                            qr8 qr8Var = (qr8) entry.getKey();
-                            Set set = (Set) entry.getValue();
-                            String c = gl5.c(System.currentTimeMillis());
-                            if (set.contains(c)) {
-                                Object[] objArr = {c};
-                                HashSet hashSet = new HashSet(1);
-                                Object obj2 = objArr[0];
-                                Objects.requireNonNull(obj2);
-                                if (hashSet.add(obj2)) {
-                                    ep7Var.c(qr8Var, DesugarCollections.unmodifiableSet(hashSet));
-                                    j++;
-                                } else {
-                                    ih6.h(obj2, "duplicate element: ");
-                                }
-                            } else {
-                                qr8Var.getClass();
-                                ep7Var.b();
-                                linkedHashMap.remove(qr8Var);
-                            }
-                        }
-                    } else {
-                        qr8 qr8Var2 = gl5.c;
-                        if (j == 0) {
-                            qr8Var2.getClass();
-                            ep7Var.b();
-                            linkedHashMap.remove(qr8Var2);
-                        } else {
-                            ep7Var.c(qr8Var2, Long.valueOf(j));
-                        }
-                    }
-                }
-                return null;
+    @Override // qz2
+    public d03 getContext() {
+        d03 d03Var = this._context;
+        d03Var.getClass();
+        return d03Var;
+    }
+
+    public final qz2 intercepted() {
+        qz2 qz2Var = this.intercepted;
+        if (qz2Var != null) {
+            return qz2Var;
         }
+        g03 g03Var = (g03) getContext().get(bm2.b);
+        qz2 vr3Var = g03Var != null ? new vr3(g03Var, this) : this;
+        this.intercepted = vr3Var;
+        return vr3Var;
     }
 
-    public /* synthetic */ rz2(byte b) {
-        this.a = b;
+    @Override // yg0
+    public void releaseIntercepted() {
+        Unsafe unsafe;
+        long j;
+        qz2 qz2Var = this.intercepted;
+        if (qz2Var != null && qz2Var != this) {
+            b03 b03Var = getContext().get(bm2.b);
+            b03Var.getClass();
+            vr3 vr3Var = (vr3) qz2Var;
+            do {
+                unsafe = cy.a;
+                j = vr3.n;
+            } while (unsafe.getObjectVolatile(vr3Var, j) == ohc.b);
+            Object objectVolatile = unsafe.getObjectVolatile(vr3Var, j);
+            jc1 jc1Var = objectVolatile instanceof jc1 ? (jc1) objectVolatile : null;
+            if (jc1Var != null) {
+                jc1Var.n();
+            }
+        }
+        this.intercepted = is2.b;
+    }
+
+    public rz2(qz2 qz2Var, d03 d03Var) {
+        super(qz2Var);
+        this._context = d03Var;
     }
 }

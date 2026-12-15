@@ -16,7 +16,7 @@ import java.util.HashMap;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class az1 extends d02 {
     public boolean h2;
@@ -26,24 +26,24 @@ public final class az1 extends d02 {
     public final /* synthetic */ ChatActivityEnterView l2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public az1(ChatActivityEnterView chatActivityEnterView, Context context, ewb ewbVar) {
-        super(chatActivityEnterView, context, ewbVar);
+    public az1(ChatActivityEnterView chatActivityEnterView, Context context, rxb rxbVar) {
+        super(chatActivityEnterView, context, rxbVar);
         this.l2 = chatActivityEnterView;
         this.h2 = true;
     }
 
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, mw3, android.widget.TextView, android.view.View
+    @Override // org.telegram.ui.Components.EditTextBoldCursor, zw3, android.widget.TextView, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         ChatActivityEnterView chatActivityEnterView = this.l2;
-        hw1 hw1Var = chatActivityEnterView.E3;
+        gw1 gw1Var = chatActivityEnterView.E3;
         View view = chatActivityEnterView.s6;
         if (view != null) {
             setWindowView(view);
-        } else if (hw1Var == null || hw1Var.getParentLayout() == null || !((ActionBarLayout) hw1Var.getParentLayout()).b) {
+        } else if (gw1Var == null || gw1Var.getParentLayout() == null || !((ActionBarLayout) gw1Var.getParentLayout()).b) {
             setWindowView(chatActivityEnterView.D3.getWindow().getDecorView());
         } else {
-            setWindowView(hw1Var.getParentLayout().getWindow().getDecorView());
+            setWindowView(gw1Var.getParentLayout().getWindow().getDecorView());
         }
     }
 
@@ -58,12 +58,12 @@ public final class az1 extends d02 {
     /* JADX WARN: Removed duplicated region for block: B:86:0x0388  */
     /* JADX WARN: Removed duplicated region for block: B:89:0x0390  */
     /* JADX WARN: Removed duplicated region for block: B:99:0x0394  */
-    @Override // hw3, org.telegram.ui.Components.EditTextBoldCursor, mw3, android.widget.TextView, android.view.View
+    @Override // vw3, org.telegram.ui.Components.EditTextBoldCursor, zw3, android.widget.TextView, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        aq3 aq3Var;
+        nq3 nq3Var;
         boolean z;
         Canvas canvas2;
         int i;
@@ -78,12 +78,12 @@ public final class az1 extends d02 {
         float f5;
         float f6;
         ChatActivityEnterView chatActivityEnterView2 = this.l2;
-        aq3 aq3Var2 = chatActivityEnterView2.y6;
-        if (aq3Var2 == null || !aq3Var2.d) {
-            kp3 kp3Var = chatActivityEnterView2.j1;
-            if (kp3Var == null) {
-                aq3Var = null;
-                z = aq3Var == null && aq3Var.d && getLayout() != null;
+        nq3 nq3Var2 = chatActivityEnterView2.y6;
+        if (nq3Var2 == null || !nq3Var2.d) {
+            xp3 xp3Var = chatActivityEnterView2.j1;
+            if (xp3Var == null) {
+                nq3Var = null;
+                z = nq3Var == null && nq3Var.d && getLayout() != null;
                 float totalPaddingLeft = getTotalPaddingLeft();
                 float offsetY = getOffsetY() + getTotalPaddingTop();
                 if (z) {
@@ -92,9 +92,9 @@ public final class az1 extends d02 {
                 } else {
                     int width = getLayout().getWidth();
                     int height = getLayout().getHeight();
-                    aq3Var.getClass();
+                    nq3Var.getClass();
                     canvas2 = canvas;
-                    i = canvas2.saveLayer(totalPaddingLeft - am.M(8.0f), offsetY - am.M(40.0f), width + totalPaddingLeft + am.M(8.0f), am.M(40.0f) + height + offsetY, null);
+                    i = canvas2.saveLayer(totalPaddingLeft - bm.M(8.0f), offsetY - bm.M(40.0f), width + totalPaddingLeft + bm.M(8.0f), bm.M(40.0f) + height + offsetY, null);
                 }
                 super.onDraw(canvas);
                 if (z) {
@@ -102,157 +102,157 @@ public final class az1 extends d02 {
                 } else {
                     int width2 = getLayout().getWidth();
                     int height2 = getLayout().getHeight();
-                    LinearGradient linearGradient = aq3Var.r;
-                    az1 az1Var = aq3Var.b;
-                    int[] iArr = aq3Var.A;
-                    LinearGradient linearGradient2 = aq3Var.s;
-                    float f7 = aq3Var.B;
-                    Paint paint = aq3Var.q;
-                    LinearGradient linearGradient3 = aq3Var.t;
-                    Paint paint2 = aq3Var.p;
-                    s3b s3bVar = aq3Var.c;
+                    LinearGradient linearGradient = nq3Var.r;
+                    az1 az1Var = nq3Var.b;
+                    int[] iArr = nq3Var.A;
+                    LinearGradient linearGradient2 = nq3Var.s;
+                    float f7 = nq3Var.B;
+                    Paint paint = nq3Var.q;
+                    LinearGradient linearGradient3 = nq3Var.t;
+                    Paint paint2 = nq3Var.p;
+                    e5b e5bVar = nq3Var.c;
                     int i5 = i;
-                    if (aq3Var.I) {
+                    if (nq3Var.I) {
                         i2 = width2;
                     } else {
-                        aq3Var.I = true;
+                        nq3Var.I = true;
                         i2 = width2;
-                        if (aq3Var.D) {
-                            aq3Var.e = SystemClock.uptimeMillis();
+                        if (nq3Var.D) {
+                            nq3Var.e = SystemClock.uptimeMillis();
                         }
-                        Runnable runnable = aq3Var.H;
-                        aq3Var.H = null;
+                        Runnable runnable = nq3Var.H;
+                        nq3Var.H = null;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
-                    float uptimeMillis = (SystemClock.uptimeMillis() - aq3Var.e) / 1000.0f;
-                    float d = aq3Var.d(uptimeMillis);
-                    float d2 = aq3Var.d(uptimeMillis - aq3Var.F);
-                    float f8 = -am.M(8.0f);
-                    float f9 = -am.M(40.0f);
-                    float M = am.M(8.0f) + i2;
-                    float M2 = am.M(40.0f) + height2;
+                    float uptimeMillis = (SystemClock.uptimeMillis() - nq3Var.e) / 1000.0f;
+                    float d = nq3Var.d(uptimeMillis);
+                    float d2 = nq3Var.d(uptimeMillis - nq3Var.F);
+                    float f8 = -bm.M(8.0f);
+                    float f9 = -bm.M(40.0f);
+                    float M = bm.M(8.0f) + i2;
+                    float M2 = bm.M(40.0f) + height2;
                     canvas2.save();
                     canvas2.translate(totalPaddingLeft, offsetY);
-                    if (aq3Var.C) {
-                        float d3 = aq3Var.d(uptimeMillis - 0.28f);
+                    if (nq3Var.C) {
+                        float d3 = nq3Var.d(uptimeMillis - 0.28f);
                         f3 = 1.0f;
                         f = M;
-                        aq3Var.e(linearGradient3, d3, Math.max(d3 + 1.0f, aq3Var.d(uptimeMillis - 0.12f)));
+                        nq3Var.e(linearGradient3, d3, Math.max(d3 + 1.0f, nq3Var.d(uptimeMillis - 0.12f)));
                         f2 = M2;
-                        float f10 = uptimeMillis - (aq3Var.a / 1000.0f);
-                        paint.setAlpha(f10 <= 0.0f ? ru7.d4 : (int) (Math.max(0.0f, 1.0f - (f10 / 0.18f)) * 255.0f));
+                        float f10 = uptimeMillis - (nq3Var.a / 1000.0f);
+                        paint.setAlpha(f10 <= 0.0f ? ov7.d4 : (int) (Math.max(0.0f, 1.0f - (f10 / 0.18f)) * 255.0f));
                     } else {
                         f = M;
                         f2 = M2;
                         f3 = 1.0f;
-                        aq3Var.e(linearGradient3, d2 - am.M(48.0f), d2);
+                        nq3Var.e(linearGradient3, d2 - bm.M(48.0f), d2);
                     }
                     paint.setShader(linearGradient3);
                     chatActivityEnterView = chatActivityEnterView2;
                     float f11 = f;
                     float f12 = f2;
                     canvas.drawRect(f8, f9, f11, f12, paint);
-                    if (aq3Var.C) {
-                        float f13 = aq3Var.E;
-                        aq3Var.e(linearGradient2, d - f13, f13 + d);
+                    if (nq3Var.C) {
+                        float f13 = nq3Var.E;
+                        nq3Var.e(linearGradient2, d - f13, f13 + d);
                     } else {
-                        aq3Var.e(linearGradient2, d2 - f7, d2);
+                        nq3Var.e(linearGradient2, d2 - f7, d2);
                     }
                     paint2.setShader(linearGradient2);
                     canvas.drawRect(f8, f9, f11, f12, paint2);
                     canvas.restore();
                     canvas.restoreToCount(i5);
                     az1Var.getLocationInWindow(iArr);
-                    aq3Var.z = aq3Var.y - ((zr8.A(az1Var) ? az1Var.getOffsetY() : 0.0f) + ((az1Var.getTotalPaddingTop() + iArr[1]) - az1Var.getScrollY()));
+                    nq3Var.z = nq3Var.y - ((zs8.B(az1Var) ? az1Var.getOffsetY() : 0.0f) + ((az1Var.getTotalPaddingTop() + iArr[1]) - az1Var.getScrollY()));
                     canvas.save();
-                    canvas.translate(totalPaddingLeft, offsetY + aq3Var.z);
-                    if (aq3Var.h != null) {
-                        if (d - (aq3Var.C ? aq3Var.E : f7) < aq3Var.g) {
-                            int saveLayer = canvas.saveLayer(f8, aq3Var.w - am.M(2.0f), Math.max(f11, aq3Var.h.getWidth()), am.M(2.0f) + aq3Var.w + aq3Var.x, null);
+                    canvas.translate(totalPaddingLeft, offsetY + nq3Var.z);
+                    if (nq3Var.h != null) {
+                        if (d - (nq3Var.C ? nq3Var.E : f7) < nq3Var.g) {
+                            int saveLayer = canvas.saveLayer(f8, nq3Var.w - bm.M(2.0f), Math.max(f11, nq3Var.h.getWidth()), bm.M(2.0f) + nq3Var.w + nq3Var.x, null);
                             f4 = 0.0f;
-                            canvas.drawBitmap(aq3Var.h, 0.0f, 0.0f, aq3Var.o);
-                            if (aq3Var.C) {
-                                float f14 = aq3Var.E;
-                                aq3Var.e(linearGradient, d - f14, f14 + d);
+                            canvas.drawBitmap(nq3Var.h, 0.0f, 0.0f, nq3Var.o);
+                            if (nq3Var.C) {
+                                float f14 = nq3Var.E;
+                                nq3Var.e(linearGradient, d - f14, f14 + d);
                             } else {
-                                aq3Var.e(linearGradient, d, d + f7);
+                                nq3Var.e(linearGradient, d, d + f7);
                             }
                             paint2.setShader(linearGradient);
-                            canvas.drawRect(f8, f9, Math.max(f11, aq3Var.h.getWidth()), Math.max(f12, am.M(40.0f) + aq3Var.h.getHeight()), paint2);
+                            canvas.drawRect(f8, f9, Math.max(f11, nq3Var.h.getWidth()), Math.max(f12, bm.M(40.0f) + nq3Var.h.getHeight()), paint2);
                             canvas.restoreToCount(saveLayer);
-                            float f15 = am.p;
-                            float max = Math.max(0.05f, (aq3Var.a - (SystemClock.uptimeMillis() - aq3Var.e)) / 1000.0f);
+                            float f15 = bm.p;
+                            float max = Math.max(0.05f, (nq3Var.a - (SystemClock.uptimeMillis() - nq3Var.e)) / 1000.0f);
                             while (true) {
-                                i3 = aq3Var.m;
-                                if (i3 < aq3Var.k) {
+                                i3 = nq3Var.m;
+                                if (i3 < nq3Var.k) {
                                     break;
                                 }
-                                float[] fArr = aq3Var.i;
+                                float[] fArr = nq3Var.i;
                                 int i6 = i3 * 3;
                                 if (fArr[i6 + 2] > d) {
                                     break;
                                 }
-                                aq3Var.m = i3 + 1;
-                                if (!aq3Var.C) {
-                                    s3bVar.h(fArr[i6], fArr[i6 + 1], ((s3bVar.d() * 34.0f) + 10.0f) * f15, (-((s3bVar.d() * 20.0f) + 6.0f)) * f15, Math.min(max, (s3bVar.d() * 0.3f) + 0.26f), 0.0f);
-                                } else if (s3bVar.d() >= 0.45f) {
-                                    float[] fArr2 = aq3Var.i;
-                                    s3bVar.h(fArr2[i6], fArr2[i6 + 1], ((s3bVar.d() * 60.0f) + 26.0f) * f15, (-((s3bVar.d() * 44.0f) + 10.0f)) * f15, Math.min(max, (s3bVar.d() * 0.14f) + 0.12f), 0.0f);
+                                nq3Var.m = i3 + 1;
+                                if (!nq3Var.C) {
+                                    e5bVar.h(fArr[i6], fArr[i6 + 1], ((e5bVar.d() * 34.0f) + 10.0f) * f15, (-((e5bVar.d() * 20.0f) + 6.0f)) * f15, Math.min(max, (e5bVar.d() * 0.3f) + 0.26f), 0.0f);
+                                } else if (e5bVar.d() >= 0.45f) {
+                                    float[] fArr2 = nq3Var.i;
+                                    e5bVar.h(fArr2[i6], fArr2[i6 + 1], ((e5bVar.d() * 60.0f) + 26.0f) * f15, (-((e5bVar.d() * 44.0f) + 10.0f)) * f15, Math.min(max, (e5bVar.d() * 0.14f) + 0.12f), 0.0f);
                                 }
                             }
                             while (true) {
-                                i4 = aq3Var.n;
-                                if (i4 < aq3Var.l) {
+                                i4 = nq3Var.n;
+                                if (i4 < nq3Var.l) {
                                     break;
                                 }
-                                float[] fArr3 = aq3Var.j;
+                                float[] fArr3 = nq3Var.j;
                                 int i7 = i4 * 3;
                                 if (fArr3[i7 + 2] > d) {
                                     break;
                                 }
                                 float f16 = fArr3[i7];
                                 int i8 = i7 + 1;
-                                float f17 = fArr3[i8] - aq3Var.z;
-                                aq3Var.n = i4 + 1;
+                                float f17 = fArr3[i8] - nq3Var.z;
+                                nq3Var.n = i4 + 1;
                                 float scrollY = az1Var.getScrollY();
-                                if (aq3Var.j[i8] >= scrollY - am.M(2.0f) && aq3Var.j[i8] <= scrollY + aq3Var.x + am.M(2.0f)) {
-                                    s3bVar.i((((s3bVar.d() * 16.0f) + 6.0f) * f15) + f16, ((s3bVar.d() - 0.5f) * 14.0f * f15) + f17, f16, f17, Math.min(max, (s3bVar.d() * 0.08f) + aq3Var.F + 0.04f));
+                                if (nq3Var.j[i8] >= scrollY - bm.M(2.0f) && nq3Var.j[i8] <= scrollY + nq3Var.x + bm.M(2.0f)) {
+                                    e5bVar.i((((e5bVar.d() * 16.0f) + 6.0f) * f15) + f16, ((e5bVar.d() - 0.5f) * 14.0f * f15) + f17, f16, f17, Math.min(max, (e5bVar.d() * 0.08f) + nq3Var.F + 0.04f));
                                 }
                             }
-                            s3bVar.b(canvas, f3);
+                            e5bVar.b(canvas, f3);
                             canvas.restore();
                             f5 = uptimeMillis * 1000.0f;
-                            f6 = aq3Var.a;
-                            if (aq3Var.C) {
+                            f6 = nq3Var.a;
+                            if (nq3Var.C) {
                                 f4 = 180.0f;
                             }
                             if (f5 < f6 + f4) {
-                                aq3Var.c();
+                                nq3Var.c();
                             } else {
                                 az1Var.invalidate();
                             }
                         }
                     }
                     f4 = 0.0f;
-                    float f152 = am.p;
-                    float max2 = Math.max(0.05f, (aq3Var.a - (SystemClock.uptimeMillis() - aq3Var.e)) / 1000.0f);
+                    float f152 = bm.p;
+                    float max2 = Math.max(0.05f, (nq3Var.a - (SystemClock.uptimeMillis() - nq3Var.e)) / 1000.0f);
                     while (true) {
-                        i3 = aq3Var.m;
-                        if (i3 < aq3Var.k) {
+                        i3 = nq3Var.m;
+                        if (i3 < nq3Var.k) {
                         }
                     }
                     while (true) {
-                        i4 = aq3Var.n;
-                        if (i4 < aq3Var.l) {
+                        i4 = nq3Var.n;
+                        if (i4 < nq3Var.l) {
                         }
                     }
-                    s3bVar.b(canvas, f3);
+                    e5bVar.b(canvas, f3);
                     canvas.restore();
                     f5 = uptimeMillis * 1000.0f;
-                    f6 = aq3Var.a;
-                    if (aq3Var.C) {
+                    f6 = nq3Var.a;
+                    if (nq3Var.C) {
                     }
                     if (f5 < f6 + f4) {
                     }
@@ -263,10 +263,10 @@ public final class az1 extends d02 {
                     return;
                 }
             }
-            aq3Var2 = kp3Var.a;
+            nq3Var2 = xp3Var.a;
         }
-        aq3Var = aq3Var2;
-        if (aq3Var == null) {
+        nq3Var = nq3Var2;
+        if (nq3Var == null) {
         }
         float totalPaddingLeft2 = getTotalPaddingLeft();
         float offsetY2 = getOffsetY() + getTotalPaddingTop();
@@ -279,7 +279,7 @@ public final class az1 extends d02 {
         }
     }
 
-    @Override // d02, hw3, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
+    @Override // d02, vw3, org.telegram.ui.Components.EditTextBoldCursor, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         ChatActivityEnterView chatActivityEnterView = this.l2;
@@ -293,10 +293,10 @@ public final class az1 extends d02 {
         }
     }
 
-    @Override // d02, hw3, android.widget.EditText, android.widget.TextView
+    @Override // d02, vw3, android.widget.EditText, android.widget.TextView
     public final boolean onTextContextMenuItem(int i) {
         if (i == 16908322) {
-            int i2 = ChatActivityEnterView.W7;
+            int i2 = ChatActivityEnterView.U7;
             ChatActivityEnterView chatActivityEnterView = this.l2;
             if (chatActivityEnterView.F0 != null) {
                 try {
@@ -306,34 +306,34 @@ public final class az1 extends d02 {
                         String htmlText = primaryClip.getItemAt(0).getHtmlText();
                         if (!TextUtils.isEmpty(htmlText)) {
                             HashMap hashMap = new HashMap();
-                            ArrayList z = jq9.z(htmlText, hashMap);
+                            ArrayList z = nr9.z(htmlText, hashMap);
                             if (!z.isEmpty()) {
-                                if (hr9.d(z, hashMap)) {
-                                    li7.s1(chatActivityEnterView.R);
+                                if (ls9.d(z, hashMap)) {
+                                    ij7.s1(chatActivityEnterView.R);
                                     boolean z2 = o21.a;
                                     int max = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                     int min = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
                                     chatActivityEnterView.q1(chatActivityEnterView.F0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.F0.getText().subSequence(Math.max(max, min), chatActivityEnterView.F0.getText().length()), htmlText);
                                     return true;
                                 }
-                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(hr9.f(z, false));
-                                ay3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
-                                an[] anVarArr = (an[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), an.class);
-                                if (anVarArr != null) {
-                                    for (an anVar : anVarArr) {
-                                        anVar.applyFontMetrics(chatActivityEnterView.F0.getPaint().getFontMetricsInt(), pm.f());
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ls9.f(z, false));
+                                oy3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
+                                bn[] bnVarArr = (bn[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), bn.class);
+                                if (bnVarArr != null) {
+                                    for (bn bnVar : bnVarArr) {
+                                        bnVar.applyFontMetrics(chatActivityEnterView.F0.getPaint().getFontMetricsInt(), qm.f());
                                     }
                                 }
                                 int max2 = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                 int min2 = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
-                                o99[] o99VarArr = (o99[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, o99.class);
-                                if (o99VarArr == null || o99VarArr.length <= 0) {
-                                    p99.c(spannableStringBuilder);
+                                pa9[] pa9VarArr = (pa9[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, pa9.class);
+                                if (pa9VarArr == null || pa9VarArr.length <= 0) {
+                                    qa9.c(spannableStringBuilder);
                                 } else {
-                                    o99[] o99VarArr2 = (o99[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), o99.class);
-                                    for (int i3 = 0; i3 < o99VarArr2.length; i3++) {
-                                        spannableStringBuilder.removeSpan(o99VarArr2[i3]);
-                                        spannableStringBuilder.removeSpan(o99VarArr2[i3].a);
+                                    pa9[] pa9VarArr2 = (pa9[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), pa9.class);
+                                    for (int i3 = 0; i3 < pa9VarArr2.length; i3++) {
+                                        spannableStringBuilder.removeSpan(pa9VarArr2[i3]);
+                                        spannableStringBuilder.removeSpan(pa9VarArr2[i3].a);
                                     }
                                 }
                                 az1 az1Var = chatActivityEnterView.F0;
@@ -344,7 +344,7 @@ public final class az1 extends d02 {
                         }
                     }
                 } catch (Exception e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                 }
             }
         }
@@ -356,8 +356,8 @@ public final class az1 extends d02 {
         ChatActivityEnterView chatActivityEnterView = this.l2;
         if (!chatActivityEnterView.A()) {
             if (motionEvent.getAction() == 0 && chatActivityEnterView.O3 != null) {
-                hxb.l(this, 36, jwb.mg, chatActivityEnterView.K4);
-                chatActivityEnterView.O3.a1();
+                xyb.l(this, 36, vxb.gg, chatActivityEnterView.K4);
+                chatActivityEnterView.O3.O0();
             }
             return super.onTouchEvent(motionEvent);
         }
@@ -366,16 +366,16 @@ public final class az1 extends d02 {
             this.j2 = motionEvent.getY();
             this.k2 = true;
         } else if (this.k2 && motionEvent.getAction() == 2) {
-            if (Math.abs(motionEvent.getX() - this.i2) > am.e || Math.abs(motionEvent.getY() - this.j2) > am.e) {
+            if (Math.abs(motionEvent.getX() - this.i2) > bm.e || Math.abs(motionEvent.getY() - this.j2) > bm.e) {
                 this.k2 = false;
             }
         } else if (this.k2) {
             if (chatActivityEnterView.O3 != null) {
-                hxb.l(this, 36, jwb.mg, chatActivityEnterView.K4);
-                chatActivityEnterView.O3.a1();
+                xyb.l(this, 36, vxb.gg, chatActivityEnterView.K4);
+                chatActivityEnterView.O3.O0();
             }
             az1 az1Var = chatActivityEnterView.F0;
-            if (az1Var != null && !am.H3(az1Var)) {
+            if (az1Var != null && !bm.H3(az1Var)) {
                 chatActivityEnterView.F0.clearFocus();
                 chatActivityEnterView.F0.requestFocus();
             }
@@ -383,7 +383,7 @@ public final class az1 extends d02 {
         return this.k2;
     }
 
-    @Override // d02, mw3
+    @Override // d02, zw3
     public final void setOffsetY(float f) {
         super.setOffsetY(f);
         this.l2.n2.invalidate();

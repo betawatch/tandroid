@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class pc3 {
-    public final fn8 a;
-    public final long b;
-    public final long c;
-    public long d;
+public abstract class pc3 extends f21 {
+    public boolean shouldBeSkipped;
+    public int skippedOutputBufferCount;
+    public long timeUs;
 
-    public pc3(fn8 fn8Var, long j, long j2) {
-        this.a = fn8Var;
-        this.b = j;
-        this.c = j2;
+    @Override // f21
+    public void clear() {
+        super.clear();
+        this.timeUs = 0L;
+        this.skippedOutputBufferCount = 0;
+        this.shouldBeSkipped = false;
     }
+
+    public abstract void release();
 }

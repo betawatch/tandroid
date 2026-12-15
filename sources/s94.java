@@ -1,57 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class s94 {
+    public final /* synthetic */ y94 a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class s94 extends LinearLayout {
-    public final ImageView a;
-    public final hc6 b;
-    public final hc6 c;
-
-    public s94(int i, ewb ewbVar, Context context) {
-        super(context);
-        setOrientation(0);
-        setPadding(am.M(i == 1 ? 11.0f : 32.0f), 0, am.M(i == 1 ? 11.0f : 32.0f), am.M(i == 1 ? 8.0f : 12.0f));
-        ImageView imageView = new ImageView(context);
-        this.a = imageView;
-        int i2 = jwb.G6;
-        hxb.s(imageView, i2, null, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, b1f.t(24, 24, 51, 0, 6, 16, 0));
-        LinearLayout linearLayout = new LinearLayout(context);
-        linearLayout.setOrientation(1);
-        hc6 hc6Var = new hc6(context, null);
-        this.b = hc6Var;
-        hc6Var.setTypeface(am.o());
-        hc6Var.setTextSize(1, 14.0f);
-        hxb.X(hc6Var, i2, ewbVar);
-        int i3 = jwb.Xc;
-        hxb.G(hc6Var, i3, ewbVar);
-        linearLayout.addView(hc6Var, b1f.t(-1, -2, 7, 0, 0, 0, 3));
-        hc6 hc6Var2 = new hc6(context, null);
-        this.c = hc6Var2;
-        hc6Var2.setTextSize(1, 14.0f);
-        hxb.X(hc6Var2, jwb.z6, ewbVar);
-        hxb.G(hc6Var2, i3, ewbVar);
-        linearLayout.addView(hc6Var2, b1f.r(-1, -2, 7));
-        addView(linearLayout, b1f.q(-1, -2, 1.0f, 55, 0, 0, 0, 0));
+    public s94(y94 y94Var) {
+        this.a = y94Var;
     }
 
-    public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {
-        this.a.setImageResource(i);
-        this.b.setText(charSequence);
-        this.c.setText(charSequence2);
-    }
-
-    public void setSubtitle(CharSequence charSequence) {
-        this.c.setText(charSequence);
-    }
-
-    public void setTitle(CharSequence charSequence) {
-        this.b.setText(charSequence);
+    public final void a() {
+        y94 y94Var = this.a;
+        if (!y94Var.M) {
+            if (y94Var.U) {
+                y94Var.T.getClass();
+            } else if (!y94Var.k0) {
+                return;
+            }
+        }
+        y94Var.h.h(2);
     }
 }

@@ -17,7 +17,7 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hp0 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -38,6 +38,8 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
     public final void onClick(View view) {
         int i;
         int i2;
+        int i3;
+        int i4;
         String str;
         byte b = this.a;
         Object obj = this.e;
@@ -57,26 +59,26 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                 if (!p8Var.a.R) {
                     if (jp0Var.Y0()) {
                         TL_stories.TL_prepaidStarsGiveaway tL_prepaidStarsGiveaway = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway ? (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway : null;
-                        hz4 hz4Var = new hz4((Object) jp0Var, (TLObject) prepaidGiveaway, (TLObject) tL_prepaidStarsGiveaway, this.b, tL_prepaidStarsGiveaway != null ? tL_prepaidStarsGiveaway.stars : 0L, (byte) 2);
+                        vz4 vz4Var = new vz4((Object) jp0Var, (TLObject) prepaidGiveaway, (TLObject) tL_prepaidStarsGiveaway, this.b, tL_prepaidStarsGiveaway != null ? tL_prepaidStarsGiveaway.stars : 0L, (byte) 2);
                         e Q = LaunchActivity.Q();
                         if (Q != null) {
                             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, Q.getResourceProvider(), Q.getContext());
-                            String M0 = jh6.M0(2131753178, null);
-                            ce ceVar = alertDialog$Builder.a;
-                            ceVar.S = M0;
-                            ceVar.U = am.V2(jh6.M0(2131753179, null));
-                            alertDialog$Builder.j(jh6.M0(2131744491, null), new mh0(hz4Var, (byte) 6));
-                            alertDialog$Builder.g(jh6.M0(2131752564, null), new ao0((byte) 1));
+                            String M0 = fi6.M0(2131753178, null);
+                            de deVar = alertDialog$Builder.a;
+                            deVar.S = M0;
+                            deVar.U = bm.V2(fi6.M0(2131753179, null));
+                            alertDialog$Builder.j(fi6.M0(2131744475, null), new mh0(vz4Var, (byte) 6));
+                            alertDialog$Builder.g(fi6.M0(2131752564, null), new ao0((byte) 1));
                             alertDialog$Builder.o();
                             break;
                         }
                     } else {
-                        int i3 = jp0Var.Y1;
-                        int i4 = yo0.w;
-                        byte b2 = 4;
-                        byte b3 = 2;
-                        if (i3 == 3) {
-                            Activity X = am.X(jp0Var.getContext());
+                        int i5 = jp0Var.Y1;
+                        int i6 = yo0.w;
+                        byte b2 = 2;
+                        byte b3 = 4;
+                        if (i5 == 3) {
+                            Activity X = bm.X(jp0Var.getContext());
                             if (X == null) {
                                 X = LaunchActivity.I1;
                             }
@@ -85,40 +87,40 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                                 int U0 = jp0Var.U0();
                                 if (W0 != null) {
                                     p8Var.a.setLoading(true);
-                                    int i5 = jp0Var.a2;
-                                    int i6 = u58.w;
-                                    boolean z = i5 == 1;
-                                    o5b v = o5b.v(jp0Var.a, false);
+                                    int i7 = jp0Var.a2;
+                                    int i8 = v68.w;
+                                    boolean z = i7 == 1;
+                                    a7b v = a7b.v(jp0Var.a, false);
                                     int n = xo0.n(jp0Var.d2);
                                     boolean z2 = jp0Var.o2;
                                     boolean z3 = jp0Var.n2;
                                     String str2 = jp0Var.m2;
-                                    og2 og2Var = new og2(jp0Var, W0, b3);
-                                    int i7 = v.a;
-                                    if (li7.s1(i7).j5()) {
+                                    xg2 xg2Var = new xg2(jp0Var, W0, b2);
+                                    int i9 = v.a;
+                                    if (ij7.s1(i9).j5()) {
                                         TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway = new TLRPC.TL_inputStorePaymentStarsGiveaway();
                                         tL_inputStorePaymentStarsGiveaway.only_new_subscribers = z;
                                         tL_inputStorePaymentStarsGiveaway.winners_are_visible = z2;
                                         tL_inputStorePaymentStarsGiveaway.stars = W0.stars;
-                                        li7.s1(i7);
-                                        tL_inputStorePaymentStarsGiveaway.boost_peer = li7.l1(chat);
+                                        ij7.s1(i9);
+                                        tL_inputStorePaymentStarsGiveaway.boost_peer = ij7.l1(chat);
                                         if (arrayList2 != null && !arrayList2.isEmpty()) {
                                             tL_inputStorePaymentStarsGiveaway.flags |= 2;
                                             int size = arrayList2.size();
-                                            int i8 = 0;
-                                            while (i8 < size) {
-                                                Object obj4 = arrayList2.get(i8);
-                                                i8++;
+                                            int i10 = 0;
+                                            while (i10 < size) {
+                                                Object obj4 = arrayList2.get(i10);
+                                                i10++;
                                                 ArrayList<TLRPC.InputPeer> arrayList5 = tL_inputStorePaymentStarsGiveaway.additional_peers;
-                                                li7.s1(i7);
-                                                arrayList5.add(li7.k1((TLObject) obj4));
+                                                ij7.s1(i9);
+                                                arrayList5.add(ij7.k1((TLObject) obj4));
                                             }
                                         }
                                         int size2 = arrayList.size();
-                                        int i9 = 0;
-                                        while (i9 < size2) {
-                                            Object obj5 = arrayList.get(i9);
-                                            i9++;
+                                        int i11 = 0;
+                                        while (i11 < size2) {
+                                            Object obj5 = arrayList.get(i11);
+                                            i11++;
                                             tL_inputStorePaymentStarsGiveaway.countries_iso2.add(((TLRPC.TL_help_country) ((TLObject) obj5)).iso2);
                                         }
                                         if (!tL_inputStorePaymentStarsGiveaway.countries_iso2.isEmpty()) {
@@ -128,23 +130,23 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                                             tL_inputStorePaymentStarsGiveaway.flags |= 16;
                                             tL_inputStorePaymentStarsGiveaway.prize_description = str2;
                                         }
-                                        ifa.B(i7);
-                                        tL_inputStorePaymentStarsGiveaway.random_id = ifa.D();
+                                        nga.B(i9);
+                                        tL_inputStorePaymentStarsGiveaway.random_id = nga.D();
                                         tL_inputStorePaymentStarsGiveaway.until_date = n;
                                         tL_inputStorePaymentStarsGiveaway.currency = W0.currency;
                                         tL_inputStorePaymentStarsGiveaway.amount = W0.amount;
                                         tL_inputStorePaymentStarsGiveaway.users = U0;
                                         if (!o21.b() && mj0.h().j() && (str = W0.store_product) != null) {
-                                            f33 f33Var = new f33();
-                                            f33Var.b = "inapp";
-                                            f33Var.a = str;
-                                            mj0.h().o(Arrays.asList(f33Var.a()), new lu((Object) v, (Object) og2Var, (Object) tL_inputStorePaymentStarsGiveaway, (Object) X, (byte) 24));
+                                            s33 s33Var = new s33();
+                                            s33Var.b = "inapp";
+                                            s33Var.a = str;
+                                            mj0.h().o(Arrays.asList(s33Var.a()), new mu((Object) v, (Object) xg2Var, (Object) tL_inputStorePaymentStarsGiveaway, (Object) X, (byte) 24));
                                             break;
                                         } else {
                                             TLRPC.TL_inputInvoiceStars tL_inputInvoiceStars = new TLRPC.TL_inputInvoiceStars();
                                             tL_inputInvoiceStars.purpose = tL_inputStorePaymentStarsGiveaway;
                                             TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm = new TLRPC.TL_payments_getPaymentForm();
-                                            JSONObject u = fy0.u(o5b.F(), false);
+                                            JSONObject u = fy0.u(a7b.F(), false);
                                             if (u != null) {
                                                 TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
                                                 tL_payments_getPaymentForm.theme_params = tL_dataJSON;
@@ -152,16 +154,16 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                                                 tL_payments_getPaymentForm.flags |= 1;
                                             }
                                             tL_payments_getPaymentForm.invoice = tL_inputInvoiceStars;
-                                            ConnectionsManager.getInstance(i7).sendRequest(tL_payments_getPaymentForm, new fv8(v, og2Var, tL_inputInvoiceStars, (byte) 22));
+                                            ConnectionsManager.getInstance(i9).sendRequest(tL_payments_getPaymentForm, new ew8(v, xg2Var, tL_inputInvoiceStars, (byte) 22));
                                             break;
                                         }
                                     } else {
                                         e Q2 = LaunchActivity.Q();
                                         if (Q2 != null && Q2.getContext() != null) {
-                                            o5b.d0(Q2.getContext(), Q2.getResourceProvider());
+                                            a7b.d0(Q2.getContext(), Q2.getResourceProvider());
                                             break;
                                         } else {
-                                            o5b.d0(X, null);
+                                            a7b.d0(X, null);
                                             break;
                                         }
                                     }
@@ -169,32 +171,32 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                             }
                         } else if (jp0Var.Z1 == 1) {
                             ArrayList c = xo0.c(arrayList3.size(), arrayList4);
-                            for (int i10 = 0; i10 < c.size(); i10++) {
-                                TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) c.get(i10);
+                            for (int i12 = 0; i12 < c.size(); i12++) {
+                                TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) c.get(i12);
                                 if (tL_premiumGiftCodeOption.months == jp0Var.c2 && arrayList3.size() > 0) {
                                     if (xo0.j()) {
                                         Context context = jp0Var.getContext();
-                                        ewb ewbVar = jp0Var.H0;
+                                        rxb rxbVar = jp0Var.H0;
                                         if (tL_premiumGiftCodeOption.store_product == null) {
                                             ArrayList arrayList6 = new ArrayList();
                                             int size3 = arrayList4.size();
-                                            int i11 = 0;
-                                            while (i11 < size3) {
-                                                Object obj6 = arrayList4.get(i11);
-                                                i11++;
+                                            int i13 = 0;
+                                            while (i13 < size3) {
+                                                Object obj6 = arrayList4.get(i13);
+                                                i13++;
                                                 TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption2 = (TLRPC.TL_premiumGiftCodeOption) obj6;
                                                 if (tL_premiumGiftCodeOption2.months == tL_premiumGiftCodeOption.months && tL_premiumGiftCodeOption2.store_product != null) {
                                                     arrayList6.add(Integer.valueOf(tL_premiumGiftCodeOption2.users));
                                                 }
                                             }
                                             String join = TextUtils.join(", ", arrayList6);
-                                            int i12 = tL_premiumGiftCodeOption.users;
-                                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, ewbVar, context);
-                                            String M02 = jh6.M0(2131753289, "BoostingReduceQuantity");
-                                            ce ceVar2 = alertDialog$Builder2.a;
-                                            ceVar2.S = M02;
-                                            ceVar2.U = am.V2(jh6.G(i12, "BoostingReduceUsersTextPlural", join));
-                                            alertDialog$Builder2.j(jh6.M0(2131747489, "OK"), new sma((byte) 1));
+                                            int i14 = tL_premiumGiftCodeOption.users;
+                                            AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(0, rxbVar, context);
+                                            String M02 = fi6.M0(2131753289, "BoostingReduceQuantity");
+                                            de deVar2 = alertDialog$Builder2.a;
+                                            deVar2.S = M02;
+                                            deVar2.U = bm.V2(fi6.G(i14, "BoostingReduceUsersTextPlural", join));
+                                            alertDialog$Builder2.j(fi6.M0(2131747473, "OK"), new gja((byte) 3));
                                             alertDialog$Builder2.o();
                                             break;
                                         }
@@ -207,21 +209,21 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                             break;
                         } else {
                             ArrayList c2 = xo0.c(jp0Var.U0(), arrayList4);
-                            for (int i13 = 0; i13 < c2.size(); i13++) {
-                                TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption3 = (TLRPC.TL_premiumGiftCodeOption) c2.get(i13);
+                            for (int i15 = 0; i15 < c2.size(); i15++) {
+                                TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption3 = (TLRPC.TL_premiumGiftCodeOption) c2.get(i15);
                                 if (tL_premiumGiftCodeOption3.months == jp0Var.c2) {
                                     if (xo0.j()) {
                                         List list = jp0Var.P1;
                                         Context context2 = jp0Var.getContext();
-                                        ewb ewbVar2 = jp0Var.H0;
+                                        rxb rxbVar2 = jp0Var.H0;
                                         cp0 cp0Var = new cp0(jp0Var, (byte) 2);
                                         if (tL_premiumGiftCodeOption3.store_product == null) {
                                             ArrayList arrayList7 = new ArrayList();
                                             int size4 = arrayList4.size();
-                                            int i14 = 0;
-                                            while (i14 < size4) {
-                                                Object obj7 = arrayList4.get(i14);
-                                                i14++;
+                                            int i16 = 0;
+                                            while (i16 < size4) {
+                                                Object obj7 = arrayList4.get(i16);
+                                                i16++;
                                                 TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption4 = (TLRPC.TL_premiumGiftCodeOption) obj7;
                                                 if (tL_premiumGiftCodeOption4.months == tL_premiumGiftCodeOption3.months && tL_premiumGiftCodeOption4.store_product != null && list.contains(Integer.valueOf(tL_premiumGiftCodeOption4.users))) {
                                                     arrayList7.add(tL_premiumGiftCodeOption4);
@@ -229,84 +231,91 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                                             }
                                             TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption5 = (TLRPC.TL_premiumGiftCodeOption) arrayList7.get(0);
                                             int size5 = arrayList7.size();
-                                            int i15 = 0;
-                                            while (i15 < size5) {
-                                                Object obj8 = arrayList7.get(i15);
-                                                i15++;
+                                            int i17 = 0;
+                                            while (i17 < size5) {
+                                                Object obj8 = arrayList7.get(i17);
+                                                i17++;
                                                 TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption6 = (TLRPC.TL_premiumGiftCodeOption) obj8;
-                                                int i16 = tL_premiumGiftCodeOption3.users;
-                                                int i17 = tL_premiumGiftCodeOption6.users;
-                                                if (i16 > i17 && i17 > tL_premiumGiftCodeOption5.users) {
+                                                int i18 = tL_premiumGiftCodeOption3.users;
+                                                int i19 = tL_premiumGiftCodeOption6.users;
+                                                if (i18 > i19 && i19 > tL_premiumGiftCodeOption5.users) {
                                                     tL_premiumGiftCodeOption5 = tL_premiumGiftCodeOption6;
                                                 }
                                             }
-                                            String G = jh6.G(tL_premiumGiftCodeOption5.months, "GiftMonths", new Object[0]);
-                                            int i18 = tL_premiumGiftCodeOption3.users;
-                                            int i19 = tL_premiumGiftCodeOption5.users;
-                                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, ewbVar2, context2);
-                                            String M03 = jh6.M0(2131753289, "BoostingReduceQuantity");
-                                            ce ceVar3 = alertDialog$Builder3.a;
-                                            ceVar3.S = M03;
-                                            ceVar3.U = am.V2(jh6.G(i18, "BoostingReduceQuantityTextPlural", G, Integer.valueOf(i19)));
-                                            alertDialog$Builder3.j(jh6.M0(2131745999, "Reduce"), new o(cp0Var, tL_premiumGiftCodeOption5, (byte) 20));
-                                            alertDialog$Builder3.g(jh6.M0(2131752564, "Cancel"), new sma((byte) 1));
+                                            String G = fi6.G(tL_premiumGiftCodeOption5.months, "GiftMonths", new Object[0]);
+                                            int i20 = tL_premiumGiftCodeOption3.users;
+                                            int i21 = tL_premiumGiftCodeOption5.users;
+                                            AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(0, rxbVar2, context2);
+                                            String M03 = fi6.M0(2131753289, "BoostingReduceQuantity");
+                                            de deVar3 = alertDialog$Builder3.a;
+                                            deVar3.S = M03;
+                                            deVar3.U = bm.V2(fi6.G(i20, "BoostingReduceQuantityTextPlural", G, Integer.valueOf(i21)));
+                                            alertDialog$Builder3.j(fi6.M0(2131745983, "Reduce"), new o(cp0Var, tL_premiumGiftCodeOption5, (byte) 20));
+                                            alertDialog$Builder3.g(fi6.M0(2131752564, "Cancel"), new gja((byte) 3));
                                             alertDialog$Builder3.o();
                                             break;
                                         }
                                     }
-                                    int i20 = jp0Var.a2;
-                                    int i21 = u58.w;
-                                    boolean z4 = i20 == 1;
+                                    int i22 = jp0Var.a2;
+                                    int i23 = v68.w;
+                                    boolean z4 = i22 == 1;
                                     int n2 = xo0.n(jp0Var.d2);
                                     p8Var.b(true);
                                     boolean z5 = jp0Var.o2;
                                     boolean z6 = jp0Var.n2;
                                     String str3 = jp0Var.m2;
                                     cp0 cp0Var2 = new cp0(jp0Var, (byte) 3);
-                                    cp0 cp0Var3 = new cp0(jp0Var, b2);
+                                    cp0 cp0Var3 = new cp0(jp0Var, b3);
                                     boolean j = xo0.j();
-                                    int i22 = djc.t0;
+                                    int i24 = wkc.t0;
                                     if (j) {
-                                        li7 s1 = li7.s1(i22);
-                                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(djc.t0);
+                                        ij7 s1 = ij7.s1(i24);
+                                        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(wkc.t0);
                                         TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway = new TLRPC.TL_inputStorePaymentPremiumGiveaway();
                                         tL_inputStorePaymentPremiumGiveaway.only_new_subscribers = z4;
                                         tL_inputStorePaymentPremiumGiveaway.winners_are_visible = z5;
                                         tL_inputStorePaymentPremiumGiveaway.prize_description = str3;
                                         tL_inputStorePaymentPremiumGiveaway.until_date = n2;
-                                        int i23 = tL_inputStorePaymentPremiumGiveaway.flags;
-                                        tL_inputStorePaymentPremiumGiveaway.flags = i23 | 6;
+                                        int i25 = tL_inputStorePaymentPremiumGiveaway.flags;
+                                        tL_inputStorePaymentPremiumGiveaway.flags = i25 | 6;
                                         if (z6) {
-                                            tL_inputStorePaymentPremiumGiveaway.flags = i23 | 22;
+                                            tL_inputStorePaymentPremiumGiveaway.flags = i25 | 22;
                                         }
                                         tL_inputStorePaymentPremiumGiveaway.random_id = System.currentTimeMillis();
                                         tL_inputStorePaymentPremiumGiveaway.additional_peers = new ArrayList<>();
                                         int size6 = arrayList2.size();
-                                        int i24 = 0;
-                                        while (i24 < size6) {
-                                            Object obj9 = arrayList2.get(i24);
-                                            i24++;
+                                        int i26 = 0;
+                                        while (i26 < size6) {
+                                            Object obj9 = arrayList2.get(i26);
+                                            int i27 = i26 + 1;
                                             TLObject tLObject = (TLObject) obj9;
                                             if (tLObject instanceof TLRPC.Chat) {
+                                                i = size6;
+                                                i2 = i27;
                                                 tL_inputStorePaymentPremiumGiveaway.additional_peers.add(s1.j1(-((TLRPC.Chat) tLObject).id));
+                                            } else {
+                                                i = size6;
+                                                i2 = i27;
                                             }
+                                            size6 = i;
+                                            i26 = i2;
                                         }
                                         tL_inputStorePaymentPremiumGiveaway.boost_peer = s1.j1(-chat.id);
                                         int size7 = arrayList.size();
-                                        int i25 = 0;
-                                        while (i25 < size7) {
-                                            Object obj10 = arrayList.get(i25);
-                                            i25++;
+                                        int i28 = 0;
+                                        while (i28 < size7) {
+                                            Object obj10 = arrayList.get(i28);
+                                            i28++;
                                             tL_inputStorePaymentPremiumGiveaway.countries_iso2.add(((TLRPC.TL_help_country) ((TLObject) obj10)).iso2);
                                         }
-                                        f33 f33Var2 = new f33();
-                                        f33Var2.b = "inapp";
-                                        f33Var2.a = tL_premiumGiftCodeOption3.store_product;
-                                        mj0.h().o(Arrays.asList(f33Var2.a()), new di((Object) tL_inputStorePaymentPremiumGiveaway, (Object) tL_premiumGiftCodeOption3, (Object) connectionsManager, (Object) cp0Var3, (Object) cp0Var2, (Object) eVar, (byte) 3));
+                                        s33 s33Var2 = new s33();
+                                        s33Var2.b = "inapp";
+                                        s33Var2.a = tL_premiumGiftCodeOption3.store_product;
+                                        mj0.h().o(Arrays.asList(s33Var2.a()), new ei((Object) tL_inputStorePaymentPremiumGiveaway, (Object) tL_premiumGiftCodeOption3, (Object) connectionsManager, (Object) cp0Var3, (Object) cp0Var2, (Object) eVar, (byte) 3));
                                         break;
                                     } else {
-                                        li7 s12 = li7.s1(i22);
-                                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(djc.t0);
+                                        ij7 s12 = ij7.s1(i24);
+                                        ConnectionsManager connectionsManager2 = ConnectionsManager.getInstance(wkc.t0);
                                         TLRPC.TL_payments_getPaymentForm tL_payments_getPaymentForm2 = new TLRPC.TL_payments_getPaymentForm();
                                         TLRPC.TL_inputInvoicePremiumGiftCode tL_inputInvoicePremiumGiftCode = new TLRPC.TL_inputInvoicePremiumGiftCode();
                                         TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway2 = new TLRPC.TL_inputStorePaymentPremiumGiveaway();
@@ -314,39 +323,39 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                                         tL_inputStorePaymentPremiumGiveaway2.winners_are_visible = z5;
                                         tL_inputStorePaymentPremiumGiveaway2.prize_description = str3;
                                         tL_inputStorePaymentPremiumGiveaway2.until_date = n2;
-                                        int i26 = tL_inputStorePaymentPremiumGiveaway2.flags;
-                                        tL_inputStorePaymentPremiumGiveaway2.flags = i26 | 6;
+                                        int i29 = tL_inputStorePaymentPremiumGiveaway2.flags;
+                                        tL_inputStorePaymentPremiumGiveaway2.flags = i29 | 6;
                                         if (z6) {
-                                            tL_inputStorePaymentPremiumGiveaway2.flags = i26 | 22;
+                                            tL_inputStorePaymentPremiumGiveaway2.flags = i29 | 22;
                                         }
                                         tL_inputStorePaymentPremiumGiveaway2.random_id = System.currentTimeMillis();
                                         tL_inputStorePaymentPremiumGiveaway2.additional_peers = new ArrayList<>();
                                         int size8 = arrayList2.size();
-                                        int i27 = 0;
-                                        while (i27 < size8) {
-                                            Object obj11 = arrayList2.get(i27);
-                                            int i28 = i27 + 1;
+                                        int i30 = 0;
+                                        while (i30 < size8) {
+                                            Object obj11 = arrayList2.get(i30);
+                                            int i31 = i30 + 1;
                                             TLObject tLObject2 = (TLObject) obj11;
                                             if (tLObject2 instanceof TLRPC.Chat) {
-                                                i = size8;
-                                                i2 = i28;
+                                                i3 = size8;
+                                                i4 = i31;
                                                 tL_inputStorePaymentPremiumGiveaway2.additional_peers.add(s12.j1(-((TLRPC.Chat) tLObject2).id));
                                             } else {
-                                                i = size8;
-                                                i2 = i28;
+                                                i3 = size8;
+                                                i4 = i31;
                                             }
-                                            size8 = i;
-                                            i27 = i2;
+                                            size8 = i3;
+                                            i30 = i4;
                                         }
                                         tL_inputStorePaymentPremiumGiveaway2.boost_peer = s12.j1(-chat.id);
                                         tL_inputStorePaymentPremiumGiveaway2.boost_peer = s12.j1(-chat.id);
                                         tL_inputStorePaymentPremiumGiveaway2.currency = tL_premiumGiftCodeOption3.currency;
                                         tL_inputStorePaymentPremiumGiveaway2.amount = tL_premiumGiftCodeOption3.amount;
                                         int size9 = arrayList.size();
-                                        int i29 = 0;
-                                        while (i29 < size9) {
-                                            Object obj12 = arrayList.get(i29);
-                                            i29++;
+                                        int i32 = 0;
+                                        while (i32 < size9) {
+                                            Object obj12 = arrayList.get(i32);
+                                            i32++;
                                             tL_inputStorePaymentPremiumGiveaway2.countries_iso2.add(((TLRPC.TL_help_country) ((TLObject) obj12)).iso2);
                                         }
                                         tL_inputInvoicePremiumGiftCode.purpose = tL_inputStorePaymentPremiumGiveaway2;
@@ -370,22 +379,22 @@ public final /* synthetic */ class hp0 implements View.OnClickListener {
                 }
                 break;
             case 1:
-                e43 e43Var = (e43) obj3;
-                l61 l61Var = (l61) obj;
-                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, e43Var.H0, (Context) obj2);
-                String M04 = jh6.M0(2131748525, null);
-                ce ceVar4 = alertDialog$Builder4.a;
-                ceVar4.S = M04;
-                ceVar4.U = jh6.M0(2131748526, null);
-                alertDialog$Builder4.j(jh6.M0(2131745679, null), new yt0((Object) e43Var, (Object) l61Var, this.b, (byte) 2));
-                alertDialog$Builder4.g(jh6.M0(2131752564, null), null);
+                r43 r43Var = (r43) obj3;
+                o61 o61Var = (o61) obj;
+                AlertDialog$Builder alertDialog$Builder4 = new AlertDialog$Builder(0, r43Var.H0, (Context) obj2);
+                String M04 = fi6.M0(2131748516, null);
+                de deVar4 = alertDialog$Builder4.a;
+                deVar4.S = M04;
+                deVar4.U = fi6.M0(2131748517, null);
+                alertDialog$Builder4.j(fi6.M0(2131745663, null), new yt0((Object) r43Var, (Object) o61Var, this.b, (byte) 2));
+                alertDialog$Builder4.g(fi6.M0(2131752564, null), null);
                 alertDialog$Builder4.c(-1);
                 alertDialog$Builder4.o();
                 break;
             default:
-                am3 am3Var = (am3) obj3;
-                am3Var.finishPreviewFragment();
-                am.g3(new rf7((Object) am3Var, obj2, obj, this.b, (byte) 7), 100L);
+                nm3 nm3Var = (nm3) obj3;
+                nm3Var.finishPreviewFragment();
+                bm.g3(new og7((Object) nm3Var, obj2, obj, this.b, (byte) 7), 100L);
                 break;
         }
     }

@@ -1,48 +1,41 @@
 // default package
 
-import android.content.pm.PackageInfo;
-import android.net.Uri;
-import android.webkit.WebView;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class x7d {
-    public static final boolean a;
-    public static final WeakHashMap b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class x7d implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    static {
-        Uri.parse("*");
-        Uri.parse("");
-        a = true;
-        b = new WeakHashMap();
+    public /* synthetic */ x7d(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    public static void a(WebView webView, String str, Set set, w7d w7dVar) {
-        if (!a8d.c.b()) {
-            odc.f("This method is not supported by the current version of the framework and the current WebView APK");
-            return;
+    @Override // qmc
+    public final void a(Object obj) {
+        kjc kjcVar;
+        byte b;
+        byte b2 = this.a;
+        Object obj2 = this.b;
+        switch (b2) {
+            case 0:
+                a8d a8dVar = (a8d) obj2;
+                a8dVar.r = ((ArrayList) obj).size();
+                za zaVar = a8dVar.a;
+                if (zaVar != null && (kjcVar = zaVar.h3) != null && zaVar.H) {
+                    kjcVar.O(true);
+                    break;
+                }
+                break;
+            default:
+                mdd mddVar = (mdd) obj2;
+                if (((c46) obj) == c46.d && ((b = mddVar.s) == 2 || b == 3)) {
+                    mddVar.s = (byte) 1;
+                }
+                mddVar.h.run();
+                break;
         }
-        c8d c = c(webView);
-        c.a.addWebMessageListener(str, (String[]) set.toArray(new String[0]), new xz0(new q79(w7dVar, (byte) 24)));
-    }
-
-    public static PackageInfo b() {
-        return (PackageInfo) Class.forName("android.webkit.WebViewFactory").getMethod("getLoadedPackageInfo", null).invoke(null, null);
-    }
-
-    public static c8d c(WebView webView) {
-        if (!a8d.e.b() || !a) {
-            return new c8d(b8d.a.createWebView(webView));
-        }
-        WeakHashMap weakHashMap = b;
-        c8d c8dVar = (c8d) weakHashMap.get(webView);
-        if (c8dVar != null) {
-            return c8dVar;
-        }
-        c8d c8dVar2 = new c8d(b8d.a.createWebView(webView));
-        weakHashMap.put(webView, c8dVar2);
-        return c8dVar2;
     }
 }

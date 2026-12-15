@@ -1,41 +1,78 @@
 // default package
 
-import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.beta.R;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class a29 extends fgc {
-    public static final /* synthetic */ int b = 0;
+public final class a29 implements dsc {
+    public final /* synthetic */ ez8 a;
 
-    static {
-        fgc.h(new a29());
+    public a29(ez8 ez8Var) {
+        this.a = ez8Var;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        hc6 hc6Var = (hc6) view;
-        hc6Var.setGravity(ggcVar.A);
-        Object obj = ggcVar.I;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            Object obj2 = ggcVar.H;
-            hxb.X(hc6Var, intValue, obj2 instanceof ewb ? (ewb) obj2 : null);
-        } else {
-            gxb gxbVar = hxb.a;
-            hc6Var.setTag(R.id.theme_bind, null);
-            hc6Var.setTextColor((int) ggcVar.C);
+    @Override // dsc
+    public final void a(int i) {
+        ez8 ez8Var = this.a;
+        int i2 = ez8Var.p1;
+        boolean z = i >= i2;
+        if (i != i2) {
+            ez8Var.p1 = i;
         }
-        hc6Var.setTextSize(1, ggcVar.B);
-        hc6Var.setTypeface(ggcVar.r ? am.o() : null);
-        int i = ggcVar.i;
-        hc6Var.setPadding(i, 0, i, ggcVar.k);
-        hc6Var.setText(ggcVar.m);
+        qi7 qi7Var = ez8Var.T0;
+        if (qi7Var != null) {
+            g29 g29Var = ez8Var.E0;
+            qi7Var.b(i - (g29Var != null ? g29Var.j() : 0), z);
+        }
     }
 
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new k31(context, null, (byte) 7);
+    @Override // dsc
+    public final void b(float f, int i, int i2) {
+        qt5 qt5Var;
+        ez8 ez8Var = this.a;
+        ez8Var.B(f, i);
+        if (i2 == 0) {
+            int k = ez8Var.E0.k(i);
+            ez8Var.getCurrentItemView();
+            int childCount = ez8Var.getChildCount();
+            for (int i3 = 0; i3 < childCount; i3++) {
+                View childAt = ez8Var.getChildAt(i3);
+                if (childAt instanceof mf0) {
+                    g29 g29Var = ez8Var.E0;
+                    int k2 = g29Var.k(g29Var.d.indexOf(childAt));
+                    ImageReceiver imageReceiver = ((mf0) childAt).getImageReceiver();
+                    boolean z = imageReceiver.u0;
+                    if (k2 >= 0 && k2 < ez8Var.X0.size()) {
+                        if (k2 == k) {
+                            if (!z) {
+                                imageReceiver.u0 = true;
+                                imageReceiver.w0(false);
+                            }
+                            qt5 qt5Var2 = (qt5) ez8Var.X0.get(k2);
+                            if (qt5Var2 != null) {
+                                uf4 H = uf4.H(ez8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = qt5Var2.f;
+                                if (tL_fileLocationToBeDeprecated != null) {
+                                    uf4.K.b(new x24(H, tL_fileLocationToBeDeprecated, (byte) 18));
+                                }
+                            }
+                        } else if (z) {
+                            fn m = imageReceiver.m();
+                            if (m != null && (qt5Var = (qt5) ez8Var.X0.get(k2)) != null) {
+                                m.y(qt5Var.j, false, true);
+                            }
+                            imageReceiver.u0 = false;
+                            imageReceiver.x0();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Override // dsc
+    public final void c(int i) {
     }
 }

@@ -5,11 +5,11 @@ import android.graphics.drawable.Drawable;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class rg0 extends ViewGroup {
     public boolean a;
-    public og0 b;
+    public pg0 b;
     public int c;
     public p1 d;
 
@@ -24,7 +24,7 @@ public abstract class rg0 extends ViewGroup {
         setHapticFeedbackEnabled(true);
     }
 
-    public static float r(Drawable drawable, float f, float f2, float f3) {
+    public static float p(Drawable drawable, float f, float f2, float f3) {
         float intrinsicWidth = (drawable.getIntrinsicWidth() * f3) / drawable.getIntrinsicHeight();
         int i = (int) f;
         int i2 = (int) f2;
@@ -32,11 +32,11 @@ public abstract class rg0 extends ViewGroup {
         return intrinsicWidth;
     }
 
-    public static void s(int i, int i2, Drawable drawable) {
+    public static void r(int i, int i2, Drawable drawable) {
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
     }
 
-    public static void t(Drawable drawable, float f, float f2) {
+    public static void s(Drawable drawable, float f, float f2) {
         int i = (int) f;
         int i2 = (int) f2;
         drawable.setBounds(i, i2, drawable.getIntrinsicWidth() + i, drawable.getIntrinsicHeight() + i2);
@@ -57,9 +57,9 @@ public abstract class rg0 extends ViewGroup {
 
     public final void n() {
         this.a = false;
-        og0 og0Var = this.b;
-        if (og0Var != null) {
-            removeCallbacks(og0Var);
+        pg0 pg0Var = this.b;
+        if (pg0Var != null) {
+            removeCallbacks(pg0Var);
         }
         p1 p1Var = this.d;
         if (p1Var != null) {
@@ -67,11 +67,7 @@ public abstract class rg0 extends ViewGroup {
         }
     }
 
-    public void o() {
-        super.invalidate();
-    }
-
-    public boolean p() {
+    public boolean o() {
         return true;
     }
 

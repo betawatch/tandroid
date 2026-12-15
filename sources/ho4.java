@@ -1,42 +1,30 @@
 // default package
 
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ho4 implements Runnable {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class ho4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jo4 b;
+    public final /* synthetic */ mo4 b;
+    public final /* synthetic */ kq9 c;
 
-    public /* synthetic */ ho4(jo4 jo4Var, byte b) {
+    public /* synthetic */ ho4(mo4 mo4Var, kq9 kq9Var, byte b) {
         this.a = b;
-        this.b = jo4Var;
+        this.b = mo4Var;
+        this.c = kq9Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        jo4 jo4Var = this.b;
+        kq9 kq9Var = this.c;
+        mo4 mo4Var = this.b;
+        mo4Var.getClass();
         switch (b) {
             case 0:
-                View view = jo4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    io4 io4Var = jo4Var.s;
-                    io4Var.getClass();
-                    System.currentTimeMillis();
-                    io4Var.c = false;
-                    jo4Var.s.a();
-                    break;
-                }
+                bm.g3(new ho4(mo4Var, kq9Var, (byte) 1), 320L);
                 break;
             default:
-                View view2 = jo4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    io4 io4Var2 = jo4Var.s;
-                    io4Var2.b = false;
-                    io4Var2.a();
-                    break;
-                }
+                kq9Var.a(new sm3(mo4Var, (byte) 9));
                 break;
         }
     }

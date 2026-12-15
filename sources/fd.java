@@ -1,61 +1,76 @@
 // default package
 
-import android.view.View;
-import android.view.inputmethod.InputMethodManager;
+import j$.util.concurrent.ConcurrentHashMap;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fd implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ View b;
+    public final /* synthetic */ de b;
 
-    public /* synthetic */ fd(View view, byte b) {
+    public /* synthetic */ fd(de deVar, byte b) {
         this.a = b;
-        this.b = view;
+        this.b = deVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        View view = this.b;
+        de deVar = this.b;
         switch (b) {
             case 0:
-                if (view instanceof hvb) {
-                    hvb hvbVar = (hvb) view;
-                    if (!hvbVar.a) {
-                        hvbVar.a = true;
-                        hvbVar.invalidate();
+                deVar.dismiss();
+                break;
+            case 1:
+                if (!deVar.isShowing()) {
+                    try {
+                        deVar.show();
                         break;
+                    } catch (Exception unused) {
+                        return;
                     }
                 }
                 break;
-            case 1:
-                view.setBackgroundDrawable(null);
-                break;
             case 2:
-            case 4:
-                view.callOnClick();
+                int i = de.k1;
+                deVar.c();
                 break;
             case 3:
-                view.performClick();
+                try {
+                    deVar.dismiss();
+                    break;
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    return;
+                }
+            case 4:
+                deVar.dismiss();
                 break;
             case 5:
-                view.invalidate();
+                deVar.dismiss();
                 break;
             case 6:
-                ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 0);
-                break;
-            case 7:
-                uma.H(0);
-                ((avb) view).c.c(jh6.M0(2131743973, null), true, true);
-                break;
-            case 8:
-                uma.H(1);
-                ((avb) view).c.c(jh6.M0(2131743972, null), true, true);
-                break;
+                ConcurrentHashMap concurrentHashMap = MediaController.J1;
+                try {
+                    deVar.dismiss();
+                    break;
+                } catch (Exception e2) {
+                    zf4.g(e2, true);
+                    return;
+                }
             default:
-                uma.H(2);
-                ((avb) view).c.c(jh6.M0(2131743971, null), true, true);
+                deVar.dismiss();
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    e41 Q = m41.b0(S).Q(R.raw.error, 36, fi6.M0(2131748270, null));
+                    Q.u = true;
+                    Q.j();
+                    break;
+                }
                 break;
         }
     }

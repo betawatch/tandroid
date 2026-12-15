@@ -1,33 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.ConnectionsManager;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class uv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gw2 b;
+    public final /* synthetic */ Runnable b;
 
-    public /* synthetic */ uv2(gw2 gw2Var, byte b) {
+    public /* synthetic */ uv2(Runnable runnable, byte b) {
         this.a = b;
-        this.b = gw2Var;
+        this.b = runnable;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        gw2 gw2Var = this.b;
+        Runnable runnable = this.b;
         switch (b) {
             case 0:
-                gw2Var.f0();
+                ConnectionsManager.lambda$cancelRequest$9(runnable);
                 break;
             case 1:
-                if (gw2Var.K) {
-                    gw2Var.d.d.requestFocus();
-                    am.H3(gw2Var.d.d);
+                runnable.run();
+                break;
+            case 2:
+                if (runnable != null) {
+                    runnable.run();
                     break;
                 }
                 break;
+            case 3:
+                OpusDred.lambda$whenReadyForGroupCall$2(runnable);
+                break;
+            case 4:
+                bm.r(runnable);
+                bm.f3(runnable);
+                break;
+            case 5:
+                bm.r(runnable);
+                bm.f3(runnable);
+                break;
             default:
-                gw2Var.presentFragment(hw1.ha(gw2Var.I), true);
+                bm.r(runnable);
+                bm.f3(runnable);
                 break;
         }
     }

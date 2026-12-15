@@ -1,80 +1,40 @@
 // default package
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class b2a extends k43 {
-    public long b;
-    public long[] c;
-    public long[] d;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class b2a extends jo {
+    public boolean s;
+    public final gn w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public static Serializable h(int i, o58 o58Var) {
-        if (i == 0) {
-            return Double.valueOf(Double.longBitsToDouble(o58Var.u()));
-        }
-        if (i == 1) {
-            return Boolean.valueOf(o58Var.A() == 1);
-        }
-        if (i == 2) {
-            return j(o58Var);
-        }
-        if (i != 3) {
-            if (i == 8) {
-                return i(o58Var);
-            }
-            if (i != 10) {
-                if (i != 11) {
-                    return null;
-                }
-                Date date = new Date((long) Double.longBitsToDouble(o58Var.u()));
-                o58Var.O(2);
-                return date;
-            }
-            int E = o58Var.E();
-            ArrayList arrayList = new ArrayList(E);
-            for (int i2 = 0; i2 < E; i2++) {
-                Serializable h = h(o58Var.A(), o58Var);
-                if (h != null) {
-                    arrayList.add(h);
-                }
-            }
-            return arrayList;
-        }
-        HashMap hashMap = new HashMap();
-        while (true) {
-            String j = j(o58Var);
-            int A = o58Var.A();
-            if (A == 9) {
-                return hashMap;
-            }
-            Serializable h2 = h(A, o58Var);
-            if (h2 != null) {
-                hashMap.put(j, h2);
-            }
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b2a(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new gn(this);
+        getDrawable().K = true;
     }
 
-    public static HashMap i(o58 o58Var) {
-        int E = o58Var.E();
-        HashMap hashMap = new HashMap(E);
-        for (int i = 0; i < E; i++) {
-            String j = j(o58Var);
-            Serializable h = h(o58Var.A(), o58Var);
-            if (h != null) {
-                hashMap.put(j, h);
-            }
-        }
-        return hashMap;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        gn gnVar = this.w;
+        gnVar.e(false, f);
+        int i = vxb.s6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(hp2.f(gnVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(vxb.h6)));
+        super.dispatchDraw(canvas);
     }
 
-    public static String j(o58 o58Var) {
-        int H = o58Var.H();
-        int i = o58Var.b;
-        o58Var.O(H);
-        return new String(o58Var.a, i, H);
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
+        }
     }
 }

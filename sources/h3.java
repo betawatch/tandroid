@@ -6,15 +6,15 @@ import java.util.NavigableSet;
 import java.util.SortedMap;
 import java.util.SortedSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class h3 extends k3 implements NavigableSet {
-    public final /* synthetic */ so7 e;
+    public final /* synthetic */ op7 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h3(so7 so7Var, NavigableMap navigableMap) {
-        super(so7Var, navigableMap);
-        this.e = so7Var;
+    public h3(op7 op7Var, NavigableMap navigableMap) {
+        super(op7Var, navigableMap);
+        this.e = op7Var;
     }
 
     @Override // java.util.NavigableSet

@@ -1,52 +1,9 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public abstract class nw5 extends FrameLayout {
-    public static final /* synthetic */ int e = 0;
-    public iw5 a;
-    public mw5 b;
-    public lw5 c;
-    public boolean d;
-
-    public abstract View getButtonsLayout();
-
-    public abstract kw5 getCameraContainer();
-
-    public abstract RectF getCameraRect();
-
-    public abstract View getMuteImageView();
-
-    public abstract Paint getPaint();
-
-    public abstract TextureView getTextureView();
-
-    public final void setAnimationCallback(iw5 iw5Var) {
-        this.a = iw5Var;
-    }
-
-    public abstract void setInternalPadding(int i);
-
-    public abstract void setIsMessageTransition(boolean z);
-
-    public final void setRecordingUiFrameCallback(lw5 lw5Var) {
-        this.c = lw5Var;
-        if (lw5Var != null) {
-            boolean z = this.d;
-            ws1 ws1Var = ((hw1) ((no6) lw5Var).a).a0;
-            if (ws1Var != null) {
-                ws1Var.setRoundVideoUiFrameClockActive(z);
-            }
-        }
-    }
-
-    public final void setTrimCallback(mw5 mw5Var) {
-        this.b = mw5Var;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface nw5 {
+    boolean d(ul4 ul4Var, int i, Bundle bundle);
 }

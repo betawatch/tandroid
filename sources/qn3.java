@@ -1,65 +1,82 @@
 // default package
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qn3 implements wn3, oe9 {
-    public final /* synthetic */ yn3 a;
+public final class qn3 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ bh9 b;
+    public final /* synthetic */ View c;
+    public final /* synthetic */ ViewPropertyAnimator d;
+    public final /* synthetic */ mk3 e;
 
-    public /* synthetic */ qn3(yn3 yn3Var) {
-        this.a = yn3Var;
+    public qn3(mk3 mk3Var, bh9 bh9Var, ViewPropertyAnimator viewPropertyAnimator, View view) {
+        this.e = mk3Var;
+        this.b = bh9Var;
+        this.d = viewPropertyAnimator;
+        this.c = view;
     }
 
-    @Override // wn3
-    public final void a(vn6 vn6Var, ArrayList arrayList) {
-        yn3 yn3Var = this.a;
-        int i = yn3Var.t0;
-        yn3Var.u0 = arrayList;
-        yn3Var.y0 = vn6Var;
-        for (int i2 = 0; i2 < yn3Var.u0.size(); i2++) {
-            xn3 xn3Var = (xn3) yn3Var.u0.get(i2);
-            TLObject tLObject = xn3Var.a;
-            if (tLObject instanceof TLRPC.User) {
-                li7.s1(i).j4((TLRPC.User) xn3Var.a, true, false);
-            } else if (tLObject instanceof TLRPC.Chat) {
-                li7.s1(i).b4((TLRPC.Chat) xn3Var.a, true);
-            } else if (tLObject instanceof TLRPC.EncryptedChat) {
-                li7.s1(i).g4((TLRPC.EncryptedChat) xn3Var.a, true);
-            }
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        switch (this.a) {
+            case 1:
+                this.c.setAlpha(1.0f);
+                break;
+            default:
+                super.onAnimationCancel(animator);
+                break;
         }
-        yn3Var.G(null);
-        yn3Var.f();
     }
 
-    @Override // oe9
-    public final boolean d(int i, View view) {
-        TLRPC.User X1;
-        jl3 jl3Var = this.a.V;
-        if (jl3Var != null) {
-            Long l = (Long) view.getTag();
-            long longValue = l.longValue();
-            am3 am3Var = jl3Var.a;
-            if (am3Var.getParentActivity() != null && (X1 = am3Var.getMessagesController().X1(l)) != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(am3Var.getParentActivity());
-                String M0 = jh6.M0(2131752193, null);
-                ce ceVar = alertDialog$Builder.a;
-                ceVar.S = M0;
-                ceVar.U = am.V2(jh6.a0("ChatHintsDeleteAlert", null, 2131752194, px2.m(0, X1.first_name, X1.last_name)));
-                alertDialog$Builder.j(jh6.M0(2131744431, null), new m12((Object) jl3Var, longValue, (byte) 2));
-                alertDialog$Builder.g(jh6.M0(2131752564, null), null);
-                am3Var.showDialog(ceVar);
-                TextView textView = (TextView) ceVar.d(-1);
-                if (textView != null) {
-                    hxb.X(textView, jwb.q7, am3Var.getResourceProvider());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        bh9 bh9Var = this.b;
+        mk3 mk3Var = this.e;
+        ViewPropertyAnimator viewPropertyAnimator = this.d;
+        switch (b) {
+            case 0:
+                viewPropertyAnimator.setListener(null);
+                this.c.setAlpha(1.0f);
+                mk3Var.d(bh9Var);
+                mk3Var.x.remove(bh9Var);
+                mk3Var.A();
+                break;
+            default:
+                viewPropertyAnimator.setListener(null);
+                mk3Var.u(bh9Var);
+                mk3Var.v.remove(bh9Var);
+                mk3Var.A();
+                View view = bh9Var.a;
+                if (view instanceof ji3) {
+                    ((ji3) view).setMoving(false);
+                    break;
                 }
-            }
+                break;
         }
-        return true;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.e.y();
+                break;
+        }
+    }
+
+    public qn3(mk3 mk3Var, bh9 bh9Var, View view, ViewPropertyAnimator viewPropertyAnimator) {
+        this.e = mk3Var;
+        this.b = bh9Var;
+        this.c = view;
+        this.d = viewPropertyAnimator;
+    }
+
+    private final void a(Animator animator) {
     }
 }

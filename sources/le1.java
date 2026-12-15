@@ -1,29 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.identity.intents.model.UserAddress;
+import androidx.car.app.model.CarIconSpan;
+import androidx.car.app.model.CarText;
+import androidx.car.app.model.ClickableSpan;
+import androidx.car.app.model.DistanceSpan;
+import androidx.car.app.model.DurationSpan;
+import androidx.car.app.model.ForegroundCarColorSpan;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class le1 extends c4 {
-    public static final Parcelable.Creator<le1> CREATOR = new g3e((byte) 18);
-    public String a;
-    public String b;
-    public String c;
-    public int d;
-    public UserAddress e;
+public final class le1 {
+    public static final le1 b;
+    public final HashSet a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 1, this.a);
-        i7f.l(parcel, 2, this.b);
-        i7f.l(parcel, 3, this.c);
-        int i2 = this.d;
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        i7f.k(parcel, 5, this.e, i);
-        i7f.s(parcel, r);
+    static {
+        new le1(Collections.EMPTY_LIST);
+        new le1(Arrays.asList(CarIconSpan.class, ClickableSpan.class, DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new le1(Arrays.asList(ClickableSpan.class, DistanceSpan.class, DurationSpan.class));
+        new le1(Arrays.asList(ForegroundCarColorSpan.class));
+        b = new le1(Arrays.asList(DistanceSpan.class, DurationSpan.class));
+        new le1(Arrays.asList(DistanceSpan.class, DurationSpan.class, CarIconSpan.class));
+        new le1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class));
+        new le1(Arrays.asList(DistanceSpan.class, DurationSpan.class, ForegroundCarColorSpan.class, CarIconSpan.class));
+    }
+
+    public le1(List list) {
+        this.a = new HashSet(list);
+    }
+
+    public final void a(List list) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            Class<?> cls = ((CarText.SpanWrapper) it.next()).getCarSpan().getClass();
+            if (!this.a.contains(cls)) {
+                ei6.j("CarSpan type is not allowed: ".concat(cls.getSimpleName()));
+                return;
+            }
+        }
     }
 }

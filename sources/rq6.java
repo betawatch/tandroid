@@ -1,67 +1,33 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import org.telegram.tgnet.ConnectionsManager;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class rq6 implements wb6 {
+    public final /* synthetic */ xb6 a;
+    public final /* synthetic */ sq6 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class rq6 {
-    public static Object a(Map map, Object obj) {
-        map.getClass();
-        if (map instanceof jq6) {
-            return ((jq6) map).a();
-        }
-        Object obj2 = map.get(obj);
-        if (obj2 != null || map.containsKey(obj)) {
-            return obj2;
-        }
-        throw new NoSuchElementException("Key " + obj + " is missing in the map.");
+    public rq6(sq6 sq6Var, xb6 xb6Var) {
+        this.b = sq6Var;
+        this.a = xb6Var;
     }
 
-    public static int b(int i) {
-        return i < 0 ? i : i < 3 ? i + 1 : i < 1073741824 ? (int) ((i / 0.75f) + 1.0f) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+    @Override // wb6
+    public final void e() {
+        this.b.d.l0();
     }
 
-    public static Map c(b58... b58VarArr) {
-        if (b58VarArr.length <= 0) {
-            return i54.a;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b(b58VarArr.length));
-        d(linkedHashMap, b58VarArr);
-        return linkedHashMap;
+    @Override // wb6
+    public final void g() {
+        tq6 tq6Var = this.b.d;
+        tq6Var.m0 = new jz5(this.a.getContext(), tq6Var.e, tq6Var.d, tq6Var.l0, tq6Var, tq6Var.n, true, tq6Var.h);
+        tq6Var.m0.show();
     }
 
-    public static final void d(LinkedHashMap linkedHashMap, b58[] b58VarArr) {
-        for (b58 b58Var : b58VarArr) {
-            linkedHashMap.put(b58Var.a, b58Var.b);
-        }
+    @Override // wb6
+    public final void a() {
     }
 
-    public static Map e(ArrayList arrayList) {
-        int size = arrayList.size();
-        if (size == 0) {
-            return i54.a;
-        }
-        int i = 0;
-        if (size == 1) {
-            b58 b58Var = (b58) arrayList.get(0);
-            b58Var.getClass();
-            Map singletonMap = Collections.singletonMap(b58Var.a, b58Var.b);
-            singletonMap.getClass();
-            return singletonMap;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(b(arrayList.size()));
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj = arrayList.get(i);
-            i++;
-            b58 b58Var2 = (b58) obj;
-            linkedHashMap.put(b58Var2.a, b58Var2.b);
-        }
-        return linkedHashMap;
+    @Override // wb6
+    public final void h() {
     }
 }

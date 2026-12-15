@@ -1,151 +1,91 @@
 // default package
 
-import android.media.MediaRouter;
-import android.os.Bundle;
-import android.view.Display;
-import java.util.ArrayList;
-import java.util.HashSet;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+import androidx.mediarouter.app.MediaRouteVolumeSlider;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class u17 extends MediaRouter.Callback {
-    public final bn8 a;
+public final class u17 extends p17 {
+    public final ImageView A;
+    public final ProgressBar B;
+    public final TextView C;
+    public final RelativeLayout D;
+    public final CheckBox E;
+    public final float F;
+    public final int G;
+    public final h6 H;
+    public final /* synthetic */ v17 I;
+    public final View z;
 
-    public u17(bn8 bn8Var) {
-        this.a = bn8Var;
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteAdded(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
-        bn8 bn8Var = this.a;
-        if (bn8Var.n(routeInfo)) {
-            bn8Var.y();
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public u17(v17 v17Var, View view) {
+        super(r4, view, (ImageButton) view.findViewById(R.id.mr_cast_mute_button), (MediaRouteVolumeSlider) view.findViewById(R.id.mr_cast_volume_slider));
+        this.I = v17Var;
+        x17 x17Var = v17Var.x;
+        this.H = new h6(this, (byte) 12);
+        this.z = view;
+        this.A = (ImageView) view.findViewById(R.id.mr_cast_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_cast_route_progress_bar);
+        this.B = progressBar;
+        this.C = (TextView) view.findViewById(R.id.mr_cast_route_name);
+        this.D = (RelativeLayout) view.findViewById(R.id.mr_cast_volume_layout);
+        CheckBox checkBox = (CheckBox) view.findViewById(R.id.mr_cast_checkbox);
+        this.E = checkBox;
+        Context context = x17Var.E;
+        Drawable a = u1e.a(context, R.drawable.mr_cast_checkbox);
+        if (j4f.h(context)) {
+            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
         }
+        checkBox.setButtonDrawable(a);
+        j4f.i(context, progressBar);
+        this.F = j4f.c(context);
+        Resources resources = context.getResources();
+        DisplayMetrics displayMetrics = resources.getDisplayMetrics();
+        TypedValue typedValue = new TypedValue();
+        resources.getValue(R.dimen.mr_dynamic_dialog_row_height, typedValue, true);
+        this.G = (int) typedValue.getDimension(displayMetrics);
     }
 
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
-        int o;
-        bn8 bn8Var = this.a;
-        bn8Var.getClass();
-        if (bn8.s(routeInfo) != null || (o = bn8Var.o(routeInfo)) < 0) {
-            return;
-        }
-        zm8 zm8Var = (zm8) bn8Var.H.get(o);
-        String str = zm8Var.b;
-        CharSequence name = zm8Var.a.getName(bn8Var.a);
-        k07 k07Var = new k07(str, name != null ? name.toString() : "");
-        bn8Var.u(zm8Var, k07Var);
-        zm8Var.c = k07Var.b();
-        bn8Var.y();
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteGrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup, int i) {
-        this.a.getClass();
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRoutePresentationDisplayChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
-        bn8 bn8Var = this.a;
-        int o = bn8Var.o(routeInfo);
-        if (o >= 0) {
-            zm8 zm8Var = (zm8) bn8Var.H.get(o);
-            Display presentationDisplay = routeInfo.getPresentationDisplay();
-            int displayId = presentationDisplay != null ? presentationDisplay.getDisplayId() : -1;
-            if (displayId != zm8Var.c.a.getInt("presentationDisplayId", -1)) {
-                l07 l07Var = zm8Var.c;
-                if (l07Var == null) {
-                    ih6.i("descriptor must not be null");
-                    return;
-                }
-                Bundle bundle = new Bundle(l07Var.a);
-                ArrayList c = l07Var.c();
-                ArrayList b = l07Var.b();
-                HashSet a = l07Var.a();
-                bundle.putInt("presentationDisplayId", displayId);
-                bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
-                bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
-                bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
-                zm8Var.c = new l07(bundle);
-                bn8Var.y();
+    public final boolean v(j27 j27Var) {
+        if (!j27Var.g()) {
+            pd3 b = this.I.x.r.b(j27Var);
+            if (b == null) {
+                return false;
+            }
+            z17 z17Var = (z17) b.b;
+            if ((z17Var != null ? z17Var.b : 1) != 3) {
+                return false;
             }
         }
+        return true;
     }
 
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteRemoved(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
-        int o;
-        bn8 bn8Var = this.a;
-        bn8Var.getClass();
-        if (bn8.s(routeInfo) != null || (o = bn8Var.o(routeInfo)) < 0) {
-            return;
+    public final void w(boolean z, boolean z2) {
+        CheckBox checkBox = this.E;
+        checkBox.setEnabled(false);
+        this.z.setEnabled(false);
+        checkBox.setChecked(z);
+        if (z) {
+            this.A.setVisibility(4);
+            this.B.setVisibility(0);
         }
-        bn8Var.H.remove(o);
-        bn8Var.y();
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteSelected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
-        p17 a;
-        bn8 bn8Var = this.a;
-        if (routeInfo == bn8Var.s.getSelectedRoute(8388611)) {
-            an8 s = bn8.s(routeInfo);
-            if (s != null) {
-                s.a.l();
-                return;
-            }
-            int o = bn8Var.o(routeInfo);
-            if (o >= 0) {
-                zm8 zm8Var = (zm8) bn8Var.H.get(o);
-                e55 e55Var = bn8Var.r;
-                String str = zm8Var.b;
-                e55Var.a.removeMessages(ru7.k4);
-                o17 d = e55Var.d(e55Var.s);
-                if (d == null || (a = d.a(str)) == null) {
-                    return;
-                }
-                a.l();
-            }
-        }
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteUngrouped(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo, MediaRouter.RouteGroup routeGroup) {
-        this.a.getClass();
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteUnselected(MediaRouter mediaRouter, int i, MediaRouter.RouteInfo routeInfo) {
-        this.a.getClass();
-    }
-
-    @Override // android.media.MediaRouter.Callback
-    public final void onRouteVolumeChanged(MediaRouter mediaRouter, MediaRouter.RouteInfo routeInfo) {
-        int o;
-        bn8 bn8Var = this.a;
-        bn8Var.getClass();
-        if (bn8.s(routeInfo) != null || (o = bn8Var.o(routeInfo)) < 0) {
-            return;
-        }
-        zm8 zm8Var = (zm8) bn8Var.H.get(o);
-        int volume = routeInfo.getVolume();
-        if (volume != zm8Var.c.a.getInt("volume")) {
-            l07 l07Var = zm8Var.c;
-            if (l07Var == null) {
-                ih6.i("descriptor must not be null");
-                return;
-            }
-            Bundle bundle = new Bundle(l07Var.a);
-            ArrayList c = l07Var.c();
-            ArrayList b = l07Var.b();
-            HashSet a = l07Var.a();
-            bundle.putInt("volume", volume);
-            bundle.putParcelableArrayList("controlFilters", new ArrayList<>(b));
-            bundle.putStringArrayList("groupMemberIds", new ArrayList<>(c));
-            bundle.putStringArrayList("allowedPackages", new ArrayList<>(a));
-            zm8Var.c = new l07(bundle);
-            bn8Var.y();
+        if (z2) {
+            this.I.D(z ? this.G : 0, this.D);
         }
     }
 }

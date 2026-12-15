@@ -5,9 +5,9 @@ import java.io.File;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i20 implements xkc {
+public final /* synthetic */ class i20 implements qmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ p30 b;
 
@@ -16,21 +16,21 @@ public final /* synthetic */ class i20 implements xkc {
         this.b = p30Var;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         TLRPC.Document F0;
         byte b = this.a;
         p30 p30Var = this.b;
         switch (b) {
             case 0:
-                ca7 ca7Var = (ca7) obj;
-                if (ca7Var != null && p30Var.l2 != null && (F0 = ca7Var.F0()) != null) {
+                xa7 xa7Var = (xa7) obj;
+                if (xa7Var != null && p30Var.l2 != null && (F0 = xa7Var.F0()) != null) {
                     if (F0.id == 0) {
-                        ce ceVar = new ce(3, null, p30Var.getContext());
-                        ceVar.r(180L);
-                        File file = new File(ca7Var.k.attachPath);
+                        de deVar = new de(3, null, p30Var.getContext());
+                        deVar.r(180L);
+                        File file = new File(xa7Var.k.attachPath);
                         if (file.exists()) {
-                            gf4.H(p30Var.a).h0(new qd(p30Var, ceVar, F0, (byte) 5), file.getAbsolutePath());
+                            uf4.H(p30Var.a).h0(new rd(p30Var, deVar, F0, (byte) 5), file.getAbsolutePath());
                             break;
                         }
                     } else {
@@ -40,10 +40,10 @@ public final /* synthetic */ class i20 implements xkc {
                         tL_inputDocument.id = F0.id;
                         tL_inputDocument.access_hash = F0.access_hash;
                         tL_inputDocument.file_reference = F0.file_reference;
-                        gi7 gi7Var = p30Var.l2;
-                        if (gi7Var != null) {
-                            gi7Var.c.add(0, gi7Var.d(F0));
-                            gi7Var.e();
+                        dj7 dj7Var = p30Var.l2;
+                        if (dj7Var != null) {
+                            dj7Var.c.add(0, dj7Var.d(F0));
+                            dj7Var.e();
                         }
                         p30Var.m2.clear();
                         p30Var.m2.addAll(p30Var.l2.c);
@@ -55,8 +55,8 @@ public final /* synthetic */ class i20 implements xkc {
                 break;
             default:
                 FrameLayout frameLayout = (FrameLayout) p30Var.b;
-                ewb ewbVar = p30Var.H0;
-                new m41(frameLayout, ewbVar).o(l41.G, ewbVar).j();
+                rxb rxbVar = p30Var.H0;
+                new m41(frameLayout, rxbVar).o(l41.G, rxbVar).j();
                 break;
         }
     }

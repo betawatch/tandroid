@@ -1,30 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l1c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ t1c b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class l1c implements fm7 {
+    public final long a;
 
-    public /* synthetic */ l1c(t1c t1cVar, byte b) {
-        this.a = b;
-        this.b = t1cVar;
+    public l1c(long j) {
+        this.a = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        t1c t1cVar = this.b;
-        switch (b) {
-            case 0:
-                t1cVar.b(false);
-                break;
-            case 1:
-                t1cVar.c();
-                break;
-            default:
-                t1cVar.b(false);
-                break;
+    @Override // fm7
+    public final fs4 a() {
+        return null;
+    }
+
+    @Override // fm7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && l1c.class == obj.getClass() && this.a == ((l1c) obj).a;
+    }
+
+    public final int hashCode() {
+        return t3f.b(this.a) + 527;
+    }
+
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override // fm7
+    public final void b(nz6 nz6Var) {
     }
 }

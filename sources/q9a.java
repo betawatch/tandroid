@@ -1,39 +1,25 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class q9a extends View {
-    public final Paint a;
-    public int b;
-    public LinearGradient c;
-    public final /* synthetic */ s9a d;
+public final class q9a extends tt8 {
+    public final /* synthetic */ r9a N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q9a(s9a s9aVar, Context context) {
-        super(context);
-        this.d = s9aVar;
-        this.a = new Paint(1);
-        this.b = jwb.w0(jwb.h5, s9aVar.H0);
-        this.c = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(68.0f), new int[]{jwb.r1(0.0f, this.b), this.b}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public q9a(r9a r9aVar, Context context) {
+        super(2, null, context);
+        this.N = r9aVar;
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        int w0 = jwb.w0(jwb.h5, this.d.H0);
-        if (w0 != this.b) {
-            this.b = w0;
-            this.c = new LinearGradient(0.0f, 0.0f, 0.0f, am.M(68.0f), new int[]{jwb.r1(0.0f, w0), w0}, new float[]{0.0f, 0.2f}, Shader.TileMode.CLAMP);
+    public final void invalidate() {
+        super.invalidate();
+        r9a r9aVar = this.N;
+        if (r9aVar.getParent() instanceof View) {
+            ((View) r9aVar.getParent()).invalidate();
         }
-        LinearGradient linearGradient = this.c;
-        Paint paint = this.a;
-        paint.setShader(linearGradient);
-        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

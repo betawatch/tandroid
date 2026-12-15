@@ -1,68 +1,39 @@
 // default package
 
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class qbb {
-    public String a;
-    public String b;
-    public String c;
-    public CharSequence d;
-    public TLRPC.TL_inputStickerSetItem e;
-    public TLRPC.TL_messageMediaDocument f;
-    public TLRPC.InputFile g;
-    public boolean h;
-    public long i;
-    public TLRPC.StickerSet j;
-    public TLRPC.Document k;
-    public String l;
-    public c m;
-    public tx1 n;
-    public boolean o;
-    public ArrayList p;
-    public ArrayList q;
-    public ca7 r;
-    public wmc s;
-    public float t;
-    public float u;
+public final class qbb extends mf0 {
+    public final /* synthetic */ rxb H;
+    public final /* synthetic */ sbb I;
 
-    public final void a() {
-        ArrayList arrayList = this.q;
-        ArrayList arrayList2 = this.p;
-        int size = arrayList2.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            try {
-                ((File) obj).delete();
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-        }
-        arrayList2.clear();
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            try {
-                ((File) obj2).delete();
-            } catch (Exception e2) {
-                lf4.g(e2, true);
-            }
-        }
-        arrayList.clear();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qbb(sbb sbbVar, Context context, rxb rxbVar) {
+        super(context);
+        this.I = sbbVar;
+        this.H = rxbVar;
     }
 
-    public final float b() {
-        float f = this.m == null ? 0.9f : 1.0f;
-        if (this.s == null) {
-            return f * this.u;
+    @Override // mf0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        sbb sbbVar = this.I;
+        lgb lgbVar = sbbVar.r;
+        mbb mbbVar = sbbVar.w;
+        if (mbbVar == null || !(mbbVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
+            super.onDraw(canvas);
+            return;
         }
-        return gwb.z(this.u, 0.5f, this.t * 0.5f, f);
+        float M = bm.M(1.0f);
+        lgbVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
+        lgbVar.a = false;
+        lgbVar.b = false;
+        lgbVar.v = true;
+        lgbVar.o = false;
+        lgbVar.z = 1;
+        lgbVar.J = this.H;
+        ogb.h(0L, canvas, this.a, lgbVar);
     }
 }

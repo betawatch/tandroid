@@ -1,444 +1,488 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BlendMode;
-import android.graphics.BlendModeColorFilter;
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
-import android.graphics.RadialGradient;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.NinePatchDrawable;
-import android.os.Build;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class r25 extends Drawable {
-    public static y25 H = new y25();
-    public float A;
-    public int B;
-    public Integer C;
-    public long D;
-    public Bitmap E;
-    public Paint F;
-    public int G;
-    public final ViewGroup a;
-    public final ewb b;
-    public final Paint c;
-    public final Paint d;
-    public final RectF e;
-    private final Path f;
-    public final boolean g;
-    public TL_stars.starGiftAttributeBackdrop h;
-    public int i;
-    public RadialGradient j;
-    public final Matrix k;
-    public final q25 l;
-    public int[] m;
-    public LinearGradient n;
-    private final Path o;
-    public final Matrix p;
-    public boolean q;
-    public final Paint r;
-    public final fn s;
-    public float t;
-    public boolean u;
-    public int v;
-    public boolean w;
-    public boolean x;
-    public int y;
-    public int z;
+public final class r25 extends wz0 implements kv7 {
+    public static r25 o2;
+    public final boolean O1;
+    public final xk0 P1;
+    public final n25 Q1;
+    public final p25 R1;
+    public lp2 S1;
+    public lp2 T1;
+    public lp2 U1;
+    public final LinkedHashMap V1;
+    public final o61 W1;
+    public final ArrayList X1;
+    public final HashMap Y1;
+    public final ArrayList Z1;
+    public final ArrayList a2;
+    public final ArrayList b2;
+    public final ArrayList c2;
+    public final ArrayList d2;
+    public kjc e2;
+    public final boolean f2;
+    public String g2;
+    public int h2;
+    public boolean i2;
+    public int j2;
+    public int k2;
+    public final yua l2;
+    public final p45 m2;
+    public final g25 n2;
 
-    public r25(ViewGroup viewGroup, ewb ewbVar, boolean z) {
-        Paint paint = new Paint(1);
-        this.c = paint;
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        this.e = new RectF();
-        this.f = new Path();
-        this.k = new Matrix();
-        this.o = new Path();
-        this.p = new Matrix();
-        Paint paint3 = new Paint(1);
-        this.r = paint3;
-        this.s = new fn(new wk4(this, (byte) 21), 320L, r63.h);
-        this.t = am.M(11.0f);
-        this.w = true;
-        this.x = false;
-        this.B = jwb.d6;
-        this.a = viewGroup;
-        this.b = ewbVar;
-        q25 q25Var = new q25(this, viewGroup, am.M(28.0f));
-        this.l = q25Var;
-        viewGroup.addOnAttachStateChangeListener(new hd(this, (byte) 10));
-        if (viewGroup.isAttachedToWindow()) {
-            q25Var.a();
+    public r25(Context context, int i, boolean z, xk0 xk0Var, n25 n25Var, p25 p25Var, rxb rxbVar) {
+        super(context, null, true, false, rxbVar);
+        boolean z2;
+        boolean z3;
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        this.V1 = linkedHashMap;
+        ArrayList arrayList = new ArrayList();
+        this.X1 = arrayList;
+        HashMap hashMap = new HashMap();
+        this.Y1 = hashMap;
+        ArrayList arrayList2 = new ArrayList();
+        this.Z1 = arrayList2;
+        ArrayList arrayList3 = new ArrayList();
+        this.a2 = arrayList3;
+        this.b2 = new ArrayList();
+        this.c2 = new ArrayList();
+        this.d2 = new ArrayList();
+        this.h2 = -1;
+        this.n2 = new g25(this, (byte) 0);
+        this.a = i;
+        this.O1 = z;
+        this.P1 = n25Var != null ? null : xk0Var;
+        this.Q1 = n25Var;
+        this.R1 = p25Var;
+        this.q1 = 0.35f;
+        int i2 = vxb.U6;
+        p0(i2);
+        I(i2);
+        bm.E2(this.k1);
+        this.r1 = false;
+        oh0 oh0Var = new oh0(this.V0, new ex3(this, (byte) 28));
+        ag9 ag9Var = this.j1;
+        int i3 = this.s0;
+        ag9Var.setPadding(i3, 0, i3, 0);
+        this.j1.y1();
+        ve3 ve3Var = new ve3();
+        ve3Var.m = false;
+        ve3Var.C = false;
+        ve3Var.o(f73.h);
+        ve3Var.n(350L);
+        this.j1.setItemAnimator(ve3Var);
+        this.j1.setOnScrollListener(new br2(this, (byte) 15));
+        this.j1.addOnLayoutChangeListener(new bm1(this, (byte) 4));
+        this.j1.setOnItemClickListener(new is((Object) this, (Object) p25Var, (Object) n25Var, (byte) 1));
+        yua yuaVar = new yua(context, rxbVar);
+        this.l2 = yuaVar;
+        yuaVar.setBackButtonImage(R.drawable.ic_ab_back);
+        yuaVar.setTitle(E0());
+        if (n25Var != null) {
+            yuaVar.setSubtitle(null);
         }
-        this.g = z;
-        int t0 = jwb.t0(ewbVar);
-        this.y = t0;
-        paint.setColor(t0);
-        a(z);
-        Paint.Style style = Paint.Style.STROKE;
-        paint3.setStyle(style);
-        paint2.setStyle(style);
+        yuaVar.setActionBarMenuOnItemClick(new ui2(this, (byte) 20));
+        fva a = yuaVar.D().a(2, R.drawable.outline_header_search);
+        a.setContentDescription(fi6.M0(2131745476, null));
+        a.N();
+        a.E0 = new y20(this, (byte) 11);
+        yuaVar.setSearchFieldHint(fi6.M0(2131745476, null));
+        oh0Var.j((FrameLayout) this.b, this.j1, yuaVar, rxbVar);
+        int i4 = this.s0;
+        bm.y3(yuaVar, i4, 0, i4, 0);
+        p45 b = oh0Var.b(yuaVar);
+        this.m2 = b;
+        yuaVar.setBackground(b);
+        this.V0.i(this.b);
+        if (n25Var != null) {
+            int M = bm.M(72.0f);
+            ag9 ag9Var2 = this.j1;
+            int i5 = this.s0;
+            ag9Var2.setPadding(i5, 0, i5, M);
+            this.j1.setClipToPadding(false);
+            q02 q02Var = new q02(context);
+            q02Var.setupColorKey(i2);
+            q02Var.setFadeZoneBottom(M);
+            q02Var.setFadeHeightBottom(bm.M(24.0f));
+            ViewGroup viewGroup = this.b;
+            int i6 = this.s0;
+            viewGroup.addView(q02Var, x2f.f(72.0f, -1, 80, i6, 0, i6, 0));
+            o61 i7 = c4c.i(24, rxbVar, context, true);
+            this.W1 = i7;
+            i7.setShowZero(false);
+            i7.i(n25Var.b, false, true);
+            i7.setOnClickListener(new vh3(this, (byte) 27));
+            this.b.addView(i7, x2f.f(48.0f, -1, 80, bm.M(12.0f) + this.s0, 0, bm.M(12.0f) + this.s0, bm.M(12.0f)));
+            i7.c(linkedHashMap.size(), false);
+            i7.setEnabled(!linkedHashMap.isEmpty());
+        }
+        arrayList.addAll(by2.r(i).f0);
+        hashMap.putAll(by2.r(i).h0);
+        arrayList2.addAll(by2.r(i).i0);
+        arrayList3.addAll(my6.d0(i).j1);
+        if (!z && n25Var == null && p25Var == null) {
+            z2 = true;
+            xo0.l(i, null, new h25(this, 1 == true ? 1 : 0));
+            z3 = false;
+            a7b.v(i, false).U();
+        } else {
+            z2 = true;
+            z3 = false;
+        }
+        this.f2 = z2;
+        this.e2.O(z3);
     }
 
-    public final void a(boolean z) {
-        int w0 = z ? jwb.w0(jwb.a6, this.b) : 0;
-        if (this.u != z || (z && this.v != w0)) {
-            this.u = z;
-            Paint paint = this.c;
-            if (!z) {
-                paint.setShadowLayer(0.0f, 0.0f, 0.0f, 0);
+    public static boolean X0(Intent intent) {
+        String path;
+        Uri data = intent.getData();
+        if (data != null && data.getScheme() != null) {
+            String scheme = data.getScheme();
+            if (scheme.equals("http") || scheme.equals("https")) {
+                String lowerCase = data.getHost() == null ? "" : data.getHost().toLowerCase();
+                if ((lowerCase.equals("telegram.me") || lowerCase.equals("t.me") || lowerCase.equals("telegram.dog")) && (path = data.getPath()) != null && path.startsWith("/premium_multigift")) {
+                    a1(false, null);
+                    return true;
+                }
+            } else if (scheme.equals("tg")) {
+                String uri = data.toString();
+                if (uri.startsWith("tg:premium_multigift") || uri.startsWith("tg://premium_multigift")) {
+                    a1(false, null);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public static r25 Z0(e eVar, boolean z, xk0 xk0Var, n25 n25Var) {
+        if (eVar == null || eVar.getContext() == null) {
+            return null;
+        }
+        r25 r25Var = o2;
+        if (r25Var != null) {
+            return r25Var;
+        }
+        r25 r25Var2 = new r25(eVar.getContext(), eVar.getCurrentAccount(), z, xk0Var, n25Var, null, eVar.getResourceProvider());
+        if (!bm.R1() && !bm.v1(eVar)) {
+            r25Var2.U(eVar);
+        }
+        eVar.showDialog(r25Var2);
+        o2 = r25Var2;
+        return r25Var2;
+    }
+
+    public static r25 a1(boolean z, xk0 xk0Var) {
+        return Z0(LaunchActivity.Q(), z, xk0Var, null);
+    }
+
+    public static void b1(xk0 xk0Var) {
+        a1(true, xk0Var);
+    }
+
+    public static int d1(String str, ArrayList arrayList) {
+        int i;
+        if (arrayList.size() > 1) {
+            arrayList.add(zhc.E(null));
+            i = bm.M(12.0f);
+        } else {
+            i = 0;
+        }
+        if (str == null) {
+            return i;
+        }
+        arrayList.add(zhc.v(str));
+        return bm.M(40.0f) + i;
+    }
+
+    @Override // wz0
+    public final zf9 B0(ag9 ag9Var) {
+        kjc kjcVar = new kjc(ag9Var, getContext(), this.a, 0, false, new ey4((Object) this, (byte) 2), this.H0);
+        this.e2 = kjcVar;
+        kjcVar.r = false;
+        return kjcVar;
+    }
+
+    @Override // vy0
+    public final void E() {
+        super.E();
+        o2 = null;
+        bm.r(this.n2);
+        if (this.h2 > 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.h2, true);
+        }
+        this.h2 = -1;
+    }
+
+    @Override // wz0
+    public final CharSequence E0() {
+        n25 n25Var = this.Q1;
+        if (n25Var != null) {
+            return n25Var.a;
+        }
+        p25 p25Var = this.R1;
+        if (p25Var != null) {
+            return p25Var.a;
+        }
+        return fi6.M0(this.O1 ? 2131749345 : 2131749339, null);
+    }
+
+    @Override // wz0
+    public final void I0(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (size != this.j2) {
+            this.j2 = size;
+            this.k2 = 0;
+        }
+        int max = Math.max(this.k2, this.m1);
+        this.k2 = max;
+        this.m1 = max;
+    }
+
+    @Override // wz0
+    public final void M0(Canvas canvas, View view) {
+        e1();
+        super.M0(canvas, view);
+    }
+
+    public final void T0(ArrayList arrayList, HashSet hashSet) {
+        ij7 s1 = ij7.s1(this.a);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            long n = ri3.n((TLRPC.Peer) obj);
+            if (n != 0 && hashSet.add(Long.valueOf(n))) {
+                if (n < 0) {
+                    TLRPC.Chat M0 = s1.M0(Long.valueOf(-n));
+                    if (this.R1 != null && M0 != null && bf2.V(M0)) {
+                        this.c2.add(M0);
+                    }
+                } else {
+                    TLRPC.User X1 = s1.X1(Long.valueOf(n));
+                    if (X1 != null) {
+                        this.b2.add(X1);
+                    }
+                }
+            }
+        }
+    }
+
+    public final int U0(ArrayList arrayList, int i, String str, ArrayList arrayList2, String str2) {
+        n25 n25Var;
+        int size = arrayList2.size();
+        boolean z = true;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList2.get(i3);
+            i3++;
+            TLRPC.User user = (TLRPC.User) obj;
+            if (user != null && !user.bot && !klc.C(user.id) && ((n25Var = this.Q1) == null || (!user.self && !klc.z(user)))) {
+                if (z) {
+                    i2 += d1(str, arrayList);
+                    z = false;
+                }
+                if (n25Var != null) {
+                    boolean containsKey = this.V1.containsKey(Long.valueOf(user.id));
+                    int i4 = m25.b;
+                    zhc M = zhc.M(m25.class);
+                    M.d = i;
+                    M.y = user.id;
+                    M.H = user;
+                    M.e = containsKey;
+                    arrayList.add(M);
+                } else {
+                    eh3 eh3Var = (str2 == null && this.R1 == null) ? new eh3(this, user, (byte) 23) : null;
+                    int i5 = q25.b;
+                    zhc M2 = zhc.M(q25.class);
+                    M2.d = i;
+                    M2.y = user.id;
+                    M2.H = user;
+                    M2.n = str2;
+                    M2.E = eh3Var;
+                    arrayList.add(M2);
+                }
+                i2 += bm.M(56.0f);
+            }
+        }
+        return i2;
+    }
+
+    public final lp2 V0(int i, int i2) {
+        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
+        mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+        lp2 lp2Var = new lp2(vxb.H(bm.M(40.0f), i2), mutate);
+        int M = bm.M(24.0f);
+        int M2 = bm.M(24.0f);
+        lp2Var.e = M;
+        lp2Var.f = M2;
+        return lp2Var;
+    }
+
+    @Override // vy0
+    public final void W(Configuration configuration) {
+        this.e2.O(false);
+    }
+
+    public final float W0() {
+        float f = Float.MAX_VALUE;
+        int i = 0;
+        while (true) {
+            ag9 ag9Var = this.j1;
+            if (i >= ag9Var.getChildCount()) {
+                return f;
+            }
+            View childAt = ag9Var.getChildAt(i);
+            int T = RecyclerView.T(childAt);
+            if (T == 1) {
+                return ag9Var.getY() + childAt.getY();
+            }
+            if (T > 1) {
+                f = -3.4028235E38f;
+            }
+            i++;
+        }
+    }
+
+    public final void Y0(String str) {
+        if (TextUtils.equals(this.g2, str)) {
+            return;
+        }
+        this.g2 = str;
+        g25 g25Var = this.n2;
+        bm.r(g25Var);
+        if (this.h2 > 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.h2, true);
+        }
+        this.h2 = -1;
+        this.b2.clear();
+        this.c2.clear();
+        if (!TextUtils.isEmpty(this.g2)) {
+            this.h2 = 0;
+            bm.g3(g25Var, 350L);
+        }
+        this.e2.O(true);
+    }
+
+    public final void c1(long j) {
+        bm.w1(this.l2);
+        qmc qmcVar = this.R1.e;
+        if (qmcVar != null) {
+            qmcVar.a(Long.valueOf(j));
+        }
+    }
+
+    @Override // kv7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ov7.V2) {
+            dismiss();
+            return;
+        }
+        if (i == ov7.N) {
+            ArrayList arrayList = this.X1;
+            if (arrayList.isEmpty()) {
+                by2 r = by2.r(this.a);
+                arrayList.addAll(r.f0);
+                this.Y1.putAll(r.h0);
+                this.Z1.addAll(r.i0);
+                this.e2.O(true);
                 return;
             }
-            float M = am.M(1.66f);
-            float M2 = am.M(0.33f);
-            this.v = w0;
-            paint.setShadowLayer(M, 0.0f, M2, w0);
+            return;
         }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:76:0x02db, code lost:
-    
-        if (r6 != null) goto L105;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x02e3  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas, float f) {
-        float f2;
-        float f3;
-        Bitmap bitmap;
-        Paint a;
-        BlendMode blendMode;
-        Bitmap bitmap2;
-        NinePatchDrawable ninePatchDrawable;
-        int c;
-        Canvas canvas2 = canvas;
-        Paint paint = this.c;
-        if (paint.getColor() == this.y && (c = c()) != this.y) {
-            this.y = c;
-            paint.setColor(c);
-        }
-        Rect bounds = getBounds();
-        float d = this.s.d(this.q);
-        RectF rectF = this.e;
-        rectF.set(bounds);
-        if (this.w) {
-            rectF.inset(am.M(3.33f), am.M(4.0f));
-        }
-        if (this.h != null) {
-            int X1 = am.X1(0.35f, Math.min(bounds.width(), bounds.height()), Math.max(bounds.width(), bounds.height())) / 2;
-            if (this.j == null || this.i != X1) {
-                this.i = X1;
-                float f4 = X1;
-                TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop = this.h;
-                int i = stargiftattributebackdrop.center_color | (-16777216);
-                this.j = new RadialGradient(0.0f, 0.0f, f4, new int[]{i, i, stargiftattributebackdrop.edge_color | (-16777216)}, new float[]{0.0f, 0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            }
-            Matrix matrix = this.k;
-            matrix.reset();
-            matrix.postTranslate(bounds.centerX(), Math.min(am.M(50.0f), bounds.centerY()));
-            this.j.setLocalMatrix(matrix);
-            paint.setShader(this.j);
-        } else {
-            paint.setShader(null);
-        }
-        int i2 = jwb.a6;
-        ewb ewbVar = this.b;
-        int w0 = jwb.w0(i2, ewbVar);
-        int c2 = c();
-        boolean z = this.t == ((float) am.M(11.0f)) && w0 == jwb.x0(null, i2, false) && c2 == jwb.x0(null, jwb.d6, false);
-        boolean z2 = this.g;
-        a(z2 && !z);
-        int color = paint.getColor();
-        boolean z3 = false;
-        if (this.h != null) {
-            paint.setAlpha(ru7.d4);
-        }
-        if (z) {
-            if (H == null) {
-                H = new y25();
-            }
-            Rect rect = am.Q;
-            rectF.round(rect);
-            if (this.h != null) {
-                if (z2) {
-                    y25 y25Var = H;
-                    NinePatchDrawable ninePatchDrawable2 = y25Var.b;
-                    if (ninePatchDrawable2 == null || y25Var.h != w0) {
-                        y25Var.h = w0;
-                        f2 = 3.33f;
-                        ninePatchDrawable2 = r3f.b(y25Var.a, 0, y25Var.g, am.M(1.66f), w0, 0.0f, am.M(0.33f), 0);
-                        y25Var.b = ninePatchDrawable2;
-                    } else {
-                        f2 = 3.33f;
-                    }
-                    kt3.h(ninePatchDrawable2, rect);
-                    ninePatchDrawable2.draw(canvas2);
-                } else {
-                    f2 = 3.33f;
-                }
-                float f5 = this.t;
-                canvas2.drawRoundRect(rectF, f5, f5, paint);
-            } else {
-                f2 = 3.33f;
-                y25 y25Var2 = H;
-                if (z2) {
-                    ninePatchDrawable = y25Var2.f;
-                    if (ninePatchDrawable == null || (y25Var2.j != c2 && y25Var2.k != w0)) {
-                        y25Var2.j = c2;
-                        y25Var2.k = w0;
-                        ninePatchDrawable = r3f.b(y25Var2.e, c2, y25Var2.g, am.M(1.66f), w0, 0.0f, am.M(0.33f), c2);
-                        y25Var2.f = ninePatchDrawable;
-                    }
-                } else {
-                    NinePatchDrawable ninePatchDrawable3 = y25Var2.d;
-                    if (ninePatchDrawable3 == null || y25Var2.i != c2) {
-                        y25Var2.i = c2;
-                        ninePatchDrawable3 = r3f.b(y25Var2.c, c2, y25Var2.g, 0.0f, 0, 0.0f, 0.0f, c2);
-                        y25Var2.d = ninePatchDrawable3;
-                    }
-                    ninePatchDrawable = ninePatchDrawable3;
-                }
-                kt3.h(ninePatchDrawable, rect);
-                ninePatchDrawable.draw(canvas2);
+        if (i != ov7.U0) {
+            if (i == ov7.G0) {
+                this.e2.O(true);
             }
         } else {
-            f2 = 3.33f;
-            float f6 = this.t;
-            canvas2.drawRoundRect(rectF, f6, f6, paint);
-        }
-        paint.setColor(color);
-        int[] iArr = this.m;
-        q25 q25Var = this.l;
-        boolean z4 = (iArr == null && (this.h == null || q25Var.d())) ? false : true;
-        if (z4) {
-            canvas2.save();
-            this.f.rewind();
-            Path path = this.f;
-            float f7 = this.t;
-            path.addRoundRect(rectF, f7, f7, Path.Direction.CW);
-            canvas2.clipPath(this.f);
-        }
-        if (this.m != null) {
-            if (this.n == null) {
-                this.n = new LinearGradient(0.0f, 0.0f, 100.0f, 0.0f, this.m, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-            }
-            Matrix matrix2 = this.p;
-            matrix2.reset();
-            matrix2.postTranslate(bounds.left, bounds.top);
-            matrix2.postRotate((float) ((Math.atan2(bounds.height(), bounds.width()) / 3.141592653589793d) * 180.0d));
-            float sqrt = ((float) Math.sqrt(Math.pow(bounds.height(), 2.0d) + Math.pow(bounds.width(), 2.0d))) / 100.0f;
-            matrix2.postScale(sqrt, sqrt);
-            this.n.setLocalMatrix(matrix2);
-            LinearGradient linearGradient = this.n;
-            Paint paint2 = this.d;
-            paint2.setShader(linearGradient);
-            paint2.setStrokeWidth(am.M(4.66f));
-            float f8 = this.t;
-            canvas2.drawRoundRect(rectF, f8, f8, paint2);
-        }
-        if (this.h != null && !q25Var.d()) {
-            int i3 = this.h.pattern_color | (-16777216);
-            canvas2.save();
-            canvas2.translate(bounds.centerX(), bounds.centerY());
-            int i4 = Build.VERSION.SDK_INT;
-            if (i4 >= 29) {
-                Drawable drawable = q25Var.f[0];
-                if (drawable != null && q25Var.d.c == 1.0f && (drawable instanceof pm)) {
-                    pm pmVar = (pm) drawable;
-                    gm gmVar = pmVar.k;
-                    long h = pmVar.h();
-                    if (gmVar != null) {
-                        f3 = 1.0f;
-                        if (h == this.D) {
-                            bitmap = gmVar.n();
-                        }
-                        bitmap = null;
-                        if (bitmap != null) {
-                            if (this.E != bitmap || (a = this.F) == null) {
-                                this.E = bitmap;
-                                a = t4.a(bitmap);
-                                this.F = a;
-                                z3 = true;
-                            }
-                            if (this.G != i3 || z3) {
-                                this.G = i3;
-                                if (i4 >= 29) {
-                                    em1.l();
-                                    blendMode = BlendMode.SRC_IN;
-                                    a.setColorFilter(new BlendModeColorFilter(i3, blendMode));
-                                } else {
-                                    a.setColorFilter(new PorterDuffColorFilter(i3, PorterDuff.Mode.SRC_IN));
-                                }
-                            }
-                            if (f < f3) {
-                                bitmap2 = bitmap;
-                                bza.b(canvas2, 2, this.F, bitmap2, bounds.width(), bounds.height(), f3 - f);
-                            } else {
-                                bitmap2 = bitmap;
-                            }
-                            if (f > 0.0f) {
-                                canvas2.translate(0.0f, am.M(-31.0f));
-                                bza.b(canvas2, 0, this.F, bitmap2, bounds.width(), bounds.height(), f);
-                            }
-                            canvas2 = canvas;
-                            canvas2.restore();
-                        }
-                    }
-                }
-                f3 = 1.0f;
-                bitmap = null;
-                if (bitmap != null) {
-                }
-            } else {
-                f3 = 1.0f;
-            }
-            q25Var.k(Integer.valueOf(i3));
-            if (f < f3) {
-                canvas2 = canvas;
-                bza.a(canvas2, 2, q25Var, bounds.width(), bounds.height(), f3 - f, 1.0f);
-            } else {
-                canvas2 = canvas;
-            }
-            if (f > 0.0f) {
-                canvas2.translate(0.0f, am.M(-31.0f));
-                bza.a(canvas2, 0, q25Var, bounds.width(), bounds.height(), f, 1.0f);
-            }
-            canvas2.restore();
-        }
-        if (z4) {
-            canvas2.restore();
-        }
-        if (d > 0.0f) {
-            boolean z5 = this.x;
-            Paint paint3 = this.r;
-            if (!z5) {
-                Integer num = this.C;
-                paint3.setColor(num != null ? num.intValue() : jwb.w0(this.B, ewbVar));
-                paint3.setStrokeWidth(am.U1(0.0f, am.O(1.667f), d));
-                RectF rectF2 = am.P;
-                rectF2.set(rectF);
-                float U1 = am.U1(-am.O(2.33f), am.O(f2), d);
-                rectF2.inset(U1, U1);
-                float U12 = am.U1(this.t, am.O(7.33f), d);
-                canvas2.drawRoundRect(rectF2, U12, U12, paint3);
-                return;
-            }
-            if (z5) {
-                Integer num2 = this.C;
-                paint3.setColor(num2 != null ? num2.intValue() : jwb.w0(this.B, ewbVar));
-                paint3.setStrokeWidth(am.U1(0.0f, am.O(3.0f), d));
-                RectF rectF3 = am.P;
-                rectF3.set(rectF);
-                float U13 = am.U1(0.0f, am.O(3.0f) / 2.0f, d);
-                rectF3.inset(U13, U13);
-                float U14 = am.U1(this.t, am.O(10.0f), d);
-                canvas2.drawRoundRect(rectF3, U14, U14, paint3);
+            ArrayList arrayList2 = this.a2;
+            if (arrayList2.isEmpty()) {
+                arrayList2.addAll(my6.d0(this.a).j1);
+                this.e2.O(true);
             }
         }
     }
 
-    public final int c() {
-        int t0 = jwb.t0(this.b);
-        float f = this.A;
-        if (f > 0.0f) {
-            if (this.z == 0) {
-                return jwb.r1(1.0f - f, t0);
-            }
-            if (Color.alpha(t0) != 255) {
-                return vo2.f(this.A, t0, this.z);
-            }
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public final void dismiss() {
+        bm.w1(this.l2);
+        super.dismiss();
+    }
+
+    public final void e1() {
+        float W0 = W0();
+        if (W0 == Float.MAX_VALUE) {
+            W0 = this.j1.getHeight();
         }
-        return t0;
+        float max = Math.max(0.0f, W0 - bm.m);
+        this.l2.setTranslationY(max);
+        this.m2.setAlpha((int) (Utilities.l(1.0f - (max / bm.M(24.0f))) * 255.0f));
     }
 
-    public final void d() {
-        this.a.invalidate();
-        if (getCallback() != null) {
-            getCallback().invalidateDrawable(this);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        b(canvas, 0.0f);
-    }
-
-    public final void e(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop) {
-        if (this.h != stargiftattributebackdrop) {
-            this.j = null;
-        }
-        this.h = stargiftattributebackdrop;
-        d();
-    }
-
-    public final void f(TL_stars.starGiftAttributePattern stargiftattributepattern) {
-        this.D = 0L;
-        q25 q25Var = this.l;
-        if (stargiftattributepattern == null) {
-            q25Var.g(null, false);
+    @Override // vy0
+    public final void l0() {
+        super.l0();
+        if (this.S1 == null && this.T1 == null && this.U1 == null) {
             return;
         }
-        q25Var.i(stargiftattributepattern.document, false);
-        TLRPC.Document document = stargiftattributepattern.document;
-        if (document != null) {
-            this.D = document.id;
-        }
+        this.U1 = null;
+        this.T1 = null;
+        this.S1 = null;
+        this.e2.O(false);
     }
 
-    public final void g(boolean z, boolean z2) {
-        if (this.q == z) {
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        ov7 f = ov7.f(this.a);
+        f.b(this, ov7.V2);
+        f.b(this, ov7.G0);
+        f.b(this, ov7.N);
+        f.b(this, ov7.U0);
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void onBackPressed() {
+        if (this.l2.R()) {
             return;
         }
-        this.q = z;
-        if (!z2) {
-            this.s.a(z);
-        }
-        d();
+        super.onBackPressed();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final boolean getPadding(Rect rect) {
-        rect.set(am.M(3.33f), am.M(4.0f), am.M(3.33f), am.M(4.0f));
-        return true;
-    }
-
-    public final void h(int[] iArr) {
-        if (this.m == iArr) {
-            return;
-        }
-        this.m = iArr;
-        this.n = null;
-        d();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.app.Dialog, android.view.Window.Callback
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ov7 f = ov7.f(this.a);
+        f.n(this, ov7.V2);
+        f.n(this, ov7.G0);
+        f.n(this, ov7.N);
+        f.n(this, ov7.U0);
     }
 }

@@ -1,67 +1,85 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class fd7 implements Runnable {
-    public final /* synthetic */ byte a = 2;
-    public final /* synthetic */ li7 b;
-    public final /* synthetic */ ArrayList c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class fd7 extends zab {
+    public final /* synthetic */ gd7 w;
 
-    public /* synthetic */ fd7(li7 li7Var, long j, long j2, ArrayList arrayList) {
-        this.b = li7Var;
-        this.d = j;
-        this.e = j2;
-        this.c = arrayList;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fd7(gd7 gd7Var, Context context, int i, wg0 wg0Var, rxb rxbVar) {
+        super(context, i, wg0Var, rxbVar);
+        this.w = gd7Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        li7 li7Var = this.b;
-        switch (b) {
-            case 0:
-                zk7 messagesStorage = li7Var.getMessagesStorage();
-                int i = (int) this.e;
-                long j = this.d;
-                ArrayList arrayList = this.c;
-                li7Var.getMessagesStorage().U1(j, -j, arrayList, messagesStorage.Q0(j, arrayList, false, true, 5, i));
-                break;
-            case 1:
-                li7 li7Var2 = this.b;
-                ArrayList arrayList2 = this.c;
-                long j2 = this.d;
-                am.f3(new ed7(li7Var2, arrayList2, j2, (byte) 1));
-                zk7 messagesStorage2 = li7Var2.getMessagesStorage();
-                long j3 = this.e;
-                messagesStorage2.F(arrayList2, j3);
-                li7Var2.getMessagesStorage().U1(j3, j2, arrayList2, li7Var2.getMessagesStorage().Q0(j3, arrayList2, false, true, 0, 0));
-                break;
-            default:
-                z6c z6cVar = li7Var.getMessagesController().j4;
-                long j4 = this.d;
-                long j5 = this.e;
-                z6cVar.B(0, j4, j5, false);
-                li7Var.getMessagesStorage().k2(0, j4, j5, false);
-                li7Var.getNotificationCenter().k(ru7.e5, Long.valueOf(j4), Long.valueOf(j5), 0, this.c);
-                break;
+    @Override // zab
+    public final void c() {
+        int i;
+        int i2;
+        int i3;
+        id7 id7Var = this.w.d;
+        if (this.r.c <= 0) {
+            performClick();
+            xg0 xg0Var = this.b;
+            if (xg0Var.u0.H) {
+                long selectedDate = xg0Var.getSelectedDate();
+                bbb bbbVar = this.r;
+                if (this.s == 4) {
+                    bbbVar.e = new wza(bbbVar.d, selectedDate);
+                    g(false);
+                    return;
+                }
+                if (bbbVar.g == null) {
+                    return;
+                }
+                f();
+                String str = this.r.g + "_" + selectedDate;
+                am1 am1Var = (am1) id7Var.w.i(str);
+                if (am1Var != null) {
+                    this.r.e = am1Var;
+                    g(false);
+                    return;
+                }
+                TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+                tL_loadAsyncGraph.token = this.r.g;
+                if (selectedDate != 0) {
+                    tL_loadAsyncGraph.x = selectedDate;
+                    tL_loadAsyncGraph.flags |= 1;
+                }
+                obb obbVar = new obb();
+                id7Var.x = obbVar;
+                id7Var.f.getClass();
+                obbVar.a = RecyclerView.T(this);
+                xg0Var.u0.d(true, false);
+                i = ((e) id7Var).currentAccount;
+                int sendRequest = ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new uc5(this, str, obbVar, (byte) 15), null, null, 0, id7Var.a.stats_dc, 1, true);
+                i2 = ((e) id7Var).currentAccount;
+                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
+                i3 = ((e) id7Var).classGuid;
+                connectionsManager.bindRequestToGuid(sendRequest, i3);
+            }
         }
     }
 
-    public /* synthetic */ fd7(li7 li7Var, long j, ArrayList arrayList, long j2) {
-        this.b = li7Var;
-        this.d = j;
-        this.c = arrayList;
-        this.e = j2;
-    }
-
-    public /* synthetic */ fd7(li7 li7Var, ArrayList arrayList, long j, long j2) {
-        this.b = li7Var;
-        this.c = arrayList;
-        this.d = j;
-        this.e = j2;
+    @Override // zab
+    public final void f() {
+        id7 id7Var = this.w.d;
+        obb obbVar = id7Var.x;
+        if (obbVar != null) {
+            obbVar.b = true;
+        }
+        int childCount = id7Var.f.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = id7Var.f.getChildAt(i);
+            if (childAt instanceof zab) {
+                ((zab) childAt).b.u0.d(false, true);
+            }
+        }
     }
 }

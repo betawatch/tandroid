@@ -1,25 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public enum w3c extends a5c {
-    public w3c() {
-        super("MarkupDeclarationOpen", 43);
+public final class w3c extends x3c {
+    @Override // x3c
+    /* renamed from: B */
+    public final x3c s() {
+        super.s();
+        this.m = new pz();
+        return this;
     }
 
-    @Override // a5c
-    public final void c(k2c k2cVar, rl1 rl1Var) {
-        if (rl1Var.k("--")) {
-            k2cVar.n.s();
-            k2cVar.c = a5c.i0;
-        } else if (rl1Var.l("DOCTYPE")) {
-            k2cVar.c = a5c.o0;
-        } else if (rl1Var.k("[CDATA[")) {
-            k2cVar.e();
-            k2cVar.c = a5c.E0;
-        } else {
-            k2cVar.m(this);
-            k2cVar.a(a5c.g0);
+    @Override // x3c, t06
+    public final /* bridge */ /* synthetic */ t06 s() {
+        s();
+        return this;
+    }
+
+    @Override // t06
+    public final String toString() {
+        pz pzVar = this.m;
+        if (pzVar == null || pzVar.a <= 0) {
+            return "<" + z() + ">";
         }
+        return "<" + z() + " " + this.m.toString() + ">";
     }
 }

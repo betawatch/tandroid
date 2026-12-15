@@ -1,15 +1,11 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
+import java.io.Closeable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class qs5 {
-    public final BitmapDrawable a;
-    public final String b;
-
-    public qs5(String str, BitmapDrawable bitmapDrawable) {
-        this.b = str;
-        this.a = bitmapDrawable;
-    }
+public interface qs5 extends Closeable, u96, h28 {
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @j08(l96.ON_DESTROY)
+    void close();
 }

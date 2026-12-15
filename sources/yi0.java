@@ -6,7 +6,7 @@ import java.io.File;
 import org.telegram.messenger.a;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class yi0 {
     public static yi0 m;
@@ -44,7 +44,7 @@ public final class yi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionName;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return "";
         }
     }
@@ -53,7 +53,7 @@ public final class yi0 {
         try {
             return a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode;
         } catch (Exception e) {
-            lf4.g(e, true);
+            zf4.g(e, true);
             return 0;
         }
     }
@@ -94,7 +94,7 @@ public final class yi0 {
         }
         this.h = true;
         this.g = false;
-        new ao5(new y0(this, runnable, (byte) 4)).execute("https://telegram.org/dl/android/apk-public-beta.json");
+        new vo5(new y0(this, runnable, (byte) 4)).execute("null");
     }
 
     public final void b(boolean z) {
@@ -105,47 +105,47 @@ public final class yi0 {
         this.j = true;
         this.k = 0.0f;
         final byte b2 = 0;
-        ru7.e().k(ru7.W4, new Object[0]);
+        ov7.e().k(ov7.W4, new Object[0]);
         if (!TextUtils.isEmpty(this.f)) {
-            HttpGetFileTask overrideExtension = new HttpGetFileTask(new xkc(this) { // from class: xi0
+            HttpGetFileTask overrideExtension = new HttpGetFileTask(new qmc(this) { // from class: xi0
                 public final /* synthetic */ yi0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // xkc
+                @Override // qmc
                 public final void a(Object obj) {
                     byte b3 = b2;
                     yi0 yi0Var = this.b;
                     switch (b3) {
                         case 0:
-                            am.f3(new d40(yi0Var, (File) obj, (byte) 7));
+                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
                             break;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            ru7.e().k(ru7.W4, new Object[0]);
+                            ov7.e().k(ov7.W4, new Object[0]);
                             break;
                     }
                 }
-            }, new xkc(this) { // from class: xi0
+            }, new qmc(this) { // from class: xi0
                 public final /* synthetic */ yi0 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // xkc
+                @Override // qmc
                 public final void a(Object obj) {
                     byte b3 = b;
                     yi0 yi0Var = this.b;
                     switch (b3) {
                         case 0:
-                            am.f3(new d40(yi0Var, (File) obj, (byte) 7));
+                            bm.f3(new d40(yi0Var, (File) obj, (byte) 7));
                             break;
                         default:
                             yi0Var.k = ((Float) obj).floatValue();
-                            ru7.e().k(ru7.W4, new Object[0]);
+                            ov7.e().k(ov7.W4, new Object[0]);
                             break;
                     }
                 }

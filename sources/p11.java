@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class p11 implements v01 {
     public final HandlerThread a;
@@ -27,7 +27,7 @@ public final class p11 implements v01 {
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         this.b = handler;
-        this.c = new r11(i, inputGroupCall, i2, false, new p50(handler, (byte) 0), null);
+        this.c = new r11(i, inputGroupCall, i2, false, new q50(handler, (byte) 0), null);
         this.d = new g11(this, true);
         this.i = new n11(nativeInstance);
     }
@@ -35,7 +35,7 @@ public final class p11 implements v01 {
     @Override // v01
     public final void a(String str) {
         if (o21.a) {
-            lf4.b("[BroadcastListener] ".concat(str));
+            zf4.b("[BroadcastListener] ".concat(str));
         }
     }
 
@@ -98,7 +98,7 @@ public final class p11 implements v01 {
     }
 
     @Override // v01
-    public final ph i(z01 z01Var, y01 y01Var) {
+    public final qh i(z01 z01Var, y01 y01Var) {
         return this.c.a(z01Var, new o(z01Var, y01Var, (byte) 28));
     }
 

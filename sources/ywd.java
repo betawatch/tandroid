@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ywd {
-    public static final ywd c;
-    public static final ywd d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class ywd implements cz7 {
+    public static final ywd a = new ywd();
 
     static {
-        if (qxd.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new ywd(false, null);
-            c = new ywd(true, null);
-        }
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
     }
 
-    public ywd(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

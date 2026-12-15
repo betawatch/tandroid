@@ -1,25 +1,93 @@
 // default package
 
-import java.util.regex.Pattern;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.View;
+import android.widget.OverScroller;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class k06 extends iv5 {
-    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
+public final class k06 implements View.OnTouchListener {
+    public boolean a;
+    public boolean b;
+    public float c;
+    public float d;
+    public VelocityTracker e;
+    public final /* synthetic */ OverScroller f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ Runnable[] n;
+    public final /* synthetic */ View.OnTouchListener r;
+    public final /* synthetic */ q06 s;
 
-    @Override // iv5
-    public final uo6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        l06 l06Var = new l06();
-        l06Var.g = ku2.m(2, 2, a);
-        return l06Var;
+    public k06(q06 q06Var, OverScroller overScroller, int i, Runnable[] runnableArr, View.OnTouchListener onTouchListener) {
+        this.s = q06Var;
+        this.f = overScroller;
+        this.h = i;
+        this.n = runnableArr;
+        this.r = onTouchListener;
     }
 
-    @Override // iv5
-    public final char c() {
-        return '$';
+    @Override // android.view.View.OnTouchListener
+    public final boolean onTouch(View view, MotionEvent motionEvent) {
+        VelocityTracker velocityTracker;
+        q06 q06Var = this.s;
+        m06 m06Var = q06Var.E;
+        int actionMasked = motionEvent.getActionMasked();
+        OverScroller overScroller = this.f;
+        if (actionMasked == 0) {
+            boolean z = (m06Var == null || ((motionEvent.getX() > 0.0f ? 1 : (motionEvent.getX() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getX() > ((float) view.getWidth()) ? 1 : (motionEvent.getX() == ((float) view.getWidth()) ? 0 : -1)) < 0 && (motionEvent.getY() > 0.0f ? 1 : (motionEvent.getY() == 0.0f ? 0 : -1)) >= 0 && (motionEvent.getY() > ((float) view.getHeight()) ? 1 : (motionEvent.getY() == ((float) view.getHeight()) ? 0 : -1)) < 0)) ? false : true;
+            this.a = z;
+            if (z) {
+                overScroller.forceFinished(true);
+                this.b = false;
+                float rawY = motionEvent.getRawY();
+                this.d = rawY;
+                this.c = rawY;
+                VelocityTracker velocityTracker2 = this.e;
+                if (velocityTracker2 != null) {
+                    velocityTracker2.recycle();
+                }
+                VelocityTracker obtain = VelocityTracker.obtain();
+                this.e = obtain;
+                obtain.addMovement(motionEvent);
+                return true;
+            }
+        } else if (this.a) {
+            VelocityTracker velocityTracker3 = this.e;
+            if (velocityTracker3 != null) {
+                velocityTracker3.addMovement(motionEvent);
+            }
+            float rawY2 = motionEvent.getRawY();
+            if (actionMasked == 2) {
+                if (!this.b && Math.abs(rawY2 - this.c) > this.h) {
+                    this.b = true;
+                    this.d = rawY2;
+                }
+                if (this.b && m06Var != null) {
+                    q06Var.e0 = Math.max(0.0f, Math.min(q06Var.d0, (q06Var.e0 + this.d) - rawY2));
+                    this.d = rawY2;
+                    m06Var.invalidate();
+                    return true;
+                }
+            } else if (actionMasked == 1 || actionMasked == 3) {
+                this.a = false;
+                boolean z2 = this.b;
+                if (z2 && (velocityTracker = this.e) != null && m06Var != null) {
+                    velocityTracker.computeCurrentVelocity(1000);
+                    overScroller.fling(0, (int) q06Var.e0, 0, (int) (-this.e.getYVelocity()), 0, 0, 0, (int) q06Var.d0);
+                    m06Var.postOnAnimation(this.n[0]);
+                } else if (actionMasked == 1 && !z2) {
+                    q06Var.v();
+                }
+                VelocityTracker velocityTracker4 = this.e;
+                if (velocityTracker4 != null) {
+                    velocityTracker4.recycle();
+                    this.e = null;
+                    return true;
+                }
+            }
+        }
+        View.OnTouchListener onTouchListener = this.r;
+        return onTouchListener != null && onTouchListener.onTouch(view, motionEvent);
     }
 }

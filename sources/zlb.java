@@ -1,25 +1,43 @@
 // default package
 
-import java.io.IOException;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class zlb extends Exception {
-    public final String a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class zlb extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ plb b;
 
-    public zlb(String str, String str2) {
-        super(str, null);
-        this.a = str2;
+    public /* synthetic */ zlb(plb plbVar, byte b) {
+        this.a = b;
+        this.b = plbVar;
     }
 
-    @Override // java.lang.Throwable
-    public final String toString() {
-        String str = this.a;
-        return j10.k(new StringBuilder(), super.toString(), str != null ? j10.i("; request-id: ", str) : "");
-    }
-
-    public zlb(String str, String str2, IOException iOException) {
-        super(str, iOException);
-        this.a = str2;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        plb plbVar = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                gmb gmbVar = plbVar.b;
+                jn9 jn9Var = gmbVar.u1;
+                if (jn9Var != null) {
+                    jn9Var.b();
+                    gmbVar.w.removeView(gmbVar.u1);
+                }
+                gmbVar.u1 = null;
+                gmbVar.U();
+                break;
+            default:
+                super.onAnimationEnd(animator);
+                jn9 jn9Var2 = plbVar.b.u1;
+                if (jn9Var2 != null) {
+                    jn9Var2.a(true);
+                    break;
+                }
+                break;
+        }
     }
 }

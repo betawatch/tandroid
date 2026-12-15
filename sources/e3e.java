@@ -1,62 +1,27 @@
 // default package
 
-import android.util.LongSparseArray;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
+/* loaded from: classes.dex */
+public final class e3e extends b2e {
+    @Override // b2e
+    public final void a(long j, Object obj) {
+        ((npd) ((uzd) bfe.l(j, obj))).a = false;
+    }
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public abstract class e3e {
-    public static boolean a;
-    public static boolean b;
-    public static ArrayList c;
-    public static LongSparseArray d;
-    public static ArrayList e;
-
-    public static ArrayList a(xkc xkcVar) {
-        boolean z;
-        if (xkcVar == null || b) {
-            z = false;
-        } else {
-            ArrayList arrayList = e;
-            if (arrayList == null) {
-                arrayList = new ArrayList();
-                e = arrayList;
+    @Override // b2e
+    public final void b(dyd dydVar, dyd dydVar2, long j) {
+        uzd uzdVar = (uzd) bfe.l(j, dydVar);
+        uzd uzdVar2 = (uzd) bfe.l(j, dydVar2);
+        int size = uzdVar.size();
+        int size2 = uzdVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!((npd) uzdVar).a) {
+                uzdVar = uzdVar.f(size2 + size);
             }
-            arrayList.add(xkcVar);
-            z = true;
+            uzdVar.addAll(uzdVar2);
         }
-        b();
-        if (z) {
-            return null;
+        if (size > 0) {
+            uzdVar2 = uzdVar;
         }
-        return c;
-    }
-
-    public static void b() {
-        if (a || b) {
-            return;
-        }
-        a = true;
-        c = new ArrayList();
-        d = new LongSparseArray();
-        Utilities.e.b(new uc((byte) 12));
-    }
-
-    public static void c(w11 w11Var) {
-        if (w11Var == null || w11Var.d == null) {
-            return;
-        }
-        b();
-        w11 w11Var2 = (w11) d.get(w11Var.a);
-        if (w11Var2 != null) {
-            w11Var2.d = w11Var.d;
-        } else {
-            c.add(w11Var);
-            d.put(w11Var.a, w11Var);
-        }
-        byte b2 = 11;
-        am.r(new uc(b2));
-        am.g3(new uc(b2), 1000L);
+        bfe.d(j, dydVar, uzdVar2);
     }
 }

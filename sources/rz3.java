@@ -1,266 +1,337 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.Spanned;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class rz3 {
-    public static final Object i = new Object();
-    public static volatile rz3 j;
-    public final ReentrantReadWriteLock a;
-    public final qt b;
-    public volatile byte c;
-    public final Handler d;
-    public final mk e;
-    public final qz3 f;
-    public final boolean g;
-    public final md3 h;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class rz3 extends FrameLayout implements oxb {
+    public final rxb a;
+    public final FrameLayout b;
+    public final ImageView c;
+    public final x4a d;
+    public final n7 e;
+    public final int f;
+    public qz3 h;
+    public boolean n;
+    public final ImageView r;
+    public boolean s;
+    public boolean w;
+    public jmc x;
 
-    public rz3(er4 er4Var) {
-        ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
-        this.a = reentrantReadWriteLock;
-        this.c = (byte) 3;
-        qz3 qz3Var = er4Var.a;
-        this.f = qz3Var;
-        boolean z = er4Var.b;
-        this.g = z;
-        this.h = er4Var.c;
-        this.d = new Handler(Looper.getMainLooper());
-        this.b = new qt(0);
-        mk mkVar = new mk(this);
-        this.e = mkVar;
-        reentrantReadWriteLock.writeLock().lock();
-        if (!z) {
-            try {
-                this.c = (byte) 0;
-            } catch (Throwable th) {
-                this.a.writeLock().unlock();
-                throw th;
+    public rz3(Context context, rxb rxbVar) {
+        super(context);
+        this.f = -1;
+        this.a = rxbVar;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.b = frameLayout;
+        int M = bm.M(18.0f);
+        int i = vxb.uf;
+        Drawable Y = vxb.Y(M, vxb.u0(i, rxbVar));
+        tyb M2 = xyb.M(i);
+        frameLayout.setBackground(Y);
+        xyb.j(frameLayout, Y, M2, null, rxbVar);
+        final byte b = 1;
+        frameLayout.setClipToOutline(true);
+        frameLayout.setOutlineProvider(new sj((byte) 3));
+        addView(frameLayout, x2f.d(-1, 36.0f, ov7.D1, 10.0f, 6.0f, 10.0f, 8.0f));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout.addView(frameLayout2, x2f.d(-1, 40.0f, 51, 38.0f, 0.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
+        imageView.setScaleType(scaleType);
+        x4a x4aVar = new x4a();
+        this.d = x4aVar;
+        final byte b2 = 0;
+        x4aVar.c(0, false, false);
+        int i2 = vxb.vf;
+        x4aVar.a(vxb.u0(i2, rxbVar));
+        imageView.setImageDrawable(x4aVar);
+        frameLayout.addView(imageView, x2f.e(36, 36, 51));
+        n7 n7Var = new n7((byte) 2, context, this);
+        this.e = n7Var;
+        n7Var.setTextSize(1, 16.0f);
+        xyb.D(n7Var, i2, rxbVar);
+        xyb.X(n7Var, vxb.A6, rxbVar);
+        n7Var.setBackgroundDrawable(null);
+        n7Var.setPadding(0, 0, 0, 0);
+        n7Var.setMaxLines(1);
+        n7Var.setLines(1);
+        n7Var.setSingleLine(true);
+        n7Var.setImeOptions(268435459);
+        n7Var.setHint(fi6.M0(2131745476, null));
+        int i3 = vxb.vi;
+        xyb.l(n7Var, 30, i3, rxbVar);
+        xyb.l(n7Var, 36, i3, rxbVar);
+        n7Var.setCursorSize(bm.M(20.0f));
+        n7Var.setCursorWidth(1.5f);
+        n7Var.setTranslationY(bm.M(-2.0f));
+        frameLayout2.addView(n7Var, x2f.d(-1, 40.0f, 51, 0.0f, 0.0f, 28.0f, 0.0f));
+        n7Var.addTextChangedListener(new d7(this, (byte) 19));
+        ImageView imageView2 = new ImageView(context);
+        this.r = imageView2;
+        imageView2.setScaleType(scaleType);
+        imageView2.setImageDrawable(new f7(rxbVar));
+        int i4 = vxb.c6;
+        tv9 c0 = vxb.c0(vxb.u0(i4, rxbVar), 1, bm.M(15.0f));
+        tyb M3 = xyb.M(i4);
+        imageView2.setBackground(c0);
+        xyb.j(imageView2, c0, null, M3, rxbVar);
+        imageView2.setAlpha(0.0f);
+        imageView2.setScaleX(0.7f);
+        imageView2.setScaleY(0.7f);
+        imageView2.setVisibility(8);
+        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: oz3
+            public final /* synthetic */ rz3 b;
+
+            {
+                this.b = this;
             }
-        }
-        reentrantReadWriteLock.writeLock().unlock();
-        if (b() == 0) {
-            try {
-                qz3Var.c(new nz3(mkVar));
-            } catch (Throwable th2) {
-                d(th2);
-            }
-        }
-    }
 
-    public static rz3 a() {
-        rz3 rz3Var;
-        synchronized (i) {
-            rz3Var = j;
-            if (!(rz3Var != null)) {
-                throw new IllegalStateException("EmojiCompat is not initialized.\n\nYou must initialize EmojiCompat prior to referencing the EmojiCompat instance.\n\nThe most likely cause of this error is disabling the EmojiCompatInitializer\neither explicitly in AndroidManifest.xml, or by including\nandroidx.emoji2:emoji2-bundled.\n\nAutomatic initialization is typically performed by EmojiCompatInitializer. If\nyou are not expecting to initialize EmojiCompat manually in your application,\nplease check to ensure it has not been removed from your APK's manifest. You can\ndo this in Android Studio using Build > Analyze APK.\n\nIn the APK Analyzer, ensure that the startup entry for\nEmojiCompatInitializer and InitializationProvider is present in\n AndroidManifest.xml. If it is missing or contains tools:node=\"remove\", and you\nintend to use automatic configuration, verify:\n\n  1. Your application does not include emoji2-bundled\n  2. All modules do not contain an exclusion manifest rule for\n     EmojiCompatInitializer or InitializationProvider. For more information\n     about manifest exclusions see the documentation for the androidx startup\n     library.\n\nIf you intend to use emoji2-bundled, please call EmojiCompat.init. You can\nlearn more in the documentation for BundledEmojiCompatConfig.\n\nIf you intended to perform manual configuration, it is recommended that you call\nEmojiCompat.init immediately on application startup.\n\nIf you still cannot resolve this issue, please open a bug with your specific\nconfiguration to help improve error message.");
-            }
-        }
-        return rz3Var;
-    }
-
-    public final int b() {
-        this.a.readLock().lock();
-        try {
-            return this.c;
-        } finally {
-            this.a.readLock().unlock();
-        }
-    }
-
-    public final void c() {
-        if (!(this.g)) {
-            xpb.d("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
-            return;
-        }
-        if (b() == 1) {
-            return;
-        }
-        this.a.writeLock().lock();
-        try {
-            if (this.c == 0) {
-                return;
-            }
-            this.c = (byte) 0;
-            this.a.writeLock().unlock();
-            mk mkVar = this.e;
-            rz3 rz3Var = (rz3) mkVar.b;
-            try {
-                rz3Var.f.c(new nz3(mkVar));
-            } catch (Throwable th) {
-                rz3Var.d(th);
-            }
-        } finally {
-            this.a.writeLock().unlock();
-        }
-    }
-
-    public final void d(Throwable th) {
-        ArrayList arrayList = new ArrayList();
-        this.a.writeLock().lock();
-        try {
-            this.c = (byte) 2;
-            arrayList.addAll(this.b);
-            this.b.clear();
-            this.a.writeLock().unlock();
-            this.d.post(new pz3(arrayList, this.c, th));
-        } catch (Throwable th2) {
-            this.a.writeLock().unlock();
-            throw th2;
-        }
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x0163, code lost:
-    
-        if (r0 != false) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
-    
-        ((nwa) r13).b();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
-    
-        return r13;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x0166, code lost:
-    
-        if (r0 == false) goto L104;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0086 A[Catch: all -> 0x016f, TryCatch #0 {all -> 0x016f, blocks: (B:28:0x0054, B:30:0x0075, B:32:0x007f, B:34:0x0082, B:36:0x0086, B:38:0x0096, B:40:0x0099, B:44:0x00a6, B:46:0x00ac, B:51:0x00cb, B:73:0x00d6, B:77:0x00e4, B:78:0x00ee, B:63:0x00ff, B:66:0x0106, B:54:0x010b, B:56:0x0116, B:84:0x011d, B:86:0x0121, B:88:0x0129, B:90:0x012d, B:93:0x0135, B:96:0x0143, B:97:0x0149, B:99:0x0159, B:114:0x0050, B:116:0x005d, B:118:0x0061, B:120:0x006e), top: B:113:0x0050 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final CharSequence e(int i2, int i3, CharSequence charSequence) {
-        int i4;
-        cgc[] cgcVarArr;
-        dic dicVar = null;
-        if (!(b() == 1)) {
-            xpb.d("Not initialized yet");
-            return null;
-        }
-        if (i2 < 0) {
-            ih6.i("start cannot be negative");
-            return null;
-        }
-        if (i3 < 0) {
-            ih6.i("end cannot be negative");
-            return null;
-        }
-        if (!(i2 <= i3)) {
-            ih6.i("start should be <= than end");
-            return null;
-        }
-        if (charSequence == null) {
-            return null;
-        }
-        if (!(i2 <= charSequence.length())) {
-            ih6.i("start should be < than charSequence length");
-            return null;
-        }
-        if (!(i3 <= charSequence.length())) {
-            ih6.i("end should be < than charSequence length");
-            return null;
-        }
-        if (charSequence.length() != 0 && i2 != i3) {
-            jj2 jj2Var = (jj2) this.e.a;
-            jj2Var.getClass();
-            boolean z = charSequence instanceof nwa;
-            if (z) {
-                ((nwa) charSequence).a();
-            } else {
-                try {
-                    if (!(charSequence instanceof Spannable)) {
-                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, cgc.class) <= i3) {
-                            dicVar = new dic(charSequence);
-                        }
-                        if (dicVar != null && (cgcVarArr = (cgc[]) dicVar.b.getSpans(i2, i3, cgc.class)) != null && cgcVarArr.length > 0) {
-                            for (cgc cgcVar : cgcVarArr) {
-                                int spanStart = dicVar.b.getSpanStart(cgcVar);
-                                int spanEnd = dicVar.b.getSpanEnd(cgcVar);
-                                if (spanStart != i3) {
-                                    dicVar.removeSpan(cgcVar);
-                                }
-                                i2 = Math.min(spanStart, i2);
-                                i3 = Math.max(spanEnd, i3);
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b2;
+                rz3 rz3Var = this.b;
+                switch (b3) {
+                    case 0:
+                        rz3Var.b();
+                        break;
+                    default:
+                        byte b4 = rz3Var.d.k;
+                        if (b4 != 1) {
+                            if (b4 == 0) {
+                                rz3Var.e.requestFocus();
+                                break;
+                            }
+                        } else {
+                            rz3Var.b();
+                            qz3 qz3Var = rz3Var.h;
+                            if (qz3Var != null) {
+                                qz3Var.N1();
+                                break;
                             }
                         }
-                        if (i2 == i3 && i2 < charSequence.length()) {
-                            z04 z04Var = new z04((ql7) ((k7d) jj2Var.b).c);
-                            int codePointAt = Character.codePointAt(charSequence, i2);
-                            dic dicVar2 = dicVar;
-                            int i5 = 0;
-                            loop1: while (true) {
-                                i4 = i2;
-                                while (i2 < i3 && i5 < Integer.MAX_VALUE) {
-                                    int a = z04Var.a(codePointAt);
-                                    if (a == 1) {
-                                        i4 += Character.charCount(Character.codePointAt(charSequence, i4));
-                                        if (i4 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i4);
-                                        }
-                                        i2 = i4;
-                                    } else if (a == 2) {
-                                        i2 += Character.charCount(codePointAt);
-                                        if (i2 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i2);
-                                        }
-                                    } else if (a == 3) {
-                                        if (!jj2Var.z(charSequence, i4, i2, ((ql7) z04Var.f).b)) {
-                                            if (dicVar2 == null) {
-                                                dicVar2 = new dic((Spannable) new SpannableString(charSequence));
-                                            }
-                                            dicVar2.setSpan(new cgc(((ql7) z04Var.f).b), i4, i2, 33);
-                                            i5++;
-                                        }
+                        break;
+                }
+            }
+        });
+        frameLayout.addView(imageView2, x2f.e(36, 36, 53));
+        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: oz3
+            public final /* synthetic */ rz3 b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // android.view.View.OnClickListener
+            public final void onClick(View view) {
+                byte b3 = b;
+                rz3 rz3Var = this.b;
+                switch (b3) {
+                    case 0:
+                        rz3Var.b();
+                        break;
+                    default:
+                        byte b4 = rz3Var.d.k;
+                        if (b4 != 1) {
+                            if (b4 == 0) {
+                                rz3Var.e.requestFocus();
+                                break;
+                            }
+                        } else {
+                            rz3Var.b();
+                            qz3 qz3Var = rz3Var.h;
+                            if (qz3Var != null) {
+                                qz3Var.N1();
+                                break;
+                            }
+                        }
+                        break;
+                }
+            }
+        });
+    }
+
+    public final void a(int i, boolean z) {
+        if (this.f != i || this.h == null) {
+            qz3 qz3Var = this.h;
+            FrameLayout frameLayout = this.b;
+            if (qz3Var != null) {
+                frameLayout.removeView(qz3Var);
+            }
+            final byte b = 0;
+            final byte b2 = 1;
+            qz3 qz3Var2 = new qz3(this, getContext(), i == 1 ? 3 : 0, this.a, z);
+            this.h = qz3Var2;
+            n7 n7Var = this.e;
+            qz3Var2.setDontOccupyWidth(bm.M(16.0f) + ((int) n7Var.getPaint().measureText(((Object) n7Var.getHint()) + "")));
+            this.h.setOnScrollIntoOccupiedWidth(new qmc(this) { // from class: pz3
+                public final /* synthetic */ rz3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // qmc
+                public final void a(Object obj) {
+                    byte b3 = b;
+                    rz3 rz3Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            n7 n7Var2 = rz3Var.e;
+                            n7Var2.animate().cancel();
+                            n7Var2.setTranslationX(-Math.max(0, ((Integer) obj).intValue()));
+                            rz3Var.d(false);
+                            break;
+                        default:
+                            kcb kcbVar = (kcb) obj;
+                            qz3 qz3Var3 = rz3Var.h;
+                            if (qz3Var3 != null) {
+                                kcb selectedCategory = qz3Var3.getSelectedCategory();
+                                qz3 qz3Var4 = rz3Var.h;
+                                if (selectedCategory != kcbVar) {
+                                    qz3Var4.P1(kcbVar);
+                                    String str = kcbVar.a;
+                                    int categoryIndex = rz3Var.h.getCategoryIndex();
+                                    jmc jmcVar = rz3Var.x;
+                                    if (jmcVar != null) {
+                                        jmcVar.a(str, Integer.valueOf(categoryIndex));
+                                        break;
+                                    }
+                                } else {
+                                    qz3Var4.P1(null);
+                                    jmc jmcVar2 = rz3Var.x;
+                                    if (jmcVar2 != null) {
+                                        jmcVar2.a(null, -1);
+                                        break;
                                     }
                                 }
                             }
-                            if (z04Var.a == 2 && ((ql7) z04Var.e).b != null && ((z04Var.c > 1 || z04Var.d()) && i5 < Integer.MAX_VALUE && !jj2Var.z(charSequence, i4, i2, ((ql7) z04Var.e).b))) {
-                                if (dicVar2 == null) {
-                                    dicVar2 = new dic(charSequence);
+                            break;
+                    }
+                }
+            });
+            this.h.setOnCategoryClick(new qmc(this) { // from class: pz3
+                public final /* synthetic */ rz3 b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // qmc
+                public final void a(Object obj) {
+                    byte b3 = b2;
+                    rz3 rz3Var = this.b;
+                    switch (b3) {
+                        case 0:
+                            n7 n7Var2 = rz3Var.e;
+                            n7Var2.animate().cancel();
+                            n7Var2.setTranslationX(-Math.max(0, ((Integer) obj).intValue()));
+                            rz3Var.d(false);
+                            break;
+                        default:
+                            kcb kcbVar = (kcb) obj;
+                            qz3 qz3Var3 = rz3Var.h;
+                            if (qz3Var3 != null) {
+                                kcb selectedCategory = qz3Var3.getSelectedCategory();
+                                qz3 qz3Var4 = rz3Var.h;
+                                if (selectedCategory != kcbVar) {
+                                    qz3Var4.P1(kcbVar);
+                                    String str = kcbVar.a;
+                                    int categoryIndex = rz3Var.h.getCategoryIndex();
+                                    jmc jmcVar = rz3Var.x;
+                                    if (jmcVar != null) {
+                                        jmcVar.a(str, Integer.valueOf(categoryIndex));
+                                        break;
+                                    }
+                                } else {
+                                    qz3Var4.P1(null);
+                                    jmc jmcVar2 = rz3Var.x;
+                                    if (jmcVar2 != null) {
+                                        jmcVar2.a(null, -1);
+                                        break;
+                                    }
                                 }
-                                dicVar2.setSpan(new cgc(((ql7) z04Var.e).b), i4, i2, 33);
                             }
-                            if (dicVar2 != null) {
-                                return dicVar2.b;
-                            }
-                        }
-                    }
-                } finally {
-                    if (z) {
-                        ((nwa) charSequence).b();
+                            break;
                     }
                 }
-            }
-            dicVar = new dic((Spannable) charSequence);
-            if (dicVar != null) {
-                while (r6 < r5) {
-                }
-            }
-            if (i2 == i3) {
-            }
+            });
+            frameLayout.addView(this.h, Math.max(0, frameLayout.getChildCount() - 1), x2f.d(-1, 36.0f, 51, 36.0f, 0.0f, 0.0f, 0.0f));
         }
-        return charSequence;
     }
 
-    public final void f(oz3 oz3Var) {
-        i5f.a(oz3Var, "initCallback cannot be null");
-        this.a.writeLock().lock();
-        try {
-            if (this.c == 1 || this.c == 2) {
-                this.d.post(new pz3(Arrays.asList(oz3Var), this.c, null));
-            } else {
-                this.b.add(oz3Var);
-            }
-        } finally {
-            this.a.writeLock().unlock();
+    public final void b() {
+        this.e.setText("");
+        jmc jmcVar = this.x;
+        if (jmcVar != null) {
+            jmcVar.a(null, -1);
         }
+        qz3 qz3Var = this.h;
+        if (qz3Var != null) {
+            qz3Var.P1(null);
+        }
+    }
+
+    public final void c(boolean z) {
+        this.w = z;
+        if (z) {
+            this.d.b(2);
+        } else {
+            d(true);
+        }
+    }
+
+    public final void d(boolean z) {
+        qz3 qz3Var;
+        qz3 qz3Var2;
+        boolean z2 = this.w;
+        n7 n7Var = this.e;
+        if (!z2 || ((n7Var.length() == 0 && ((qz3Var2 = this.h) == null || qz3Var2.getSelectedCategory() == null)) || z)) {
+            this.d.b((n7Var.length() > 0 || ((qz3Var = this.h) != null && qz3Var.x3 > 0.5f && ((qz3Var != null && qz3Var.s3) || qz3Var.getSelectedCategory() != null))) ? 1 : 0);
+            this.w = false;
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        try {
+            x4a x4aVar = this.d;
+            rxb rxbVar = this.a;
+            if (x4aVar != null) {
+                x4aVar.a(vxb.u0(vxb.vf, rxbVar));
+            }
+            ImageView imageView = this.c;
+            if (imageView != null) {
+                imageView.invalidate();
+            }
+            n7 n7Var = this.e;
+            if (n7Var != null) {
+                int i = vxb.vi;
+                n7Var.setCursorColor(vxb.u0(i, rxbVar));
+                n7Var.setHandlesColor(vxb.u0(i, rxbVar));
+            }
+            ImageView imageView2 = this.r;
+            if (imageView2 != null) {
+                imageView2.invalidate();
+            }
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

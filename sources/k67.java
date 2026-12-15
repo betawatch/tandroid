@@ -1,324 +1,1107 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.Rect;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.WindowManager;
-import android.widget.TextView;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
+import android.util.SparseArray;
+import com.google.android.gms.cast.MediaInfo;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.regex.Pattern;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class k67 extends Dialog {
-    public final j67 E;
-    public final /* synthetic */ l67 F;
-    public final int a;
-    public final int b;
-    public final Drawable c;
-    public final TextView d;
-    public final TextView e;
-    public final ActionBarPopupWindow$ActionBarPopupWindowLayout f;
-    public final e19 h;
-    public final h67 n;
-    public TLRPC.TL_chatInviteImporter r;
-    public ValueAnimator s;
-    public lf0 w;
-    public BitmapDrawable x;
-    public float y;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class k67 extends c4 {
+    public static final Parcelable.Creator<k67> CREATOR;
+    public String E;
+    public JSONObject F;
+    public int G;
+    public boolean I;
+    public ea J;
+    public dpc K;
+    public kz6 L;
+    public f07 M;
+    public boolean N;
+    public MediaInfo a;
+    public long b;
+    public int c;
+    public double d;
+    public int e;
+    public int f;
+    public long h;
+    public long n;
+    public double r;
+    public boolean s;
+    public long[] w;
+    public int x;
+    public int y;
+    public final ArrayList H = new ArrayList();
+    public final SparseArray O = new SparseArray();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k67(l67 l67Var, Activity activity, ye9 ye9Var, ewb ewbVar, boolean z) {
-        super(activity, R.style.TransparentDialog2);
-        this.F = l67Var;
-        Drawable mutate = getContext().getResources().getDrawable(R.drawable.popup_fixed_alert2).mutate();
-        this.c = mutate;
-        TextView textView = new TextView(getContext());
-        this.d = textView;
-        TextView textView2 = new TextView(getContext());
-        this.e = textView2;
-        j67 j67Var = new j67(this, getContext());
-        this.E = j67Var;
-        final byte b = 1;
-        setCancelable(true);
-        j67Var.setVisibility(4);
-        int i = jwb.G8;
-        e eVar = l67Var.g;
-        jwb.w0(i, eVar.getResourceProvider());
-        hxb.x(j67Var, mutate, i, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-        mutate.setCallback(j67Var);
-        Rect rect = new Rect();
-        mutate.getPadding(rect);
-        this.a = rect.top;
-        this.b = rect.left;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(activity, ewbVar);
-        this.f = actionBarPopupWindow$ActionBarPopupWindowLayout;
-        hxb.h(i, eVar.getResourceProvider(), actionBarPopupWindow$ActionBarPopupWindowLayout);
-        j67Var.addView(actionBarPopupWindow$ActionBarPopupWindowLayout);
-        h67 h67Var = new h67(getContext());
-        this.n = h67Var;
-        e19 e19Var = new e19(activity, eVar.getActionBar(), ye9Var, h67Var);
-        this.h = e19Var;
-        e19Var.setCreateThumbFromParent(true);
-        j67Var.addView(e19Var);
-        h67Var.setProfileGalleryView(e19Var);
-        j67Var.addView(h67Var);
-        textView.setMaxLines(1);
-        hxb.X(textView, jwb.G6, eVar.getResourceProvider());
-        textView.setTextSize(16.0f);
-        textView.setTypeface(am.o());
-        j67Var.addView(textView);
-        hxb.X(textView2, jwb.y6, eVar.getResourceProvider());
-        textView2.setTextSize(14.0f);
-        j67Var.addView(textView2);
-        c8 c8Var = new c8(0, ewbVar, activity, true, false);
-        int i2 = jwb.E8;
-        int i3 = jwb.F8;
-        c8Var.c(i2, i3);
-        int i4 = jwb.I5;
-        c8Var.i(1.0f, i4);
-        c8Var.k(jh6.M0(z ? 2131754371 : 2131754366, null), R.drawable.msg_requests, null);
-        final byte b2 = 0;
-        c8Var.setOnClickListener(new View.OnClickListener(this) { // from class: g67
-            public final /* synthetic */ k67 b;
+    static {
+        z6f.g("MediaStatus", "The log tag cannot be null or empty.");
+        CREATOR = new pvd((byte) 16);
+    }
 
-            {
-                this.b = this;
+    public k67(MediaInfo mediaInfo, long j, int i, double d, int i2, int i3, long j2, long j3, double d2, boolean z, long[] jArr, int i4, int i5, String str, int i6, ArrayList arrayList, boolean z2, ea eaVar, dpc dpcVar, kz6 kz6Var, f07 f07Var) {
+        this.a = mediaInfo;
+        this.b = j;
+        this.c = i;
+        this.d = d;
+        this.e = i2;
+        this.f = i3;
+        this.h = j2;
+        this.n = j3;
+        this.r = d2;
+        this.s = z;
+        this.w = jArr;
+        this.x = i4;
+        this.y = i5;
+        this.E = str;
+        if (str != null) {
+            try {
+                this.F = new JSONObject(this.E);
+            } catch (JSONException unused) {
+                this.F = null;
+                this.E = null;
             }
+        } else {
+            this.F = null;
+        }
+        this.G = i6;
+        if (arrayList != null && !arrayList.isEmpty()) {
+            c(arrayList);
+        }
+        this.I = z2;
+        this.J = eaVar;
+        this.K = dpcVar;
+        this.L = kz6Var;
+        this.M = f07Var;
+        boolean z3 = false;
+        if (f07Var != null && f07Var.s) {
+            z3 = true;
+        }
+        this.N = z3;
+    }
 
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                k67 k67Var = this.b;
-                switch (b3) {
-                    case 0:
-                        l67 l67Var2 = k67Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = k67Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            l67Var2.d(tL_chatInviteImporter, true);
-                        }
-                        l67Var2.s.e(false);
-                        l67Var2.r = null;
-                        break;
-                    case 1:
-                        k67Var.d();
-                        break;
-                    default:
-                        l67 l67Var3 = k67Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = k67Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            l67Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        l67Var3.s.e(false);
-                        l67Var3.r = null;
-                        break;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Code restructure failed: missing block: B:122:0x023b, code lost:
+    
+        if (r13 != 3) goto L147;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:327:0x023e, code lost:
+    
+        if (r3 != 2) goto L147;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:328:0x0241, code lost:
+    
+        if (r2 == 0) goto L147;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:377:0x01ac, code lost:
+    
+        if (r2 != null) goto L108;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:111:0x020b  */
+    /* JADX WARN: Removed duplicated region for block: B:114:0x0219  */
+    /* JADX WARN: Removed duplicated region for block: B:117:0x0223  */
+    /* JADX WARN: Removed duplicated region for block: B:120:0x0237  */
+    /* JADX WARN: Removed duplicated region for block: B:128:0x034f  */
+    /* JADX WARN: Removed duplicated region for block: B:135:0x0385 A[Catch: JSONException -> 0x0390, TryCatch #5 {JSONException -> 0x0390, blocks: (B:133:0x035f, B:135:0x0385, B:136:0x0386), top: B:132:0x035f }] */
+    /* JADX WARN: Removed duplicated region for block: B:140:0x03a6 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:142:0x03b1  */
+    /* JADX WARN: Removed duplicated region for block: B:151:0x03cd  */
+    /* JADX WARN: Removed duplicated region for block: B:155:0x0453 A[ADDED_TO_REGION] */
+    /* JADX WARN: Removed duplicated region for block: B:159:0x0468  */
+    /* JADX WARN: Removed duplicated region for block: B:164:0x047d  */
+    /* JADX WARN: Removed duplicated region for block: B:172:0x064d  */
+    /* JADX WARN: Removed duplicated region for block: B:187:0x06a6  */
+    /* JADX WARN: Removed duplicated region for block: B:209:0x0554  */
+    /* JADX WARN: Removed duplicated region for block: B:223:0x058f  */
+    /* JADX WARN: Removed duplicated region for block: B:250:0x0598  */
+    /* JADX WARN: Removed duplicated region for block: B:251:0x0583  */
+    /* JADX WARN: Removed duplicated region for block: B:282:0x0641  */
+    /* JADX WARN: Removed duplicated region for block: B:283:0x0456  */
+    /* JADX WARN: Removed duplicated region for block: B:285:0x03d2 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:319:0x03a9  */
+    /* JADX WARN: Removed duplicated region for block: B:331:0x026c  */
+    /* JADX WARN: Removed duplicated region for block: B:339:0x028c  */
+    /* JADX WARN: Removed duplicated region for block: B:369:0x0340  */
+    /* JADX WARN: Removed duplicated region for block: B:371:0x033a  */
+    /* JADX WARN: Removed duplicated region for block: B:374:0x0225  */
+    /* JADX WARN: Removed duplicated region for block: B:375:0x021e  */
+    /* JADX WARN: Removed duplicated region for block: B:377:0x01ac  */
+    /* JADX WARN: Removed duplicated region for block: B:378:0x017b  */
+    /* JADX WARN: Removed duplicated region for block: B:383:0x0174  */
+    /* JADX WARN: Removed duplicated region for block: B:385:0x0061  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x00f2  */
+    /* JADX WARN: Removed duplicated region for block: B:54:0x010d  */
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0129  */
+    /* JADX WARN: Removed duplicated region for block: B:6:0x005d  */
+    /* JADX WARN: Removed duplicated region for block: B:74:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x0179  */
+    /* JADX WARN: Removed duplicated region for block: B:80:0x0195  */
+    /* JADX WARN: Removed duplicated region for block: B:93:0x01ba  */
+    /* JADX WARN: Removed duplicated region for block: B:96:0x01cc  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x006c  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(JSONObject jSONObject, int i) {
+        JSONObject jSONObject2;
+        long j;
+        int i2;
+        double d;
+        JSONArray jSONArray;
+        long[] jArr;
+        int optInt;
+        int optInt2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        MediaInfo mediaInfo;
+        int i8;
+        JSONObject optJSONObject;
+        ea eaVar;
+        ea eaVar2;
+        JSONObject optJSONObject2;
+        int i9;
+        int i10;
+        dpc dpcVar;
+        dpc dpcVar2;
+        int i11;
+        int i12;
+        kz6 kz6Var;
+        int i13;
+        String a;
+        String str;
+        String str2;
+        int i14;
+        e07 e07Var;
+        ArrayList arrayList;
+        int i15;
+        boolean optBoolean;
+        ArrayList arrayList2;
+        String str3;
+        int i16;
+        String str4;
+        int i17;
+        JSONArray optJSONArray;
+        ArrayList arrayList3;
+        JSONArray optJSONArray2;
+        ArrayList arrayList4;
+        String str5;
+        MediaInfo mediaInfo2;
+        long optLong;
+        int i18;
+        JSONObject optJSONObject3 = jSONObject.optJSONObject("extendedStatus");
+        if (optJSONObject3 != null) {
+            try {
+                ArrayList arrayList5 = new ArrayList();
+                Iterator<String> keys = jSONObject.keys();
+                while (keys.hasNext()) {
+                    arrayList5.add(keys.next());
+                }
+                jSONObject2 = new JSONObject(jSONObject, (String[]) arrayList5.toArray(new String[0]));
+                Iterator<String> keys2 = optJSONObject3.keys();
+                while (keys2.hasNext()) {
+                    String next = keys2.next();
+                    jSONObject2.put(next, optJSONObject3.get(next));
+                }
+                jSONObject2.remove("extendedStatus");
+            } catch (JSONException unused) {
+            }
+            j = jSONObject2.getLong("mediaSessionId");
+            int i19 = 1;
+            if (j == this.b) {
+                this.b = j;
+                i2 = 1;
+            } else {
+                i2 = 0;
+            }
+            int i20 = 2;
+            if (jSONObject2.has("playerState")) {
+                String string = jSONObject2.getString("playerState");
+                int i21 = string.equals("IDLE") ? 1 : string.equals("PLAYING") ? 2 : string.equals("PAUSED") ? 3 : string.equals("BUFFERING") ? 4 : string.equals("LOADING") ? 5 : 0;
+                if (i21 != this.e) {
+                    this.e = i21;
+                    i2 |= 2;
+                }
+                if (i21 == 1 && jSONObject2.has("idleReason")) {
+                    String string2 = jSONObject2.getString("idleReason");
+                    int i22 = string2.equals("CANCELLED") ? 2 : string2.equals("INTERRUPTED") ? 3 : string2.equals("FINISHED") ? 1 : string2.equals("ERROR") ? 4 : 0;
+                    if (i22 != this.f) {
+                        this.f = i22;
+                        i2 |= 2;
+                    }
                 }
             }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var);
-        c8 c8Var2 = new c8(0, ewbVar, activity, false, false);
-        c8Var2.c(i2, i3);
-        c8Var2.i(1.0f, i4);
-        c8Var2.k(jh6.M0(2131745251, null), R.drawable.msg_msgbubble3, null);
-        c8Var2.setOnClickListener(new View.OnClickListener(this) { // from class: g67
-            public final /* synthetic */ k67 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                k67 k67Var = this.b;
-                switch (b3) {
-                    case 0:
-                        l67 l67Var2 = k67Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = k67Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            l67Var2.d(tL_chatInviteImporter, true);
-                        }
-                        l67Var2.s.e(false);
-                        l67Var2.r = null;
-                        break;
-                    case 1:
-                        k67Var.d();
-                        break;
-                    default:
-                        l67 l67Var3 = k67Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = k67Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            l67Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        l67Var3.s.e(false);
-                        l67Var3.r = null;
-                        break;
+            if (jSONObject2.has("playbackRate")) {
+                double d2 = jSONObject2.getDouble("playbackRate");
+                if (this.d != d2) {
+                    this.d = d2;
+                    i2 |= 2;
                 }
             }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var2);
-        c8 c8Var3 = new c8(0, ewbVar, activity, false, true);
-        c8Var3.c(jwb.q7, jwb.p7);
-        c8Var3.i(1.0f, i4);
-        c8Var3.k(jh6.M0(2131751327, null), R.drawable.msg_remove, null);
-        final byte b3 = 2;
-        c8Var3.setOnClickListener(new View.OnClickListener(this) { // from class: g67
-            public final /* synthetic */ k67 b;
-
-            {
-                this.b = this;
+            if (jSONObject2.has("currentTime")) {
+                double d3 = jSONObject2.getDouble("currentTime");
+                Pattern pattern = ef1.a;
+                long j2 = (long) (d3 * 1000.0d);
+                if (j2 != this.h) {
+                    this.h = j2;
+                    i2 |= 2;
+                }
+                i2 |= 128;
             }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b32 = b3;
-                k67 k67Var = this.b;
-                switch (b32) {
-                    case 0:
-                        l67 l67Var2 = k67Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = k67Var.r;
-                        if (tL_chatInviteImporter != null) {
-                            l67Var2.d(tL_chatInviteImporter, true);
-                        }
-                        l67Var2.s.e(false);
-                        l67Var2.r = null;
-                        break;
-                    case 1:
-                        k67Var.d();
-                        break;
-                    default:
-                        l67 l67Var3 = k67Var.F;
-                        TLRPC.TL_chatInviteImporter tL_chatInviteImporter2 = k67Var.r;
-                        if (tL_chatInviteImporter2 != null) {
-                            l67Var3.d(tL_chatInviteImporter2, false);
-                        }
-                        l67Var3.s.e(false);
-                        l67Var3.r = null;
-                        break;
+            if (jSONObject2.has("supportedMediaCommands")) {
+                long j3 = jSONObject2.getLong("supportedMediaCommands");
+                if (j3 != this.n) {
+                    this.n = j3;
+                    i2 |= 2;
                 }
             }
-        });
-        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(c8Var3);
-    }
-
-    public final int c() {
-        int measuredHeight = this.d.getMeasuredHeight() + am.M(12.0f) + this.h.getMeasuredHeight();
-        TextView textView = this.e;
-        if (textView.getVisibility() != 8) {
-            measuredHeight += textView.getMeasuredHeight() + am.M(4.0f);
+            if (jSONObject2.has("volume") || i != 0) {
+                d = 1000.0d;
+            } else {
+                JSONObject jSONObject3 = jSONObject2.getJSONObject("volume");
+                double d4 = jSONObject3.getDouble("level");
+                d = 1000.0d;
+                if (d4 != this.r) {
+                    this.r = d4;
+                    i2 |= 2;
+                }
+                boolean z = jSONObject3.getBoolean("muted");
+                if (z != this.s) {
+                    this.s = z;
+                    i2 |= 2;
+                }
+            }
+            jSONArray = !jSONObject2.has("activeTrackIds") ? jSONObject2.getJSONArray("activeTrackIds") : null;
+            Pattern pattern2 = ef1.a;
+            if (jSONArray != null) {
+                jArr = null;
+            } else {
+                jArr = new long[jSONArray.length()];
+                for (int i23 = 0; i23 < jSONArray.length(); i23++) {
+                    jArr[i23] = jSONArray.getLong(i23);
+                }
+            }
+            long[] jArr2 = this.w;
+            if (jArr == null) {
+                if (jArr2 != null) {
+                    if (jArr2.length == jArr.length) {
+                        for (int i24 = 0; i24 < jArr.length; i24++) {
+                            if (this.w[i24] == jArr[i24]) {
+                            }
+                        }
+                    }
+                }
+                this.w = jArr;
+                i2 |= 2;
+                break;
+            }
+            if (jSONObject2.has("customData")) {
+                this.F = jSONObject2.getJSONObject("customData");
+                this.E = null;
+                i2 |= 2;
+            }
+            if (jSONObject2.has("media")) {
+                JSONObject jSONObject4 = jSONObject2.getJSONObject("media");
+                MediaInfo mediaInfo3 = new MediaInfo(jSONObject4);
+                MediaInfo mediaInfo4 = this.a;
+                if (mediaInfo4 == null || !mediaInfo4.equals(mediaInfo3)) {
+                    this.a = mediaInfo3;
+                    i2 |= 2;
+                }
+                if (jSONObject4.has("metadata")) {
+                    i2 |= 4;
+                }
+            }
+            if (jSONObject2.has("currentItemId") && this.c != (i18 = jSONObject2.getInt("currentItemId"))) {
+                this.c = i18;
+                i2 |= 2;
+            }
+            optInt = jSONObject2.optInt("preloadedItemId", 0);
+            if (this.y != optInt) {
+                this.y = optInt;
+                i2 |= 16;
+            }
+            optInt2 = jSONObject2.optInt("loadingItemId", 0);
+            i3 = this.x;
+            if (i3 == optInt2) {
+                this.x = optInt2;
+                i2 |= 2;
+            } else {
+                optInt2 = i3;
+            }
+            MediaInfo mediaInfo5 = this.a;
+            int i25 = mediaInfo5 != null ? -1 : mediaInfo5.b;
+            i4 = this.e;
+            int i26 = this.f;
+            SparseArray sparseArray = this.O;
+            ArrayList arrayList6 = this.H;
+            double d5 = d;
+            if (i4 == 1) {
+                if (i26 != 1) {
+                    if (i26 != 2) {
+                    }
+                    this.c = 0;
+                    this.x = 0;
+                    this.y = 0;
+                    if (arrayList6.isEmpty()) {
+                        i6 = 1;
+                        i7 = 2;
+                        i8 = i2;
+                        optJSONObject = jSONObject2.optJSONObject("breakStatus");
+                        Parcelable.Creator<ea> creator = ea.CREATOR;
+                        long j4 = -1;
+                        if (optJSONObject != null) {
+                            long j5 = optJSONObject.getLong("currentBreakTime");
+                            Pattern pattern3 = ef1.a;
+                            long j6 = j5 * 1000;
+                            long j7 = optJSONObject.getLong("currentBreakClipTime") * 1000;
+                            String a2 = ef1.a("breakId", optJSONObject);
+                            String a3 = ef1.a("breakClipId", optJSONObject);
+                            optLong = optJSONObject.optLong("whenSkippable", -1L);
+                            if (optLong != -1) {
+                            }
+                            eaVar = new ea(j6, j7, a2, a3, optLong);
+                            eaVar2 = this.J;
+                            if (eaVar2 != null) {
+                            }
+                            optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+                            zk6 zk6Var = dpc.d;
+                            if (optJSONObject2 != null) {
+                            }
+                            dpcVar = null;
+                            dpcVar2 = this.K;
+                            if (dpcVar2 != null) {
+                            }
+                            if (jSONObject2.has("breakInfo")) {
+                            }
+                            if (jSONObject2.has("queueData")) {
+                            }
+                            i12 = i11;
+                            if (jSONObject2.has("liveSeekableRange")) {
+                            }
+                            return i12;
+                        }
+                        eaVar = null;
+                        eaVar2 = this.J;
+                        if (eaVar2 != null) {
+                        }
+                        optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+                        zk6 zk6Var2 = dpc.d;
+                        if (optJSONObject2 != null) {
+                        }
+                        dpcVar = null;
+                        dpcVar2 = this.K;
+                        if (dpcVar2 != null) {
+                        }
+                        if (jSONObject2.has("breakInfo")) {
+                        }
+                        if (jSONObject2.has("queueData")) {
+                        }
+                        i12 = i11;
+                        if (jSONObject2.has("liveSeekableRange")) {
+                        }
+                        return i12;
+                    }
+                    this.G = 0;
+                    arrayList6.clear();
+                    sparseArray.clear();
+                    i8 = i2 | 8;
+                    i6 = 1;
+                    i7 = 2;
+                    optJSONObject = jSONObject2.optJSONObject("breakStatus");
+                    Parcelable.Creator<ea> creator2 = ea.CREATOR;
+                    long j42 = -1;
+                    if (optJSONObject != null && optJSONObject.has("currentBreakTime") && optJSONObject.has("currentBreakClipTime")) {
+                        try {
+                            long j52 = optJSONObject.getLong("currentBreakTime");
+                            Pattern pattern32 = ef1.a;
+                            long j62 = j52 * 1000;
+                            long j72 = optJSONObject.getLong("currentBreakClipTime") * 1000;
+                            String a22 = ef1.a("breakId", optJSONObject);
+                            String a32 = ef1.a("breakClipId", optJSONObject);
+                            optLong = optJSONObject.optLong("whenSkippable", -1L);
+                            if (optLong != -1) {
+                                optLong *= 1000;
+                            }
+                            eaVar = new ea(j62, j72, a22, a32, optLong);
+                        } catch (JSONException e) {
+                            zk6 zk6Var3 = ea.f;
+                            Log.e(zk6Var3.a, zk6Var3.d("Error while creating an AdBreakClipInfo from JSON", new Object[0]), e);
+                        }
+                        eaVar2 = this.J;
+                        if (eaVar2 != null ? !eaVar2.equals(eaVar) : eaVar != null) {
+                            this.I = (eaVar != null || (eaVar.c == null && eaVar.d == null)) ? 0 : i6;
+                            this.J = eaVar;
+                            i8 |= 32;
+                        }
+                        optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+                        zk6 zk6Var22 = dpc.d;
+                        if (optJSONObject2 != null) {
+                            try {
+                                String string3 = optJSONObject2.getString("hdrType");
+                                int hashCode = string3.hashCode();
+                                if (hashCode == 3218) {
+                                    if (string3.equals("dv")) {
+                                        i9 = i6;
+                                        i10 = 3;
+                                        dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                    }
+                                    i9 = i6;
+                                    Object[] objArr = new Object[i9];
+                                    objArr[0] = string3;
+                                    zk6Var22.b("Unknown HDR type: %s", objArr);
+                                    i10 = 0;
+                                    dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                } else if (hashCode == 103158) {
+                                    if (string3.equals("hdr")) {
+                                        i9 = i6;
+                                        i10 = 4;
+                                        dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                    }
+                                    i9 = i6;
+                                    Object[] objArr2 = new Object[i9];
+                                    objArr2[0] = string3;
+                                    zk6Var22.b("Unknown HDR type: %s", objArr2);
+                                    i10 = 0;
+                                    dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                } else if (hashCode != 113729) {
+                                    try {
+                                        if (hashCode == 99136405 && string3.equals("hdr10")) {
+                                            i10 = i7;
+                                            i9 = i6;
+                                            dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                        }
+                                        Object[] objArr22 = new Object[i9];
+                                        objArr22[0] = string3;
+                                        zk6Var22.b("Unknown HDR type: %s", objArr22);
+                                        i10 = 0;
+                                        dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                    } catch (JSONException e2) {
+                                        e = e2;
+                                        zk6Var22.a(e, "Error while creating a VideoInfo instance from JSON", new Object[0]);
+                                        dpcVar = null;
+                                        dpcVar2 = this.K;
+                                        if (dpcVar2 != null) {
+                                        }
+                                        if (jSONObject2.has("breakInfo")) {
+                                        }
+                                        if (jSONObject2.has("queueData")) {
+                                        }
+                                        i12 = i11;
+                                        if (jSONObject2.has("liveSeekableRange")) {
+                                        }
+                                        return i12;
+                                    }
+                                    i9 = i6;
+                                } else {
+                                    if (string3.equals("sdr")) {
+                                        i10 = i6;
+                                        i9 = i10;
+                                        dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                    }
+                                    i9 = i6;
+                                    Object[] objArr222 = new Object[i9];
+                                    objArr222[0] = string3;
+                                    zk6Var22.b("Unknown HDR type: %s", objArr222);
+                                    i10 = 0;
+                                    dpcVar = new dpc(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
+                                }
+                            } catch (JSONException e3) {
+                                e = e3;
+                                i9 = i6;
+                            }
+                            dpcVar2 = this.K;
+                            if (dpcVar2 != null ? !dpcVar2.equals(dpcVar) : dpcVar != null) {
+                                this.K = dpcVar;
+                                i8 |= 64;
+                            }
+                            if (jSONObject2.has("breakInfo") && (mediaInfo2 = this.a) != null) {
+                                mediaInfo2.c(jSONObject2.getJSONObject("breakInfo"));
+                                i8 |= 2;
+                            }
+                            if (jSONObject2.has("queueData")) {
+                                JSONObject jSONObject5 = jSONObject2.getJSONObject("queueData");
+                                if (jSONObject5 == null) {
+                                    i11 = i8;
+                                    arrayList2 = null;
+                                    e07Var = null;
+                                    str4 = null;
+                                    optBoolean = false;
+                                    str3 = null;
+                                    i16 = 0;
+                                    i15 = 0;
+                                    a = null;
+                                    i14 = 0;
+                                } else {
+                                    String a4 = ef1.a("id", jSONObject5);
+                                    String a5 = ef1.a("entity", jSONObject5);
+                                    String optString = jSONObject5.optString("queueType");
+                                    switch (optString.hashCode()) {
+                                        case -1803151310:
+                                            if (optString.equals("PODCAST_SERIES")) {
+                                                i13 = 5;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case -1758903120:
+                                            if (optString.equals("RADIO_STATION")) {
+                                                i13 = 4;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case -1632865838:
+                                            if (optString.equals("PLAYLIST")) {
+                                                i13 = i7;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case -1319760993:
+                                            if (optString.equals("AUDIOBOOK")) {
+                                                i13 = 3;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case -1088524588:
+                                            if (optString.equals("TV_SERIES")) {
+                                                i13 = 6;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case 62359119:
+                                            if (optString.equals("ALBUM")) {
+                                                i13 = i9;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case 73549584:
+                                            if (optString.equals("MOVIE")) {
+                                                i13 = 9;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case 393100598:
+                                            if (optString.equals("VIDEO_PLAYLIST")) {
+                                                i13 = 7;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        case 902303413:
+                                            if (optString.equals("LIVE_TV")) {
+                                                i13 = 8;
+                                                break;
+                                            }
+                                            i13 = 0;
+                                            break;
+                                        default:
+                                            i13 = 0;
+                                            break;
+                                    }
+                                    a = ef1.a("name", jSONObject5);
+                                    JSONObject optJSONObject4 = jSONObject5.has("containerMetadata") ? jSONObject5.optJSONObject("containerMetadata") : null;
+                                    if (optJSONObject4 != null) {
+                                        String optString2 = optJSONObject4.optString("containerType", "");
+                                        int hashCode2 = optString2.hashCode();
+                                        if (hashCode2 != 6924225) {
+                                            if (hashCode2 == 828666841) {
+                                                optString2.equals("GENERIC_CONTAINER");
+                                            }
+                                        } else if (optString2.equals("AUDIOBOOK_CONTAINER")) {
+                                            i17 = 1;
+                                            String a6 = ef1.a("title", optJSONObject4);
+                                            optJSONArray = optJSONObject4.optJSONArray("sections");
+                                            if (optJSONArray == null) {
+                                                arrayList3 = new ArrayList();
+                                                i11 = i8;
+                                                int i27 = 0;
+                                                while (i27 < optJSONArray.length()) {
+                                                    JSONObject optJSONObject5 = optJSONArray.optJSONObject(i27);
+                                                    int i28 = i27;
+                                                    if (optJSONObject5 != null) {
+                                                        str5 = a4;
+                                                        oz6 oz6Var = new oz6(0);
+                                                        oz6Var.e(optJSONObject5);
+                                                        arrayList3.add(oz6Var);
+                                                    } else {
+                                                        str5 = a4;
+                                                    }
+                                                    i27 = i28 + 1;
+                                                    a4 = str5;
+                                                }
+                                            } else {
+                                                i11 = i8;
+                                                arrayList3 = null;
+                                            }
+                                            str = a4;
+                                            optJSONArray2 = optJSONObject4.optJSONArray("containerImages");
+                                            if (optJSONArray2 == null) {
+                                                arrayList4 = new ArrayList();
+                                                lkd.c(arrayList4, optJSONArray2);
+                                            } else {
+                                                arrayList4 = null;
+                                            }
+                                            str2 = a5;
+                                            i14 = i13;
+                                            double optDouble = optJSONObject4.optDouble("containerDuration", 0.0d);
+                                            e07Var = new e07();
+                                            e07Var.a = i17;
+                                            e07Var.b = a6;
+                                            e07Var.c = arrayList3;
+                                            e07Var.d = arrayList4;
+                                            e07Var.e = optDouble;
+                                        }
+                                        i17 = 0;
+                                        String a62 = ef1.a("title", optJSONObject4);
+                                        optJSONArray = optJSONObject4.optJSONArray("sections");
+                                        if (optJSONArray == null) {
+                                        }
+                                        str = a4;
+                                        optJSONArray2 = optJSONObject4.optJSONArray("containerImages");
+                                        if (optJSONArray2 == null) {
+                                        }
+                                        str2 = a5;
+                                        i14 = i13;
+                                        double optDouble2 = optJSONObject4.optDouble("containerDuration", 0.0d);
+                                        e07Var = new e07();
+                                        e07Var.a = i17;
+                                        e07Var.b = a62;
+                                        e07Var.c = arrayList3;
+                                        e07Var.d = arrayList4;
+                                        e07Var.e = optDouble2;
+                                    } else {
+                                        i11 = i8;
+                                        str = a4;
+                                        str2 = a5;
+                                        i14 = i13;
+                                        e07Var = null;
+                                    }
+                                    Integer a7 = g4f.a(jSONObject5.optString("repeatMode"));
+                                    int intValue = a7 != null ? a7.intValue() : 0;
+                                    JSONArray optJSONArray3 = jSONObject5.optJSONArray("items");
+                                    if (optJSONArray3 != null) {
+                                        arrayList = new ArrayList();
+                                        for (int i29 = 0; i29 < optJSONArray3.length(); i29++) {
+                                            JSONObject optJSONObject6 = optJSONArray3.optJSONObject(i29);
+                                            if (optJSONObject6 != null) {
+                                                try {
+                                                    arrayList.add(new g07(optJSONObject6));
+                                                } catch (JSONException unused2) {
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        arrayList = null;
+                                    }
+                                    int optInt3 = jSONObject5.optInt("startIndex", 0);
+                                    long optDouble3 = jSONObject5.has("startTime") ? (long) (jSONObject5.optDouble("startTime", -1L) * d5) : -1L;
+                                    i15 = optInt3;
+                                    int i30 = intValue;
+                                    optBoolean = jSONObject5.optBoolean("shuffle");
+                                    arrayList2 = arrayList;
+                                    j42 = optDouble3;
+                                    str3 = str2;
+                                    i16 = i30;
+                                    str4 = str;
+                                }
+                                f07 f07Var = new f07();
+                                f07Var.a = str4;
+                                f07Var.b = str3;
+                                f07Var.c = i14;
+                                f07Var.d = a;
+                                f07Var.e = e07Var;
+                                f07Var.f = i16;
+                                f07Var.h = arrayList2;
+                                f07Var.n = i15;
+                                f07Var.r = j42;
+                                f07Var.s = optBoolean;
+                                this.M = f07Var;
+                                if (this.N != optBoolean) {
+                                    this.N = optBoolean;
+                                    i12 = i11 | 8;
+                                    if (jSONObject2.has("liveSeekableRange")) {
+                                        if (this.L != null) {
+                                            i12 |= 2;
+                                        }
+                                        this.L = null;
+                                    } else {
+                                        i12 |= 2;
+                                        JSONObject optJSONObject7 = jSONObject2.optJSONObject("liveSeekableRange");
+                                        Parcelable.Creator<kz6> creator3 = kz6.CREATOR;
+                                        if (optJSONObject7 != null && optJSONObject7.has("start") && optJSONObject7.has("end")) {
+                                            try {
+                                                double d6 = optJSONObject7.getDouble("start");
+                                                Pattern pattern4 = ef1.a;
+                                                kz6Var = new kz6((long) (d6 * d5), (long) (optJSONObject7.getDouble("end") * d5), optJSONObject7.optBoolean("isMovingWindow"), optJSONObject7.optBoolean("isLiveDone"));
+                                            } catch (JSONException unused3) {
+                                                zk6 zk6Var4 = kz6.e;
+                                                Log.e(zk6Var4.a, zk6Var4.d("Ignoring Malformed MediaLiveSeekableRange: ".concat(optJSONObject7.toString()), new Object[0]));
+                                            }
+                                            this.L = kz6Var;
+                                        }
+                                        kz6Var = null;
+                                        this.L = kz6Var;
+                                    }
+                                    return i12;
+                                }
+                            } else {
+                                i11 = i8;
+                            }
+                            i12 = i11;
+                            if (jSONObject2.has("liveSeekableRange")) {
+                            }
+                            return i12;
+                        }
+                        i9 = i6;
+                        dpcVar = null;
+                        dpcVar2 = this.K;
+                        if (dpcVar2 != null) {
+                            this.K = dpcVar;
+                            i8 |= 64;
+                        } else {
+                            this.K = dpcVar;
+                            i8 |= 64;
+                        }
+                        if (jSONObject2.has("breakInfo")) {
+                            mediaInfo2.c(jSONObject2.getJSONObject("breakInfo"));
+                            i8 |= 2;
+                        }
+                        if (jSONObject2.has("queueData")) {
+                        }
+                        i12 = i11;
+                        if (jSONObject2.has("liveSeekableRange")) {
+                        }
+                        return i12;
+                    }
+                    eaVar = null;
+                    eaVar2 = this.J;
+                    if (eaVar2 != null) {
+                        this.I = (eaVar != null || (eaVar.c == null && eaVar.d == null)) ? 0 : i6;
+                        this.J = eaVar;
+                        i8 |= 32;
+                    } else {
+                        this.I = (eaVar != null || (eaVar.c == null && eaVar.d == null)) ? 0 : i6;
+                        this.J = eaVar;
+                        i8 |= 32;
+                    }
+                    optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+                    zk6 zk6Var222 = dpc.d;
+                    if (optJSONObject2 != null) {
+                    }
+                    dpcVar = null;
+                    dpcVar2 = this.K;
+                    if (dpcVar2 != null) {
+                    }
+                    if (jSONObject2.has("breakInfo")) {
+                    }
+                    if (jSONObject2.has("queueData")) {
+                    }
+                    i12 = i11;
+                    if (jSONObject2.has("liveSeekableRange")) {
+                    }
+                    return i12;
+                }
+            }
+            if (jSONObject2.has("repeatMode")) {
+                Integer a8 = g4f.a(jSONObject2.getString("repeatMode"));
+                int intValue2 = a8 == null ? this.G : a8.intValue();
+                if (this.G != intValue2) {
+                    this.G = intValue2;
+                    i5 = 1;
+                    if (jSONObject2.has("items")) {
+                        JSONArray jSONArray2 = jSONObject2.getJSONArray("items");
+                        int length = jSONArray2.length();
+                        SparseArray sparseArray2 = new SparseArray();
+                        int i31 = 0;
+                        while (true) {
+                            i7 = i20;
+                            if (i31 >= length) {
+                                break;
+                            }
+                            sparseArray2.put(i31, Integer.valueOf(jSONArray2.getJSONObject(i31).getInt("itemId")));
+                            i31++;
+                            i20 = i7;
+                        }
+                        ArrayList arrayList7 = new ArrayList();
+                        int i32 = 0;
+                        while (i32 < length) {
+                            Integer num = (Integer) sparseArray2.get(i32);
+                            int i33 = i19;
+                            JSONObject jSONObject6 = jSONArray2.getJSONObject(i32);
+                            Integer num2 = (Integer) sparseArray.get(num.intValue());
+                            g07 g07Var = num2 == null ? null : (g07) arrayList6.get(num2.intValue());
+                            if (g07Var != null) {
+                                i5 |= g07Var.b(jSONObject6) ? 1 : 0;
+                                arrayList7.add(g07Var);
+                                if (i32 == ((Integer) sparseArray.get(num.intValue())).intValue()) {
+                                    i32++;
+                                    i19 = i33;
+                                }
+                            } else if (num.intValue() != this.c || (mediaInfo = this.a) == null) {
+                                arrayList7.add(new g07(jSONObject6));
+                            } else {
+                                g07 m = new ul4(mediaInfo).m();
+                                m.b(jSONObject6);
+                                arrayList7.add(m);
+                            }
+                            i5 = i33;
+                            i32++;
+                            i19 = i33;
+                        }
+                        i6 = i19;
+                        i5 |= (arrayList6.size() != length ? 0 : i6) ^ 1;
+                        c(arrayList7);
+                    } else {
+                        i6 = 1;
+                        i7 = 2;
+                    }
+                    if (i5 != 0) {
+                        i2 |= 8;
+                    }
+                    i8 = i2;
+                    optJSONObject = jSONObject2.optJSONObject("breakStatus");
+                    Parcelable.Creator<ea> creator22 = ea.CREATOR;
+                    long j422 = -1;
+                    if (optJSONObject != null) {
+                    }
+                    eaVar = null;
+                    eaVar2 = this.J;
+                    if (eaVar2 != null) {
+                    }
+                    optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+                    zk6 zk6Var2222 = dpc.d;
+                    if (optJSONObject2 != null) {
+                    }
+                    dpcVar = null;
+                    dpcVar2 = this.K;
+                    if (dpcVar2 != null) {
+                    }
+                    if (jSONObject2.has("breakInfo")) {
+                    }
+                    if (jSONObject2.has("queueData")) {
+                    }
+                    i12 = i11;
+                    if (jSONObject2.has("liveSeekableRange")) {
+                    }
+                    return i12;
+                }
+            }
+            i5 = 0;
+            if (jSONObject2.has("items")) {
+            }
+            if (i5 != 0) {
+            }
+            i8 = i2;
+            optJSONObject = jSONObject2.optJSONObject("breakStatus");
+            Parcelable.Creator<ea> creator222 = ea.CREATOR;
+            long j4222 = -1;
+            if (optJSONObject != null) {
+            }
+            eaVar = null;
+            eaVar2 = this.J;
+            if (eaVar2 != null) {
+            }
+            optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+            zk6 zk6Var22222 = dpc.d;
+            if (optJSONObject2 != null) {
+            }
+            dpcVar = null;
+            dpcVar2 = this.K;
+            if (dpcVar2 != null) {
+            }
+            if (jSONObject2.has("breakInfo")) {
+            }
+            if (jSONObject2.has("queueData")) {
+            }
+            i12 = i11;
+            if (jSONObject2.has("liveSeekableRange")) {
+            }
+            return i12;
         }
-        return this.f.getMeasuredHeight() + am.M(12.0f) + measuredHeight;
+        jSONObject2 = jSONObject;
+        j = jSONObject2.getLong("mediaSessionId");
+        int i192 = 1;
+        if (j == this.b) {
+        }
+        int i202 = 2;
+        if (jSONObject2.has("playerState")) {
+        }
+        if (jSONObject2.has("playbackRate")) {
+        }
+        if (jSONObject2.has("currentTime")) {
+        }
+        if (jSONObject2.has("supportedMediaCommands")) {
+        }
+        if (jSONObject2.has("volume")) {
+        }
+        d = 1000.0d;
+        if (!jSONObject2.has("activeTrackIds")) {
+        }
+        Pattern pattern22 = ef1.a;
+        if (jSONArray != null) {
+        }
+        long[] jArr22 = this.w;
+        if (jArr == null) {
+        }
+        if (jSONObject2.has("customData")) {
+        }
+        if (jSONObject2.has("media")) {
+        }
+        if (jSONObject2.has("currentItemId")) {
+            this.c = i18;
+            i2 |= 2;
+        }
+        optInt = jSONObject2.optInt("preloadedItemId", 0);
+        if (this.y != optInt) {
+        }
+        optInt2 = jSONObject2.optInt("loadingItemId", 0);
+        i3 = this.x;
+        if (i3 == optInt2) {
+        }
+        MediaInfo mediaInfo52 = this.a;
+        if (mediaInfo52 != null) {
+        }
+        i4 = this.e;
+        int i262 = this.f;
+        SparseArray sparseArray3 = this.O;
+        ArrayList arrayList62 = this.H;
+        double d52 = d;
+        if (i4 == 1) {
+        }
+        if (jSONObject2.has("repeatMode")) {
+        }
+        i5 = 0;
+        if (jSONObject2.has("items")) {
+        }
+        if (i5 != 0) {
+        }
+        i8 = i2;
+        optJSONObject = jSONObject2.optJSONObject("breakStatus");
+        Parcelable.Creator<ea> creator2222 = ea.CREATOR;
+        long j42222 = -1;
+        if (optJSONObject != null) {
+        }
+        eaVar = null;
+        eaVar2 = this.J;
+        if (eaVar2 != null) {
+        }
+        optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
+        zk6 zk6Var222222 = dpc.d;
+        if (optJSONObject2 != null) {
+        }
+        dpcVar = null;
+        dpcVar2 = this.K;
+        if (dpcVar2 != null) {
+        }
+        if (jSONObject2.has("breakInfo")) {
+        }
+        if (jSONObject2.has("queueData")) {
+        }
+        i12 = i11;
+        if (jSONObject2.has("liveSeekableRange")) {
+        }
+        return i12;
     }
 
-    public final /* synthetic */ void d() {
-        l67 l67Var = this.F;
-        e eVar = l67Var.g;
-        if (this.r != null) {
-            l67Var.b = true;
-            super.dismiss();
-            eVar.dismissCurrentDialog();
-            Bundle bundle = new Bundle();
-            bundle.putLong("user_id", this.r.user_id);
-            eVar.presentFragment(new hw1(bundle));
+    public final void c(ArrayList arrayList) {
+        ArrayList arrayList2 = this.H;
+        arrayList2.clear();
+        SparseArray sparseArray = this.O;
+        sparseArray.clear();
+        for (int i = 0; i < arrayList.size(); i++) {
+            g07 g07Var = (g07) arrayList.get(i);
+            arrayList2.add(g07Var);
+            sparseArray.put(g07Var.b, Integer.valueOf(i));
         }
     }
 
-    @Override // android.app.Dialog, android.content.DialogInterface
-    public final void dismiss() {
-        e(false);
+    public final boolean equals(Object obj) {
+        JSONObject jSONObject;
+        JSONObject jSONObject2;
+        if (this != obj) {
+            if (obj instanceof k67) {
+                k67 k67Var = (k67) obj;
+                if ((this.F == null) != (k67Var.F == null) || this.b != k67Var.b || this.c != k67Var.c || this.d != k67Var.d || this.e != k67Var.e || this.f != k67Var.f || this.h != k67Var.h || this.r != k67Var.r || this.s != k67Var.s || this.x != k67Var.x || this.y != k67Var.y || this.G != k67Var.G || !Arrays.equals(this.w, k67Var.w) || !ef1.d(Long.valueOf(this.n), Long.valueOf(k67Var.n)) || !ef1.d(this.H, k67Var.H) || !ef1.d(this.a, k67Var.a) || (((jSONObject = this.F) != null && (jSONObject2 = k67Var.F) != null && !k36.a(jSONObject, jSONObject2)) || this.I != k67Var.I || !ef1.d(this.J, k67Var.J) || !ef1.d(this.K, k67Var.K) || !ef1.d(this.L, k67Var.L) || !x5f.a(this.M, k67Var.M) || this.N != k67Var.N)) {
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
-    public final void e(boolean z) {
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        int[] iArr = new int[2];
-        this.w.getLocationOnScreen(iArr);
-        float f = 1.0f;
-        e19 e19Var = this.h;
-        float width = (this.w.getWidth() * 1.0f) / e19Var.getMeasuredWidth();
-        float width2 = (this.w.getWidth() / 2.0f) / width;
-        byte b = 0;
-        float f2 = 1.0f - width;
-        float left = iArr[0] - (e19Var.getLeft() + ((int) ((e19Var.getMeasuredWidth() * f2) / 2.0f)));
-        float top = iArr[1] - (e19Var.getTop() + ((int) ((c() * f2) / 2.0f)));
-        int i = (-this.f.getTop()) / 2;
-        float f3 = 0.0f;
-        if (!z) {
-            f3 = 1.0f;
-            f = 0.0f;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(f3, f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new f67(this, width, left, top, width2, i, (byte) 0));
-        this.s.addListener(new i67(this, z, width, b));
-        this.s.setDuration(220L);
-        this.s.setInterpolator(r63.f);
-        this.s.start();
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, Long.valueOf(this.b), Integer.valueOf(this.c), Double.valueOf(this.d), Integer.valueOf(this.e), Integer.valueOf(this.f), Long.valueOf(this.h), Long.valueOf(this.n), Double.valueOf(this.r), Boolean.valueOf(this.s), Integer.valueOf(Arrays.hashCode(this.w)), Integer.valueOf(this.x), Integer.valueOf(this.y), String.valueOf(this.F), Integer.valueOf(this.G), this.H, Boolean.valueOf(this.I), this.J, this.K, this.L, this.M});
     }
 
-    public final void f() {
-        BitmapDrawable bitmapDrawable = this.x;
-        int alpha = bitmapDrawable != null ? bitmapDrawable.getAlpha() : ru7.d4;
-        Resources resources = getContext().getResources();
-        j67 j67Var = this.E;
-        int measuredWidth = (int) (j67Var.getMeasuredWidth() / 6.0f);
-        int measuredHeight = (int) (j67Var.getMeasuredHeight() / 6.0f);
-        Bitmap createBitmap = Bitmap.createBitmap(measuredWidth, measuredHeight, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.scale(0.16666667f, 0.16666667f);
-        canvas.save();
-        e eVar = this.F.g;
-        ((LaunchActivity) eVar.getParentActivity()).N().getView().draw(canvas);
-        canvas.drawColor(vo2.o(-16777216, 76));
-        Dialog visibleDialog = eVar.getVisibleDialog();
-        if (visibleDialog != null) {
-            visibleDialog.getWindow().getDecorView().draw(canvas);
-        }
-        Utilities.stackBlurBitmap(createBitmap, Math.max(7, Math.max(measuredWidth, measuredHeight) / ru7.J2));
-        BitmapDrawable bitmapDrawable2 = new BitmapDrawable(resources, createBitmap);
-        this.x = bitmapDrawable2;
-        bitmapDrawable2.setAlpha(alpha);
-        getWindow().setBackgroundDrawable(this.x);
-    }
-
-    @Override // android.app.Dialog
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        getWindow().setWindowAnimations(R.style.DialogNoAnimation);
-        setContentView(this.E, new ViewGroup.LayoutParams(-1, -1));
-        WindowManager.LayoutParams attributes = getWindow().getAttributes();
-        attributes.width = -1;
-        attributes.height = -1;
-        attributes.dimAmount = 0.0f;
-        int i = attributes.flags & (-3);
-        attributes.gravity = 51;
-        attributes.flags = i | (-2147417856);
-        if (Build.VERSION.SDK_INT >= 28) {
-            attributes.layoutInDisplayCutoutMode = 1;
-        }
-        getWindow().setAttributes(attributes);
-    }
-
-    @Override // android.app.Dialog
-    public final void show() {
-        super.show();
-        am.g3(new s76(this, (byte) 26), 80L);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        JSONObject jSONObject = this.F;
+        this.E = jSONObject == null ? null : jSONObject.toString();
+        int r = c9f.r(parcel, 20293);
+        c9f.k(parcel, 2, this.a, i);
+        long j = this.b;
+        c9f.q(parcel, 3, 8);
+        parcel.writeLong(j);
+        int i2 = this.c;
+        c9f.q(parcel, 4, 4);
+        parcel.writeInt(i2);
+        double d = this.d;
+        c9f.q(parcel, 5, 8);
+        parcel.writeDouble(d);
+        int i3 = this.e;
+        c9f.q(parcel, 6, 4);
+        parcel.writeInt(i3);
+        int i4 = this.f;
+        c9f.q(parcel, 7, 4);
+        parcel.writeInt(i4);
+        long j2 = this.h;
+        c9f.q(parcel, 8, 8);
+        parcel.writeLong(j2);
+        long j3 = this.n;
+        c9f.q(parcel, 9, 8);
+        parcel.writeLong(j3);
+        double d2 = this.r;
+        c9f.q(parcel, 10, 8);
+        parcel.writeDouble(d2);
+        boolean z = this.s;
+        c9f.q(parcel, 11, 4);
+        parcel.writeInt(z ? 1 : 0);
+        c9f.j(parcel, 12, this.w);
+        int i5 = this.x;
+        c9f.q(parcel, 13, 4);
+        parcel.writeInt(i5);
+        int i6 = this.y;
+        c9f.q(parcel, 14, 4);
+        parcel.writeInt(i6);
+        c9f.l(parcel, 15, this.E);
+        int i7 = this.G;
+        c9f.q(parcel, 16, 4);
+        parcel.writeInt(i7);
+        c9f.p(parcel, 17, this.H);
+        boolean z2 = this.I;
+        c9f.q(parcel, 18, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        c9f.k(parcel, 19, this.J, i);
+        c9f.k(parcel, 20, this.K, i);
+        c9f.k(parcel, 21, this.L, i);
+        c9f.k(parcel, 22, this.M, i);
+        c9f.s(parcel, r);
     }
 }

@@ -1,86 +1,43 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.PrivacySettingsActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class hw8 extends b54 {
-    final /* synthetic */ iw8 this$0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class hw8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ PrivacySettingsActivity b;
 
-    /* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-    public static final class a extends b54 {
-        final /* synthetic */ iw8 this$0;
-
-        public a(iw8 iw8Var) {
-            this.this$0 = iw8Var;
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostResumed(Activity activity) {
-            activity.getClass();
-            this.this$0.a();
-        }
-
-        @Override // android.app.Application.ActivityLifecycleCallbacks
-        public void onActivityPostStarted(Activity activity) {
-            activity.getClass();
-            iw8 iw8Var = this.this$0;
-            int i = iw8Var.a + 1;
-            iw8Var.a = i;
-            if (i == 1 && iw8Var.d) {
-                iw8Var.f.e(p86.ON_START);
-                iw8Var.d = false;
-            }
-        }
+    public /* synthetic */ hw8(PrivacySettingsActivity privacySettingsActivity, byte b) {
+        this.a = b;
+        this.b = privacySettingsActivity;
     }
 
-    public hw8(iw8 iw8Var) {
-        this.this$0 = iw8Var;
-    }
-
-    @Override // b54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        if (Build.VERSION.SDK_INT < 29) {
-            int i = nj9.b;
-            Fragment findFragmentByTag = activity.getFragmentManager().findFragmentByTag("androidx.lifecycle.LifecycleDispatcher.report_fragment_tag");
-            findFragmentByTag.getClass();
-            ((nj9) findFragmentByTag).a = this.this$0.n;
-        }
-    }
-
-    @Override // b54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPaused(Activity activity) {
-        activity.getClass();
-        iw8 iw8Var = this.this$0;
-        int i = iw8Var.b - 1;
-        iw8Var.b = i;
-        if (i == 0) {
-            Handler handler = iw8Var.e;
-            handler.getClass();
-            handler.postDelayed(iw8Var.h, 700L);
-        }
-    }
-
-    @Override // android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityPreCreated(Activity activity, Bundle bundle) {
-        activity.getClass();
-        gw8.a(activity, new a(this.this$0));
-    }
-
-    @Override // b54, android.app.Application.ActivityLifecycleCallbacks
-    public void onActivityStopped(Activity activity) {
-        activity.getClass();
-        iw8 iw8Var = this.this$0;
-        int i = iw8Var.a - 1;
-        iw8Var.a = i;
-        if (i == 0 && iw8Var.c) {
-            iw8Var.f.e(p86.ON_STOP);
-            iw8Var.d = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        PrivacySettingsActivity privacySettingsActivity = this.b;
+        switch (b) {
+            case 0:
+                privacySettingsActivity.a.f();
+                privacySettingsActivity.S = true;
+                break;
+            case 1:
+                privacySettingsActivity.c.dismiss();
+                break;
+            default:
+                privacySettingsActivity.getClass();
+                l31 l31Var = new l31(privacySettingsActivity.getParentActivity(), null);
+                l31Var.h(R.raw.email_check_inbox, new String[0]);
+                l31Var.b.setText(fi6.M0(2131742268, null));
+                e41.g(privacySettingsActivity, l31Var, 1500).j();
+                try {
+                    privacySettingsActivity.fragmentView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+                privacySettingsActivity.F0();
+                break;
         }
     }
 }

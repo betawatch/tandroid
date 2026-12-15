@@ -1,35 +1,48 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_update;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yca implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ifa b;
-    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class yca extends c38 {
+    public final /* synthetic */ gmb c;
+    public final /* synthetic */ Context d;
+    public final /* synthetic */ bda e;
 
-    public /* synthetic */ yca(ifa ifaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
-        this.a = b;
-        this.b = ifaVar;
-        this.c = tL_updateNewMessage;
+    public yca(bda bdaVar, gmb gmbVar, Context context) {
+        this.e = bdaVar;
+        this.c = gmbVar;
+        this.d = context;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        ifa ifaVar = this.b;
-        switch (b) {
-            case 0:
-                ifaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                break;
-            case 1:
-                ifaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                break;
-            default:
-                ifaVar.getMessagesController().X3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                break;
-        }
+    @Override // c38
+    public final void a(fsc fscVar, Object obj) {
+        fscVar.removeView((View) obj);
+        this.e.H.remove(obj);
+    }
+
+    @Override // c38
+    public final int b() {
+        return this.e.G.size();
+    }
+
+    @Override // c38
+    public final Object e(fsc fscVar, int i) {
+        bda bdaVar = this.e;
+        xca xcaVar = new xca(this, this.c, this.d, bdaVar.I, new kq9(this, (byte) 5));
+        xcaVar.setTag(Integer.valueOf(i));
+        xcaVar.setShadowDrawable(bdaVar.s);
+        xcaVar.setPadding(0, bm.M(16.0f), 0, 0);
+        xcaVar.f(bdaVar.E, (ada) bdaVar.G.get(i));
+        xcaVar.setListBottomPadding(bdaVar.d);
+        fscVar.addView(xcaVar);
+        bdaVar.H.add(xcaVar);
+        return xcaVar;
+    }
+
+    @Override // c38
+    public final boolean f(View view, Object obj) {
+        return view == obj;
     }
 }

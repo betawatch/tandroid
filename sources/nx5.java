@@ -1,29 +1,46 @@
 // default package
 
-import java.io.IOException;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public class nx5 extends IOException {
-    public boolean a;
+public abstract /* synthetic */ class nx5 {
+    public static final /* synthetic */ int[] a;
 
-    public static nx5 a() {
-        return new nx5("Protocol message had invalid UTF-8.");
-    }
-
-    public static mx5 b() {
-        return new mx5("Protocol message tag had invalid wire type.");
-    }
-
-    public static nx5 c() {
-        return new nx5("CodedInputStream encountered a malformed varint.");
-    }
-
-    public static nx5 d() {
-        return new nx5("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-    }
-
-    public static nx5 e() {
-        return new nx5("While parsing a protocol message, the input ended unexpectedly in the middle of a field.  This could mean either that the input has been truncated or that an embedded message misreported its own length.");
+    static {
+        int[] iArr = new int[RoundingMode.values().length];
+        a = iArr;
+        try {
+            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            a[RoundingMode.DOWN.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            a[RoundingMode.FLOOR.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            a[RoundingMode.UP.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[RoundingMode.CEILING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[RoundingMode.HALF_DOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[RoundingMode.HALF_UP.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            a[RoundingMode.HALF_EVEN.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
     }
 }

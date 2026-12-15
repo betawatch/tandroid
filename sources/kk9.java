@@ -1,82 +1,95 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class kk9 extends TextView {
-    public final wo2 a;
+public final class kk9 extends FrameLayout implements oxb {
+    public int a;
+    public TLRPC.TL_channels_sponsoredMessageReportResultChooseOption b;
+    public TLRPC.TL_reportResultChooseOption c;
+    public TLRPC.TL_reportResultAddComment d;
+    public final FrameLayout e;
+    public final pjc f;
+    public final sp0 h;
+    public jk9 n;
+    public FrameLayout r;
+    public o61 s;
+    public final /* synthetic */ lk9 w;
 
-    public kk9(Context context, ewb ewbVar) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kk9(lk9 lk9Var, Context context) {
         super(context);
-        int i = jwb.y8;
-        int w0 = jwb.w0(i, ewbVar);
-        hxb.X(this, i, ewbVar);
-        pg0 Z = jwb.Z(jwb.r1(0.08f, w0), jwb.r1(0.15f, w0), am.M(13.0f), am.M(13.0f));
-        dxb K = hxb.K(0.08f, i);
-        dxb K2 = hxb.K(0.15f, i);
-        setBackground(Z);
-        hxb.j(this, Z, K, K2, ewbVar);
-        setPadding(am.M(11.0f), 0, am.M(11.0f), 0);
-        setGravity(17);
-        setTypeface(am.o());
-        n7f.a(this);
-        wo2 wo2Var = new wo2(R.drawable.arrows_select, 0);
-        this.a = wo2Var;
-        wo2Var.H = 0.8f;
-        float M = am.M(1.0f);
-        wo2Var.r = 0.0f;
-        wo2Var.s = M;
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(am.M(26.0f), TLObject.FLAG_30));
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:6:0x0060  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public void setSorting(rk9 rk9Var) {
-        wo2 wo2Var;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("v ");
-        wo2 wo2Var2 = null;
-        if (rk9Var != rk9.d) {
-            if (rk9Var == rk9.b || rk9Var == rk9.c) {
-                wo2 wo2Var3 = new wo2(R.drawable.mini_gift_sorting_price, 0);
-                spannableStringBuilder.setSpan(wo2Var3, 0, 1, 33);
-                spannableStringBuilder.append((CharSequence) jh6.M0(rk9Var.a, null));
-                wo2Var2 = wo2Var3;
-            } else if (rk9Var == rk9.e) {
-                wo2Var = new wo2(R.drawable.mini_gift_sorting_num, 0);
-                spannableStringBuilder.setSpan(wo2Var, 0, 1, 33);
-                spannableStringBuilder.append((CharSequence) jh6.M0(2131745795, null));
-            }
-            if (wo2Var2 != null) {
-                float M = am.M(1.0f);
-                wo2Var2.r = 0.0f;
-                wo2Var2.s = M;
-            }
-            setText(spannableStringBuilder);
+        this.w = lk9Var;
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.e = frameLayout;
+        frameLayout.setPadding(0, bm.m, 0, 0);
+        frameLayout.setClipToPadding(true);
+        addView(frameLayout, x2f.e(-1, -1, ov7.D1));
+        int i = lk9.r1;
+        sp0 sp0Var = new sp0(context, lk9Var.H0);
+        TextView textView = (TextView) sp0Var.b;
+        this.h = sp0Var;
+        sp0Var.e = new ik9(this, (byte) 0);
+        if (lk9Var.k1) {
+            textView.setText(fi6.M0(2131745874, null));
+        } else if (lk9Var.l1) {
+            textView.setText(fi6.M0(2131745835, null));
+        } else {
+            textView.setText(fi6.M0(2131745883, null));
         }
-        wo2Var = new wo2(R.drawable.mini_gift_sorting_date, 0);
-        spannableStringBuilder.setSpan(wo2Var, 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) jh6.M0(2131745797, null));
-        wo2Var2 = wo2Var;
-        if (wo2Var2 != null) {
-        }
-        setText(spannableStringBuilder);
+        ((pe0) sp0Var.d).a(vxb.u0(vxb.A6, lk9Var.H0));
+        xyb.h(vxb.b5, lk9Var.H0, sp0Var);
+        addView(sp0Var, x2f.e(-1, -2, 55));
+        pjc pjcVar = new pjc(context, lk9Var.a, 0, true, new cr8(this, (byte) 9), new u78(this, (byte) 29), null, lk9Var.H0);
+        this.f = pjcVar;
+        pjcVar.setClipToPadding(false);
+        pjcVar.g3.j1(true);
+        pjcVar.setOnScrollListener(new wo7(this, (byte) 13));
+        frameLayout.addView(pjcVar, x2f.c(-1.0f, -1));
     }
 
-    public void setValue(CharSequence charSequence) {
-        SpannableStringBuilder append = new SpannableStringBuilder(charSequence).append((CharSequence) " v");
-        append.setSpan(this.a, append.length() - 1, append.length(), 33);
-        setText(append);
+    public final void a(int i) {
+        this.a = i;
+        this.h.a(i != 0);
+        pjc pjcVar = this.f;
+        if (pjcVar != null) {
+            pjcVar.h3.O(true);
+        }
+    }
+
+    public final void b(TLRPC.TL_reportResultAddComment tL_reportResultAddComment) {
+        this.b = null;
+        this.c = null;
+        this.d = tL_reportResultAddComment;
+        this.f.h3.O(false);
+        if (this.n != null) {
+            bm.g3(new ik9(this, (byte) 1), 120L);
+        }
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        pe0 pe0Var;
+        try {
+            sp0 sp0Var = this.h;
+            if (sp0Var == null || (pe0Var = (pe0) sp0Var.d) == null) {
+                return;
+            }
+            int i = vxb.A6;
+            lk9 lk9Var = this.w;
+            int i2 = lk9.r1;
+            pe0Var.a(vxb.u0(i, lk9Var.H0));
+        } catch (Exception e) {
+            zf4.g(e, true);
+        }
+    }
+
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

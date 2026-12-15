@@ -1,29 +1,32 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class it6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ float c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class it6 {
+    public final String a;
+    public final boolean b;
+    public final boolean c;
 
-    public /* synthetic */ it6(String str, float f, byte b) {
-        this.a = b;
-        this.b = str;
-        this.c = f;
+    public it6(String str, boolean z, boolean z2) {
+        this.a = str;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
-            default:
-                a.b.getSharedPreferences("media_saved_pos", 0).edit().putFloat(this.b, this.c).commit();
-                break;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || obj.getClass() != it6.class) {
+            return false;
+        }
+        it6 it6Var = (it6) obj;
+        return TextUtils.equals(this.a, it6Var.a) && this.b == it6Var.b && this.c == it6Var.c;
+    }
+
+    public final int hashCode() {
+        return ((zu2.h(31, 31, this.a) + (this.b ? 1231 : 1237)) * 31) + (this.c ? 1231 : 1237);
     }
 }

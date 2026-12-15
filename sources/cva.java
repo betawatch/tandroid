@@ -1,66 +1,48 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Point;
-import android.graphics.Rect;
-import android.view.View;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class cva extends bva {
-    public Activity T;
-    public final Rect U;
-    public int V;
-    public boolean W;
+public final /* synthetic */ class cva implements ld6, o7 {
+    public final /* synthetic */ eva a;
 
-    public cva(Context context, Activity activity) {
-        super(context, null);
-        this.U = new Rect();
-        setActivity(activity);
+    public /* synthetic */ cva(eva evaVar) {
+        this.a = evaVar;
     }
 
-    @Override // bva
-    public int J() {
-        View rootView = getRootView();
-        Rect rect = this.U;
-        getWindowVisibleDisplayFrame(rect);
-        if (this.W) {
-            return ((rootView.getHeight() - (rect.top != 0 ? am.m : 0)) - am.r1(rootView)) - (rect.bottom - rect.top);
+    @Override // ld6
+    public final void C() {
+        eva evaVar = this.a;
+        evaVar.d();
+        evaVar.a.invalidate();
+    }
+
+    @Override // ld6
+    public final boolean j() {
+        return false;
+    }
+
+    @Override // o7
+    public final void l(int i) {
+        d6 d6Var = this.a.a.k0;
+        if (d6Var != null) {
+            d6Var.b(i);
         }
-        int height = (this.T.getWindow().getDecorView().getHeight() - am.r1(rootView)) - rootView.getBottom();
-        if (height <= Math.max(am.M(10.0f), am.m)) {
-            return 0;
-        }
-        return height;
     }
 
-    @Override // bva
-    public void K() {
-        if (this.n == null && this.r.isEmpty()) {
-            return;
-        }
-        this.V = J();
-        Point point = am.q;
-        post(new cb8((byte) 13, (Object) this, point.x > point.y));
+    @Override // ld6
+    public final boolean p(float f) {
+        return false;
     }
 
-    @Override // bva
-    public int getKeyboardHeight() {
-        return this.V;
+    @Override // ld6
+    public final void e() {
     }
 
-    @Override // bva, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        K();
+    @Override // ld6
+    public final void i(boolean z) {
     }
 
-    public void setActivity(Activity activity) {
-        this.T = activity;
-    }
-
-    public void setWithoutWindow(boolean z) {
-        this.W = z;
+    @Override // ld6
+    public final void r() {
     }
 }

@@ -1,92 +1,88 @@
 // default package
 
-import android.content.Intent;
-import android.net.Uri;
+import android.content.Context;
 import android.view.View;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eq1 implements sl8, ty7, ud, ub2 {
+public final /* synthetic */ class eq1 implements imc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw1 b;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ eq1(hw1 hw1Var, byte b) {
+    public /* synthetic */ eq1(Object obj, Object obj2, byte b) {
         this.a = b;
-        this.b = hw1Var;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // ty7
-    public final kbd F0(View view, kbd kbdVar) {
-        hw1 hw1Var = this.b;
-        kbd R6 = hw1Var.R6(kbdVar);
-        xv5 I0 = am.I0(R6, false);
-        int i = I0.a;
-        int i2 = I0.c;
-        if (hw1Var.Pb != i || hw1Var.Qb != i2) {
-            hw1Var.Pb = i;
-            hw1Var.Qb = i2;
-            hw1Var.m1.requestLayout();
-        }
-        hw1Var.w.j(R6);
-        jd jdVar = hw1Var.Z3;
-        if (jdVar != null) {
-            jdVar.setPadding(i, 0, i2, 0);
-        }
-        hw1Var.A5();
-        hw1Var.E5();
-        hw1Var.P7();
-        boolean p = R6.a.p(8);
-        if (hw1Var.Ob != p) {
-            hw1Var.Ob = p;
-            hw1Var.m1.K();
-        }
-        rs1 rs1Var = hw1Var.F1;
-        if (rs1Var != null) {
-            qpc.b(rs1Var, R6);
-        }
-        return kbd.b;
-    }
-
-    @Override // ub2
-    public final void a(TLRPC.Document document) {
+    /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
+    /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
+    @Override // imc
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object run() {
+        View view;
         byte b = this.a;
-        hw1 hw1Var = this.b;
+        int i = 0;
+        Object obj = this.c;
+        Object obj2 = this.b;
         switch (b) {
-            case 3:
-                hw1Var.s8(document);
-                break;
-            default:
-                hw1Var.t8(document);
-                break;
-        }
-    }
-
-    @Override // sl8
-    public final void b(float[] fArr) {
-        hw1 hw1Var = this.b;
-        fArr[1] = hw1Var.A0.getBottom() - hw1Var.eb;
-        fArr[0] = (hw1Var.A0.getTop() + hw1Var.R9) - am.M(4.0f);
-    }
-
-    @Override // ud
-    public final void p(ce ceVar, int i) {
-        byte b = this.a;
-        hw1 hw1Var = this.b;
-        switch (b) {
-            case 2:
-                try {
-                    Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-                    intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-                    hw1Var.getParentActivity().startActivity(intent);
-                    break;
-                } catch (Exception e) {
-                    lf4.g(e, true);
-                    return;
+            case 0:
+                return ((gw1) obj2).B8((Context) obj);
+            case 1:
+                pbb pbbVar = (pbb) obj2;
+                bbb bbbVar = (bbb) obj;
+                int childCount = pbbVar.T.getChildCount();
+                while (true) {
+                    pab pabVar = pbbVar.T;
+                    if (i >= childCount) {
+                        pabVar.setItemAnimator(null);
+                        pbbVar.C0.e();
+                        return null;
+                    }
+                    View childAt = pabVar.getChildAt(i);
+                    if (childAt instanceof abb) {
+                        abb abbVar = (abb) childAt;
+                        if (abbVar.r == bbbVar) {
+                            return abbVar;
+                        }
+                    }
+                    i++;
                 }
             default:
-                hw1Var.presentFragment(new tfc(6, null));
+                kjc kjcVar = (kjc) obj2;
+                Object obj3 = ((zhc) obj).H;
+                ag9 ag9Var = kjcVar.d;
+                int i2 = 0;
+                while (true) {
+                    if (i2 < kjcVar.E.size()) {
+                        zhc G = kjcVar.G(i2);
+                        if (G == null || G.H != obj3) {
+                            i2++;
+                        }
+                    } else {
+                        i2 = -1;
+                    }
+                }
+                if (i2 != -1) {
+                    while (i < ag9Var.getChildCount()) {
+                        view = ag9Var.getChildAt(i);
+                        int T = RecyclerView.T(view);
+                        if (T != -1 && T == i2) {
+                            if (view instanceof nbb) {
+                                return null;
+                            }
+                            return (nbb) view;
+                        }
+                        i++;
+                    }
+                }
+                view = null;
+                if (view instanceof nbb) {
+                }
                 break;
         }
     }

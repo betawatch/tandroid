@@ -1,93 +1,91 @@
 // default package
 
-import android.accounts.Account;
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wsa extends h55 {
-    public final boolean F;
-    public final qg4 G;
-    public final Bundle H;
-    public final Integer I;
+public final class wsa extends spb implements gw4 {
+    public /* synthetic */ zsa a;
+    public /* synthetic */ aq7 b;
 
-    public wsa(Context context, Looper looper, qg4 qg4Var, Bundle bundle, n55 n55Var, o55 o55Var) {
-        super(44, qg4Var, n55Var, o55Var, context, looper);
-        this.F = true;
-        this.G = qg4Var;
-        this.H = bundle;
-        this.I = (Integer) qg4Var.h;
+    @Override // gw4
+    public final Object a(Object obj, Object obj2, Object obj3) {
+        wsa wsaVar = new wsa(3, (qz2) obj3);
+        wsaVar.a = (zsa) obj;
+        wsaVar.b = (aq7) obj2;
+        return wsaVar.invokeSuspend(fjc.a);
     }
 
-    public final void B(oed oedVar) {
-        try {
-            this.G.getClass();
-            Account account = new Account("<<default account>>", "com.google");
-            GoogleSignInAccount b = "<<default account>>".equals(account.name) ? idb.a(this.h).b() : null;
-            Integer num = this.I;
-            f5f.h(num);
-            ygd ygdVar = new ygd(2, account, num.intValue(), b);
-            ggd ggdVar = (ggd) k();
-            lgd lgdVar = new lgd(1, ygdVar);
-            Parcel c = ggdVar.c();
-            tfd.b(c, lgdVar);
-            tfd.c(c, oedVar);
-            ggdVar.d(c, 12);
-        } catch (RemoteException e) {
-            Log.w("SignInClientImpl", "Remote service probably died when signIn is called");
-            try {
-                oedVar.U(new rgd(1, new av2(8, null, null), null));
-            } catch (RemoteException unused) {
-                Log.wtf("SignInClientImpl", "ISignInCallbacks#onSignInComplete should be executed from the same process, unexpected RemoteException.", e);
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        q8f.b(obj);
+        zsa zsaVar = this.a;
+        aq7 aq7Var = this.b;
+        Set keySet = aq7Var.a().keySet();
+        ArrayList arrayList = new ArrayList(go2.c(keySet, 10));
+        Iterator it = keySet.iterator();
+        while (it.hasNext()) {
+            arrayList.add(((qs8) it.next()).a);
+        }
+        Map<String, ?> all = zsaVar.a.getAll();
+        all.getClass();
+        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
+        while (true) {
+            if (!it2.hasNext()) {
+                break;
+            }
+            Map.Entry<String, ?> next = it2.next();
+            String key = next.getKey();
+            LinkedHashSet linkedHashSet = zsaVar.b;
+            if (linkedHashSet != null ? linkedHashSet.contains(key) : true) {
+                linkedHashMap.put(next.getKey(), next.getValue());
             }
         }
-    }
-
-    @Override // rh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+        LinkedHashMap linkedHashMap2 = new LinkedHashMap(lr6.b(linkedHashMap.size()));
+        for (Map.Entry entry : linkedHashMap.entrySet()) {
+            Object key2 = entry.getKey();
+            Object value = entry.getValue();
+            if (value instanceof Set) {
+                value = eo2.m((Iterable) value);
+            }
+            linkedHashMap2.put(key2, value);
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.signin.internal.ISignInService");
-        return queryLocalInterface instanceof ggd ? (ggd) queryLocalInterface : new ggd(iBinder, "com.google.android.gms.signin.internal.ISignInService", (byte) 1);
-    }
-
-    @Override // rh0
-    public final Bundle h() {
-        qg4 qg4Var = this.G;
-        boolean equals = this.h.getPackageName().equals((String) qg4Var.a);
-        Bundle bundle = this.H;
-        if (!equals) {
-            bundle.putString("com.google.android.gms.signin.internal.realClientPackageName", (String) qg4Var.a);
+        LinkedHashMap linkedHashMap3 = new LinkedHashMap();
+        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+            if (!arrayList.contains((String) entry2.getKey())) {
+                linkedHashMap3.put(entry2.getKey(), entry2.getValue());
+            }
         }
-        return bundle;
-    }
-
-    @Override // rh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // rh0
-    public final String l() {
-        return "com.google.android.gms.signin.internal.ISignInService";
-    }
-
-    @Override // rh0
-    public final String n() {
-        return "com.google.android.gms.signin.service.START";
-    }
-
-    @Override // rh0
-    public final boolean w() {
-        return this.F;
+        aq7 aq7Var2 = new aq7(new LinkedHashMap(aq7Var.a()), false);
+        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+            String str = (String) entry3.getKey();
+            Object value2 = entry3.getValue();
+            if (value2 instanceof Boolean) {
+                str.getClass();
+                aq7Var2.d(new qs8(str), value2);
+            } else if (value2 instanceof Float) {
+                str.getClass();
+                aq7Var2.d(new qs8(str), value2);
+            } else if (value2 instanceof Integer) {
+                str.getClass();
+                aq7Var2.d(new qs8(str), value2);
+            } else if (value2 instanceof Long) {
+                str.getClass();
+                aq7Var2.d(new qs8(str), value2);
+            } else if (value2 instanceof String) {
+                str.getClass();
+                aq7Var2.d(new qs8(str), value2);
+            } else if (value2 instanceof Set) {
+                str.getClass();
+                aq7Var2.d(new qs8(str), (Set) value2);
+            }
+        }
+        return new aq7(new LinkedHashMap(aq7Var2.a()), true);
     }
 }

@@ -1,13 +1,17 @@
 // default package
 
-import java.util.LinkedHashMap;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public final class v85 {
-    public int a;
-    public boolean b;
-    public boolean c;
-    public long d;
-    public Object e = new LinkedHashMap();
+    public final String a;
+    public int b;
+    public long c = -1;
+    public boolean d = true;
+    public boolean e = false;
+    public final n95 f;
+
+    public v85(n95 n95Var) {
+        this.f = n95Var;
+        this.a = n95Var.c;
+    }
 }

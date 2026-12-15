@@ -1,61 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.os.SystemClock;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class gq8 extends ye9 {
-    public final q65 g3;
-    public long h3;
-    public final /* synthetic */ mq8 i3;
+public final class gq8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nq8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gq8(mq8 mq8Var, Context context) {
-        super(context, null);
-        this.i3 = mq8Var;
-        this.g3 = new q65(8);
+    public /* synthetic */ gq8(nq8 nq8Var, byte b) {
+        this.a = b;
+        this.b = nq8Var;
     }
 
-    @Override // ye9
-    public final boolean J0(float f) {
-        return f >= ((float) (this.i3.u1 + am.m));
-    }
-
-    @Override // ye9, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float f;
-        mq8 mq8Var = this.i3;
-        if (mq8Var.B1) {
-            long elapsedRealtime = SystemClock.elapsedRealtime();
-            long abs = Math.abs(this.h3 - elapsedRealtime);
-            if (abs > 17) {
-                abs = 16;
-            }
-            this.h3 = elapsedRealtime;
-            mq8Var.z1 = xz6.d(abs, mq8Var.A1, 1800.0f, mq8Var.z1);
-            while (true) {
-                f = mq8Var.z1;
-                float f2 = mq8Var.A1 * 2.0f;
-                if (f < f2) {
-                    break;
-                } else {
-                    mq8Var.z1 = f - f2;
-                }
-            }
-            mq8Var.y1.setTranslate(f, 0.0f);
-            mq8Var.x1.setLocalMatrix(mq8Var.y1);
-            m1();
-            invalidate();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        nq8 nq8Var = this.b;
+        switch (b) {
+            case 0:
+                nq8Var.S.setTranslationY(0.0f);
+                break;
+            case 1:
+                nq8Var.S.setTranslationY(0.0f);
+                break;
+            default:
+                nq8Var.S.setTranslationY(0.0f);
+                nq8Var.o0();
+                break;
         }
-        super.dispatchDraw(canvas);
-        int measuredHeight = getMeasuredHeight() - am.n;
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight2 = getMeasuredHeight();
-        q65 q65Var = this.g3;
-        q65Var.setBounds(0, measuredHeight, measuredWidth, measuredHeight2);
-        q65Var.b(jwb.w0(jwb.i5, this.o2));
-        q65Var.draw(canvas);
     }
 }

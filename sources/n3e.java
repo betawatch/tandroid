@@ -1,25 +1,6 @@
 // default package
 
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class n3e {
-    public static a3e a(Object obj, Object obj2) {
-        a3e a3eVar = (a3e) obj;
-        a3e a3eVar2 = (a3e) obj2;
-        if (!a3eVar2.isEmpty()) {
-            if (!a3eVar.a) {
-                if (a3eVar.isEmpty()) {
-                    a3eVar = new a3e();
-                } else {
-                    a3e a3eVar3 = new a3e(a3eVar);
-                    a3eVar3.a = true;
-                    a3eVar = a3eVar3;
-                }
-            }
-            a3eVar.b();
-            if (!a3eVar2.isEmpty()) {
-                a3eVar.putAll(a3eVar2);
-            }
-        }
-        return a3eVar;
-    }
+public abstract class n3e {
 }

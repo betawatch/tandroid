@@ -1,43 +1,7 @@
 // default package
 
-import java.util.HashSet;
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class bk extends EditTextBoldCursor implements bwb {
-    public boolean N1;
-    public int O1;
-    public ewb P1;
-    public int Q1;
-
-    public final void B(int i, ewb ewbVar) {
-        this.N1 = true;
-        this.O1 = i;
-        this.P1 = ewbVar;
-        int w0 = jwb.w0(i, ewbVar);
-        this.Q1 = w0;
-        setCursorColor(w0);
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        if (this.N1) {
-            hashSet.add(Integer.valueOf(this.O1));
-        }
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        int w0;
-        try {
-            if (!this.N1 || (w0 = jwb.w0(this.O1, this.P1)) == this.Q1) {
-                return;
-            }
-            this.Q1 = w0;
-            setCursorColor(w0);
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
+public interface bk {
+    void H(int i, int i2, boolean z);
 }

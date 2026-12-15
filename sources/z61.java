@@ -1,53 +1,147 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.nio.charset.Charset;
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class z61 {
-    public static final String c;
-    public static final Set d;
-    public static final z61 e;
-    public static final z61 f;
-    public final String a;
-    public final String b;
+public class z61 implements Iterable, Serializable {
+    public static final z61 c = new z61(wx5.b);
+    public static final y61 d;
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        String a = j8f.a("hts/frbslgiggolai.o/0clgbthfra=snpoo", "tp:/ieaeogn.ogepscmvc/o/ac?omtjo_rt3");
-        c = a;
-        String a2 = j8f.a("hts/frbslgigp.ogepscmv/ieo/eaybtho", "tp:/ieaeogn-agolai.o/1frlglgc/aclg");
-        String a3 = j8f.a("AzSCki82AwsLzKd5O8zo", "IayckHiZRO1EFl1aGoK");
-        d = DesugarCollections.unmodifiableSet(new HashSet(Arrays.asList(new x54("proto"), new x54("json"))));
-        e = new z61(a, null);
-        f = new z61(a2, a3);
+        d = rk.a() ? new ktf((byte) 14) : new ukf((byte) 14);
     }
 
-    public z61(String str, String str2) {
-        this.a = str;
-        this.b = str2;
+    public z61(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 
-    public static z61 a(byte[] bArr) {
-        String str = new String(bArr, Charset.forName("UTF-8"));
-        if (!str.startsWith("1$")) {
-            ih6.i("Version marker missing from extras");
-            return null;
+    public static int i(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        String[] split = str.substring(2).split("\\Q\\\\E", 2);
-        if (split.length != 2) {
-            ih6.i("Extra is not a valid encoded LegacyFlgDestination");
-            return null;
+        if (i < 0) {
+            tu3.g(go4.n(i, "Beginning index: ", " < 0"));
+            return 0;
         }
-        String str2 = split[0];
-        if (str2.isEmpty()) {
-            ih6.i("Missing endpoint in CCTDestination extras");
-            return null;
+        if (i2 < i) {
+            tu3.g(o40.i(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
         }
-        String str3 = split[1];
-        return new z61(str2, str3.isEmpty() ? null : str3);
+        tu3.g(o40.i(i2, i3, "End index: ", " >= "));
+        return 0;
+    }
+
+    public static z61 j(int i, int i2, byte[] bArr) {
+        i(i, i + i2, bArr.length);
+        return new z61(d.f(i, i2, bArr));
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof z61) && size() == ((z61) obj).size()) {
+            if (size() == 0) {
+                return true;
+            }
+            if (!(obj instanceof z61)) {
+                return obj.equals(this);
+            }
+            z61 z61Var = (z61) obj;
+            int i = this.a;
+            int i2 = z61Var.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int size = size();
+                if (size > z61Var.size()) {
+                    eqf.a(size, size());
+                    return false;
+                }
+                if (size > z61Var.size()) {
+                    oad.e(z61Var.size(), ms9.l(size, "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = z61Var.b;
+                int l = l() + size;
+                int l2 = l();
+                int l3 = z61Var.l();
+                while (l2 < l) {
+                    if (this.b[l2] == bArr[l3]) {
+                        l2++;
+                        l3++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int size = size();
+        int l = l();
+        int i2 = size;
+        for (int i3 = l; i3 < l + size; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return new w61(this);
+    }
+
+    public void k(int i, byte[] bArr) {
+        System.arraycopy(this.b, 0, bArr, 0, i);
+    }
+
+    public int l() {
+        return 0;
+    }
+
+    public byte m(int i) {
+        return this.b[i];
+    }
+
+    public int size() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int size = size();
+        if (size() <= 50) {
+            concat = xaf.a(this);
+        } else {
+            int i = i(0, 47, size());
+            concat = xaf.a(i == 0 ? c : new x61(this.b, l(), i)).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(size);
+        sb.append(" contents=\"");
+        return o40.l(sb, concat, "\">");
     }
 }

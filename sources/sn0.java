@@ -7,9 +7,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class sn0 extends ma {
+public final class sn0 extends na {
     public CharSequence c;
     public TLRPC.InputPeer d;
     public TLRPC.Chat e;
@@ -80,15 +80,15 @@ public final class sn0 extends ma {
         return false;
     }
 
-    @Override // ma
-    public final boolean a(ma maVar) {
+    @Override // na
+    public final boolean a(na naVar) {
         sn0 sn0Var;
         int i;
         int i2;
-        if (this == maVar) {
+        if (this == naVar) {
             return true;
         }
-        if (sn0.class == maVar.getClass() && (i = (sn0Var = (sn0) maVar).a) == (i2 = this.a)) {
+        if (sn0.class == naVar.getClass() && (i = (sn0Var = (sn0) naVar).a) == (i2 = this.a)) {
             return i2 == 0 ? this.g == sn0Var.g : i == 17 ? this.i == sn0Var.i && this.h == sn0Var.h && this.m == sn0Var.m && this.g == sn0Var.g && this.b == sn0Var.b : i2 == 5 ? this.i == sn0Var.i && g(this.k, sn0Var.k) : i2 == 13 && this.i == sn0Var.i && TextUtils.equals(this.c, sn0Var.c);
         }
         return false;

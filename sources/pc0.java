@@ -1,53 +1,38 @@
 // default package
 
 import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class pc0 extends e9a {
-    public boolean f2;
-    public final /* synthetic */ wc0 g2;
+public final class pc0 extends FrameLayout {
+    private Path a;
+    public final Paint b;
+    public final /* synthetic */ xc0 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pc0(wc0 wc0Var, wc0 wc0Var2, Activity activity, int i) {
-        super(wc0Var2, activity, false, null, 4, true, null, 16, i);
-        this.g2 = wc0Var;
-        this.f2 = true;
+    public pc0(xc0 xc0Var, Activity activity) {
+        super(activity);
+        this.c = xc0Var;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    @Override // e9a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        TLRPC.TL_emojiList tL_emojiList;
-        boolean z;
-        int i2;
-        boolean z2 = this.S;
-        wc0 wc0Var = this.g2;
-        if (z2) {
-            i2 = ((e) wc0Var).currentAccount;
-            tL_emojiList = rx6.d0(i2).M1;
-        } else {
-            i = ((e) wc0Var).currentAccount;
-            tL_emojiList = rx6.d0(i).N1;
-        }
-        if (tL_emojiList != null) {
-            z = tL_emojiList.document_id.contains(Long.valueOf(document != null ? document.id : l != null ? l.longValue() : 0L));
-        } else {
-            z = false;
-        }
-        wc0Var.p0(z, l != null ? l.longValue() : 0L, document);
-    }
-
-    @Override // e9a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        if (this.f2) {
-            this.f2 = false;
-            this.g2.b.r(null);
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        Paint paint = this.b;
+        vxb.m(paint);
+        paint.setColor(vxb.u0(vxb.A8, this.c.getResourceProvider()));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+        this.a.rewind();
+        this.a.addRoundRect(rectF, bm.M(12.0f), bm.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        super.dispatchDraw(canvas);
     }
 }

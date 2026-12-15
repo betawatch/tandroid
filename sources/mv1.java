@@ -1,27 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class mv1 implements zh7 {
-    public final /* synthetic */ nr1 a;
-    public final /* synthetic */ hw1 b;
-    public final /* synthetic */ rv1 c;
+public final class mv1 extends u11 {
+    public final /* synthetic */ yd2 d;
+    public final /* synthetic */ qv1 e;
 
-    public mv1(rv1 rv1Var, nr1 nr1Var, hw1 hw1Var) {
-        this.c = rv1Var;
-        this.a = nr1Var;
-        this.b = hw1Var;
+    public mv1(qv1 qv1Var, yd2 yd2Var) {
+        this.e = qv1Var;
+        this.d = yd2Var;
     }
 
-    @Override // zh7
-    public final void a() {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    @Override // u11
+    public final void c(boolean z) {
+        if (z) {
+            return;
+        }
+        bm.g3(new iq1(this.e.a, (byte) 8), 250L);
     }
 
-    @Override // zh7
-    public final void m(boolean z) {
-        this.a.c(false);
-        this.c.a.presentFragment(this.b);
+    @Override // u11
+    public final void d() {
+        gw1 gw1Var = this.e.a;
+        yd2 yd2Var = this.d;
+        gw1Var.xc = yd2Var.getMessageObject().f1();
+        gw1Var.yc = 2;
+        gw1Var.zc = null;
+        yd2Var.invalidate();
     }
 }

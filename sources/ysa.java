@@ -1,21 +1,9 @@
 // default package
 
-import java.util.Arrays;
+import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ysa implements wo {
-    public static final ysa a = new ysa();
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        return (obj instanceof ysa) && d4f.a(null, null) && d4f.a(null, null) && d4f.a(null, null) && d4f.a(null, null) && d4f.a(null, null);
-    }
-
-    public final int hashCode() {
-        Boolean bool = Boolean.FALSE;
-        return Arrays.hashCode(new Object[]{bool, bool, null, bool, bool, null, null, null, null});
-    }
+public abstract class ysa {
+    public static final LinkedHashSet a = new LinkedHashSet();
 }

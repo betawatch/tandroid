@@ -1,193 +1,162 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.content.pm.ServiceInfo;
-import android.content.res.AssetManager;
-import android.os.Build;
-import android.os.Handler;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.concurrent.Executor;
+import java.util.Arrays;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class gh3 {
-    public boolean a;
-    public final Object b;
-    public final Object c;
-    public final Object d;
-    public Object e;
-    public final Serializable f;
-    public final Object g;
-    public Object h;
+    public final byte a;
+    public String b;
+    public final ArrayList c;
+    public final boolean[] d;
+    public boolean[] e;
+    public boolean f;
+    public final int g;
+    public int h;
+    public int i;
+    public final /* synthetic */ hh3 j;
 
-    public gh3(AssetManager assetManager, Executor executor, l29 l29Var, String str, File file) {
-        this.a = false;
-        this.b = executor;
-        this.c = l29Var;
-        this.g = str;
-        this.f = file;
-        int i = Build.VERSION.SDK_INT;
-        byte[] bArr = null;
-        if (i >= 24 && i <= 34) {
-            switch (i) {
-                case 24:
-                case 25:
-                    bArr = dqd.e;
-                    break;
-                case 26:
-                    bArr = dqd.d;
-                    break;
-                case 27:
-                    bArr = dqd.c;
-                    break;
-                case 28:
-                case 29:
-                case ru7.S /* 30 */:
-                    bArr = dqd.b;
-                    break;
-                case 31:
-                case 32:
-                case 33:
-                case 34:
-                    bArr = dqd.a;
-                    break;
-            }
-        }
-        this.d = bArr;
-    }
-
-    public final FileInputStream a(AssetManager assetManager, String str) {
-        try {
-            return assetManager.openFd(str).createInputStream();
-        } catch (FileNotFoundException e) {
-            String message = e.getMessage();
-            if (message == null || !message.contains("compressed")) {
-                return null;
-            }
-            ((l29) this.c).H();
-            return null;
+    /* JADX WARN: Multi-variable type inference failed */
+    public gh3(hh3 hh3Var, int i, ArrayList arrayList) {
+        this.j = hh3Var;
+        this.a = i;
+        int size = arrayList.size();
+        this.g = size;
+        this.i = 0;
+        if (size > 0) {
+            this.c = arrayList;
+            this.d = new boolean[size];
+            this.f = true;
+            i();
         }
     }
 
-    public final void b(int i, Serializable serializable) {
-        ((Executor) this.b).execute(new bf4((Object) this, i, (Object) serializable, (byte) 1));
+    public final boolean a() {
+        boolean[] zArr;
+        for (int i = 0; i < this.g; i++) {
+            if (!this.d[i] || ((zArr = this.e) != null && !zArr[i])) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public final void c() {
-        int i;
-        e55 e55Var = (e55) this.c;
-        PackageManager packageManager = (PackageManager) this.e;
-        ArrayList arrayList = (ArrayList) this.f;
-        if (this.a) {
-            ArrayList arrayList2 = new ArrayList();
-            if (Build.VERSION.SDK_INT >= 30) {
-                Intent intent = new Intent("android.media.MediaRoute2ProviderService");
-                ArrayList arrayList3 = new ArrayList();
-                Iterator<ResolveInfo> it = packageManager.queryIntentServices(intent, 0).iterator();
-                while (it.hasNext()) {
-                    arrayList3.add(it.next().serviceInfo);
-                }
-                arrayList2 = arrayList3;
+    public final void b(tmc tmcVar) {
+        for (int i = 0; i < this.g; i++) {
+            boolean[] zArr = this.e;
+            if (zArr == null || zArr[i]) {
+                tmcVar.b(i, (TLObject) this.c.get(i));
             }
-            Iterator<ResolveInfo> it2 = packageManager.queryIntentServices(new Intent("android.media.MediaRouteProviderService"), 0).iterator();
-            int i2 = 0;
-            while (it2.hasNext()) {
-                ServiceInfo serviceInfo = it2.next().serviceInfo;
-                if (serviceInfo != null) {
-                    if ((r17.c == null ? false : r17.c().f()) && !arrayList2.isEmpty()) {
-                        int size = arrayList2.size();
-                        int i3 = 0;
-                        while (i3 < size) {
-                            Object obj = arrayList2.get(i3);
-                            i3++;
-                            ServiceInfo serviceInfo2 = (ServiceInfo) obj;
-                            if (!serviceInfo.packageName.equals(serviceInfo2.packageName) || !serviceInfo.name.equals(serviceInfo2.name)) {
-                            }
-                        }
-                    }
-                    String str = serviceInfo.packageName;
-                    String str2 = serviceInfo.name;
-                    int size2 = arrayList.size();
-                    int i4 = 0;
-                    while (true) {
-                        if (i4 >= size2) {
-                            i4 = -1;
-                            break;
-                        }
-                        ComponentName componentName = ((zg9) arrayList.get(i4)).r;
-                        if (componentName.getPackageName().equals(str) && componentName.getClassName().equals(str2)) {
-                            break;
-                        } else {
-                            i4++;
-                        }
-                    }
-                    if (i4 < 0) {
-                        zg9 zg9Var = new zg9((Context) this.b, new ComponentName(serviceInfo.packageName, serviceInfo.name));
-                        zg9Var.G = new e68(this, zg9Var);
-                        if (!zg9Var.x) {
-                            zg9Var.x = true;
-                            zg9Var.r();
-                        }
-                        i = i2 + 1;
-                        arrayList.add(i2, zg9Var);
-                        e55Var.a(zg9Var, false);
-                    } else if (i4 >= i2) {
-                        zg9 zg9Var2 = (zg9) arrayList.get(i4);
-                        if (!zg9Var2.x) {
-                            zg9Var2.x = true;
-                            zg9Var2.r();
-                        }
-                        if (zg9Var2.E == null && zg9Var2.x && (((n07) zg9Var2.h) != null || !zg9Var2.w.isEmpty())) {
-                            zg9Var2.q();
-                            zg9Var2.n();
-                        }
-                        i = i2 + 1;
-                        Collections.swap(arrayList, i4, i2);
-                    }
-                    i2 = i;
-                }
+        }
+    }
+
+    public final void c(tmc tmcVar) {
+        boolean[] zArr;
+        for (int i = 0; i < this.g; i++) {
+            if (this.d[i] && ((zArr = this.e) == null || zArr[i])) {
+                tmcVar.b(i, (TLObject) this.c.get(i));
             }
-            if (i2 < arrayList.size()) {
-                for (int size3 = arrayList.size() - 1; size3 >= i2; size3--) {
-                    zg9 zg9Var3 = (zg9) arrayList.get(size3);
-                    o17 d = e55Var.d(zg9Var3);
-                    if (d != null) {
-                        zg9Var3.getClass();
-                        r17.b();
-                        zg9Var3.f = null;
-                        zg9Var3.h(null);
-                        e55Var.m(d, null);
-                        e55Var.a.b(514, d);
-                        e55Var.l.remove(d);
-                    }
-                    arrayList.remove(zg9Var3);
-                    zg9Var3.G = null;
-                    if (zg9Var3.x) {
-                        zg9Var3.x = false;
-                        zg9Var3.r();
-                    }
+        }
+    }
+
+    public final boolean d() {
+        return (this.e != null ? this.h : this.g) > 1;
+    }
+
+    public final boolean e() {
+        return (this.e != null ? this.h : this.g) > 0;
+    }
+
+    public final void f() {
+        boolean[] zArr;
+        boolean[] zArr2;
+        boolean z = false;
+        int i = 0;
+        while (true) {
+            int i2 = this.g;
+            zArr = this.d;
+            if (i >= i2) {
+                break;
+            }
+            if (!zArr[i] || ((zArr2 = this.e) != null && !zArr2[i])) {
+                i++;
+            }
+        }
+        z = true;
+        Arrays.fill(zArr, !z);
+        h();
+        this.j.O1.O(true);
+    }
+
+    public final void g(int i) {
+        boolean[] zArr = this.e;
+        if (zArr == null || zArr[i]) {
+            boolean[] zArr2 = this.d;
+            boolean z = zArr2[i];
+            zArr2[i] = !z;
+            int i2 = this.i;
+            if (z) {
+                this.i = i2 - 1;
+            } else {
+                this.i = i2 + 1;
+            }
+            this.j.O1.O(true);
+        }
+    }
+
+    public final void h() {
+        this.i = 0;
+        this.h = 0;
+        for (int i = 0; i < this.g; i++) {
+            boolean[] zArr = this.e;
+            boolean[] zArr2 = this.d;
+            if (zArr == null) {
+                if (zArr2[i]) {
+                    this.i++;
+                }
+            } else if (zArr[i]) {
+                this.h++;
+                if (zArr2[i]) {
+                    this.i++;
                 }
             }
         }
     }
 
-    public gh3(Context context, e55 e55Var) {
-        this.f = new ArrayList();
-        this.g = new tk(this, (byte) 11);
-        this.h = new ic7(this, (byte) 16);
-        this.b = context;
-        this.c = e55Var;
-        this.d = new Handler();
-        this.e = context.getPackageManager();
+    public final void i() {
+        TLObject tLObject;
+        int i = this.g;
+        if (i != 0) {
+            for (int i2 = 0; i2 < i; i2++) {
+                boolean[] zArr = this.e;
+                if (zArr == null || zArr[i2]) {
+                    tLObject = (TLObject) this.c.get(i2);
+                    break;
+                }
+            }
+            tLObject = null;
+            String l = tLObject instanceof TLRPC.User ? klc.l((TLRPC.User) tLObject) : by2.o(tLObject);
+            byte b = this.a;
+            if (b == 0) {
+                this.b = fi6.M0(2131751461, null);
+                return;
+            }
+            if (b == 1) {
+                this.b = d() ? fi6.M0(2131751541, null) : fi6.a0(null, null, 2131751546, l);
+                return;
+            }
+            if (b == 3) {
+                this.b = d() ? fi6.M0(2131751536, null) : fi6.a0(null, null, 2131751537, l);
+            } else if (b == 2) {
+                if (this.j.X1) {
+                    this.b = d() ? fi6.M0(2131751459, null) : fi6.a0(null, null, 2131751460, l);
+                } else {
+                    this.b = d() ? fi6.M0(2131751526, null) : fi6.a0(null, null, 2131751527, l);
+                }
+            }
+        }
     }
 }

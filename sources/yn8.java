@@ -1,23 +1,23 @@
 // default package
 
-import android.media.metrics.LogSessionId;
+import android.media.MediaRouter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yn8 {
-    public LogSessionId a;
+public final class yn8 extends b27 {
+    public final MediaRouter.RouteInfo a;
 
-    public yn8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    public yn8(MediaRouter.RouteInfo routeInfo) {
+        this.a = routeInfo;
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        g5f.p(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    @Override // b27
+    public final void f(int i) {
+        this.a.requestSetVolume(i);
+    }
+
+    @Override // b27
+    public final void i(int i) {
+        this.a.requestUpdateVolume(i);
     }
 }

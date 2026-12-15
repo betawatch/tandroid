@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yse implements fy7 {
-    public static final yse a = new yse();
-
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)));
+public abstract class yse {
+    public static final Object a(long j, qz2 qz2Var) {
+        if (j > 0) {
+            jc1 jc1Var = new jc1(1, t0f.a(qz2Var));
+            jc1Var.s();
+            if (j < Long.MAX_VALUE) {
+                b(jc1Var.e).b(j, jc1Var);
+            }
+            Object q = jc1Var.q();
+            if (q == m03.a) {
+                return q;
+            }
+        }
+        return fjc.a;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static final rg3 b(d03 d03Var) {
+        b03 b03Var = d03Var.get(bm2.b);
+        rg3 rg3Var = b03Var instanceof rg3 ? (rg3) b03Var : null;
+        return rg3Var == null ? xd3.a : rg3Var;
     }
 }

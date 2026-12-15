@@ -1,38 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.RemoteException;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class zid {
-    public final /* synthetic */ we1 a;
+public final class zid extends a65 {
+    public static final ap m = new ap("Auth.Api.Identity.SignIn.API", new yx5(8), new yo());
+    public final String l;
 
-    public zid(we1 we1Var) {
-        this.a = we1Var;
+    public zid(Context context, tjd tjdVar) {
+        super(context, m, tjdVar, z55.c);
+        this.l = bjd.a();
     }
 
-    public final void a() {
-        we1 we1Var = this.a;
-        wld wldVar = we1Var.e;
-        if (wldVar != null) {
-            try {
-                ph9 ph9Var = we1Var.j;
-                if (ph9Var != null) {
-                    ph9Var.u();
-                }
-                lld lldVar = (lld) wldVar;
-                Parcel R = lldVar.R();
-                int i = ztd.a;
-                R.writeInt(0);
-                lldVar.V(R, 1);
-            } catch (RemoteException e) {
-                we1.m.a(e, "Unable to call %s on %s.", "onConnected", wld.class.getSimpleName());
-            }
-            ykd ykdVar = we1Var.l;
-            if (ykdVar != null) {
-                ao2.L((ao2) ykdVar.b, new lvf(new gm8(3)));
-            }
+    public static gua f(Intent intent) {
+        Status status = Status.h;
+        if (intent == null) {
+            throw new bp(status);
         }
+        Parcelable.Creator<Status> creator = Status.CREATOR;
+        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
+        Status status2 = (Status) (byteArrayExtra == null ? null : d9f.a(byteArrayExtra, creator));
+        if (status2 == null) {
+            throw new bp(Status.r);
+        }
+        if (!status2.b()) {
+            throw new bp(status2);
+        }
+        Parcelable.Creator<gua> creator2 = gua.CREATOR;
+        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
+        gua guaVar = (gua) (byteArrayExtra2 != null ? d9f.a(byteArrayExtra2, creator2) : null);
+        if (guaVar != null) {
+            return guaVar;
+        }
+        throw new bp(status);
     }
 }

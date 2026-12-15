@@ -2,169 +2,84 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.text.Editable;
-import android.text.TextUtils;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.Drawable;
+import android.text.SpannableStringBuilder;
+import android.view.ActionMode;
+import android.view.Menu;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class jw3 extends FrameLayout implements bwb {
-    public boolean E;
-    public final ewb a;
-    public int b;
-    public boolean c;
-    public final iw3 d;
-    public final int e;
-    public boolean f;
-    public int h;
-    public boolean n;
-    public boolean r;
-    public boolean s;
-    public final em w;
-    public int x;
-    public final ho y;
+public final class jw3 extends jx3 {
+    public final /* synthetic */ rxb d0;
+    public final /* synthetic */ boolean e0;
+    public final /* synthetic */ mw3 f0;
 
-    public jw3(Context context, String str, boolean z, boolean z2, int i, ewb ewbVar) {
-        super(context);
-        this.h = -1;
-        this.w = new em(this);
-        byte b = 1;
-        ho hoVar = new ho(false, true, true);
-        this.y = hoVar;
-        hoVar.n(0.2f, 160L, r63.h);
-        hoVar.w(am.M(15.33f));
-        hoVar.b = 5;
-        this.e = i;
-        iw3 iw3Var = new iw3(this, context, ewbVar, i, ewbVar, z2);
-        this.d = iw3Var;
-        hoVar.setCallback(iw3Var);
-        iw3Var.setTextSize(1, 17.0f);
-        hxb.D(iw3Var, jwb.H6, ewbVar);
-        int i2 = jwb.G6;
-        hxb.X(iw3Var, i2, ewbVar);
-        iw3Var.setBackground(null);
-        if (z) {
-            iw3Var.setMaxLines(5);
-            iw3Var.setSingleLine(false);
-        } else {
-            iw3Var.setMaxLines(1);
-            iw3Var.setSingleLine(true);
-        }
-        iw3Var.setPadding(am.M(21.0f), am.M(15.0f), am.M((i > 0 ? 42 : 0) + 21), am.M(15.0f));
-        iw3Var.setGravity((jh6.a0 ? 5 : 3) | 48);
-        iw3Var.setInputType((z ? 131072 : 0) | 573441);
-        iw3Var.setRawInputType((z ? 131072 : 0) | 573441);
-        iw3Var.setHint(str);
-        this.a = ewbVar;
-        int w0 = jwb.w0(i2, ewbVar);
-        this.b = w0;
-        iw3Var.setCursorColor(w0);
-        iw3Var.setCursorSize(am.M(19.0f));
-        iw3Var.setCursorWidth(1.5f);
-        iw3Var.addTextChangedListener(new zi(this, i, z));
-        iw3Var.setOnFocusChangeListener(new xv3(this, b));
-        addView(iw3Var, b1f.e(-1, -1, 48));
-        c();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jw3(mw3 mw3Var, Context context, jwa jwaVar, rxb rxbVar, boolean z) {
+        super(context, jwaVar, null, 4, true, null);
+        this.f0 = mw3Var;
+        this.d0 = rxbVar;
+        this.e0 = z;
     }
 
-    public final void c() {
-        int i;
-        if (this.d == null) {
+    @Override // jx3
+    public final boolean a() {
+        return this.f0.r && super.a();
+    }
+
+    @Override // jx3
+    public final boolean b() {
+        return this.f0.s;
+    }
+
+    @Override // jx3
+    public final int i() {
+        return this.f0.a();
+    }
+
+    @Override // jx3
+    public final void j(ActionMode actionMode, Menu menu) {
+        if (menu.findItem(R.id.menu_bold) != null) {
             return;
         }
-        this.x = this.e - getText().length();
-        this.y.t(((!TextUtils.isEmpty(getText()) || this.f) && (!this.n || (this.s && !this.r)) && ((i = this.h) == -1 || this.x <= i)) ? String.valueOf(this.x) : "", true, true);
-    }
-
-    public final void d(Runnable runnable) {
-        iw3 iw3Var = this.d;
-        iw3Var.setImeOptions(6);
-        iw3Var.setOnEditorActionListener(new cz1(runnable, (byte) 2));
-    }
-
-    public CharSequence getText() {
-        return this.d.getText();
-    }
-
-    public TLRPC.TL_textWithEntities getTextWithEntities() {
-        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
-        CharSequence[] charSequenceArr = {getText()};
-        tL_textWithEntities.entities = rx6.d0(djc.t0).Y(charSequenceArr, true, true);
-        tL_textWithEntities.text = charSequenceArr[0].toString();
-        return tL_textWithEntities;
+        menu.removeItem(android.R.id.shareText);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, fi6.M0(2131744822, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(fi6.M0(2131753658, null));
+        spannableStringBuilder.setSpan(new whc(bm.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(fi6.M0(2131748808, null));
+        spannableStringBuilder2.setSpan(new whc(bm.q1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(fi6.M0(2131743993, null));
+        owb owbVar = new owb();
+        owbVar.a |= 8;
+        spannableStringBuilder3.setSpan(new pwb(owbVar, 0), 0, spannableStringBuilder3.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, fi6.M0(2131745979, null));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
+        canvas.save();
+        canvas.clipRect(getPaddingLeft() + getScrollX(), 0, (getWidth() + getScrollX()) - getPaddingRight(), getHeight());
         super.onDraw(canvas);
-        if (this.E) {
-            canvas.drawLine(jh6.a0 ? 0.0f : am.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (jh6.a0 ? am.M(22.0f) : 0), getMeasuredHeight() - 1, jwb.j0);
+        canvas.restore();
+        mw3 mw3Var = this.f0;
+        io ioVar = mw3Var.y;
+        fm fmVar = mw3Var.w;
+        if (fmVar != null) {
+            ioVar.u(fmVar.a(vxb.u0(mw3Var.x <= 0 ? vxb.j7 : vxb.J5, this.d0), false));
         }
+        int min = Math.min(bm.M(48.0f), getHeight());
+        boolean z = this.e0;
+        float f = z ? 0.0f : -bm.M(1.0f);
+        ioVar.o(getScrollX(), (getHeight() + f) - min, (getWidth() + getScrollX()) - bm.M((z ? 0 : 44) + 12), f + getHeight());
+        ioVar.draw(canvas);
     }
 
-    public void setDivider(boolean z) {
-        this.E = z;
-        setWillNotDraw(!z);
-    }
-
-    public void setShowLimitOnFocus(boolean z) {
-        this.n = z;
-    }
-
-    public void setShowLimitWhenEmpty(boolean z) {
-        this.f = z;
-        if (z) {
-            c();
-        }
-    }
-
-    public void setShowLimitWhenNear(int i) {
-        this.h = i;
-        c();
-    }
-
-    public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
-        this.c = true;
-        CharSequence h0 = ca7.h0(tL_textWithEntities, false);
-        iw3 iw3Var = this.d;
-        iw3Var.setText(h0);
-        iw3Var.setSelection(iw3Var.getText().length());
-        this.c = false;
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        iw3 iw3Var = this.d;
-        if (iw3Var != null) {
-            try {
-                int w0 = jwb.w0(jwb.G6, this.a);
-                if (w0 != this.b) {
-                    this.b = w0;
-                    iw3Var.setCursorColor(w0);
-                }
-            } catch (Exception e) {
-                lf4.g(e, true);
-            }
-        }
-    }
-
-    public void a(boolean z) {
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-    }
-
-    public void b(Editable editable) {
-    }
-
-    public void setText(CharSequence charSequence) {
-        this.c = true;
-        iw3 iw3Var = this.d;
-        iw3Var.setText(charSequence);
-        iw3Var.setSelection(iw3Var.getText().length());
-        this.c = false;
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.f0.y || super.verifyDrawable(drawable);
     }
 }

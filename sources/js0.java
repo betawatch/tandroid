@@ -5,72 +5,72 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class js0 extends gb5 {
+public final class js0 extends yb5 {
     public final /* synthetic */ byte Q;
     public final /* synthetic */ KeyEvent.Callback R;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public js0(adb adbVar) {
+    public js0(meb mebVar) {
         super(5);
         this.Q = (byte) 4;
-        this.R = adbVar;
+        this.R = mebVar;
     }
 
-    @Override // pa6
+    @Override // lb6
     public final boolean X0() {
         switch (this.Q) {
             case 4:
-                return ((adb) this.R).M1 != null && jh6.a0;
+                return ((meb) this.R).M1 != null && fi6.a0;
             default:
                 return super.X0();
         }
     }
 
-    @Override // gb5, pa6, kf9
-    public final void a0(mj2 mj2Var, wf9 wf9Var) {
+    @Override // yb5, lb6, mg9
+    public final void a0(yj2 yj2Var, yg9 yg9Var) {
         switch (this.Q) {
             case 3:
-                super.a0(mj2Var, wf9Var);
-                kx4 kx4Var = (kx4) this.R;
-                if (kx4Var.V) {
-                    kx4Var.V = false;
-                    kx4Var.a();
+                super.a0(yj2Var, yg9Var);
+                yx4 yx4Var = (yx4) this.R;
+                if (yx4Var.V) {
+                    yx4Var.V = false;
+                    yx4Var.a();
                     break;
                 }
                 break;
             default:
-                super.a0(mj2Var, wf9Var);
+                super.a0(yj2Var, yg9Var);
                 break;
         }
     }
 
-    @Override // pa6, kf9
+    @Override // lb6, mg9
     public final boolean e() {
         switch (this.Q) {
             case 2:
-                return !((ChatAttachAlertPhotoLayout) this.R).b1 && super.e();
+                return !((ChatAttachAlertPhotoLayout) this.R).n1 && super.e();
             default:
                 return super.e();
         }
     }
 
-    @Override // gb5, pa6, kf9
-    public final int n0(int i, mj2 mj2Var, wf9 wf9Var) {
+    @Override // yb5, lb6, mg9
+    public final int n0(int i, yj2 yj2Var, yg9 yg9Var) {
         switch (this.Q) {
             case 0:
                 if (((ps0) this.R).b) {
                     i = 0;
                 }
-                return super.n0(i, mj2Var, wf9Var);
+                return super.n0(i, yj2Var, yg9Var);
             default:
-                return super.n0(i, mj2Var, wf9Var);
+                return super.n0(i, yj2Var, yg9Var);
         }
     }
 
-    @Override // kf9
-    public final void u0(RecyclerView recyclerView, wf9 wf9Var, int i) {
+    @Override // mg9
+    public final void u0(RecyclerView recyclerView, yg9 yg9Var, int i) {
         switch (this.Q) {
             case 1:
                 x32 x32Var = new x32(this, recyclerView.getContext());
@@ -83,12 +83,12 @@ public final class js0 extends gb5 {
                 v0(f72Var);
                 break;
             default:
-                super.u0(recyclerView, wf9Var, i);
+                super.u0(recyclerView, yg9Var, i);
                 break;
         }
     }
 
-    @Override // gb5, pa6, kf9
+    @Override // yb5, lb6, mg9
     public final boolean x0() {
         switch (this.Q) {
             case 0:
@@ -97,6 +97,27 @@ public final class js0 extends gb5 {
                 return false;
             default:
                 return super.x0();
+        }
+    }
+
+    @Override // lb6
+    public final void y0(yg9 yg9Var, int[] iArr) {
+        switch (this.Q) {
+            case 2:
+                ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = (ChatAttachAlertPhotoLayout) this.R;
+                boolean z = ChatAttachAlertPhotoLayout.W1;
+                if (!chatAttachAlertPhotoLayout.D0()) {
+                    super.y0(yg9Var, iArr);
+                    break;
+                } else {
+                    int height = chatAttachAlertPhotoLayout.Q.getHeight() / 4;
+                    iArr[1] = height;
+                    iArr[0] = height;
+                    break;
+                }
+            default:
+                super.y0(yg9Var, iArr);
+                break;
         }
     }
 

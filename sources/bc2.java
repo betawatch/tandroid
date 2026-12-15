@@ -1,298 +1,144 @@
 // default package
 
-import android.accounts.Account;
-import android.accounts.AccountManager;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.text.SpannableString;
-import android.view.View;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.Map;
-import org.telegram.messenger.a;
-import org.telegram.messenger.voip.ConferenceCall;
-import org.telegram.tgnet.ResultCallback;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bc2 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+public final class bc2 {
+    public static final bc2 E;
+    public static final bc2 F;
+    public static final bc2 G;
+    public static final bc2 H;
+    public static final bc2 I;
+    public static final bc2 J;
+    public static final bc2 K;
+    public static final bc2 L;
+    public static final bc2[] M;
+    public static final /* synthetic */ bc2[] N;
+    public static final bc2 a;
+    public static final bc2 b;
+    public static final bc2 c;
+    public static final bc2 d;
+    public static final bc2 e;
+    public static final bc2 f;
+    public static final bc2 h;
+    public static final bc2 n;
+    public static final bc2 r;
+    public static final bc2 s;
+    public static final bc2 w;
+    public static final bc2 x;
+    public static final bc2 y;
 
-    public /* synthetic */ bc2(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
+    static {
+        bc2 bc2Var = new bc2("MESSAGE", 0);
+        a = bc2Var;
+        bc2 bc2Var2 = new bc2("ACTION", 1);
+        b = bc2Var2;
+        bc2 bc2Var3 = new bc2("UNREAD", 2);
+        c = bc2Var3;
+        bc2 bc2Var4 = new bc2("BOT_INFO", 3);
+        d = bc2Var4;
+        bc2 bc2Var5 = new bc2("LOADING", 4);
+        e = bc2Var5;
+        bc2 bc2Var6 = new bc2("SPACER", 5);
+        f = bc2Var6;
+        bc2 bc2Var7 = new bc2("USER_INFO", 6);
+        h = bc2Var7;
+        bc2 bc2Var8 = new bc2("USER_NAME_TIME", 7);
+        n = bc2Var8;
+        bc2 bc2Var9 = new bc2("BOT_ASK", 8);
+        r = bc2Var9;
+        bc2 bc2Var10 = new bc2("UNSUPPORTED", 9);
+        s = bc2Var10;
+        bc2 bc2Var11 = new bc2("BACKGROUND_BUTTONS", 10);
+        w = bc2Var11;
+        bc2 bc2Var12 = new bc2("MESSAGES_BUTTONS", 11);
+        x = bc2Var12;
+        bc2 bc2Var13 = new bc2("HIDDEN", 12);
+        y = bc2Var13;
+        bc2 bc2Var14 = new bc2("ACTION_GIFT", 13);
+        E = bc2Var14;
+        bc2 bc2Var15 = new bc2("ACTION_OFFER", 14);
+        F = bc2Var15;
+        bc2 bc2Var16 = new bc2("ACTION_NOTICE", 15);
+        G = bc2Var16;
+        bc2 bc2Var17 = new bc2("ACTION_UNIQUE_GIFT", 16);
+        H = bc2Var17;
+        bc2 bc2Var18 = new bc2("ACTION_WALLET", 17);
+        I = bc2Var18;
+        bc2 bc2Var19 = new bc2("ACTION_BIRTHDAY", 18);
+        J = bc2Var19;
+        bc2 bc2Var20 = new bc2("ACTION_PHOTO", 19);
+        K = bc2Var20;
+        bc2 bc2Var21 = new bc2("ACTION_POST_APPROVAL", 20);
+        L = bc2Var21;
+        N = new bc2[]{bc2Var, bc2Var2, bc2Var3, bc2Var4, bc2Var5, bc2Var6, bc2Var7, bc2Var8, bc2Var9, bc2Var10, bc2Var11, bc2Var12, bc2Var13, bc2Var14, bc2Var15, bc2Var16, bc2Var17, bc2Var18, bc2Var19, bc2Var20, bc2Var21};
+        M = values();
     }
 
-    private final void a() {
-        b86 b86Var = (b86) this.b;
-        v49 v49Var = (v49) this.c;
-        synchronized (b86Var) {
-            if (b86Var.b == null) {
-                b86Var.a.add(v49Var);
-            } else {
-                b86Var.b.add(v49Var.get());
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x0071, code lost:
+    
+        if (r1.rejected == false) goto L53;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static bc2 a(xa7 xa7Var) {
+        TLRPC.Message message = xa7Var.k;
+        if (message != null && (message.action instanceof TLRPC.TL_messageActionGramTransfer)) {
+            return I;
+        }
+        int i = xa7Var.D;
+        if (i == 32) {
+            return J;
+        }
+        if (message != null) {
+            TLRPC.MessageAction messageAction = message.action;
+            if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+                if (!tL_messageActionStarGiftUnique.refunded && (tL_messageActionStarGiftUnique.gift instanceof TL_stars.TL_starGiftUnique)) {
+                    return H;
+                }
             }
         }
+        HashMap hashMap = e05.k0;
+        if (i == 30 || i == 18 || i == 25 || i == 31) {
+            return E;
+        }
+        if (i == 33 || i == 35 || i == 34) {
+            return F;
+        }
+        if (i != 37 && i != 21 && i != 22 && !xa7Var.A4()) {
+            TLRPC.Message message2 = xa7Var.k;
+            TLRPC.MessageAction messageAction2 = message2 != null ? message2.action : null;
+            if (messageAction2 instanceof TLRPC.TL_messageActionSuggestedPostApproval) {
+                TLRPC.TL_messageActionSuggestedPostApproval tL_messageActionSuggestedPostApproval = (TLRPC.TL_messageActionSuggestedPostApproval) messageAction2;
+                if (!tL_messageActionSuggestedPostApproval.balance_too_low) {
+                }
+            }
+            return xa7Var.D == 11 ? K : (message2 == null || !(message2.action instanceof TLRPC.TL_messageActionSuggestedPostApproval)) ? b : L;
+        }
+        return G;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        zf3 zf3Var;
-        int i;
-        int i2 = 4;
-        switch (this.a) {
-            case 0:
-                kc2 kc2Var = (kc2) this.b;
-                TLObject tLObject = (TLObject) this.c;
-                if (tLObject instanceof TLRPC.messages_Chats) {
-                    TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject;
-                    kc2Var.getMessagesController().d4(messages_chats.chats, false);
-                    ArrayList<TLRPC.Chat> arrayList = messages_chats.chats;
-                    kc2Var.w = arrayList;
-                    Iterator<TLRPC.Chat> it = arrayList.iterator();
-                    while (it.hasNext()) {
-                        TLRPC.Chat next = it.next();
-                        if (ve2.c0(next) || ve2.p0(next)) {
-                            it.remove();
-                        }
-                    }
-                }
-                kc2Var.x = false;
-                kc2Var.y = true;
-                kc2Var.h0();
-                return;
-            case 1:
-                gc2 gc2Var = (gc2) this.b;
-                z16 z16Var = (z16) this.c;
-                gc2Var.y.d.Q = false;
-                z16Var.run();
-                return;
-            case 2:
-                gc2 gc2Var2 = (gc2) this.b;
-                a26 a26Var = (a26) this.c;
-                gc2Var2.y.d.P = false;
-                a26Var.run();
-                return;
-            case 3:
-                gc2 gc2Var3 = (gc2) this.b;
-                Runnable runnable = (Runnable) this.c;
-                kc2 kc2Var2 = gc2Var3.y.d;
-                kc2Var2.P = false;
-                kc2Var2.Q = false;
-                runnable.run();
-                return;
-            case 4:
-                gc2 gc2Var4 = (gc2) this.b;
-                ((TLRPC.Chat) this.c).join_request = true;
-                gc2Var4.h = true;
-                gc2Var4.c.setChecked(true);
-                return;
-            case 5:
-                td2 td2Var = (td2) this.b;
-                ca7 ca7Var = (ca7) this.c;
-                if (td2Var.S5 == ca7Var && td2Var.D8 && td2Var.hb != null) {
-                    if (((hm8) mm8.b.get(Long.valueOf(ca7Var.F0().id))) == null) {
-                        td2Var.hb.A0(td2Var, false);
-                        return;
-                    }
-                    td2Var.I8 = td2Var.H8;
-                    td2Var.G8 = true;
-                    td2Var.hb.p1(td2Var, false);
-                    return;
-                }
-                return;
-            case 6:
-                ((td2) this.b).P0.draw((Canvas) this.c);
-                return;
-            case 7:
-                ((td2) this.b).post(new dd2((td2) this.c, (byte) 6));
-                return;
-            case 8:
-                ((de2) this.b).a.getMessagesController().O1().k.j((ArrayList) this.c);
-                return;
-            case 9:
-                ((ig2) this.b).b.G0((ArrayList) this.c);
-                return;
-            case 10:
-                ((jg2) this.b).b.G0((ArrayList) this.c);
-                return;
-            case 11:
-                ((ResultCallback) this.b).onError((TLRPC.TL_error) this.c);
-                return;
-            case 12:
-                ((jg2) this.b).onError((TLRPC.TL_error) this.c);
-                return;
-            case 13:
-                yg2 yg2Var = (yg2) this.b;
-                jg2 jg2Var = (jg2) this.c;
-                xg2 xg2Var = yg2Var.f;
-                xg2Var.b = System.currentTimeMillis();
-                xg2Var.c = true;
-                jg2Var.onComplete(null);
-                return;
-            case 14:
-                zu0 zu0Var = (zu0) this.b;
-                Bitmap bitmap = (Bitmap) this.c;
-                zu0Var.a(bitmap != null ? new u3d(bitmap, 0, null) : null);
-                return;
-            case 15:
-                ((zh2) this.b).getMessagesController().e3(0, ((TLRPC.Updates) this.c).chats.get(0).id, true);
-                return;
-            case 16:
-                ph2 ph2Var = (ph2) this.b;
-                TLRPC.User user = (TLRPC.User) this.c;
-                zh2 zh2Var = ph2Var.a;
-                if (m41.a(zh2Var)) {
-                    m41.C(user.first_name, zh2Var).j();
-                    return;
-                }
-                return;
-            case 17:
-                bi2 bi2Var = (bi2) this.b;
-                jh7 jh7Var = (jh7) this.c;
-                h51.a(bi2Var.a).b();
-                jh7Var.run();
-                bi2Var.dismiss();
-                return;
-            case 18:
-                ((ki2) this.b).d0((TLObject) this.c);
-                return;
-            case 19:
-                bl2 bl2Var = (bl2) this.b;
-                View view = (View) this.c;
-                al2 al2Var = (al2) bl2Var.d;
-                if ((bl2Var.a & 2) != 0) {
-                    boolean U0 = al2Var.U0(view, bl2Var.b, bl2Var.c);
-                    int i3 = bl2Var.a;
-                    if (!U0) {
-                        bl2Var.a = i3 | 8;
-                        return;
-                    }
-                    bl2Var.a = i3 & (-3);
-                    bl2Var.e = null;
-                    view.performHapticFeedback(0);
-                    bl2Var.a = (bl2Var.a | 4) & (-11);
-                    bl2Var.e = null;
-                    return;
-                }
-                return;
-            case 20:
-                ((yq2) this.b).a((SpannableString) this.c);
-                return;
-            case 21:
-                hq2 hq2Var = (hq2) this.b;
-                cq2 cq2Var = (cq2) this.c;
-                hq2Var.getClass();
-                hq2Var.presentFragment(hw1.ha(cq2Var.b.id));
-                return;
-            case 22:
-                ((wq2) this.b).p1.presentFragment(hw1.ha(((cq2) this.c).b.id));
-                return;
-            case 23:
-                h18 h18Var = (h18) this.b;
-                v49 v49Var = (v49) this.c;
-                if (h18Var.b != h18.d) {
-                    xpb.d("provide() can be called only once.");
-                    return;
-                }
-                synchronized (h18Var) {
-                    zf3Var = h18Var.a;
-                    h18Var.a = null;
-                    h18Var.b = v49Var;
-                }
-                zf3Var.e(v49Var);
-                return;
-            case 24:
-                a();
-                return;
-            case 25:
-                ((ConferenceCall) this.b).lambda$processUpdates$4((TLRPC.Updates) this.c);
-                return;
-            case 26:
-                ((x27) this.b).F((yu2) this.c);
-                return;
-            case 27:
-                ((px2) this.b).j(((Long) this.c).longValue());
-                return;
-            case 28:
-                px2 px2Var = (px2) this.b;
-                for (Map.Entry entry : ((HashMap) this.c).entrySet()) {
-                    TLRPC.User user2 = (TLRPC.User) entry.getKey();
-                    TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) entry.getValue();
-                    user2.contact = true;
-                    px2Var.f0.add(tL_contact);
-                    px2Var.g0.put(Long.valueOf(user2.id), tL_contact);
-                }
-                px2Var.d(true);
-                ru7 notificationCenter = px2Var.getNotificationCenter();
-                int i4 = li7.w5;
-                notificationCenter.k(2, 1);
-                px2Var.getNotificationCenter().k(25, new Object[0]);
-                return;
-            default:
-                px2 px2Var2 = (px2) this.b;
-                iv8 iv8Var = (iv8) this.c;
-                AccountManager accountManager = AccountManager.get(a.b);
-                try {
-                    Account[] accountsByType = accountManager.getAccountsByType("org.telegram.messenger");
-                    px2Var2.a = null;
-                    int i5 = 0;
-                    while (i5 < accountsByType.length) {
-                        Account account = accountsByType[i5];
-                        int i6 = 0;
-                        while (true) {
-                            if (i6 >= i2) {
-                                i = i2;
-                            } else {
-                                TLRPC.User f = djc.h(i6).f();
-                                if (f != null) {
-                                    i = i2;
-                                    if (account.name.equals("" + f.id)) {
-                                        accountManager.removeAccount(account, null, null);
-                                    }
-                                } else {
-                                    i = i2;
-                                }
-                                i6++;
-                                i2 = i;
-                            }
-                        }
-                        i5++;
-                        i2 = i;
-                    }
-                } catch (Throwable unused) {
-                }
-                try {
-                    Account account2 = new Account("" + px2Var2.getUserConfig().e(), "org.telegram.messenger");
-                    px2Var2.a = account2;
-                    accountManager.addAccountExplicitly(account2, "", null);
-                } catch (Exception unused2) {
-                }
-                px2Var2.getMessagesStorage().b1(new HashMap(), false, true);
-                px2Var2.getMessagesStorage().e1(new ArrayList(), true);
-                px2Var2.b0.clear();
-                px2Var2.f0.clear();
-                px2Var2.g0.clear();
-                px2Var2.h0.clear();
-                px2Var2.j0.clear();
-                px2Var2.i0.clear();
-                px2Var2.c0.clear();
-                px2Var2.d0.clear();
-                px2Var2.e0.clear();
-                px2Var2.x.clear();
-                px2Var2.k0.clear();
-                px2Var2.l0.clear();
-                px2Var2.m0.clear();
-                px2Var2.getNotificationCenter().k(25, new Object[0]);
-                px2Var2.A(0L, false);
-                iv8Var.run();
-                return;
-        }
+    public static bc2 c(xa7 xa7Var) {
+        bc2 bc2Var = xa7Var.U;
+        return bc2Var == b ? a(xa7Var) : bc2Var;
+    }
+
+    public static bc2 valueOf(String str) {
+        return (bc2) Enum.valueOf(bc2.class, str);
+    }
+
+    public static bc2[] values() {
+        return (bc2[]) N.clone();
+    }
+
+    public final boolean b() {
+        return this == b || this == E || this == F || this == G || this == H || this == I || this == J || this == K || this == L;
     }
 }

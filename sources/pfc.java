@@ -1,84 +1,99 @@
 // default package
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.view.View;
+import android.widget.ImageView;
+import j$.util.Objects;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pfc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tfc b;
-    public final /* synthetic */ TLRPC.TL_error c;
+public class pfc extends vy0 {
+    public final int h1;
+    public final GradientDrawable i1;
+    public final dgc j1;
+    public int k1;
 
-    public /* synthetic */ pfc(tfc tfcVar, TLRPC.TL_error tL_error, byte b) {
-        this.a = b;
-        this.b = tfcVar;
-        this.c = tL_error;
+    public pfc(Context context, e eVar, dgc dgcVar, rxb rxbVar) {
+        super(1, rxbVar, context, true);
+        this.h1 = bm.M(12.0f);
+        this.i1 = new GradientDrawable();
+        ofc ofcVar = new ofc(this, context);
+        ofcVar.addView(dgcVar, x2f.c(-1.0f, -1));
+        this.b = ofcVar;
+        this.j1 = dgcVar;
+        dgcVar.setParentFragment(eVar);
+        dgcVar.setOnScrollListener(new mfc(this));
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        tfc tfcVar = this.b;
-        switch (b) {
-            case 0:
-                tfcVar.x0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("CODE_INVALID")) {
-                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                            tfcVar.H0(jh6.M0(R.string.AppName, null), tL_error.text);
-                            break;
-                        } else {
-                            int intValue = Utilities.z(tL_error.text).intValue();
-                            tfcVar.H0(jh6.M0(R.string.AppName, null), jh6.a0("FloodWaitTime", null, 2131750640, intValue < 60 ? jh6.G(intValue, "Seconds", new Object[0]) : jh6.G(intValue / 60, "Minutes", new Object[0])));
-                            break;
-                        }
-                    } else {
-                        tfcVar.z0();
-                        break;
-                    }
-                } else if (tfcVar.getParentActivity() != null) {
-                    tfcVar.e0(new lfc(tfcVar, (byte) 4));
-                    break;
-                }
-                break;
-            case 1:
-                tfcVar.x0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        tfcVar.H0(jh6.M0(2131743505, null), tL_error.text);
-                        break;
-                    } else {
-                        int intValue2 = Utilities.z(tL_error.text).intValue();
-                        tfcVar.H0(jh6.M0(2131743505, null), jh6.a0("FloodWaitTime", null, 2131750640, intValue2 < 60 ? jh6.G(intValue2, "Seconds", new Object[0]) : jh6.G(intValue2 / 60, "Minutes", new Object[0])));
-                        break;
-                    }
-                } else {
-                    tfcVar.getMessagesController().w4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(tfcVar.getParentActivity());
-                    alertDialog$Builder.j(jh6.M0(2131747489, null), new mfc(tfcVar, (byte) 3));
-                    String M0 = jh6.M0(2131747094, null);
-                    ce ceVar = alertDialog$Builder.a;
-                    ceVar.U = M0;
-                    ceVar.S = jh6.M0(2131743505, null);
-                    Dialog showDialog = tfcVar.showDialog(ceVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                tfcVar.m0(tL_error);
-                break;
-            default:
-                tfcVar.r0(tL_error);
-                break;
-        }
+    @Override // vy0
+    public final boolean A() {
+        return false;
+    }
+
+    @Override // vy0
+    public final ArrayList P() {
+        ArrayList arrayList = new ArrayList();
+        dgc dgcVar = this.j1;
+        Objects.requireNonNull(dgcVar);
+        b20 b20Var = new b20(dgcVar, (byte) 24);
+        sfc sfcVar = dgcVar.h;
+        arrayList.add(new zyb(sfcVar.a, 32, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.I5));
+        arrayList.add(new zyb(sfcVar.b, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.K5));
+        cgc cgcVar = dgcVar.s;
+        tfc tfcVar = dgcVar.n;
+        cgcVar.getClass();
+        cc4.a(arrayList, b20Var);
+        arrayList.add(new zyb(tfcVar, 4, new Class[]{zb4.class}, new String[]{"delButton"}, (Drawable[]) null, (yyb) null, vxb.Ai));
+        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, vxb.wi));
+        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, vxb.zi));
+        teb tebVar = dgcVar.w;
+        tebVar.getClass();
+        cc4.a(arrayList, b20Var);
+        int i = vxb.Ff;
+        arrayList.add(new zyb(tfcVar, 4, new Class[]{odb.class}, new String[]{"textView"}, (Drawable[]) null, (yyb) null, i));
+        arrayList.add(new zyb(tfcVar, 4, new Class[]{odb.class}, new String[]{"urlTextView"}, (Drawable[]) null, (yyb) null, i));
+        arrayList.add(new zyb(tfcVar, 8, new Class[]{odb.class}, new String[]{"buttonView"}, (Drawable[]) null, (yyb) null, vxb.Hf));
+        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, vxb.Gf));
+        arrayList.add(new zyb((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, b20Var, i));
+        ImageView imageView = tebVar.M;
+        int i2 = vxb.xf;
+        arrayList.add(new zyb(imageView, 8, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
+        arrayList.add(new zyb(tebVar.N, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, i2));
+        arrayList.add(new zyb(dgcVar.f, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.P5));
+        arrayList.add(new zyb(dgcVar.x, 1, (Class[]) null, (Paint) null, (Drawable[]) null, (yyb) null, vxb.b5));
+        return arrayList;
+    }
+
+    @Override // vy0, android.app.Dialog, android.content.DialogInterface, jh0
+    public void dismiss() {
+        super.dismiss();
+        dgc dgcVar = this.j1;
+        ov7 f = ov7.f(dgcVar.a);
+        f.n(dgcVar, ov7.z0);
+        f.n(dgcVar, ov7.B0);
+        ov7.e().k(ov7.m1, 2);
+    }
+
+    @Override // vy0
+    public final void n0(boolean z) {
+        this.p0 = true;
+    }
+
+    @Override // vy0, android.app.Dialog
+    public final void show() {
+        super.show();
+        ov7.e().k(ov7.l1, 2);
+    }
+
+    @Override // vy0
+    public final void y(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.rj));
+        hashSet.add(Integer.valueOf(vxb.b5));
     }
 }

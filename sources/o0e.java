@@ -1,63 +1,23 @@
 // default package
 
-import java.util.Iterator;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
 /* loaded from: classes.dex */
-public final class o0e extends cwd {
-    public final transient Object s;
+public enum o0e {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(msd.class, msd.c),
+    s(Integer.class, null),
+    w(Object.class, null);
 
-    public o0e(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
+    public final Class a;
 
-    @Override // cwd
-    public final nvd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            ttd ttdVar = nvd.n;
-            if (objArr[i] == null) {
-                t8d.i(gp9.k(i, "at index "));
-                return null;
-            }
-        }
-        return nvd.A(1, objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
-    }
-
-    @Override // cwd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.s.hashCode();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return new wxd(this.s);
-    }
-
-    @Override // zcd
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return ah4.y("[", this.s.toString(), "]");
-    }
-
-    @Override // zcd
-    public final bic u() {
-        return new wxd(this.s);
+    o0e(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

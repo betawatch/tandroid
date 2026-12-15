@@ -1,31 +1,31 @@
 // default package
 
-import org.telegram.ui.LanguageSelectActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y46 implements Runnable {
+public final class y46 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LanguageSelectActivity b;
+    public final /* synthetic */ h56 b;
 
-    public /* synthetic */ y46(LanguageSelectActivity languageSelectActivity, byte b) {
+    public /* synthetic */ y46(h56 h56Var, byte b) {
         this.a = b;
-        this.b = languageSelectActivity;
+        this.b = h56Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        LanguageSelectActivity languageSelectActivity = this.b;
+        h56 h56Var = this.b;
         switch (b) {
             case 0:
-                languageSelectActivity.m0();
-                break;
-            case 1:
-                languageSelectActivity.a.f();
+                h56Var.K1.setTranslationY(0.0f);
                 break;
             default:
-                languageSelectActivity.i0();
+                h56Var.N1 = false;
+                h56Var.K1.setTranslationY(0.0f);
+                h56Var.d0();
                 break;
         }
     }

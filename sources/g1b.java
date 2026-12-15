@@ -1,203 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.tgnet.tl.TL_stats;
-import org.telegram.tgnet.tl.TL_stories;
+import android.text.TextUtils;
+import j$.util.Objects;
+import java.util.HashMap;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g1b implements RequestDelegate {
+public final /* synthetic */ class g1b implements qmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
+    public final /* synthetic */ p4b b;
+    public final /* synthetic */ y18[] c;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique d;
 
-    public /* synthetic */ g1b(Object obj, Object obj2, byte b) {
+    public /* synthetic */ g1b(p4b p4bVar, y18[] y18VarArr, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
+        this.b = p4bVar;
+        this.c = y18VarArr;
+        this.d = tL_starGiftUnique;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:83:0x0200  */
-    @Override // org.telegram.tgnet.RequestDelegate
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        String str;
-        String str2;
-        String str3;
-        JSONException jSONException;
-        xl1 g0;
-        long[] jArr;
+    @Override // qmc
+    public final void a(Object obj) {
         byte b = this.a;
-        byte b2 = 0;
-        byte b3 = 7;
-        byte b4 = 1;
-        byte b5 = 23;
-        Object obj = this.c;
-        Object obj2 = this.b;
+        y18[] y18VarArr = this.c;
+        p4b p4bVar = this.b;
+        Long l = (Long) obj;
         switch (b) {
             case 0:
-                am.f3(new j0b(tLObject, (f) obj2, (String) obj, b3));
-                break;
-            case 1:
-                am.f3(new j0b(obj2, (Object) tLObject, obj, (byte) 8));
-                break;
-            case 2:
-                am.f3(new ei1((o5b) obj2, tLObject, tL_error, (xkc) obj));
-                break;
-            case 3:
-                o9b o9bVar = (o9b) obj2;
-                pkc pkcVar = (pkc) obj;
-                byte b6 = o9bVar.i;
-                String str4 = null;
-                if (tL_error == null) {
-                    if (tLObject instanceof TL_stats.TL_statsGraph) {
-                        try {
-                            g0 = cab.g0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), b6, o9bVar.m);
-                        } catch (JSONException e) {
-                            jSONException = e;
-                            str3 = null;
-                        }
-                        try {
-                            str4 = ((TL_stats.TL_statsGraph) tLObject).zoom_token;
-                            if (b6 == 4 && (jArr = g0.a) != null && jArr.length > 0) {
-                                long j = jArr[jArr.length - 1];
-                                o9bVar.e = new mya(g0, j);
-                                o9bVar.c = j;
-                            }
-                            str3 = str4;
-                            str4 = g0;
-                        } catch (JSONException e2) {
-                            jSONException = e2;
-                            str3 = str4;
-                            str4 = g0;
-                            jSONException.printStackTrace();
-                            if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                            }
-                            str = str4;
-                            str2 = str3;
-                            am.f3(new p0b((Object) o9bVar, (Object) str, (Object) str2, (Object) pkcVar, (byte) 3));
-                            return;
-                        }
-                    } else {
-                        str3 = null;
-                    }
-                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
-                        o9bVar.l = false;
-                        o9bVar.a = true;
-                        o9bVar.b = ((TL_stats.TL_statsGraphError) tLObject).error;
-                    }
-                    str = str4;
-                    str2 = str3;
-                } else {
-                    str = null;
-                    str2 = null;
-                }
-                am.f3(new p0b((Object) o9bVar, (Object) str, (Object) str2, (Object) pkcVar, (byte) 3));
-                break;
-            case 4:
-                am.f3(new p0b(obj2, tLObject, obj, tL_error, (byte) 4));
-                break;
-            case 5:
-                am.f3(new p0b(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 7));
-                break;
-            case 6:
-                am.f3(new p0b(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 6));
-                break;
-            case 7:
-                gdb gdbVar = (gdb) obj2;
-                TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = (TLRPC.TL_messages_searchStickerSets) obj;
-                if (tLObject instanceof TLRPC.TL_messages_foundStickerSets) {
-                    am.f3(new j0b((Object) gdbVar, (Object) tL_messages_searchStickerSets, tLObject, (byte) 16));
+                y18VarArr[0].dismiss();
+                Context context = p4bVar.getContext();
+                int i = p4bVar.a;
+                long longValue = l.longValue();
+                rxb rxbVar = p4bVar.H0;
+                o61 o61Var = p4bVar.b2;
+                Objects.requireNonNull(o61Var);
+                lc7 lc7Var = new lc7(o61Var, (byte) 7);
+                m41 j = p4bVar.j();
+                x0b x0bVar = new x0b(p4bVar, (byte) 10);
+                HashMap hashMap = s18.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = this.d;
+                if (tL_starGiftUnique != null && !TextUtils.isEmpty(tL_starGiftUnique.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice.slug = tL_starGiftUnique.slug;
+                    updatestargiftonchainprice.amount = longValue;
+                    String j2 = s18.j(tL_starGiftUnique);
+                    s18.s(context, i, updatestargiftonchainprice, tL_starGiftUnique.onchain_sale ? Boolean.valueOf(tL_starGiftUnique.fixed_sale) : null, rxbVar, lc7Var, j, new h18(longValue, tL_starGiftUnique, context, i, rxbVar, j2, x0bVar), null);
                     break;
                 }
-                break;
-            case 8:
-                am.f3(new j0b(obj2, (Object) tLObject, obj, (byte) 18));
-                break;
-            case 9:
-                am.f3(new p0b(obj2, tLObject, obj, tL_error, (byte) 8));
-                break;
-            case 10:
-                am.f3(new j0b((zhb) obj2, tLObject, (li7) obj, b5));
-                break;
-            case 11:
-                am.f3(new p0b((xsb) obj2, (ce) obj, tLObject, tL_error));
-                break;
-            case 12:
-                am.f3(new j0b(obj2, (Object) tLObject, obj, (byte) 29));
-                break;
-            case 13:
-                am.f3(new ezb((hzb) obj2, (String) obj, tL_error));
-                break;
-            case 14:
-                hzb hzbVar = (hzb) obj2;
-                TL_account.updateTheme updatetheme = (TL_account.updateTheme) obj;
-                hzbVar.getClass();
-                if (!(tLObject instanceof TLRPC.TL_theme)) {
-                    am.f3(new ezb(hzbVar, tL_error, updatetheme, b2));
-                    break;
-                } else {
-                    am.f3(new nqb((Object) hzbVar, tLObject, (byte) 5));
-                    break;
-                }
-            case 15:
-                am.f3(new ezb((f1c) obj2, tLObject, (SharedPreferences) obj, (byte) 3));
-                break;
-            case 16:
-                am.f3(new ezb((v7c) obj2, (String) obj, tLObject, b3));
-                break;
-            case 17:
-                am.f3(new p0b(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 15));
-                break;
-            case 18:
-                am.f3(new p0b(obj2, tLObject, obj, tL_error, (byte) 19));
-                break;
-            case 19:
-                tfc tfcVar = (tfc) obj2;
-                byte[] bArr = (byte[]) obj;
-                if (tL_error != null) {
-                    am.f3(new pfc(tfcVar, tL_error, (byte) 2));
-                    break;
-                } else {
-                    am.f3(new ofc(tfcVar, bArr, b4));
-                    break;
-                }
-            case 20:
-                am.g3(new p0b((qjc) obj2, (String) obj, tL_error, tLObject), 2L);
-                break;
-            case 21:
-                am.f3(new ezb((orc) obj2, tLObject, (TL_stories.TL_stories_getStoriesViews) obj, (byte) 21));
-                break;
-            case 22:
-                VoIPPreNotificationService.lambda$acknowledge$3((Context) obj2, (Runnable) obj, tLObject, tL_error);
-                break;
-            case 23:
-                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((TL_phone.checkGroupCall) obj, tLObject, tL_error);
-                break;
-            case 24:
-                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
-                break;
-            case 25:
-                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
-                break;
-            case 26:
-                am.f3(new uxc((g4d) obj2, tLObject, (f4d) obj, tL_error, (byte) 6));
                 break;
             default:
-                am.f3(new xvc((u4d) obj2, (int[]) obj, b5));
+                y18VarArr[0].dismiss();
+                Context context2 = p4bVar.getContext();
+                int i2 = p4bVar.a;
+                long longValue2 = l.longValue();
+                rxb rxbVar2 = p4bVar.H0;
+                o61 o61Var2 = p4bVar.b2;
+                Objects.requireNonNull(o61Var2);
+                lc7 lc7Var2 = new lc7(o61Var2, (byte) 7);
+                m41 j3 = p4bVar.j();
+                x0b x0bVar2 = new x0b(p4bVar, (byte) 11);
+                HashMap hashMap2 = s18.a;
+                TL_stars.TL_starGiftUnique tL_starGiftUnique2 = this.d;
+                if (!TextUtils.isEmpty(tL_starGiftUnique2.slug)) {
+                    TL_stars.updateStarGiftOnchainPrice updatestargiftonchainprice2 = new TL_stars.updateStarGiftOnchainPrice();
+                    updatestargiftonchainprice2.slug = tL_starGiftUnique2.slug;
+                    updatestargiftonchainprice2.amount = longValue2;
+                    s18.s(context2, i2, updatestargiftonchainprice2, Boolean.TRUE, rxbVar2, lc7Var2, j3, new h18(tL_starGiftUnique2, longValue2, context2, i2, rxbVar2, s18.j(tL_starGiftUnique2), x0bVar2), null);
+                    break;
+                }
                 break;
         }
     }

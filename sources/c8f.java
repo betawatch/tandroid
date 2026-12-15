@@ -1,16 +1,15 @@
 // default package
 
-import java.nio.ByteBuffer;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public abstract class c8f {
-    public final kl7 a(ml7 ml7Var) {
-        ByteBuffer byteBuffer = ml7Var.c;
-        byteBuffer.getClass();
-        g5f.f(byteBuffer.position() == 0 && byteBuffer.hasArray() && byteBuffer.arrayOffset() == 0);
-        return b(ml7Var, byteBuffer);
+    public static boolean a(float[] fArr) {
+        if (fArr != null && fArr.length == 8) {
+            float f = fArr[0];
+            if (f == fArr[1] && f == fArr[2] && f == fArr[3] && f == fArr[4] && f == fArr[5] && f == fArr[6] && f == fArr[7]) {
+                return true;
+            }
+        }
+        return false;
     }
-
-    public abstract kl7 b(ml7 ml7Var, ByteBuffer byteBuffer);
 }

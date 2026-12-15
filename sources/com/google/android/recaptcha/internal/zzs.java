@@ -3,54 +3,54 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-final class zzs extends hob implements rv4 {
+final class zzs extends spb implements ew4 {
     final /* synthetic */ zzu zza;
     final /* synthetic */ zzxn zzb;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zzs(zzu zzuVar, zzxn zzxnVar, dz2 dz2Var) {
-        super(2, dz2Var);
+    public zzs(zzu zzuVar, zzxn zzxnVar, qz2 qz2Var) {
+        super(2, qz2Var);
         this.zza = zzuVar;
         this.zzb = zzxnVar;
     }
 
     @Override // yg0
-    public final dz2 create(Object obj, dz2 dz2Var) {
-        return new zzs(this.zza, this.zzb, dz2Var);
+    public final qz2 create(Object obj, qz2 qz2Var) {
+        return new zzs(this.zza, this.zzb, qz2Var);
     }
 
-    @Override // rv4
+    @Override // ew4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzs) create((zzhk) obj, (dz2) obj2)).invokeSuspend(mhc.a);
+        return ((zzs) create((zzhk) obj, (qz2) obj2)).invokeSuspend(fjc.a);
     }
 
     @Override // yg0
     public final Object invokeSuspend(Object obj) {
         zzcz zzczVar;
-        w6f.b(obj);
+        q8f.b(obj);
         zzu zzuVar = this.zza;
         zzczVar = zzuVar.zza;
         if (!zzczVar.zzb(zzu.zzl(zzuVar))) {
-            return new vl9(new ul9(new zzcg(zzce.zzb, zzcd.zzar, null, null, 12, null)));
+            return new zm9(new xm9(new zzcg(zzce.zzb, zzcd.zzar, null, null, 12, null)));
         }
         zzxn zzxnVar = this.zzb;
         if (!zzxnVar.zzR() || zzxnVar.zzg().zzf().zzn()) {
-            return new vl9(new ul9(new zzcg(zzce.zzb, zzcd.zzaD, null, null, 12, null)));
+            return new zm9(new xm9(new zzcg(zzce.zzb, zzcd.zzaD, null, null, 12, null)));
         }
         zzuVar.zzb = zzxnVar.zzg().zzf().zzm();
-        bv5 bv5Var = new bv5();
+        wv5 wv5Var = new wv5();
         Application zzl = zzu.zzl(zzuVar);
         zzl.getClass();
-        zd4 zd4Var = new zd4(zzl, zd4.s, wo.g, j55.c);
-        esb b = fsb.b();
-        b.c = new hb4[]{nsd.b};
-        b.a = new ykd(bv5Var, (byte) 6);
+        ne4 ne4Var = new ne4(zzl, ne4.s, xo.g, z55.c);
+        qtb b = rtb.b();
+        b.c = new vb4[]{eud.b};
+        b.a = new rid(wv5Var, (byte) 8);
         b.d = (char) 34001;
-        Task e = zd4Var.e(0, b.a());
+        Task e = ne4Var.e(0, b.a());
         e.getClass();
         zzuVar.zzc = zzdf.zza(e);
-        return new vl9(mhc.a);
+        return new zm9(fjc.a);
     }
 }

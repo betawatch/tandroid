@@ -1,55 +1,49 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class wa5 implements xa5 {
-    public final /* synthetic */ boolean[] a;
-    public final /* synthetic */ f9d b;
+public final class wa5 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ ya5 c;
+    public final /* synthetic */ dr7 d;
 
-    public wa5(boolean[] zArr, f9d f9dVar) {
-        this.a = zArr;
-        this.b = f9dVar;
+    public /* synthetic */ wa5(boolean[] zArr, ya5 ya5Var, dr7 dr7Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = ya5Var;
+        this.d = dr7Var;
     }
 
-    @Override // xa5
-    public final void a() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        dr7 dr7Var = this.d;
+        ya5 ya5Var = this.c;
+        boolean[] zArr = this.b;
+        switch (b) {
+            case 0:
+                if (!zArr[0]) {
+                    if (!ya5Var.m) {
+                        dr7Var.dismiss();
+                        break;
+                    } else {
+                        bm.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
+            default:
+                if (!zArr[0]) {
+                    if (!ya5Var.m) {
+                        dr7Var.dismiss();
+                        break;
+                    } else {
+                        bm.g3(this, 1000L);
+                        break;
+                    }
+                }
+                break;
         }
-        zArr[0] = true;
-        this.b.a();
-    }
-
-    @Override // xa5
-    public final void b() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        this.b.b();
-    }
-
-    public final void c() {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        f9d f9dVar = this.b;
-        f9dVar.b.b(4, null, f9dVar.c);
-    }
-
-    public final void d(TLRPC.WidgetQueryType widgetQueryType) {
-        boolean[] zArr = this.a;
-        if (zArr[0]) {
-            return;
-        }
-        zArr[0] = true;
-        f9d f9dVar = this.b;
-        j9d.x(f9dVar.a, f9dVar.b, f9dVar.c, widgetQueryType, f9dVar.d);
     }
 }

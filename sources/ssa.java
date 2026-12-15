@@ -1,11 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public interface ssa {
-    float k0();
+import android.content.Context;
+import java.util.UUID;
 
-    int n0();
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ssa {
+    public static final qs2 b;
+    public final Context a;
 
-    void v(boolean z);
+    static {
+        ps2 b2 = qs2.b(ssa.class);
+        b2.a(lh3.b(wm7.class));
+        b2.a(lh3.b(Context.class));
+        b2.f = new pld((byte) 4);
+        b = b2.b();
+    }
+
+    public ssa(Context context) {
+        this.a = context;
+    }
+
+    public final synchronized String a() {
+        String string = this.a.getSharedPreferences("com.google.mlkit.internal", 0).getString("ml_sdk_instance_id", null);
+        if (string != null) {
+            return string;
+        }
+        String uuid = UUID.randomUUID().toString();
+        this.a.getSharedPreferences("com.google.mlkit.internal", 0).edit().putString("ml_sdk_instance_id", uuid).apply();
+        return uuid;
+    }
 }

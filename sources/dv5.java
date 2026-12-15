@@ -1,50 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dv5 extends pj2 {
-    public final x41 s;
-    public jj2 w;
-    public long x;
-    public volatile boolean y;
+public final class dv5 extends ujc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ ujc d;
 
-    public dv5(o93 o93Var, u93 u93Var, sr4 sr4Var, int i, Object obj, x41 x41Var) {
-        super(o93Var, u93Var, 2, sr4Var, i, obj, -9223372036854775807L, -9223372036854775807L, null);
-        this.s = x41Var;
+    public dv5(ujc ujcVar) {
+        super((byte) 0);
+        this.d = ujcVar;
     }
 
-    @Override // ig6
-    public final void a() {
-        if (this.x == 0) {
-            this.s.b(this.w, -9223372036854775807L, -9223372036854775807L);
-        }
-        try {
-            u93 b = this.b.b(this.x);
-            hab habVar = this.r;
-            kd3 kd3Var = new kd3(habVar, b.e, habVar.open(b));
-            while (!this.y) {
-                try {
-                    int b2 = this.s.a.b(kd3Var, x41.s);
-                    boolean z = false;
-                    g5f.p(b2 != 1);
-                    if (b2 == 0) {
-                        z = true;
-                    }
-                    if (!z) {
-                        break;
-                    }
-                } finally {
-                    this.x = kd3Var.d - this.b.e;
-                    this.s.a();
-                }
-            }
-        } finally {
-            hqe.a(this.r);
-        }
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
     }
 
-    @Override // ig6
-    public final void c() {
-        this.y = true;
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            yy7 yy7Var = (yy7) this.d.next();
+            this.c = yy7Var.a;
+            i = yy7Var.a();
+            this.b = i;
+        }
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

@@ -1,26 +1,42 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class vra extends ez2 {
-    public String a;
-    public tra b;
-    public /* synthetic */ Object c;
-    public final /* synthetic */ wra d;
-    public int e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class vra extends yd2 {
+    public final /* synthetic */ byte je = 1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vra(wra wraVar, dz2 dz2Var) {
-        super(dz2Var);
-        this.d = wraVar;
+    public /* synthetic */ vra(Context context, int i) {
+        super(context, i);
     }
 
-    @Override // yg0
-    public final Object invokeSuspend(Object obj) {
-        this.c = obj;
-        this.e |= TLObject.FLAG_31;
-        return this.d.e(null, null, this);
+    @Override // yd2
+    public final int getParentWidth() {
+        int i;
+        int M;
+        switch (this.je) {
+            case 1:
+                if (getMeasuredWidth() != 0) {
+                    i = getMeasuredWidth();
+                    M = bm.M(24.0f);
+                } else {
+                    i = bm.q.x;
+                    M = bm.M(24.0f);
+                }
+                return i - M;
+            default:
+                return super.getParentWidth();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean isPressed() {
+        byte b = this.je;
+        return false;
+    }
+
+    public /* synthetic */ vra(Context context, int i, boolean z, s37 s37Var, rxb rxbVar) {
+        super(context, i, z, s37Var, rxbVar);
     }
 }

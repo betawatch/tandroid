@@ -1,22 +1,19 @@
 // default package
 
-import j$.util.Objects;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class eme {
-    public static final Comparator a;
+public final class eme implements cz7 {
+    public static final eme a = new eme();
 
     static {
-        Comparator comparator;
-        try {
-            Object[] enumConstants = Class.forName(eme.class.getName().concat("$UnsafeComparator")).getEnumConstants();
-            Objects.requireNonNull(enumConstants);
-            comparator = (Comparator) enumConstants[0];
-        } catch (Throwable unused) {
-            comparator = zle.a;
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        a = comparator;
+        throw null;
     }
 }

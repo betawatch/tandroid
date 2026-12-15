@@ -4,29 +4,29 @@ import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class aw0 extends hw1 {
-    public boolean Zd;
-    public final /* synthetic */ TLRPC.User ae;
-    public final /* synthetic */ long be;
-    public final /* synthetic */ zw0 ce;
+public final class aw0 extends gw1 {
+    public boolean Yd;
+    public final /* synthetic */ TLRPC.User Zd;
+    public final /* synthetic */ long ae;
+    public final /* synthetic */ zw0 be;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public aw0(zw0 zw0Var, Bundle bundle, TLRPC.User user, long j) {
         super(bundle);
-        this.ce = zw0Var;
-        this.ae = user;
-        this.be = j;
+        this.be = zw0Var;
+        this.Zd = user;
+        this.ae = j;
     }
 
-    @Override // hw1, org.telegram.ui.ActionBar.e
+    @Override // gw1, org.telegram.ui.ActionBar.e
     public final void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
-        if (this.Zd) {
+        if (this.Yd) {
             return;
         }
-        this.Zd = true;
-        m41.b0(this).I(R.raw.contact_check, jh6.a0(null, null, 2131751698, rjc.r(this.ae)), am.Q2(jh6.a0(null, null, 2131751699, rjc.r(this.ce.V)), -1, 0, new gu(this, this.be, (byte) 3), null)).j();
+        this.Yd = true;
+        m41.b0(this).I(R.raw.contact_check, fi6.a0(null, null, 2131751698, klc.r(this.Zd)), bm.Q2(fi6.a0(null, null, 2131751699, klc.r(this.be.V)), -1, 0, new hu(this, this.ae, (byte) 3), null)).j();
     }
 }

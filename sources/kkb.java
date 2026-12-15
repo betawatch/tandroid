@@ -1,15 +1,15 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class kkb extends fo5 {
-    public final /* synthetic */ ukb S0;
+public final class kkb extends rib {
+    public final /* synthetic */ nlb E;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kkb(ukb ukbVar, int i, Context context, ukb ukbVar2, e83 e83Var) {
-        super(i, context, ukbVar2, e83Var);
-        this.S0 = ukbVar;
+    public kkb(nlb nlbVar, Activity activity) {
+        super(activity);
+        this.E = nlbVar;
     }
 }

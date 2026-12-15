@@ -1,13 +1,18 @@
 // default package
 
-import android.widget.Button;
-import android.widget.TextView;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class z49 extends rs4 {
+    public final /* synthetic */ e59 b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class z49 extends TextView {
-    @Override // android.widget.TextView, android.view.View
-    public final CharSequence getAccessibilityClassName() {
-        return Button.class.getName();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public z49(e59 e59Var, u7a u7aVar) {
+        super(u7aVar);
+        this.b = e59Var;
+    }
+
+    @Override // rs4, u7a
+    public final long h() {
+        return this.b.U;
     }
 }

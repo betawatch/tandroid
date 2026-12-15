@@ -1,41 +1,39 @@
 // default package
 
-import android.text.TextUtils;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class dc3 {
-    public final String a;
-    public final sr4 b;
-    public final sr4 c;
-    public final byte d;
-    public final int e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class dc3 implements DialogInterface.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public dc3(String str, sr4 sr4Var, sr4 sr4Var2, int i, int i2) {
-        g5f.f(i == 0 || i2 == 0);
-        g5f.f(!TextUtils.isEmpty(str));
-        this.a = str;
-        sr4Var.getClass();
-        this.b = sr4Var;
-        sr4Var2.getClass();
-        this.c = sr4Var2;
-        this.d = i;
-        this.e = i2;
+    public /* synthetic */ dc3(int i, byte b) {
+        this.a = b;
+        this.b = i;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // android.content.DialogInterface.OnClickListener
+    public final void onClick(DialogInterface dialogInterface, int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = 2 - i;
+                if (i2 != this.b) {
+                    doa.v(i2);
+                    break;
+                } else {
+                    doa.v(-1);
+                    break;
+                }
+            default:
+                int i3 = 2 - i;
+                if (i3 != this.b) {
+                    doa.v(i3);
+                    break;
+                } else {
+                    doa.v(-1);
+                    break;
+                }
         }
-        if (obj == null || dc3.class != obj.getClass()) {
-            return false;
-        }
-        dc3 dc3Var = (dc3) obj;
-        return this.d == dc3Var.d && this.e == dc3Var.e && this.a.equals(dc3Var.a) && this.b.equals(dc3Var.b) && this.c.equals(dc3Var.c);
-    }
-
-    public final int hashCode() {
-        return this.c.hashCode() + ((this.b.hashCode() + ku2.i((((527 + this.d) * 31) + this.e) * 31, 31, this.a)) * 31);
     }
 }

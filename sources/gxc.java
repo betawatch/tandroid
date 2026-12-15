@@ -1,33 +1,209 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class gxc implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kxc b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class gxc extends FrameLayout {
+    public final ktc a;
+    public fxc b;
+    public int c;
+    public final TextView d;
+    public final TextView e;
+    public int f;
 
-    public /* synthetic */ gxc(kxc kxcVar, byte b) {
-        this.a = b;
-        this.b = kxcVar;
+    public gxc(Activity activity, ktc ktcVar) {
+        super(activity);
+        this.a = ktcVar;
+        setWillNotDraw(true);
+        fxc fxcVar = new fxc(activity, ktcVar);
+        this.b = fxcVar;
+        addView(fxcVar, x2f.a(53.5f, 53.5f, 1));
+        TextView textView = new TextView(activity);
+        this.d = textView;
+        textView.setGravity(1);
+        textView.setTextSize(1, 11.0f);
+        textView.setTextColor(-1);
+        textView.setImportantForAccessibility(2);
+        addView(textView, x2f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        TextView textView2 = new TextView(activity);
+        this.e = textView2;
+        textView2.setGravity(1);
+        textView2.setTextSize(1, 11.0f);
+        textView2.setTextColor(-1);
+        textView2.setImportantForAccessibility(2);
+        addView(textView2, x2f.d(-1, -2.0f, 0, 0.0f, 58.0f, 0.0f, 2.0f));
+        textView.setVisibility(8);
+        textView2.setVisibility(8);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        kxc kxcVar = this.b;
-        switch (b) {
-            case 0:
-                mm1 mm1Var = kxcVar.a;
-                if (mm1Var.getParent() instanceof View) {
-                    ((View) mm1Var.getParent()).invalidate();
-                    break;
-                }
-                break;
-            default:
-                kxcVar.p();
-                break;
+    public final void a(int i) {
+        this.b.a = new ab9(R.raw.bt_to_speaker, i, i, true, null);
+        this.b.b = new ab9(R.raw.bt_to_speaker, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    public final void b(int i, int i2, int i3, boolean z) {
+        fxc fxcVar = new fxc(getContext(), this.a);
+        if (i == R.raw.camera_flip2) {
+            ab9 ab9Var = new ab9(i, i2, i2, true, null);
+            fxcVar.c = ab9Var;
+            ab9Var.N(fxcVar);
+        } else {
+            fxcVar.a = new ab9(i, i2, i2, true, null);
+            ab9 ab9Var2 = new ab9(i, i2, i2, true, null);
+            fxcVar.b = ab9Var2;
+            ab9Var2.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
         }
+        fxcVar.a(i3, z, false);
+        fxcVar.setAlpha(0.0f);
+        fxcVar.setOnBtnClickedListener(this.b.y);
+        addView(fxcVar, x2f.a(53.5f, 53.5f, 1));
+        fxc fxcVar2 = this.b;
+        this.b = fxcVar;
+        fxcVar.animate().alpha(1.0f).setDuration(250L).start();
+        fxcVar2.animate().alpha(0.0f).setDuration(250L).setListener(new w88((Object) this, (Object) fxcVar2, (byte) 26)).start();
+    }
+
+    public final void c(int i) {
+        this.b.a = new ab9(R.raw.speaker_to_bt, i, i, true, null);
+        this.b.b = new ab9(R.raw.speaker_to_bt, i, i, true, null);
+        this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x0149  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x017e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void d(int i, boolean z, boolean z2) {
+        boolean z3;
+        String M0;
+        TextView textView;
+        int visibility;
+        TextView textView2;
+        if (this.c == i && z == this.b.w) {
+            if (getVisibility() != 0) {
+                setVisibility(0);
+                return;
+            }
+            return;
+        }
+        if (getVisibility() != 0) {
+            setVisibility(0);
+        }
+        int M = bm.M(53.5f);
+        int F = zs8.F(i);
+        if (F != 0) {
+            if (F == 1) {
+                int i2 = this.c;
+                if (i2 == 5 || i2 == 4) {
+                    b(R.raw.camera_flip2, M, i, z);
+                    z3 = true;
+                } else if (i2 != 2) {
+                    this.b.c = new ab9(R.raw.camera_flip2, M, M, true, null);
+                    fxc fxcVar = this.b;
+                    fxcVar.c.N(fxcVar);
+                }
+            } else if (F != 2) {
+                if (F == 3) {
+                    int i3 = this.c;
+                    if (i3 == 5) {
+                        fxc fxcVar2 = this.b;
+                        z3 = z == fxcVar2.w;
+                        ab9 ab9Var = z ? fxcVar2.b : fxcVar2.a;
+                        ab9Var.N(fxcVar2);
+                        ab9Var.u0 = new bxc(this, M, (byte) 1);
+                        ab9Var.start();
+                    } else if (i3 == 2) {
+                        b(R.raw.bt_to_speaker, M, i, z);
+                        z3 = true;
+                    } else if (i3 != 4) {
+                        a(M);
+                    }
+                } else if (F == 4) {
+                    int i4 = this.c;
+                    if (i4 == 4) {
+                        fxc fxcVar3 = this.b;
+                        z3 = z == fxcVar3.w;
+                        ab9 ab9Var2 = z ? fxcVar3.b : fxcVar3.a;
+                        ab9Var2.N(fxcVar3);
+                        ab9Var2.u0 = new bxc(this, M, (byte) 0);
+                        ab9Var2.start();
+                    } else if (i4 == 2) {
+                        b(R.raw.speaker_to_bt, M, i, z);
+                        z3 = true;
+                    } else if (i4 != 5) {
+                        c(M);
+                    }
+                }
+            } else if (this.c != 3) {
+                this.b.a = new ab9(R.raw.video_stop, M, M, true, null);
+                this.b.b = new ab9(R.raw.video_stop, M, M, true, null);
+                this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+                fxc fxcVar4 = this.b;
+                fxcVar4.b.N(fxcVar4);
+            }
+            if (!z3) {
+                this.b.a(i, z, (this.c == 0 || z2) ? false : true);
+            }
+            int F2 = zs8.F(i);
+            M0 = F2 == 0 ? F2 != 1 ? F2 != 2 ? F2 != 3 ? F2 != 4 ? "" : fi6.M0(2131742793, null) : fi6.M0(2131743057, null) : z ? fi6.M0(2131742792, null) : fi6.M0(2131742791, null) : fi6.M0(2131742960, null) : z ? fi6.M0(2131742784, null) : fi6.M0(2131742847, null);
+            setContentDescription(M0);
+            textView = this.d;
+            visibility = textView.getVisibility();
+            textView2 = this.e;
+            if (visibility != 8 && textView2.getVisibility() == 8) {
+                textView.setVisibility(0);
+                textView.setText(M0);
+                textView2.setText(M0);
+            } else if (textView2.getText().equals(M0) || !textView.getText().equals(M0)) {
+                textView.animate().alpha(0.0f).translationY(-bm.M(4.0f)).setDuration(140L).setListener(new w88(this, M0, (byte) 25)).start();
+                textView2.setText(M0);
+                textView2.setVisibility(0);
+                textView2.setAlpha(0.0f);
+                textView2.setTranslationY(bm.M(5.0f));
+                textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new rwc(this, (byte) 2)).start();
+            }
+            this.c = i;
+        }
+        if (this.c != 1) {
+            this.b.a = new ab9(R.raw.call_mute, M, M, true, null);
+            this.b.b = new ab9(R.raw.call_mute, M, M, true, null);
+            this.b.b.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.MULTIPLY));
+            fxc fxcVar5 = this.b;
+            fxcVar5.b.N(fxcVar5);
+        }
+        z3 = false;
+        if (!z3) {
+        }
+        int F22 = zs8.F(i);
+        if (F22 == 0) {
+        }
+        setContentDescription(M0);
+        textView = this.d;
+        visibility = textView.getVisibility();
+        textView2 = this.e;
+        if (visibility != 8) {
+        }
+        if (textView2.getText().equals(M0)) {
+        }
+        textView.animate().alpha(0.0f).translationY(-bm.M(4.0f)).setDuration(140L).setListener(new w88(this, M0, (byte) 25)).start();
+        textView2.setText(M0);
+        textView2.setVisibility(0);
+        textView2.setAlpha(0.0f);
+        textView2.setTranslationY(bm.M(5.0f));
+        textView2.animate().alpha(1.0f).translationY(0.0f).setDuration(150L).setListener(new rwc(this, (byte) 2)).start();
+        this.c = i;
+    }
+
+    public void setOnBtnClickedListener(exc excVar) {
+        this.b.setOnBtnClickedListener(excVar);
     }
 }

@@ -1,49 +1,53 @@
 // default package
 
-import android.content.LocusId;
-import android.os.Build;
-import android.text.TextUtils;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class uj6 {
-    public final String a;
-    public final LocusId b;
+public final /* synthetic */ class uj6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zj6 b;
+    public final /* synthetic */ yj6 c;
 
-    public uj6(String str) {
-        if (TextUtils.isEmpty(str)) {
-            ih6.i("id cannot be empty");
-            throw null;
-        }
-        this.a = str;
-        if (Build.VERSION.SDK_INT >= 29) {
-            this.b = sd.c(str);
-        } else {
-            this.b = null;
-        }
+    public /* synthetic */ uj6(zj6 zj6Var, yj6 yj6Var, byte b) {
+        this.a = b;
+        this.b = zj6Var;
+        this.c = yj6Var;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        yj6 yj6Var = this.c;
+        zj6 zj6Var = this.b;
+        switch (b) {
+            case 0:
+                ArrayList arrayList = zj6Var.J;
+                arrayList.remove(yj6Var);
+                zj6Var.K.l(yj6Var.a);
+                if (arrayList.isEmpty()) {
+                    zj6.s();
+                }
+                ov7.e().k(ov7.I4, new Object[0]);
+                break;
+            case 1:
+                ArrayList arrayList2 = zj6Var.J;
+                arrayList2.remove(yj6Var);
+                zj6Var.K.l(yj6Var.a);
+                if (arrayList2.isEmpty()) {
+                    zj6.s();
+                }
+                ov7.e().k(ov7.I4, new Object[0]);
+                break;
+            default:
+                ArrayList arrayList3 = zj6Var.J;
+                arrayList3.remove(yj6Var);
+                zj6Var.K.l(yj6Var.a);
+                if (arrayList3.isEmpty()) {
+                    zj6.s();
+                }
+                ov7.e().k(ov7.I4, new Object[0]);
+                break;
         }
-        if (obj == null || uj6.class != obj.getClass()) {
-            return false;
-        }
-        String str = ((uj6) obj).a;
-        String str2 = this.a;
-        return str2 == null ? str == null : str2.equals(str);
-    }
-
-    public final int hashCode() {
-        String str = this.a;
-        return 31 + (str == null ? 0 : str.hashCode());
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("LocusIdCompat[");
-        sb.append(this.a.length() + "_chars");
-        sb.append("]");
-        return sb.toString();
     }
 }

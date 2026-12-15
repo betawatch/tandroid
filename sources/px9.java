@@ -1,36 +1,36 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_phone;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class px9 implements NativeInstance.PayloadCallback, NativeInstance.VideoSourcesCallback {
-    public final /* synthetic */ tx9 a;
+public final /* synthetic */ class px9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cy9 b;
+    public final /* synthetic */ Exception c;
 
-    public /* synthetic */ px9(tx9 tx9Var) {
-        this.a = tx9Var;
+    public /* synthetic */ px9(cy9 cy9Var, Exception exc, byte b) {
+        this.a = b;
+        this.b = cy9Var;
+        this.c = exc;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.VideoSourcesCallback
-    public final void run(long j, int[] iArr) {
-        tx9 tx9Var = this.a;
-        if (tx9Var.P == null) {
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        Exception exc = this.c;
+        cy9 cy9Var = this.b;
+        switch (b) {
+            case 0:
+                cy9Var.h(exc);
+                break;
+            case 1:
+                cy9Var.h(exc);
+                break;
+            case 2:
+                cy9Var.h(exc);
+                break;
+            default:
+                cy9Var.h(exc);
+                break;
         }
-        TL_phone.getGroupParticipants getgroupparticipants = new TL_phone.getGroupParticipants();
-        getgroupparticipants.call = tx9Var.f;
-        getgroupparticipants.offset = "";
-        int i = 0;
-        while (i < iArr.length) {
-            i = ah4.g(iArr[i], i, 1, getgroupparticipants.sources);
-        }
-        ConnectionsManager.getInstance(tx9Var.e).sendRequest(getgroupparticipants, new de7((Object) tx9Var, (Object) iArr, j, (byte) 15));
-    }
-
-    @Override // org.telegram.messenger.voip.NativeInstance.PayloadCallback
-    public final void run(int i, String str) {
-        this.a.s(i, str);
     }
 }

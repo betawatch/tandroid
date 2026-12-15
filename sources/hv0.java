@@ -3,9 +3,9 @@
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class hv0 implements qkc {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hv0 implements jmc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zw0 b;
     public final /* synthetic */ ww0 c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class hv0 implements qkc {
         this.c = ww0Var;
     }
 
-    @Override // qkc
+    @Override // jmc
     public final void a(Object obj, Object obj2) {
         cw0 cw0Var;
         byte b = this.a;
@@ -60,7 +60,7 @@ public final /* synthetic */ class hv0 implements qkc {
                     zw0Var.u(ww0Var, "biometry_auth_requested", jSONObject);
                     break;
                 } catch (Exception e) {
-                    lf4.g(e, true);
+                    zf4.g(e, true);
                     return;
                 }
             default:

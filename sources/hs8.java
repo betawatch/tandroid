@@ -1,31 +1,54 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import java.io.Serializable;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class hs8 extends pf9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ os8 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class hs8 implements gs8, Serializable {
+    public final List a;
 
-    public /* synthetic */ hs8(os8 os8Var, byte b) {
-        this.a = b;
-        this.b = os8Var;
+    public hs8(List list) {
+        this.a = list;
     }
 
-    @Override // pf9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        os8 os8Var = this.b;
-        switch (b) {
-            case 0:
-                os8Var.b.invalidate();
-                os8Var.y0();
-                break;
-            default:
-                os8Var.b.invalidate();
-                os8Var.y0();
-                break;
+    @Override // gs8
+    public final boolean apply(Object obj) {
+        int i = 0;
+        while (true) {
+            List list = this.a;
+            if (i >= list.size()) {
+                return true;
+            }
+            if (!((gs8) list.get(i)).apply(obj)) {
+                return false;
+            }
+            i++;
         }
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj instanceof hs8) {
+            return this.a.equals(((hs8) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode() + 306654252;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("Predicates.and(");
+        boolean z = true;
+        for (Object obj : this.a) {
+            if (!z) {
+                sb.append(',');
+            }
+            sb.append(obj);
+            z = false;
+        }
+        sb.append(')');
+        return sb.toString();
     }
 }

@@ -1,152 +1,41 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
+import android.view.ContextThemeWrapper;
+import android.view.View;
+import android.widget.LinearLayout;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class nj2 {
-    public final String a;
-    public final ty6 b;
-    public final Uri c;
-    public final String d;
-    public final int e;
-    public final int f;
+    public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
+    public final LinearLayout b;
+    public final si8 c;
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x0056  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x006d  */
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0076  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x007d  */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0099  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00c7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public nj2(mj2 mj2Var) {
-        String str;
-        int i;
-        ty6 ty6Var;
-        Bundle bundle;
-        StringBuilder sb;
-        StringBuilder sb2;
-        String str2;
-        String str3;
-        int i2;
-        str = (String) mj2Var.c;
-        this.a = str;
-        str.getClass();
-        i = 3;
-        switch (str) {
-            case "image/jpeg":
-            case "image/png":
-                i = 4;
-                ty6Var = (ty6) mj2Var.h;
-                ty6Var = ty6Var == null ? new ty6(i) : ty6Var;
-                bundle = ty6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) mj2Var.e;
-                if (str2 != null) {
-                    sb.append(str2);
-                }
-                str3 = (String) mj2Var.f;
-                if (str3 != null) {
-                    sb2.append(str3);
-                }
-                i2 = mj2Var.a;
-                if (i2 != 0 && mj2Var.b != 0) {
-                    ty6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i3 = mj2Var.b;
-                    ty6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i3);
-                    if (sb2.length() > 0) {
-                        sb2.append(' ');
-                    }
-                    sb2.append("(");
-                    sb2.append(mj2Var.a);
-                    sb2.append("x");
-                    sb2.append(mj2Var.b);
-                    sb2.append(")");
-                }
-                if (sb.length() > 0) {
-                    ty6Var.b("com.google.android.gms.cast.metadata.TITLE", sb.toString());
-                } else {
-                    ty6Var.b("com.google.android.gms.cast.metadata.TITLE", "No Title");
-                }
-                if (sb2.length() > 0) {
-                    ty6Var.b("com.google.android.gms.cast.metadata.SUBTITLE", sb2.toString());
-                    break;
-                }
-                break;
-            case "application/x-mpegURL":
-            case "video/mp4":
-                i = 1;
-                ty6Var = (ty6) mj2Var.h;
-                if (ty6Var == null) {
-                }
-                bundle = ty6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) mj2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) mj2Var.f;
-                if (str3 != null) {
-                }
-                i2 = mj2Var.a;
-                if (i2 != 0) {
-                    ty6.c(2, "com.google.android.gms.cast.metadata.WIDTH");
-                    bundle.putInt("com.google.android.gms.cast.metadata.WIDTH", i2);
-                    int i32 = mj2Var.b;
-                    ty6.c(2, "com.google.android.gms.cast.metadata.HEIGHT");
-                    bundle.putInt("com.google.android.gms.cast.metadata.HEIGHT", i32);
-                    if (sb2.length() > 0) {
-                    }
-                    sb2.append("(");
-                    sb2.append(mj2Var.a);
-                    sb2.append("x");
-                    sb2.append(mj2Var.b);
-                    sb2.append(")");
-                    break;
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
-                break;
-            default:
-                if (!str.startsWith("audio/")) {
-                    ty6Var = null;
-                    break;
-                }
-                ty6Var = (ty6) mj2Var.h;
-                if (ty6Var == null) {
-                }
-                bundle = ty6Var.b;
-                sb = new StringBuilder();
-                sb2 = new StringBuilder();
-                str2 = (String) mj2Var.e;
-                if (str2 != null) {
-                }
-                str3 = (String) mj2Var.f;
-                if (str3 != null) {
-                }
-                i2 = mj2Var.a;
-                if (i2 != 0) {
-                }
-                if (sb.length() > 0) {
-                }
-                if (sb2.length() > 0) {
-                }
-                break;
+    public nj2(ContextThemeWrapper contextThemeWrapper, xr8 xr8Var, si8 si8Var) {
+        this.c = si8Var;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
+        this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
+        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
+        c8 c = t7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, fi6.M0(2131753742, null), false, null);
+        c.setOnClickListener(new g80(xr8Var, (byte) 2));
+        c.d(-328966, -328966);
+        c.setSelectorColor(268435455);
+        View b6Var = new b6(contextThemeWrapper, (byte) 7);
+        b6Var.setMinimumWidth(bm.M(196.0f));
+        b6Var.setBackgroundColor(-15198184);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b6Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) b6Var.getLayoutParams();
+        if (fi6.a0) {
+            layoutParams.gravity = 5;
         }
-        this.b = ty6Var;
-        this.c = (Uri) mj2Var.g;
-        this.d = (String) mj2Var.d;
-        this.e = mj2Var.a;
-        this.f = mj2Var.b;
+        layoutParams.width = -1;
+        layoutParams.height = bm.M(8.0f);
+        b6Var.setLayoutParams(layoutParams);
+        LinearLayout linearLayout = new LinearLayout(contextThemeWrapper);
+        this.b = linearLayout;
+        linearLayout.setOrientation(1);
+        actionBarPopupWindow$ActionBarPopupWindowLayout.addView(linearLayout);
     }
 }

@@ -1,10 +1,56 @@
 // default package
 
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import android.view.Surface;
+import java.util.List;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-@Retention(RetentionPolicy.RUNTIME)
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public @interface hqc {
+public interface hqc {
+    boolean a();
+
+    Surface b();
+
+    void c(float f);
+
+    void d(Surface surface, fwa fwaVar);
+
+    void e();
+
+    void f();
+
+    void g(fs4 fs4Var, long j, int i, List list);
+
+    void h(long j);
+
+    void i();
+
+    void j(int i);
+
+    void k();
+
+    boolean l(long j, ot6 ot6Var);
+
+    boolean m(fs4 fs4Var);
+
+    void n(boolean z);
+
+    void o(List list);
+
+    void p(long j, long j2);
+
+    void q(boolean z);
+
+    boolean r(boolean z);
+
+    void release();
+
+    void s(uoc uocVar);
+
+    void t();
+
+    void u(pd3 pd3Var);
+
+    boolean v();
+
+    void w();
 }

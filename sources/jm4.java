@@ -1,34 +1,48 @@
 // default package
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.content.SharedPreferences;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class jm4 implements OnSuccessListener, OnFailureListener {
-    public final /* synthetic */ fm3 a;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class jm4 {
+    public final ne1 a;
 
-    public /* synthetic */ jm4(fm3 fm3Var) {
-        this.a = fm3Var;
+    public jm4(ne1 ne1Var) {
+        this.a = ne1Var;
     }
 
-    @Override // com.google.android.gms.tasks.OnFailureListener
-    public final void onFailure(Exception exc) {
-        lf4.g(exc, true);
-        this.a.a(Collections.EMPTY_LIST);
-    }
-
-    @Override // com.google.android.gms.tasks.OnSuccessListener
-    public final void onSuccess(Object obj) {
-        ArrayList arrayList = new ArrayList();
-        for (dmc dmcVar : (List) obj) {
-            if (dmcVar.c == 1) {
-                arrayList.add(dmcVar);
+    public final void a() {
+        ne1 ne1Var = this.a;
+        Boolean bool = Boolean.TRUE;
+        k93 k93Var = (k93) ne1Var.b;
+        synchronized (k93Var) {
+            k93Var.f = false;
+            k93Var.g = bool;
+            SharedPreferences.Editor edit = k93Var.a.edit();
+            edit.putBoolean("firebase_crashlytics_collection_enabled", true);
+            edit.apply();
+            synchronized (k93Var.c) {
+                try {
+                    boolean a = k93Var.a();
+                    boolean z = k93Var.e;
+                    if (a) {
+                        if (!z) {
+                            k93Var.d.trySetResult(null);
+                            k93Var.e = true;
+                        }
+                    } else if (z) {
+                        k93Var.d = new TaskCompletionSource();
+                        k93Var.e = false;
+                    }
+                } finally {
+                }
             }
         }
-        this.a.a(arrayList);
+    }
+
+    public final void b(String str, String str2) {
+        ne1 ne1Var = this.a;
+        ((y23) ((s37) ne1Var.n).b).a(new ip1(ne1Var, str, str2, (byte) 29));
     }
 }

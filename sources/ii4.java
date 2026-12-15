@@ -1,121 +1,58 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ii4 extends si4 {
-    public final /* synthetic */ ji4 F;
+public final /* synthetic */ class ii4 implements vd, qf9 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ kj4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ii4(ji4 ji4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.F = ji4Var;
+    public /* synthetic */ ii4(kj4 kj4Var, byte b) {
+        this.a = b;
+        this.b = kj4Var;
     }
 
-    @Override // si4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        ki4 ki4Var = this.F.d;
-        ki4Var.Q1.remove(tL_exportedChatlistInvite);
-        ki4Var.W0();
-        ki4Var.X0(true);
-    }
-
-    @Override // si4
-    public final void c() {
-        uz5 I = uz5.I(this.F.d.c, null, this);
-        final byte b = 0;
-        I.b(R.drawable.msg_copy, jh6.M0(2131751721, null), new Runnable(this) { // from class: hi4
-            public final /* synthetic */ ii4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                ii4 ii4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        String str = ii4Var.y;
-                        if (str != null && am.g(str)) {
-                            new m41(ii4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        ii4Var.d();
-                        break;
-                    default:
-                        ii4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, jh6.M0(2131750427, null), new Runnable(this) { // from class: hi4
-            public final /* synthetic */ ii4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                ii4 ii4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = ii4Var.y;
-                        if (str != null && am.g(str)) {
-                            new m41(ii4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        ii4Var.d();
-                        break;
-                    default:
-                        ii4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b3 = 2;
-        I.b(R.drawable.msg_delete, jh6.M0(2131751493, null), new Runnable(this) { // from class: hi4
-            public final /* synthetic */ ii4 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                ii4 ii4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = ii4Var.y;
-                        if (str != null && am.g(str)) {
-                            new m41(ii4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        ii4Var.d();
-                        break;
-                    default:
-                        ii4Var.a();
-                        break;
-                }
-            }
-        }, true);
-        if (jh6.a0) {
-            I.i = (byte) 3;
+    @Override // qf9
+    public final boolean c(int i, View view) {
+        kj4 kj4Var = this.b;
+        bj4 bj4Var = (bj4) kj4Var.Q.get(i);
+        if (bj4Var == null || !(view instanceof tkc)) {
+            return false;
         }
-        I.c0();
+        tkc tkcVar = (tkc) view;
+        kj4Var.C0(bj4Var, tkcVar.getName(), tkcVar.getCurrentObject(), bj4Var.g);
+        return true;
+    }
+
+    @Override // vd
+    public final void o(de deVar, int i) {
+        byte b = this.a;
+        kj4 kj4Var = this.b;
+        switch (b) {
+            case 0:
+                kj4Var.x0();
+                break;
+            case 1:
+            default:
+                kj4Var.finishFragment();
+                break;
+            case 2:
+                de deVar2 = null;
+                if (kj4Var.getParentActivity() != null) {
+                    de deVar3 = new de(3, null, kj4Var.getParentActivity());
+                    deVar3.j0 = false;
+                    deVar3.show();
+                    deVar2 = deVar3;
+                }
+                TLRPC.TL_messages_updateDialogFilter tL_messages_updateDialogFilter = new TLRPC.TL_messages_updateDialogFilter();
+                tL_messages_updateDialogFilter.id = kj4Var.r.a;
+                kj4Var.getConnectionsManager().sendRequest(tL_messages_updateDialogFilter, new lz3(kj4Var, deVar2, (byte) 2));
+                break;
+            case 3:
+                kj4Var.x0();
+                break;
+        }
     }
 }

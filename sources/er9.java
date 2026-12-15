@@ -1,21 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
 public interface er9 {
-    void a();
+    void E(fr9 fr9Var, View view);
 
-    void b(int i, int i2);
+    void F();
 
-    void c(TLRPC.Photo photo);
+    q06 G(View view);
 
-    void d(TLRPC.Document document);
+    void H();
 
-    void e(TLRPC.Document document);
+    void K(dr9 dr9Var, View view);
 
-    void f(TLRPC.Document document);
+    boolean a(float f);
 
-    void g(float f);
+    void b(cv9 cv9Var, String str);
+
+    void i(int i);
+
+    void n();
+
+    void o();
+
+    void onContentChanged();
+
+    void r(vo9 vo9Var, boolean z);
+
+    void u();
+
+    void w(wl0 wl0Var);
+
+    void x(int i);
 }

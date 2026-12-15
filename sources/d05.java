@@ -1,82 +1,125 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
+import android.graphics.Bitmap;
+import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class d05 extends LinearLayout {
-    public final yz4 a;
-    public final lf0 b;
-    public final f05 c;
-    public final TextView d;
-    public final TextView e;
-    public final TextView f;
-    public final /* synthetic */ g05 h;
+public final /* synthetic */ class d05 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ab9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public d05(g05 g05Var, Context context) {
-        super(context);
-        this.h = g05Var;
-        setOrientation(0);
-        setGravity(16);
-        setOutlineProvider(null);
-        Object obj = g05.N1;
-        ewb ewbVar = g05Var.H0;
-        int i = g05Var.x1;
-        yz4 yz4Var = new yz4(context, ewbVar);
-        this.a = yz4Var;
-        addView(yz4Var, b1f.t(18, 18, 16, 20, 0, 0, 0));
-        FrameLayout frameLayout = new FrameLayout(context);
-        lf0 lf0Var = new lf0(context);
-        this.b = lf0Var;
-        byte b = g05Var.h1;
-        int i2 = b == 3 ? 24 : 28;
-        frameLayout.addView(lf0Var, b1f.e(i2, i2, 17));
-        f05 f05Var = new f05(context);
-        this.c = f05Var;
-        frameLayout.addView(f05Var, b1f.e(24, 24, 17));
-        if (b == 3) {
-            lf0Var.setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.SRC_IN));
+    public /* synthetic */ d05(ab9 ab9Var, byte b) {
+        this.a = b;
+        this.b = ab9Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        Bitmap createBitmap;
+        boolean z;
+        byte b = this.a;
+        byte b2 = 1;
+        ab9 ab9Var = this.b;
+        switch (b) {
+            case 0:
+                ab9Var.D(false);
+                break;
+            case 1:
+                ab9Var.getClass();
+                try {
+                    ol0 ol0Var = ab9Var.C0;
+                    if (ol0Var != null) {
+                        ol0Var.c();
+                    }
+                } catch (Throwable unused) {
+                }
+                bm.f3(ab9Var.A0);
+                break;
+            case 2:
+                ab9Var.Q = null;
+                ab9Var.l();
+                break;
+            case 3:
+                ab9Var.Y = true;
+                if ((!ab9Var.l0 && ab9Var.X) || (ab9Var.R == null && ab9Var.S != null)) {
+                    ab9Var.t();
+                }
+                ab9Var.l();
+                break;
+            case 4:
+                if (!ab9Var.m0 && !ab9Var.W && ab9Var.f() && ab9Var.P == null) {
+                    ab9Var.y0 = true;
+                    if (ab9.U0 == null) {
+                        ab9.k();
+                    }
+                    ol0.A++;
+                    rr3 rr3Var = ab9.U0;
+                    d05 d05Var = new d05(ab9Var, b2);
+                    ab9Var.P = d05Var;
+                    rr3Var.postRunnable(d05Var);
+                    break;
+                }
+                break;
+            case 5:
+                if (ab9Var.P != null) {
+                    ol0.d();
+                    ab9Var.P = null;
+                }
+                ab9Var.y0 = false;
+                ab9Var.l();
+                Runnable runnable = ab9Var.B0;
+                if (runnable != null) {
+                    runnable.run();
+                    ab9Var.B0 = null;
+                    break;
+                }
+                break;
+            case 6:
+                try {
+                    i = ab9Var.e();
+                    if (i == 1) {
+                        if (ab9Var.T != null) {
+                            createBitmap = ab9Var.T;
+                            z = true;
+                        } else {
+                            createBitmap = Bitmap.createBitmap(ab9Var.b, ab9Var.c, ab9Var.H ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
+                            ab9Var.T = createBitmap;
+                            z = false;
+                        }
+                        int x = ab9Var.x(createBitmap, z);
+                        if (x == 1) {
+                            ab9Var.S = createBitmap;
+                            ab9Var.d();
+                        }
+                        i = x;
+                    }
+                } catch (Exception e) {
+                    zf4.g(e, true);
+                    i = 2;
+                }
+                if (i == 1) {
+                    ab9Var.H0 = 0;
+                    bm.f3(ab9Var.x0);
+                } else if (i == 2) {
+                    bm.g3(ab9Var.w0, ab9Var.H0);
+                    ab9Var.H0 = Math.min((Math.max(ab9Var.H0, 2) * 3) / 2, 2000);
+                } else if (i == 3) {
+                    bm.f3(ab9Var.w0);
+                }
+                CountDownLatch countDownLatch = ab9Var.V;
+                if (countDownLatch != null) {
+                    countDownLatch.countDown();
+                    break;
+                }
+                break;
+            case 7:
+                ab9Var.h();
+                break;
+            default:
+                ab9Var.start();
+                break;
         }
-        addView(frameLayout, b1f.t(28, 28, 16, 14, 0, 0, 0));
-        TextView textView = new TextView(context);
-        this.d = textView;
-        textView.setTextSize(1, 15.0f);
-        textView.setTextColor(i);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        if (b == 0) {
-            textView.setTypeface(am.o());
-        }
-        addView(textView, b1f.q(-2, -2, 0.0f, 16, 10, 0, 0, 0));
-        TextView textView2 = new TextView(context);
-        this.e = textView2;
-        textView2.setTextSize(1, 10.0f);
-        textView2.setTextColor(-14509328);
-        textView2.setGravity(17);
-        textView2.setPadding(am.M(5.0f), 0, am.M(5.0f), 0);
-        textView2.setBackground(jwb.b0(am.M(7.0f), jwb.r1(0.1f, -14509328)));
-        addView(textView2, b1f.q(-2, 15, 0.0f, 16, 6, 0, 0, 0));
-        addView(new View(context), b1f.l(1.0f, 0, 1));
-        TextView textView3 = new TextView(context);
-        this.f = textView3;
-        textView3.setTextSize(1, 15.0f);
-        textView3.setTypeface(am.o());
-        textView3.setTextColor(i);
-        textView3.setSingleLine();
-        Drawable mutate = context.getResources().getDrawable(R.drawable.mini_gram_14_color).mutate();
-        mutate.setBounds(0, 0, am.M(13.0f), am.M(13.0f));
-        textView3.setCompoundDrawables(mutate, null, null, null);
-        textView3.setCompoundDrawablePadding(am.M(3.0f));
-        addView(textView3, b1f.q(-2, -2, 0.0f, 16, 8, 0, 20, 0));
     }
 }

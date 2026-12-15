@@ -1,21 +1,50 @@
 // default package
 
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cg2 extends zyb {
-    public final /* synthetic */ byte m2;
+public final class cg2 extends gd9 {
+    public float n1;
+    public long o1;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ cg2(Object obj, Bitmap bitmap, boolean z, byte b) {
-        super(obj, bitmap, z);
-        this.m2 = b;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        long min = Math.min(16L, System.currentTimeMillis() - this.o1);
+        this.o1 = System.currentTimeMillis();
+        RectF rectF = bm.P;
+        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
+        canvas.saveLayerAlpha(rectF, (int) (this.n1 * 255.0f), 31);
+        super.draw(canvas);
+        canvas.restore();
+        if (!isEnabled()) {
+            float f = this.n1;
+            if (f != 0.0f) {
+                this.n1 = ds1.w(min, 150.0f, f, 0.0f);
+                invalidate();
+                if (this.n1 == 0.0f) {
+                    setVisibility(8);
+                    return;
+                }
+                return;
+            }
+        }
+        if (isEnabled()) {
+            float f2 = this.n1;
+            if (f2 != 1.0f) {
+                this.n1 = a37.w(min, 150.0f, f2, 1.0f);
+                invalidate();
+            }
+        }
     }
 
-    @Override // zyb
-    public final boolean X0() {
-        byte b = this.m2;
-        return true;
+    @Override // android.view.View
+    public final void setVisibility(int i) {
+        super.setVisibility(i);
+        if (i != 8 || this.n1 == 0.0f) {
+            return;
+        }
+        this.n1 = 0.0f;
     }
 }

@@ -1,30 +1,110 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.content.res.TypedArray;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class sq extends cs4 {
-    public final /* synthetic */ br s;
-    public final /* synthetic */ er w;
+public final class sq extends vj2 {
+    public boolean E;
+    public final rq r;
+    public Drawable s;
+    public ColorStateList w;
+    public PorterDuff.Mode x;
+    public boolean y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sq(er erVar, er erVar2, br brVar) {
-        super(erVar2);
-        this.w = erVar;
-        this.s = brVar;
+    public sq(rq rqVar) {
+        super((Object) rqVar, (byte) 1);
+        this.w = null;
+        this.x = null;
+        this.y = false;
+        this.E = false;
+        this.r = rqVar;
     }
 
-    @Override // cs4
-    public final msa b() {
-        return this.s;
-    }
-
-    @Override // cs4
-    public final boolean c() {
-        er erVar = this.w;
-        if (erVar.getInternalPopup().a()) {
-            return true;
+    public final void S() {
+        Drawable drawable = this.s;
+        if (drawable != null) {
+            if (this.y || this.E) {
+                Drawable mutate = drawable.mutate();
+                this.s = mutate;
+                if (this.y) {
+                    mutate.setTintList(this.w);
+                }
+                if (this.E) {
+                    this.s.setTintMode(this.x);
+                }
+                if (this.s.isStateful()) {
+                    this.s.setState(this.r.getDrawableState());
+                }
+            }
         }
-        erVar.f.m(vq.b(erVar), vq.a(erVar));
-        return true;
+    }
+
+    public final void T(Canvas canvas) {
+        if (this.s != null) {
+            int max = this.r.getMax();
+            if (max > 1) {
+                int intrinsicWidth = this.s.getIntrinsicWidth();
+                int intrinsicHeight = this.s.getIntrinsicHeight();
+                int i = intrinsicWidth >= 0 ? intrinsicWidth / 2 : 1;
+                int i2 = intrinsicHeight >= 0 ? intrinsicHeight / 2 : 1;
+                this.s.setBounds(-i, -i2, i, i2);
+                float width = ((r0.getWidth() - r0.getPaddingLeft()) - r0.getPaddingRight()) / max;
+                int save = canvas.save();
+                canvas.translate(r0.getPaddingLeft(), r0.getHeight() / 2);
+                for (int i3 = 0; i3 <= max; i3++) {
+                    this.s.draw(canvas);
+                    canvas.translate(width, 0.0f);
+                }
+                canvas.restoreToCount(save);
+            }
+        }
+    }
+
+    @Override // vj2
+    public final void z(AttributeSet attributeSet, int i) {
+        super.z(attributeSet, R.attr.seekBarStyle);
+        rq rqVar = this.r;
+        Context context = rqVar.getContext();
+        int[] iArr = va9.g;
+        ym9 v = ym9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
+        TypedArray typedArray = (TypedArray) v.c;
+        jrc.k(rqVar, rqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
+        Drawable p = v.p(0);
+        if (p != null) {
+            rqVar.setThumb(p);
+        }
+        Drawable o = v.o(1);
+        Drawable drawable = this.s;
+        if (drawable != null) {
+            drawable.setCallback(null);
+        }
+        this.s = o;
+        if (o != null) {
+            o.setCallback(rqVar);
+            o.setLayoutDirection(rqVar.getLayoutDirection());
+            if (o.isStateful()) {
+                o.setState(rqVar.getDrawableState());
+            }
+            S();
+        }
+        rqVar.invalidate();
+        if (typedArray.hasValue(3)) {
+            this.x = zt3.b(typedArray.getInt(3, -1), this.x);
+            this.E = true;
+        }
+        if (typedArray.hasValue(2)) {
+            this.w = v.m(2);
+            this.y = true;
+        }
+        v.z();
+        S();
     }
 }

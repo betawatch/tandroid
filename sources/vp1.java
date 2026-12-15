@@ -1,58 +1,32 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vp1 implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ int d;
-    public final /* synthetic */ Object e;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ a00 b;
 
-    public /* synthetic */ vp1(int i, int i2, String str, boolean z) {
-        this.e = str;
-        this.b = i;
-        this.c = z;
-        this.d = i2;
+    public /* synthetic */ vp1(a00 a00Var, byte b) {
+        this.a = b;
+        this.b = a00Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        Object obj = this.e;
+        a00 a00Var = this.b;
         switch (b) {
             case 0:
-                hw1 hw1Var = (hw1) obj;
-                hw1Var.getMessagesController().b0(hw1Var.l6, ve2.T(hw1Var.e) ? hw1Var.l6 : 0L, this.b, this.d, this.c, new po1(hw1Var, (byte) 24));
+                bm.H3(a00Var);
                 break;
             default:
-                final String str = (String) obj;
-                TL_stars.getUniqueStarGift getuniquestargift = new TL_stars.getUniqueStarGift();
-                getuniquestargift.slug = str;
-                final int i = this.b;
-                ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
-                final int i2 = this.d;
-                final boolean z = this.c;
-                connectionsManager.sendRequest(getuniquestargift, new RequestDelegate() { // from class: c08
-                    @Override // org.telegram.tgnet.RequestDelegate
-                    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-                        am.f3(new n31(tLObject, i, z, i2, str));
-                    }
-                });
+                op8 op8Var = (op8) a00Var.g2;
+                yd2 yd2Var = op8Var.n;
+                if (yd2Var != null && yd2Var.getDelegate() != null) {
+                    op8Var.n.getDelegate().D1(op8Var.n, false);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ vp1(hw1 hw1Var, int i, int i2, boolean z) {
-        this.e = hw1Var;
-        this.b = i;
-        this.d = i2;
-        this.c = z;
     }
 }

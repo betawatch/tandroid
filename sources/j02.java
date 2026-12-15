@@ -16,7 +16,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class j02 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -32,28 +32,28 @@ public final class j02 extends FrameLayout {
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, b1f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        addView(imageView, x2f.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        addView(linearLayout, b1f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        addView(linearLayout, x2f.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(2, 16.0f);
         textView.setGravity(3);
-        hxb.X(textView, jwb.G6, null);
-        linearLayout.addView(textView, b1f.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
+        xyb.X(textView, vxb.A6, null);
+        linearLayout.addView(textView, x2f.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setTextSize(2, 13.0f);
         textView2.setGravity(3);
-        hxb.X(textView2, jwb.y6, null);
-        linearLayout.addView(textView2, b1f.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
-        setPadding(0, am.M(4.0f), 0, am.M(4.0f));
+        xyb.X(textView2, vxb.s6, null);
+        linearLayout.addView(textView2, x2f.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
+        setPadding(0, bm.M(4.0f), 0, bm.M(4.0f));
         if (z) {
             Switch r3 = new Switch(activity, null);
             this.f = r3;
             r3.setDrawIconType(1);
-            addView(r3, b1f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+            addView(r3, x2f.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
@@ -63,7 +63,7 @@ public final class j02 extends FrameLayout {
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.b) {
-                    canvas.drawRect(am.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), jwb.j0);
+                    canvas.drawRect(bm.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), vxb.h0);
                     break;
                 }
                 break;
@@ -77,17 +77,17 @@ public final class j02 extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 0:
-                if (!(view instanceof kua) || !this.b) {
+                if (!(view instanceof sva) || !this.b) {
                     return super.drawChild(canvas, view, j);
                 }
-                kua kuaVar = (kua) view;
+                sva svaVar = (sva) view;
                 canvas.save();
                 canvas.scale(0.8f, 0.8f);
-                canvas.translate(-am.M(12.0f), am.M(6.0f));
-                int color = kuaVar.getTextPaint().getColor();
-                kuaVar.getTextPaint().setColor(-1);
+                canvas.translate(-bm.M(12.0f), bm.M(6.0f));
+                int color = svaVar.getTextPaint().getColor();
+                svaVar.getTextPaint().setColor(-1);
                 boolean drawChild = super.drawChild(canvas, view, j);
-                kuaVar.getTextPaint().setColor(color);
+                svaVar.getTextPaint().setColor(color);
                 canvas.restore();
                 return drawChild;
             default:
@@ -103,13 +103,13 @@ public final class j02 extends FrameLayout {
                 RectF rectF = (RectF) this.d;
                 if (this.b) {
                     canvas.save();
-                    int M = am.M(26.0f);
-                    canvas.translate(am.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
+                    int M = bm.M(26.0f);
+                    canvas.translate(bm.M(5.0f), (getMeasuredHeight() - M) / 2.0f);
                     float f = M;
-                    rectF.set(-am.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
+                    rectF.set(-bm.M(5.0f), 0.0f, getMeasuredWidth() - getPaddingEnd(), f);
                     float f2 = f / 2.0f;
                     canvas.drawRoundRect(rectF, f2, f2, (Paint) this.e);
-                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - am.M(6.0f)) - drawable.getIntrinsicWidth(), am.M(5.0f));
+                    canvas.translate(((getMeasuredWidth() - getPaddingEnd()) - bm.M(6.0f)) - drawable.getIntrinsicWidth(), bm.M(5.0f));
                     drawable.draw(canvas);
                     canvas.restore();
                     break;
@@ -136,7 +136,7 @@ public final class j02 extends FrameLayout {
                     sb.append("\n");
                     sb.append((Object) ((TextView) this.e).getText());
                     sb.append("\n");
-                    sb.append(jh6.M0(r0.h ? 2131747550 : 2131747552, null));
+                    sb.append(fi6.M0(r0.h ? 2131747534 : 2131747536, null));
                     accessibilityNodeInfo.setText(sb.toString());
                     break;
                 }
@@ -165,15 +165,15 @@ public final class j02 extends FrameLayout {
         this.d = new RectF();
         this.e = new Paint(1);
         this.b = false;
-        kua kuaVar = new kua(activity);
-        this.c = kuaVar;
-        addView(kuaVar, b1f.c(-1.0f, -1));
+        sva svaVar = new sva(activity);
+        this.c = svaVar;
+        addView(svaVar, x2f.c(-1.0f, -1));
         setWillNotDraw(false);
         Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
         this.f = drawable;
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         setClipToPadding(false);
         setClipChildren(false);
-        n7f.a(this);
+        h9f.a(this);
     }
 }

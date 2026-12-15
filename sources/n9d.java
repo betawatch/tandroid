@@ -1,112 +1,112 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import android.os.SystemClock;
-import android.util.Log;
-import org.telegram.utils.twidget.n;
-import org.telegram.utils.twidget.o;
-import org.telegram.utils.twidget.x;
+import java.net.URI;
+import java.security.SecureRandom;
+import java.util.TreeMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.net.SocketFactory;
+import javax.net.ssl.SSLSocketFactory;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class n9d implements ServiceConnection, IBinder.DeathRecipient {
-    public final /* synthetic */ x E;
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public volatile wq5 d;
-    public int e;
-    public int f;
-    public boolean h;
-    public boolean n;
-    public boolean r;
-    public long s;
-    public volatile int w;
-    public final long x = SystemClock.uptimeMillis();
-    public final j2d y = new j2d(this, (byte) 11);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class n9d {
+    public final kle a;
+    public short b;
 
-    public n9d(x xVar, int i, boolean z, boolean z2) {
-        this.E = xVar;
-        this.a = i;
-        this.b = z;
-        this.c = z2;
+    public n9d() {
+        kle kleVar = new kle();
+        new TreeMap(String.CASE_INSENSITIVE_ORDER).clear();
+        this.a = kleVar;
     }
 
-    @Override // android.os.IBinder.DeathRecipient
-    public final void binderDied() {
-        this.E.r(this, "died");
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        this.E.r(this, "died");
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onNullBinding(ComponentName componentName) {
-        this.E.r(this, "no binding");
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v8, types: [wq5] */
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        vq5 vq5Var;
-        synchronized (this.E.a) {
-            if (this.n) {
-                return;
-            }
-            try {
-                iBinder.linkToDeath(this, 0);
-                int i = n.b;
-                IInterface queryLocalInterface = iBinder.queryLocalInterface("org.telegram.utils.twidget.IWidgetEngine");
-                if (queryLocalInterface == null || !(queryLocalInterface instanceof wq5)) {
-                    vq5 vq5Var2 = new vq5();
-                    vq5Var2.a = iBinder;
-                    vq5Var = vq5Var2;
-                } else {
-                    vq5Var = (wq5) queryLocalInterface;
-                }
-                try {
-                    try {
-                        vq5Var.v(o.b());
-                        this.d = vq5Var;
-                        if (o21.a) {
-                            StringBuilder sb = new StringBuilder("process ");
-                            sb.append(this.a);
-                            sb.append(" up in ");
-                            sb.append(SystemClock.uptimeMillis() - this.x);
-                            sb.append(" ms");
-                            sb.append(this.b ? " (app zygote)" : "");
-                            Log.d("WidgetEngine", sb.toString());
-                        }
-                        if (this.r) {
-                            try {
-                                vq5Var.L();
-                            } catch (RemoteException unused) {
-                            }
-                        }
-                        this.E.a.notifyAll();
-                    } catch (RuntimeException e) {
-                        String message = e.getMessage();
-                        if (message != null && message.startsWith("Widget engine: libtwidget did not load")) {
-                            this.E.t("Widget engine: libtwidget did not load", message);
-                        }
-                        this.E.p(this);
+    public final k9d a(String str) {
+        String str2;
+        boolean z;
+        String str3;
+        Matcher matcher;
+        Matcher matcher2;
+        short s = this.b;
+        if (str == null) {
+            ei6.j("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            ei6.j("The given timeout value is negative.");
+            return null;
+        }
+        URI create = URI.create(str);
+        if (create == null) {
+            ei6.j("The given URI is null.");
+            return null;
+        }
+        if (s < 0) {
+            ei6.j("The given timeout value is negative.");
+            return null;
+        }
+        String scheme = create.getScheme();
+        String userInfo = create.getUserInfo();
+        SecureRandom secureRandom = um7.a;
+        String host = create.getHost();
+        if (host == null) {
+            String rawAuthority = create.getRawAuthority();
+            host = (rawAuthority == null || (matcher2 = Pattern.compile("^(.*@)?([^:]+)(:\\d+)?$").matcher(rawAuthority)) == null || !matcher2.matches()) ? null : matcher2.group(2);
+            if (host == null) {
+                String uri = create.toString();
+                if (uri == null || (matcher = Pattern.compile("^\\w+://([^@/]*@)?([^:/]+)(:\\d+)?(/.*)?$").matcher(uri)) == null || !matcher.matches()) {
+                    str2 = null;
+                    int port = create.getPort();
+                    String rawPath = create.getRawPath();
+                    String rawQuery = create.getRawQuery();
+                    if (scheme != null || scheme.length() == 0) {
+                        ei6.j("The scheme part is empty.");
+                        return null;
                     }
-                } catch (RemoteException unused2) {
+                    if ("wss".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme)) {
+                        z = true;
+                    } else {
+                        if (!"ws".equalsIgnoreCase(scheme) && !"http".equalsIgnoreCase(scheme)) {
+                            ei6.j("Bad scheme: ".concat(scheme));
+                            return null;
+                        }
+                        z = false;
+                    }
+                    if (str2 == null || str2.length() == 0) {
+                        ei6.j("The host part is empty.");
+                        return null;
+                    }
+                    if (rawPath == null || rawPath.length() == 0) {
+                        str3 = "/";
+                    } else {
+                        if (!rawPath.startsWith("/")) {
+                            rawPath = "/".concat(rawPath);
+                        }
+                        str3 = rawPath;
+                    }
+                    int i = port >= 0 ? port : z ? 443 : 80;
+                    this.a.getClass();
+                    kxa kxaVar = new kxa(z ? SSLSocketFactory.getDefault() : SocketFactory.getDefault(), new ua(str2, i), s, null, null);
+                    kxaVar.d = 1;
+                    kxaVar.e = (short) 250;
+                    kxaVar.f = true;
+                    if (port >= 0) {
+                        str2 = str2 + ":" + port;
+                    }
+                    if (rawQuery != null) {
+                        str3 = go4.x(str3, "?", rawQuery);
+                    }
+                    return new k9d(z, userInfo, str2, str3, kxaVar);
                 }
-            } catch (RemoteException unused3) {
+                host = matcher.group(2);
             }
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        this.E.r(this, "died");
+        str2 = host;
+        int port2 = create.getPort();
+        String rawPath2 = create.getRawPath();
+        String rawQuery2 = create.getRawQuery();
+        if (scheme != null) {
+        }
+        ei6.j("The scheme part is empty.");
+        return null;
     }
 }

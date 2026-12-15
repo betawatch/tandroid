@@ -1,27 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.ClipDescription;
+import android.net.Uri;
+import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ow5 extends c4 {
-    public static final Parcelable.Creator<ow5> CREATOR = new qdf(8);
-    public String a;
-    public String b;
-    public int c;
+public final class ow5 implements pw5 {
+    public final InputContentInfo a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.l(parcel, 2, this.a);
-        i7f.l(parcel, 3, this.b);
-        int i2 = this.c;
-        if (i2 != 1 && i2 != 2 && i2 != 3) {
-            i2 = 0;
-        }
-        i7f.q(parcel, 4, 4);
-        parcel.writeInt(i2);
-        i7f.s(parcel, r);
+    public ow5(Uri uri, ClipDescription clipDescription, Uri uri2) {
+        this.a = new InputContentInfo(uri, clipDescription, uri2);
+    }
+
+    @Override // pw5
+    public final Uri e() {
+        return this.a.getContentUri();
+    }
+
+    @Override // pw5
+    public final ClipDescription getDescription() {
+        return this.a.getDescription();
+    }
+
+    @Override // pw5
+    public final void h() {
+        this.a.requestPermission();
+    }
+
+    @Override // pw5
+    public final Uri i() {
+        return this.a.getLinkUri();
+    }
+
+    @Override // pw5
+    public final Object l() {
+        return this.a;
+    }
+
+    @Override // pw5
+    public final void n() {
+        this.a.releasePermission();
+    }
+
+    public ow5(Object obj) {
+        this.a = (InputContentInfo) obj;
     }
 }

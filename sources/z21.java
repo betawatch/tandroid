@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public abstract class z21 extends i31 {
     private y21 button;
     private int childrenMeasuredWidth;
-    ewb resourcesProvider;
+    rxb resourcesProvider;
     public x31 timerView;
     private boolean wrapWidth;
 
-    public z21(Context context, ewb ewbVar) {
-        super(context, ewbVar);
-        this.resourcesProvider = ewbVar;
+    public z21(Context context, rxb rxbVar) {
+        super(context, rxbVar);
+        this.resourcesProvider = rxbVar;
     }
 
     public y21 getButton() {
@@ -27,7 +27,7 @@ public abstract class z21 extends i31 {
     public void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
         y21 y21Var = this.button;
         if (y21Var != null && view != y21Var) {
-            i2 = j10.A(12.0f, y21Var.getMeasuredWidth(), i2);
+            i2 = ds1.k(12.0f, y21Var.getMeasuredWidth(), i2);
         }
         super.measureChildWithMargins(view, i, i2, i3, i4);
         if (view != this.button) {
@@ -58,7 +58,7 @@ public abstract class z21 extends i31 {
         this.button = y21Var;
         if (y21Var != null) {
             addCallback(y21Var);
-            addView(y21Var, 0, b1f.h(-2.0f, -2.0f, 8388629));
+            addView(y21Var, 0, x2f.h(-2.0f, -2.0f, 8388629));
         }
     }
 
@@ -66,7 +66,7 @@ public abstract class z21 extends i31 {
         x31 x31Var = new x31(getContext(), this.resourcesProvider);
         this.timerView = x31Var;
         x31Var.b = 5000L;
-        addView(x31Var, b1f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(x31Var, x2f.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public void setWrapWidth() {

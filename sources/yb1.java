@@ -1,44 +1,15 @@
 // default package
 
-import org.telegram.messenger.camera.CameraView;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public interface yb1 {
+    void I(String str);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class yb1 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ CameraView b;
+    void P1(oo7 oo7Var);
 
-    public /* synthetic */ yb1(CameraView cameraView, byte b) {
-        this.a = b;
-        this.b = cameraView;
-    }
+    String c1();
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        CameraView cameraView = this.b;
-        switch (b) {
-            case 0:
-                cameraView.lambda$resetCamera$4();
-                break;
-            case 1:
-                cameraView.lambda$new$7();
-                break;
-            case 2:
-                cameraView.lambda$toggleDual$2();
-                break;
-            case 3:
-                cameraView.lambda$switchCamera$3();
-                break;
-            case 4:
-                cameraView.lambda$onSurfaceTextureDestroyed$5();
-                break;
-            case 5:
-                cameraView.onSurfaceTextureUpdatedInternal();
-                break;
-            default:
-                cameraView.lambda$enableDualInternal$0();
-                break;
-        }
-    }
+    boolean h0(String str, rb1 rb1Var);
+
+    void onDismiss();
 }

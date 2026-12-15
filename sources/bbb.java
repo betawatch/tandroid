@@ -1,147 +1,40 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.view.animation.AccelerateInterpolator;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class bbb extends FrameLayout {
-    public lf0 a;
-    public TLRPC.Document b;
-    public Object c;
-    public long d;
-    public boolean e;
-    public float f;
+public final class bbb {
+    public boolean a;
+    public String b;
+    public long c;
+    public am1 d;
+    public am1 e;
+    public String f;
+    public String g;
     public boolean h;
-    public ts8 n;
-    public boolean r;
-    public boolean s;
-    public ewb w;
+    public final byte i;
+    public final String j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
 
-    static {
-        new AccelerateInterpolator(0.5f);
+    /* JADX WARN: Multi-variable type inference failed */
+    public bbb(String str, int i) {
+        this.j = str;
+        this.i = i;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        boolean drawChild = super.drawChild(canvas, view, j);
-        lf0 lf0Var = this.a;
-        if (view == lf0Var) {
-            boolean z = this.e;
-            float f = 1.0f;
-            float f2 = 0.8f;
-            if ((z && this.f != 0.8f) || (!z && this.f != 1.0f)) {
-                long currentTimeMillis = System.currentTimeMillis();
-                long j2 = currentTimeMillis - this.d;
-                this.d = currentTimeMillis;
-                if (this.e) {
-                    float f3 = this.f;
-                    if (f3 != 0.8f) {
-                        f = f3 - (j2 / 400.0f);
-                        this.f = f;
-                        if (f < 0.8f) {
-                            this.f = 0.8f;
-                            f = f2;
-                        }
-                        lf0Var.setScaleX(f);
-                        lf0Var.setScaleY(this.f);
-                        lf0Var.invalidate();
-                        invalidate();
-                    }
-                }
-                f2 = (j2 / 400.0f) + this.f;
-                this.f = f2;
-                if (f2 > 1.0f) {
-                    this.f = 1.0f;
-                    lf0Var.setScaleX(f);
-                    lf0Var.setScaleY(this.f);
-                    lf0Var.invalidate();
-                    invalidate();
-                }
-                f = f2;
-                lf0Var.setScaleX(f);
-                lf0Var.setScaleY(this.f);
-                lf0Var.invalidate();
-                invalidate();
-            }
-        }
-        return drawChild;
-    }
-
-    public Object getParentObject() {
-        return this.c;
-    }
-
-    public y97 getSendAnimationData() {
-        lf0 lf0Var = this.a;
-        ImageReceiver imageReceiver = lf0Var.getImageReceiver();
-        if (!imageReceiver.E()) {
-            return null;
-        }
-        y97 y97Var = new y97();
-        lf0Var.getLocationInWindow(new int[2]);
-        y97Var.a = imageReceiver.r() + r2[0];
-        y97Var.b = imageReceiver.s() + r2[1];
-        y97Var.c = imageReceiver.N0;
-        return y97Var;
-    }
-
-    public TLRPC.Document getSticker() {
-        return this.b;
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (this.b == null) {
+    public final void a(int i, int i2, int i3, imc imcVar) {
+        if (this.k) {
             return;
         }
-        String str = null;
-        for (int i = 0; i < this.b.attributes.size(); i++) {
-            TLRPC.DocumentAttribute documentAttribute = this.b.attributes.get(i);
-            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
-                String str2 = documentAttribute.alt;
-                str = (str2 == null || str2.length() <= 0) ? null : documentAttribute.alt;
-            }
-        }
-        if (str != null) {
-            StringBuilder l = j10.l(str, " ");
-            l.append(jh6.M0(2131753921, null));
-            accessibilityNodeInfo.setText(l.toString());
-        } else {
-            accessibilityNodeInfo.setText(jh6.M0(2131753921, null));
-        }
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(getPaddingRight() + getPaddingLeft() + am.M(76.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(78.0f), TLObject.FLAG_30));
-    }
-
-    public void setClearsInputField(boolean z) {
-        this.h = z;
-    }
-
-    @Override // android.view.View
-    public void setPressed(boolean z) {
-        lf0 lf0Var = this.a;
-        if ((lf0Var.getImageReceiver().f1 != 0) != z) {
-            lf0Var.getImageReceiver().f1 = z ? 1 : 0;
-            lf0Var.invalidate();
-        }
-        super.setPressed(z);
-    }
-
-    public void setScaled(boolean z) {
-        this.e = z;
-        this.d = System.currentTimeMillis();
-        invalidate();
+        this.k = true;
+        TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph = new TL_stats.TL_loadAsyncGraph();
+        tL_loadAsyncGraph.token = this.f;
+        ConnectionsManager.getInstance(i).bindRequestToGuid(ConnectionsManager.getInstance(i).sendRequest(tL_loadAsyncGraph, new q2b(this, imcVar, (byte) 3), null, null, 0, i3, 1, true), i2);
     }
 }

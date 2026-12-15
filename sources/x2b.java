@@ -1,35 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import org.telegram.tgnet.tl.TL_stars;
+import android.content.Context;
+import android.view.MotionEvent;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class x2b extends AnimatorListenerAdapter {
-    public final /* synthetic */ z2b a;
+public final class x2b extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p4b b;
 
-    public x2b(z2b z2bVar) {
-        this.a = z2bVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ x2b(p4b p4bVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = p4bVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        z2b z2bVar = this.a;
-        jia jiaVar = z2bVar.q0;
-        z2bVar.A0 = z2bVar.z0;
-        z2bVar.d(z2bVar.c0);
-        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = z2bVar.e;
-        int i = 2 - z2bVar.z0;
-        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) z2bVar.e0.f;
-        t7b.f1(z2bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - z2bVar.z0].document, ru7.p2);
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) z2bVar.f0.f;
-        if (stargiftattributepattern != null) {
-            pm l = pm.l(djc.t0, 7, stargiftattributepattern.document);
-            l.m = true;
-            l.u();
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        p4b p4bVar = this.b;
+        switch (b) {
+            case 0:
+                if (p4bVar.W2.c(0)) {
+                    break;
+                }
+                break;
+            case 1:
+                if (p4bVar.W2.c(1)) {
+                    break;
+                }
+                break;
+            case 2:
+                if (p4bVar.W2.c(2)) {
+                    break;
+                }
+                break;
+            default:
+                if (p4bVar.W2.c(3)) {
+                    break;
+                }
+                break;
         }
-        am.r(jiaVar);
-        am.g3(jiaVar, 2500L);
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

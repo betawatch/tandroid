@@ -1,128 +1,127 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.voip.VoIPPreNotificationService;
+import java.util.HashMap;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.Wallet.c;
-import org.telegram.utils.twidget.z;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class otc implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ otc(Intent intent, TL_phone.PhoneCall phoneCall, Context context, int i, long j, boolean z) {
-        this.e = intent;
-        this.f = phoneCall;
-        this.h = context;
-        this.b = i;
-        this.c = j;
-        this.d = z;
+    public /* synthetic */ otc(stc stcVar, boolean z, iq3 iq3Var) {
+        this.a = (byte) 0;
+        this.c = stcVar;
+        this.b = z;
+        this.d = iq3Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // java.lang.Runnable
     public final void run() {
-        q9d q9dVar;
-        TLRPC.User user;
-        switch (this.a) {
+        int i;
+        TLRPC.WallPaperSettings wallPaperSettings;
+        boolean z;
+        TLRPC.WallPaperSettings wallPaperSettings2;
+        TLRPC.WallPaperSettings wallPaperSettings3;
+        TLRPC.Document document;
+        byte b = this.a;
+        boolean z2 = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
             case 0:
-                VoIPPreNotificationService.lambda$show$1((Intent) this.e, (TL_phone.PhoneCall) this.f, (Context) this.h, this.b, this.c, this.d);
+                stc stcVar = (stc) obj2;
+                iq3 iq3Var = (iq3) obj;
+                ntc ntcVar = stcVar.r;
+                if (ntcVar != null) {
+                    ntcVar.detachCurrent();
+                    stcVar.r.d(z2);
+                }
+                if (iq3Var != null) {
+                    iq3Var.run();
+                    break;
+                }
+                break;
+            case 1:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$55((ArrayList) obj, z2);
                 break;
             default:
-                z zVar = (z) this.e;
-                int i = this.b;
-                long j = this.c;
-                JSONObject jSONObject = (JSONObject) this.f;
-                String str = (String) this.h;
-                boolean z = this.d;
-                if (!zVar.A && (q9dVar = zVar.R) != null) {
-                    if (i != 19) {
-                        wcf wcfVar = q9dVar.d;
-                        if (wcfVar == null) {
-                            q9dVar.b(3, null, j);
-                            break;
-                        } else {
-                            wcfVar.getClass();
-                            g9d g = j9d.g(q9dVar);
-                            if (g != null && g.i && (!z || j9d.G(g))) {
-                                TLRPC.TL_widgetQueryTypeData tL_widgetQueryTypeData = new TLRPC.TL_widgetQueryTypeData();
-                                tL_widgetQueryTypeData.with_wallet = z;
-                                j9d.x(g, q9dVar, j, tL_widgetQueryTypeData, str.getBytes(StandardCharsets.UTF_8));
-                                break;
-                            } else {
-                                q9dVar.b(3, null, j);
-                                break;
-                            }
-                        }
-                    } else if (q9dVar.d == null) {
-                        q9dVar.b(3, null, j);
-                        break;
-                    } else {
-                        g9d g2 = j9d.g(q9dVar);
-                        if (g2 != null) {
-                            long j2 = g2.n;
-                            if (j2 != 0) {
-                                user = li7.s1(g2.b).X1(Long.valueOf(j2));
-                                e S = LaunchActivity.S();
-                                if (g2 != null || !j9d.G(g2) || user == null || !user.bot) {
-                                    q9dVar.b(5, null, j);
-                                    break;
-                                } else if (S != null && S.getContext() != null) {
-                                    byte[] bytes = jSONObject.optString("data").getBytes(StandardCharsets.UTF_8);
-                                    Context context = S.getContext();
-                                    int i2 = g2.b;
-                                    ewb resourceProvider = S.getResourceProvider();
-                                    f9d f9dVar = new f9d(g2, q9dVar, j, bytes);
-                                    ArrayList arrayList = za5.a;
-                                    wa5 wa5Var = new wa5(new boolean[]{false}, f9dVar);
-                                    c D = c.D(i2);
-                                    boolean[] zArr = {false};
-                                    ou ouVar = new ou((Object) zArr, (Object) context, i2, (Object) user, (Object) jSONObject, (Object) resourceProvider, (Object) wa5Var, (byte) 7);
-                                    if (!D.P()) {
-                                        za5.a.add(ouVar);
-                                        D.D0(ouVar);
-                                        am.g3(new qi4((Object) ouVar, (Object) zArr, (Object) wa5Var, (byte) 17), 10000L);
-                                        break;
-                                    } else {
-                                        ouVar.run();
-                                        break;
-                                    }
-                                } else {
-                                    q9dVar.b(3, null, j);
-                                    break;
+                WallpapersListActivity wallpapersListActivity = (WallpapersListActivity) obj2;
+                TLObject tLObject = (TLObject) obj;
+                ArrayList arrayList = wallpapersListActivity.Y;
+                HashMap hashMap = wallpapersListActivity.Z;
+                boolean z3 = wallpapersListActivity.r;
+                HashMap hashMap2 = wallpapersListActivity.e0;
+                ArrayList arrayList2 = wallpapersListActivity.b0;
+                if (tLObject instanceof TL_account.TL_wallPapers) {
+                    TL_account.TL_wallPapers tL_wallPapers = (TL_account.TL_wallPapers) tLObject;
+                    wallpapersListActivity.d0.clear();
+                    hashMap2.clear();
+                    char c = 2;
+                    boolean z4 = true;
+                    if (z3 != 1 && z3 != 2) {
+                        arrayList2.clear();
+                        hashMap.clear();
+                        arrayList.clear();
+                        arrayList.addAll(tL_wallPapers.wallpapers);
+                        arrayList2.addAll(wallpapersListActivity.c0);
+                    }
+                    int size = tL_wallPapers.wallpapers.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        TLRPC.WallPaper wallPaper = tL_wallPapers.wallpapers.get(i2);
+                        if (!"fqv01SQemVIBAAAApND8LDRUhRU".equals(wallPaper.slug)) {
+                            if ((wallPaper instanceof TLRPC.TL_wallPaper) && !(wallPaper.document instanceof TLRPC.TL_documentEmpty)) {
+                                hashMap.put(wallPaper.slug, wallPaper);
+                                if (wallPaper.pattern && (document = wallPaper.document) != null && !hashMap2.containsKey(Long.valueOf(document.id))) {
+                                    wallpapersListActivity.d0.add(wallPaper);
+                                    hashMap2.put(Long.valueOf(wallPaper.document.id), wallPaper);
                                 }
+                                if (z3 != z4 && ((!(z = wallPaper.pattern) || ((wallPaperSettings3 = wallPaper.settings) != null && wallPaperSettings3.background_color != 0)) && ((z3 != c || z) && (vxb.I.o() || (wallPaperSettings2 = wallPaper.settings) == null || wallPaperSettings2.intensity >= 0)))) {
+                                    arrayList2.add(wallPaper);
+                                }
+                            } else if (wallPaper.settings.background_color != 0 && (vxb.I.o() || (wallPaperSettings = wallPaper.settings) == null || wallPaperSettings.intensity >= 0)) {
+                                TLRPC.WallPaperSettings wallPaperSettings4 = wallPaper.settings;
+                                int i3 = wallPaperSettings4.second_background_color;
+                                p6d p6dVar = (i3 == 0 || (i = wallPaperSettings4.third_background_color) == 0) ? new p6d(wallPaperSettings4.background_color, i3, wallPaperSettings4.rotation, null) : new p6d(wallPaperSettings4.background_color, i3, i, wallPaperSettings4.fourth_background_color, null);
+                                p6dVar.a = wallPaper.slug;
+                                p6dVar.h = wallPaperSettings4.intensity / 100.0f;
+                                p6dVar.f = bm.t1(wallPaperSettings4.rotation, false);
+                                p6dVar.k = wallPaper;
+                                arrayList2.add(p6dVar);
                             }
                         }
-                        user = null;
-                        e S2 = LaunchActivity.S();
-                        if (g2 != null) {
-                        }
-                        q9dVar.b(5, null, j);
+                        i2++;
+                        c = 2;
+                        z4 = true;
+                    }
+                    wallpapersListActivity.C0();
+                    wallpapersListActivity.getMessagesStorage().s1(1, tL_wallPapers.wallpapers);
+                }
+                de deVar = wallpapersListActivity.M;
+                if (deVar != null) {
+                    deVar.dismiss();
+                    if (!z2) {
+                        wallpapersListActivity.G.D0(0);
+                        break;
                     }
                 }
                 break;
         }
     }
 
-    public /* synthetic */ otc(z zVar, int i, long j, JSONObject jSONObject, String str, boolean z) {
-        this.e = zVar;
-        this.b = i;
-        this.c = j;
-        this.f = jSONObject;
-        this.h = str;
-        this.d = z;
+    public /* synthetic */ otc(kv7 kv7Var, Object obj, boolean z, byte b) {
+        this.a = b;
+        this.c = kv7Var;
+        this.d = obj;
+        this.b = z;
     }
 }

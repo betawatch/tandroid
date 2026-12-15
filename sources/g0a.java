@@ -1,7 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class g0a {
-    public static final zo a = new zo("SafetyNet.API", new cx5((byte) 21), new xo());
+public final class g0a extends ts4 {
+    @Override // ts4, wbc
+    public final void g(fs4 fs4Var) {
+        es4 a = fs4Var.a();
+        a.Q = 0;
+        a.R = 0;
+        a.t = TLObject.FLAG_13;
+        super.g(new fs4(a));
+    }
 }

@@ -1,86 +1,50 @@
 // default package
 
-import java.nio.ByteBuffer;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.Date;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public class zb3 extends f21 {
-    public sr4 a;
-    public final n63 b = new n63();
-    public ByteBuffer c;
-    public boolean d;
-    public long e;
-    public ByteBuffer f;
-    public final byte h;
-    public final int n;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class zb3 extends FrameLayout {
+    public final sva a;
+    public long b;
 
-    static {
-        ny6.a("media3.decoder");
+    public zb3(Context context, rxb rxbVar) {
+        super(context);
+        sva svaVar = new sva(context);
+        svaVar.setTextSize(16);
+        xyb.W(svaVar, vxb.d5, rxbVar);
+        svaVar.setGravity(fi6.a0 ? 5 : 3);
+        addView(svaVar);
+        sva svaVar2 = new sva(context);
+        this.a = svaVar2;
+        svaVar2.setTextSize(16);
+        xyb.W(svaVar2, vxb.F6, rxbVar);
+        svaVar2.setGravity(fi6.a0 ? 3 : 5);
+        addView(svaVar2);
+        svaVar.l(fi6.a0("BoostingDateAndTime", null, 2131753526, new Object[0]), false);
+        boolean z = fi6.a0;
+        svaVar.setLayoutParams(x2f.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
+        boolean z2 = fi6.a0;
+        svaVar2.setLayoutParams(x2f.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
+        xyb.h(vxb.b5, rxbVar, this);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public zb3(int i, int i2) {
-        this.h = i;
-        this.n = i2;
+    public long getSelectedTime() {
+        return this.b;
     }
 
-    public final ByteBuffer a(int i) {
-        byte b = this.h;
-        if (b == 1) {
-            return ByteBuffer.allocate(i);
-        }
-        if (b == 2) {
-            return ByteBuffer.allocateDirect(i);
-        }
-        ByteBuffer byteBuffer = this.c;
-        throw new yb3("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(bm.M(50.0f), TLObject.FLAG_30));
     }
 
-    public final void b(int i) {
-        int i2 = i + this.n;
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer == null) {
-            this.c = a(i2);
-            return;
-        }
-        int capacity = byteBuffer.capacity();
-        int position = byteBuffer.position();
-        int i3 = i2 + position;
-        if (capacity >= i3) {
-            this.c = byteBuffer;
-            return;
-        }
-        ByteBuffer a = a(i3);
-        a.order(byteBuffer.order());
-        if (position > 0) {
-            byteBuffer.flip();
-            a.put(byteBuffer);
-        }
-        this.c = a;
-    }
-
-    public final void c() {
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.flip();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.flip();
-        }
-    }
-
-    @Override // f21
-    public void clear() {
-        super.clear();
-        ByteBuffer byteBuffer = this.c;
-        if (byteBuffer != null) {
-            byteBuffer.clear();
-        }
-        ByteBuffer byteBuffer2 = this.f;
-        if (byteBuffer2 != null) {
-            byteBuffer2.clear();
-        }
-        this.d = false;
+    public void setDate(long j) {
+        this.b = j;
+        Date date = new Date(j);
+        this.a.l(fi6.a0("formatDateAtTime", null, 2131742240, fi6.D0().p0().format(date), fi6.D0().o0().format(date)), false);
     }
 }

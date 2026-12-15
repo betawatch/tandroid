@@ -1,63 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class dif extends isf {
-    private static final dif zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private int zzg;
-    private int zzh;
+public final class dif {
+    public final String a;
+    public final String b;
+    public final boolean c;
 
-    static {
-        dif difVar = new dif();
-        zzb = difVar;
-        isf.e(dif.class, difVar);
+    public dif(String str, String str2, boolean z) {
+        z6f.f(str);
+        this.a = str;
+        z6f.f(str2);
+        this.b = str2;
+        this.c = z;
     }
 
-    public static bif l() {
-        return (bif) zzb.j();
-    }
-
-    public static /* synthetic */ void m(dif difVar, int i) {
-        difVar.zzd |= 2;
-        difVar.zzf = i;
-    }
-
-    public static /* synthetic */ void n(dif difVar, int i) {
-        difVar.zzd |= 4;
-        difVar.zzg = i;
-    }
-
-    public static /* synthetic */ void o(dif difVar, int i) {
-        difVar.zzd |= 8;
-        difVar.zzh = i;
-    }
-
-    public static /* synthetic */ void p(dif difVar, int i) {
-        difVar.zze = i - 1;
-        difVar.zzd |= 1;
-    }
-
-    @Override // isf
-    public final Object h(int i, isf isfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        if (i2 == 2) {
-            return new fuf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", cl5.x, "zzf", "zzg", "zzh"});
+        if (!(obj instanceof dif)) {
+            return false;
         }
-        if (i2 == 3) {
-            return new dif();
+        dif difVar = (dif) obj;
+        return x5f.a(this.a, difVar.a) && x5f.a(this.b, difVar.b) && x5f.a(null, null) && this.c == difVar.c;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, 4225, Boolean.valueOf(this.c)});
+    }
+
+    public final String toString() {
+        String str = this.a;
+        if (str != null) {
+            return str;
         }
-        if (i2 == 4) {
-            return new bif(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        z6f.h(null);
+        throw null;
     }
 }

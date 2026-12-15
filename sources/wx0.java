@@ -7,8 +7,8 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class wx0 extends v32 {
     public final /* synthetic */ byte d0;
     public final /* synthetic */ Object e0;
@@ -37,8 +37,8 @@ public final class wx0 extends v32 {
                 fy0 fy0Var = (fy0) obj;
                 by0 by0Var = fy0Var.n0;
                 int size2 = View.MeasureSpec.getSize(i2);
-                if (!am.R1()) {
-                    Point point = am.q;
+                if (!bm.R1()) {
+                    Point point = bm.q;
                     if (point.x > point.y) {
                         i3 = (int) (size2 / 3.5f);
                         if (i3 < 0) {
@@ -51,18 +51,18 @@ public final class wx0 extends v32 {
                             fy0Var.H = false;
                             fy0Var.V0 = false;
                         }
-                        if (!fy0Var.f0 && am.R1() && !am.E && !am.Q1()) {
-                            Point point2 = am.q;
+                        if (!fy0Var.f0 && bm.R1() && !bm.E && !bm.Q1()) {
+                            Point point2 = bm.q;
                             i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point2.x, point2.y) * 0.8f), TLObject.FLAG_30);
                         }
                         size = View.MeasureSpec.getSize(i2);
                         if (!fy0Var.f0) {
-                            size = (size - am.m) - a.getCurrentActionBarHeight();
+                            size = (size - bm.m) - a.getCurrentActionBarHeight();
                         }
                         if (by0Var != null && by0Var.getTotalHeight() > 0) {
                             size -= by0Var.getTotalHeight();
                         }
-                        super.onMeasure(i, zr8.B(24.0f, size, TLObject.FLAG_30));
+                        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(24.0f) + size, TLObject.FLAG_30));
                         break;
                     }
                 }
@@ -77,7 +77,7 @@ public final class wx0 extends v32 {
                     fy0Var.V0 = false;
                 }
                 if (!fy0Var.f0) {
-                    Point point22 = am.q;
+                    Point point22 = bm.q;
                     i = View.MeasureSpec.makeMeasureSpec((int) (Math.min(point22.x, point22.y) * 0.8f), TLObject.FLAG_30);
                 }
                 size = View.MeasureSpec.getSize(i2);
@@ -86,10 +86,10 @@ public final class wx0 extends v32 {
                 if (by0Var != null) {
                     size -= by0Var.getTotalHeight();
                 }
-                super.onMeasure(i, zr8.B(24.0f, size, TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(bm.M(24.0f) + size, TLObject.FLAG_30));
             default:
                 w32 w32Var = (w32) obj;
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - w32Var.d.N0()) - am.M(84.0f)) + w32Var.b0, TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - w32Var.d.N0()) - bm.M(84.0f)) + w32Var.b0, TLObject.FLAG_30));
                 break;
         }
     }
@@ -117,11 +117,11 @@ public final class wx0 extends v32 {
                 fy0 fy0Var = (fy0) this.e0;
                 hr0 hr0Var = fy0Var.o0;
                 if (hr0Var != null) {
-                    hr0Var.setTranslationY(am.M(24.0f) + f);
+                    hr0Var.setTranslationY(bm.M(24.0f) + f);
                 }
                 FrameLayout frameLayout = fy0Var.r0;
                 if (frameLayout != null) {
-                    frameLayout.setTranslationY(fy0Var.x.getTranslationY() + am.X1(fy0Var.h0, a.getCurrentActionBarHeight() - am.M(24.0f), am.M(70.0f) + fy0Var.n.top));
+                    frameLayout.setTranslationY(fy0Var.x.getTranslationY() + bm.X1(fy0Var.h0, a.getCurrentActionBarHeight() - bm.M(24.0f), bm.M(70.0f) + fy0Var.n.top));
                     break;
                 }
                 break;

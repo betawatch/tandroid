@@ -1,276 +1,206 @@
 // default package
 
 import android.content.Context;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
+import android.graphics.CornerPathEffect;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.SystemClock;
+import android.graphics.Path;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
-import android.text.TextUtils;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class y2b extends FrameLayout {
-    public final /* synthetic */ byte a;
-    public final Object b;
-    public final Object c;
+public final class y2b extends View {
+    public final TextPaint a;
+    public final tc6 b;
+    public final Paint c;
+    public final Paint d;
+    public StaticLayout e;
+    public boolean f;
+    public int h;
+    public int n;
+    public BitmapShader r;
+    public Matrix s;
+    public Matrix w;
+    public CharSequence x;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public y2b(Context context) {
         super(context);
-        this.a = (byte) 0;
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-        addView(imageView, b1f.d(24, 24.0f, 49, 0.0f, 8.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTypeface(am.o());
-        textView.setTextSize(1, 12.0f);
-        textView.setTextColor(-1);
-        textView.setGravity(17);
-        addView(textView, b1f.d(-1, -2.0f, 49, 4.0f, 35.0f, 4.0f, 0.0f));
+        this.h = bm.M(6.0f);
+        this.n = bm.M(2.0f);
+        TextPaint textPaint = new TextPaint(1);
+        this.a = textPaint;
+        textPaint.setColor(-1);
+        textPaint.setTextSize(bm.M(13.0f));
+        Paint paint = new Paint(1);
+        this.c = paint;
+        paint.setPathEffect(new CornerPathEffect(bm.M(9.66f)));
+        Paint paint2 = new Paint(1);
+        this.d = paint2;
+        paint2.setPathEffect(new CornerPathEffect(bm.M(9.66f)));
+        this.b = new tc6(true);
     }
 
-    public final void a(int i, CharSequence charSequence, boolean z) {
-        ImageView imageView = (ImageView) this.b;
-        if (z) {
-            am.O3(imageView, i);
+    public final void a(int i, CharSequence charSequence) {
+        if (i <= 0) {
+            this.x = charSequence;
+            return;
+        }
+        this.e = new StaticLayout(charSequence, this.a, i - bm.M(18.0f), Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
+        tc6 tc6Var = this.b;
+        tc6Var.rewind();
+        int i2 = this.h;
+        int i3 = this.n;
+        tc6Var.e = i2;
+        tc6Var.f = i3;
+        if (this.f) {
+            tc6Var.e(null, 0, 0.0f, 0.0f);
+            float width = this.e.getWidth();
+            float f = Float.MIN_VALUE;
+            float f2 = 0.0f;
+            for (int i4 = 0; i4 < this.e.getLineCount(); i4++) {
+                width = Math.min(width, this.e.getLineLeft(i4));
+                f = Math.min(f, this.e.getLineTop(i4));
+                f2 = Math.max(f2, this.e.getLineRight(i4));
+                this.e.getLineBottom(i4);
+            }
+            this.b.addRect(width, f, f2, this.e.getHeight(), Path.Direction.CW);
         } else {
-            imageView.setImageResource(i);
+            tc6Var.e(this.e, 0, 0.0f, 0.0f);
+            StaticLayout staticLayout = this.e;
+            staticLayout.getSelectionPath(0, staticLayout.getText().length(), tc6Var);
+            tc6Var.a();
         }
-        ((TextView) this.c).setText(charSequence);
-        requestLayout();
+        invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 4:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public final void b(int i, TL_stars.SavedStarGift savedStarGift) {
+        if (savedStarGift == null || savedStarGift.from_id == null || !(savedStarGift.gift instanceof TL_stars.TL_starGiftUnique)) {
+            setVisibility(8);
+            return;
         }
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 4:
-                hzc hzcVar = (hzc) this.c;
-                if (view != hzcVar.A0 || !hzcVar.G) {
-                    return super.drawChild(canvas, view, j);
-                }
-                int save = canvas.save();
-                canvas.concat(hzcVar.J);
-                boolean drawChild = super.drawChild(canvas, view, j);
-                canvas.restoreToCount(save);
-                return drawChild;
-            default:
-                return super.drawChild(canvas, view, j);
-        }
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        switch (this.a) {
-            case 2:
-                super.invalidate();
-                m7 m7Var = ((zyb) this.c).v0;
-                if (m7Var != null) {
-                    m7Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                super.invalidate();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        switch (this.a) {
-            case 4:
-                super.onAttachedToWindow();
-                getViewTreeObserver().addOnPreDrawListener((md) this.b);
-                break;
-            default:
-                super.onAttachedToWindow();
-                break;
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        switch (this.a) {
-            case 4:
-                getViewTreeObserver().removeOnPreDrawListener((md) this.b);
-                super.onDetachedFromWindow();
-                break;
-            default:
-                super.onDetachedFromWindow();
-                break;
+        setVisibility(0);
+        long e = wkc.h(i).e();
+        long n = ri3.n(savedStarGift.from_id);
+        long n2 = ri3.n(savedStarGift.gift.owner_id);
+        if (e == n) {
+            set(bm.V2(fi6.a0(null, null, savedStarGift.gift.crafted ? 2131749364 : 2131749365, fi6.r(savedStarGift.date, false))));
+        } else if (e == n2) {
+            set(bm.V2(fi6.a0(null, null, 2131749331, ri3.r(i, n), fi6.r(savedStarGift.date, false))));
+        } else {
+            set(bm.V2(fi6.a0(null, null, 2131749330, ri3.r(i, n), ri3.r(i, n2), fi6.r(savedStarGift.date, false))));
         }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        byte b = this.a;
-        Object obj = this.b;
-        Object obj2 = this.c;
-        switch (b) {
-            case 1:
-                int intrinsicHeight = jwb.i3.getIntrinsicHeight();
-                jwb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
-                jwb.i3.draw(canvas);
-                Paint paint = (Paint) obj;
-                paint.setColor(((zyb) obj2).getThemedColor(jwb.Je));
-                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
-                break;
-            case 2:
-                int[] iArr = (int[]) obj;
-                zyb zybVar = (zyb) obj2;
-                if (!am.D) {
-                    getLocationInWindow(iArr);
-                    if (zybVar.u0.getTranslationY() != iArr[1]) {
-                        zybVar.u0.setTranslationY(-r0);
-                        zybVar.v0.invalidate();
-                    }
-                    if (SystemClock.elapsedRealtime() < zybVar.R) {
-                        invalidate();
+        Matrix matrix;
+        super.onDraw(canvas);
+        if (this.e != null) {
+            canvas.save();
+            canvas.translate((getWidth() - this.e.getWidth()) / 2.0f, bm.M(16.0f));
+            Matrix matrix2 = this.s;
+            if (matrix2 != null) {
+                matrix2.reset();
+                this.w.reset();
+                View view = this;
+                while (true) {
+                    matrix = this.w;
+                    if (view == null) {
                         break;
                     }
+                    matrix.postConcat(view.getMatrix());
+                    view = view.getParent() instanceof View ? (View) view.getParent() : null;
                 }
-                break;
-            case 3:
-                canvas.save();
-                ltc ltcVar = ((mtc) obj2).b;
-                canvas.scale(ltcVar.getScaleX(), ltcVar.getScaleY(), ltcVar.getPivotX() + ltcVar.getLeft(), ltcVar.getPivotY() + ltcVar.getTop());
-                Drawable drawable = (Drawable) obj;
-                drawable.setBounds(ltcVar.getLeft() - am.M(2.0f), ltcVar.getTop() - am.M(2.0f), am.M(2.0f) + ltcVar.getRight(), am.M(2.0f) + ltcVar.getBottom());
-                drawable.draw(canvas);
-                canvas.restore();
-                super.onDraw(canvas);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
+                matrix.invert(this.s);
+                this.s.preTranslate((-this.h) / 2, -bm.M(16.0f));
+                this.s.preScale(12.0f, 12.0f);
+                this.r.setLocalMatrix(this.s);
+            }
+            Paint paint = this.c;
+            tc6 tc6Var = this.b;
+            canvas.drawPath(tc6Var, paint);
+            int p1 = vxb.p1(0.35f, -16777216);
+            Paint paint2 = this.d;
+            paint2.setColor(p1);
+            canvas.drawPath(tc6Var, paint2);
+            this.e.draw(canvas);
+            canvas.restore();
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
+    @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        boolean z;
-        int i3;
-        int i4;
-        float f;
-        StaticLayout staticLayout;
-        float f2;
-        switch (this.a) {
-            case 0:
-                int size = View.MeasureSpec.getSize(i) - am.M(8.0f);
-                TextView textView = (TextView) this.c;
-                CharSequence text = textView.getText();
-                if (size > 0 && !TextUtils.isEmpty(text)) {
-                    FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-                    TextPaint textPaint = new TextPaint(textView.getPaint());
-                    textPaint.setTextSize(am.M(12.0f));
-                    float measureText = textPaint.measureText(text, 0, text.length());
-                    float f3 = size;
-                    if (measureText > f3) {
-                        textPaint.setTextSize(am.M(11.0f));
-                        String[] split = text.toString().split("\\s+");
-                        int length = split.length;
-                        int i5 = 0;
-                        while (true) {
-                            if (i5 >= length) {
-                                f2 = 12.0f;
-                                z = true;
-                                i3 = 2;
-                                staticLayout = new StaticLayout(text, textPaint, size, Layout.Alignment.ALIGN_CENTER, 1.0f, 0.0f, false);
-                            } else if (textPaint.measureText(split[i5]) > f3) {
-                                staticLayout = null;
-                                z = true;
-                                f2 = 12.0f;
-                                i3 = 2;
-                            } else {
-                                i5++;
-                            }
-                        }
-                        if (staticLayout == null || staticLayout.getLineCount() > i3) {
-                            f = Math.max(8.0f, (f3 * f2) / measureText);
-                            i4 = z ? 1 : 0;
-                        } else {
-                            i4 = i3;
-                            f = 11.0f;
-                        }
-                    } else {
-                        z = true;
-                        i3 = 2;
-                        i4 = 1;
-                        f = 12.0f;
-                    }
-                    textView.setTextSize(z ? 1 : 0, f);
-                    textView.setMaxLines(i4);
-                    textView.setSingleLine(i4 == z ? z ? 1 : 0 : false);
-                    textView.setLineSpacing(0.0f, i4 == i3 ? 0.85f : 1.0f);
-                    if (i4 == i3) {
-                        z = false;
-                    }
-                    textView.setIncludeFontPadding(z);
-                    layoutParams.topMargin = am.M(i4 == i3 ? 29.0f : 35.0f);
-                    ((FrameLayout.LayoutParams) ((ImageView) this.b).getLayoutParams()).topMargin = am.M(i4 == i3 ? 4.0f : 8.0f);
-                }
-                super.onMeasure(i, i2);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        int size = View.MeasureSpec.getSize(i);
+        CharSequence charSequence = this.x;
+        if (charSequence != null) {
+            a(size, charSequence);
         }
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        StaticLayout staticLayout = this.e;
+        super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(staticLayout == null ? 0 : staticLayout.getHeight() + bm.M(32.0f), TLObject.FLAG_30));
+        setPivotX(getMeasuredWidth() / 2.0f);
+        setPivotY(getMeasuredHeight());
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2b(hzc hzcVar, Context context) {
-        super(context);
-        this.a = (byte) 4;
-        this.c = hzcVar;
-        this.b = new md(this, (byte) 10);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2b(zyb zybVar, Context context, byte b) {
-        super(context);
-        this.a = b;
-        switch (b) {
-            case 2:
-                this.c = zybVar;
-                super(context);
-                this.b = new int[2];
-                break;
-            default:
-                this.c = zybVar;
-                this.b = new Paint();
-                break;
+    public void set(xa7 xa7Var) {
+        TLRPC.Message message;
+        if (xa7Var == null || (message = xa7Var.k) == null || message.action == null) {
+            setVisibility(8);
+            return;
         }
+        int i = xa7Var.K1;
+        long e = wkc.h(i).e();
+        TLRPC.MessageAction messageAction = xa7Var.k.action;
+        if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+            setVisibility(8);
+            return;
+        }
+        if (!(messageAction instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+            setVisibility(8);
+            return;
+        }
+        TLRPC.TL_messageActionStarGiftUnique tL_messageActionStarGiftUnique = (TLRPC.TL_messageActionStarGiftUnique) messageAction;
+        TLRPC.Peer peer = tL_messageActionStarGiftUnique.from_id;
+        if (peer == null) {
+            setVisibility(8);
+            return;
+        }
+        long n = ri3.n(peer);
+        long n2 = ri3.n(tL_messageActionStarGiftUnique.peer);
+        if (e == n) {
+            set(bm.V2(fi6.a0(null, null, (tL_messageActionStarGiftUnique.craft || tL_messageActionStarGiftUnique.gift.crafted) ? 2131749364 : 2131749365, fi6.r(xa7Var.k.date, false))));
+        } else if (e == n2) {
+            set(bm.V2(fi6.a0(null, null, 2131749331, ri3.r(i, n), fi6.r(xa7Var.k.date, false))));
+        } else {
+            set(bm.V2(fi6.a0(null, null, 2131749330, ri3.r(i, n), ri3.r(i, n2), fi6.r(xa7Var.k.date, false))));
+        }
+        setVisibility(0);
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y2b(mtc mtcVar, Context context, Drawable drawable) {
-        super(context);
-        this.a = (byte) 3;
-        this.c = mtcVar;
-        this.b = drawable;
+    public void setFullRect(boolean z) {
+        this.f = z;
+    }
+
+    public void setRoundRadius(float f) {
+        this.c.setPathEffect(new CornerPathEffect(f));
+        this.d.setPathEffect(new CornerPathEffect(f));
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        super.setTranslationY(f);
+        invalidate();
+    }
+
+    public void set(CharSequence charSequence) {
+        a(getMeasuredWidth(), charSequence);
     }
 }

@@ -1,52 +1,27 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x8a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ a9a b;
-    public final /* synthetic */ Integer c;
+public final class x8a extends faa {
+    public final /* synthetic */ View R;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
+    public final /* synthetic */ y8a T;
 
-    public /* synthetic */ x8a(a9a a9aVar, Integer num, byte b) {
-        this.a = b;
-        this.b = a9aVar;
-        this.c = num;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public x8a(y8a y8aVar, Context context, x9a x9aVar, View view, r9a r9aVar, rxb rxbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(y8aVar.e, context, x9aVar, view, r9aVar, rxbVar);
+        this.T = y8aVar;
+        this.R = view2;
+        this.S = tL_starGiftUnique;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        a9a a9aVar = this.b;
-        switch (b) {
-            case 0:
-                a9aVar.d(this.c);
-                break;
-            default:
-                Integer num = this.c;
-                if (num != null) {
-                    try {
-                        a9aVar.Q.performHapticFeedback(0, 1);
-                    } catch (Exception unused) {
-                    }
-                    t7a t7aVar = (t7a) a9aVar;
-                    e9a e9aVar = t7aVar.T.e;
-                    List list = e9a.b2;
-                    e9aVar.k();
-                    TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
-                    View view = t7aVar.R;
-                    long j = ((n8a) view).e.documentId;
-                    tL_emojiStatus.document_id = j;
-                    e9aVar.o(view, Long.valueOf(j), ((n8a) t7aVar.R).e.document, t7aVar.S, num);
-                    if (t7aVar.S == null) {
-                        rx6.d0(e9aVar.W).F1(tL_emojiStatus);
-                        break;
-                    }
-                }
-                break;
-        }
+    @Override // faa, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        super.dismiss();
+        this.T.e.Y0 = null;
     }
 }

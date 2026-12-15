@@ -14,9 +14,9 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class jp0 extends wz0 implements nu7 {
+public final class jp0 extends wz0 implements kv7 {
     public final ArrayList O1;
     public final List P1;
     public final List Q1;
@@ -37,7 +37,7 @@ public final class jp0 extends wz0 implements nu7 {
     public int f2;
     public long g2;
     public final p8 h2;
-    public w27 i2;
+    public r37 i2;
     public int j2;
     public io0 k2;
     public final TL_stories.PrepaidGiveaway l2;
@@ -61,7 +61,7 @@ public final class jp0 extends wz0 implements nu7 {
         int i = yo0.w;
         this.Y1 = 2;
         this.Z1 = 0;
-        int i2 = u58.w;
+        int i2 = v68.w;
         this.a2 = 0;
         this.c2 = 12;
         long time = new Date().getTime() + 259200000;
@@ -93,28 +93,28 @@ public final class jp0 extends wz0 implements nu7 {
             int i4 = yo0.w;
             this.Y1 = 3;
         }
-        he3 he3Var = new he3();
-        he3Var.n(350L);
-        he3Var.o(r63.h);
-        he3Var.C = false;
-        he3Var.m = false;
-        this.j1.setItemAnimator(he3Var);
-        ye9 ye9Var = this.j1;
+        ve3 ve3Var = new ve3();
+        ve3Var.n(350L);
+        ve3Var.o(f73.h);
+        ve3Var.C = false;
+        ve3Var.m = false;
+        this.j1.setItemAnimator(ve3Var);
+        ag9 ag9Var = this.j1;
         int i5 = this.s0;
-        ye9Var.setPadding(i5, 0, i5, am.M(68.0f));
+        ag9Var.setPadding(i5, 0, i5, bm.M(68.0f));
         this.j1.setOnScrollListener(new ip0());
         this.j1.setOnItemClickListener(new l0(this, eVar, (byte) 1));
-        TLRPC.Chat M0 = li7.s1(this.a).M0(Long.valueOf(-j));
+        TLRPC.Chat M0 = ij7.s1(this.a).M0(Long.valueOf(-j));
         this.S1 = M0;
         tn0 tn0Var = this.X1;
         ArrayList arrayList = this.O1;
-        ye9 ye9Var2 = this.j1;
+        ag9 ag9Var2 = this.j1;
         bp0 bp0Var = new bp0(this);
         bp0 bp0Var2 = new bp0(this);
         bp0 bp0Var3 = new bp0(this);
         tn0Var.e = arrayList;
         tn0Var.w = M0;
-        tn0Var.f = ye9Var2;
+        tn0Var.f = ag9Var2;
         tn0Var.h = bp0Var;
         tn0Var.n = bp0Var2;
         tn0Var.s = bp0Var3;
@@ -123,13 +123,13 @@ public final class jp0 extends wz0 implements nu7 {
         this.h2 = p8Var;
         p8Var.setOnClickListener(new hp0(this, prepaidGiveaway, j, eVar));
         Z0(false);
-        this.b.addView(p8Var, b1f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        this.b.addView(p8Var, x2f.d(-1, 68.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         xo0.l(this.a, M0, new cp0(this, b));
-        ru7.f(this.a).b(this, ru7.A3);
+        ov7.f(this.a).b(this, ov7.A3);
     }
 
     @Override // wz0
-    public final xe9 B0(ye9 ye9Var) {
+    public final zf9 B0(ag9 ag9Var) {
         tn0 tn0Var = new tn0(this.H0);
         this.X1 = tn0Var;
         return tn0Var;
@@ -139,7 +139,7 @@ public final class jp0 extends wz0 implements nu7 {
     public final CharSequence E0() {
         int i = this.Z1;
         int i2 = yo0.w;
-        return i == 1 ? jh6.M0(2131749445, null) : jh6.a0("BoostingStartGiveaway", null, 2131753180, new Object[0]);
+        return i == 1 ? fi6.M0(2131749436, null) : fi6.a0("BoostingStartGiveaway", null, 2131753180, new Object[0]);
     }
 
     @Override // wz0
@@ -200,7 +200,7 @@ public final class jp0 extends wz0 implements nu7 {
     }
 
     public final TL_stars.TL_starsGiveawayOption W0(long j) {
-        ArrayList s = o5b.v(this.a, false).s();
+        ArrayList s = a7b.v(this.a, false).s();
         if (s == null) {
             return null;
         }
@@ -259,13 +259,13 @@ public final class jp0 extends wz0 implements nu7 {
         int h = xo0.h() * arrayList.size();
         boolean z2 = arrayList.size() > 0;
         p8Var.e = true;
-        l61 l61Var = p8Var.a;
-        l61Var.k();
-        l61Var.setShowZero(true);
-        l61Var.setEnabled(z2);
-        l61Var.c(h, z);
-        l61Var.i(jh6.M0(2131749445, null), z, true);
-        hxb.h(jwb.h5, p8Var.c, p8Var.b);
+        o61 o61Var = p8Var.a;
+        o61Var.k();
+        o61Var.setShowZero(true);
+        o61Var.setEnabled(z2);
+        o61Var.c(h, z);
+        o61Var.i(fi6.M0(2131749436, null), z, true);
+        xyb.h(vxb.b5, p8Var.c, p8Var.b);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:127:0x0524  */
@@ -332,19 +332,19 @@ public final class jp0 extends wz0 implements nu7 {
         }
         arrayList.add(new sn0(4, false));
         TLRPC.Chat chat = this.S1;
-        boolean V = ve2.V(chat);
+        boolean V = bf2.V(chat);
         int i6 = this.Y1;
         ArrayList arrayList4 = this.V1;
         ArrayList arrayList5 = this.T1;
         if (i6 == 3) {
             if (!Y0()) {
-                String M0 = jh6.M0(2131753187, null);
+                String M0 = fi6.M0(2131753187, null);
                 int V0 = V0();
                 sn0 sn0Var5 = new sn0(13, false);
                 sn0Var5.c = M0;
                 sn0Var5.i = V0;
                 arrayList.add(sn0Var5);
-                ArrayList s = o5b.v(this.a, false).s();
+                ArrayList s = a7b.v(this.a, false).s();
                 ArrayList arrayList6 = new ArrayList();
                 if (s != null) {
                     for (int i7 = 0; i7 < s.size(); i7++) {
@@ -396,26 +396,26 @@ public final class jp0 extends wz0 implements nu7 {
                     arrayList.add(sn0.d(null, 2, 1L, false, false));
                 }
                 sn0Var5.i = V0();
-                arrayList.add(sn0.c(jh6.M0(2131753186, null), false));
+                arrayList.add(sn0.c(fi6.M0(2131753186, null), false));
                 List X0 = X0();
                 int i13 = this.f2;
                 if (i13 < 0 || i13 >= X0.size()) {
                     this.f2 = 0;
                 }
                 if (X0.size() > 1) {
-                    arrayList.add(sn0.f(jh6.M0(2131753182, null)));
+                    arrayList.add(sn0.f(fi6.M0(2131753182, null)));
                     List X02 = X0();
                     int i14 = this.f2;
                     sn0 sn0Var6 = new sn0(5, false);
                     sn0Var6.k = X02;
                     sn0Var6.i = i14;
                     arrayList.add(sn0Var6);
-                    arrayList.add(sn0.c(jh6.M0(2131753181, null), false));
+                    arrayList.add(sn0.c(fi6.M0(2131753181, null), false));
                 }
             } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
                 this.g2 = ((TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway).stars;
             }
-            arrayList.add(sn0.f(jh6.M0(2131753545, null)));
+            arrayList.add(sn0.f(fi6.M0(2131753545, null)));
             if (!Y0()) {
                 arrayList.add(sn0.b(V0(), chat, false));
             } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
@@ -448,17 +448,17 @@ public final class jp0 extends wz0 implements nu7 {
             } else {
                 r103 = 0;
             }
-            arrayList.add(sn0.c(jh6.M0(2131753540, null), r103));
-            arrayList.add(sn0.f(jh6.M0(2131753523, null)));
-            int i16 = u58.w;
+            arrayList.add(sn0.c(fi6.M0(2131753540, null), r103));
+            arrayList.add(sn0.f(fi6.M0(2131753523, null)));
+            int i16 = v68.w;
             arrayList.add(sn0.e(r103, this.a2, arrayList4, true));
             arrayList.add(sn0.e(1, this.a2, arrayList4, r103));
-            arrayList.add(sn0.c(jh6.M0(V ? 2131753538 : 2131753537, null), r103));
+            arrayList.add(sn0.c(fi6.M0(V ? 2131753538 : 2131753537, null), r103));
         } else {
             String str2 = null;
             if (this.Z1 == 0) {
                 if (!Y0()) {
-                    String M02 = jh6.M0(2131753310, null);
+                    String M02 = fi6.M0(2131753310, null);
                     int V03 = V0();
                     sn0 sn0Var8 = new sn0(13, false);
                     sn0Var8.c = M02;
@@ -470,9 +470,9 @@ public final class jp0 extends wz0 implements nu7 {
                     sn0Var9.i = i17;
                     arrayList.add(sn0Var9);
                     str2 = null;
-                    arrayList.add(sn0.c(jh6.M0(2131753539, null), false));
+                    arrayList.add(sn0.c(fi6.M0(2131753539, null), false));
                 }
-                arrayList.add(sn0.f(jh6.M0(2131753545, str2)));
+                arrayList.add(sn0.f(fi6.M0(2131753545, str2)));
                 if (!Y0()) {
                     arrayList.add(sn0.b(V0(), chat, false));
                 } else if (prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
@@ -505,16 +505,16 @@ public final class jp0 extends wz0 implements nu7 {
                 } else {
                     r10 = 0;
                 }
-                arrayList.add(sn0.c(jh6.M0(2131753540, null), r10));
-                arrayList.add(sn0.f(jh6.M0(2131753523, null)));
-                int i19 = u58.w;
+                arrayList.add(sn0.c(fi6.M0(2131753540, null), r10));
+                arrayList.add(sn0.f(fi6.M0(2131753523, null)));
+                int i19 = v68.w;
                 arrayList.add(sn0.e(r10, this.a2, arrayList4, true));
                 arrayList.add(sn0.e(1, this.a2, arrayList4, r10));
                 str2 = null;
-                arrayList.add(sn0.c(jh6.M0(V ? 2131753538 : 2131753537, null), r10));
+                arrayList.add(sn0.c(fi6.M0(V ? 2131753538 : 2131753537, null), r10));
             }
             if (!Y0()) {
-                arrayList.add(sn0.f(jh6.M0(2131753524, str2)));
+                arrayList.add(sn0.f(fi6.M0(2131753524, str2)));
                 int i20 = this.Z1;
                 int i21 = yo0.w;
                 ArrayList c = xo0.c(i20 == 0 ? U0() : arrayList3.size(), this.W1);
@@ -545,13 +545,13 @@ public final class jp0 extends wz0 implements nu7 {
             }
             if (!Y0()) {
                 b = 3;
-                arrayList.add(sn0.c(am.Q2(jh6.M0(2131753174, null), jwb.Xc, 0, new ap0(this, b), this.H0), true));
+                arrayList.add(sn0.c(bm.Q2(fi6.M0(2131753174, null), vxb.Rc, 0, new ap0(this, b), this.H0), true));
                 i = this.Y1;
                 int i28 = yo0.w;
                 if (i != b || this.Z1 == 0) {
-                    String M03 = jh6.M0(2131753471, null);
+                    String M03 = fi6.M0(2131753471, null);
                     boolean z6 = this.n2;
-                    int i29 = xob.M;
+                    int i29 = iqb.M;
                     sn0 sn0Var12 = new sn0(15, z6);
                     sn0Var12.c = M03;
                     sn0Var12.g = z6;
@@ -560,32 +560,32 @@ public final class jp0 extends wz0 implements nu7 {
                     if (this.n2) {
                         z3 = false;
                         str = null;
-                        arrayList.add(sn0.c(jh6.M0(this.Y1 == 3 ? 2131753224 : 2131753472, null), false));
+                        arrayList.add(sn0.c(fi6.M0(this.Y1 == 3 ? 2131753224 : 2131753472, null), false));
                     } else {
                         int U02 = Y0() ? prepaidGiveaway.quantity : U0();
                         z3 = false;
                         sn0 sn0Var13 = new sn0(16, false);
                         sn0Var13.i = U02;
                         arrayList.add(sn0Var13);
-                        String G = jh6.G(this.c2, "BoldMonths", new Object[0]);
+                        String G = fi6.G(this.c2, "BoldMonths", new Object[0]);
                         int i30 = this.Y1;
                         String str4 = this.m2;
                         if (i30 == 3) {
                             boolean isEmpty = str4.isEmpty();
                             long j3 = this.g2;
                             if (isEmpty) {
-                                arrayList.add(sn0.c(am.V2(jh6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountHint", new Object[0])), false));
+                                arrayList.add(sn0.c(bm.V2(fi6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountHint", new Object[0])), false));
                             } else {
-                                arrayList.add(sn0.c(am.V2(jh6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountNameHint", Integer.valueOf(U02), this.m2)), false));
+                                arrayList.add(sn0.c(bm.V2(fi6.G((int) j3, "BoostingStarsGiveawayAdditionPrizeCountNameHint", Integer.valueOf(U02), this.m2)), false));
                             }
                         } else if (str4.isEmpty()) {
-                            arrayList.add(sn0.c(am.V2(jh6.G(U02, "BoostingGiveawayAdditionPrizeCountHint", G)), false));
+                            arrayList.add(sn0.c(bm.V2(fi6.G(U02, "BoostingGiveawayAdditionPrizeCountHint", G)), false));
                         } else {
-                            arrayList.add(sn0.c(am.V2(jh6.G(U02, "BoostingGiveawayAdditionPrizeCountNameHint", this.m2, G)), false));
+                            arrayList.add(sn0.c(bm.V2(fi6.G(U02, "BoostingGiveawayAdditionPrizeCountNameHint", this.m2, G)), false));
                         }
                         str = null;
                     }
-                    arrayList.add(sn0.f(jh6.M0(2131753525, str)));
+                    arrayList.add(sn0.f(fi6.M0(2131753525, str)));
                     long j4 = this.d2;
                     sn0 sn0Var14 = new sn0(10, z3);
                     sn0Var14.h = j4;
@@ -593,30 +593,30 @@ public final class jp0 extends wz0 implements nu7 {
                     if (this.Y1 != 3) {
                         if (Y0()) {
                             r102 = 0;
-                            arrayList.add(sn0.c(jh6.G(prepaidGiveaway.quantity, V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", jh6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
+                            arrayList.add(sn0.c(fi6.G(prepaidGiveaway.quantity, V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", fi6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
                         } else {
                             r102 = 0;
-                            arrayList.add(sn0.c(jh6.G(U0(), V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", jh6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
+                            arrayList.add(sn0.c(fi6.G(U0(), V ? "BoostingStarsChooseRandom" : "BoostingStarsChooseRandomGroup", fi6.G((int) this.g2, "BoostingStarsChooseRandomStars", new Object[0])), false));
                         }
                     } else {
                         r102 = 0;
                         r102 = 0;
                         if (Y0()) {
-                            arrayList.add(sn0.c(jh6.G(prepaidGiveaway.quantity, V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
+                            arrayList.add(sn0.c(fi6.G(prepaidGiveaway.quantity, V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
                         } else {
-                            arrayList.add(sn0.c(jh6.G(U0(), V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
+                            arrayList.add(sn0.c(fi6.G(U0(), V ? "BoostingChooseRandom" : "BoostingChooseRandomGroup", new Object[0]), false));
                         }
                     }
-                    String M04 = jh6.M0(2131753355, null);
+                    String M04 = fi6.M0(2131753355, null);
                     sn0 sn0Var15 = new sn0(15, this.o2);
                     sn0Var15.c = M04;
                     sn0Var15.g = r102;
                     sn0Var15.l = r102;
                     arrayList.add(sn0Var15);
                     if (Y0()) {
-                        arrayList.add(sn0.c(jh6.M0(2131753354, null), r102));
+                        arrayList.add(sn0.c(fi6.M0(2131753354, null), r102));
                     } else {
-                        arrayList.add(sn0.c(am.Q2(jh6.M0(2131753354, null).concat(this.Y1 != 3 ? "\n\n".concat(jh6.M0(2131753174, null)) : ""), jwb.Xc, 0, new ap0(this, (byte) 4), this.H0), true));
+                        arrayList.add(sn0.c(bm.Q2(fi6.M0(2131753354, null).concat(this.Y1 != 3 ? "\n\n".concat(fi6.M0(2131753174, null)) : ""), vxb.Rc, 0, new ap0(this, (byte) 4), this.H0), true));
                     }
                 }
                 tn0Var = this.X1;
@@ -636,9 +636,9 @@ public final class jp0 extends wz0 implements nu7 {
         int i282 = yo0.w;
         if (i != b) {
         }
-        String M032 = jh6.M0(2131753471, null);
+        String M032 = fi6.M0(2131753471, null);
         boolean z62 = this.n2;
-        int i292 = xob.M;
+        int i292 = iqb.M;
         sn0 sn0Var122 = new sn0(15, z62);
         sn0Var122.c = M032;
         sn0Var122.g = z62;
@@ -646,14 +646,14 @@ public final class jp0 extends wz0 implements nu7 {
         arrayList.add(sn0Var122);
         if (this.n2) {
         }
-        arrayList.add(sn0.f(jh6.M0(2131753525, str)));
+        arrayList.add(sn0.f(fi6.M0(2131753525, str)));
         long j42 = this.d2;
         sn0 sn0Var142 = new sn0(10, z3);
         sn0Var142.h = j42;
         arrayList.add(sn0Var142);
         if (this.Y1 != 3) {
         }
-        String M042 = jh6.M0(2131753355, null);
+        String M042 = fi6.M0(2131753355, null);
         sn0 sn0Var152 = new sn0(15, this.o2);
         sn0Var152.c = M042;
         sn0Var152.g = r102;
@@ -666,10 +666,10 @@ public final class jp0 extends wz0 implements nu7 {
         }
     }
 
-    @Override // nu7
+    @Override // kv7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        ye9 ye9Var;
-        if (i == ru7.A3 && (ye9Var = this.j1) != null && ye9Var.H) {
+        ag9 ag9Var;
+        if (i == ov7.A3 && (ag9Var = this.j1) != null && ag9Var.H) {
             a1(true, true);
         }
     }
@@ -680,6 +680,6 @@ public final class jp0 extends wz0 implements nu7 {
         if (io0Var != null) {
             io0Var.run();
         }
-        ru7.f(this.a).n(this, ru7.A3);
+        ov7.f(this.a).n(this, ov7.A3);
     }
 }

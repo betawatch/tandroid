@@ -1,388 +1,58 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.LongSparseArray;
-import android.view.View;
-import j$.util.Objects;
-import java.util.HashMap;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ggc {
+    public final byte[] a = new byte[10];
+    public boolean b;
+    public int c;
+    public long d;
+    public int e;
+    public int f;
+    public int g;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ggc extends ma {
-    public static int K = 10000;
-    public static LongSparseArray L;
-    public static HashMap M;
-    public int A;
-    public float B;
-    public long C;
-    public xkc D;
-    public View.OnClickListener E;
-    public View.OnClickListener F;
-    public xkc G;
-    public Object H;
-    public Object I;
-    public boolean J;
-    public View c;
-    public int d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
-    public int i;
-    public boolean j;
-    public int k;
-    public zo2 l;
-    public CharSequence m;
-    public CharSequence n;
-    public CharSequence o;
-    public CharSequence p;
-    public String[] q;
-    public boolean r;
-    public boolean s;
-    public boolean t;
-    public boolean u;
-    public int v;
-    public int w;
-    public boolean x;
-    public long y;
-    public int z;
-
-    public ggc(int i) {
-        super(i, false);
-        this.g = true;
-        this.v = -1;
-        this.J = true;
-    }
-
-    public static ggc A(int i, CharSequence charSequence) {
-        ggc ggcVar = new ggc(35);
-        ggcVar.d = i;
-        ggcVar.m = charSequence;
-        return ggcVar;
-    }
-
-    public static ggc B(String str, CharSequence charSequence, int i) {
-        ggc ggcVar = new ggc(41);
-        ggcVar.d = i;
-        ggcVar.m = charSequence;
-        ggcVar.p = str;
-        return ggcVar;
-    }
-
-    public static ggc C(int i, CharSequence charSequence) {
-        ggc ggcVar = new ggc(7);
-        ggcVar.d = i;
-        ggcVar.m = charSequence;
-        return ggcVar;
-    }
-
-    public static ggc D(CharSequence charSequence) {
-        ggc ggcVar = new ggc(7);
-        ggcVar.m = charSequence;
-        return ggcVar;
-    }
-
-    public static ggc E(int i) {
-        ggc ggcVar = new ggc(28);
-        ggcVar.A = i;
-        return ggcVar;
-    }
-
-    public static ggc F(int i, int i2) {
-        ggc ggcVar = new ggc(28);
-        ggcVar.d = i;
-        ggcVar.A = i2;
-        return ggcVar;
-    }
-
-    public static ggc G(int i, String str) {
-        ggc ggcVar = new ggc(39);
-        ggcVar.d = i;
-        ggcVar.m = str;
-        ggcVar.A = 1;
-        return ggcVar;
-    }
-
-    public static fgc H(int i) {
-        LongSparseArray longSparseArray = L;
-        if (longSparseArray == null) {
-            return null;
+    public final void a(wbc wbcVar, vbc vbcVar) {
+        if (this.c > 0) {
+            wbcVar.a(this.d, this.e, this.f, this.g, vbcVar);
+            this.c = 0;
         }
-        return (fgc) longSparseArray.get(i);
     }
 
-    public static ggc L(Class cls) {
-        if (M == null) {
-            M = new HashMap();
-        }
-        if (L == null) {
-            L = new LongSparseArray();
-        }
-        fgc fgcVar = (fgc) M.get(cls);
-        if (fgcVar != null) {
-            return new ggc(fgcVar.a);
-        }
-        odc.e(cls, "UItemFactory was not setuped: ");
-        return null;
-    }
-
-    public static ggc b(String str) {
-        ggc ggcVar = new ggc(1);
-        ggcVar.m = str;
-        return ggcVar;
-    }
-
-    public static ggc c(int i, int i2, String str) {
-        ggc ggcVar = new ggc(3);
-        ggcVar.d = i;
-        ggcVar.k = i2;
-        ggcVar.m = str;
-        return ggcVar;
-    }
-
-    public static ggc d(int i, int i2, String str, String str2) {
-        ggc ggcVar = new ggc(3);
-        ggcVar.d = i;
-        ggcVar.k = i2;
-        ggcVar.m = str;
-        ggcVar.o = str2;
-        return ggcVar;
-    }
-
-    public static ggc e(int i, String str) {
-        ggc ggcVar = new ggc(3);
-        ggcVar.d = i;
-        ggcVar.m = str;
-        return ggcVar;
-    }
-
-    public static ggc f(String str, CharSequence charSequence, int i) {
-        ggc ggcVar = new ggc(3);
-        ggcVar.d = i;
-        ggcVar.m = str;
-        ggcVar.o = charSequence;
-        return ggcVar;
-    }
-
-    public static ggc g(CharSequence charSequence) {
-        ggc ggcVar = new ggc(7);
-        ggcVar.m = charSequence;
-        ggcVar.r = true;
-        return ggcVar;
-    }
-
-    public static ggc h(int i, int i2, o9b o9bVar) {
-        ggc ggcVar = new ggc(i + 18);
-        ggcVar.A = i2;
-        ggcVar.H = o9bVar;
-        return ggcVar;
-    }
-
-    public static ggc i(int i, CharSequence charSequence) {
-        ggc ggcVar = new ggc(4);
-        ggcVar.d = i;
-        ggcVar.m = charSequence;
-        return ggcVar;
-    }
-
-    public static ggc j(int i, View view) {
-        ggc ggcVar = new ggc(-1);
-        ggcVar.d = i;
-        ggcVar.c = view;
-        ggcVar.A = -1;
-        return ggcVar;
-    }
-
-    public static ggc k(View view) {
-        ggc ggcVar = new ggc(-1);
-        ggcVar.c = view;
-        ggcVar.A = -1;
-        return ggcVar;
-    }
-
-    public static ggc l(int i, View view) {
-        ggc ggcVar = new ggc(-4);
-        ggcVar.d = i;
-        ggcVar.c = view;
-        ggcVar.A = -1;
-        return ggcVar;
-    }
-
-    public static ggc m(View view) {
-        ggc ggcVar = new ggc(-4);
-        ggcVar.c = view;
-        ggcVar.A = -1;
-        return ggcVar;
-    }
-
-    public static ggc n(View view, int i) {
-        ggc ggcVar = new ggc(-4);
-        ggcVar.c = view;
-        ggcVar.A = i;
-        return ggcVar;
-    }
-
-    public static ggc o(int i, String str, String str2) {
-        ggc ggcVar = new ggc(40);
-        ggcVar.d = i;
-        ggcVar.m = str;
-        ggcVar.p = str2;
-        return ggcVar;
-    }
-
-    public static ggc p(int i) {
-        ggc ggcVar = new ggc(34);
-        ggcVar.A = i;
-        return ggcVar;
-    }
-
-    public static ggc q(int i, int i2) {
-        ggc ggcVar = new ggc(34);
-        ggcVar.d = i;
-        ggcVar.A = i2;
-        return ggcVar;
-    }
-
-    public static ggc r(View view, boolean z) {
-        ggc ggcVar = new ggc(-3);
-        ggcVar.c = view;
-        ggcVar.A = 0;
-        ggcVar.z = z ? 1 : 0;
-        return ggcVar;
-    }
-
-    public static ggc s(String str) {
-        ggc ggcVar = new ggc(31);
-        ggcVar.m = str;
-        return ggcVar;
-    }
-
-    public static ggc t(String str, String str2, View.OnClickListener onClickListener) {
-        ggc ggcVar = new ggc(31);
-        ggcVar.m = str;
-        ggcVar.n = str2;
-        ggcVar.E = onClickListener;
-        return ggcVar;
-    }
-
-    public static ggc u(int i, String str) {
-        ggc ggcVar = new ggc(0);
-        ggcVar.d = i;
-        ggcVar.m = str;
-        return ggcVar;
-    }
-
-    public static ggc v(String str) {
-        ggc ggcVar = new ggc(0);
-        ggcVar.m = str;
-        return ggcVar;
-    }
-
-    public static ggc w(pk1 pk1Var) {
-        ggc ggcVar = new ggc(24);
-        ggcVar.H = pk1Var;
-        return ggcVar;
-    }
-
-    public static ggc x(TLObject tLObject) {
-        ggc ggcVar = new ggc(32);
-        ggcVar.H = tLObject;
-        return ggcVar;
-    }
-
-    public static ggc y(int i, CharSequence charSequence) {
-        ggc ggcVar = new ggc(10);
-        ggcVar.d = i;
-        ggcVar.m = charSequence;
-        return ggcVar;
-    }
-
-    public static ggc z(int i, String str, String str2) {
-        ggc ggcVar = new ggc(44);
-        ggcVar.d = i;
-        ggcVar.m = str;
-        ggcVar.o = str2;
-        return ggcVar;
-    }
-
-    public final boolean I(Class cls) {
-        HashMap hashMap;
-        fgc fgcVar;
-        return this.a >= 10000 && (hashMap = M) != null && (fgcVar = (fgc) hashMap.get(cls)) != null && fgcVar.a == this.a;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0032, code lost:
-    
-        if (r4.m == null) goto L39;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean J(ggc ggcVar) {
-        int i = this.a;
-        if (i != ggcVar.a || this.d != ggcVar.d || this.g != ggcVar.g) {
-            return false;
-        }
-        if (i != 0 && i != 1) {
-            if (i != 3) {
-                if (i != 7) {
-                    if (i != 26) {
-                        if (i != 34 || this.A != ggcVar.A) {
-                            return false;
-                        }
-                    }
-                } else if (this.m == null) {
-                }
-            } else if (this.H != ggcVar.H || !TextUtils.equals(this.m, ggcVar.m) || !TextUtils.equals(this.o, ggcVar.o) || this.k != ggcVar.k || this.r != ggcVar.r || this.s != ggcVar.s) {
-                return false;
+    public final void b(wbc wbcVar, long j, int i, int i2, int i3, vbc vbcVar) {
+        a7f.o("TrueHD chunk samples must be contiguous in the sample queue.", this.g <= i2 + i3);
+        if (this.b) {
+            int i4 = this.c;
+            int i5 = i4 + 1;
+            this.c = i5;
+            if (i4 == 0) {
+                this.d = j;
+                this.e = i;
+                this.f = 0;
             }
-            return true;
-        }
-        return TextUtils.equals(this.m, ggcVar.m);
-    }
-
-    public final boolean K(ggc ggcVar) {
-        return this.d == ggcVar.d && this.i == ggcVar.i && this.y == ggcVar.y && this.k == ggcVar.k && this.j == ggcVar.j && this.t == ggcVar.t && this.s == ggcVar.s && this.u == ggcVar.u && this.r == ggcVar.r && this.c == ggcVar.c && TextUtils.equals(this.m, ggcVar.m) && TextUtils.equals(this.n, ggcVar.n) && TextUtils.equals(this.o, ggcVar.o) && this.c == ggcVar.c && this.A == ggcVar.A && Math.abs(this.B - ggcVar.B) < 0.01f && this.C == ggcVar.C && this.l == ggcVar.l && Objects.equals(this.H, ggcVar.H) && Objects.equals(this.I, ggcVar.I);
-    }
-
-    public final void M(boolean z) {
-        this.e = z;
-        if (this.a == 11) {
-            this.a = 12;
+            this.f += i2;
+            this.g = i3;
+            if (i5 >= 16) {
+                a(wbcVar, vbcVar);
+            }
         }
     }
 
-    @Override // ma
-    public final boolean a(ma maVar) {
-        fgc H;
-        if (this == maVar) {
-            return true;
+    public final void c(ab4 ab4Var) {
+        if (this.b) {
+            return;
         }
-        if (ggc.class != maVar.getClass()) {
-            return false;
+        byte[] bArr = this.a;
+        ab4Var.b(0, 10, bArr);
+        ab4Var.i();
+        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
+            byte b = bArr[7];
+            if ((b & 254) == 186) {
+                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+            }
         }
-        ggc ggcVar = (ggc) maVar;
-        int i = this.a;
-        if (i == ggcVar.a) {
-            return i == 31 ? TextUtils.equals(this.m, ggcVar.m) && TextUtils.equals(this.n, ggcVar.n) : i == 28 ? this.A == ggcVar.A : (i == 35 || i == 37) ? this.d == ggcVar.d && TextUtils.equals(this.m, ggcVar.m) && this.e == ggcVar.e : (i < 10000 || (H = H(i)) == null) ? J(ggcVar) : H.c(this, ggcVar);
+        if (r1 == 0) {
+            return;
         }
-        return false;
-    }
-
-    public final boolean equals(Object obj) {
-        fgc H;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || ggc.class != obj.getClass()) {
-            return false;
-        }
-        ggc ggcVar = (ggc) obj;
-        int i = this.a;
-        if (i == ggcVar.a) {
-            return (i == 36 || i == 35) ? this.d == ggcVar.d : i == 28 ? this.d == ggcVar.d : i == 31 ? TextUtils.equals(this.m, ggcVar.m) : (i < 10000 || (H = H(i)) == null) ? K(ggcVar) : H.e(this, ggcVar);
-        }
-        return false;
+        this.b = true;
     }
 }

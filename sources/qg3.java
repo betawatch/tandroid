@@ -1,388 +1,308 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class qg3 {
+    public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
+    public static final int[] b = {1, 2, 3, 6};
+    public static final int[] c = {48000, 44100, 32000};
+    public static final int[] d = {24000, 22050, ce1.AUDIO_CONTENT_SAMPLING_RATE};
+    public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
+    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, ov7.w1, 128, ov7.p2, ov7.V2, ov7.A3, 256, ov7.q5, 384, 448, 512, 576, 640};
+    public static final int[] g = {69, 87, ov7.o1, ov7.F1, ov7.U1, ov7.D2, ov7.l3, ov7.R3, ov7.A4, ov7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qg3 implements alc, ne9, tk7 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ vg3 b;
-
-    public /* synthetic */ qg3(vg3 vg3Var, byte b) {
-        this.a = b;
-        this.b = vg3Var;
+    public static int a(int i, int i2) {
+        int i3 = i2 / 2;
+        if (i < 0 || i >= 3 || i2 < 0 || i3 >= 19) {
+            return -1;
+        }
+        int i4 = c[i];
+        if (i4 == 44100) {
+            return ((i2 % 2) + g[i3]) << 1;
+        }
+        int i5 = f[i3];
+        return i4 == 32000 ? i5 * 6 : i5 << 2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0030  */
-    /* JADX WARN: Removed duplicated region for block: B:153:0x018a  */
-    @Override // alc
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0052 A[LOOP:1: B:16:0x0050->B:17:0x0052, LOOP_END] */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(int i, TLObject tLObject) {
-        long j;
-        TLRPC.TL_chatBannedRights tL_chatBannedRights;
-        byte b = this.a;
-        vg3 vg3Var = this.b;
-        switch (b) {
+    public static void b(qd qdVar, int[] iArr, int[] iArr2, ir irVar) {
+        int i;
+        int o0;
+        int o02;
+        int i2;
+        int i3 = 0;
+        while (i3 < iArr2.length) {
+            int p = irVar.p(qdVar, iArr);
+            if (p < 0 || p > 15) {
+                switch (p) {
+                    case 16:
+                        i = iArr2[i3 - 1];
+                        o0 = qdVar.o0(iArr, 2) + 3;
+                        for (i2 = 0; i2 < o0; i2++) {
+                            iArr2[i3 + i2] = i;
+                        }
+                        i3 += o0 - 1;
+                        break;
+                    case 17:
+                        o02 = qdVar.o0(iArr, 3) + 3;
+                        o0 = o02;
+                        i = 0;
+                        while (i2 < o0) {
+                        }
+                        i3 += o0 - 1;
+                        break;
+                    case 18:
+                        o02 = qdVar.o0(iArr, 7) + 11;
+                        o0 = o02;
+                        i = 0;
+                        while (i2 < o0) {
+                        }
+                        i3 += o0 - 1;
+                        break;
+                    default:
+                        throw new e50(String.format("[%s] Bad code length '%d' at the bit index '%d'.", qg3.class.getSimpleName(), Integer.valueOf(p), iArr));
+                }
+            } else {
+                iArr2[i3] = p;
+            }
+            i3++;
+        }
+    }
+
+    public static int c(qd qdVar, int[] iArr, ir irVar) {
+        int i;
+        int p = irVar.p(qdVar, iArr);
+        int i2 = 2;
+        int i3 = 5;
+        switch (p) {
             case 0:
-                TLRPC.Chat chat = vg3Var.P1;
-                if (vg3Var.t2) {
-                    if (tLObject instanceof TLRPC.User) {
-                        li7.s1(vg3Var.a).i0(chat, (TLRPC.User) tLObject, null, 0);
-                    } else if (tLObject instanceof TLRPC.Chat) {
-                        li7.s1(vg3Var.a).i0(chat, null, (TLRPC.Chat) tLObject, 0);
-                    }
-                }
-                if (vg3Var.u2) {
-                    if (!(tLObject instanceof TLRPC.User)) {
-                        if (tLObject instanceof TLRPC.Chat) {
-                            li7.s1(vg3Var.a).h0(chat, null, (TLRPC.Chat) tLObject);
-                            break;
-                        }
-                    } else {
-                        li7.s1(vg3Var.a).h0(chat, (TLRPC.User) tLObject, null);
-                        break;
-                    }
-                }
-                break;
             case 1:
-                TLRPC.Chat chat2 = vg3Var.P1;
-                if (!(tLObject instanceof TLRPC.User)) {
-                    if (tLObject instanceof TLRPC.Chat) {
-                        li7.s1(vg3Var.a).i0(chat2, null, (TLRPC.Chat) tLObject, 0);
-                        break;
-                    }
-                } else {
-                    li7.s1(vg3Var.a).i0(chat2, (TLRPC.User) tLObject, null, 0);
-                    break;
-                }
-                break;
             case 2:
-                TLRPC.Chat chat3 = vg3Var.P1;
-                if (!(tLObject instanceof TLRPC.User)) {
-                    if (tLObject instanceof TLRPC.Chat) {
-                        li7.s1(vg3Var.a).h0(chat3, null, (TLRPC.Chat) tLObject);
-                        break;
-                    }
-                } else {
-                    li7.s1(vg3Var.a).h0(chat3, (TLRPC.User) tLObject, null);
-                    break;
-                }
-                break;
-            default:
-                TLRPC.Chat chat4 = vg3Var.P1;
-                long j2 = chat4.id;
-                if (ve2.p0(chat4) && ve2.A(vg3Var.a, chat4, 24)) {
-                    long j3 = chat4.linked_monoforum_id;
-                    if (j3 != 0) {
-                        j = j3;
-                        if (!vg3Var.X1) {
-                            TLRPC.TL_chatBannedRights tL_chatBannedRights2 = vg3Var.n2;
-                            TLRPC.TL_chatBannedRights tL_chatBannedRights3 = (TLRPC.TL_chatBannedRights) vg3Var.o2.get(i);
-                            if (tL_chatBannedRights2 == null) {
-                                tL_chatBannedRights = tL_chatBannedRights3;
-                            } else if (tL_chatBannedRights3 == null) {
-                                tL_chatBannedRights = tL_chatBannedRights2;
-                            } else {
-                                TLRPC.TL_chatBannedRights tL_chatBannedRights4 = new TLRPC.TL_chatBannedRights();
-                                tL_chatBannedRights4.view_messages = tL_chatBannedRights2.view_messages || tL_chatBannedRights3.view_messages;
-                                tL_chatBannedRights4.send_messages = tL_chatBannedRights2.send_messages || tL_chatBannedRights3.send_messages;
-                                tL_chatBannedRights4.send_media = tL_chatBannedRights2.send_media || tL_chatBannedRights3.send_media;
-                                tL_chatBannedRights4.send_stickers = tL_chatBannedRights2.send_stickers || tL_chatBannedRights3.send_stickers;
-                                tL_chatBannedRights4.send_gifs = tL_chatBannedRights2.send_gifs || tL_chatBannedRights3.send_gifs;
-                                tL_chatBannedRights4.send_games = tL_chatBannedRights2.send_games || tL_chatBannedRights3.send_games;
-                                tL_chatBannedRights4.send_inline = tL_chatBannedRights2.send_inline || tL_chatBannedRights3.send_inline;
-                                tL_chatBannedRights4.embed_links = tL_chatBannedRights2.embed_links || tL_chatBannedRights3.embed_links;
-                                tL_chatBannedRights4.send_polls = tL_chatBannedRights2.send_polls || tL_chatBannedRights3.send_polls;
-                                tL_chatBannedRights4.send_reactions = tL_chatBannedRights2.send_reactions || tL_chatBannedRights3.send_reactions;
-                                tL_chatBannedRights4.change_info = tL_chatBannedRights2.change_info || tL_chatBannedRights3.change_info;
-                                tL_chatBannedRights4.invite_users = tL_chatBannedRights2.invite_users || tL_chatBannedRights3.invite_users;
-                                tL_chatBannedRights4.pin_messages = tL_chatBannedRights2.pin_messages || tL_chatBannedRights3.pin_messages;
-                                tL_chatBannedRights4.manage_topics = tL_chatBannedRights2.manage_topics || tL_chatBannedRights3.manage_topics;
-                                tL_chatBannedRights4.send_photos = tL_chatBannedRights2.send_photos || tL_chatBannedRights3.send_photos;
-                                tL_chatBannedRights4.send_videos = tL_chatBannedRights2.send_videos || tL_chatBannedRights3.send_videos;
-                                tL_chatBannedRights4.send_roundvideos = tL_chatBannedRights2.send_roundvideos || tL_chatBannedRights3.send_roundvideos;
-                                tL_chatBannedRights4.send_audios = tL_chatBannedRights2.send_audios || tL_chatBannedRights3.send_audios;
-                                tL_chatBannedRights4.send_voices = tL_chatBannedRights2.send_voices || tL_chatBannedRights3.send_voices;
-                                tL_chatBannedRights4.send_docs = tL_chatBannedRights2.send_docs || tL_chatBannedRights3.send_docs;
-                                tL_chatBannedRights4.send_plain = tL_chatBannedRights2.send_plain || tL_chatBannedRights3.send_plain;
-                                tL_chatBannedRights = tL_chatBannedRights4;
-                            }
-                            if (!(tLObject instanceof TLRPC.User)) {
-                                if (tLObject instanceof TLRPC.Chat) {
-                                    li7.s1(vg3Var.a).b5(j, null, (TLRPC.Chat) tLObject, tL_chatBannedRights, false, vg3Var.n1, null);
-                                    break;
-                                }
-                            } else {
-                                li7.s1(vg3Var.a).b5(j, (TLRPC.User) tLObject, null, tL_chatBannedRights, false, vg3Var.n1, null);
-                                break;
-                            }
-                        } else if (!(tLObject instanceof TLRPC.User)) {
-                            if (tLObject instanceof TLRPC.Chat) {
-                                li7.s1(vg3Var.a).e0(j, null, (TLRPC.Chat) tLObject, false, false);
-                                break;
-                            }
-                        } else {
-                            li7.s1(vg3Var.a).e0(j, (TLRPC.User) tLObject, null, false, false);
-                            break;
-                        }
-                    }
-                }
-                j = j2;
-                if (!vg3Var.X1) {
-                }
-                break;
-        }
-    }
-
-    @Override // ne9
-    public final void c(float f, float f2, int i, View view) {
-        boolean z;
-        vg3 vg3Var = this.b;
-        ggc G = vg3Var.O1.G(i - 1);
-        if (G != null) {
-            ug3 ug3Var = vg3Var.b2;
-            ug3 ug3Var2 = vg3Var.a2;
-            ug3 ug3Var3 = vg3Var.Z1;
-            ug3 ug3Var4 = vg3Var.c2;
-            TLRPC.TL_chatBannedRights tL_chatBannedRights = vg3Var.n2;
-            int i2 = G.d;
-            if (i2 == 103) {
-                boolean z2 = !vg3Var.g2;
-                vg3Var.g2 = z2;
-                ((etb) view).setChecked(z2);
-                return;
-            }
-            int i3 = G.a;
-            if (i3 == 37) {
-                int i4 = i2 >>> 24;
-                int i5 = 16777215 & i2;
-                if (i4 == 0) {
-                    ug3Var3.g(i5);
-                    return;
-                }
-                if (i4 == 1) {
-                    ug3Var2.g(i5);
-                    vg3Var.W0();
-                    return;
-                } else if (i2 == 3) {
-                    ug3Var.g(i5);
-                    vg3Var.W0();
-                    return;
-                } else {
-                    if (i4 == 2) {
-                        ug3Var4.g(i5);
-                        return;
-                    }
-                    return;
-                }
-            }
-            if (i3 != 36 && i3 != 35) {
-                if (i3 == 39) {
-                    if (G.u) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(vg3Var.getContext());
-                        String M0 = jh6.M0(2131743293, null);
-                        ce ceVar = alertDialog$Builder.a;
-                        ceVar.S = M0;
-                        ceVar.U = jh6.M0(2131743292, null);
-                        alertDialog$Builder.j(jh6.M0(2131747489, null), null);
-                        ceVar.show();
-                        return;
-                    }
-                    if (i2 == 2) {
-                        tL_chatBannedRights.invite_users = !tL_chatBannedRights.invite_users;
-                        vg3Var.X0();
-                    } else if (i2 == 3) {
-                        tL_chatBannedRights.pin_messages = !tL_chatBannedRights.pin_messages;
-                        vg3Var.X0();
-                    } else if (i2 == 4) {
-                        tL_chatBannedRights.change_info = !tL_chatBannedRights.change_info;
-                        vg3Var.X0();
-                    } else if (i2 == 5) {
-                        tL_chatBannedRights.manage_topics = !tL_chatBannedRights.manage_topics;
-                        vg3Var.X0();
-                    } else if (i2 == 0) {
-                        tL_chatBannedRights.send_plain = !tL_chatBannedRights.send_plain;
-                        vg3Var.X0();
-                    }
-                    vg3Var.O1.O(true);
-                    return;
-                }
-                if (i3 == 40) {
-                    vg3Var.p2 = !vg3Var.p2;
-                    vg3Var.N0();
-                    vg3Var.O1.O(true);
-                    vg3Var.y0();
-                    return;
-                }
-                if (i2 == 100) {
-                    vg3Var.s2 = false;
-                    boolean z3 = !vg3Var.t2;
-                    vg3Var.t2 = z3;
-                    vg3Var.u2 = z3;
-                    vg3Var.N0();
-                    vg3Var.O1.O(true);
-                    vg3Var.y0();
-                    vg3Var.W0();
-                    return;
-                }
-                if (i3 == 38) {
-                    boolean z4 = vg3Var.X1;
-                    vg3Var.X1 = !z4;
-                    boolean[] zArr = !z4 ? vg3Var.e2 : vg3Var.d2;
-                    if (ug3Var4.g != 0) {
-                        ug3Var4.e = zArr;
-                        ug3Var4.h();
-                        ug3Var4.i();
-                    }
-                    vg3Var.O1.O(true);
-                    vg3Var.X0();
-                    return;
-                }
-                return;
-            }
-            if (i2 == 0) {
-                ug3Var3.f();
-                return;
-            }
-            if (i2 == 1) {
-                ug3Var2.f();
-                vg3Var.W0();
-                return;
-            }
-            if (i2 == 3) {
-                ug3Var.f();
-                vg3Var.W0();
-                return;
-            }
-            if (i2 == 2) {
-                ug3Var4.f();
-                return;
-            }
-            if (i3 == 35) {
-                if (G.u) {
-                    AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(vg3Var.getContext());
-                    String M02 = jh6.M0(2131743293, null);
-                    ce ceVar2 = alertDialog$Builder2.a;
-                    ceVar2.S = M02;
-                    ceVar2.U = jh6.M0(2131743292, null);
-                    alertDialog$Builder2.j(jh6.M0(2131747489, null), null);
-                    ceVar2.show();
-                    return;
-                }
-                if (i2 == 6) {
-                    z = true;
-                    tL_chatBannedRights.send_photos = !tL_chatBannedRights.send_photos;
-                    vg3Var.X0();
-                } else {
-                    z = true;
-                    if (i2 == 7) {
-                        tL_chatBannedRights.send_videos = !tL_chatBannedRights.send_videos;
-                        vg3Var.X0();
-                    } else if (i2 == 9) {
-                        tL_chatBannedRights.send_audios = !tL_chatBannedRights.send_audios;
-                        vg3Var.X0();
-                    } else if (i2 == 8) {
-                        tL_chatBannedRights.send_docs = !tL_chatBannedRights.send_docs;
-                        vg3Var.X0();
-                    } else if (i2 == 11) {
-                        tL_chatBannedRights.send_roundvideos = !tL_chatBannedRights.send_roundvideos;
-                        vg3Var.X0();
-                    } else if (i2 == 10) {
-                        tL_chatBannedRights.send_voices = !tL_chatBannedRights.send_voices;
-                        vg3Var.X0();
-                    } else if (i2 == 15) {
-                        tL_chatBannedRights.send_reactions = !tL_chatBannedRights.send_reactions;
-                        vg3Var.X0();
-                    } else {
-                        if (i2 == 12) {
-                            boolean z5 = !tL_chatBannedRights.send_stickers;
-                            tL_chatBannedRights.send_inline = z5;
-                            tL_chatBannedRights.send_gifs = z5;
-                            tL_chatBannedRights.send_games = z5;
-                            tL_chatBannedRights.send_stickers = z5;
-                            vg3Var.X0();
-                        } else if (i2 == 14) {
-                            if (tL_chatBannedRights.send_plain || vg3Var.m2.send_plain) {
-                                int i6 = 0;
-                                while (true) {
-                                    if (i6 >= vg3Var.O1.E.size()) {
-                                        break;
-                                    }
-                                    ggc G2 = vg3Var.O1.G(i6);
-                                    if (G2.a == 39 && G2.d == 0) {
-                                        zf9 L = vg3Var.j1.L(i6 + 1);
-                                        if (L != null) {
-                                            View view2 = L.a;
-                                            float f3 = -vg3Var.w2;
-                                            vg3Var.w2 = f3;
-                                            am.D3(f3, view2, null);
-                                        }
-                                    } else {
-                                        i6++;
-                                    }
-                                }
-                                gy0.E.a();
-                                return;
-                            }
-                            tL_chatBannedRights.embed_links = !tL_chatBannedRights.embed_links;
-                            vg3Var.X0();
-                        } else if (i2 == 13) {
-                            z = true;
-                            tL_chatBannedRights.send_polls = !tL_chatBannedRights.send_polls;
-                            vg3Var.X0();
-                        } else {
-                            z = true;
-                            if (i2 == 101) {
-                                vg3Var.t2 = !vg3Var.t2;
-                                vg3Var.W0();
-                            } else if (i2 == 102) {
-                                vg3Var.u2 = !vg3Var.u2;
-                                vg3Var.S0();
-                            }
-                        }
-                        z = true;
-                    }
-                }
-                vg3Var.O1.O(z);
-            }
-        }
-    }
-
-    @Override // ne9
-    public final boolean o0(View view) {
-        return false;
-    }
-
-    @Override // tk7
-    public final void run(long j) {
-        byte b = this.a;
-        vg3 vg3Var = this.b;
-        switch (b) {
+            case 3:
+                return p + 1;
+            case 4:
+                i2 = 1;
+                return qdVar.o0(iArr, i2) + i3;
             case 5:
-                e Q = LaunchActivity.Q();
-                if (Q != null) {
-                    Q.presentFragment(hw1.ha(j));
-                }
-                vg3Var.dismiss();
-                break;
+                i2 = 1;
+                i3 = 7;
+                return qdVar.o0(iArr, i2) + i3;
+            case 6:
+                i3 = 9;
+                return qdVar.o0(iArr, i2) + i3;
+            case 7:
+                i3 = 13;
+                return qdVar.o0(iArr, i2) + i3;
+            case 8:
+                i3 = 17;
+                i2 = 3;
+                return qdVar.o0(iArr, i2) + i3;
+            case 9:
+                i3 = 25;
+                i2 = 3;
+                return qdVar.o0(iArr, i2) + i3;
+            case 10:
+                i3 = 33;
+                i2 = 4;
+                return qdVar.o0(iArr, i2) + i3;
+            case 11:
+                i3 = 49;
+                i2 = 4;
+                return qdVar.o0(iArr, i2) + i3;
+            case 12:
+                i = 65;
+                i2 = 5;
+                i3 = i;
+                return qdVar.o0(iArr, i2) + i3;
+            case 13:
+                i = 97;
+                i2 = 5;
+                i3 = i;
+                return qdVar.o0(iArr, i2) + i3;
+            case 14:
+                i3 = ov7.M1;
+                i2 = 6;
+                return qdVar.o0(iArr, i2) + i3;
+            case 15:
+                i3 = ov7.W2;
+                i2 = 6;
+                return qdVar.o0(iArr, i2) + i3;
+            case 16:
+                i3 = ov7.f4;
+                i2 = 7;
+                return qdVar.o0(iArr, i2) + i3;
+            case 17:
+                i3 = 385;
+                i2 = 7;
+                return qdVar.o0(iArr, i2) + i3;
+            case 18:
+                i3 = 513;
+                i2 = 8;
+                return qdVar.o0(iArr, i2) + i3;
+            case 19:
+                i3 = 769;
+                i2 = 8;
+                return qdVar.o0(iArr, i2) + i3;
+            case 20:
+                i3 = 1025;
+                i2 = 9;
+                return qdVar.o0(iArr, i2) + i3;
+            case 21:
+                i3 = 1537;
+                i2 = 9;
+                return qdVar.o0(iArr, i2) + i3;
+            case 22:
+                i3 = 2049;
+                i2 = 10;
+                return qdVar.o0(iArr, i2) + i3;
+            case 23:
+                i3 = 3073;
+                i2 = 10;
+                return qdVar.o0(iArr, i2) + i3;
+            case 24:
+                i3 = 4097;
+                i2 = 11;
+                return qdVar.o0(iArr, i2) + i3;
+            case 25:
+                i3 = 6145;
+                i2 = 11;
+                return qdVar.o0(iArr, i2) + i3;
+            case 26:
+                i3 = 8193;
+                i2 = 12;
+                return qdVar.o0(iArr, i2) + i3;
+            case 27:
+                i3 = 12289;
+                i2 = 12;
+                return qdVar.o0(iArr, i2) + i3;
+            case 28:
+                i3 = 16385;
+                i2 = 13;
+                return qdVar.o0(iArr, i2) + i3;
+            case 29:
+                i3 = 24577;
+                i2 = 13;
+                return qdVar.o0(iArr, i2) + i3;
             default:
-                e Q2 = LaunchActivity.Q();
-                if (Q2 != null) {
-                    Q2.presentFragment(hw1.ha(j));
-                }
-                vg3Var.dismiss();
-                break;
+                throw new e50(String.format("[%s] Bad distance code '%d' at the bit index '%d'.", qg3.class.getSimpleName(), Integer.valueOf(p), Integer.valueOf(iArr[0])));
         }
     }
 
-    @Override // ne9
-    public final void O(View view, float f, float f2) {
+    public static void d(qd qdVar, int[] iArr, ir[] irVarArr) {
+        int o0 = qdVar.o0(iArr, 5) + ov7.f4;
+        int o02 = qdVar.o0(iArr, 5) + 1;
+        int o03 = qdVar.o0(iArr, 4) + 4;
+        int[] iArr2 = new int[19];
+        for (int i = 0; i < o03; i++) {
+            iArr2[a[i]] = (byte) qdVar.o0(iArr, 3);
+        }
+        ir irVar = new ir(iArr2);
+        int[] iArr3 = new int[o0];
+        b(qdVar, iArr, iArr3, irVar);
+        ir irVar2 = new ir(iArr3);
+        int[] iArr4 = new int[o02];
+        b(qdVar, iArr, iArr4, irVar);
+        ir irVar3 = new ir(iArr4);
+        irVarArr[0] = irVar2;
+        irVarArr[1] = irVar3;
+    }
+
+    public static int e(qd qdVar, int[] iArr, int i) {
+        int i2;
+        int i3 = 1;
+        switch (i) {
+            case ov7.f4 /* 257 */:
+            case ov7.g4 /* 258 */:
+            case ov7.h4 /* 259 */:
+            case ov7.i4 /* 260 */:
+            case ov7.j4 /* 261 */:
+            case ov7.k4 /* 262 */:
+            case ov7.l4 /* 263 */:
+            case ov7.m4 /* 264 */:
+                return i - 254;
+            case ov7.n4 /* 265 */:
+                i2 = 11;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.o4 /* 266 */:
+                i2 = 13;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.p4 /* 267 */:
+                i2 = 15;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.q4 /* 268 */:
+                i2 = 17;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.r4 /* 269 */:
+                i2 = 19;
+                i3 = 2;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.s4 /* 270 */:
+                i2 = 23;
+                i3 = 2;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.t4 /* 271 */:
+                i2 = 27;
+                i3 = 2;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.u4 /* 272 */:
+                i2 = 31;
+                i3 = 2;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.v4 /* 273 */:
+                i2 = 35;
+                i3 = 3;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.w4 /* 274 */:
+                i2 = 43;
+                i3 = 3;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.x4 /* 275 */:
+                i2 = 51;
+                i3 = 3;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.y4 /* 276 */:
+                i2 = 59;
+                i3 = 3;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.z4 /* 277 */:
+                i2 = 67;
+                i3 = 4;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.A4 /* 278 */:
+                i2 = 83;
+                i3 = 4;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.B4 /* 279 */:
+                i2 = 99;
+                i3 = 4;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.C4 /* 280 */:
+                i2 = ov7.z1;
+                i3 = 4;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.D4 /* 281 */:
+                i2 = ov7.O1;
+                i3 = 5;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.E4 /* 282 */:
+                i2 = ov7.s2;
+                i3 = 5;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.F4 /* 283 */:
+                i2 = ov7.Y2;
+                i3 = 5;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.G4 /* 284 */:
+                i2 = ov7.D3;
+                i3 = 5;
+                return qdVar.o0(iArr, i3) + i2;
+            case ov7.H4 /* 285 */:
+                return ov7.g4;
+            default:
+                throw new e50(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", qg3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
+        }
     }
 }

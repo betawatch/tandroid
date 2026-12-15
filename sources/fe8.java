@@ -1,49 +1,33 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class fe8 extends qa9 {
-    public static final String c;
-    public final float b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class fe8 extends oib {
+    public final /* synthetic */ gmb I;
+    public final /* synthetic */ bf8 J;
 
-    static {
-        String str = nkc.a;
-        c = "1";
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fe8(bf8 bf8Var, Context context, he8 he8Var, s83 s83Var, gmb gmbVar) {
+        super(context, he8Var, s83Var);
+        this.J = bf8Var;
+        this.I = gmbVar;
     }
 
-    public fe8(float f) {
-        g5f.e("percent must be in the range of [0, 100]", f >= 0.0f && f <= 100.0f);
-        this.b = f;
-    }
-
-    @Override // qa9
-    public final boolean b() {
-        return this.b != -1.0f;
-    }
-
-    @Override // qa9
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(qa9.a, 1);
-        bundle.putFloat(c, this.b);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof fe8) {
-            return this.b == ((fe8) obj).b;
+    @Override // oib
+    public final void b(boolean z) {
+        xe8 xe8Var = this.J.r1;
+        if (xe8Var != null) {
+            gmb gmbVar = ((xlb) xe8Var).d;
+            gmbVar.i1 = z;
+            gmbVar.U();
         }
-        return false;
     }
 
-    public final int hashCode() {
-        return Objects.hash(Float.valueOf(this.b));
-    }
-
-    public fe8() {
-        this.b = -1.0f;
+    @Override // oib
+    public final Bitmap getPlayingBitmap() {
+        return this.J.getPlayingBitmap();
     }
 }

@@ -1,52 +1,58 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class tlb implements a31 {
+    public final float[] a = new float[2];
+    public final /* synthetic */ ulb b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public abstract class tlb extends slb {
-    public static Integer b(String str) {
-        boolean z;
-        int i;
-        int i2;
-        str.getClass();
-        int length = str.length();
-        if (length == 0) {
-            return null;
+    public tlb(ulb ulbVar) {
+        this.b = ulbVar;
+    }
+
+    @Override // a31
+    public final boolean a() {
+        return true;
+    }
+
+    @Override // a31
+    public final boolean d() {
+        return true;
+    }
+
+    @Override // a31
+    public final int e(int i) {
+        gmb gmbVar = this.b.j0;
+        bf8 w = gmbVar.w();
+        if (w == null) {
+            return 0;
         }
-        int i3 = 0;
-        char charAt = str.charAt(0);
-        int i4 = -2147483647;
-        if (fx5.b(charAt, 48) < 0) {
-            i = 1;
-            if (length == 1) {
-                return null;
-            }
-            if (charAt == '+') {
-                z = false;
-            } else {
-                if (charAt != '-') {
-                    return null;
-                }
-                i4 = TLObject.FLAG_31;
-                z = true;
-            }
-        } else {
-            z = false;
-            i = 0;
-        }
-        int i5 = -59652323;
-        while (i < length) {
-            int digit = Character.digit((int) str.charAt(i), 10);
-            if (digit < 0) {
-                return null;
-            }
-            if ((i3 < i5 && (i5 != -59652323 || i3 < (i5 = i4 / 10))) || (i2 = i3 * 10) < i4 + digit) {
-                return null;
-            }
-            i3 = i2 - digit;
-            i++;
-        }
-        return z ? Integer.valueOf(i3) : Integer.valueOf(-i3);
+        he8 he8Var = w.D0;
+        ulb ulbVar = gmbVar.s;
+        float[] fArr = this.a;
+        bm.s1(he8Var, ulbVar, fArr);
+        return (int) (r3.getMeasuredHeight() - (fArr[1] + he8Var.getMeasuredHeight()));
+    }
+
+    @Override // a31
+    public final boolean f(int i) {
+        return false;
+    }
+
+    @Override // a31
+    public final int h(int i) {
+        return 0;
+    }
+
+    @Override // a31
+    public final void b(float f) {
+    }
+
+    @Override // a31
+    public final void c(e41 e41Var) {
+    }
+
+    @Override // a31
+    public final void g(e41 e41Var) {
     }
 }

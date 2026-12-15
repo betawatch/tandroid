@@ -1,28 +1,26 @@
 // default package
 
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class t70 implements fy7 {
+public final class t70 implements cz7 {
     public static final t70 a = new t70();
-    public static final be4 b = be4.c("timestamp");
-    public static final be4 c = be4.c(TeXSymbolParser.TYPE_ATTR);
-    public static final be4 d = be4.c("app");
-    public static final be4 e = be4.c("device");
-    public static final be4 f = be4.c("log");
-    public static final be4 g = be4.c("rollouts");
+    public static final pe4 b = pe4.c("batteryLevel");
+    public static final pe4 c = pe4.c("batteryVelocity");
+    public static final pe4 d = pe4.c("proximityOn");
+    public static final pe4 e = pe4.c("orientation");
+    public static final pe4 f = pe4.c("ramUsed");
+    public static final pe4 g = pe4.c("diskUsed");
 
-    @Override // v54
+    @Override // j64
     public final void a(Object obj, Object obj2) {
-        c23 c23Var = (c23) obj;
-        gy7 gy7Var = (gy7) obj2;
-        gy7Var.g(b, ((ba0) c23Var).a);
-        ba0 ba0Var = (ba0) c23Var;
-        gy7Var.a(c, ba0Var.b);
-        gy7Var.a(d, ba0Var.c);
-        gy7Var.a(e, ba0Var.d);
-        gy7Var.a(f, ba0Var.e);
-        gy7Var.a(g, ba0Var.f);
+        j23 j23Var = (j23) obj;
+        dz7 dz7Var = (dz7) obj2;
+        dz7Var.a(b, ((oa0) j23Var).a);
+        oa0 oa0Var = (oa0) j23Var;
+        dz7Var.e(c, oa0Var.b);
+        dz7Var.d(d, oa0Var.c);
+        dz7Var.e(e, oa0Var.d);
+        dz7Var.g(f, oa0Var.e);
+        dz7Var.g(g, oa0Var.f);
     }
 }

@@ -1,23 +1,37 @@
 // default package
 
-import org.webrtc.RendererCommon;
+import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class nsc implements RendererCommon.RendererEvents {
-    public final /* synthetic */ vsc a;
-
-    public nsc(vsc vscVar) {
-        this.a = vscVar;
+public abstract class nsc {
+    public void b(View view, int i, int i2) {
+        sb7 sb7Var = (sb7) view;
+        sb7Var.i();
+        sb7Var.l(false);
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFirstFrameRendered() {
-        am.f3(new jnc(this, (byte) 9));
+    public boolean c(int i) {
+        return false;
     }
 
-    @Override // org.webrtc.RendererCommon.RendererEvents
-    public final void onFrameResolutionChanged(int i, int i2, int i3) {
-        am.f3(new fta((byte) 15));
+    public abstract View d(int i);
+
+    public abstract int e();
+
+    public CharSequence g(int i) {
+        return "";
+    }
+
+    public int h(int i) {
+        return 0;
+    }
+
+    public void a(ArrayList arrayList) {
+    }
+
+    public int f(int i) {
+        return i;
     }
 }

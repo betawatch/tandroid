@@ -1,20 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class gs7 extends pa6 {
-    public final /* synthetic */ int I;
-    public final /* synthetic */ hs7 J;
+import android.view.View;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gs7(hs7 hs7Var, int i) {
-        super(1, false);
-        this.J = hs7Var;
-        this.I = i;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gs7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jt7 b;
+
+    public /* synthetic */ gs7(jt7 jt7Var, byte b) {
+        this.a = b;
+        this.b = jt7Var;
     }
 
-    @Override // pa6, kf9
-    public final boolean e() {
-        return !this.J.F3.X0(this.I) && super.e();
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        jt7 jt7Var = this.b;
+        switch (b) {
+            case 0:
+                jt7Var.g1();
+                break;
+            default:
+                jt7Var.finishPreviewFragment();
+                break;
+        }
     }
 }

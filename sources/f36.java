@@ -1,97 +1,72 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.WeakHashMap;
+import java.util.Date;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public class f36 {
-    public final View a;
-    public View b;
-    public final xkc c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class f36 implements k64 {
+    public static final d36 f;
+    public static final d36 h;
+    public final HashMap a;
+    public final HashMap b;
+    public final c36 c;
     public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final Rect h = new Rect();
-    public final yl1 i;
-    public final w95 j;
-    public int k;
-    public int l;
+    public static final c36 e = new c36((byte) 0);
+    public static final e36 n = new e36();
 
-    public f36(View view, boolean z, xkc xkcVar) {
-        yl1 yl1Var = new yl1(this, (byte) 7);
-        this.i = yl1Var;
-        w95 w95Var = new w95(this, (byte) 1);
-        this.j = w95Var;
-        this.a = view;
-        this.c = xkcVar;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(w95Var);
-            view.addOnLayoutChangeListener(yl1Var);
-        }
-        view.addOnAttachStateChangeListener(new e36(this, z, view));
-    }
-
-    public final void a() {
-        if (this.e) {
-            if (this.l < am.M(20.0f) + am.n) {
-                return;
-            } else {
-                this.e = false;
+    /* JADX WARN: Type inference failed for: r0v1, types: [d36] */
+    /* JADX WARN: Type inference failed for: r0v2, types: [d36] */
+    static {
+        final byte b = 0;
+        f = new zmc() { // from class: d36
+            @Override // j64
+            public final void a(Object obj, Object obj2) {
+                switch (b) {
+                    case 0:
+                        ((anc) obj2).b((String) obj);
+                        break;
+                    default:
+                        ((anc) obj2).c(((Boolean) obj).booleanValue());
+                        break;
+                }
             }
-        }
-        xkc xkcVar = this.c;
-        if (xkcVar != null) {
-            xkcVar.a(Integer.valueOf(this.l));
-        }
-    }
-
-    public void b(boolean z) {
-        this.d = z;
-        d();
-    }
-
-    public final boolean c() {
-        return this.l > am.M(20.0f) + am.n || this.e;
-    }
-
-    public final void d() {
-        int height;
-        if (this.d) {
-            return;
-        }
-        boolean z = this.f;
-        View view = this.a;
-        if (z) {
-            View view2 = this.b;
-            if (view2 != null) {
-                view = view2;
+        };
+        final byte b2 = 1;
+        h = new zmc() { // from class: d36
+            @Override // j64
+            public final void a(Object obj, Object obj2) {
+                switch (b2) {
+                    case 0:
+                        ((anc) obj2).b((String) obj);
+                        break;
+                    default:
+                        ((anc) obj2).c(((Boolean) obj).booleanValue());
+                        break;
+                }
             }
-            WeakHashMap weakHashMap = qpc.a;
-            kbd a = jpc.a(view);
-            height = a != null ? a.a.f(8).d : 0;
-            this.l = height;
-        } else {
-            Rect rect = this.h;
-            view.getWindowVisibleDisplayFrame(rect);
-            View view3 = this.b;
-            if (view3 != null) {
-                view = view3;
-            }
-            height = view.getHeight() - rect.bottom;
-            this.l = height;
-        }
-        if (this.g) {
-            height = Math.max(0, height - am.n);
-            this.l = height;
-        }
-        boolean z2 = this.k != height;
-        this.k = height;
-        if (z2) {
-            a();
-        }
+        };
+    }
+
+    public f36() {
+        HashMap hashMap = new HashMap();
+        this.a = hashMap;
+        HashMap hashMap2 = new HashMap();
+        this.b = hashMap2;
+        this.c = e;
+        this.d = false;
+        hashMap2.put(String.class, f);
+        hashMap.remove(String.class);
+        hashMap2.put(Boolean.class, h);
+        hashMap.remove(Boolean.class);
+        hashMap2.put(Date.class, n);
+        hashMap.remove(Date.class);
+    }
+
+    @Override // k64
+    public final k64 a(Class cls, cz7 cz7Var) {
+        this.a.put(cls, cz7Var);
+        this.b.remove(cls);
+        return this;
     }
 }

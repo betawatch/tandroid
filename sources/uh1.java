@@ -1,33 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class uh1 extends fgc {
-    public static final /* synthetic */ int b = 0;
+public final class uh1 extends gw1 {
+    public final /* synthetic */ vy0 Yd;
 
-    static {
-        fgc.h(new uh1());
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uh1(Bundle bundle, vy0 vy0Var) {
+        super(bundle);
+        this.Yd = vy0Var;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        vh1 vh1Var = (vh1) view;
-        CharSequence charSequence = ggcVar.m;
-        CharSequence charSequence2 = ggcVar.n;
-        vh1Var.setText(charSequence);
-        vh1Var.r.setText(charSequence2);
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new vh1(context, ewbVar);
-    }
-
-    @Override // fgc
-    public final boolean f() {
-        return false;
+    @Override // gw1, org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        vy0 vy0Var = this.Yd;
+        vy0Var.U(null);
+        vy0Var.show();
     }
 }

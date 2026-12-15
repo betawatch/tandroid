@@ -1,39 +1,17 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Comparator;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class etd extends azd implements Serializable {
-    public final Comparator a;
+public abstract class etd {
+    public static final vb4 a;
+    public static final vb4[] b;
 
-    public etd(Comparator comparator) {
-        comparator.getClass();
-        this.a = comparator;
-    }
-
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
-        return this.a.compare(obj, obj2);
-    }
-
-    @Override // java.util.Comparator
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (obj instanceof etd) {
-            return this.a.equals(((etd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        return this.a.toString();
+    static {
+        vb4 vb4Var = new vb4("fpnv_exchange_credential_response_for_phone_number_api", -1, 1L, true);
+        vb4 vb4Var2 = new vb4("fpnv_get_consent_screen_intent", -1, 1L, true);
+        vb4 vb4Var3 = new vb4("fpnv_get_digital_credential_payload_api", -1, 1L, true);
+        vb4 vb4Var4 = new vb4("fpnv_get_verification_support_info", -1, 1L, true);
+        a = vb4Var4;
+        b = new vb4[]{vb4Var, vb4Var2, vb4Var3, vb4Var4, new vb4("fpnv_test_sessions", -1, 1L, true), new vb4("fpnv_verify_phone_number", -1, 1L, true)};
     }
 }

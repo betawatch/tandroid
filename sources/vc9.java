@@ -1,104 +1,24 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.SpannableString;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class vc9 {
-    public static void a(TLRPC.TL_availableReaction tL_availableReaction, LinkedHashMap linkedHashMap, ArrayList arrayList, SpannableStringBuilder spannableStringBuilder, ma2 ma2Var, Paint.FontMetricsInt fontMetricsInt) {
-        TLRPC.Document document = tL_availableReaction.activate_animation;
-        long j = document.id;
-        an e = e(document, Long.valueOf(j), fontMetricsInt);
-        linkedHashMap.put(Long.valueOf(j), e);
-        arrayList.add(Long.valueOf(j));
-        SpannableString spannableString = new SpannableString(tL_availableReaction.reaction);
-        spannableString.setSpan(e, 0, spannableString.length(), 33);
-        spannableStringBuilder.append((CharSequence) spannableString);
-        if (ma2Var != null) {
-            ma2Var.x(Long.valueOf(j), false);
-        }
+public final class vc9 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ gd9 b;
+
+    public vc9(gd9 gd9Var, float f) {
+        this.b = gd9Var;
+        this.a = f;
     }
 
-    public static void b(TLRPC.Reaction reaction, TLRPC.Reaction reaction2, TL_stories.StoryViews storyViews) {
-        if (storyViews != null) {
-            int i = 0;
-            boolean z = false;
-            while (i < storyViews.reactions.size()) {
-                TLRPC.ReactionCount reactionCount = storyViews.reactions.get(i);
-                if (reaction != null && d(reactionCount.reaction, reaction)) {
-                    int i2 = reactionCount.count - 1;
-                    reactionCount.count = i2;
-                    if (i2 <= 0) {
-                        storyViews.reactions.remove(i);
-                        i--;
-                        i++;
-                    }
-                }
-                if (reaction2 != null && d(reactionCount.reaction, reaction2)) {
-                    reactionCount.count++;
-                    z = true;
-                }
-                i++;
-            }
-            if (z) {
-                return;
-            }
-            TLRPC.TL_reactionCount tL_reactionCount = new TLRPC.TL_reactionCount();
-            tL_reactionCount.count = 1;
-            tL_reactionCount.reaction = reaction2;
-            storyViews.reactions.add(tL_reactionCount);
-        }
-    }
-
-    public static boolean c(TLRPC.Reaction reaction, sc9 sc9Var) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && sc9Var.g == 0 && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, sc9Var.f)) {
-            return true;
-        }
-        if (!(reaction instanceof TLRPC.TL_reactionCustomEmoji)) {
-            return false;
-        }
-        long j = sc9Var.g;
-        return j != 0 && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == j;
-    }
-
-    public static boolean d(TLRPC.Reaction reaction, TLRPC.Reaction reaction2) {
-        if ((reaction instanceof TLRPC.TL_reactionEmoji) && (reaction2 instanceof TLRPC.TL_reactionEmoji) && TextUtils.equals(((TLRPC.TL_reactionEmoji) reaction).emoticon, ((TLRPC.TL_reactionEmoji) reaction2).emoticon)) {
-            return true;
-        }
-        return (reaction instanceof TLRPC.TL_reactionCustomEmoji) && (reaction2 instanceof TLRPC.TL_reactionCustomEmoji) && ((TLRPC.TL_reactionCustomEmoji) reaction).document_id == ((TLRPC.TL_reactionCustomEmoji) reaction2).document_id;
-    }
-
-    public static an e(TLRPC.Document document, Long l, Paint.FontMetricsInt fontMetricsInt) {
-        an anVar;
-        if (document != null) {
-            anVar = new an(document.id, 1.0f, fontMetricsInt);
-            anVar.document = document;
-        } else {
-            anVar = new an(l.longValue(), 1.0f, fontMetricsInt);
-        }
-        anVar.cacheType = pm.f();
-        return anVar;
-    }
-
-    public static void f(long j, int i, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
-        e Q = LaunchActivity.Q();
-        if (Q == null || tL_premium_boostsStatus == null) {
-            return;
-        }
-        da6 da6Var = new da6(21, djc.t0, Q.getResourceProvider(), Q.getContext(), Q);
-        da6Var.I2 = i;
-        da6Var.l1(tL_premium_boostsStatus, true);
-        da6Var.n1(j);
-        da6Var.H2 = new uc9(Q, j);
-        da6Var.show();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        gd9 gd9Var = this.b;
+        gd9Var.p0 = floatValue;
+        gd9Var.o0 = (1.0f - floatValue) * this.a;
+        gd9Var.invalidate();
     }
 }

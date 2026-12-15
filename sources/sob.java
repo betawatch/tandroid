@@ -1,27 +1,28 @@
 // default package
 
-import org.telegram.messenger.a;
+import android.text.Editable;
+import android.text.TextWatcher;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sob implements kx7, mx7 {
-    public final /* synthetic */ uob a;
+public interface sob {
+    boolean a();
 
-    @Override // kx7
-    public final String d(int i) {
-        return this.a.n[i];
-    }
+    void d(TextWatcher textWatcher);
 
-    @Override // mx7
-    public final void i(ox7 ox7Var, int i) {
-        uob uobVar = this.a;
-        uobVar.b();
-        uma.m1 = i;
-        a.b.getSharedPreferences("mainconfig", 0).edit().putInt("ChatSwipeAction", uma.m1).apply();
-        uobVar.invalidate();
-        try {
-            ox7Var.performHapticFeedback(3, 2);
-        } catch (Exception unused) {
-        }
-    }
+    EditTextBoldCursor getEditField();
+
+    float getEditFieldBottomOffset();
+
+    Editable getEditText();
+
+    CharSequence getFieldText();
+
+    e getParentFragment();
+
+    int getVisibility();
+
+    void setFieldText(CharSequence charSequence);
 }

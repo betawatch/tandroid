@@ -3,42 +3,45 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class o25 extends d3b {
-    public final /* synthetic */ byte y3 = 0;
-    public final /* synthetic */ wz0 z3;
+public final class o25 extends yhc {
+    public static final /* synthetic */ int b = 0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o25(a35 a35Var, Context context, int i, long j, ewb ewbVar) {
-        super(context, i, j, ewbVar, null);
-        this.z3 = a35Var;
+    static {
+        yhc.h(new o25());
     }
 
-    @Override // vy0
-    public final int K() {
-        switch (this.y3) {
-            case 1:
-                return ((d3b) this.z3).K();
-            default:
-                return super.K();
+    @Override // yhc
+    public final void b(View view, zhc zhcVar, boolean z, kjc kjcVar, pjc pjcVar) {
+        zba zbaVar = (zba) view;
+        lp2 lp2Var = zhcVar.l;
+        CharSequence charSequence = zhcVar.m;
+        CharSequence charSequence2 = zhcVar.n;
+        zbaVar.x.setVisibility(8);
+        zbaVar.I = null;
+        zbaVar.J = null;
+        mf0 mf0Var = zbaVar.c;
+        mf0Var.setRoundRadius(bm.M(20.0f));
+        mf0Var.setImageDrawable(lp2Var);
+        og0 og0Var = zbaVar.d;
+        og0Var.k(charSequence);
+        boolean[] zArr = zbaVar.s;
+        zArr[0] = false;
+        zbaVar.setSubtitle(charSequence2);
+        xyb.W(zbaVar.e, zArr[0] ? vxb.h5 : vxb.l5, zbaVar.a);
+        yi2 yi2Var = zbaVar.w;
+        if (yi2Var != null) {
+            yi2Var.setAlpha(1.0f);
         }
+        og0Var.i(null);
+        zbaVar.setDivider(z);
     }
 
-    @Override // d3b, vy0, jh0
-    public final m41 j() {
-        switch (this.y3) {
-            case 0:
-                a35 a35Var = (a35) this.z3;
-                return new m41(a35Var.c, a35Var.H0);
-            default:
-                return super.j();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o25(d3b d3bVar, Context context, int i, long j, ewb ewbVar, View view) {
-        super(context, i, j, ewbVar, view);
-        this.z3 = d3bVar;
+    @Override // yhc
+    public final View d(Context context, ag9 ag9Var, int i, rxb rxbVar) {
+        zba zbaVar = new zba(context, false, false, rxbVar, false);
+        zbaVar.setCellBackgroundVisible(false);
+        return zbaVar;
     }
 }

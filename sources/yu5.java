@@ -1,62 +1,65 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import java.io.Serializable;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class yu5 implements v6a {
-    public final long a;
-    public final long b;
-    public final int c;
-    public final xu5 d;
+public final class yu5 implements Serializable {
+    public static final yu5 c = new yu5(0, new long[0]);
+    public final long[] a;
+    public final int b;
 
-    public yu5(long j, long j2, long j3) {
-        this.d = new xu5(j, new long[]{j2}, new long[]{0});
-        this.a = j2;
-        this.b = j3;
-        this.c = f3f.a(j3 - j2, j);
+    public yu5(int i, long[] jArr) {
+        this.a = jArr;
+        this.b = i;
     }
 
-    @Override // v6a
-    public final long a() {
-        return this.b;
+    public final long a(int i) {
+        a7f.j(i, this.b);
+        return this.a[i];
     }
 
-    @Override // v6a
-    public final long b() {
-        return this.a;
-    }
-
-    @Override // q6a
-    public final boolean c() {
-        return this.d.c();
-    }
-
-    @Override // q6a
-    public final boolean d() {
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof yu5) {
+            yu5 yu5Var = (yu5) obj;
+            int i = yu5Var.b;
+            int i2 = this.b;
+            if (i2 == i) {
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if (a(i3) == yu5Var.a(i3)) {
+                    }
+                }
+                return true;
+            }
+        }
         return false;
     }
 
-    @Override // v6a
-    public final long e(long j) {
-        xu5 xu5Var = this.d;
-        pd pdVar = xu5Var.b;
-        if (pdVar.b == 0) {
-            return -9223372036854775807L;
+    public final int hashCode() {
+        int i = 1;
+        for (int i2 = 0; i2 < this.b; i2++) {
+            i = (i * 31) + t3f.b(this.a[i2]);
         }
-        return pdVar.i0(nkc.c(xu5Var.a, j));
+        return i;
     }
 
-    @Override // q6a
-    public final p6a f(long j) {
-        return this.d.f(j);
-    }
-
-    @Override // v6a
-    public final int g() {
-        return this.c;
-    }
-
-    @Override // q6a
-    public final long h() {
-        return this.d.c;
+    public final String toString() {
+        int i = this.b;
+        if (i == 0) {
+            return "[]";
+        }
+        StringBuilder sb = new StringBuilder(i * 5);
+        sb.append('[');
+        long[] jArr = this.a;
+        sb.append(jArr[0]);
+        for (int i2 = 1; i2 < i; i2++) {
+            sb.append(", ");
+            sb.append(jArr[i2]);
+        }
+        sb.append(']');
+        return sb.toString();
     }
 }

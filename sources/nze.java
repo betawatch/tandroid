@@ -1,25 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract class nze {
-    public static final void a(qz2 qz2Var) {
-        t06 t06Var = (t06) qz2Var.get(cl5.c);
-        if (t06Var != null && !t06Var.isActive()) {
-            throw t06Var.getCancellationException();
-        }
+public final class nze implements cz7 {
+    public static final nze a = new nze();
+
+    static {
+        c4c.y(c4c.q(szd.class, c4c.u(c4c.q(szd.class, new kyd(1)), 2)));
     }
 
-    public static final t06 b(qz2 qz2Var) {
-        t06 t06Var = (t06) qz2Var.get(cl5.c);
-        if (t06Var != null) {
-            return t06Var;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        pb5.i(qz2Var, "Current context doesn't contain Job in it: ");
-        return null;
-    }
-
-    public static final nr3 c(t06 t06Var, boolean z, x06 x06Var) {
-        return t06Var instanceof h16 ? ((h16) t06Var).z(z, x06Var) : t06Var.invokeOnCompletion(x06Var.k(), z, new w06(1, x06Var, x06.class, "invoke", "invoke(Ljava/lang/Throwable;)V", 0));
+        throw null;
     }
 }

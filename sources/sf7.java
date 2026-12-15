@@ -1,84 +1,215 @@
 // default package
 
-import android.text.style.CharacterStyle;
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class sf7 implements Runnable {
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class sf7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ boolean c;
-    public final /* synthetic */ nu7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object n;
-    public final /* synthetic */ Object r;
+    public final /* synthetic */ ij7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ int e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ int g;
+    public final /* synthetic */ long h;
+    public final /* synthetic */ long i;
+    public final /* synthetic */ int j;
+    public final /* synthetic */ int k;
+    public final /* synthetic */ int l;
+    public final /* synthetic */ int m;
+    public final /* synthetic */ int n;
+    public final /* synthetic */ long o;
+    public final /* synthetic */ int p;
+    public final /* synthetic */ boolean q;
+    public final /* synthetic */ int r;
+    public final /* synthetic */ boolean s;
+    public final /* synthetic */ boolean t;
+    public final /* synthetic */ TLObject u;
 
-    public /* synthetic */ sf7(nu7 nu7Var, Object obj, Object obj2, Object obj3, Object obj4, boolean z, boolean z2, Object obj5, byte b) {
+    public /* synthetic */ sf7(ij7 ij7Var, long j, int i, int i2, int i3, long j2, int i4, int i5, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLObject tLObject, byte b) {
         this.a = b;
-        this.d = nu7Var;
-        this.e = obj;
-        this.f = obj2;
-        this.h = obj3;
-        this.n = obj4;
-        this.b = z;
-        this.c = z2;
-        this.r = obj5;
+        this.b = ij7Var;
+        this.h = j;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.i = j2;
+        this.f = i4;
+        this.g = i5;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
+        this.u = tLObject;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        int i2;
         byte b = this.a;
-        Object obj = this.r;
-        boolean z = this.c;
-        boolean z2 = this.b;
-        Object obj2 = this.n;
-        Object obj3 = this.h;
-        Object obj4 = this.f;
-        Object obj5 = this.e;
-        nu7 nu7Var = this.d;
+        TLObject tLObject2 = this.u;
+        int i3 = this.d;
         switch (b) {
             case 0:
-                li7 li7Var = (li7) nu7Var;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj4;
-                e eVar = (e) obj3;
-                TLObject tLObject = (TLObject) obj2;
-                TLRPC.InputUser inputUser = (TLRPC.InputUser) obj;
-                if (((wh7) obj5) == null) {
-                    ck.c0(li7Var.currentAccount, tL_error, eVar, tLObject, Boolean.valueOf(z2 && !z));
-                }
-                if (z2 && (inputUser instanceof TLRPC.TL_inputUserSelf)) {
-                    li7Var.getNotificationCenter().k(2, Integer.valueOf(TLObject.FLAG_13));
+                TLRPC.TL_messages_getSavedHistory tL_messages_getSavedHistory = (TLRPC.TL_messages_getSavedHistory) tLObject2;
+                ij7 ij7Var = this.b;
+                int i4 = this.f;
+                if (tLObject != null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                    long j = this.h;
+                    ij7Var.q4(arrayList, j);
+                    int size = messages_messages.messages.size();
+                    int i5 = this.c;
+                    if (size > i5) {
+                        messages_messages.messages.remove(0);
+                    }
+                    int i6 = this.e;
+                    if (i6 != 0 && !messages_messages.messages.isEmpty()) {
+                        i3 = ((TLRPC.Message) o40.h(1, messages_messages.messages)).id;
+                        int size2 = messages_messages.messages.size() - 1;
+                        while (true) {
+                            if (size2 >= 0) {
+                                TLRPC.Message message = messages_messages.messages.get(size2);
+                                if (message.date > i6) {
+                                    i3 = message.id;
+                                } else {
+                                    size2--;
+                                }
+                            }
+                        }
+                    }
+                    ij7Var.V3(messages_messages, messages_messages.messages.size(), j, this.i, i5, i3, i6, false, i4, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                     break;
+                } else {
+                    bm.f3(new la6(ij7Var, i4, tL_messages_getSavedHistory, tL_error, (byte) 9));
+                    break;
+                }
+            case 1:
+                TLRPC.TL_messages_getReplies tL_messages_getReplies = (TLRPC.TL_messages_getReplies) tLObject2;
+                ij7 ij7Var2 = this.b;
+                int i7 = this.j;
+                if (tLObject == null) {
+                    bm.f3(new la6(ij7Var2, i7, tL_messages_getReplies, tL_error, (byte) 6));
+                    break;
+                } else {
+                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) tLObject;
+                    int size3 = messages_messages2.messages.size();
+                    int i8 = this.c;
+                    if (size3 > i8) {
+                        messages_messages2.messages.remove(0);
+                    }
+                    boolean isEmpty = messages_messages2.messages.isEmpty();
+                    int i9 = this.e;
+                    int i10 = this.g;
+                    if (!isEmpty) {
+                        if (i9 == 0) {
+                            int i11 = this.f;
+                            if (i11 != 0 && i10 == 2 && i3 > 0) {
+                                for (int size4 = messages_messages2.messages.size() - 1; size4 >= 0; size4--) {
+                                    TLRPC.Message message2 = messages_messages2.messages.get(size4);
+                                    int i12 = message2.id;
+                                    if (i12 > i11 && !message2.out) {
+                                        i2 = i3;
+                                        i = i12;
+                                        ij7Var2.V3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                                        break;
+                                    }
+                                }
+                            }
+                        } else {
+                            int i13 = ((TLRPC.Message) o40.h(1, messages_messages2.messages)).id;
+                            int size5 = messages_messages2.messages.size() - 1;
+                            while (true) {
+                                if (size5 >= 0) {
+                                    TLRPC.Message message3 = messages_messages2.messages.get(size5);
+                                    if (message3.date > i9) {
+                                        i3 = message3.id;
+                                    } else {
+                                        size5--;
+                                    }
+                                } else {
+                                    i3 = i13;
+                                }
+                            }
+                        }
+                    }
+                    i = 0;
+                    i2 = i3;
+                    ij7Var2.V3(messages_messages2, messages_messages2.messages.size(), this.h, this.i, i8, i2, i9, false, i7, i, this.k, this.l, this.m, i10, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
                 }
                 break;
             default:
-                hw1 hw1Var = (hw1) nu7Var;
-                String str = (String) obj5;
-                CharacterStyle characterStyle = (CharacterStyle) obj4;
-                ca7 ca7Var = (ca7) obj3;
-                td2 td2Var = (td2) obj2;
-                xw0 xw0Var = (xw0) obj;
-                if (!str.startsWith("video?")) {
-                    if (z2 && !z) {
-                        xw0Var.run();
-                        hw1Var.getParentActivity();
-                        v11.p(str);
-                        break;
-                    } else {
-                        hw1Var.Z9(ca7Var, false, false);
-                        xw0Var.run();
-                        hw1Var.pa(characterStyle, str, false, td2Var, ca7Var);
-                        break;
+                TLRPC.TL_messages_getHistory tL_messages_getHistory = (TLRPC.TL_messages_getHistory) tLObject2;
+                ij7 ij7Var3 = this.b;
+                int i14 = this.f;
+                if (tLObject != null) {
+                    TLRPC.messages_Messages messages_messages3 = (TLRPC.messages_Messages) tLObject;
+                    ArrayList<TLRPC.Message> arrayList2 = messages_messages3.messages;
+                    long j2 = this.h;
+                    ij7Var3.q4(arrayList2, j2);
+                    int size6 = messages_messages3.messages.size();
+                    int i15 = this.c;
+                    if (size6 > i15) {
+                        messages_messages3.messages.remove(0);
                     }
+                    int i16 = this.e;
+                    if (i16 != 0 && !messages_messages3.messages.isEmpty()) {
+                        i3 = ((TLRPC.Message) o40.h(1, messages_messages3.messages)).id;
+                        int size7 = messages_messages3.messages.size() - 1;
+                        while (true) {
+                            if (size7 >= 0) {
+                                TLRPC.Message message4 = messages_messages3.messages.get(size7);
+                                if (message4.date > i16) {
+                                    i3 = message4.id;
+                                } else {
+                                    size7--;
+                                }
+                            }
+                        }
+                    }
+                    ij7Var3.V3(messages_messages3, messages_messages3.messages.size(), j2, this.i, i15, i3, i16, false, i14, this.g, this.j, this.k, this.l, this.m, false, this.n, this.o, this.p, this.q, this.r, this.s, this.t, null);
+                    break;
                 } else {
-                    hw1Var.n6(characterStyle, false, ca7Var, td2Var);
+                    bm.f3(new la6(ij7Var3, i14, tL_messages_getHistory, tL_error, (byte) 7));
                     break;
                 }
         }
+    }
+
+    public /* synthetic */ sf7(ij7 ij7Var, int i, int i2, int i3, int i4, int i5, long j, long j2, int i6, int i7, int i8, int i9, int i10, long j3, int i11, boolean z, int i12, boolean z2, boolean z3, TLRPC.TL_messages_getReplies tL_messages_getReplies) {
+        this.a = (byte) 1;
+        this.b = ij7Var;
+        this.c = i;
+        this.d = i2;
+        this.e = i3;
+        this.f = i4;
+        this.g = i5;
+        this.h = j;
+        this.i = j2;
+        this.j = i6;
+        this.k = i7;
+        this.l = i8;
+        this.m = i9;
+        this.n = i10;
+        this.o = j3;
+        this.p = i11;
+        this.q = z;
+        this.r = i12;
+        this.s = z2;
+        this.t = z3;
+        this.u = tL_messages_getReplies;
     }
 }

@@ -1,61 +1,19 @@
 // default package
 
-import android.view.View;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lta implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qta b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class lta extends c4 {
+    public static final Parcelable.Creator<lta> CREATOR = new dkd((byte) 22);
+    public ArrayList a;
 
-    public /* synthetic */ lta(qta qtaVar, byte b) {
-        this.a = b;
-        this.b = qtaVar;
-    }
-
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        qta qtaVar = this.b;
-        switch (b) {
-            case 0:
-                if (!qtaVar.O && qtaVar.N) {
-                    qtaVar.x(true);
-                    break;
-                } else {
-                    d6 d6Var = qtaVar.k0;
-                    if (d6Var != null) {
-                        d6Var.b(-1);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                if (qtaVar.s.length() != 0) {
-                    qtaVar.s.setText("");
-                } else if (qtaVar.K()) {
-                    while (qtaVar.K()) {
-                        qtaVar.W();
-                    }
-                } else if (qtaVar.P()) {
-                    qtaVar.u();
-                }
-                qtaVar.s.requestFocus();
-                am.H3(qtaVar.s);
-                break;
-            default:
-                if (qtaVar.s.length() == 0) {
-                    if (!qtaVar.P()) {
-                        qtaVar.x(true);
-                        break;
-                    } else {
-                        qtaVar.u();
-                        break;
-                    }
-                } else {
-                    qtaVar.s.setText("");
-                    break;
-                }
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.n(parcel, 1, this.a);
+        c9f.s(parcel, r);
     }
 }

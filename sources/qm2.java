@@ -1,20 +1,79 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qm2 {
-    public static final qm2 d = new qm2(0, 0 == true ? 1 : 0, 0 == true ? 1 : 0);
-    public final int a;
-    public final int b;
-    public final boolean c;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import java.util.HashMap;
 
-    public /* synthetic */ qm2(int i, int i2, boolean z) {
-        this.c = z;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class qm2 extends CharacterStyle {
+    public final int a;
+
+    public qm2(int i) {
         this.a = i;
-        this.b = i2;
     }
 
-    public static qm2 a(int i) {
-        return new qm2(i, -1, false);
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        int i;
+        HashMap hashMap = rv8.b;
+        int i2 = this.a & ov7.d4;
+        switch (i2) {
+            case 8:
+            case 18:
+                i2 = 1;
+                break;
+            case 9:
+            case 10:
+            case 14:
+            case 15:
+                i2 = 3;
+                break;
+            case 11:
+            case 13:
+                i2 = 7;
+                break;
+            case 12:
+            case 16:
+            case 17:
+            case 19:
+                i2 = 4;
+                break;
+            case 20:
+                i2 = 6;
+                break;
+            case 21:
+                i2 = 2;
+                break;
+        }
+        switch (i2) {
+            case 1:
+                i = vxb.rl;
+                break;
+            case 2:
+                i = vxb.sl;
+                break;
+            case 3:
+                i = vxb.tl;
+                break;
+            case 4:
+                i = vxb.ul;
+                break;
+            case 5:
+                i = vxb.vl;
+                break;
+            case 6:
+                i = vxb.wl;
+                break;
+            case 7:
+                i = vxb.xl;
+                break;
+            default:
+                i = -1;
+                break;
+        }
+        if (i >= 0) {
+            textPaint.setColor(vxb.v0(null, i, false));
+        }
     }
 }

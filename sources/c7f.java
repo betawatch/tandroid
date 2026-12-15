@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class c7f {
-    public final ref a;
-    public final r6f b;
-    public final g6f c;
-    public final oaf d;
-    public final daf e;
-    public final d3e f;
+public final class c7f implements cz7 {
+    public static final c7f a = new c7f();
 
-    public /* synthetic */ c7f(dq dqVar) {
-        this.a = (ref) dqVar.a;
-        this.b = (r6f) dqVar.b;
-        this.c = (g6f) dqVar.c;
-        this.d = (oaf) dqVar.d;
-        this.e = (daf) dqVar.e;
-        this.f = (d3e) dqVar.f;
+    static {
+        c4c.y(c4c.p(nxd.class, new ivd(1)));
+    }
+
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -1,35 +1,31 @@
 // default package
 
-import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class u56 implements la8 {
+public final /* synthetic */ class u56 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ica b;
+    public final /* synthetic */ LanguageSelectActivity b;
 
-    public /* synthetic */ u56(ica icaVar, byte b) {
+    public /* synthetic */ u56(LanguageSelectActivity languageSelectActivity, byte b) {
         this.a = b;
-        this.b = icaVar;
+        this.b = languageSelectActivity;
     }
 
-    @Override // la8
-    public final void d(int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        ica icaVar = this.b;
+        LanguageSelectActivity languageSelectActivity = this.b;
         switch (b) {
             case 0:
-                String str = LaunchActivity.D1;
-                if (i == 1) {
-                    icaVar.run();
-                    break;
-                }
+                languageSelectActivity.m0();
+                break;
+            case 1:
+                languageSelectActivity.a.f();
                 break;
             default:
-                if (i == 1) {
-                    icaVar.run();
-                    break;
-                }
+                languageSelectActivity.i0();
                 break;
         }
     }

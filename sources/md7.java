@@ -1,45 +1,37 @@
 // default package
 
-import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final /* synthetic */ class md7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ Runnable[] c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class md7 {
+    public final ik a;
+    public final long b;
 
-    public /* synthetic */ md7(boolean[] zArr, Runnable[] runnableArr, byte b) {
-        this.a = b;
-        this.b = zArr;
-        this.c = runnableArr;
+    public md7(ik ikVar, long j) {
+        this.a = ikVar;
+        this.b = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        Runnable[] runnableArr = this.c;
-        boolean[] zArr = this.b;
-        switch (b) {
-            case 0:
-                zArr[0] = true;
-                Runnable runnable = runnableArr[0];
-                if (runnable != null) {
-                    runnable.run();
-                    break;
-                }
-                break;
-            case 1:
-                OpusDred.lambda$whenReadyForGroupCall$1(zArr, runnableArr);
-                break;
-            default:
-                zArr[0] = true;
-                Runnable runnable2 = runnableArr[0];
-                if (runnable2 != null) {
-                    runnable2.run();
-                    break;
-                }
-                break;
+    public static md7 a() {
+        return new md7(ik.h(0L, jk.a), 0L);
+    }
+
+    public static md7 b(TLRPC.SuggestedPost suggestedPost) {
+        return suggestedPost == null ? a() : new md7(ik.m(suggestedPost.price), suggestedPost.schedule_date);
+    }
+
+    public final TLRPC.SuggestedPost c() {
+        TLRPC.SuggestedPost suggestedPost = new TLRPC.SuggestedPost();
+        ik ikVar = this.a;
+        if (ikVar != null && !ikVar.l()) {
+            suggestedPost.price = ikVar.q();
         }
+        long j = this.b;
+        if (j > 0) {
+            suggestedPost.schedule_date = (int) j;
+            suggestedPost.flags |= 1;
+        }
+        return suggestedPost;
     }
 }

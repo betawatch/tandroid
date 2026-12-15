@@ -1,25 +1,19 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class h8a extends i8a {
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class h8a extends FrameLayout {
-    public FrameLayout a;
-    public lj b;
-    public fs8 c;
-    public String d;
-    public ValueAnimator e;
-    public float f;
-    public Boolean h;
-    public ValueAnimator n;
+    public h8a(mb9 mb9Var, long j, long j2, long j3, long j4) {
+        super(mb9Var, j, j2);
+        this.d = j3;
+        this.e = j4;
+    }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        setPadding(am.M(5.0f), am.M(8.0f), am.M(5.0f), am.M(8.0f));
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + am.M(44.0f), TLObject.FLAG_30));
+    @Override // i8a
+    public final i8a a() {
+        return new h8a(this.a, this.b, 0L, this.d, this.e);
     }
 }

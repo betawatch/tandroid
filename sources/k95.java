@@ -1,85 +1,240 @@
 // default package
 
-import org.json.JSONArray;
-import org.telegram.messenger.Utilities;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class k95 implements qkc {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ la5 b;
-    public final /* synthetic */ TL_wallet.tonConnectSession c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ byte[] e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class k95 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ qmc b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ k95(la5 la5Var, og2 og2Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
-        this.b = la5Var;
-        this.f = og2Var;
-        this.c = tonconnectsession;
-        this.d = str;
-        this.e = bArr;
-        this.g = jSONArray;
-        this.h = tL_urlAuthResultRequest;
+    public /* synthetic */ k95(n95 n95Var, String str, w85 w85Var, long j, long j2, qmc qmcVar) {
+        this.e = n95Var;
+        this.f = str;
+        this.h = w85Var;
+        this.c = j;
+        this.d = j2;
+        this.b = qmcVar;
     }
 
-    @Override // qkc
-    public final void a(Object obj, Object obj2) {
-        byte b = this.a;
-        la5 la5Var = this.b;
-        switch (b) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0159 A[Catch: all -> 0x0190, TryCatch #0 {all -> 0x0190, blocks: (B:37:0x00f3, B:38:0x0109, B:52:0x0130, B:56:0x0152, B:58:0x0159, B:96:0x013b, B:99:0x013e, B:100:0x0147), top: B:18:0x00af }] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0174 A[LOOP:1: B:63:0x016e->B:65:0x0174, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0194  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01a5 A[LOOP:2: B:74:0x019f->B:76:0x01a5, LOOP_END] */
+    /* JADX WARN: Type inference failed for: r10v0, types: [long] */
+    /* JADX WARN: Type inference failed for: r10v1 */
+    /* JADX WARN: Type inference failed for: r10v11, types: [java.util.LinkedHashMap, java.util.Map] */
+    /* JADX WARN: Type inference failed for: r10v2 */
+    /* JADX WARN: Type inference failed for: r10v4 */
+    /* JADX WARN: Type inference failed for: r10v5 */
+    /* JADX WARN: Type inference failed for: r10v6, types: [java.util.LinkedHashMap] */
+    /* JADX WARN: Type inference failed for: r10v7 */
+    /* JADX WARN: Type inference failed for: r2v1, types: [java.lang.Object, n95] */
+    /* JADX WARN: Type inference failed for: r5v1, types: [java.util.LinkedHashMap] */
+    /* JADX WARN: Type inference failed for: r5v3 */
+    /* JADX WARN: Type inference failed for: r5v4 */
+    /* JADX WARN: Type inference failed for: r5v5, types: [w85] */
+    /* JADX WARN: Type inference failed for: r5v6 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Throwable th;
+        LinkedHashMap linkedHashMap;
+        w85 w85Var;
+        Iterator it;
+        Iterator it2;
+        m95 s;
+        String str = null;
+        switch (this.a) {
             case 0:
-                t75 t75Var = (t75) this.f;
-                g85 g85Var = (g85) this.g;
-                TL_wallet.tonConnectSession tonconnectsession = this.c;
-                String str = this.d;
-                byte[] bArr = this.e;
-                ga5 ga5Var = (ga5) this.h;
-                TL_wallet.tonConnectChallenge tonconnectchallenge = (TL_wallet.tonConnectChallenge) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                la5Var.getClass();
-                if (tL_error == null && tonconnectchallenge != null) {
-                    Utilities.e.b(new wo0((Object) la5Var, (Object) g85Var, (Object) tonconnectsession, (Object) str, (Object) bArr, (Object) ga5Var, (Object) tonconnectchallenge, (Object) t75Var, (byte) 4));
-                    break;
-                } else {
-                    t75Var.a(la5.z(tL_error, "registerKey"));
-                    break;
+                ?? r2 = (n95) this.e;
+                String str2 = (String) this.f;
+                w85 w85Var2 = (w85) this.h;
+                long j = this.c;
+                long j2 = this.d;
+                qmc qmcVar = this.b;
+                ?? r10 = j2;
+                ArrayList arrayList = new ArrayList();
+                ?? linkedHashMap2 = new LinkedHashMap();
+                try {
+                    try {
+                        try {
+                            r2.f = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            th = th;
+                            w85Var = linkedHashMap2;
+                            linkedHashMap = r10;
+                            if (w85Var != null) {
+                                w85Var.close();
+                            }
+                            it = linkedHashMap.values().iterator();
+                            while (it.hasNext()) {
+                                ((w85) it.next()).close();
+                            }
+                            r2.e(arrayList);
+                            throw th;
+                        }
+                    } catch (Exception e) {
+                        e = e;
+                        r10 = linkedHashMap2;
+                    }
+                    try {
+                    } catch (Exception e2) {
+                        e = e2;
+                        r2.m(e);
+                        str = !(e instanceof l95) ? e.getMessage() : "STORAGE_BROKEN";
+                        if (linkedHashMap2 != 0) {
+                            linkedHashMap2.close();
+                        }
+                        it2 = r10.values().iterator();
+                        while (it2.hasNext()) {
+                            ((w85) it2.next()).close();
+                        }
+                        r2.e(arrayList);
+                        bm.f3(new og7((Object) r2, (Object) qmcVar, j, (Object) str, (byte) 9));
+                        return;
+                    }
+                    if (str2.isEmpty() || w85Var2 == null || w85Var2.d()) {
+                        throw new l95("INVALID_ARGUMENT");
+                    }
+                    Object obj = n95.g;
+                    synchronized (obj) {
+                        try {
+                            r2.c(j);
+                            s = r2.s();
+                        } catch (Throwable th3) {
+                            th = th3;
+                            while (true) {
+                                try {
+                                    throw th;
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                }
+                            }
+                        }
+                    }
+                    if (!((LinkedHashMap) s.e).isEmpty()) {
+                        try {
+                            if (s.d != r10) {
+                                throw new l95("USER_MISMATCH");
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            linkedHashMap = linkedHashMap2;
+                            w85Var = w85Var2;
+                            if (w85Var != null) {
+                            }
+                            it = linkedHashMap.values().iterator();
+                            while (it.hasNext()) {
+                            }
+                            r2.e(arrayList);
+                            throw th;
+                        }
+                    }
+                    s.d = r10;
+                    r2.t(s, str2, linkedHashMap2, arrayList, j);
+                    r10 = linkedHashMap2;
+                    try {
+                        ((LinkedHashMap) s.e).put(str2, r2.j(s, str2, w85Var2, arrayList, j));
+                        r10.put(str2, w85Var2);
+                        s.a = ConnectionsManager.getInstance(r2.b).getCurrentTime();
+                        synchronized (obj) {
+                            r2.c(j);
+                            r2.w(s, r10);
+                            r2.d(s);
+                        }
+                        w85Var2.close();
+                        Iterator it3 = r10.values().iterator();
+                        while (it3.hasNext()) {
+                            ((w85) it3.next()).close();
+                        }
+                    } catch (Exception e3) {
+                        e = e3;
+                        linkedHashMap2 = w85Var2;
+                        r2.m(e);
+                        str = !(e instanceof l95) ? e.getMessage() : "STORAGE_BROKEN";
+                        if (linkedHashMap2 != 0) {
+                        }
+                        it2 = r10.values().iterator();
+                        while (it2.hasNext()) {
+                        }
+                        r2.e(arrayList);
+                        bm.f3(new og7((Object) r2, (Object) qmcVar, j, (Object) str, (byte) 9));
+                        return;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        linkedHashMap2 = w85Var2;
+                        th = th;
+                        w85Var = linkedHashMap2;
+                        linkedHashMap = r10;
+                        if (w85Var != null) {
+                        }
+                        it = linkedHashMap.values().iterator();
+                        while (it.hasNext()) {
+                        }
+                        r2.e(arrayList);
+                        throw th;
+                    }
+                    r2.e(arrayList);
+                    bm.f3(new og7((Object) r2, (Object) qmcVar, j, (Object) str, (byte) 9));
+                    return;
+                } catch (Throwable th7) {
+                    th = th7;
+                    r10 = linkedHashMap2;
                 }
             default:
-                og2 og2Var = (og2) this.f;
-                TL_wallet.tonConnectSession tonconnectsession2 = this.c;
-                String str2 = this.d;
-                byte[] bArr2 = this.e;
-                JSONArray jSONArray = (JSONArray) this.g;
-                TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest = (TLRPC.TL_urlAuthResultRequest) this.h;
-                g85 g85Var2 = (g85) obj;
-                String str3 = (String) obj2;
-                la5Var.getClass();
-                if (str3 == null && g85Var2 != null) {
-                    g85 b2 = g85Var2.b();
-                    Utilities.e.b(new wo0((Object) la5Var, (Object) b2, (Object) tonconnectsession2, (Object) str2, (Object) bArr2, (Object) jSONArray, (Object) tL_urlAuthResultRequest, (Object) new og2(b2, og2Var, (byte) 23), (byte) 5));
-                    break;
-                } else {
-                    if (str3 == null) {
-                        str3 = "Recovery phrase is unavailable";
+                p4b p4bVar = (p4b) this.e;
+                qmc qmcVar2 = this.b;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
+                TLObject tLObject = (TLObject) this.h;
+                long j3 = this.c;
+                long j4 = this.d;
+                qmcVar2.a(tL_error);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!(tLObject instanceof TLRPC.Updates)) {
+                        m41.b0(S).g0(tL_error, false);
+                    } else if (j3 < 0 || j4 < 0) {
+                        e41 I = m41.b0(S).I(R.raw.forward, fi6.M0(2131749834, null), bm.V2(fi6.a0(null, null, 2131749835, p4bVar.o1(), ri3.s(j3))));
+                        I.u = true;
+                        I.j();
+                    } else {
+                        gw1 da = gw1.da(j3);
+                        da.whenFullyVisible(new z1b(p4bVar, da, j3, (byte) 0));
+                        S.presentFragment(da);
                     }
-                    og2Var.a(null, str3);
-                    break;
                 }
+                a7b.v(p4bVar.a, false).M(j3);
+                a7b.v(p4bVar.a, false).M(j4);
+                return;
         }
     }
 
-    public /* synthetic */ k95(la5 la5Var, t75 t75Var, g85 g85Var, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ga5 ga5Var) {
-        this.b = la5Var;
-        this.f = t75Var;
-        this.g = g85Var;
-        this.c = tonconnectsession;
-        this.d = str;
-        this.e = bArr;
-        this.h = ga5Var;
+    public /* synthetic */ k95(p4b p4bVar, qmc qmcVar, TLRPC.TL_error tL_error, TLObject tLObject, long j, long j2) {
+        this.e = p4bVar;
+        this.b = qmcVar;
+        this.f = tL_error;
+        this.h = tLObject;
+        this.c = j;
+        this.d = j2;
     }
 }

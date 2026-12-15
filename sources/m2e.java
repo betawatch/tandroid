@@ -1,27 +1,13 @@
 // default package
 
+import android.os.Build;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class m2e implements e4e {
-    public e4e[] a;
+public abstract class m2e {
+    public static final int a;
 
-    @Override // e4e
-    public final boolean zza(Class cls) {
-        for (e4e e4eVar : this.a) {
-            if (e4eVar.zza(cls)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // e4e
-    public final u7e zzb(Class cls) {
-        for (e4e e4eVar : this.a) {
-            if (e4eVar.zza(cls)) {
-                return e4eVar.zzb(cls);
-            }
-        }
-        String name = cls.getName();
-        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
+    static {
+        a = Build.VERSION.SDK_INT >= 31 ? 33554432 : 0;
     }
 }

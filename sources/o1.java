@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.ExternalActionActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -26,16 +26,16 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 ((t1) ((p1) obj).b).e();
                 break;
             case 1:
-                ((ce) obj).L = null;
+                ((de) obj).L = null;
                 break;
             case 2:
-                am.w1((gj) obj);
+                bm.w1((hj) obj);
                 break;
             case 3:
-                ((pn1) obj).run();
+                ((on1) obj).run();
                 break;
             case 4:
-                am.w1((bk) obj);
+                bm.w1((ck) obj);
                 break;
             case 5:
                 ((rp0) obj).a.z0(false);
@@ -64,27 +64,27 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 }
                 break;
             case 9:
-                am.w1((t51) obj);
+                bm.w1((t51) obj);
                 break;
             case 10:
-                ((sb1) obj).h1.onFragmentDestroy();
+                ((vb1) obj).h1.onFragmentDestroy();
                 break;
             case 11:
-                pj1 pj1Var = (pj1) obj;
-                boolean g = pj1Var.w.g();
-                z99 z99Var = pj1Var.K;
+                sj1 sj1Var = (sj1) obj;
+                boolean g = sj1Var.w.g();
+                ab9 ab9Var = sj1Var.K;
                 if (!g) {
-                    z99Var.L(86);
-                    pj1Var.h.d();
+                    ab9Var.L(86);
+                    sj1Var.h.d();
                     break;
                 } else {
-                    z99Var.J(0, false, false);
+                    ab9Var.J(0, false, false);
                     break;
                 }
             case 12:
-                td2 td2Var = (td2) obj;
-                if (td2Var != null) {
-                    td2Var.j3(-1);
+                yd2 yd2Var = (yd2) obj;
+                if (yd2Var != null) {
+                    yd2Var.j3(-1);
                     break;
                 }
                 break;
@@ -119,21 +119,21 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 ((q92) obj).l0 = null;
                 break;
             case 18:
-                cb2 cb2Var = (cb2) obj;
-                boolean g2 = cb2Var.s.g();
-                z99 z99Var2 = cb2Var.S0;
+                fb2 fb2Var = (fb2) obj;
+                boolean g2 = fb2Var.s.g();
+                ab9 ab9Var2 = fb2Var.S0;
                 if (!g2) {
-                    z99Var2.L(86);
-                    cb2Var.c0.e.d();
+                    ab9Var2.L(86);
+                    fb2Var.c0.e.d();
                     break;
                 } else {
-                    z99Var2.J(0, false, false);
+                    ab9Var2.J(0, false, false);
                     break;
                 }
             case 19:
-                hw3 hw3Var = (hw3) obj;
-                hw3Var.c2 = null;
-                hw3Var.requestFocus();
+                vw3 vw3Var = (vw3) obj;
+                vw3Var.c2 = null;
+                vw3Var.requestFocus();
                 break;
             case 20:
                 ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj;
@@ -142,71 +142,71 @@ public final /* synthetic */ class o1 implements DialogInterface.OnDismissListen
                 externalActionActivity.finish();
                 break;
             case 21:
-                am.w1((ta4) obj);
+                bm.w1((hb4) obj);
                 break;
             case 22:
                 float[] fArr = FragmentContextView.W0;
                 ((FragmentContextView) obj).c(false);
                 break;
             case 23:
-                ya5 ya5Var = (ya5) obj;
-                if (!ya5Var.e) {
-                    ya5Var.e = true;
-                    t23 t23Var = ya5Var.h;
-                    if (t23Var != null) {
-                        t23Var.run();
+                qb5 qb5Var = (qb5) obj;
+                if (!qb5Var.e) {
+                    qb5Var.e = true;
+                    f33 f33Var = qb5Var.h;
+                    if (f33Var != null) {
+                        f33Var.run();
                     }
-                    if (!ya5Var.f) {
-                        ya5Var.f = true;
-                        ya5Var.b.c();
+                    if (!qb5Var.f) {
+                        qb5Var.f = true;
+                        qb5Var.b.c();
                         break;
                     }
                 }
                 break;
             case 24:
-                ji5 ji5Var = (ji5) obj;
-                boolean g3 = ji5Var.M.g();
-                z99 z99Var3 = ji5Var.Q;
+                ej5 ej5Var = (ej5) obj;
+                boolean g3 = ej5Var.M.g();
+                ab9 ab9Var3 = ej5Var.Q;
                 if (!g3) {
-                    z99Var3.L(86);
-                    ji5Var.f.d();
+                    ab9Var3.L(86);
+                    ej5Var.f.d();
                     break;
                 } else {
-                    z99Var3.J(0, false, false);
+                    ab9Var3.J(0, false, false);
                     break;
                 }
             case 25:
-                da6 da6Var = (da6) obj;
-                da6Var.W1 = false;
-                da6Var.o2.e0 = true;
-                da6Var.v2.invalidate();
-                da6Var.o2.invalidate();
+                za6 za6Var = (za6) obj;
+                za6Var.W1 = false;
+                za6Var.o2.e0 = true;
+                za6Var.v2.invalidate();
+                za6Var.o2.invalidate();
                 break;
             case 26:
-                zl6 zl6Var = (zl6) obj;
-                z99 z99Var4 = zl6Var.K;
-                boolean g4 = zl6Var.N.g();
-                lj1 lj1Var = zl6Var.n;
+                vm6 vm6Var = (vm6) obj;
+                ab9 ab9Var4 = vm6Var.K;
+                boolean g4 = vm6Var.N.g();
+                oj1 oj1Var = vm6Var.n;
                 if (!g4) {
-                    lj1Var.setAnimation(z99Var4);
-                    z99Var4.L(86);
-                    lj1Var.setOnAnimationEndListener(new nk6(zl6Var, (byte) 2));
-                    lj1Var.d();
+                    oj1Var.setAnimation(ab9Var4);
+                    ab9Var4.L(86);
+                    oj1Var.setOnAnimationEndListener(new jl6(vm6Var, (byte) 2));
+                    oj1Var.d();
                     break;
                 } else {
-                    lj1Var.setAnimation(z99Var4);
-                    z99Var4.J(0, false, false);
-                    zl6Var.M = true;
+                    oj1Var.setAnimation(ab9Var4);
+                    ab9Var4.J(0, false, false);
+                    vm6Var.M = true;
                     break;
                 }
             case 27:
-                ((l67) obj).s = null;
+                ((g77) obj).s = null;
                 break;
             case 28:
                 ((vy0) obj).dismiss();
                 break;
             default:
-                ((lab) obj).run();
+                ((u8b) obj).run();
                 break;
         }
     }

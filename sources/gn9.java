@@ -1,35 +1,21 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class gn9 extends t16 {
+    public final jc1 e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class gn9 extends fgc {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        fgc.h(new gn9());
+    public gn9(jc1 jc1Var) {
+        this.e = jc1Var;
     }
 
-    @Override // fgc
-    public final void b(View view, ggc ggcVar, boolean z, rhc rhcVar, whc whcVar) {
-        hn9 hn9Var = (hn9) view;
-        wl0 wl0Var = (wl0) ggcVar.H;
-        zo9 zo9Var = (zo9) ggcVar.I;
-        hn9Var.a = wl0Var;
-        hn9Var.w = zo9Var;
-        hn9Var.x = jh6.a0;
-        hn9Var.c(wl0Var);
-    }
-
-    @Override // fgc
-    public final View d(Context context, ye9 ye9Var, int i, ewb ewbVar) {
-        return new hn9(context, ewbVar);
-    }
-
-    @Override // fgc
-    public final boolean f() {
+    @Override // t16
+    public final boolean k() {
         return false;
+    }
+
+    @Override // t16
+    public final void l(Throwable th) {
+        this.e.resumeWith(fjc.a);
     }
 }

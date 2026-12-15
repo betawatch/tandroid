@@ -1,17 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public interface v63 {
-    long a(long j);
+    void O0();
 
-    boolean b(w63 w63Var, long j);
+    void g2(boolean z);
 
-    bu5 c(long j);
+    void q1(boolean z);
 
-    void clear();
-
-    long d(long j);
-
-    void e(long j);
+    void r2();
 }

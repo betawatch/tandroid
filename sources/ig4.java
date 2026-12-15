@@ -1,42 +1,27 @@
 // default package
 
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import java.io.FileInputStream;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class ig4 {
-    public final int a;
-    public final TLRPC.Document b;
-    public final String c;
-    public final ca7 d;
-    public final String e;
-    public boolean f;
-    public boolean g;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ig4 extends rz2 {
+    public Object a;
+    public FileInputStream b;
+    public /* synthetic */ Object c;
+    public final /* synthetic */ jg4 d;
+    public int e;
 
-    public ig4(int i, ca7 ca7Var, TLRPC.Document document, String str) {
-        this.a = i;
-        this.d = ca7Var;
-        this.b = document;
-        this.c = str;
-        this.e = TextUtils.isEmpty(str) ? gf4.s(null, document) : str;
-        a();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ig4(jg4 jg4Var, rz2 rz2Var) {
+        super(rz2Var);
+        this.d = jg4Var;
     }
 
-    public final void a() {
-        boolean z = false;
-        String str = this.c;
-        boolean u = str != null ? kq1.u(str) : false;
-        int i = this.a;
-        if (!u) {
-            gf4.H(i);
-            u = gf4.K(this.b).exists();
-        }
-        this.f = u;
-        String str2 = this.e;
-        if (!TextUtils.isEmpty(str2) && gf4.H(i).U(str2)) {
-            z = true;
-        }
-        this.g = z;
+    @Override // yg0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.e |= TLObject.FLAG_31;
+        return jg4.a(this.d, this);
     }
 }

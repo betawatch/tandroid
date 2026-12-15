@@ -1,24 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class wc2 extends ge3 {
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public boolean l;
-    public boolean m;
-    public boolean n;
-    public float o;
-    public float p;
-    public float q;
-    public float r;
-    public int s;
-    public int t;
-    public int u;
-    public int v;
-    public boolean w;
+public final class wc2 extends AnimatorListenerAdapter {
+    public final /* synthetic */ yd2 a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ float d;
+    public final /* synthetic */ float e;
+    public final /* synthetic */ cd2 f;
+
+    public wc2(cd2 cd2Var, yd2 yd2Var, float f, float f2, float f3, float f4) {
+        this.f = cd2Var;
+        this.a = yd2Var;
+        this.b = f;
+        this.c = f2;
+        this.d = f3;
+        this.e = f4;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        yd2 yd2Var = this.a;
+        yd2Var.getTransitionParams().e();
+        yd2Var.getPhotoImage().i0(this.b, this.c, this.d, this.e);
+        zb2 zb2Var = this.f.P;
+        if (zb2Var != null) {
+            zb2Var.h.setAlpha(1.0f);
+        }
+        yd2Var.invalidate();
+    }
 }

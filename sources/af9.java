@@ -1,61 +1,17 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.view.View;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class af9 {
+    public final /* synthetic */ h27 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ boolean d;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public abstract class af9 extends ye9 {
-    public boolean g3;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ye9
-    public final void O0(Canvas canvas, RectF rectF, long j) {
-        super.O0(canvas, rectF, j);
-        int childCount = getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            View childAt = getChildAt(i);
-            if (childAt instanceof ze9) {
-                float x = childAt.getX();
-                float y = childAt.getY();
-                if (rectF.intersects(x, y, childAt.getWidth() + x, childAt.getHeight() + y)) {
-                    canvas.save();
-                    canvas.translate(x, y);
-                    ebb ebbVar = (ebb) ((ze9) childAt);
-                    if (ebbVar.M) {
-                        ebbVar.b(canvas, this);
-                    }
-                    canvas.restore();
-                }
-            }
-        }
-    }
-
-    @Override // ye9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        this.g3 = false;
-        for (int i = 0; i < getChildCount(); i++) {
-            if (getChildAt(i) instanceof ze9) {
-                ze9 ze9Var = (ze9) getChildAt(i);
-                canvas.save();
-                canvas.translate(ze9Var.getX(), ze9Var.getY());
-                ebb ebbVar = (ebb) ze9Var;
-                if (ebbVar.M) {
-                    ebbVar.b(canvas, this);
-                }
-                canvas.restore();
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void invalidate() {
-        if (this.g3) {
-            return;
-        }
-        super.invalidate();
-        this.g3 = true;
+    public /* synthetic */ af9(h27 h27Var, int i, int i2, boolean z) {
+        this.a = h27Var;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
     }
 }

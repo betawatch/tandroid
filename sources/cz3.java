@@ -1,53 +1,177 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class cz3 extends abb {
-    public final /* synthetic */ boolean I3;
-    public final /* synthetic */ dz3 J3;
+public final class cz3 extends View {
+    public lp2 a;
+    public boolean b;
+    public final int c;
+    public qm d;
+    public final dz3 e;
+    public ImageReceiver f;
+    public long h;
+    public final st5[] n;
+    public ImageReceiver r;
+    public final e61 s;
+    public boolean w;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cz3(dz3 dz3Var, Context context, int i, ewb ewbVar, boolean z) {
-        super(i, ewbVar, context);
-        this.J3 = dz3Var;
-        this.I3 = z;
+    public cz3(Context context, dz3 dz3Var) {
+        super(context);
+        this.c = wkc.t0;
+        this.n = new st5[2];
+        this.s = new e61(this);
+        setPadding(bm.M(2.0f), bm.M(2.0f), bm.M(2.0f), bm.M(2.0f));
+        this.e = dz3Var;
     }
 
-    @Override // abb
-    public final xab[] L1(xab[] xabVarArr) {
-        if (xabVarArr != null && this.I3) {
-            int i = 0;
-            while (true) {
-                if (i >= xabVarArr.length) {
-                    i = -1;
-                    break;
-                }
-                xab xabVar = xabVarArr[i];
-                if (xabVar != null && xabVar.b) {
-                    break;
-                }
-                i++;
+    public final void a(TLRPC.Document document, boolean z) {
+        if (this.h != (document == null ? 0L : document.id)) {
+            qm qmVar = this.d;
+            if (qmVar != null) {
+                qmVar.o(this);
             }
-            if (i >= 0) {
-                int length = xabVarArr.length;
-                xab[] xabVarArr2 = new xab[length];
-                xabVarArr2[0] = xabVarArr[i];
-                int i2 = 1;
-                while (i2 < length) {
-                    xabVarArr2[i2] = xabVarArr[i2 <= i ? i2 - 1 : i2];
-                    i2++;
-                }
-                return xabVarArr2;
+            if (document == null) {
+                this.b = false;
+                this.h = 0L;
+                this.d = null;
+                return;
+            }
+            this.b = true;
+            this.h = document.id;
+            int i = yz3.y1;
+            qm l = qm.l(this.c, we6.e(z ? 1 : 16388) ? 3 : 13, document);
+            this.d = l;
+            if (this.w) {
+                l.b(this);
             }
         }
-        return xabVarArr;
     }
 
-    @Override // abb
-    public final void O1(int i) {
-        super.O1(i);
-        this.J3.d(false);
+    public float getScale() {
+        return this.s.a(0.15f);
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        this.e.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.w = true;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.b(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.I();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.w = false;
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.K();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        ImageReceiver imageReceiver = this.f;
+        if (imageReceiver != null) {
+            imageReceiver.i0(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.f.h(canvas, null);
+            return;
+        }
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            this.d.draw(canvas);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
+        super.onMeasure(makeMeasureSpec, makeMeasureSpec);
+    }
+
+    public void setDrawable(Drawable drawable) {
+        qm qmVar = this.d;
+        if (qmVar != null) {
+            qmVar.o(this);
+        }
+        this.d = null;
+        this.h = 0L;
+        this.b = false;
+        if (this.f == null) {
+            ImageReceiver imageReceiver = new ImageReceiver(null);
+            this.f = imageReceiver;
+            imageReceiver.m0(7);
+            ImageReceiver imageReceiver2 = this.f;
+            imageReceiver2.S0 = true;
+            if (this.w) {
+                imageReceiver2.I();
+            }
+        }
+        this.f.g0(drawable);
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        this.s.c(z);
+    }
+
+    public void setSticker(TLRPC.Document document) {
+        this.b = false;
+        if (document == null) {
+            ImageReceiver imageReceiver = this.f;
+            if (imageReceiver != null) {
+                this.h = 0L;
+                imageReceiver.f();
+                return;
+            }
+            return;
+        }
+        long j = this.h;
+        long j2 = document.id;
+        if (j != j2) {
+            this.h = j2;
+            if (this.f == null) {
+                ImageReceiver imageReceiver2 = new ImageReceiver(null);
+                this.f = imageReceiver2;
+                imageReceiver2.m0(7);
+                ImageReceiver imageReceiver3 = this.f;
+                imageReceiver3.S0 = true;
+                if (this.w) {
+                    imageReceiver3.I();
+                }
+            }
+            this.f.p0(!this.b ? this : this.e);
+            TLRPC.PhotoSize x = uf4.x(document.thumbs, 90, false, null, false);
+            String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
+            if (!we6.e(1)) {
+                str = str.concat("_firstframe");
+            }
+            this.f.Z(qt5.b(document), str, qt5.c(x, document), "80_80", null, 0L, null, document, 0);
+        }
     }
 }

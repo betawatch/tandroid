@@ -1,31 +1,23 @@
 // default package
 
-import android.os.Build;
-import android.text.TextUtils;
-import android.view.View;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public abstract class laf {
-    public static void a(View view, CharSequence charSequence) {
-        if (Build.VERSION.SDK_INT >= 26) {
-            u5c.a(view, charSequence);
-            return;
-        }
-        w5c w5cVar = w5c.w;
-        if (w5cVar != null && w5cVar.a == view) {
-            w5c.b(null);
-        }
-        if (!TextUtils.isEmpty(charSequence)) {
-            new w5c(view, charSequence);
-            return;
-        }
-        w5c w5cVar2 = w5c.x;
-        if (w5cVar2 != null && w5cVar2.a == view) {
-            w5cVar2.a();
-        }
-        view.setOnLongClickListener(null);
-        view.setLongClickable(false);
-        view.setOnHoverListener(null);
+    public static s2e a(ynb ynbVar) {
+        nwd nwdVar = (nwd) wm7.c().a(nwd.class);
+        b2f b2fVar = (b2f) nwdVar.a.c(ynbVar);
+        Executor executor = (Executor) nwdVar.b.a.get();
+        ytf b = guf.b();
+        s2e s2eVar = new s2e(b2fVar, executor);
+        eh4 eh4Var = new eh4();
+        eh4Var.c = bkf.b;
+        jgc jgcVar = new jgc((byte) 19, false);
+        jgcVar.c = ynbVar.a();
+        jgcVar.b = skf.b;
+        eh4Var.d = new dqf(jgcVar);
+        c4c.c(1, new re1(b, new oy(eh4Var, 1), vkf.O4, b.c(), (byte) 5));
+        return s2eVar;
     }
 }

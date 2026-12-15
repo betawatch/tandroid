@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class a22 implements cw0 {
     public ValueAnimator a;
@@ -46,16 +46,16 @@ public final class a22 implements cw0 {
     @Override // cw0
     public final boolean h() {
         int i = this.e.N2;
-        rx6 d0 = rx6.d0(i);
+        my6 d0 = my6.d0(i);
         long j = this.d;
-        return d0.l(j) || li7.s1(i).V3.contains(Long.valueOf(j));
+        return d0.l(j) || ij7.s1(i).V3.contains(Long.valueOf(j));
     }
 
     @Override // cw0
     public final void i(boolean z) {
         ImageView backButton = this.e.g2.getBackButton();
         int i = R.drawable.ic_close_white;
-        am.O3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
+        bm.O3(backButton, z ? R.drawable.ic_ab_back : R.drawable.ic_close_white);
         if (z) {
             i = 0;
         }
@@ -86,27 +86,27 @@ public final class a22 implements cw0 {
         w32 w32Var = this.b;
         p pVar = null;
         if (z) {
-            ce ceVar = new ce(3, null, b32Var.getContext());
-            ceVar.r(150L);
-            o5b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new ed(ceVar, (byte) 5), new tx1(w32Var, str, (byte) 4));
-            am.w1(w32Var);
+            de deVar = new de(3, null, b32Var.getContext());
+            deVar.r(150L);
+            a7b.v(i, false).X(null, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, new fd(deVar, (byte) 5), new tx1(w32Var, str, (byte) 4));
+            bm.w1(w32Var);
             return;
         }
         if (tLObject instanceof TLRPC.PaymentForm) {
             TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
-            li7.s1(i).k4(paymentForm.users, false);
+            ij7.s1(i).k4(paymentForm.users, false);
             pVar = new p(paymentForm, null, str, eVar);
         } else if (tLObject instanceof TLRPC.PaymentReceipt) {
             pVar = new p((TLRPC.PaymentReceipt) tLObject);
         }
         if (pVar != null) {
-            w32Var.V();
-            am.w1(w32Var);
-            s18 s18Var = new s18(eVar.getParentActivity());
-            s18Var.show();
-            pVar.a1 = new bf((Object) s18Var, (Object) w32Var, (Object) str, (byte) 21);
+            w32Var.W();
+            bm.w1(w32Var);
+            u28 u28Var = new u28(eVar.getParentActivity());
+            u28Var.show();
+            pVar.a1 = new cf((Object) u28Var, (Object) w32Var, (Object) str, (byte) 21);
             pVar.Z0 = b32Var.a;
-            s18Var.c(pVar);
+            u28Var.c(pVar);
         }
     }
 
@@ -116,27 +116,27 @@ public final class a22 implements cw0 {
         float f2;
         b32 b32Var = this.e;
         RadialProgressView radialProgressView = b32Var.G2;
-        io ioVar = b32Var.I2;
+        jo joVar = b32Var.I2;
         p22 p22Var = b32Var.H1;
         w32 w32Var = this.b;
         if (p22Var == w32Var) {
             if (w32Var.c0 || this.c != null) {
-                ioVar.setClickable(z2);
+                joVar.setClickable(z2);
                 SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
                 byte b = 1;
                 byte b2 = 0;
                 if (j != 0) {
                     spannableStringBuilder.append((CharSequence) "* ");
                     spannableStringBuilder.append((CharSequence) str);
-                    spannableStringBuilder.setSpan(new an(j, 1.4f, ioVar.getPaint().getFontMetricsInt()), 0, 1, 33);
-                    ioVar.setText(spannableStringBuilder);
+                    spannableStringBuilder.setSpan(new bn(j, 1.4f, joVar.getPaint().getFontMetricsInt()), 0, 1, 33);
+                    joVar.setText(spannableStringBuilder);
                 } else {
-                    ioVar.setText(str);
+                    joVar.setText(str);
                 }
-                ioVar.setTextColor(i2);
-                ioVar.setEmojiColor(i2);
+                joVar.setTextColor(i2);
+                joVar.setEmojiColor(i2);
                 boolean z5 = zw0.R0;
-                ioVar.setBackground(jwb.g0(i, vo2.h(i) >= 0.30000001192092896d ? 301989888 : 385875967));
+                joVar.setBackground(vxb.d0(i, hp2.h(i) >= 0.30000001192092896d ? 301989888 : 385875967));
                 if (b32Var.H2 != z) {
                     b32Var.H2 = z;
                     ValueAnimator valueAnimator = this.a;
@@ -176,7 +176,7 @@ public final class a22 implements cw0 {
         if (p22Var != w32Var || w32Var.U.c) {
             return;
         }
-        w32Var.V();
+        w32Var.W();
     }
 
     @Override // cw0
@@ -190,7 +190,7 @@ public final class a22 implements cw0 {
     @Override // cw0
     public final void u(int i, int i2, boolean z) {
         b32 b32Var = this.e;
-        ewb ewbVar = b32Var.a;
+        rxb rxbVar = b32Var.a;
         if (z) {
             i = -1;
         }
@@ -203,11 +203,11 @@ public final class a22 implements cw0 {
         }
         int i3 = b32Var.J4.b;
         ax0 ax0Var = new ax0();
-        ax0Var.c(ax0Var.a, b32Var.b1 ? i3 : 0, ewbVar);
+        ax0Var.c(ax0Var.a, b32Var.b1 ? i3 : 0, rxbVar);
         b32Var.b1 = z;
-        ax0Var.c(ax0Var.b, z ? i2 : 0, ewbVar);
+        ax0Var.c(ax0Var.b, z ? i2 : 0, rxbVar);
         ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(200L);
-        duration.setInterpolator(r63.f);
+        duration.setInterpolator(f73.f);
         duration.addUpdateListener(new p12(this, i3, i2, w32Var, z, ax0Var));
         duration.start();
     }
@@ -218,8 +218,8 @@ public final class a22 implements cw0 {
         b32 b32Var = this.e;
         if (isEmpty) {
             e eVar = b32Var.k1;
-            if (eVar instanceof hw1) {
-                ((hw1) eVar).a0.setFieldText("@" + rjc.p(user) + " " + str);
+            if (eVar instanceof gw1) {
+                ((gw1) eVar).a0.setFieldText("@" + klc.p(user) + " " + str);
             }
             b32Var.W(true);
             return;
@@ -233,11 +233,11 @@ public final class a22 implements cw0 {
         bundle.putBoolean("allowUsers", arrayList.contains("users"));
         bundle.putBoolean("allowChannels", arrayList.contains("channels"));
         bundle.putBoolean("allowBots", arrayList.contains("bots"));
-        am3 am3Var = new am3(bundle);
-        s18 s18Var = new s18(b32Var.getContext());
-        am3Var.E2 = new lu((Object) this, (Object) user, (Object) s18Var, str, (byte) 5);
-        s18Var.show();
-        s18Var.c(am3Var);
+        nm3 nm3Var = new nm3(bundle);
+        u28 u28Var = new u28(b32Var.getContext());
+        nm3Var.E2 = new mu((Object) this, (Object) user, (Object) u28Var, str, (byte) 5);
+        u28Var.show();
+        u28Var.c(nm3Var);
     }
 
     @Override // cw0
@@ -251,9 +251,9 @@ public final class a22 implements cw0 {
         if (b32Var.H1 != this.b) {
             return;
         }
-        b32Var.v(false, false);
+        b32Var.u(false, false);
         b32Var.dismiss();
-        am.g3(new uc((byte) 10), 150L);
+        bm.g3(new vc((byte) 10), 150L);
     }
 
     @Override // cw0

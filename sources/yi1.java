@@ -1,111 +1,111 @@
 // default package
 
 import android.app.Activity;
-import android.content.Context;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yi1 extends FrameLayout implements bwb {
-    public final wa8 a;
-    public final xi1 b;
-    public final kua c;
-    public final TextView d;
-    public final TextView e;
-    public final LinearLayout f;
-    public final /* synthetic */ fj1 h;
+public final class yi1 extends View {
+    public final Paint a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    private final Path e;
+    private final Path f;
+    public boolean h;
+    public boolean n;
+    public final e61 r;
+    public boolean s;
+    public final gn w;
+    public final /* synthetic */ zi1 x;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yi1(fj1 fj1Var, Activity activity) {
+    public yi1(zi1 zi1Var, Activity activity) {
         super(activity);
-        ewb ewbVar;
-        int i;
-        ewb ewbVar2;
-        this.h = fj1Var;
-        Context context = getContext();
-        ewbVar = ((e) fj1Var).resourceProvider;
-        wa8 wa8Var = new wa8(context, ewbVar);
-        this.a = wa8Var;
-        wa8Var.setProgressToGradient(1.0f);
-        wa8Var.G = true;
-        addView(wa8Var, b1f.e(-1, -1, ru7.D1));
-        Context context2 = getContext();
-        i = ((e) fj1Var).currentAccount;
-        long j = fj1Var.a;
-        ewbVar2 = ((e) fj1Var).resourceProvider;
-        xi1 xi1Var = new xi1(this, context2, i, j, ewbVar2);
-        this.b = xi1Var;
-        boolean z = fj1Var.d;
-        addView(xi1Var, b1f.d(-1, z ? 230.0f : 190.0f, 80, 0.0f, 0.0f, 0.0f, z ? 24.0f : 0.0f));
-        if (fj1Var instanceof qh5) {
-            kua kuaVar = new kua(getContext());
-            this.c = kuaVar;
-            kuaVar.setGravity(19);
-            int i2 = jwb.A8;
-            kuaVar.setTextColor(fj1Var.getThemedColor(i2));
-            kuaVar.setTypeface(am.o());
-            kuaVar.l(jh6.M0(2131752526, null), false);
-            kuaVar.setAlpha(0.0f);
-            a();
-            addView(kuaVar, b1f.d(-1, -2.0f, 80, 72.0f, 0.0f, 0.0f, 16.0f));
-            LinearLayout linearLayout = new LinearLayout(activity);
-            this.f = linearLayout;
-            linearLayout.setOrientation(0);
-            linearLayout.setBackground(jwb.g0(jwb.r1(0.065f, -16777216), -16777216));
-            linearLayout.setGravity(17);
-            linearLayout.setPadding(am.M(4.0f), am.M(4.0f), am.M(4.0f), am.M(4.0f));
-            TextView textView = new TextView(activity);
-            this.d = textView;
-            textView.setTextSize(1, 12.0f);
-            textView.setTextColor(xi1Var.h.getTextColor());
-            TextView textView2 = new TextView(activity);
-            this.e = textView2;
-            textView2.setTextSize(1, 12.0f);
-            textView2.setTextColor((fj1Var.d && fj1Var.s == -1) ? fj1Var.getThemedColor(i2) : -1);
-            TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = fj1Var.c;
-            textView.setText(am.V2(jh6.G(tL_premium_boostsStatus != null ? tL_premium_boostsStatus.boosts : 0, "BoostingGroupBoostCount", new Object[0])));
-            textView2.setText(jh6.M0(2131753340, null));
-            linearLayout.addView(textView);
-            linearLayout.addView(textView2, b1f.k(3.0f, 0.0f, 0.0f, 0.0f, -2, -2));
-            addView(linearLayout, b1f.e(-1, -2, 80));
-        }
+        this.x = zi1Var;
+        Paint paint = new Paint(1);
+        this.a = paint;
+        this.b = new Paint(1);
+        this.c = new Paint(1);
+        this.d = new Paint(1);
+        this.e = new Path();
+        this.f = new Path();
+        this.r = new e61(this);
+        this.w = new gn(this, 0L, 320L, f73.h);
+        paint.setStyle(Paint.Style.STROKE);
     }
 
-    public final void a() {
-        float f;
-        boolean z = getResources().getConfiguration().orientation == 2;
-        int i = (am.R1() || !z) ? 20 : 18;
-        kua kuaVar = this.c;
-        kuaVar.setTextSize(i);
-        if (am.R1()) {
-            f = -2.0f;
+    public final void a(xi7 xi7Var) {
+        rxb rxbVar = this.x.a;
+        boolean a = rxbVar != null ? rxbVar.a() : vxb.I.o();
+        Paint paint = this.c;
+        Paint paint2 = this.b;
+        if (a && xi7Var.g() != xi7Var.f() && xi7Var.i() == xi7Var.f()) {
+            paint2.setColor(xi7Var.e(1, rxbVar));
+            paint.setColor(xi7Var.e(0, rxbVar));
         } else {
-            f = z ? 4 : 0;
+            paint2.setColor(xi7Var.e(0, rxbVar));
+            paint.setColor(xi7Var.e(1, rxbVar));
         }
-        kuaVar.setTranslationY(am.M(f));
+        this.d.setColor(xi7Var.e(2, rxbVar));
+        this.h = xi7Var.g() != xi7Var.f();
+        this.n = xi7Var.i() != xi7Var.f();
     }
 
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(jwb.A8));
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        canvas.save();
+        float a = this.r.a(0.05f);
+        canvas.scale(a, a, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        canvas.save();
+        canvas.clipPath(this.e);
+        canvas.drawPaint(this.b);
+        if (this.h) {
+            canvas.drawPath(this.f, this.c);
+        }
+        canvas.restore();
+        if (this.n) {
+            canvas.save();
+            RectF rectF = bm.P;
+            rectF.set((getMeasuredWidth() - bm.M(12.4f)) / 2.0f, (getMeasuredHeight() - bm.M(12.4f)) / 2.0f, (bm.M(12.4f) + getMeasuredWidth()) / 2.0f, (bm.M(12.4f) + getMeasuredHeight()) / 2.0f);
+            canvas.rotate(45.0f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+            canvas.drawRoundRect(rectF, bm.M(2.33f), bm.M(2.33f), this.d);
+            canvas.restore();
+        }
+        float d = this.w.d(this.s);
+        if (d > 0.0f) {
+            float O = bm.O(2.0f);
+            Paint paint = this.a;
+            paint.setStrokeWidth(O);
+            canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.U1((paint.getStrokeWidth() * 0.5f) + bm.M(20.0f), bm.M(20.0f) - (paint.getStrokeWidth() * 2.0f), d), paint);
+        }
+        canvas.restore();
     }
 
-    @Override // bwb
-    public final void updateColors() {
-        kua kuaVar = this.c;
-        if (kuaVar != null) {
-            fj1 fj1Var = this.h;
-            int i = -1;
-            kuaVar.setTextColor((!fj1Var.d || fj1Var.s == -1) ? fj1Var.getThemedColor(jwb.A8) : -1);
-            if (fj1Var.d && fj1Var.s == -1) {
-                i = fj1Var.getThemedColor(jwb.A8);
-            }
-            this.e.setTextColor(i);
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(bm.M(56.0f), bm.M(56.0f));
+        this.e.rewind();
+        this.e.addCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, bm.M(20.0f), Path.Direction.CW);
+        this.f.rewind();
+        this.f.moveTo(getMeasuredWidth(), 0.0f);
+        this.f.lineTo(getMeasuredWidth(), getMeasuredHeight());
+        this.f.lineTo(0.0f, getMeasuredHeight());
+        this.f.close();
+    }
+
+    @Override // android.view.View
+    public final void setBackgroundColor(int i) {
+        this.a.setColor(i);
+    }
+
+    @Override // android.view.View
+    public final void setPressed(boolean z) {
+        super.setPressed(z);
+        this.r.c(z);
     }
 }

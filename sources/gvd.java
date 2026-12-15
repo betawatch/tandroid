@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class gvd extends nvd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ nvd w;
+public final class gvd implements cz7 {
+    public static final gvd a = new gvd();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gvd(nvd nvdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = nvdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        c4c.y(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, c4c.r(c4c.n(qmd.class, new nld(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        hef.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // zcd
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // zcd
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // zcd
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // nvd, java.util.List
-    /* renamed from: z */
-    public final nvd subList(int i, int i2) {
-        hef.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

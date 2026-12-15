@@ -1,42 +1,32 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.os.Parcel;
+import android.os.Parcelable;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ek6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nn6 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class ek6 extends c4 {
+    public static final Parcelable.Creator<ek6> CREATOR = new dvf((byte) 15);
+    public final ArrayList a;
+    public final boolean b;
+    public final boolean c;
 
-    public /* synthetic */ ek6(nn6 nn6Var, byte b) {
-        this.a = b;
-        this.b = nn6Var;
+    public ek6(ArrayList arrayList, boolean z, boolean z2) {
+        this.a = arrayList;
+        this.b = z;
+        this.c = z2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nn6 nn6Var = this.b;
-        switch (b) {
-            case 0:
-                nn6Var.d0 = false;
-                break;
-            case 1:
-                nn6Var.A0 = false;
-                nn6Var.P1(true, true);
-                break;
-            default:
-                if (nn6Var.getParentActivity() != null && !nn6Var.getParentActivity().isFinishing() && nn6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(nn6Var.getParentActivity());
-                    String M0 = jh6.M0(2131745726, null);
-                    ce ceVar = alertDialog$Builder.a;
-                    ceVar.S = M0;
-                    ceVar.U = jh6.M0(2131745605, null);
-                    alertDialog$Builder.j(jh6.M0(2131747489, null), new gk6(nn6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
-                }
-                break;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.p(parcel, 1, DesugarCollections.unmodifiableList(this.a));
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        c9f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        c9f.s(parcel, r);
     }
 }

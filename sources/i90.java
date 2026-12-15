@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class i90 extends as2 {
-    public final db0 a;
+public final class i90 extends rl2 {
+    public final f90 a;
 
-    public i90(db0 db0Var) {
-        zr2 zr2Var = zr2.a;
-        this.a = db0Var;
+    public i90(f90 f90Var) {
+        this.a = f90Var;
     }
 
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof as2)) {
+        if (!(obj instanceof rl2)) {
             return false;
         }
-        if (!this.a.equals(((i90) ((as2) obj)).a)) {
-            return false;
+        rl2 rl2Var = (rl2) obj;
+        Object obj2 = ql2.a;
+        if (obj2.equals(obj2)) {
+            return this.a.equals(((i90) rl2Var).a);
         }
-        Object obj2 = zr2.a;
-        return obj2.equals(obj2);
+        return false;
     }
 
     public final int hashCode() {
-        return ((this.a.hashCode() ^ 1000003) * 1000003) ^ zr2.a.hashCode();
+        return ((ql2.a.hashCode() ^ 1000003) * 1000003) ^ this.a.hashCode();
     }
 
     public final String toString() {
-        return "ComplianceData{privacyContext=" + this.a + ", productIdOrigin=" + zr2.a + "}";
+        return "ClientInfo{clientType=" + ql2.a + ", androidClientInfo=" + this.a + "}";
     }
 }

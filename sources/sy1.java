@@ -4,7 +4,7 @@ import android.app.Dialog;
 import android.view.ViewTreeObserver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class sy1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -25,11 +25,11 @@ public final class sy1 implements ViewTreeObserver.OnPreDrawListener {
         switch (b) {
             case 0:
                 chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new jp1(dialog, (byte) 14), 100L);
+                chatActivityEnterView.q0.postDelayed(new hp1(dialog, (byte) 14), 100L);
                 break;
             default:
                 chatActivityEnterView.q0.getViewTreeObserver().removeOnPreDrawListener(this);
-                chatActivityEnterView.q0.postDelayed(new jp1(dialog, (byte) 14), 100L);
+                chatActivityEnterView.q0.postDelayed(new hp1(dialog, (byte) 14), 100L);
                 break;
         }
         return true;

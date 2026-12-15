@@ -1,66 +1,25 @@
 // default package
 
-import android.os.Handler;
-import android.os.Message;
-import android.os.SystemClock;
-import android.view.Surface;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class vs6 implements Handler.Callback {
-    public final Handler a;
-    public final /* synthetic */ ws6 b;
+public abstract class vs6 extends bk2 {
+    public final long s;
 
-    public vs6(ws6 ws6Var, es6 es6Var) {
-        this.b = ws6Var;
-        Handler q = nkc.q(this);
-        this.a = q;
-        es6Var.m(this, q);
+    public vs6(ca3 ca3Var, ia3 ia3Var, fs4 fs4Var, int i, Object obj, long j, long j2, long j3, String str) {
+        super(ca3Var, ia3Var, 1, fs4Var, i, obj, j, j2, str);
+        fs4Var.getClass();
+        this.s = j3;
     }
 
-    public final void a(long j) {
-        Surface surface;
-        ws6 ws6Var = this.b;
-        qec qecVar = ws6Var.c1;
-        if (this != ws6Var.Q1 || ws6Var.c0 == null) {
-            return;
+    public long b() {
+        long j = this.s;
+        if (j != -1) {
+            return j + 1;
         }
-        if (j == Long.MAX_VALUE) {
-            ws6Var.M0 = true;
-            return;
-        }
-        try {
-            ws6Var.I0(j);
-            poc pocVar = ws6Var.L1;
-            if (!pocVar.equals(poc.d) && !pocVar.equals(ws6Var.M1)) {
-                ws6Var.M1 = pocVar;
-                qecVar.x(pocVar);
-            }
-            ws6Var.O0.e++;
-            cnc cncVar = ws6Var.f1;
-            boolean z = cncVar.e != 3;
-            cncVar.e = 3;
-            cncVar.k.getClass();
-            cncVar.g = nkc.T(SystemClock.elapsedRealtime());
-            if (z && (surface = ws6Var.v1) != null) {
-                qecVar.w(surface);
-                ws6Var.y1 = true;
-            }
-            ws6Var.n0(j);
-        } catch (m84 e) {
-            ws6Var.N0 = e;
-        }
+        return -1L;
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        if (message.what != 0) {
-            return false;
-        }
-        int i = message.arg1;
-        int i2 = message.arg2;
-        String str = nkc.a;
-        a(((i & 4294967295L) << 32) | (i2 & 4294967295L));
-        return true;
+    public boolean d() {
+        throw null;
     }
 }

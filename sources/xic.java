@@ -1,38 +1,32 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class xic extends jr5 {
-    public final String b;
-    public final String c;
+public final class xic implements b03, c03 {
+    public static final xic a = new xic();
 
-    public xic(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
+    @Override // d03
+    public final Object fold(Object obj, ew4 ew4Var) {
+        return ew4Var.invoke(obj, this);
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || xic.class != obj.getClass()) {
-            return false;
-        }
-        xic xicVar = (xic) obj;
-        return this.a.equals(xicVar.a) && Objects.equals(this.b, xicVar.b) && this.c.equals(xicVar.c);
+    @Override // d03
+    public final b03 get(c03 c03Var) {
+        return noe.a(this, c03Var);
     }
 
-    public final int hashCode() {
-        int i = ku2.i(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((i + (str != null ? str.hashCode() : 0)) * 31);
+    @Override // d03
+    public final d03 minusKey(c03 c03Var) {
+        return noe.b(this, c03Var);
     }
 
-    @Override // jr5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+    @Override // d03
+    public final d03 plus(d03 d03Var) {
+        return noe.c(this, d03Var);
+    }
+
+    @Override // b03
+    public final c03 getKey() {
+        return this;
     }
 }

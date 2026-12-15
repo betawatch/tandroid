@@ -1,38 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ngb implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ tgb b;
+import android.view.View;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-    public /* synthetic */ ngb(tgb tgbVar, byte b) {
-        this.a = b;
-        this.b = tgbVar;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class ngb {
+    public int a;
+    public View b;
+
+    public ngb() {
+        ConnectionsManager.generateClassGuid();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        tgb tgbVar = this.b;
-        switch (b) {
-            case 0:
-                tgbVar.b();
-                break;
-            case 1:
-                am.f3(new ngb(tgbVar, (byte) 0));
-                break;
-            case 2:
-                tgbVar.dismiss();
-                break;
-            default:
-                ox9 ox9Var = tgbVar.I;
-                if (ox9Var != null) {
-                    ox9Var.a(null);
-                    tgbVar.I = null;
-                }
-                tgbVar.dismiss();
-                break;
-        }
+    public final void a(long j, View view, lgb lgbVar) {
+        int i = wkc.t0;
+        this.a = i;
+        this.b = view;
+        ij7 s1 = ij7.s1(i);
+        s1.O1().g0(j, true);
+        view.invalidate();
+        TL_stories.TL_stories_getPeerStories tL_stories_getPeerStories = new TL_stories.TL_stories_getPeerStories();
+        tL_stories_getPeerStories.peer = ij7.s1(this.a).j1(j);
+        ConnectionsManager.getInstance(this.a).sendRequest(tL_stories_getPeerStories, new hu2(this, j, view, lgbVar, s1, (byte) 3));
     }
 }

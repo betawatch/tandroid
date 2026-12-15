@@ -3,16 +3,16 @@
 import android.content.DialogInterface;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class sx1 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ nu7 c;
+    public final /* synthetic */ kv7 c;
 
-    public /* synthetic */ sx1(nu7 nu7Var, boolean z, byte b) {
+    public /* synthetic */ sx1(kv7 kv7Var, boolean z, byte b) {
         this.a = b;
-        this.c = nu7Var;
+        this.c = kv7Var;
         this.b = z;
     }
 
@@ -20,22 +20,22 @@ public final /* synthetic */ class sx1 implements DialogInterface.OnDismissListe
     public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
         boolean z = this.b;
-        nu7 nu7Var = this.c;
+        kv7 kv7Var = this.c;
         switch (b) {
             case 0:
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) nu7Var;
-                int i = ChatActivityEnterView.W7;
-                boolean z2 = pc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) kv7Var;
+                int i = ChatActivityEnterView.U7;
+                boolean z2 = qc.b(chatActivityEnterView.R, chatActivityEnterView.l()) != null;
                 if (z2 || z) {
-                    am.g3(new dx1(chatActivityEnterView, z2, (byte) 0), 180L);
+                    bm.g3(new dx1(chatActivityEnterView, z2, (byte) 0), 180L);
                     break;
                 }
             default:
-                bkb bkbVar = (bkb) nu7Var;
-                bkbVar.B2 = false;
-                bkbVar.Y0.x(7, true);
+                nlb nlbVar = (nlb) kv7Var;
+                nlbVar.B2 = false;
+                nlbVar.Y0.x(7, true);
                 if (z) {
-                    bkbVar.p(true);
+                    nlbVar.p(true);
                     break;
                 }
                 break;

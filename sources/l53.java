@@ -1,25 +1,44 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import org.json.JSONException;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class l53 extends c4 {
-    public static final Parcelable.Creator<l53> CREATOR = new p41((byte) 14);
-    public final Bundle a;
+public final /* synthetic */ class l53 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p53 b;
+    public final /* synthetic */ JSONException c;
 
-    public l53(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    public /* synthetic */ l53(p53 p53Var, JSONException jSONException, byte b) {
+        this.a = b;
+        this.b = p53Var;
+        this.c = jSONException;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = i7f.r(parcel, 20293);
-        i7f.b(parcel, 1, this.a);
-        i7f.s(parcel, r);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        JSONException jSONException = this.c;
+        p53 p53Var = this.b;
+        switch (b) {
+            case 0:
+                a53 a53Var = p53Var.f;
+                if (a53Var != null) {
+                    a53Var.M(new l43(new i1((byte) 4), jSONException.getMessage()));
+                    return;
+                } else {
+                    by5.e("callback");
+                    throw null;
+                }
+            default:
+                a53 a53Var2 = p53Var.f;
+                if (a53Var2 == null) {
+                    by5.e("callback");
+                    throw null;
+                }
+                String message = jSONException.getMessage();
+                a53Var2.M((message == null || message.length() <= 0) ? new l43(new i1((byte) 4), "Unknown error") : new l43(new i1((byte) 4), message));
+                return;
+        }
     }
 }

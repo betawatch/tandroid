@@ -2,20 +2,20 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class ry1 implements ViewTreeObserver.OnDrawListener {
-    public final /* synthetic */ bua a;
-    public final /* synthetic */ rfa b;
+    public final /* synthetic */ jva a;
+    public final /* synthetic */ wga b;
 
-    public ry1(bua buaVar, rfa rfaVar) {
-        this.a = buaVar;
-        this.b = rfaVar;
+    public ry1(jva jvaVar, wga wgaVar) {
+        this.a = jvaVar;
+        this.b = wgaVar;
     }
 
     @Override // android.view.ViewTreeObserver.OnDrawListener
     public final void onDraw() {
-        bua buaVar = this.a;
-        buaVar.post(new wo1(this, buaVar, this.b, (byte) 9));
+        jva jvaVar = this.a;
+        jvaVar.post(new ip1(this, jvaVar, this.b, (byte) 7));
     }
 }

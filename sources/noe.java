@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class noe implements fy7 {
-    public static final noe a = new noe();
-
-    static {
-        gwb.y(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, gwb.t(gwb.p(wvd.class, new rtd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)));
+public abstract class noe {
+    public static b03 a(b03 b03Var, c03 c03Var) {
+        c03Var.getClass();
+        if (by5.a(b03Var.getKey(), c03Var)) {
+            return b03Var;
+        }
+        return null;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static d03 b(b03 b03Var, c03 c03Var) {
+        c03Var.getClass();
+        return by5.a(b03Var.getKey(), c03Var) ? s54.a : b03Var;
+    }
+
+    public static d03 c(b03 b03Var, d03 d03Var) {
+        d03Var.getClass();
+        return d03Var == s54.a ? b03Var : (d03) d03Var.fold(b03Var, new jp2((byte) 1));
     }
 }

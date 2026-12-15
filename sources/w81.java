@@ -1,97 +1,50 @@
 // default package
 
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.view.View;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class w81 extends r81 {
-    public final ArrayList f;
-    public final /* synthetic */ g91 h;
+public final class w81 extends ol8 {
+    public ag9 a;
+    public final /* synthetic */ j91 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w81(g91 g91Var) {
-        super(0);
-        this.h = g91Var;
-        this.f = new ArrayList();
+    public w81(j91 j91Var) {
+        this.b = j91Var;
     }
 
-    @Override // xe9
-    public final boolean D(zf9 zf9Var) {
-        return true;
-    }
-
-    @Override // r81
-    public final void F() {
-        ArrayList arrayList = this.f;
-        arrayList.clear();
-        ArrayList arrayList2 = this.e;
-        arrayList.addAll(arrayList2);
-        arrayList2.clear();
-        g91 g91Var = this.h;
-        if (g91Var.h != null) {
-            for (int i = 0; i < g91Var.h.b.size(); i++) {
-                c81 c81Var = (c81) g91Var.h.b.get(i);
-                z81 z81Var = new z81(1, true);
-                z81Var.c = c81Var;
-                arrayList2.add(z81Var);
+    @Override // ol8, ul8
+    public final vl8 M(xa7 xa7Var, TLRPC.FileLocation fileLocation, int i, boolean z, boolean z2) {
+        qsa qsaVar;
+        ag9 listView = this.b.getListView();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= listView.getChildCount()) {
+                qsaVar = null;
+                break;
             }
+            View childAt = listView.getChildAt(i2);
+            if (RecyclerView.T(childAt) == i && (childAt instanceof qsa)) {
+                qsaVar = (qsa) childAt;
+                break;
+            }
+            i2++;
         }
-        E(arrayList, arrayList2);
-    }
-
-    @Override // df9
-    public final void t(zf9 zf9Var, int i) {
-        String G;
-        if (zf9Var.f == 1) {
-            h81 h81Var = (h81) zf9Var.a;
-            ArrayList arrayList = this.e;
-            c81 c81Var = ((z81) arrayList.get(i)).c;
-            g91 g91Var = this.h;
-            TLObject b2 = g91Var.e.getMessagesController().b2(c81Var.a);
-            c81 c81Var2 = h81Var.a;
-            boolean z = c81Var2 != null && c81Var2.a == c81Var.a;
-            if (c81Var.a == Long.MAX_VALUE) {
-                G = jh6.M0(2131752622, null);
-                h81Var.getImageView().getAvatarDrawable().f(14);
-                h81Var.getImageView().g(null, h81Var.getImageView().getAvatarDrawable());
-            } else {
-                lf0 imageView = h81Var.getImageView();
-                G = imageView != null ? fi3.G(imageView.getImageReceiver(), imageView.getAvatarDrawable(), b2) : fi3.G(null, null, b2);
-            }
-            h81Var.a = c81Var;
-            h81Var.getImageView().setRoundRadius(am.M(((b2 instanceof TLRPC.Chat) && ((TLRPC.Chat) b2).forum) ? 12.0f : 19.0f));
-            String j0 = am.j0(c81Var.c, false, false);
-            boolean z2 = i < arrayList.size() - 1;
-            TextView textView = h81Var.c;
-            textView.setText(ay3.m(G, textView.getPaint().getFontMetricsInt(), false, null, 0));
-            io ioVar = h81Var.d;
-            ioVar.c(j0, false, true);
-            ioVar.setVisibility(0);
-            h81Var.f = z2;
-            h81Var.setWillNotDraw(!z2);
-            h81Var.requestLayout();
-            boolean contains = g91Var.h.l.contains(Long.valueOf(c81Var.a));
-            if (h81Var.n == null) {
-                if (!contains) {
-                    return;
-                }
-                mi2 mi2Var = new mi2(21, h81Var.b, h81Var.getContext());
-                h81Var.n = mi2Var;
-                mi2Var.b(-1, jwb.d6, jwb.k7);
-                h81Var.n.setDrawUnchecked(false);
-                h81Var.n.setDrawBackgroundAsArc(3);
-                h81Var.addView(h81Var.n, b1f.d(24, 24.0f, (jh6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
-            }
-            h81Var.n.a(contains, z);
+        if (qsaVar == null) {
+            return null;
         }
-    }
-
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        return new ie9(i == 1 ? new h81(this.h.getContext(), null) : null);
+        int[] iArr = new int[2];
+        qsaVar.getLocationInWindow(iArr);
+        vl8 vl8Var = new vl8();
+        vl8Var.b = iArr[0];
+        vl8Var.c = iArr[1];
+        vl8Var.d = this.a;
+        ImageReceiver imageReceiver = qsaVar.c;
+        vl8Var.a = imageReceiver;
+        vl8Var.e = imageReceiver.p();
+        vl8Var.k = qsaVar.getScaleX();
+        return vl8Var;
     }
 }

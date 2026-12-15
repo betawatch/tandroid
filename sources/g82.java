@@ -2,36 +2,36 @@
 
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g82 implements xkc {
+public final /* synthetic */ class g82 implements qmc {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xkc b;
+    public final /* synthetic */ qmc b;
 
-    public /* synthetic */ g82(xkc xkcVar, byte b) {
+    public /* synthetic */ g82(qmc qmcVar, byte b) {
         this.a = b;
-        this.b = xkcVar;
+        this.b = qmcVar;
     }
 
-    @Override // xkc
+    @Override // qmc
     public final void a(Object obj) {
         byte b = this.a;
-        xkc xkcVar = this.b;
+        qmc qmcVar = this.b;
         switch (b) {
             case 0:
-                xkcVar.a(new vo8((String) obj));
+                qmcVar.a(new vp8((String) obj));
                 break;
             case 1:
-                u3d u3dVar = (u3d) obj;
-                if (u3dVar != null) {
-                    xkcVar.a(u3dVar);
+                n5d n5dVar = (n5d) obj;
+                if (n5dVar != null) {
+                    qmcVar.a(n5dVar);
                     break;
                 }
                 break;
             case 2:
                 String str = (String) obj;
-                la5.m("disconnect session", str);
-                xkcVar.a(str);
+                cb5.m("disconnect session", str);
+                qmcVar.a(str);
                 break;
             case 3:
                 int[] iArr = (int[]) obj;
@@ -39,13 +39,13 @@ public final /* synthetic */ class g82 implements xkc {
                 if (iArr.length >= 1 && iArr[0] == 0) {
                     z = true;
                 }
-                xkcVar.a(Boolean.valueOf(z));
+                qmcVar.a(Boolean.valueOf(z));
                 break;
             case 4:
-                xkcVar.a((TL_stars.StarGift) obj);
+                qmcVar.a((TL_stars.StarGift) obj);
                 break;
             default:
-                xkcVar.a((Boolean) obj);
+                qmcVar.a((Boolean) obj);
                 break;
         }
     }

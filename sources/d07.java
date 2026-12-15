@@ -1,107 +1,173 @@
 // default package
 
-import android.app.PendingIntent;
-import android.content.Context;
-import android.support.v4.media.session.PlaybackStateCompat;
-import android.support.v4.media.session.a;
-import android.util.Log;
-import android.view.View;
-import android.view.accessibility.AccessibilityEvent;
-import android.view.accessibility.AccessibilityManager;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.os.Looper;
+import android.util.SparseIntArray;
+import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.DesugarCollections;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class d07 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i07 b;
+public final class d07 {
+    public long b;
+    public final ri9 c;
+    public final jqf f;
+    public BasePendingResult k;
+    public BasePendingResult l;
+    public final Set m = DesugarCollections.synchronizedSet(new HashSet());
+    public final zk6 a = new zk6("MediaQueue", null);
+    public ArrayList d = new ArrayList();
+    public final SparseIntArray e = new SparseIntArray();
+    public final ArrayList g = new ArrayList();
+    public final ArrayDeque h = new ArrayDeque(20);
+    public final xh9 i = new xh9(Looper.getMainLooper(), (byte) 3);
+    public final uz3 j = new uz3(this, 4);
 
-    public /* synthetic */ d07(i07 i07Var, byte b) {
-        this.a = b;
-        this.b = i07Var;
+    public d07(ri9 ri9Var) {
+        this.c = ri9Var;
+        ri9Var.p(new iqf(this, (byte) 1));
+        this.f = new jqf(this);
+        this.b = d();
+        c();
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        PlaybackStateCompat playbackStateCompat;
-        PendingIntent sessionActivity;
-        byte b = this.a;
-        int i = 0;
-        i07 i07Var = this.b;
-        switch (b) {
-            case 0:
-                Context context = i07Var.s;
-                AccessibilityManager accessibilityManager = i07Var.E0;
-                int id = view.getId();
-                if (id != 16908313 && id != 16908314) {
-                    if (id != R.id.mr_control_playback_ctrl) {
-                        if (id == R.id.mr_close) {
-                            i07Var.dismiss();
-                            break;
-                        }
-                    } else {
-                        it4 it4Var = i07Var.j0;
-                        if (it4Var != null && (playbackStateCompat = i07Var.l0) != null) {
-                            if (playbackStateCompat.a == 3) {
-                                long j = playbackStateCompat.e;
-                                if ((514 & j) != 0) {
-                                    it4Var.D().a.pause();
-                                    i = R.string.mr_controller_pause;
-                                } else if ((j & 1) != 0) {
-                                    it4Var.D().a.stop();
-                                    i = R.string.mr_controller_stop;
-                                }
-                            } else if ((playbackStateCompat.e & 516) != 0) {
-                                it4Var.D().a.play();
-                                i = R.string.mr_controller_play;
-                            }
-                            if (accessibilityManager != null && accessibilityManager.isEnabled() && i != 0) {
-                                AccessibilityEvent obtain = AccessibilityEvent.obtain(TLObject.FLAG_14);
-                                obtain.setPackageName(context.getPackageName());
-                                obtain.setClassName(d07.class.getName());
-                                obtain.getText().add(context.getString(i));
-                                accessibilityManager.sendAccessibilityEvent(obtain);
-                                break;
-                            }
-                        }
+    public static /* bridge */ /* synthetic */ void a(d07 d07Var) {
+        SparseIntArray sparseIntArray = d07Var.e;
+        sparseIntArray.clear();
+        for (int i = 0; i < d07Var.d.size(); i++) {
+            sparseIntArray.put(((Integer) d07Var.d.get(i)).intValue(), i);
+        }
+    }
+
+    public final void b() {
+        h();
+        this.d.clear();
+        this.e.clear();
+        this.f.evictAll();
+        this.g.clear();
+        this.i.removeCallbacks(this.j);
+        this.h.clear();
+        BasePendingResult basePendingResult = this.l;
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult2 = this.k;
+        if (basePendingResult2 != null) {
+            basePendingResult2.c();
+            this.k = null;
+        }
+        f();
+        e();
+    }
+
+    public final void c() {
+        BasePendingResult basePendingResult;
+        BasePendingResult basePendingResult2;
+        z6f.e("Must be called from the main thread.");
+        if (this.b == 0 || (basePendingResult = this.l) != null) {
+            return;
+        }
+        if (basePendingResult != null) {
+            basePendingResult.c();
+            this.l = null;
+        }
+        BasePendingResult basePendingResult3 = this.k;
+        if (basePendingResult3 != null) {
+            basePendingResult3.c();
+            this.k = null;
+        }
+        ri9 ri9Var = this.c;
+        ri9Var.getClass();
+        z6f.e("Must be called from the main thread.");
+        if (ri9Var.w()) {
+            hld hldVar = new hld(ri9Var);
+            ri9.x(hldVar);
+            basePendingResult2 = hldVar;
+        } else {
+            basePendingResult2 = ri9.t();
+        }
+        this.l = basePendingResult2;
+        basePendingResult2.i(new qkf(this, (byte) 0));
+    }
+
+    public final long d() {
+        k67 e = this.c.e();
+        if (e == null) {
+            return 0L;
+        }
+        MediaInfo mediaInfo = e.a;
+        int i = mediaInfo == null ? -1 : mediaInfo.b;
+        int i2 = e.e;
+        int i3 = e.f;
+        int i4 = e.x;
+        if (i2 == 1) {
+            if (i3 != 1) {
+                if (i3 != 2) {
+                    if (i3 != 3) {
+                        return 0L;
                     }
-                } else {
-                    if (i07Var.r.g()) {
-                        r17 r17Var = i07Var.h;
-                        int i2 = id == 16908313 ? 2 : 1;
-                        r17Var.getClass();
-                        r17.j(i2);
-                    }
-                    i07Var.dismiss();
-                    break;
+                } else if (i != 2) {
+                    return 0L;
                 }
-                break;
-            case 1:
-                i07Var.dismiss();
-                break;
-            case 2:
-                it4 it4Var2 = i07Var.j0;
-                if (it4Var2 != null && (sessionActivity = ((a) it4Var2.b).a.getSessionActivity()) != null) {
-                    try {
-                        sessionActivity.send();
-                        i07Var.dismiss();
-                        break;
-                    } catch (PendingIntent.CanceledException unused) {
-                        Log.e("MediaRouteCtrlDialog", sessionActivity + " was not sent, it had been canceled.");
-                        return;
-                    }
+            }
+            if (i4 == 0) {
+                return 0L;
+            }
+        }
+        return e.b;
+    }
+
+    public final void e() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
                 }
-                break;
-            default:
-                boolean z = i07Var.v0;
-                i07Var.v0 = !z;
-                if (!z) {
-                    i07Var.V.setVisibility(0);
+                throw null;
+            }
+        }
+    }
+
+    public final void f() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
                 }
-                i07Var.B0 = i07Var.v0 ? i07Var.C0 : i07Var.D0;
-                i07Var.t(true);
-                break;
+                throw null;
+            }
+        }
+    }
+
+    public final void g() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
+        }
+    }
+
+    public final void h() {
+        synchronized (this.m) {
+            Iterator it = this.m.iterator();
+            if (it.hasNext()) {
+                if (it.next() != null) {
+                    throw new ClassCastException();
+                }
+                throw null;
+            }
         }
     }
 }

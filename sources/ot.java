@@ -1,119 +1,108 @@
 // default package
 
-import j$.util.Map;
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ot extends aua implements Map, j$.util.Map {
-    public kt d;
-    public mt e;
-    public ht f;
+public final class ot implements Iterator, Map.Entry {
+    public int a;
+    public int b = -1;
+    public boolean c;
+    public final /* synthetic */ pt d;
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
+    public ot(pt ptVar) {
+        this.d = ptVar;
+        this.a = ptVar.c - 1;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Set entrySet() {
-        kt ktVar = this.d;
-        if (ktVar != null) {
-            return ktVar;
+    @Override // java.util.Map.Entry
+    public final boolean equals(Object obj) {
+        if (!this.c) {
+            irb.b("This container does not support retaining Map.Entry objects");
+            return false;
         }
-        kt ktVar2 = new kt(this, (byte) 0);
-        this.d = ktVar2;
-        return ktVar2;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    public final boolean j(Collection collection) {
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            if (!super.containsKey(it.next())) {
-                return false;
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            int i = this.b;
+            pt ptVar = this.d;
+            if (by5.a(key, ptVar.f(i)) && by5.a(entry.getValue(), ptVar.i(this.b))) {
+                return true;
             }
         }
-        return true;
+        return false;
     }
 
-    public final boolean k(Collection collection) {
-        int i = this.c;
-        Iterator it = collection.iterator();
-        while (it.hasNext()) {
-            super.remove(it.next());
+    @Override // java.util.Map.Entry
+    public final Object getKey() {
+        if (this.c) {
+            return this.d.f(this.b);
         }
-        return i != this.c;
+        irb.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
-    @Override // java.util.Map
-    public final Set keySet() {
-        mt mtVar = this.e;
-        if (mtVar != null) {
-            return mtVar;
+    @Override // java.util.Map.Entry
+    public final Object getValue() {
+        if (this.c) {
+            return this.d.i(this.b);
         }
-        mt mtVar2 = new mt(this);
-        this.e = mtVar2;
-        return mtVar2;
+        irb.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b < this.a;
     }
 
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        int size = map.size() + this.c;
-        int i = this.c;
-        int[] iArr = this.a;
-        if (iArr.length < size) {
-            this.a = Arrays.copyOf(iArr, size);
-            this.b = Arrays.copyOf(this.b, size << 1);
+    @Override // java.util.Map.Entry
+    public final int hashCode() {
+        if (!this.c) {
+            irb.b("This container does not support retaining Map.Entry objects");
+            return 0;
         }
-        if (this.c != i) {
-            ug.b();
+        int i = this.b;
+        pt ptVar = this.d;
+        Object f = ptVar.f(i);
+        Object i2 = ptVar.i(this.b);
+        return (f == null ? 0 : f.hashCode()) ^ (i2 != null ? i2.hashCode() : 0);
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            e95.p();
+            return null;
+        }
+        this.b++;
+        this.c = true;
+        return this;
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.c) {
+            irb.a();
             return;
         }
-        for (Map.Entry entry : map.entrySet()) {
-            put(entry.getKey(), entry.getValue());
-        }
+        this.d.g(this.b);
+        this.b--;
+        this.a--;
+        this.c = false;
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
+    @Override // java.util.Map.Entry
+    public final Object setValue(Object obj) {
+        if (this.c) {
+            return this.d.h(this.b, obj);
+        }
+        irb.b("This container does not support retaining Map.Entry objects");
+        return null;
     }
 
-    @Override // java.util.Map
-    public final Collection values() {
-        ht htVar = this.f;
-        if (htVar != null) {
-            return htVar;
-        }
-        ht htVar2 = new ht(this);
-        this.f = htVar2;
-        return htVar2;
+    public final String toString() {
+        return getKey() + "=" + getValue();
     }
 }

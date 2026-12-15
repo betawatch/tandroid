@@ -1,128 +1,50 @@
 // default package
 
-import android.graphics.RenderEffect;
-import android.graphics.RuntimeShader;
-import android.view.RoundedCorner;
-import android.view.View;
-import android.view.WindowInsets;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class tnb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class tnb extends k43 {
-    public final ArrayList b;
-    public final RuntimeShader c;
-    public RenderEffect d;
-    public int e;
-    public int f;
-    public int g;
-    public float h;
-    public final float[] i;
-    public final float[] j;
-    public final float[] k;
-    public final float[] l;
-
-    public tnb(View view) {
-        super(view);
-        this.b = new ArrayList();
-        this.i = new float[7];
-        this.j = new float[7];
-        this.k = new float[7];
-        this.l = new float[7];
-        RuntimeShader e = fc.e(am.y2(null, R.raw.superripple_effect));
-        this.c = e;
-        h(true);
-        this.d = RenderEffect.createRuntimeShaderEffect(e, "img");
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public tnb(int i, int i2) {
+        super(r0);
+        String n;
+        if (i == 0) {
+            n = go4.n(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            n = go4.n(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            n = go4.n(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            n = go4.n(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                irb.a();
+                throw null;
+            }
+            n = go4.n(i2, "Player stuck suppressed for ", " ms");
+        }
+        this.a = i;
+        this.b = i2;
     }
 
-    public final void h(boolean z) {
-        RoundedCorner roundedCorner;
-        RoundedCorner roundedCorner2;
-        RoundedCorner roundedCorner3;
-        RoundedCorner roundedCorner4;
-        View view = (View) this.a;
-        if (z || this.f != view.getWidth() || this.g != view.getHeight() || Math.abs(this.h - am.p) > 0.01f) {
-            RuntimeShader runtimeShader = this.c;
-            int width = view.getWidth();
-            this.f = width;
-            int height = view.getHeight();
-            this.g = height;
-            runtimeShader.setFloatUniform("size", width, height);
-            RuntimeShader runtimeShader2 = this.c;
-            float f = am.p;
-            this.h = f;
-            runtimeShader2.setFloatUniform("density", f);
-            WindowInsets rootWindowInsets = view.getRootWindowInsets();
-            if (rootWindowInsets == null) {
-                roundedCorner4 = null;
-                roundedCorner = null;
-                roundedCorner2 = null;
-                roundedCorner3 = null;
-            } else {
-                roundedCorner = rootWindowInsets.getRoundedCorner(0);
-                roundedCorner2 = rootWindowInsets.getRoundedCorner(1);
-                roundedCorner3 = rootWindowInsets.getRoundedCorner(3);
-                roundedCorner4 = rootWindowInsets.getRoundedCorner(2);
-            }
-            this.c.setFloatUniform("radius", (roundedCorner4 == null || (view != view.getRootView() && am.n > 0)) ? 0.0f : roundedCorner4.getRadius(), roundedCorner2 == null ? 0.0f : roundedCorner2.getRadius(), (roundedCorner3 == null || (view != view.getRootView() && am.n > 0)) ? 0.0f : roundedCorner3.getRadius(), roundedCorner != null ? roundedCorner.getRadius() : 0.0f);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj == null || tnb.class != obj.getClass()) {
+            return false;
+        }
+        tnb tnbVar = (tnb) obj;
+        return this.a == tnbVar.a && this.b == tnbVar.b;
     }
 
-    public final void i() {
-        float[] fArr;
-        float[] fArr2;
-        float[] fArr3;
-        float[] fArr4;
-        View view = (View) this.a;
-        ArrayList arrayList = this.b;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            boolean z2 = true;
-            boolean z3 = this.e != Math.min(7, arrayList.size());
-            this.e = Math.min(7, arrayList.size());
-            int i = 0;
-            while (true) {
-                int i2 = this.e;
-                fArr = this.l;
-                fArr2 = this.k;
-                fArr3 = this.j;
-                fArr4 = this.i;
-                if (i >= i2) {
-                    break;
-                }
-                snb snbVar = (snb) arrayList.get(i);
-                boolean z4 = z3 || Math.abs(fArr4[i] - snbVar.d) > 0.001f;
-                float f = snbVar.d;
-                float f2 = snbVar.c;
-                float f3 = snbVar.b;
-                float f4 = snbVar.a;
-                fArr4[i] = f;
-                boolean z5 = z4 || Math.abs(fArr3[i] - f4) > 0.001f;
-                fArr3[i] = f4;
-                boolean z6 = z5 || Math.abs(fArr2[i] - f3) > 0.001f;
-                fArr2[i] = f3;
-                z3 = z6 || Math.abs(fArr[i] - f2) > 0.001f;
-                fArr[i] = f2;
-                i++;
-            }
-            if (!z3 && this.f == view.getWidth() && this.g == view.getHeight() && Math.abs(this.h - am.p) <= 0.01f) {
-                z2 = false;
-            }
-            if (z2) {
-                this.c.setIntUniform("count", this.e);
-                this.c.setFloatUniform("t", fArr4);
-                this.c.setFloatUniform("centerX", fArr3);
-                this.c.setFloatUniform("centerY", fArr2);
-                this.c.setFloatUniform("intensity", fArr);
-                h(false);
-                this.d = RenderEffect.createRuntimeShaderEffect(this.c, "img");
-            }
-            z = z2;
-        }
-        view.setRenderEffect(arrayList.isEmpty() ? null : this.d);
-        if (z) {
-            view.invalidate();
-        }
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

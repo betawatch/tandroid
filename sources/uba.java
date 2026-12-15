@@ -1,48 +1,48 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.view.View;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class uba extends b28 {
-    public final /* synthetic */ ukb c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ xba e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class uba extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ArrayList b;
+    public final /* synthetic */ vba c;
 
-    public uba(xba xbaVar, ukb ukbVar, Context context) {
-        this.e = xbaVar;
-        this.c = ukbVar;
-        this.d = context;
+    public /* synthetic */ uba(vba vbaVar, ArrayList arrayList, byte b) {
+        this.a = b;
+        this.c = vbaVar;
+        this.b = arrayList;
     }
 
-    @Override // b28
-    public final void a(mqc mqcVar, Object obj) {
-        mqcVar.removeView((View) obj);
-        this.e.H.remove(obj);
-    }
-
-    @Override // b28
-    public final int b() {
-        return this.e.G.size();
-    }
-
-    @Override // b28
-    public final Object e(mqc mqcVar, int i) {
-        xba xbaVar = this.e;
-        tba tbaVar = new tba(this, this.c, this.d, xbaVar.I, new ox9(this, (byte) 4));
-        tbaVar.setTag(Integer.valueOf(i));
-        tbaVar.setShadowDrawable(xbaVar.s);
-        tbaVar.setPadding(0, am.M(16.0f), 0, 0);
-        tbaVar.f(xbaVar.E, (wba) xbaVar.G.get(i));
-        tbaVar.setListBottomPadding(xbaVar.d);
-        mqcVar.addView(tbaVar);
-        xbaVar.H.add(tbaVar);
-        return tbaVar;
-    }
-
-    @Override // b28
-    public final boolean f(View view, Object obj) {
-        return view == obj;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        vba vbaVar = this.c;
+        ArrayList arrayList = this.b;
+        switch (b) {
+            case 0:
+                for (int i = 0; i < arrayList.size(); i++) {
+                    vbaVar.removeView((View) arrayList.get(i));
+                }
+                vbaVar.getClass();
+                vbaVar.h.clear();
+                vbaVar.b = null;
+                vbaVar.c = false;
+                ((wba) vbaVar.n).b.setAllowDrawCursor(true);
+                break;
+            default:
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    vbaVar.removeView((View) arrayList.get(i2));
+                }
+                vbaVar.h.clear();
+                vbaVar.b = null;
+                vbaVar.c = false;
+                ((wba) vbaVar.n).b.setAllowDrawCursor(true);
+                break;
+        }
     }
 }

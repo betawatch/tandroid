@@ -1,407 +1,226 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.view.View;
+import android.graphics.Region;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class t28 extends FrameLayout implements nu7 {
-    public static final List x = Arrays.asList(new q28(0, 1, 20, 0), new q28(0, 2, 20, 40), new q28(1, 0, 0, 20), new q28(1, 2, 60, 40), new q28(2, 0, 40, 20), new q28(2, 1, 40, 60));
-    public int a;
-    public final ca9 b;
-    public final ImageView c;
-    public final ImageView d;
-    public final View e;
-    public final s28 f;
-    public r28 h;
-    public int n;
-    public int r;
-    public int s;
-    public String w;
+public class t28 extends FrameLayout implements oxb {
+    public static final pva J;
+    public static final pva K;
+    public static final pva L;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public final rxb H;
+    public float I;
+    public final RectF a;
+    public String b;
+    public final Paint c;
+    public final TextPaint d;
+    public final jza e;
+    public float f;
+    public final jza h;
+    public float n;
+    public final jza r;
+    public float s;
+    public final float w;
+    public final float x;
+    public EditTextBoldCursor y;
 
-    public t28(Context context) {
+    static {
+        pva pvaVar = new pva(new ms7((byte) 10), new ms7((byte) 11));
+        pvaVar.c = 100.0f;
+        J = pvaVar;
+        pva pvaVar2 = new pva(new ms7((byte) 12), new ms7((byte) 13));
+        pvaVar2.c = 100.0f;
+        K = pvaVar2;
+        pva pvaVar3 = new pva(new ms7((byte) 14), new ms7((byte) 15));
+        pvaVar3.c = 100.0f;
+        L = pvaVar3;
+    }
+
+    public t28(Context context, rxb rxbVar) {
         super(context);
-        final byte b = 0;
-        this.a = 0;
+        this.a = new RectF();
+        this.b = "";
+        Paint paint = new Paint(1);
+        this.c = paint;
+        TextPaint textPaint = new TextPaint(1);
+        this.d = textPaint;
+        this.e = new jza(this, J);
+        this.h = new jza(this, K);
+        this.r = new jza(this, L);
+        float max = Math.max(2, bm.M(0.5f));
+        this.w = max;
+        this.x = bm.M(1.6667f);
+        this.H = rxbVar;
         setWillNotDraw(false);
-        View view = new View(context);
-        this.e = view;
-        view.setOnClickListener(new View.OnClickListener(this) { // from class: p28
-            public final /* synthetic */ t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b2 = b;
-                t28 t28Var = this.b;
-                switch (b2) {
-                    case 0:
-                        t28Var.h.a();
-                        break;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        break;
-                    case 2:
-                        t28Var.h.b();
-                        break;
-                    case 3:
-                        t28Var.h.t();
-                        break;
-                    default:
-                        t28Var.h.D();
-                        break;
-                }
-            }
-        });
-        addView(view, b1f.d(24, 24.0f, 48, 0.0f, 0.0f, 16.0f, 0.0f));
-        ca9 ca9Var = new ca9(context);
-        this.b = ca9Var;
-        ca9Var.f(R.raw.photo_text_allign, 24, 24, null);
-        z99 animatedDrawable = ca9Var.getAnimatedDrawable();
-        final byte b2 = 1;
-        animatedDrawable.h = true;
-        animatedDrawable.L(20);
-        animatedDrawable.I(20);
-        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-        ca9Var.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        ca9Var.setOnClickListener(new View.OnClickListener(this) { // from class: p28
-            public final /* synthetic */ t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b22 = b2;
-                t28 t28Var = this.b;
-                switch (b22) {
-                    case 0:
-                        t28Var.h.a();
-                        break;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        break;
-                    case 2:
-                        t28Var.h.b();
-                        break;
-                    case 3:
-                        t28Var.h.t();
-                        break;
-                    default:
-                        t28Var.h.D();
-                        break;
-                }
-            }
-        });
-        ca9Var.setPadding(am.M(2.0f), am.M(2.0f), am.M(2.0f), am.M(2.0f));
-        addView(ca9Var, b1f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setImageResource(R.drawable.msg_text_outlined);
-        imageView.setPadding(am.M(1.0f), am.M(1.0f), am.M(1.0f), am.M(1.0f));
-        final byte b3 = 2;
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: p28
-            public final /* synthetic */ t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b22 = b3;
-                t28 t28Var = this.b;
-                switch (b22) {
-                    case 0:
-                        t28Var.h.a();
-                        break;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        break;
-                    case 2:
-                        t28Var.h.b();
-                        break;
-                    case 3:
-                        t28Var.h.t();
-                        break;
-                    default:
-                        t28Var.h.D();
-                        break;
-                }
-            }
-        });
-        addView(imageView, b1f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.d = imageView2;
-        imageView2.setImageResource(R.drawable.msg_add);
-        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
-        imageView2.setBackground(jwb.f0(1090519039, 1, -1));
-        final byte b4 = 3;
-        imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: p28
-            public final /* synthetic */ t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b22 = b4;
-                t28 t28Var = this.b;
-                switch (b22) {
-                    case 0:
-                        t28Var.h.a();
-                        break;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        break;
-                    case 2:
-                        t28Var.h.b();
-                        break;
-                    case 3:
-                        t28Var.h.t();
-                        break;
-                    default:
-                        t28Var.h.D();
-                        break;
-                }
-            }
-        });
-        imageView2.setPadding(am.M(2.0f), am.M(2.0f), am.M(2.0f), am.M(2.0f));
-        addView(imageView2, b1f.d(28, 28.0f, 16, 0.0f, 0.0f, 16.0f, 0.0f));
-        s28 s28Var = new s28(context);
-        this.f = s28Var;
-        s28Var.setCurrent(true);
-        final byte b5 = 4;
-        s28Var.setOnClickListener(new View.OnClickListener(this) { // from class: p28
-            public final /* synthetic */ t28 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view2) {
-                byte b22 = b5;
-                t28 t28Var = this.b;
-                switch (b22) {
-                    case 0:
-                        t28Var.h.a();
-                        break;
-                    case 1:
-                        t28Var.d((t28Var.a + 1) % 3, true);
-                        break;
-                    case 2:
-                        t28Var.h.b();
-                        break;
-                    case 3:
-                        t28Var.h.t();
-                        break;
-                    default:
-                        t28Var.h.D();
-                        break;
-                }
-            }
-        });
-        addView(s28Var, b1f.p(-2, -2, 0.0f, 21));
+        textPaint.setTextSize(bm.M(16.0f));
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeWidth(max);
+        f();
+        setPadding(0, bm.M(6.0f), 0, 0);
     }
 
-    public final void a(int i) {
-        if (i == 0) {
-            i = R.drawable.msg_add;
-        }
-        if (this.s != i) {
-            this.s = i;
-            am.O3(this.d, i);
+    public static void d(jza jzaVar, float f) {
+        float f2 = f * 100.0f;
+        kza kzaVar = jzaVar.m;
+        if (kzaVar == null || f2 != ((float) kzaVar.i)) {
+            jzaVar.d();
+            kza kzaVar2 = new kza(f2);
+            kzaVar2.b(500.0f);
+            kzaVar2.a(1.0f);
+            kzaVar2.i = f2;
+            jzaVar.m = kzaVar2;
+            jzaVar.h();
         }
     }
 
-    public final void b(RectF rectF) {
-        s28 s28Var = this.f;
-        rectF.set(am.M(8.0f) + s28Var.getLeft(), s28Var.getTop(), am.M(8.0f) + s28Var.getRight(), s28Var.getBottom());
+    private void setColor(int i) {
+        this.c.setColor(i);
+        invalidate();
     }
 
-    public final void c(View view) {
-        if (view.getVisibility() != 8) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
-            int i = this.r + layoutParams.leftMargin;
-            this.r = i;
-            view.layout(i, (getMeasuredHeight() - layoutParams.height) / 2, this.r + layoutParams.width, (getMeasuredHeight() + layoutParams.height) / 2);
-            this.r = layoutParams.width + layoutParams.rightMargin + this.r;
-        }
+    public final void a(float f) {
+        d(this.r, f);
     }
 
-    public final void d(int i, boolean z) {
-        int i2 = this.a;
-        this.a = i;
-        List list = x;
-        ca9 ca9Var = this.b;
-        if (i2 == i) {
-            z99 animatedDrawable = ca9Var.getAnimatedDrawable();
-            q28 q28Var = (q28) list.get(0);
-            Iterator it = list.iterator();
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                }
-                q28 q28Var2 = (q28) it.next();
-                if (this.a == q28Var2.b) {
-                    q28Var = q28Var2;
-                    break;
-                }
-            }
-            animatedDrawable.I(q28Var.d);
-            animatedDrawable.L(q28Var.d);
-            if (z) {
-                this.h.c(i);
-                return;
-            }
-            return;
-        }
-        q28 q28Var3 = (q28) list.get(0);
-        Iterator it2 = list.iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            q28 q28Var4 = (q28) it2.next();
-            if (i2 == q28Var4.a && this.a == q28Var4.b) {
-                q28Var3 = q28Var4;
-                break;
-            }
-        }
-        z99 animatedDrawable2 = ca9Var.getAnimatedDrawable();
-        animatedDrawable2.I(q28Var3.c);
-        animatedDrawable2.L(q28Var3.d);
-        animatedDrawable2.start();
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.B6));
+        hashSet.add(Integer.valueOf(vxb.C6));
+        hashSet.add(Integer.valueOf(vxb.k7));
+        hashSet.add(Integer.valueOf(vxb.e6));
+        hashSet.add(Integer.valueOf(vxb.f6));
+    }
+
+    public final void b(float f, float f2, boolean z) {
         if (z) {
-            this.h.c(i);
-        }
-    }
-
-    @Override // nu7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        String str;
-        if (i != ru7.H5 || (str = this.w) == null) {
+            d(this.e, f);
+            d(this.h, f2);
             return;
         }
-        setTypeface(str);
-        this.w = null;
+        this.f = f;
+        this.n = f2;
+        if (!this.E) {
+            float f3 = this.x;
+            float f4 = this.w;
+            this.c.setStrokeWidth(((f3 - f4) * f) + f4);
+        }
+        f();
     }
 
-    public final void e(int i, boolean z) {
-        if (this.n == i) {
-            return;
-        }
-        this.n = i;
-        int i2 = i != 1 ? i != 2 ? i != 3 ? R.drawable.msg_photo_text_framed : R.drawable.msg_photo_text_regular : R.drawable.msg_photo_text_framed3 : R.drawable.msg_photo_text_framed2;
-        ImageView imageView = this.c;
+    public final void c(boolean z, boolean z2) {
+        b(z ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, true);
+    }
+
+    public final void e(EditTextBoldCursor editTextBoldCursor) {
+        this.y = editTextBoldCursor;
+        invalidate();
+    }
+
+    public final void f() {
+        int i = vxb.B6;
+        rxb rxbVar = this.H;
+        int f = hp2.f((!this.E || this.G) ? this.n : 0.0f, vxb.u0(i, rxbVar), vxb.u0(vxb.C6, rxbVar));
+        int i2 = vxb.k7;
+        this.d.setColor(hp2.f(this.s, f, vxb.u0(i2, rxbVar)));
+        setColor(hp2.f(this.s, hp2.f((!this.E || this.G) ? this.f : 0.0f, vxb.u0(vxb.e6, rxbVar), vxb.u0(vxb.f6, rxbVar)), vxb.u0(i2, rxbVar)));
+    }
+
+    public EditText getAttachedEditText() {
+        return this.y;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float f;
+        super.onDraw(canvas);
+        int i = vxb.B6;
+        rxb rxbVar = this.H;
+        int f2 = hp2.f((!this.E || this.G) ? this.n : 0.0f, vxb.u0(i, rxbVar), vxb.u0(vxb.C6, rxbVar));
+        int i2 = vxb.k7;
+        int f3 = hp2.f(this.s, f2, vxb.u0(i2, rxbVar));
+        TextPaint textPaint = this.d;
+        textPaint.setColor(f3);
+        int f4 = hp2.f(this.s, hp2.f((!this.E || this.G) ? this.f : 0.0f, vxb.u0(vxb.e6, rxbVar), vxb.u0(vxb.f6, rxbVar)), vxb.u0(i2, rxbVar));
+        Paint paint = this.c;
+        paint.setColor(f4);
+        float paddingTop = getPaddingTop() + ((textPaint.getTextSize() / 2.0f) - bm.M(1.75f));
+        float textSize = (textPaint.getTextSize() / 2.0f) + (getHeight() / 2.0f);
+        EditTextBoldCursor editTextBoldCursor = this.y;
+        boolean z = (editTextBoldCursor != null && editTextBoldCursor.length() == 0 && TextUtils.isEmpty(this.y.getHint())) || this.E || this.F;
         if (z) {
-            am.O3(imageView, i2);
+            float f5 = 1.0f - this.n;
+            paddingTop += (textSize - paddingTop) * f5;
+            f = f5 * this.I;
         } else {
-            imageView.setImageResource(i2);
+            f = 0.0f;
         }
+        float f6 = paddingTop;
+        float strokeWidth = paint.getStrokeWidth();
+        float z2 = z ? go4.z(1.0f, this.n, 0.25f, 0.75f) : 0.75f;
+        float measureText = textPaint.measureText(this.b) * z2;
+        canvas.save();
+        RectF rectF = this.a;
+        rectF.set(bm.M(10.0f) + getPaddingLeft(), getPaddingTop(), (getWidth() - bm.M(18.0f)) - getPaddingRight(), (strokeWidth * 2.0f) + getPaddingTop());
+        canvas.clipRect(rectF, Region.Op.DIFFERENCE);
+        rectF.set(getPaddingLeft() + strokeWidth, getPaddingTop() + strokeWidth, (getWidth() - strokeWidth) - getPaddingRight(), (getHeight() - strokeWidth) - getPaddingBottom());
+        canvas.drawRoundRect(rectF, bm.M(8.0f), bm.M(8.0f), paint);
+        canvas.restore();
+        float M = bm.M(10.0f) + getPaddingLeft();
+        float paddingTop2 = getPaddingTop() + strokeWidth;
+        float f7 = (measureText / 2.0f) + M;
+        canvas.drawLine(((((M + measureText) + bm.M(10.0f)) - f7) * (z ? this.n : 1.0f)) + f7, paddingTop2, ((getWidth() - strokeWidth) - getPaddingRight()) - bm.M(6.0f), paddingTop2, paint);
+        float M2 = f7 + bm.M(4.0f);
+        canvas.drawLine(M, paddingTop2, ((M - M2) * (z ? this.n : 1.0f)) + M2, paddingTop2, paint);
+        canvas.save();
+        canvas.scale(z2, z2, bm.M(18.0f) + getPaddingLeft(), f6);
+        canvas.drawText(this.b, bm.M(14.0f) + getPaddingLeft() + f, f6, textPaint);
+        canvas.restore();
     }
 
-    public View getColorClickableView() {
-        return this.e;
+    public void setForceForceUseCenter(boolean z) {
+        this.E = z;
+        this.G = z;
+        invalidate();
     }
 
-    public p02 getEmojiButton() {
-        return null;
+    public void setForceUseCenter(boolean z) {
+        this.E = z;
+        invalidate();
     }
 
-    public s28 getTypefaceCell() {
-        return this.f;
+    public void setForceUseCenter2(boolean z) {
+        this.F = z;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        ru7.e().b(this, ru7.H5);
+    public void setLeftPadding(float f) {
+        this.I = f;
+        invalidate();
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        ru7.e().n(this, ru7.H5);
+    public void setText(String str) {
+        this.b = str;
+        invalidate();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        this.r = getPaddingLeft();
-        c(this.e);
-        c(this.b);
-        c(this.c);
-        c(this.d);
-        int measuredWidth = getMeasuredWidth() - getPaddingRight();
-        s28 s28Var = this.f;
-        s28Var.layout(measuredWidth - s28Var.getMeasuredWidth(), (getMeasuredHeight() - s28Var.getMeasuredHeight()) / 2, getMeasuredWidth() - getPaddingRight(), (s28Var.getMeasuredHeight() + getMeasuredHeight()) / 2);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            View childAt = getChildAt(i3);
-            s28 s28Var = this.f;
-            if (childAt == s28Var) {
-                s28Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_31));
-            } else {
-                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) childAt.getLayoutParams();
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(layoutParams.width, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(layoutParams.height, TLObject.FLAG_30));
-                paddingLeft -= (childAt.getMeasuredWidth() + layoutParams.leftMargin) + layoutParams.rightMargin;
-            }
+    public void updateColors() {
+        try {
+            f();
+        } catch (Exception e) {
+            zf4.g(e, true);
         }
-        setMeasuredDimension(size, size2);
-    }
-
-    public void setAlignment(int i) {
-        d(i, false);
-    }
-
-    public void setDelegate(r28 r28Var) {
-        this.h = r28Var;
-    }
-
-    public void setOutlineType(int i) {
-        e(i, false);
-    }
-
-    public void setTypeface(String str) {
-        this.w = str;
-        s28 s28Var = this.f;
-        if (s28Var != null) {
-            for (c38 c38Var : c38.a()) {
-                if (c38Var.a.equals(str)) {
-                    s28Var.setTypeface(c38Var.b());
-                    String str2 = c38Var.c;
-                    if (str2 == null) {
-                        str2 = jh6.N0(c38Var.b);
-                    }
-                    s28Var.setText(str2);
-                    return;
-                }
-            }
-        }
-    }
-
-    public void setTypefaceListView(e38 e38Var) {
     }
 }

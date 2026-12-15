@@ -1,436 +1,156 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
 import android.text.TextUtils;
-import android.view.MotionEvent;
 import android.view.View;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
-import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class zr9 extends qr9 implements ss3 {
-    public final TLRPC.Document Z;
-    public final RadialProgress2 a0;
-    public final ImageReceiver b0;
-    public final Paint c0;
-    public final TextPaint d0;
-    public final TextPaint e0;
-    public StaticLayout f0;
-    public StaticLayout g0;
-    public final int h0;
-    public final int i0;
-    public final int j0;
-    public final int k0;
-    public final RectF l0;
-    public final boolean m0;
-    public byte n0;
-    public boolean o0;
-    public boolean p0;
-    public int q0;
-    public final int r0;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final class zr9 extends rn9 implements oxb, xvb {
+    public mq9 E;
+    public boolean F;
+    public final int[] G;
+    public final rxb n;
+    public final Paint r;
+    public final HorizontalScrollView s;
+    public final ImageView w;
+    public Bitmap x;
+    public int y;
 
-    public zr9(us9 us9Var, Rect rect, int i, TL_iv.pageBlockDocument pageblockdocument) {
-        super(us9Var, rect, i);
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.b0 = imageReceiver;
-        this.c0 = new Paint(1);
-        this.d0 = new TextPaint(1);
-        this.e0 = new TextPaint(1);
-        int M = am.M(16.0f);
-        this.h0 = M;
-        int M2 = am.M(9.0f);
-        int M3 = am.M(42.0f);
-        this.j0 = M3;
-        this.k0 = am.M(14.0f);
-        this.l0 = new RectF();
-        this.q0 = -1;
-        TLRPC.Document s = us9Var.s(pageblockdocument.document_id);
-        this.Z = s;
-        int M4 = am.M(10.0f) + us9Var.S;
-        this.i0 = M4;
-        boolean X2 = ca7.X2(s);
-        this.m0 = X2;
-        this.r0 = us3.q(us9Var.a).k();
-        RadialProgress2 radialProgress2 = new RadialProgress2(null, null);
-        this.a0 = radialProgress2;
-        radialProgress2.setCircleRadius(M3 / 2);
-        if (X2) {
-            M = ((am.M(86.0f) - M3) / 2) + M4;
-            M2 = am.M(10.0f) + ((am.M(86.0f) - M3) / 2);
-        }
-        radialProgress2.p(M, M2, M + M3, M3 + M2);
-        imageReceiver.q0(am.M(6.0f));
-        imageReceiver.A1 = true;
-        if (X2) {
-            TLRPC.PhotoSize x = gf4.x(s.thumbs, ru7.q5, false, null, true);
-            imageReceiver.i0(M4, am.M(10.0f), am.M(86.0f), am.M(86.0f));
-            imageReceiver.d0(x != null ? vs5.c(x, s) : null, "86_86", us5.i(s.thumbs), null, us9Var.b, 1);
-        }
-        l0();
-        m0(false);
+    public zr9(Context context, rxb rxbVar) {
+        super(context);
+        this.r = new Paint(1);
+        this.y = 0;
+        this.G = new int[4];
+        this.n = rxbVar;
+        setWillNotDraw(false);
+        f(bm.M(16.0f), bm.M(6.0f), bm.M(16.0f), bm.M(6.0f));
+        ImageView imageView = new ImageView(context);
+        this.w = imageView;
+        FrameLayout frameLayout = new FrameLayout(context);
+        frameLayout.addView(imageView, new FrameLayout.LayoutParams(-2, -2, 17));
+        HorizontalScrollView horizontalScrollView = new HorizontalScrollView(context);
+        this.s = horizontalScrollView;
+        horizontalScrollView.setHorizontalScrollBarEnabled(false);
+        horizontalScrollView.setClipToPadding(false);
+        horizontalScrollView.setPadding(0, 0, 0, 0);
+        horizontalScrollView.setFillViewport(true);
+        horizontalScrollView.addView(frameLayout, new FrameLayout.LayoutParams(-2, -2));
+        addView(horizontalScrollView, x2f.e(-1, -2, 16));
+        updateColors();
     }
 
-    @Override // ss3
-    public final void C(boolean z) {
-        m0(true);
-    }
-
-    @Override // qr9
-    public final int J() {
-        Rect rect = this.b;
-        return am.M(this.m0 ? 106.0f : 60.0f) + rect.top + rect.bottom;
-    }
-
-    @Override // qr9
-    public final int K() {
-        int i;
-        int i2;
-        boolean z = this.m0;
-        us9 us9Var = this.a;
-        if (z) {
-            i2 = am.M(86.0f) + (this.i0 - us9Var.S);
-        } else {
-            StaticLayout staticLayout = this.g0;
-            if (staticLayout == null || staticLayout.getLineCount() <= 0) {
-                i = 0;
-            } else {
-                StaticLayout staticLayout2 = this.g0;
-                i = (int) Math.ceil(staticLayout2.getLineWidth(staticLayout2.getLineCount() - 1));
-            }
-            i2 = (this.h0 - us9Var.S) + this.j0 + this.k0 + i;
-        }
-        Rect rect = this.b;
-        return rect.left + i2 + rect.right;
-    }
-
-    @Override // qr9
-    public final int L() {
-        String C;
-        String j0;
-        TLRPC.Document document = this.Z;
-        if (document == null) {
-            j0 = "";
-            C = "";
-        } else {
-            C = gf4.C(document);
-            j0 = am.j0(document.size, false, false);
-        }
-        int min = Math.min(this.c, Math.max(am.M(220.0f), am.M(48.0f) + (this.m0 ? am.M(107.0f) : this.h0 + this.j0 + this.k0) + ((int) Math.ceil(Math.max(this.d0.measureText(C), this.e0.measureText(j0))))));
-        Rect rect = this.b;
-        return rect.left + min + rect.right;
-    }
-
-    @Override // ss3
-    public final void O(String str) {
-        this.a0.o(true, 1.0f);
-        m0(true);
-    }
-
-    @Override // qr9
-    public final void U() {
-        View view = this.Y;
-        ImageReceiver imageReceiver = this.b0;
-        if (view != null) {
-            this.a0.m(view);
-            imageReceiver.p0(this.Y);
-        }
-        imageReceiver.I();
-        m0(false);
-    }
-
-    @Override // qr9
-    public final void W() {
-        this.b0.K();
-        us3.q(this.a.a).v(this);
-    }
-
-    @Override // qr9
-    public final void X(Canvas canvas) {
-        td2 td2Var;
-        nd2 nd2Var;
-        Drawable drawable;
-        TLRPC.Document document = this.Z;
-        if (document == null) {
-            return;
-        }
-        if (this.q0 != j0()) {
-            l0();
-        }
-        canvas.save();
-        us9 us9Var = this.a;
-        canvas.translate(-us9Var.S, 0.0f);
-        boolean z = this.m0;
-        int i = this.i0;
-        if (z && !this.b0.h(canvas, null)) {
-            int w0 = jwb.w0(us9Var.D() ? jwb.zc : jwb.xe, us9Var.D);
-            Paint paint = this.c0;
-            paint.setColor(w0);
-            canvas.drawRoundRect(i, am.M(10.0f), am.M(86.0f) + i, am.M(96.0f), am.M(6.0f), am.M(6.0f), paint);
-        }
-        this.a0.draw(canvas);
-        this.d0.setColor(jwb.w0(us9Var.D() ? jwb.wc : jwb.ue, us9Var.D));
-        this.e0.setColor(jwb.w0(us9Var.D() ? jwb.jc : jwb.ee, us9Var.D));
-        int M = z ? am.M(97.0f) + i : this.h0 + this.j0 + this.k0;
-        int M2 = am.M(11.0f);
-        int M3 = am.M(2.0f) + this.f0.getHeight() + M2;
-        canvas.save();
-        float f = M;
-        canvas.translate(f, M2);
-        this.f0.draw(canvas);
-        canvas.restore();
-        canvas.save();
-        canvas.translate(f, M3);
-        this.g0.draw(canvas);
-        canvas.restore();
-        RectF rectF = this.l0;
-        if (document == null || (td2Var = us9Var.E) == null || (nd2Var = us9Var.F) == null || !nd2Var.W1(td2Var)) {
-            rectF.setEmpty();
-        } else {
-            if (us9Var.D()) {
-                ewb ewbVar = us9Var.D;
-                drawable = ewbVar != null ? ewbVar.getDrawable("drawableMsgOutMenu") : null;
-                if (drawable == null) {
-                    drawable = jwb.Q0("drawableMsgOutMenu");
-                }
-            } else {
-                drawable = jwb.c4;
-            }
-            int M4 = (this.q0 + this.b.right) - am.M(32.0f);
-            int M5 = am.M(7.0f);
-            drawable.setBounds(M4, M5, drawable.getIntrinsicWidth() + M4, drawable.getIntrinsicHeight() + M5);
-            drawable.draw(canvas);
-            rectF.set(M4 - am.M(8.0f), 0.0f, am.M(8.0f) + drawable.getIntrinsicWidth() + M4, am.M(54.0f));
-        }
-        canvas.restore();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:102:0x0145  */
-    @Override // qr9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean Z(MotionEvent motionEvent) {
-        boolean z;
-        td2 td2Var;
-        nd2 nd2Var;
-        float x = motionEvent.getX();
-        us9 us9Var = this.a;
-        int i = us9Var.S;
-        int i2 = us9Var.a;
-        float f = x + i;
-        float y = motionEvent.getY();
-        boolean contains = this.l0.contains(f, y);
-        if (motionEvent.getActionMasked() == 0 && contains) {
-            this.p0 = true;
-            return true;
-        }
-        boolean z2 = this.p0;
-        TLRPC.Document document = this.Z;
-        if (z2) {
-            if (motionEvent.getActionMasked() == 2 && !contains) {
-                this.p0 = false;
-                return true;
-            }
-            if (motionEvent.getActionMasked() == 1 || motionEvent.getActionMasked() == 3) {
-                boolean z3 = motionEvent.getActionMasked() == 1 && contains;
-                this.p0 = false;
-                if (z3 && document != null && document != null && (td2Var = us9Var.E) != null && (nd2Var = us9Var.F) != null && nd2Var.W1(td2Var)) {
-                    View view = this.Y;
-                    if (view != null) {
-                        view.playSoundEffect(0);
-                    }
-                    us9Var.F.E(us9Var.E, document, G());
-                }
-                return true;
-            }
-        }
-        boolean z4 = this.m0;
-        if (f >= (z4 ? this.i0 : this.h0) && f <= this.q0 - am.M(12.0f) && y >= am.M(10.0f)) {
-            if (y <= am.M(z4 ? 96.0f : 53.0f)) {
-                z = true;
-                if (motionEvent.getActionMasked() != 0 && z) {
-                    this.o0 = true;
-                    return true;
-                }
-                if (motionEvent.getActionMasked() == 1 || !this.o0) {
-                    if (motionEvent.getActionMasked() == 3) {
-                        this.o0 = false;
-                    }
-                    return this.o0;
-                }
-                this.o0 = false;
-                if (z) {
-                    View view2 = this.Y;
-                    if (view2 != null) {
-                        view2.playSoundEffect(0);
-                    }
-                    byte b = this.n0;
-                    if (b == 0) {
-                        View view3 = this.Y;
-                        Activity activity = null;
-                        Context context = view3 == null ? null : view3.getContext();
-                        while (true) {
-                            if (context instanceof ContextWrapper) {
-                                if (context instanceof Activity) {
-                                    activity = (Activity) context;
-                                    break;
-                                }
-                                context = ((ContextWrapper) context).getBaseContext();
-                            } else if (context instanceof Activity) {
-                                activity = (Activity) context;
-                            }
-                        }
-                        Activity activity2 = activity;
-                        File k0 = k0();
-                        if (activity2 != null && k0 != null) {
-                            am.v2(k0, gf4.C(document), document.mime_type, activity2, us9Var.D, false);
-                        }
-                    } else {
-                        RadialProgress2 radialProgress2 = this.a0;
-                        if (b == 1 && document != null) {
-                            gf4.H(i2).Z(document, us9Var.b, 1, 1);
-                            this.n0 = (byte) 2;
-                            radialProgress2.setIcon(3, true, true);
-                        } else if (b == 2 && document != null) {
-                            gf4.H(i2).g(document);
-                            this.n0 = (byte) 1;
-                            radialProgress2.setIcon(2, false, true);
-                        }
-                    }
-                    View view4 = this.Y;
-                    if (view4 != null) {
-                        view4.invalidate();
-                    }
-                }
-                return true;
-            }
-        }
-        z = false;
-        if (motionEvent.getActionMasked() != 0) {
-        }
-        if (motionEvent.getActionMasked() == 1) {
-        }
-        if (motionEvent.getActionMasked() == 3) {
-        }
-        return this.o0;
-    }
-
-    @Override // ss3
-    public final int getObserverTag() {
-        return this.r0;
-    }
-
-    @Override // ss3
-    public final void h(long j, long j2) {
-        this.a0.o(true, j2 <= 0 ? 0.0f : Math.min(1.0f, j / j2));
-        if (this.n0 != 2) {
-            m0(true);
-        }
-    }
-
-    public final int j0() {
-        us9 us9Var = this.a;
-        int i = us9Var.C;
-        int i2 = this.c;
-        if (i > 0) {
-            Rect rect = this.b;
-            i2 = Math.min(i2, Math.max(0, (i - rect.left) - rect.right));
-        }
-        return i2 + us9Var.S + us9Var.T;
-    }
-
-    public final File k0() {
-        TLRPC.Document document = this.Z;
-        if (document == null) {
+    private String getSource() {
+        wl0 wl0Var = this.a;
+        if (wl0Var == null) {
             return null;
         }
-        us9 us9Var = this.a;
-        gf4.H(us9Var.a);
-        File L = gf4.L(document, null, false, true);
-        if (L != null && L.exists()) {
-            return L;
+        TL_iv.PageBlock pageBlock = wl0Var.b;
+        if (pageBlock instanceof TL_iv.pageBlockMath) {
+            return ((TL_iv.pageBlockMath) pageBlock).source;
         }
-        gf4.H(us9Var.a);
-        return gf4.L(document, null, true, true);
+        return null;
     }
 
-    public final void l0() {
-        int i;
-        int i2;
-        this.q0 = j0();
-        if (this.m0) {
-            i = am.M(97.0f);
-            i2 = this.i0;
-        } else {
-            i = this.h0 + this.j0;
-            i2 = this.k0;
-        }
-        int d = j10.d(48.0f, this.q0 - (i + i2), am.M(40.0f));
-        us9 us9Var = this.a;
-        float M = am.M(us9Var.M - 1);
-        TextPaint textPaint = this.d0;
-        gp9.p(textPaint, M);
-        this.e0.setTextSize(am.M(us9Var.M - 3));
-        TLRPC.Document document = this.Z;
-        CharSequence ellipsize = TextUtils.ellipsize(document == null ? "" : gf4.C(document), textPaint, d, TextUtils.TruncateAt.END);
-        Layout.Alignment alignment = Layout.Alignment.ALIGN_NORMAL;
-        this.f0 = new StaticLayout(ellipsize, this.d0, d, alignment, 1.0f, 0.0f, false);
-        this.g0 = new StaticLayout(document != null ? am.j0(document.size, false, false) : "", this.e0, d, alignment, 1.0f, 0.0f, false);
+    @Override // oxb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(vxb.fg));
+        hashSet.add(Integer.valueOf(vxb.A6));
     }
 
-    public final void m0(boolean z) {
-        us9 us9Var = this.a;
-        boolean z2 = this.m0;
-        RadialProgress2 radialProgress2 = this.a0;
-        if (z2) {
-            radialProgress2.g(jwb.cf, jwb.df, jwb.ef, jwb.ff);
-            radialProgress2.d = jwb.w0(jwb.Yd, us9Var.D);
-        } else {
-            radialProgress2.g(us9Var.D() ? jwb.Ec : jwb.Ze, us9Var.D() ? jwb.Fc : jwb.af, us9Var.D() ? jwb.Gb : jwb.ld, us9Var.D() ? jwb.Hb : jwb.md);
-            radialProgress2.d = jwb.w0(us9Var.D() ? jwb.uc : jwb.se, us9Var.D);
+    public final void g(wl0 wl0Var, mq9 mq9Var) {
+        b66 a;
+        this.a = wl0Var;
+        this.E = mq9Var;
+        c(wl0Var);
+        this.x = null;
+        this.s.scrollTo(0, 0);
+        String source = getSource();
+        if (!TextUtils.isEmpty(source) && (a = b66.a(source, bm.M(doa.S0 + 4), false)) != null) {
+            this.x = a.a;
         }
-        String s = gf4.s(null, this.Z);
-        File k0 = k0();
-        if (k0 != null && k0.exists()) {
-            us3.q(us9Var.a).v(this);
-            this.n0 = (byte) 0;
-            radialProgress2.setIcon(z2 ? 4 : 5, false, z);
-        } else if (TextUtils.isEmpty(s)) {
-            radialProgress2.setIcon(4, false, z);
-        } else {
-            us3.q(us9Var.a).a(s, null, this);
-            if (gf4.H(us9Var.a).U(s)) {
-                this.n0 = (byte) 2;
-                Float s2 = us5.z().s(s);
-                radialProgress2.o(z, s2 != null ? s2.floatValue() : 0.0f);
-                radialProgress2.setIcon(3, true, z);
-            } else {
-                this.n0 = (byte) 1;
-                radialProgress2.o(z, 0.0f);
-                radialProgress2.setIcon(2, false, z);
-            }
-        }
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
+        this.w.setImageBitmap(this.x);
+        invalidate();
     }
 
-    @Override // ss3
-    public final void m(long j, long j2) {
+    public wl0 getRow() {
+        return this.a;
+    }
+
+    public final void h(int[] iArr) {
+        int paddingTop = getPaddingTop();
+        int height = getHeight() - getPaddingBottom();
+        if (this.x != null && this.w.getWidth() > this.s.getWidth()) {
+            iArr[0] = getPaddingLeft();
+            iArr[1] = paddingTop;
+            iArr[2] = getWidth() - getPaddingRight();
+            iArr[3] = height;
+            return;
+        }
+        Bitmap bitmap = this.x;
+        int width = bitmap != null ? bitmap.getWidth() : Math.max(1, getWidth() / 2);
+        int width2 = (getWidth() - width) / 2;
+        iArr[0] = width2 - bm.M(4.0f);
+        iArr[1] = paddingTop;
+        iArr[2] = bm.M(4.0f) + width2 + width;
+        iArr[3] = height;
+    }
+
+    @Override // xvb
+    public final void j(ArrayList arrayList) {
+        int[] iArr = this.G;
+        h(iArr);
+        arrayList.add(t8f.a(iArr[0], iArr[1], iArr[2], iArr[3]));
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        mq9 mq9Var;
+        yvb textSelectionHelper;
+        if (this.y != vxb.u0(vxb.A6, this.n)) {
+            updateColors();
+        }
+        if (this.x == null || (mq9Var = this.E) == null || (textSelectionHelper = mq9Var.a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
+            return;
+        }
+        ((RecyclerView) getParent()).getClass();
+        int T = RecyclerView.T(this);
+        if (T < 0 || T < textSelectionHelper.p0 || T > textSelectionHelper.s0) {
+            return;
+        }
+        h(this.G);
+        canvas.drawRoundRect(r0[0], r0[1], r0[2], r0[3], bm.M(4.0f), bm.M(4.0f), this.r);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+    }
+
+    @Override // oxb
+    public final void updateColors() {
+        int i = vxb.fg;
+        rxb rxbVar = this.n;
+        this.r.setColor(vxb.u0(i, rxbVar));
+        int u0 = vxb.u0(vxb.A6, rxbVar);
+        if (!this.F || u0 != this.y) {
+            this.F = true;
+            this.y = u0;
+            this.w.setColorFilter(new PorterDuffColorFilter(this.y, PorterDuff.Mode.SRC_IN));
+        }
+        invalidate();
     }
 }

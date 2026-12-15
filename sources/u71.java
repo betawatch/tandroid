@@ -1,55 +1,108 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class u71 extends g91 {
-    public final /* synthetic */ byte I = 0;
-    public final /* synthetic */ Object J;
+public final /* synthetic */ class u71 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u71(mh3 mh3Var, Context context, e eVar) {
-        super(context, eVar, null, null);
-        this.J = mh3Var;
+    public /* synthetic */ u71(int i, c1 c1Var, ki7 ki7Var) {
+        this.a = (byte) 6;
+        this.b = i;
+        this.c = c1Var;
+        this.d = ki7Var;
     }
 
-    public final void f(boolean z) {
-        qta qtaVar;
-        qta qtaVar2;
-        i81 i81Var = (i81) this.J;
-        if (!z) {
-            qtaVar = ((e) i81Var).simpleActionBar;
-            qtaVar.L();
-            return;
-        }
-        on0 on0Var = i81Var.T;
-        if (on0Var != null) {
-            on0Var.a(true, true);
-        }
-        qtaVar2 = ((e) i81Var).simpleActionBar;
-        qtaVar2.g0();
-    }
-
-    @Override // g91, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.I) {
+    @Override // qmc
+    public final void a(Object obj) {
+        switch (this.a) {
+            case 0:
+                p pVar = (p) this.c;
+                int[] iArr = (int[]) this.d;
+                float f = this.b;
+                pVar.a(Float.valueOf((c4f.a(((Float) obj).floatValue(), 0.0f, 1.0f) * (1.0f / f)) + (iArr[0] / f)), Boolean.FALSE);
+                break;
             case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((((mh3) this.J).m1 - a.getCurrentActionBarHeight()) - am.m, TLObject.FLAG_30));
+                e eVar = (e) this.c;
+                TLRPC.Chat chat = (TLRPC.Chat) this.d;
+                TLRPC.Chat chat2 = (TLRPC.Chat) obj;
+                eVar.showDialog(new vp2(eVar.getContext(), chat, -chat2.id, new kr2(eVar, this.b, chat2, chat, (byte) 0)));
+                break;
+            case 2:
+                kr4 kr4Var = (kr4) this.c;
+                qmc qmcVar = (qmc) this.d;
+                int i = this.b;
+                kr4Var.r2 = ((Boolean) obj).booleanValue();
+                kr4Var.dismiss();
+                qmcVar.a(Integer.valueOf(i));
+                break;
+            case 3:
+                g39 g39Var = (g39) this.c;
+                int i2 = this.b;
+                c39 c39Var = (c39) this.d;
+                ArrayList arrayList = (ArrayList) obj;
+                e eVar2 = g39Var.a;
+                q6b q6bVar = g39Var.e;
+                q6bVar.a(i2, arrayList);
+                c39Var.g(true);
+                g39Var.f(true);
+                g39Var.r();
+                TL_stars.TL_starGiftCollection c = q6bVar.c(i2);
+                if (c != null) {
+                    if (arrayList.size() <= 1) {
+                        if (arrayList.size() == 1) {
+                            TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) arrayList.get(0);
+                            e41 R = m41.b0(eVar2).R(savedStarGift.gift.getDocument(), bm.V2(fi6.a0(null, null, 2131750344, p4b.p1(savedStarGift.gift), c.title)));
+                            R.s = false;
+                            R.j();
+                            break;
+                        }
+                    } else {
+                        e41 R2 = m41.b0(eVar2).R(((TL_stars.SavedStarGift) arrayList.get(0)).gift.getDocument(), bm.V2(fi6.K("Gift2AddedToCollectionMany", arrayList.size(), ',', c.title)));
+                        R2.s = false;
+                        R2.j();
+                        break;
+                    }
+                }
+                break;
+            case 4:
+                bm.f3(new mla(obj, this.c, this.b, this.d, (byte) 0));
+                break;
+            case 5:
+                Utilities.i.b(new xd7(this.c, this.b, obj, (Object) new ArrayList(), this.d, (byte) 29));
+                break;
+            case 6:
+                bm.f3(new mla(this.b, this.c, obj, this.d, (byte) 12));
                 break;
             default:
-                super.onMeasure(i, i2);
+                boolean[] zArr = (boolean[]) this.c;
+                int i3 = this.b;
+                Runnable runnable = (Runnable) this.d;
+                zArr[i3] = ((Boolean) obj).booleanValue();
+                runnable.run();
                 break;
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u71(i81 i81Var, Context context, i81 i81Var2, y35 y35Var, vsa vsaVar) {
-        super(context, i81Var2, y35Var, vsaVar);
-        this.J = i81Var;
+    public /* synthetic */ u71(Object obj, int i, Object obj2, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = i;
+        this.d = obj2;
+    }
+
+    public /* synthetic */ u71(Object obj, Object obj2, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.b = i;
     }
 }

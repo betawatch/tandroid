@@ -1,49 +1,80 @@
 // default package
 
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public abstract class ug5 extends vy0 {
-    public mqc h1;
-    public sg5 i1;
-    public LinearLayout j1;
-    public TextView[] k1;
-    public float l1;
-    public int m1;
+public final class ug5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ ViewGroup c;
+    public final /* synthetic */ FrameLayout d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public final void y0() {
-        TextView[] textViewArr = this.k1;
-        int i = this.m1;
-        TextView textView = textViewArr[i];
-        TextView textView2 = i < textViewArr.length + (-1) ? textViewArr[i + 1] : null;
-        this.b.getMeasuredWidth();
-        float measuredWidth = (textView.getMeasuredWidth() / 2) + textView.getLeft();
-        float measuredWidth2 = (this.b.getMeasuredWidth() / 2) - measuredWidth;
-        if (textView2 != null) {
-            measuredWidth2 -= (((textView2.getMeasuredWidth() / 2) + textView2.getLeft()) - measuredWidth) * this.l1;
-        }
-        for (int i2 = 0; i2 < textViewArr.length; i2++) {
-            int i3 = this.m1;
-            float f = 0.9f;
-            float f2 = 0.7f;
-            if (i2 >= i3 && i2 <= i3 + 1) {
-                float f3 = this.l1;
-                float f4 = 0.3f * f3;
-                if (i2 == i3) {
-                    f2 = 1.0f - f4;
-                    f = 1.0f - (f3 * 0.1f);
-                } else {
-                    f2 = 0.7f + f4;
-                    f = 0.9f + (f3 * 0.1f);
+    public ug5(hvb hvbVar, y97 y97Var, yd2 yd2Var, ws1 ws1Var, gw1 gw1Var) {
+        this.f = hvbVar;
+        this.b = y97Var;
+        this.c = yd2Var;
+        this.d = ws1Var;
+        this.e = gw1Var;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        Object obj = this.e;
+        FrameLayout frameLayout = this.d;
+        ViewGroup viewGroup = this.c;
+        View view = this.b;
+        Object obj2 = this.f;
+        switch (b) {
+            case 0:
+                kd kdVar = (kd) viewGroup;
+                WindowManager windowManager = (WindowManager) obj;
+                yg5 yg5Var = (yg5) view;
+                if (yg5Var.getParent() != null) {
+                    yg5Var.setVisibility(8);
+                    kdVar.setVisibility(8);
+                    frameLayout.setVisibility(8);
+                    windowManager.removeView(yg5Var);
+                    windowManager.removeView(kdVar);
+                    windowManager.removeView(frameLayout);
+                    windowManager.removeView((m91) obj2);
+                    break;
                 }
-            }
-            textViewArr[i2].setAlpha(f2);
-            textViewArr[i2].setScaleX(f);
-            textViewArr[i2].setScaleY(f);
+                break;
+            default:
+                hvb hvbVar = (hvb) obj2;
+                hvbVar.E.e();
+                y97 y97Var = (y97) view;
+                y97Var.a.remove(hvbVar);
+                y97Var.a();
+                y97Var.c.invalidate();
+                yd2 yd2Var = (yd2) viewGroup;
+                yd2Var.setEnterTransitionInProgress(false);
+                yd2Var.getTransitionParams().E0.set(yd2Var.getBackgroundDrawableLeft(), yd2Var.getBackgroundDrawableTop(), yd2Var.getBackgroundDrawableRight(), yd2Var.getBackgroundDrawableBottom());
+                ws1 ws1Var = (ws1) frameLayout;
+                ws1Var.setTextTransitionIsRunning(false);
+                ws1Var.getEditField().setAlpha(1.0f);
+                gw1 gw1Var = (gw1) obj;
+                ((nf2[]) gw1Var.c0.b)[0].c.setAlpha(1.0f);
+                ((nf2[]) gw1Var.c0.b)[0].d.setAlpha(1.0f);
+                bn.release((View) null, hvbVar.I);
+                break;
         }
-        this.j1.setTranslationX(measuredWidth2);
-        this.i1.invalidate();
+    }
+
+    public ug5(yg5 yg5Var, kd kdVar, FrameLayout frameLayout, WindowManager windowManager, m91 m91Var) {
+        this.b = yg5Var;
+        this.c = kdVar;
+        this.d = frameLayout;
+        this.e = windowManager;
+        this.f = m91Var;
     }
 }

@@ -1,21 +1,47 @@
 // default package
 
-import android.view.View;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class ml implements View.OnLayoutChangeListener {
-    public final /* synthetic */ ye9 a;
-    public final /* synthetic */ Runnable b;
+public final class ml extends CharacterStyle {
+    public final /* synthetic */ byte a;
+    public int b;
 
-    public ml(ye9 ye9Var, Runnable runnable) {
-        this.a = ye9Var;
-        this.b = runnable;
+    public ml() {
+        this.a = (byte) 2;
+        this.b = 0;
     }
 
-    @Override // android.view.View.OnLayoutChangeListener
-    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.a.removeOnLayoutChangeListener(this);
-        this.b.run();
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        switch (this.a) {
+            case 0:
+                textPaint.setUnderlineText(false);
+                textPaint.setTypeface(bm.o());
+                textPaint.setColor(this.b);
+                break;
+            case 1:
+                textPaint.setUnderlineText(false);
+                textPaint.setColor(this.b);
+                break;
+            case 2:
+                textPaint.setAlpha((int) ((this.b / 255.0f) * textPaint.getAlpha()));
+                break;
+            default:
+                textPaint.setColor(vxb.p1(textPaint.getAlpha() / 255.0f, this.b));
+                break;
+        }
+    }
+
+    public /* synthetic */ ml(int i, byte b) {
+        this.a = b;
+        this.b = i;
+    }
+
+    public /* synthetic */ ml(byte b, int i, boolean z) {
+        this.a = b;
+        this.b = i;
     }
 }

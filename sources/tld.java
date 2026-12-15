@@ -1,20 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class tld {
-    public static final tld a;
-    public static final /* synthetic */ tld[] b;
+public final class tld extends bmd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ bmd w;
 
-    static {
-        tld tldVar = new tld("DEFAULT", 0);
-        a = tldVar;
-        b = new tld[]{tldVar, new tld("SIGNED", 1), new tld("FIXED", 2)};
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tld(bmd bmdVar, int i, int i2) {
+        super((byte) 2);
+        this.w = bmdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static tld[] values() {
-        return (tld[]) b.clone();
+    @Override // java.util.List
+    public final Object get(int i) {
+        flf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // red
+    public final int q() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // red
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // red
+    public final Object[] v() {
+        return this.w.v();
+    }
+
+    @Override // bmd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final bmd subList(int i, int i2) {
+        flf.c(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

@@ -14,7 +14,7 @@ import org.telegram.ui.StickersActivity;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hh0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,14 +34,14 @@ public final /* synthetic */ class hh0 implements Runnable {
                 eVar.closeOpenMenuOverlay(true);
                 break;
             case 1:
-                int i = ChatActivityEnterView.W7;
+                int i = ChatActivityEnterView.U7;
                 if (eVar == null) {
                     if (eVar.getContext() instanceof LaunchActivity) {
                         ((LaunchActivity) eVar.getContext()).t0(new PremiumPreviewFragment(0, null));
                         break;
                     }
                 } else {
-                    new os8(eVar, 11, false).show();
+                    new ot8(eVar, 11, false).show();
                     break;
                 }
                 break;
@@ -49,7 +49,7 @@ public final /* synthetic */ class hh0 implements Runnable {
                 eVar.presentFragment(new StickersActivity(0, null));
                 break;
             case 3:
-                eVar.presentFragment(new hzc());
+                eVar.presentFragment(new z0d());
                 break;
             case 4:
                 kh0 kh0Var = new kh0();
@@ -58,7 +58,7 @@ public final /* synthetic */ class hh0 implements Runnable {
                 break;
             case 5:
                 ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.U0 = true;
+                themeActivity.Y0 = true;
                 eVar.presentFragment(themeActivity);
                 break;
             case 6:
@@ -66,7 +66,7 @@ public final /* synthetic */ class hh0 implements Runnable {
                     PremiumPreviewFragment premiumPreviewFragment = (PremiumPreviewFragment) eVar;
                     premiumPreviewFragment.q0 = true;
                     premiumPreviewFragment.getMediaDataController().U0(false);
-                    premiumPreviewFragment.a.C0(0);
+                    premiumPreviewFragment.a.D0(0);
                 } else {
                     PremiumPreviewFragment premiumPreviewFragment2 = new PremiumPreviewFragment(0, null);
                     premiumPreviewFragment2.q0 = true;
@@ -128,7 +128,7 @@ public final /* synthetic */ class hh0 implements Runnable {
             case 20:
             case 25:
             default:
-                gp9.o(0, eVar);
+                ms9.n(0, eVar);
                 break;
             case 21:
                 eVar.presentFragment(new WallpapersListActivity(0));
@@ -144,7 +144,7 @@ public final /* synthetic */ class hh0 implements Runnable {
                 break;
             case 26:
             case 27:
-                gp9.o(3, eVar);
+                ms9.n(3, eVar);
                 break;
             case 28:
                 eVar.presentFragment(new NotificationsSettingsActivity());

@@ -1,59 +1,549 @@
 // default package
 
-import android.graphics.Typeface;
-import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import android.os.Parcel;
+import android.os.PowerManager;
+import android.os.SystemClock;
+import android.util.Log;
+import android.util.SparseArray;
+import android.view.WindowInsetsAnimation;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import j$.util.Objects;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.ref.ReferenceQueue;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class jgc extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final bvb e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class jgc implements e7a, yq3, OnCompleteListener, oi9, qnd, pod {
+    public final /* synthetic */ byte a;
+    public Object b;
+    public Object c;
 
-    public jgc(CharSequence charSequence, int i, int i2, byte b, bvb bvbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = bvbVar;
+    public jgc(byte b) {
+        this.a = b;
+        switch (b) {
+            case 5:
+                this.b = new dnc();
+                break;
+            case 15:
+                this.b = new ConcurrentHashMap(16, 0.75f, 10);
+                this.c = new ReferenceQueue();
+                break;
+            default:
+                this.b = new pt(0);
+                this.c = new ro6();
+                break;
+        }
     }
 
-    public final void a() {
-        am.g(this.a.subSequence(this.b, this.c).toString());
+    public static String s(jgc jgcVar) {
+        List<String> list = (List) jgcVar.c;
+        StringBuilder sb = new StringBuilder("com.google.android.gms.cast.CATEGORY_CAST");
+        String str = (String) jgcVar.b;
+        if (str != null) {
+            String upperCase = str.toUpperCase(Locale.ROOT);
+            if (!upperCase.matches("[A-F0-9]+")) {
+                ei6.j("Invalid application ID: ".concat(str));
+                return null;
+            }
+            sb.append("/");
+            sb.append(upperCase);
+        }
+        if (list != null) {
+            if (list.isEmpty()) {
+                ei6.j("Must specify at least one namespace");
+                return null;
+            }
+            if (str == null) {
+                sb.append("/");
+            }
+            sb.append("/");
+            boolean z = true;
+            for (String str2 : list) {
+                ef1.b(str2);
+                if (!z) {
+                    sb.append(",");
+                }
+                if (!ef1.a.matcher(str2).matches()) {
+                    StringBuilder sb2 = new StringBuilder(str2.length());
+                    for (int i = 0; i < str2.length(); i++) {
+                        char charAt = str2.charAt(i);
+                        if ((charAt < 'A' || charAt > 'Z') && ((charAt < 'a' || charAt > 'z') && !((charAt >= '0' && charAt <= '9') || charAt == '_' || charAt == '-' || charAt == '.' || charAt == ':'))) {
+                            sb2.append(String.format("%%%04x", Integer.valueOf(charAt)));
+                        } else {
+                            sb2.append(charAt);
+                        }
+                    }
+                    str2 = sb2.toString();
+                }
+                sb.append(str2);
+                z = false;
+            }
+        }
+        if (str == null && list == null) {
+            sb.append("/");
+        }
+        if (list == null) {
+            sb.append("/");
+        }
+        sb.append("//ALLOW_IPV6");
+        return sb.toString();
     }
 
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(am.M(uma.R0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(jwb.x0(null, jwb.Wc, false));
-        } else {
-            textPaint.setColor(jwb.x0(null, jwb.Vc, false));
+    @Override // yq3
+    public final void a(String str, String str2) {
+        wxc wxcVar = (wxc) this.c;
+        zq3 zq3Var = (zq3) this.b;
+        if (!wxcVar.K) {
+            if (zq3Var == wxcVar.f) {
+                wxcVar.a(str, str2);
+                return;
+            }
+            return;
         }
-        bvb bvbVar = this.e;
-        if (bvbVar != null) {
-            bvbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
+        if (zq3Var == wxcVar.V) {
+            wxcVar.V = null;
+            if (!str.isEmpty()) {
+                wxcVar.w(zq3Var, str);
+            }
+            wxcVar.g();
+            zf4.b("VoiceLive: field: final words in (" + wxcVar.M.size() + " words)");
+            wxcVar.p();
+            return;
+        }
+        if (zq3Var != wxcVar.f) {
+            return;
+        }
+        zf4.b("VoiceLive: field: recogniser ended by itself error=" + str2);
+        if (!str.isEmpty()) {
+            wxcVar.w(zq3Var, str);
+        }
+        wxcVar.f = null;
+        if (rdf.a == wxcVar) {
+            rdf.a = null;
+        }
+        wxcVar.d = null;
+        wxcVar.e = null;
+        wxcVar.g();
+        wxcVar.p();
+    }
+
+    @Override // oi9
+    public final void accept(Object obj, Object obj2) {
+        int i;
+        byte b = 1;
+        switch (this.a) {
+            case 9:
+                gid gidVar = new gid((ne4) this.b, (TaskCompletionSource) obj2, b);
+                xhd xhdVar = (xhd) ((wid) obj).k();
+                fp fpVar = (fp) this.c;
+                Parcel c = xhdVar.c();
+                lhd.c(c, gidVar);
+                lhd.b(c, fpVar);
+                c.writeStrongBinder(null);
+                xhdVar.d(c, 2);
+                return;
+            default:
+                ne4 ne4Var = (ne4) this.b;
+                i2e i2eVar = (i2e) obj;
+                cee ceeVar = new cee(ne4Var, (TaskCompletionSource) obj2);
+                Context context = ne4Var.a;
+                try {
+                    i = ydd.a(context).b(0, context.getPackageName()).versionCode;
+                } catch (PackageManager.NameNotFoundException unused) {
+                    i = 0;
+                }
+                th9 th9Var = (th9) this.c;
+                th9Var.f = i;
+                j8e j8eVar = (j8e) i2eVar.k();
+                ip ipVar = new ip(new ns2(-1, -1, 0, true), true);
+                ipVar.c = false;
+                Parcel obtain = Parcel.obtain();
+                obtain.writeInterfaceToken("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+                int i2 = svd.a;
+                obtain.writeStrongBinder(ceeVar);
+                obtain.writeInt(1);
+                th9Var.writeToParcel(obtain, 0);
+                obtain.writeInt(1);
+                ipVar.writeToParcel(obtain, 0);
+                Parcel obtain2 = Parcel.obtain();
+                try {
+                    j8eVar.a.transact(1, obtain, obtain2, 0);
+                    obtain2.readException();
+                    return;
+                } finally {
+                    obtain.recycle();
+                    obtain2.recycle();
+                }
         }
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(am.M(uma.R0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        bvb bvbVar = this.e;
-        if (bvbVar != null) {
-            bvbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+    @Override // e7a
+    public final void b(p68 p68Var) {
+        kgc kgcVar = (kgc) this.c;
+        SparseArray sparseArray = kgcVar.h;
+        nf1 nf1Var = (nf1) this.b;
+        if (p68Var.A() != 0 || (p68Var.A() & 128) == 0) {
+            return;
         }
+        p68Var.O(6);
+        int a = p68Var.a() / 4;
+        for (int i = 0; i < a; i++) {
+            p68Var.k(0, 4, nf1Var.b);
+            nf1Var.l(0);
+            int f = nf1Var.f(16);
+            nf1Var.n(3);
+            if (f == 0) {
+                nf1Var.n(13);
+            } else {
+                int f2 = nf1Var.f(13);
+                if (sparseArray.get(f2) == null) {
+                    sparseArray.put(f2, new f7a(new ccc(kgcVar, f2)));
+                    kgcVar.n++;
+                }
+            }
+        }
+        if (kgcVar.a != 2) {
+            sparseArray.remove(0);
+        }
+    }
+
+    @Override // yq3
+    public final void d(String[] strArr, float[] fArr, int i) {
+        zq3 zq3Var = (zq3) this.b;
+        wxc wxcVar = (wxc) this.c;
+        if (zq3Var == wxcVar.f) {
+            String[] h = xp3.h(strArr, fArr, i);
+            wxcVar.J = h;
+            zxc zxcVar = wxcVar.h;
+            if (zxcVar != null) {
+                zxcVar.setDetected(h);
+            }
+            nxc nxcVar = wxcVar.L;
+            if (nxcVar != null) {
+                nxcVar.setDetected(wxcVar.J);
+            }
+        }
+    }
+
+    @Override // yq3
+    public final void e(float f) {
+        zq3 zq3Var = (zq3) this.b;
+        wxc wxcVar = (wxc) this.c;
+        if (zq3Var == wxcVar.f) {
+            wxcVar.e(f);
+        }
+    }
+
+    @Override // yq3
+    public final void f(String str) {
+        ((wxc) this.c).o((zq3) this.b, str, -1);
+    }
+
+    @Override // pod
+    public final void g(String str, long j, int i, bod bodVar, long j2, long j3) {
+        int i2;
+        iod iodVar = (iod) this.c;
+        if (((pod) this.b) != null) {
+            if (i == 2001) {
+                Object[] objArr = {Integer.valueOf(iodVar.i)};
+                zk6 zk6Var = iodVar.a;
+                Log.w(zk6Var.a, zk6Var.d("Possibility of local queue out of sync with receiver queue. Refetching sequence number. Current Local Sequence Number = %d", objArr));
+                Iterator it = ((ri9) iodVar.h.b).i.iterator();
+                while (it.hasNext()) {
+                    ((qi9) it.next()).o();
+                }
+                i2 = 2001;
+            } else {
+                i2 = i;
+            }
+            ((pod) this.b).g(str, j, i2, bodVar, j2, j3);
+        }
+    }
+
+    @Override // pod
+    public final void h(String str, long j, long j2, long j3) {
+        pod podVar = (pod) this.b;
+        if (podVar != null) {
+            podVar.h(str, j, j2, j3);
+        }
+    }
+
+    @Override // yq3
+    public final void i(int i, String str) {
+        ((wxc) this.c).o((zq3) this.b, str, i);
+    }
+
+    @Override // yq3
+    public final void j(String str) {
+        zq3 zq3Var = (zq3) this.b;
+        wxc wxcVar = (wxc) this.c;
+        if (zq3Var == wxcVar.f) {
+            wxcVar.j(str);
+        }
+    }
+
+    public final void k(bh9 bh9Var, l99 l99Var) {
+        pt ptVar = (pt) this.b;
+        nrc nrcVar = (nrc) ptVar.get(bh9Var);
+        if (nrcVar == null) {
+            nrcVar = nrc.a();
+            ptVar.put(bh9Var, nrcVar);
+        }
+        nrcVar.c = l99Var;
+        nrcVar.a |= 8;
+    }
+
+    public final void l(kc3 kc3Var) {
+        synchronized (kc3Var) {
+        }
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new wpc(this, kc3Var, (byte) 1));
+        }
+    }
+
+    public final l99 m(bh9 bh9Var, int i) {
+        nrc nrcVar;
+        l99 l99Var;
+        pt ptVar = (pt) this.b;
+        int d = ptVar.d(bh9Var);
+        if (d >= 0 && (nrcVar = (nrc) ptVar.i(d)) != null) {
+            int i2 = nrcVar.a;
+            if ((i2 & i) != 0) {
+                int i3 = i2 & (~i);
+                nrcVar.a = i3;
+                if (i == 4) {
+                    l99Var = nrcVar.b;
+                } else if (i == 8) {
+                    l99Var = nrcVar.c;
+                } else {
+                    ei6.j("Must provide flag PRE or POST");
+                }
+                if ((i3 & 12) == 0) {
+                    ptVar.g(d);
+                    nrcVar.a = 0;
+                    nrcVar.b = null;
+                    nrcVar.c = null;
+                    nrc.d.q0(nrcVar);
+                }
+                return l99Var;
+            }
+        }
+        return null;
+    }
+
+    public final void n(bh9 bh9Var) {
+        nrc nrcVar = (nrc) ((pt) this.b).get(bh9Var);
+        if (nrcVar == null) {
+            return;
+        }
+        nrcVar.a &= -2;
+    }
+
+    public final void o(bh9 bh9Var) {
+        pt ptVar = (pt) this.b;
+        ro6 ro6Var = (ro6) this.c;
+        int m = ro6Var.m() - 1;
+        while (true) {
+            if (m < 0) {
+                break;
+            }
+            if (bh9Var == ro6Var.n(m)) {
+                Object[] objArr = ro6Var.c;
+                Object obj = objArr[m];
+                Object obj2 = aqd.a;
+                if (obj != obj2) {
+                    objArr[m] = obj2;
+                    ro6Var.a = true;
+                }
+            } else {
+                m--;
+            }
+        }
+        nrc nrcVar = (nrc) ptVar.get(bh9Var);
+        if (nrcVar != null) {
+            ptVar.remove(bh9Var);
+            nrcVar.a = 0;
+            nrcVar.b = null;
+            nrcVar.c = null;
+            nrc.d.q0(nrcVar);
+        }
+    }
+
+    @Override // com.google.android.gms.tasks.OnCompleteListener
+    public final void onComplete(Task task) {
+        switch (this.a) {
+            case 7:
+                oed oedVar = (oed) this.b;
+                TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.c;
+                synchronized (oedVar.f) {
+                    oedVar.e.remove(taskCompletionSource);
+                }
+                return;
+            default:
+                ((Map) ((bza) this.c).c).remove((TaskCompletionSource) this.b);
+                return;
+        }
+    }
+
+    public final void p(Object obj) {
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new ffb((Object) this, obj, SystemClock.elapsedRealtime(), (byte) 14));
+        }
+    }
+
+    public final synchronized void q(boolean z, boolean z2) {
+        boolean z3 = false;
+        if (z) {
+            if (((PowerManager.WakeLock) this.c) == null) {
+                if (((Context) this.b).checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+                    zpd.f("WakeLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+                    return;
+                }
+                PowerManager powerManager = (PowerManager) ((Context) this.b).getSystemService("power");
+                if (powerManager == null) {
+                    zpd.f("WakeLockManager", "PowerManager is null, therefore not creating the WakeLock.");
+                    return;
+                } else {
+                    PowerManager.WakeLock newWakeLock = powerManager.newWakeLock(1, "ExoPlayer:WakeLockManager");
+                    this.c = newWakeLock;
+                    newWakeLock.setReferenceCounted(false);
+                }
+            }
+        }
+        PowerManager.WakeLock wakeLock = (PowerManager.WakeLock) this.c;
+        if (wakeLock == null) {
+            return;
+        }
+        if (z && z2) {
+            z3 = true;
+        }
+        if (z3) {
+            wakeLock.acquire();
+        } else {
+            wakeLock.release();
+        }
+    }
+
+    public final void r(iqc iqcVar) {
+        Handler handler = (Handler) this.b;
+        if (handler != null) {
+            handler.post(new alc(this, iqcVar, (byte) 15));
+        }
+    }
+
+    public final String toString() {
+        switch (this.a) {
+            case 6:
+                return "Bounds{lower=" + ((sw5) this.b) + " upper=" + ((sw5) this.c) + "}";
+            default:
+                return super.toString();
+        }
+    }
+
+    @Override // qnd
+    public final Object zzp() {
+        qld qldVar = (qld) this.b;
+        zkd zkdVar = (zkd) this.c;
+        zkdVar.getClass();
+        Map a = qld.e() ? ((Boolean) qld.c(new vk9("gms:phenotype:phenotype_flag:debug_disable_caching", (byte) 2))).booleanValue() : false ? zkdVar.a() : zkdVar.e;
+        if (a == null) {
+            synchronized (zkdVar.d) {
+                HashMap hashMap = zkdVar.e;
+                a = hashMap;
+                if (hashMap == null) {
+                    HashMap a2 = zkdVar.a();
+                    zkdVar.e = a2;
+                    a = a2;
+                }
+            }
+        }
+        if (a == null) {
+            a = Collections.EMPTY_MAP;
+        }
+        return (String) a.get(qldVar.b);
+    }
+
+    public /* synthetic */ jgc(Context context, byte b) {
+        this.a = b;
+        this.b = context;
+    }
+
+    public /* synthetic */ jgc(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+    }
+
+    public /* synthetic */ jgc(Object obj, Object obj2, boolean z, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.b = obj2;
+    }
+
+    public /* synthetic */ jgc(String str, List list) {
+        this.a = (byte) 20;
+        this.b = str;
+        this.c = list;
+    }
+
+    public jgc(bza bzaVar, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 10;
+        this.b = taskCompletionSource;
+        Objects.requireNonNull(bzaVar);
+        this.c = bzaVar;
+    }
+
+    public jgc(c8d c8dVar) {
+        this.a = (byte) 18;
+        this.b = c8dVar == null ? null : c8dVar.b;
+    }
+
+    public /* synthetic */ jgc(byte b, boolean z) {
+        this.a = b;
+    }
+
+    @Override // e7a
+    public final void c(u2c u2cVar, bb4 bb4Var, mgc mgcVar) {
+    }
+
+    public jgc(Handler handler, xpc xpcVar) {
+        this.a = (byte) 1;
+        if (xpcVar != null) {
+            handler.getClass();
+        } else {
+            handler = null;
+        }
+        this.b = handler;
+        this.c = xpcVar;
+    }
+
+    public jgc(WindowInsetsAnimation.Bounds bounds) {
+        this.a = (byte) 6;
+        this.b = ncd.f(bounds);
+        this.c = ncd.e(bounds);
+    }
+
+    public jgc(wxc wxcVar) {
+        this.a = (byte) 3;
+        this.c = wxcVar;
+    }
+
+    public jgc(kgc kgcVar) {
+        this.a = (byte) 0;
+        this.c = kgcVar;
+        this.b = new nf1(4, new byte[4]);
     }
 }

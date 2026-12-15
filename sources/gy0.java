@@ -5,17 +5,17 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public enum gy0 {
     e(new long[]{7}, new int[]{65}, new long[]{60}),
-    f(new long[]{7}, new int[]{ru7.a2}, new long[]{70}),
-    h(new long[]{7}, new int[]{ru7.d4}, new long[]{80}),
-    n(new long[]{3}, new int[]{ru7.B3}, new long[]{50}),
-    r(new long[]{10}, new int[]{ru7.E2}, new long[]{55}),
-    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{ru7.d3, 0, ru7.d3, 0, ru7.d4, 0, ru7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    w(new long[]{14, 65, 14}, new int[]{ru7.E2, 0, ru7.d4}, new long[]{50, 60, 65}),
-    x(new long[]{14, 64, 14}, new int[]{ru7.B3, 0, ru7.E2}, new long[]{65, 60, 40}),
+    f(new long[]{7}, new int[]{ov7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{ov7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{ov7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{ov7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{ov7.d3, 0, ov7.d3, 0, ov7.d4, 0, ov7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{ov7.E2, 0, ov7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{ov7.B3, 0, ov7.E2}, new long[]{65, 60, 40}),
     y(new long[]{1}, new int[]{65}, new long[]{30}),
     E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 
@@ -33,24 +33,24 @@ public enum gy0 {
     public final void a() {
         long[] jArr = this.c;
         if (Build.VERSION.SDK_INT < 26) {
-            Vibrator vibrator = am.J;
+            Vibrator vibrator = bm.J;
             if (vibrator == null) {
                 vibrator = (Vibrator) a.b.getSystemService("vibrator");
-                am.J = vibrator;
+                bm.J = vibrator;
             }
             vibrator.vibrate(jArr, -1);
             return;
         }
-        Vibrator vibrator2 = am.J;
+        Vibrator vibrator2 = bm.J;
         if (vibrator2 == null) {
             vibrator2 = (Vibrator) a.b.getSystemService("vibrator");
-            am.J = vibrator2;
+            bm.J = vibrator2;
         }
         Vibrator vibrator3 = vibrator2;
         if (this.d == null) {
             if (vibrator3 == null) {
                 vibrator3 = (Vibrator) a.b.getSystemService("vibrator");
-                am.J = vibrator3;
+                bm.J = vibrator3;
             }
             if (vibrator3.hasAmplitudeControl()) {
                 this.d = VibrationEffect.createWaveform(this.a, this.b, -1);

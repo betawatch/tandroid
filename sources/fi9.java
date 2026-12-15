@@ -1,67 +1,57 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class fi9 implements TextureView.SurfaceTextureListener {
-    public final /* synthetic */ cn0 a;
-    public final /* synthetic */ ji9 b;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public final class fi9 extends wu5 {
+    public static final fi9 e = new fi9(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public fi9(ji9 ji9Var, cn0 cn0Var) {
-        this.b = ji9Var;
-        this.a = cn0Var;
+    public fi9(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        if (surfaceTexture != null) {
-            ji9 ji9Var = this.b;
-            if (ji9Var.d == null) {
-                hi9 hi9Var = new hi9(ji9Var, surfaceTexture, this.a);
-                ji9Var.d = hi9Var;
-                hi9Var.n = i;
-                hi9Var.r = i2;
-                ji9Var.i();
-                ji9Var.post(new ei9(this, (byte) 1));
-                x48 x48Var = ji9Var.c;
-                if (x48Var.v) {
-                    x48Var.f.f(new u48(x48Var, x48Var.w, (byte) 0));
-                    x48Var.w = null;
-                    x48Var.v = false;
-                }
-            }
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        a7f.j(i, this.d);
+        Object obj = this.c[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        ji9 ji9Var = this.b;
-        if (ji9Var.d != null && !ji9Var.E) {
-            x48 x48Var = ji9Var.c;
-            byte b = 2;
-            x48Var.f.f(new m38(x48Var, new ei9(this, b), b));
-        }
-        return true;
+    @Override // wu5, qu5
+    public final int i(int i, Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i2 = this.d;
+        System.arraycopy(objArr2, 0, objArr, i, i2);
+        return i + i2;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        ji9 ji9Var = this.b;
-        hi9 hi9Var = ji9Var.d;
-        if (hi9Var == null) {
-            return;
-        }
-        hi9Var.n = i;
-        hi9Var.r = i2;
-        ji9Var.i();
-        hi9 hi9Var2 = ji9Var.d;
-        hi9Var2.postRunnable(hi9Var2.x);
-        ji9Var.d.postRunnable(new ei9(this, (byte) 0));
+    @Override // qu5
+    public final Object[] j() {
+        return this.c;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    @Override // qu5
+    public final int k() {
+        return this.d;
+    }
+
+    @Override // qu5
+    public final int l() {
+        return 0;
+    }
+
+    @Override // qu5
+    public final boolean m() {
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

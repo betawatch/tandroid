@@ -1,58 +1,75 @@
 // default package
 
-import android.view.View;
+import android.app.Activity;
+import android.content.Context;
+import android.view.OrientationEventListener;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class by3 implements Runnable {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ ey3 c;
+public final class by3 extends OrientationEventListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public by3(ey3 ey3Var, int i, int i2) {
-        this.c = ey3Var;
-        this.a = i;
-        this.b = i2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ by3(byte b, Context context, Object obj) {
+        super(context);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        td2 td2Var;
-        hw1 hw1Var;
-        ey3 ey3Var = this.c;
-        fs1 fs1Var = ey3Var.I;
-        if (ey3Var.n) {
-            int i = 0;
-            while (true) {
-                if (i >= fs1Var.getChildCount()) {
-                    td2Var = null;
-                    break;
-                }
-                View childAt = fs1Var.getChildAt(i);
-                if (childAt instanceof td2) {
-                    td2Var = (td2) childAt;
-                    String W1 = td2Var.getMessageObject().W1();
-                    if (W1 == null) {
-                        W1 = td2Var.getMessageObject().k.message;
-                    }
-                    if (td2Var.getPhotoImage().E() && W1 != null && td2Var.getMessageObject().f1() == this.a) {
+    @Override // android.view.OrientationEventListener
+    public final void onOrientationChanged(int i) {
+        Activity activity;
+        rk8 rk8Var;
+        Activity activity2;
+        byte b;
+        byte b2 = this.a;
+        Object obj = this.b;
+        switch (b2) {
+            case 0:
+                hy3 hy3Var = (hy3) obj;
+                b9d b9dVar = hy3Var.i1;
+                if (hy3Var.v1 != null && b9dVar.getVisibility() == 0 && (activity = hy3Var.o1) != null && b9dVar.U && hy3Var.C1) {
+                    if (i >= 240 && i <= 300) {
+                        hy3Var.D1 = true;
                         break;
+                    } else if (hy3Var.D1 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity.setRequestedOrientation(hy3Var.B1);
+                            hy3Var.C1 = false;
+                            hy3Var.D1 = false;
+                            break;
+                        }
                     }
                 }
-                i++;
-            }
-            if (td2Var == null || (hw1Var = ey3Var.a) == null) {
-                return;
-            }
-            hw1Var.jb(td2Var);
-            String W12 = td2Var.getMessageObject().W1();
-            if (!uz3.a(W12) && !"🍑".equals(W12) && !"⚰".equals(W12) && !td2Var.getMessageObject().W3() && !td2Var.getMessageObject().G2()) {
-                try {
-                    td2Var.performHapticFeedback(3);
-                } catch (Exception unused) {
+                break;
+            default:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                if (photoViewer.W3 != null && (rk8Var = photoViewer.z2) != null && rk8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                    if (b != 1) {
+                        if (i > 0 && (i >= 330 || i <= 30)) {
+                            photoViewer.Z3 = true;
+                            break;
+                        } else if (photoViewer.Z3 && i >= 240 && i <= 300) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    } else if (i >= 240 && i <= 300) {
+                        photoViewer.Z3 = true;
+                        break;
+                    } else if (photoViewer.Z3 && i > 0) {
+                        if (i >= 330 || i <= 30) {
+                            activity2.setRequestedOrientation(photoViewer.X3);
+                            photoViewer.Y3 = (byte) 0;
+                            photoViewer.Z3 = false;
+                            break;
+                        }
+                    }
                 }
-            }
-            ey3Var.n(td2Var, this.b, false, true);
+                break;
         }
     }
 }

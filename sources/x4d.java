@@ -1,19 +1,20 @@
 // default package
 
-import java.io.File;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class x4d implements qmc {
+    public final /* synthetic */ z4d a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ long c;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class x4d {
-    public String a;
-    public int b;
-    public int c;
-    public File d;
-    public final File e;
+    public /* synthetic */ x4d(z4d z4dVar, boolean z, long j) {
+        this.a = z4dVar;
+        this.b = z;
+        this.c = j;
+    }
 
-    public x4d(File file, File file2, String str) {
-        this.a = str;
-        this.d = file;
-        this.e = file2;
+    @Override // qmc
+    public final void a(Object obj) {
+        this.a.k0(this.c, (String) obj, this.b);
     }
 }

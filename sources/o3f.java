@@ -1,12 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.RandomAccess;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public abstract class o3f {
-    public static void a() {
-        for (int i = 0; i < 4; i++) {
-            li7.s1(i).a4.edit().remove("news_src_archive_answered").remove("news_src_folders_answered").remove("news_tr_answered").remove("news_pinch_done").apply();
-            am.f3(new ox0(i, (byte) 6));
-        }
+    public static ArrayList a(Object... objArr) {
+        int length = objArr.length;
+        i7e.b(length, "arraySize");
+        ArrayList arrayList = new ArrayList(v0f.d(length + 5 + (length / 10)));
+        Collections.addAll(arrayList, objArr);
+        return arrayList;
+    }
+
+    public static AbstractList b(List list, aw4 aw4Var) {
+        return list instanceof RandomAccess ? new ue6(list, aw4Var) : new ve6(list, aw4Var);
     }
 }

@@ -1,40 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public interface wbc {
+    void a(long j, int i, int i2, int i3, vbc vbcVar);
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class wbc extends df9 {
-    public Context c;
-    public View d;
-    public int e;
+    void b(p68 p68Var, int i, int i2);
 
-    public final void D(View view) {
-        if (this.d == view) {
-            return;
-        }
-        this.e++;
-        this.d = view;
-        g(1);
-    }
+    int c(u93 u93Var, int i, boolean z);
 
-    @Override // df9
-    public final int b() {
-        return 2;
-    }
+    void d(long j);
 
-    @Override // df9
-    public final int d(int i) {
-        if (i == 0) {
-            return 0;
-        }
-        return this.e;
-    }
+    void e(int i, p68 p68Var);
 
-    @Override // df9
-    public final zf9 x(ViewGroup viewGroup, int i) {
-        return i == 0 ? new ie9(new vbc(this.c, (byte) 0)) : new ie9(this.d);
-    }
+    int f(u93 u93Var, int i, boolean z);
+
+    void g(fs4 fs4Var);
 }

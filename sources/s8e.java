@@ -1,19 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class s8e implements fy7 {
-    public static final s8e a = new s8e();
+public final class s8e extends x43 {
+    public final wm7 b;
 
-    static {
-        gwb.y(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, gwb.u(gwb.q(ayd.class, new swd(1)), 2)), 3)), 4)), 5)), 6)));
+    public s8e(wm7 wm7Var) {
+        super((byte) 4);
+        this.b = wm7Var;
     }
 
-    @Override // v54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // x43
+    public final Object a(Object obj) {
+        ytf b = guf.b();
+        wm7 wm7Var = this.b;
+        return new b2f(wm7Var, (ynb) obj, b, new bza(wm7Var.b(), (byte) 27));
     }
 }

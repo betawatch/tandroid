@@ -1,52 +1,11 @@
 // default package
 
-import android.graphics.RectF;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class qc6 implements Comparable {
-    public final Object a;
-    public int b;
-    public final ilc c;
-    public final ilc d;
-    public final jlc e;
-    public final ilc f;
-    public boolean h = false;
-
-    public qc6(int i, Object obj, boolean z) {
-        this.a = obj;
-        this.b = i;
-        this.d = new ilc(z ? 1.0f : 0.0f);
-        this.c = new ilc(i);
-        this.e = new jlc();
-        this.f = new ilc(0.0f);
-        a(false);
-    }
-
-    public final void a(boolean z) {
-        this.c.c(z);
-        this.d.c(z);
-        this.e.c(z);
-        this.f.c(z);
-        Object obj = this.a;
-        if (obj instanceof jlc) {
-            ((jlc) obj).c(z);
-        }
-    }
-
-    public final RectF b() {
-        jlc jlcVar = this.e;
-        RectF rectF = jlcVar.e;
-        rectF.set(jlcVar.a.a, jlcVar.b.a, jlcVar.c.a, jlcVar.d.a);
-        return rectF;
-    }
-
-    public final float c() {
-        return i2f.a(this.d.a, 0.0f, 1.0f);
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return Integer.compare(this.b, ((qc6) obj).b);
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class qc6 extends s89 {
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onBecomeFullyVisible() {
+        super.onBecomeFullyVisible();
+        bm.f3(new d86(this, (byte) 3));
     }
 }

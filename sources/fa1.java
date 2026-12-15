@@ -1,103 +1,121 @@
 // default package
 
-import android.view.KeyEvent;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_phone;
-import org.telegram.ui.ExternalActionActivity;
+import org.telegram.tgnet.tl.TL_update;
+import org.telegram.ui.WallpapersListActivity;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
 public final /* synthetic */ class fa1 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ int b;
+    public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
 
-    public /* synthetic */ fa1(int i, TLRPC.InputGroupCall inputGroupCall, String[] strArr, FrameLayout frameLayout, hc6 hc6Var, vy0 vy0Var, ewb ewbVar) {
-        this.a = (byte) 0;
-        this.b = i;
-        this.c = inputGroupCall;
-        this.d = strArr;
-        this.e = frameLayout;
-        this.f = hc6Var;
-        this.g = vy0Var;
-        this.h = ewbVar;
+    public /* synthetic */ fa1(byte b, Object obj, boolean z) {
+        this.a = b;
+        this.c = obj;
+        this.b = z;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.Poll poll;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.d;
-        Object obj6 = this.c;
+        byte b2 = 11;
+        byte b3 = 0;
+        boolean z = this.b;
+        Object obj = this.c;
         switch (b) {
             case 0:
-                TLRPC.InputGroupCall inputGroupCall = (TLRPC.InputGroupCall) obj6;
-                String[] strArr = (String[]) obj5;
-                FrameLayout frameLayout = (FrameLayout) obj4;
-                hc6 hc6Var = (hc6) obj3;
-                vy0 vy0Var = (vy0) obj2;
-                ewb ewbVar = (ewb) obj;
-                boolean z = tLObject instanceof TLRPC.Updates;
-                int i = this.b;
-                if (z) {
-                    li7.s1(i).Z3((TLRPC.Updates) tLObject, false);
+                wa1 wa1Var = (wa1) obj;
+                if (tLObject != null) {
+                    TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
+                    TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
+                    tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
+                    tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
+                    tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
+                    TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
+                    tL_updates.updates.add(tL_updateDeleteMessages);
+                    wa1Var.getMessagesController().Z3(tL_updates, false);
+                    if (tL_messages_affectedFoundMessages.offset != 0) {
+                        TLRPC.TL_messages_deletePhoneCallHistory tL_messages_deletePhoneCallHistory = new TLRPC.TL_messages_deletePhoneCallHistory();
+                        tL_messages_deletePhoneCallHistory.revoke = z;
+                        wa1Var.getConnectionsManager().sendRequest(tL_messages_deletePhoneCallHistory, new fa1(b3, wa1Var, z));
+                        break;
+                    }
                 }
-                TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
-                exportgroupcallinvite.call = inputGroupCall;
-                ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new ro0((Object) strArr, (Object) frameLayout, (Object) hc6Var, (Object) vy0Var, (Object) ewbVar, (byte) 2));
                 break;
             case 1:
-                ExternalActionActivity externalActionActivity = (ExternalActionActivity) obj6;
-                int[] iArr = (int[]) obj5;
-                ce ceVar = (ce) obj4;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj3;
-                String str = (String) obj2;
-                String str2 = (String) obj;
-                ArrayList arrayList = ExternalActionActivity.y;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                if (authorizationform == null) {
-                    am.f3(new d13(externalActionActivity, ceVar, tL_error, (byte) 21));
+                bm.f3(new mg7(obj, (Object) tLObject, z, (byte) 10));
+                break;
+            case 2:
+                fb2 fb2Var = (fb2) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    fb2Var.getMessagesController().Z3((TLRPC.Updates) tLObject, false);
+                    bm.f3(new vkc(b2, fb2Var, z));
                     break;
                 } else {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i2 = this.b;
-                    iArr[0] = ConnectionsManager.getInstance(i2).sendRequest(getpassword, new fa1(externalActionActivity, ceVar, i2, authorizationform, getauthorizationform, str, str2, (byte) 2));
+                    bm.f3(new za2(fb2Var, (byte) 3));
                     break;
                 }
-            case 2:
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                ArrayList arrayList2 = ExternalActionActivity.y;
-                am.f3(new kl0((ExternalActionActivity) obj6, (ce) obj5, tLObject, this.b, (TL_account.authorizationForm) obj4, (TL_account.getAuthorizationForm) obj3, str3, str4));
+            case 3:
+                bm.f3(new fh(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
+                break;
+            case 4:
+                bm.f3(new mg7(obj, (Object) tLObject, z, (byte) 21));
+                break;
+            case 5:
+                bm.f3(new fh(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
+                break;
+            case 6:
+                ij7 ij7Var = (ij7) obj;
+                if (tL_error == null) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    if (z) {
+                        for (int i = 0; i < updates.updates.size(); i++) {
+                            TLRPC.Update update = updates.updates.get(i);
+                            if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
+                                ij7Var.F0 = System.currentTimeMillis() - 4000;
+                            }
+                        }
+                    }
+                    ij7Var.Z3(updates, false);
+                    break;
+                }
+                break;
+            case 7:
+                bm.f3(new ki7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 8));
+                break;
+            case 8:
+                p pVar = (p) obj;
+                pVar.getClass();
+                bm.f3(new ki7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 10));
+                break;
+            case 9:
+                bm.f3(new ra8((jf8) obj, tL_error, tLObject, z));
+                break;
+            case 10:
+                wh8 wh8Var = (wh8) obj;
+                if (tLObject != null) {
+                    bm.f3(new ey6(wh8Var, tLObject, z, b2));
+                    break;
+                }
+                break;
+            case 11:
+                mhc mhcVar = (mhc) obj;
+                mhcVar.getClass();
+                bm.f3(new ki7((Object) mhcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                break;
+            case 12:
+                ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                am.f3(new hz1((wm6) obj6, tLObject, tL_error, (lw8) obj5, this.b, (ow8) obj4, (TLRPC.TL_inputStorePaymentAuthCode) obj3, (String) obj2, (TLRPC.TL_payments_canPurchaseStore) obj));
+                bm.f3(new otc((WallpapersListActivity) obj, tLObject, z, (byte) 2));
                 break;
         }
-    }
-
-    public /* synthetic */ fa1(KeyEvent.Callback callback, Object obj, int i, Object obj2, TLObject tLObject, String str, Object obj3, byte b) {
-        this.a = b;
-        this.c = callback;
-        this.d = obj;
-        this.b = i;
-        this.e = obj2;
-        this.f = tLObject;
-        this.g = str;
-        this.h = obj3;
     }
 }

@@ -1,117 +1,58 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class fld extends tcd {
-    public final wld Z(ve1 ve1Var, mq5 mq5Var, hjd hjdVar) {
-        wld lldVar;
-        Parcel R = R();
-        ztd.c(R, ve1Var);
-        ztd.d(R, mq5Var);
-        ztd.d(R, hjdVar);
-        Parcel T = T(R, 3);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = qld.b;
-        if (readStrongBinder == null) {
-            lldVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastSession");
-            lldVar = queryLocalInterface instanceof wld ? (wld) queryLocalInterface : new lld(readStrongBinder, "com.google.android.gms.cast.framework.ICastSession", (byte) 3);
-        }
-        T.recycle();
-        return lldVar;
+public final class fld extends c4 {
+    public static final Parcelable.Creator<fld> CREATOR = new dkd(12);
+    public final int a;
+    public final int b;
+    public final long c;
+    public final long d;
+
+    public fld(int i, int i2, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = j;
+        this.d = j2;
     }
 
-    public final fnd a0(hy7 hy7Var, mq5 mq5Var, mq5 mq5Var2) {
-        fnd umdVar;
-        Parcel R = R();
-        ztd.d(R, hy7Var);
-        ztd.d(R, mq5Var);
-        ztd.d(R, mq5Var2);
-        Parcel T = T(R, 5);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = wmd.b;
-        if (readStrongBinder == null) {
-            umdVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.IReconnectionService");
-            umdVar = queryLocalInterface instanceof fnd ? (fnd) queryLocalInterface : new umd(readStrongBinder, "com.google.android.gms.cast.framework.IReconnectionService", (byte) 3);
+    public final boolean equals(Object obj) {
+        if (obj instanceof fld) {
+            fld fldVar = (fld) obj;
+            if (this.a == fldVar.a && this.b == fldVar.b && this.c == fldVar.c && this.d == fldVar.d) {
+                return true;
+            }
         }
-        T.recycle();
-        return umdVar;
+        return false;
     }
 
-    public final ynd b0(String str, String str2, hjd hjdVar) {
-        ynd lndVar;
-        Parcel R = R();
-        R.writeString(str);
-        R.writeString(str2);
-        ztd.d(R, hjdVar);
-        Parcel T = T(R, 2);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = und.b;
-        if (readStrongBinder == null) {
-            lndVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ISession");
-            lndVar = queryLocalInterface instanceof ynd ? (ynd) queryLocalInterface : new lnd(readStrongBinder, "com.google.android.gms.cast.framework.ISession", (byte) 3);
-        }
-        T.recycle();
-        return lndVar;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
     }
 
-    public final kve c0(hy7 hy7Var, hjd hjdVar, int i, int i2) {
-        kve qjeVar;
-        Parcel R = R();
-        ztd.d(R, hy7Var);
-        ztd.d(R, hjdVar);
-        R.writeInt(i);
-        R.writeInt(i2);
-        R.writeInt(0);
-        R.writeLong(2097152L);
-        R.writeInt(5);
-        R.writeInt(ru7.D5);
-        R.writeInt(10000);
-        Parcel T = T(R, 6);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i3 = wpe.b;
-        if (readStrongBinder == null) {
-            qjeVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
-            qjeVar = queryLocalInterface instanceof kve ? (kve) queryLocalInterface : new qje(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
-        }
-        T.recycle();
-        return qjeVar;
+    public final String toString() {
+        StringBuilder n = zu2.n("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
+        n.append(this.d);
+        n.append(" system time ms: ");
+        n.append(this.c);
+        return n.toString();
     }
 
-    public final kve d0(hy7 hy7Var, hy7 hy7Var2, hjd hjdVar, int i, int i2) {
-        kve qjeVar;
-        Parcel R = R();
-        ztd.d(R, hy7Var);
-        ztd.d(R, hy7Var2);
-        ztd.d(R, hjdVar);
-        R.writeInt(i);
-        R.writeInt(i2);
-        R.writeInt(0);
-        R.writeLong(2097152L);
-        R.writeInt(5);
-        R.writeInt(ru7.D5);
-        R.writeInt(10000);
-        Parcel T = T(R, 7);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i3 = wpe.b;
-        if (readStrongBinder == null) {
-            qjeVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask");
-            qjeVar = queryLocalInterface instanceof kve ? (kve) queryLocalInterface : new qje(readStrongBinder, "com.google.android.gms.cast.framework.media.internal.IFetchBitmapTask", (byte) 3);
-        }
-        T.recycle();
-        return qjeVar;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = c9f.r(parcel, 20293);
+        c9f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        c9f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        c9f.q(parcel, 3, 8);
+        parcel.writeLong(this.c);
+        c9f.q(parcel, 4, 8);
+        parcel.writeLong(this.d);
+        c9f.s(parcel, r);
     }
 }

@@ -1,93 +1,126 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.style.ReplacementSpan;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public class wi4 extends ReplacementSpan {
-    public final TextPaint a;
-    public final Paint b;
-    public StaticLayout c;
-    public float d;
-    public float e;
-    public int f;
-    public final int h;
-    public boolean n;
-    public int r;
-    public ewb s;
-    public String w;
+public final class wi4 extends oa {
+    public final /* synthetic */ xi4 d;
 
-    public wi4(int i) {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        this.h = i;
-        textPaint.setTypeface(am.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(am.M(i < 0 ? 12.0f : i));
+    public wi4(xi4 xi4Var) {
+        this.d = xi4Var;
     }
 
-    public final void a() {
-        if (this.c == null) {
-            StaticLayout staticLayout = new StaticLayout(this.w, this.a, am.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.c = staticLayout;
-            this.d = staticLayout.getLineWidth(0);
-            this.e = this.c.getHeight();
+    @Override // zf9
+    public final boolean D(bh9 bh9Var) {
+        int i = bh9Var.f;
+        return i == 8 || i == 7;
+    }
+
+    public final fg9 F() {
+        return this.d.j1.getAdapter();
+    }
+
+    @Override // fg9
+    public final int b() {
+        return this.d.V1.size();
+    }
+
+    @Override // fg9
+    public final int d(int i) {
+        return ((bj4) this.d.V1.get(i)).a;
+    }
+
+    @Override // fg9
+    public final void f() {
+        F().f();
+    }
+
+    @Override // fg9
+    public final void g(int i) {
+        F().g(i + 1);
+    }
+
+    @Override // fg9
+    public final void j(int i, int i2) {
+        F().j(i + 1, i2);
+    }
+
+    @Override // fg9
+    public final void m(int i, int i2) {
+        F().m(i + 1, i2);
+    }
+
+    @Override // fg9
+    public final void n(int i, int i2, Object obj) {
+        F().n(i + 1, i2, obj);
+    }
+
+    @Override // fg9
+    public final void p(int i, int i2) {
+        F().p(i + 1, i2);
+    }
+
+    @Override // fg9
+    public final void q(int i, int i2) {
+        F().q(i + 1, i2);
+    }
+
+    @Override // fg9
+    public final void t(bh9 bh9Var, int i) {
+        int i2;
+        int i3 = bh9Var.f;
+        View view = bh9Var.a;
+        ArrayList arrayList = this.d.V1;
+        bj4 bj4Var = (bj4) arrayList.get(i);
+        int i4 = i + 1;
+        boolean z = (i4 >= arrayList.size() || (i2 = ((bj4) arrayList.get(i4)).a) == 3 || i2 == 6) ? false : true;
+        if (i3 == 7) {
+            ((ej4) view).e(bj4Var.m, z);
+            return;
+        }
+        if (i3 == 6 || i3 == 3) {
+            fvb fvbVar = (fvb) view;
+            if (i3 == 6) {
+                fvbVar.setFixedSize(0);
+                fvbVar.setText(bj4Var.d);
+                return;
+            } else {
+                fvbVar.setFixedSize(12);
+                fvbVar.setText("");
+                return;
+            }
+        }
+        if (i3 == 0 || i3 != 8) {
+            return;
+        }
+        ti4 ti4Var = (ti4) view;
+        ti4Var.a.setText(fi6.M0(2131751673, null));
+        if (ti4Var.c != z) {
+            ti4Var.c = z;
+            ti4Var.setWillNotDraw(!z);
         }
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        a();
-        if (this.n) {
-            this.f = jwb.w0(this.r, this.s);
+    @Override // fg9
+    public final bh9 x(ViewGroup viewGroup, int i) {
+        View fvbVar;
+        xi4 xi4Var = this.d;
+        if (i == 8) {
+            fvbVar = new ti4(xi4Var.getContext());
+            xyb.h(vxb.b5, null, fvbVar);
+        } else if (i == 7) {
+            vi4 vi4Var = new vi4(this, xi4Var.getContext(), xi4Var.a, xi4Var.P1.a);
+            xyb.h(vxb.b5, null, vi4Var);
+            fvbVar = vi4Var;
+        } else if (i == 6 || i == 3) {
+            fvbVar = new fvb(xi4Var.getContext());
+            xyb.h(vxb.U6, null, fvbVar);
+        } else {
+            fvbVar = new kd(xi4Var, xi4Var.getContext());
         }
-        int i6 = this.f;
-        if (i6 == 0) {
-            i6 = paint.getColor();
-        }
-        Paint paint2 = this.b;
-        paint2.setColor(i6);
-        int i7 = am.B(i6) > 0.721f ? -16777216 : -1;
-        TextPaint textPaint = this.a;
-        textPaint.setColor(i7);
-        paint2.setAlpha((int) (paint2.getAlpha() * 1.0f));
-        textPaint.setAlpha((int) (textPaint.getAlpha() * 1.0f));
-        float M = f + am.M(2.0f);
-        float M2 = (i4 - this.e) + am.M(1.0f);
-        RectF rectF = am.P;
-        rectF.set(M, M2, this.d + M, this.e + M2);
-        float M3 = am.M(4.4f);
-        rectF.inset(am.M(-4.0f), am.M(this.h == 8 ? -3.66f : -2.33f));
-        canvas.drawRoundRect(rectF, M3, M3, paint2);
-        canvas.save();
-        canvas.translate(M, M2);
-        this.c.draw(canvas);
-        canvas.restore();
-    }
-
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        a();
-        return (int) (am.M(10.0f) + this.d);
-    }
-
-    public wi4() {
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        Paint paint = new Paint(1);
-        this.b = paint;
-        this.w = "NEW";
-        textPaint.setTypeface(am.o());
-        paint.setStyle(Paint.Style.FILL);
-        textPaint.setTextSize(am.M(10.0f));
+        return new kf9(fvbVar);
     }
 }

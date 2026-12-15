@@ -1,97 +1,107 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.view.View;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes2.dex */
-public final class nf6 extends View {
-    public final Drawable a;
-    public final Paint b;
-    public final Paint c;
-    public final fn d;
-    public boolean e;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class nf6 implements pf9, kmc {
+    public final /* synthetic */ pd8 a;
 
-    public nf6(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Paint paint2 = new Paint(1);
-        this.c = paint2;
-        this.d = new fn(this, 0L, 320L, r63.h);
-        n7f.a(this);
-        this.a = context.getResources().getDrawable(R.drawable.media_live_on).mutate();
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint2.setColor(-65536);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        paint.setStyle(style);
-        paint.setColor(-1);
+    public /* synthetic */ nf6(pd8 pd8Var) {
+        this.a = pd8Var;
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // kmc
+    public final Object f(Integer num, Object obj) {
+        return this.a.f((Long) obj);
+    }
+
+    @Override // pf9
+    public final void g(float f, float f2, int i, View view) {
+        int i2;
+        int i3;
+        int i4;
+        pd8 pd8Var = this.a;
+        cv cvVar = pd8Var.c;
+        ArrayList arrayList = pd8Var.r;
+        eg6 eg6Var = ((cg6) view).f;
+        int i5 = pd8Var.O;
+        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
+        HashSet hashSet = new HashSet();
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            if (i7 >= eg6Var.f.size()) {
+                break;
+            }
+            dg6 dg6Var = (dg6) eg6Var.f.get(i7);
+            long j = dg6Var.g;
+            if (j > 0 && currentTime - dg6Var.d <= lm5.b(i5, (int) j, 0)) {
+                hashSet.add(Integer.valueOf(dg6Var.a));
+            }
+            i7++;
+        }
+        ng6 ng6Var = pd8Var.Q;
+        long m = ng6Var != null ? ng6Var.m() : 0L;
+        int i8 = 0;
+        int i9 = 0;
+        while (true) {
+            i2 = -1;
+            if (i8 >= arrayList.size()) {
+                i3 = -1;
+                break;
+            }
+            dg6 dg6Var2 = (dg6) arrayList.get(i8);
+            if (dg6Var2.b || !dg6Var2.e || dg6Var2.g >= m) {
+                if (!hashSet.contains(Integer.valueOf(dg6Var2.a)) || (pd8Var.x == eg6Var.b && (i4 = pd8Var.y) != 0 && dg6Var2.a >= i4)) {
+                    i9++;
+                }
+            }
+            i8++;
+        }
+        if (i3 < 0) {
+            int i10 = 0;
+            while (true) {
+                if (i6 >= arrayList.size()) {
+                    break;
+                }
+                dg6 dg6Var3 = (dg6) arrayList.get(i6);
+                if (dg6Var3.b || !dg6Var3.e || dg6Var3.g >= m) {
+                    if (hashSet.contains(Integer.valueOf(dg6Var3.a))) {
+                        i2 = dg6Var3.a;
+                        break;
+                    }
+                    i10++;
+                }
+                i6++;
+            }
+            i9 = i10;
+        } else {
+            i2 = i3;
+        }
+        if (i2 < 0) {
             return;
         }
-        this.e = z;
-        if (!z2) {
-            this.d.a(z);
-        }
-        invalidate();
+        pd8Var.x = eg6Var.b;
+        pd8Var.y = i2;
+        pd8Var.E = true;
+        kg9 itemAnimator = cvVar.getItemAnimator();
+        cvVar.setItemAnimator(null);
+        pd8Var.d.h1(i9, cvVar.getHeight() / 2, true);
+        pd8Var.e.g(i9);
+        cvVar.setItemAnimator(itemAnimator);
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        float d = this.d.d(!this.e);
-        int width = getWidth();
-        Drawable drawable = this.a;
-        drawable.setBounds((width - drawable.getIntrinsicWidth()) / 2, (getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + getWidth()) / 2, (drawable.getIntrinsicHeight() + getHeight()) / 2);
-        Rect bounds = drawable.getBounds();
-        float width2 = (bounds.width() * 0.325f) + bounds.left;
-        float height = (bounds.height() * 0.152f) + bounds.top;
-        float height2 = bounds.bottom - (bounds.height() * 0.152f);
-        float width3 = bounds.right - (bounds.width() * 0.101f);
-        if (d > 0.0f) {
-            float M = am.M(4.0f);
-            Paint paint = this.c;
-            paint.setStrokeWidth(M);
-            canvas.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ru7.d4, 31);
-            drawable.draw(canvas);
-            if (this.e) {
-                canvas.drawLine(width3 - am.M(4.0f), height2 - am.M(4.0f), am.U1(width3 - am.M(4.0f), am.M(4.0f) + width2, d), am.U1(height2 - am.M(4.0f), am.M(4.0f) + height, d), paint);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.drawLine(width2 + am.M(4.0f), height + am.M(4.0f), am.U1(am.M(4.0f) + width2, width3 - am.M(4.0f), d), am.U1(am.M(4.0f) + height, height2 - am.M(4.0f), d), paint);
-            }
-            canvas2.restore();
-        } else {
-            canvas2 = canvas;
-            drawable.draw(canvas2);
-        }
-        if (d > 0.0f) {
-            float M2 = am.M(2.0f);
-            Paint paint2 = this.b;
-            paint2.setStrokeWidth(M2);
-            if (!this.e) {
-                canvas.drawLine(width2, height, am.U1(width2, width3, d), am.U1(height, height2, d), paint2);
-            } else {
-                canvas2.drawLine(width3, height2, am.U1(width3, width2, d), am.U1(height2, height, d), paint2);
-            }
-        }
+    @Override // pf9
+    public final boolean z(View view) {
+        return false;
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(am.M(45.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(45.0f), TLObject.FLAG_30));
+    @Override // pf9
+    public final void l(View view, float f, float f2) {
     }
 }

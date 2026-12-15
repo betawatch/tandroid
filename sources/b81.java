@@ -1,43 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.view.View;
-import java.util.HashSet;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes3.dex */
-public final class b81 extends View implements bwb {
-    public Paint a;
-    public Paint b;
-    public float c;
-    public fn d;
+public final /* synthetic */ class b81 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ j7a c;
+    public final /* synthetic */ long[] d;
+    public final /* synthetic */ c81 e;
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        RectF rectF = am.P;
-        rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), this.b);
-        rectF.set(0.0f, 0.0f, this.d.e(false, this.c) * getMeasuredWidth(), getMeasuredHeight());
-        canvas.drawRoundRect(rectF, am.M(3.0f), am.M(3.0f), this.a);
+    public /* synthetic */ b81(boolean[] zArr, j7a j7aVar, long[] jArr, c81 c81Var, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j7aVar;
+        this.d = jArr;
+        this.e = c81Var;
     }
 
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            Paint paint = this.a;
-            int i = jwb.N6;
-            paint.setColor(jwb.x0(null, i, false));
-            this.b.setColor(jwb.r1(0.2f, jwb.x0(null, i, false)));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                bm.f3(new b81(this.b, this.c, this.d, this.e, (byte) 1));
+                break;
+            default:
+                this.b[0] = true;
+                this.c.f(1.0f);
+                long[] jArr = this.d;
+                long j = jArr[0];
+                c81 c81Var = this.e;
+                if (j <= 0) {
+                    c81Var.dismiss();
+                    break;
+                } else {
+                    bm.g3(new ct0(c81Var, (byte) 16), Math.max(0L, 1000 - (System.currentTimeMillis() - jArr[0])));
+                    break;
+                }
         }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
     }
 }

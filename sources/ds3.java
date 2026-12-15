@@ -1,46 +1,189 @@
 // default package
 
-import java.math.RoundingMode;
+import javax.security.auth.x500.X500Principal;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class ds3 {
-    public static final /* synthetic */ int[] a;
+public final class ds3 {
+    public final String a;
+    public final int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public char[] g;
 
-    static {
-        int[] iArr = new int[RoundingMode.values().length];
-        a = iArr;
-        try {
-            iArr[RoundingMode.UNNECESSARY.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+    public ds3(X500Principal x500Principal) {
+        String name = x500Principal.getName("RFC2253");
+        this.a = name;
+        this.b = name.length();
+    }
+
+    public final int a(int i) {
+        int i2;
+        int i3;
+        int i4 = i + 1;
+        int i5 = this.b;
+        String str = this.a;
+        if (i4 >= i5) {
+            irb.b(o40.j("Malformed DN: ", str));
+            return 0;
         }
-        try {
-            a[RoundingMode.FLOOR.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
+        char[] cArr = this.g;
+        char c = cArr[i];
+        if (c >= '0' && c <= '9') {
+            i2 = c - '0';
+        } else if (c >= 'a' && c <= 'f') {
+            i2 = c - 'W';
+        } else {
+            if (c < 'A' || c > 'F') {
+                irb.b(o40.j("Malformed DN: ", str));
+                return 0;
+            }
+            i2 = c - '7';
         }
-        try {
-            a[RoundingMode.CEILING.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
+        char c2 = cArr[i4];
+        if (c2 >= '0' && c2 <= '9') {
+            i3 = c2 - '0';
+        } else if (c2 >= 'a' && c2 <= 'f') {
+            i3 = c2 - 'W';
+        } else {
+            if (c2 < 'A' || c2 > 'F') {
+                irb.b(o40.j("Malformed DN: ", str));
+                return 0;
+            }
+            i3 = c2 - '7';
         }
-        try {
-            a[RoundingMode.DOWN.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
+        return (i2 << 4) + i3;
+    }
+
+    public final char b() {
+        int i;
+        int i2 = this.c + 1;
+        this.c = i2;
+        int i3 = this.b;
+        if (i2 == i3) {
+            e95.q(this.a, "Unexpected end of DN: ");
+            return (char) 0;
         }
-        try {
-            a[RoundingMode.UP.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
+        char c = this.g[i2];
+        if (c != ' ' && c != '%' && c != '\\' && c != '_' && c != '\"' && c != '#') {
+            switch (c) {
+                default:
+                    switch (c) {
+                        case ov7.v0 /* 59 */:
+                        case ov7.w0 /* 60 */:
+                        case ov7.x0 /* 61 */:
+                        case ov7.y0 /* 62 */:
+                            break;
+                        default:
+                            int a = a(i2);
+                            this.c++;
+                            if (a >= 128) {
+                                if (a < 192 || a > 247) {
+                                    return '?';
+                                }
+                                if (a <= 223) {
+                                    a &= 31;
+                                    i = 1;
+                                } else if (a <= 239) {
+                                    a &= 15;
+                                    i = 2;
+                                } else {
+                                    a &= 7;
+                                    i = 3;
+                                }
+                                for (int i4 = 0; i4 < i; i4++) {
+                                    int i5 = this.c;
+                                    int i6 = i5 + 1;
+                                    this.c = i6;
+                                    if (i6 == i3 || this.g[i6] != '\\') {
+                                        return '?';
+                                    }
+                                    int i7 = i5 + 2;
+                                    this.c = i7;
+                                    int a2 = a(i7);
+                                    this.c++;
+                                    if ((a2 & ov7.V2) != 128) {
+                                        return '?';
+                                    }
+                                    a = (a << 6) + (a2 & 63);
+                                }
+                            }
+                            return (char) a;
+                    }
+                case '*':
+                case '+':
+                case ',':
+                    return c;
+            }
         }
-        try {
-            a[RoundingMode.HALF_EVEN.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
+        return c;
+    }
+
+    public final String c() {
+        int i;
+        int i2;
+        int i3;
+        char c;
+        char c2;
+        char c3;
+        while (true) {
+            i = this.c;
+            i2 = this.b;
+            if (i >= i2 || this.g[i] != ' ') {
+                break;
+            }
+            this.c = i + 1;
         }
-        try {
-            a[RoundingMode.HALF_UP.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
+        if (i == i2) {
+            return null;
         }
-        try {
-            a[RoundingMode.HALF_DOWN.ordinal()] = 8;
-        } catch (NoSuchFieldError unused8) {
+        this.d = i;
+        this.c = i + 1;
+        while (true) {
+            i3 = this.c;
+            if (i3 >= i2 || (c3 = this.g[i3]) == '=' || c3 == ' ') {
+                break;
+            }
+            this.c = i3 + 1;
         }
+        String str = this.a;
+        if (i3 >= i2) {
+            irb.b(o40.j("Unexpected end of DN: ", str));
+            return null;
+        }
+        this.e = i3;
+        if (this.g[i3] == ' ') {
+            while (true) {
+                i3 = this.c;
+                if (i3 >= i2 || (c2 = this.g[i3]) == '=' || c2 != ' ') {
+                    break;
+                }
+                this.c = i3 + 1;
+            }
+            if (this.g[i3] != '=' || i3 == i2) {
+                irb.b(o40.j("Unexpected end of DN: ", str));
+                return null;
+            }
+        }
+        this.c = i3 + 1;
+        while (true) {
+            int i4 = this.c;
+            if (i4 >= i2 || this.g[i4] != ' ') {
+                break;
+            }
+            this.c = i4 + 1;
+        }
+        int i5 = this.e;
+        int i6 = this.d;
+        if (i5 - i6 > 4) {
+            char[] cArr = this.g;
+            if (cArr[i6 + 3] == '.' && (((c = cArr[i6]) == 'O' || c == 'o') && ((cArr[i6 + 1] == 'I' || cArr[i6 + 1] == 'i') && (cArr[i6 + 2] == 'D' || cArr[i6 + 2] == 'd')))) {
+                i6 += 4;
+                this.d = i6;
+            }
+        }
+        return new String(this.g, i6, i5 - i6);
     }
 }

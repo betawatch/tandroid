@@ -1,193 +1,242 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.Stack;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
 public final class vha {
-    public static final tn8 k;
-    public static final vha l;
-    public static final String m;
-    public static final String n;
-    public static final String o;
-    public static final String p;
-    public static final String q;
-    public static final String r;
-    public static final String s;
-    public static final String t;
-    public static final String u;
-    public static final String v;
-    public final tn8 a;
-    public final boolean b;
-    public final long c;
-    public final long d;
-    public final long e;
-    public final int f;
-    public final long g;
-    public final long h;
-    public final long i;
-    public final long j;
+    public final lm1 a;
+    public StaticLayout b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public boolean j;
+    public xm k;
+    public int n;
+    public int o;
+    public final ArrayList h = new ArrayList();
+    public final Stack i = new Stack();
+    private final Path l = new Path();
+    public boolean m = true;
+    public final ArrayList p = new ArrayList();
+    public final ArrayList q = new ArrayList();
+    public final RectF r = new RectF();
 
-    static {
-        tn8 tn8Var = new tn8(null, 0, null, null, 0, 0L, 0L, -1, -1);
-        k = tn8Var;
-        l = new vha(tn8Var, false, -9223372036854775807L, -9223372036854775807L, 0L, 0, 0L, -9223372036854775807L, -9223372036854775807L, 0L);
-        String str = nkc.a;
-        m = "0";
-        n = "1";
-        o = "2";
-        p = "3";
-        q = "4";
-        r = "5";
-        s = "6";
-        t = "7";
-        u = "8";
-        v = "9";
+    public vha(lm1 lm1Var) {
+        this.a = lm1Var;
     }
 
-    public vha(tn8 tn8Var, boolean z, long j, long j2, long j3, int i, long j4, long j5, long j6, long j7) {
-        g5f.f(z == (tn8Var.h != -1));
-        this.a = tn8Var;
-        this.b = z;
-        this.c = j;
-        this.d = j2;
-        this.e = j3;
-        this.f = i;
-        this.g = j4;
-        this.h = j5;
-        this.i = j6;
-        this.j = j7;
-    }
-
-    public final vha a(boolean z, boolean z2) {
-        tn8 tn8Var;
-        long j;
-        long j2;
-        long j3;
-        long j4;
-        long j5;
-        long j6;
-        if (z && z2) {
-            return this;
-        }
-        tn8 b = this.a.b(z, z2);
-        int i = 0;
-        boolean z3 = z && this.b;
-        if (z) {
-            j = this.d;
-            long j7 = this.e;
-            i = this.f;
-            j4 = this.g;
-            j2 = this.h;
-            j3 = this.i;
-            tn8Var = b;
-            j5 = this.j;
-            j6 = j7;
-        } else {
-            tn8Var = b;
-            j = -9223372036854775807L;
-            j2 = -9223372036854775807L;
-            j3 = -9223372036854775807L;
-            j4 = 0;
-            j5 = 0;
-            j6 = 0;
-        }
-        return new vha(tn8Var, z3, this.c, j, j6, i, j4, j2, j3, j5);
-    }
-
-    public final Bundle b(int i) {
-        Bundle bundle = new Bundle();
-        tn8 tn8Var = this.a;
-        if (i < 3 || !k.a(tn8Var)) {
-            bundle.putBundle(m, tn8Var.c(i));
-        }
-        boolean z = this.b;
-        if (z) {
-            bundle.putBoolean(n, z);
-        }
-        long j = this.c;
-        if (j != -9223372036854775807L) {
-            bundle.putLong(o, j);
-        }
-        long j2 = this.d;
-        if (j2 != -9223372036854775807L) {
-            bundle.putLong(p, j2);
-        }
-        long j3 = this.e;
-        if (i < 3 || j3 != 0) {
-            bundle.putLong(q, j3);
-        }
-        int i2 = this.f;
-        if (i2 != 0) {
-            bundle.putInt(r, i2);
-        }
-        long j4 = this.g;
-        if (j4 != 0) {
-            bundle.putLong(s, j4);
-        }
-        long j5 = this.h;
-        if (j5 != -9223372036854775807L) {
-            bundle.putLong(t, j5);
-        }
-        long j6 = this.i;
-        if (j6 != -9223372036854775807L) {
-            bundle.putLong(u, j6);
-        }
-        long j7 = this.j;
-        if (i >= 3 && j7 == 0) {
-            return bundle;
-        }
-        bundle.putLong(v, j7);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || vha.class != obj.getClass()) {
+    public final boolean a(int i, int i2) {
+        RectF rectF;
+        ArrayList arrayList;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        ArrayList arrayList2;
+        float f;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        if (!this.m) {
             return false;
         }
-        vha vhaVar = (vha) obj;
-        return this.c == vhaVar.c && this.a.equals(vhaVar.a) && this.b == vhaVar.b && this.d == vhaVar.d && this.e == vhaVar.e && this.f == vhaVar.f && this.g == vhaVar.g && this.h == vhaVar.h && this.i == vhaVar.i && this.j == vhaVar.j;
+        this.m = false;
+        this.n = i;
+        this.o = 0;
+        int M = bm.M(4.0f);
+        StaticLayout staticLayout = this.b;
+        ArrayList arrayList3 = this.p;
+        arrayList3.clear();
+        int lineCount = staticLayout == null ? 0 : staticLayout.getLineCount();
+        int M2 = bm.M(11.0f);
+        int M3 = bm.M(8.0f);
+        int i11 = 0;
+        for (int i12 = 0; i12 < lineCount; i12 = go4.g(i11, i12, 1, arrayList3)) {
+            int ceil = (int) Math.ceil(staticLayout.getLineWidth(i12));
+            if (i12 == 0 || (i10 = i11 - ceil) <= 0 || i10 > (M2 * 1.5f) + M3) {
+                i11 = ceil;
+            }
+        }
+        for (int i13 = lineCount - 2; i13 >= 0; i13--) {
+            int intValue = ((Integer) arrayList3.get(i13)).intValue();
+            int i14 = i11 - intValue;
+            if (i14 <= 0 || i14 > (M2 * 1.5f) + M3) {
+                i11 = intValue;
+            }
+            arrayList3.set(i13, Integer.valueOf(i11));
+        }
+        int M4 = bm.M(3.0f);
+        int M5 = bm.M(6.0f);
+        int i15 = M2 - M4;
+        ArrayList arrayList4 = this.q;
+        arrayList4.clear();
+        this.l.reset();
+        float f2 = i2;
+        this.l.moveTo(f2, M);
+        int i16 = 0;
+        int i17 = 0;
+        while (true) {
+            rectF = this.r;
+            if (i16 >= lineCount) {
+                break;
+            }
+            float f3 = f2;
+            int intValue2 = ((Integer) arrayList3.get(i16)).intValue();
+            int lineBottom = staticLayout.getLineBottom(i16);
+            StaticLayout staticLayout2 = staticLayout;
+            int i18 = lineCount - 1;
+            if (i16 < i18) {
+                i5 = lineCount;
+                i6 = ((Integer) arrayList3.get(i16 + 1)).intValue();
+            } else {
+                i5 = lineCount;
+                i6 = 0;
+            }
+            int i19 = lineBottom - i17;
+            if (i16 == 0 || intValue2 > i11) {
+                i19 = bm.M(3.0f) + i19;
+            }
+            if (i16 == i18 || intValue2 > i6) {
+                i19 = bm.M(3.0f) + i19;
+            }
+            int i20 = M3;
+            float f4 = (intValue2 / 2.0f) + f3;
+            int i21 = (i16 == i18 || intValue2 >= i6 || i16 == 0 || intValue2 >= i11) ? i20 : M5;
+            if (i16 == 0 || intValue2 > i11) {
+                arrayList2 = arrayList3;
+                f = f4;
+                i7 = M5;
+                i8 = i19;
+                rectF.set((f - M4) - M2, M, f + i15, (M2 << 1) + M);
+                d();
+                this.l.arcTo(rectF, -90.0f, 90.0f);
+            } else if (intValue2 < i11) {
+                f = f4;
+                float f5 = f + i15;
+                i7 = M5;
+                i8 = i19;
+                arrayList2 = arrayList3;
+                rectF.set(f5, M, (i21 << 1) + f5, r15 + M);
+                d();
+                this.l.arcTo(rectF, -90.0f, -90.0f);
+            } else {
+                arrayList2 = arrayList3;
+                f = f4;
+                i7 = M5;
+                i8 = i19;
+            }
+            M += i8;
+            if (i16 == i18 || intValue2 >= i6) {
+                i9 = i8;
+            } else {
+                M -= bm.M(3.0f);
+                i9 = i8 - bm.M(3.0f);
+            }
+            if (i16 != 0 && intValue2 < i11) {
+                M -= bm.M(3.0f);
+                i9 -= bm.M(3.0f);
+            }
+            arrayList4.add(Integer.valueOf(i9));
+            if (i16 == i18 || intValue2 > i6) {
+                rectF.set((f - M4) - M2, M - (M2 << 1), f + i15, M);
+                d();
+                this.l.arcTo(rectF, 0.0f, 90.0f);
+            } else if (intValue2 < i6) {
+                float f6 = f + i15;
+                rectF.set(f6, M - r4, (i21 << 1) + f6, M);
+                d();
+                this.l.arcTo(rectF, 180.0f, -90.0f);
+            }
+            i16++;
+            i11 = intValue2;
+            i17 = lineBottom;
+            f2 = f3;
+            staticLayout = staticLayout2;
+            lineCount = i5;
+            M3 = i20;
+            M5 = i7;
+            arrayList3 = arrayList2;
+        }
+        ArrayList arrayList5 = arrayList3;
+        int i22 = M3;
+        int i23 = M5;
+        int i24 = lineCount - 1;
+        int i25 = i24;
+        while (i25 >= 0) {
+            if (i25 != 0) {
+                arrayList = arrayList5;
+                i3 = ((Integer) arrayList.get(i25 - 1)).intValue();
+            } else {
+                arrayList = arrayList5;
+                i3 = 0;
+            }
+            int intValue3 = ((Integer) arrayList.get(i25)).intValue();
+            int intValue4 = i25 != i24 ? ((Integer) arrayList.get(i25 + 1)).intValue() : 0;
+            float f7 = i2 - (intValue3 / 2);
+            int i26 = (i25 == i24 || intValue3 >= intValue4 || i25 == 0 || intValue3 >= i3) ? i22 : i23;
+            if (i25 == i24 || intValue3 > intValue4) {
+                arrayList5 = arrayList;
+                i4 = i24;
+                rectF.set(f7 - i15, M - (M2 << 1), M4 + f7 + M2, M);
+                d();
+                this.l.arcTo(rectF, 90.0f, 90.0f);
+            } else if (intValue3 < intValue4) {
+                float f8 = f7 - i15;
+                arrayList5 = arrayList;
+                i4 = i24;
+                rectF.set(f8 - (i26 << 1), M - r15, f8, M);
+                d();
+                this.l.arcTo(rectF, 90.0f, -90.0f);
+            } else {
+                arrayList5 = arrayList;
+                i4 = i24;
+            }
+            M -= ((Integer) arrayList4.get(i25)).intValue();
+            if (i25 == 0 || intValue3 > i3) {
+                rectF.set(f7 - i15, M, f7 + M4 + M2, (M2 << 1) + M);
+                d();
+                this.l.arcTo(rectF, 180.0f, 90.0f);
+            } else if (intValue3 < i3) {
+                float f9 = f7 - i15;
+                rectF.set(f9 - (i26 << 1), M, f9, r12 + M);
+                d();
+                this.l.arcTo(rectF, 0.0f, -90.0f);
+            }
+            i25--;
+            i24 = i4;
+        }
+        this.l.close();
+        return true;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Boolean.valueOf(this.b));
+    public final void b(Canvas canvas, Paint paint, Paint paint2) {
+        canvas.drawPath(this.l, paint);
+        if (paint2 != null) {
+            canvas.drawPath(this.l, paint2);
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("SessionPositionInfo {PositionInfo {mediaItemIndex=");
-        tn8 tn8Var = this.a;
-        sb.append(tn8Var.b);
-        sb.append(", periodIndex=");
-        sb.append(tn8Var.e);
-        sb.append(", positionMs=");
-        sb.append(tn8Var.f);
-        sb.append(", contentPositionMs=");
-        sb.append(tn8Var.g);
-        sb.append(", adGroupIndex=");
-        sb.append(tn8Var.h);
-        sb.append(", adIndexInAdGroup=");
-        sb.append(tn8Var.i);
-        sb.append("}, isPlayingAd=");
-        sb.append(this.b);
-        sb.append(", eventTimeMs=");
-        sb.append(this.c);
-        sb.append(", durationMs=");
-        sb.append(this.d);
-        sb.append(", bufferedPositionMs=");
-        sb.append(this.e);
-        sb.append(", bufferedPercentage=");
-        sb.append(this.f);
-        sb.append(", totalBufferedDurationMs=");
-        sb.append(this.g);
-        sb.append(", currentLiveOffsetMs=");
-        sb.append(this.h);
-        sb.append(", contentDurationMs=");
-        sb.append(this.i);
-        sb.append(", contentBufferedPositionMs=");
-        return xz6.p(sb, this.j, "}");
+    public final void c(RectF rectF, float f) {
+        this.l.rewind();
+        this.l.addRoundRect(rectF, f, f, Path.Direction.CW);
+        this.n = (int) rectF.left;
+        this.o = (int) Math.ceil(rectF.right);
+    }
+
+    public final void d() {
+        float f = this.n;
+        RectF rectF = this.r;
+        this.n = (int) Math.min(f, rectF.left);
+        this.o = (int) Math.max(this.o, rectF.right);
     }
 }

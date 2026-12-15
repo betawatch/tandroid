@@ -1,90 +1,126 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
+import java.io.Serializable;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class yf1 extends FrameLayout implements bwb {
-    public final EditTextBoldCursor a;
-    public final TextView b;
-    public final /* synthetic */ eg1 c;
+public final /* synthetic */ class yf1 implements Runnable {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Serializable f;
+    public final /* synthetic */ TLObject h;
+    public final /* synthetic */ Object n;
+    public final /* synthetic */ Object r;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yf1(eg1 eg1Var, Activity activity) {
-        super(activity);
-        this.c = eg1Var;
-        LinearLayout linearLayout = new LinearLayout(getContext());
-        linearLayout.setOrientation(0);
-        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
-        this.a = editTextBoldCursor;
-        editTextBoldCursor.setTextSize(1, 17.0f);
-        hxb.D(editTextBoldCursor, jwb.H6, null);
-        int i = jwb.G6;
-        hxb.X(editTextBoldCursor, i, null);
-        editTextBoldCursor.setBackgroundDrawable(null);
-        editTextBoldCursor.setMaxLines(1);
-        editTextBoldCursor.setLines(1);
-        editTextBoldCursor.setPadding(0, 0, 0, 0);
-        editTextBoldCursor.setSingleLine(true);
-        byte b = 5;
-        editTextBoldCursor.setGravity((jh6.a0 ? 5 : 3) | 48);
-        editTextBoldCursor.setInputType(180224);
-        editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(jh6.M0(2131743222, null));
-        hxb.l(editTextBoldCursor, 30, i, null);
-        editTextBoldCursor.setCursorSize(am.M(19.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setOnEditorActionListener(new t6(this, (byte) 4));
-        String str = eg1Var.r;
-        long j = eg1Var.y;
-        editTextBoldCursor.setText(str);
-        editTextBoldCursor.addTextChangedListener(new d7(this, b));
-        if (j != 0) {
-            editTextBoldCursor.setEnabled(false);
-        }
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        textView.setMaxLines(1);
-        textView.setLines(1);
-        textView.setPadding(0, 0, 0, 0);
-        textView.setSingleLine(true);
-        textView.setText(eg1Var.getMessagesController().P2 + "/");
-        textView.setTextSize(1, 17.0f);
-        hxb.X(textView, i, null);
-        textView.setGravity((jh6.a0 ? 5 : 3) | 48);
-        textView.setTranslationY(-am.M(3.0f));
-        linearLayout.addView(textView, b1f.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, b1f.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, b1f.e(-1, -1, 48));
-        if (j != 0) {
-            editTextBoldCursor.setAlpha(0.6f);
-            textView.setAlpha(0.6f);
+    public /* synthetic */ yf1(zf1 zf1Var, String str, TLObject tLObject, int i, boolean z, TLRPC.TL_error tL_error, TLRPC.TL_username tL_username, boolean z2) {
+        this.e = zf1Var;
+        this.f = str;
+        this.h = tLObject;
+        this.d = i;
+        this.b = z;
+        this.n = tL_error;
+        this.r = tL_username;
+        this.c = z2;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        int i;
+        byte b = this.a;
+        Object obj = this.r;
+        Object obj2 = this.n;
+        TLObject tLObject = this.h;
+        Serializable serializable = this.f;
+        Object obj3 = this.e;
+        switch (b) {
+            case 0:
+                zf1 zf1Var = (zf1) obj3;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                TLRPC.TL_username tL_username = (TLRPC.TL_username) obj;
+                ig1 ig1Var = zf1Var.a;
+                ArrayList arrayList = ig1Var.x;
+                ArrayList arrayList2 = ig1Var.w;
+                arrayList.remove((String) serializable);
+                boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+                int i2 = this.d;
+                boolean z2 = this.b;
+                TLRPC.TL_username tL_username2 = null;
+                if (z) {
+                    ig1Var.o0(i2, z2, false);
+                } else {
+                    boolean z3 = this.c;
+                    if (tL_error == null || !"USERNAMES_ACTIVE_TOO_MUCH".equals(tL_error.text)) {
+                        ig1Var.p0(tL_username, z3, true);
+                    } else {
+                        tL_username.active = z2;
+                        ig1Var.o0(i2, z2, false);
+                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ig1Var.getResourceProvider(), ig1Var.getParentActivity());
+                        String M0 = fi6.M0(2131743230, null);
+                        de deVar = alertDialog$Builder.a;
+                        deVar.S = M0;
+                        deVar.U = fi6.M0(2131743231, null);
+                        alertDialog$Builder.j(fi6.M0(2131747473, null), new vh(zf1Var, tL_username, z3, (byte) 4));
+                        alertDialog$Builder.o();
+                    }
+                }
+                i = ((e) ig1Var).currentAccount;
+                TLRPC.User X1 = ij7.s1(i).X1(Long.valueOf(ig1Var.g0()));
+                ig1Var.getMessagesController().J5(tL_username.username, X1, tL_username.active);
+                if (ig1Var.y != 0 && arrayList2 != null) {
+                    int size = arrayList2.size();
+                    int i3 = 0;
+                    while (i3 < size) {
+                        Object obj4 = arrayList2.get(i3);
+                        i3++;
+                        if (((TLRPC.TL_username) obj4).active) {
+                            break;
+                        }
+                    }
+                    int size2 = arrayList2.size();
+                    int i4 = 0;
+                    while (true) {
+                        if (i4 < size2) {
+                            Object obj5 = arrayList2.get(i4);
+                            i4++;
+                            TLRPC.TL_username tL_username3 = (TLRPC.TL_username) obj5;
+                            if (tL_username3.editable) {
+                                tL_username2 = tL_username3;
+                            }
+                        }
+                    }
+                    if (tL_username2 != null) {
+                        ig1Var.p0(tL_username2, true, false);
+                        ig1Var.getMessagesController().J5(tL_username2.username, X1, tL_username2.active);
+                        break;
+                    }
+                }
+                break;
+            default:
+                nga ngaVar = (nga) obj3;
+                wl7 messagesStorage = ngaVar.getMessagesStorage();
+                boolean z4 = this.b;
+                messagesStorage.m1((ArrayList) serializable, true, false, false, 0, false, !z4 ? 1 : 0, 0L);
+                bm.f3(new ox9(ngaVar, this.c, (TLRPC.Message) tLObject, (ArrayList) obj2, z4, (ArrayList) obj, this.d));
+                break;
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(50.0f), TLObject.FLAG_30));
-    }
-
-    @Override // bwb
-    public final void updateColors() {
-        try {
-            this.a.setCursorColor(jwb.x0(null, jwb.G6, false));
-            invalidate();
-        } catch (Exception e) {
-            lf4.g(e, true);
-        }
-    }
-
-    @Override // bwb
-    public final void addColorKeys(HashSet hashSet) {
+    public /* synthetic */ yf1(nga ngaVar, ArrayList arrayList, boolean z, boolean z2, TLRPC.Message message, ArrayList arrayList2, ArrayList arrayList3, int i) {
+        this.e = ngaVar;
+        this.f = arrayList;
+        this.b = z;
+        this.c = z2;
+        this.h = message;
+        this.n = arrayList2;
+        this.r = arrayList3;
+        this.d = i;
     }
 }

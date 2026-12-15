@@ -9,9 +9,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class d12 extends in {
+public final class d12 extends jn {
     public rm0 s;
     private final Path w;
     public final RectF x;
@@ -26,7 +26,7 @@ public final class d12 extends in {
         if (rm0Var != null) {
             rm0Var.updateColors();
         }
-        jwb.x0(null, jwb.d6, false);
+        vxb.v0(null, vxb.X5, false);
         invalidate();
     }
 
@@ -45,22 +45,22 @@ public final class d12 extends in {
             rm0Var.draw(canvas2);
         }
         FragmentContextView fragmentContextView3 = this.y;
-        tc6 tc6Var = this.c;
+        pd6 pd6Var = this.c;
         if (fragmentContextView3 == null || !((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
             z = false;
         } else {
             int entriesCount = getEntriesCount();
             boolean z2 = false;
             for (int i = 0; i < entriesCount; i++) {
-                qc6 i2 = tc6Var.i(i);
+                md6 i2 = pd6Var.i(i);
                 float paddingTop = getPaddingTop() + i2.b().top;
-                View view = ((hn) i2.a).a;
+                View view = ((in) i2.a).a;
                 float c = i2.c();
                 if (c > 0.0f && ((fragmentContextView2 = this.y) == view || fragmentContextView2.getParent() == view)) {
-                    nc1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
-                    int M = am.M(1.0f) + ((int) capsuleBlobDrawable.d());
+                    qc1 capsuleBlobDrawable = this.y.getCapsuleBlobDrawable();
+                    int M = bm.M(1.0f) + ((int) capsuleBlobDrawable.d());
                     int i3 = -M;
-                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, am.M(36.0f) + (M << 1) + i3);
+                    capsuleBlobDrawable.setBounds(getPaddingLeft() - M, i3, (getMeasuredWidth() - getPaddingRight()) + M, bm.M(36.0f) + (M << 1) + i3);
                     capsuleBlobDrawable.setAlpha((int) (c * 255.0f));
                     canvas2.save();
                     canvas2.translate(0.0f, paddingTop);
@@ -76,16 +76,16 @@ public final class d12 extends in {
         int entriesCount2 = getEntriesCount();
         int i4 = 0;
         while (i4 < entriesCount2) {
-            qc6 i5 = tc6Var.i(i4);
+            md6 i5 = pd6Var.i(i4);
             float paddingTop2 = getPaddingTop() + i5.b().top;
-            View view2 = ((hn) i5.a).a;
+            View view2 = ((in) i5.a).a;
             float min = Math.min(1.0f, i5.c.a) * i5.c();
             if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = jwb.j0.getAlpha();
-                jwb.j0.setAlpha((int) (alpha * min));
+                int alpha = vxb.h0.getAlpha();
+                vxb.h0.setAlpha((int) (alpha * min));
                 float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (am.M(16.0f) * f), paddingTop2, getWidth() - ((am.M(16.0f) * f) + getPaddingRight()), paddingTop2, jwb.j0);
-                jwb.j0.setAlpha(alpha);
+                canvas2.drawLine(getPaddingLeft() + (bm.M(16.0f) * f), paddingTop2, getWidth() - ((bm.M(16.0f) * f) + getPaddingRight()), paddingTop2, vxb.h0);
+                vxb.h0.setAlpha(alpha);
             }
             i4++;
             canvas2 = canvas;
@@ -103,7 +103,7 @@ public final class d12 extends in {
         return motionEvent.getAction() == 0 && (rm0Var = this.s) != null && rm0Var.getBounds().contains((int) motionEvent.getX(), (int) motionEvent.getY());
     }
 
-    @Override // in
+    @Override // jn
     public final void f() {
         k();
         invalidate();
@@ -114,18 +114,18 @@ public final class d12 extends in {
         float f2 = getMetadata().c.a;
         RectF rectF = this.x;
         rectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + f);
-        float min = Math.min(am.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
+        float min = Math.min(bm.M(18.0f), Math.min(rectF.width(), rectF.height()) / 2.0f);
         this.w.rewind();
         this.w.addRoundRect(rectF, min, min, Path.Direction.CW);
         rm0 rm0Var = this.s;
         if (rm0Var != null) {
             rm0Var.setAlpha((int) (f2 * 255.0f));
-            this.s.setBounds(getPaddingLeft() - am.M(7.0f), 0, am.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
-            this.s.s(Math.min(am.M(18.0f), f / 2.0f));
+            this.s.setBounds(getPaddingLeft() - bm.M(7.0f), 0, bm.M(7.0f) + (getMeasuredWidth() - getPaddingRight()), getPaddingBottom() + getPaddingTop() + ((int) f));
+            this.s.s(Math.min(bm.M(18.0f), f / 2.0f));
         }
     }
 
-    @Override // in, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
+    @Override // jn, android.widget.LinearLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         k();

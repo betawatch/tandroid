@@ -1,126 +1,46 @@
 // default package
 
 import android.os.SystemClock;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.messenger.voip.VideoCapturerDevice;
-import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
-import org.webrtc.RendererCommon;
+import android.view.ViewGroup;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class bb1 extends FrameLayout {
-    public final puc a;
-    public final wa1 b;
-    public final TextView c;
-    public final TextView d;
-    public final ImageView e;
-    public final za1 f;
-    public TLRPC.User h;
-    public boolean n;
-    public long r;
+public final class bb1 implements VideoSink {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ViewGroup b;
 
-    public bb1(LaunchActivity launchActivity) {
-        super(launchActivity);
-        this.n = false;
-        this.r = SystemClock.elapsedRealtime();
-        setBackgroundColor(-14999773);
-        puc pucVar = new puc(launchActivity, false, true, false, false);
-        this.a = pucVar;
-        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
-        ouc oucVar = pucVar.d;
-        oucVar.setScalingType(scalingType);
-        oucVar.setEnableHardwareScaler(true);
-        oucVar.setRotateTextureWithScreen(true);
-        pucVar.b0 = (byte) 1;
-        oucVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
-        View view = pucVar.h;
-        if (view != null) {
-            view.setVisibility(8);
-        }
-        addView(pucVar, b1f.c(-1.0f, -1));
-        wa1 wa1Var = new wa1(launchActivity);
-        this.b = wa1Var;
-        addView(wa1Var, b1f.c(-1.0f, -1));
-        TextView textView = new TextView(launchActivity);
-        this.c = textView;
-        textView.setTextColor(-1);
-        textView.setTextSize(1, 13.0f);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setGravity(1);
-        textView.setShadowLayer(am.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        addView(textView, b1f.d(-1, -2.0f, 81, 12.0f, 0.0f, 12.0f, 8.0f));
-        TextView textView2 = new TextView(launchActivity);
-        this.d = textView2;
-        textView2.setTextColor(-1275068417);
-        textView2.setTextSize(1, 11.0f);
-        textView2.setSingleLine();
-        textView2.setGravity(1);
-        textView2.setShadowLayer(am.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
-        textView2.setVisibility(8);
-        addView(textView2, b1f.d(-1, -2.0f, 49, 32.0f, 8.0f, 32.0f, 0.0f));
-        za1 za1Var = new za1(launchActivity);
-        this.f = za1Var;
-        addView(za1Var, b1f.c(-1.0f, -1));
-        za1Var.a();
-        ImageView imageView = new ImageView(launchActivity);
-        this.e = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setColorFilter(-1);
-        imageView.setBackground(jwb.K(am.M(28.0f), 1711276032));
-        addView(imageView, b1f.d(28, 28.0f, 51, 6.0f, 6.0f, 0.0f, 0.0f));
+    public /* synthetic */ bb1(ViewGroup viewGroup, byte b) {
+        this.a = b;
+        this.b = viewGroup;
     }
 
-    public static boolean a(VoIPService voIPService) {
-        return voIPService != null && voIPService.getRemoteVideoState() == 2;
-    }
-
-    public final void b() {
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        if (sharedInstance == null) {
-            return;
-        }
-        TLRPC.User user = sharedInstance.getUser();
-        TextView textView = this.c;
-        wa1 wa1Var = this.b;
-        if (user != null && user != this.h) {
-            this.h = user;
-            sharedInstance.getAccount();
-            wa1Var.a(user);
-            textView.setText(rjc.r(user));
-        }
-        boolean a = a(sharedInstance);
-        boolean z = true;
-        puc pucVar = this.a;
-        boolean z2 = a && !pucVar.d.c.P && SystemClock.elapsedRealtime() - this.r < 1200;
-        if (!a || (!pucVar.d.c.P && !z2)) {
-            z = false;
-        }
-        if (this.n != z) {
-            this.n = z;
-            wa1Var.setVisibility(z ? 8 : 0);
-            textView.setVisibility(z ? 8 : 0);
-        }
-        this.e.setImageResource(sharedInstance.isMicMute() ? R.drawable.msg_voice_muted : R.drawable.msg_voice_unmuted);
-        this.f.c();
-        int callState = sharedInstance.getCallState();
-        TextView textView2 = this.d;
-        if (callState == 5) {
-            textView2.setText(jh6.M0(2131742824, null));
-            textView2.setVisibility(0);
-        } else if (callState == 3) {
-            textView2.setVisibility(8);
-        } else {
-            textView2.setText(jh6.M0(2131742990, null));
-            textView2.setVisibility(0);
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        switch (this.a) {
+            case 0:
+                boolean z = SystemClock.elapsedRealtime() - ((cb1) this.b).r > 1000;
+                ((cb1) this.b).r = SystemClock.elapsedRealtime();
+                ((cb1) this.b).s = videoFrame.getRotatedWidth();
+                ((cb1) this.b).w = videoFrame.getRotatedHeight();
+                ((cb1) this.b).b.d.onFrame(videoFrame);
+                if (z && !((cb1) this.b).x) {
+                    ((cb1) this.b).x = true;
+                    bm.f3(((cb1) this.b).y);
+                    break;
+                }
+                break;
+            default:
+                ((jh5) this.b).s = SystemClock.elapsedRealtime();
+                ((jh5) this.b).w = videoFrame.getRotatedWidth();
+                ((jh5) this.b).x = videoFrame.getRotatedHeight();
+                iwc iwcVar = ((jh5) this.b).c;
+                if (iwcVar != null) {
+                    iwcVar.d.onFrame(videoFrame);
+                    break;
+                }
+                break;
         }
     }
 }

@@ -1,23 +1,28 @@
 // default package
 
-import java.util.concurrent.ConcurrentLinkedQueue;
-import org.telegram.ui.Dictation.DictationAsr;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
 public final class me6 {
-    public final cd5 a;
-    public boolean c;
-    public volatile boolean d;
-    public Thread e;
-    public final ConcurrentLinkedQueue b = new ConcurrentLinkedQueue();
-    public long f = 1;
+    public final Object a;
+    public final String b;
 
-    public me6(cd5 cd5Var) {
-        this.a = cd5Var;
+    public me6(Object obj, String str) {
+        this.a = obj;
+        this.b = str;
     }
 
-    public static boolean a() {
-        return DictationAsr.N() && li7.e1().getBoolean("asr_live_captions", false);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof me6)) {
+            return false;
+        }
+        me6 me6Var = (me6) obj;
+        return this.a == me6Var.a && this.b.equals(me6Var.b);
+    }
+
+    public final int hashCode() {
+        return this.b.hashCode() + (System.identityHashCode(this.a) * 31);
     }
 }

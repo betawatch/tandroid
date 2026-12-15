@@ -1,49 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class v4e extends c5e {
-    public final transient int c;
-    public final transient int d;
-    public final /* synthetic */ c5e e;
+public final class v4e {
+    public final j4e a;
+    public final Integer b;
+    public final z4f c;
 
-    public v4e(c5e c5eVar, int i, int i2) {
-        this.e = c5eVar;
-        this.c = i;
-        this.d = i2;
-    }
-
-    @Override // java.util.List
-    public final Object get(int i) {
-        eff.a(i, this.d);
-        return this.e.get(i + this.c);
-    }
-
-    @Override // p4e
-    public final int i() {
-        return this.e.j() + this.c + this.d;
-    }
-
-    @Override // p4e
-    public final int j() {
-        return this.e.j() + this.c;
-    }
-
-    @Override // p4e
-    public final Object[] l() {
-        return this.e.l();
-    }
-
-    @Override // c5e, java.util.List
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final c5e subList(int i, int i2) {
-        eff.b(i, i2, this.d);
-        int i3 = this.c;
-        return this.e.subList(i + i3, i2 + i3);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.d;
+    public /* synthetic */ v4e(pxd pxdVar) {
+        this.a = (j4e) pxdVar.b;
+        this.b = (Integer) pxdVar.c;
+        this.c = (z4f) pxdVar.d;
     }
 }

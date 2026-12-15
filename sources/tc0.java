@@ -1,125 +1,100 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
+import android.app.Activity;
 import android.view.View;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class tc0 extends View {
-    public rc0 a;
-    public final fn b;
-    public boolean c;
-    public boolean d;
-    public final r65 e;
-    public Drawable f;
-    public Drawable h;
-    public boolean n;
-    public Paint r;
-    public Paint s;
-    public boolean w;
-    public final /* synthetic */ wc0 x;
+public final class tc0 extends ag9 {
+    public final ArrayList g3;
+    public final int h3;
+    public int i3;
+    public final js j3;
+    public sc0 k3;
+    public final /* synthetic */ xc0 l3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tc0(wc0 wc0Var, Context context) {
-        super(context);
-        this.x = wc0Var;
-        fn fnVar = new fn(400L, am.H);
-        this.b = fnVar;
-        this.e = new r65();
-        fnVar.a = this;
+    public tc0(xc0 xc0Var, Activity activity) {
+        super(activity, null);
+        byte b;
+        this.l3 = xc0Var;
+        this.g3 = new ArrayList();
+        this.h3 = ov7.d3;
+        this.i3 = -1;
+        lb6 lb6Var = new lb6();
+        lb6Var.i1(0);
+        setLayoutManager(lb6Var);
+        int i = 0;
+        while (true) {
+            b = 1;
+            if (i >= 7) {
+                break;
+            }
+            sc0 sc0Var = new sc0();
+            int i2 = this.h3;
+            this.h3 = i2 + 1;
+            sc0Var.a = i2;
+            int[] iArr = xc0.f0[i];
+            sc0Var.c = iArr[0];
+            sc0Var.d = iArr[1];
+            sc0Var.e = iArr[2];
+            sc0Var.f = iArr[3];
+            this.g3.add(sc0Var);
+            i++;
+        }
+        for (int i3 = 0; i3 < 30; i3++) {
+            sc0 sc0Var2 = new sc0();
+            int i4 = this.h3;
+            this.h3 = i4 + 1;
+            sc0Var2.a = i4;
+            int[] iArr2 = xc0.g0[i3];
+            sc0Var2.c = iArr2[0];
+            sc0Var2.d = iArr2[1];
+            sc0Var2.e = 0;
+            sc0Var2.f = 0;
+            sc0Var2.b = true;
+            this.g3.add(sc0Var2);
+        }
+        setPadding(bm.M(4.0f), 0, bm.M(4.0f), 0);
+        setClipToPadding(false);
+        this.g1 = true;
+        setOnItemClickListener(new u(this, (byte) 6));
+        js jsVar = new js(this, b);
+        this.j3 = jsVar;
+        setAdapter(jsVar);
+        setOverScrollMode(1);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x00b3, code lost:
-    
-        if (r14.n != (r14.d && r14.a == null)) goto L28;
-     */
-    @Override // android.view.View
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void onDraw(Canvas canvas) {
-        Paint paint;
-        super.onDraw(canvas);
-        float f = this.c ? 1.0f : 0.0f;
-        fn fnVar = this.b;
-        fnVar.e(false, f);
-        float measuredWidth = getMeasuredWidth() / 2.0f;
-        float measuredHeight = getMeasuredHeight() / 2.0f;
-        rc0 rc0Var = this.a;
-        if (rc0Var != null) {
-            int i = rc0Var.c;
-            int i2 = rc0Var.d;
-            int i3 = rc0Var.e;
-            int i4 = rc0Var.f;
-            r65 r65Var = this.e;
-            r65Var.d(i, i2, i3, i4);
-            r65Var.b(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-            paint = r65Var.c;
-        } else {
-            if (this.s == null) {
-                Paint paint2 = new Paint(1);
-                this.s = paint2;
-                paint2.setColor(jwb.x0(null, jwb.zf, false));
-            }
-            paint = this.s;
-        }
-        if (fnVar.c == 0.0f) {
-            canvas.drawCircle(measuredWidth, measuredHeight, am.M(15.0f), paint);
-        } else {
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(am.M(2.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, am.O(13.5f), paint);
-            paint.setStyle(Paint.Style.FILL);
-            canvas.drawCircle(measuredWidth, measuredHeight, ah4.A(1.0f, fnVar.c, am.M(5.0f), am.M(10.0f)), paint);
-        }
-        if (this.w) {
-            if (this.h != null) {
-            }
-            this.h = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
-            boolean z = this.d && this.a == null;
-            this.n = z;
-            this.h.setColorFilter(new PorterDuffColorFilter(z ? jwb.x0(null, jwb.Bf, false) : -1, PorterDuff.Mode.SRC_IN));
-            this.h.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.h.getIntrinsicHeight() / 2.0f)), (int) ((this.h.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.h.getIntrinsicHeight() / 2.0f) + measuredHeight));
-            float U1 = am.U1(1.05f, 0.92f, fnVar.c);
-            canvas.save();
-            canvas.scale(U1, U1, measuredWidth, measuredHeight);
-            this.h.draw(canvas);
-            canvas.restore();
-            return;
-        }
-        if (this.d) {
-            if (this.a == null) {
-                if (this.f == null) {
-                    Drawable drawable = getContext().getDrawable(R.drawable.msg_filled_plus);
-                    this.f = drawable;
-                    drawable.setColorFilter(new PorterDuffColorFilter(jwb.x0(null, jwb.Bf, false), PorterDuff.Mode.MULTIPLY));
+    public final void G1(sc0 sc0Var) {
+        int i = 0;
+        while (true) {
+            ArrayList arrayList = this.g3;
+            if (i >= arrayList.size()) {
+                this.k3 = sc0Var;
+                this.i3 = 1;
+                break;
+            } else {
+                if (((sc0) arrayList.get(i)).equals(sc0Var)) {
+                    this.i3 = ((sc0) arrayList.get(i)).a;
+                    break;
                 }
-                this.f.setBounds((int) (measuredWidth - (r1.getIntrinsicWidth() / 2.0f)), (int) (measuredHeight - (this.f.getIntrinsicHeight() / 2.0f)), (int) ((this.f.getIntrinsicWidth() / 2.0f) + measuredWidth), (int) ((this.f.getIntrinsicHeight() / 2.0f) + measuredHeight));
-                this.f.draw(canvas);
-                return;
+                i++;
             }
-            if (this.r == null) {
-                Paint paint3 = new Paint(1);
-                this.r = paint3;
-                paint3.setColor(-1);
-            }
-            this.r.setAlpha(Math.round(Utilities.i(fnVar.c, 1.0f, 0.0f) * 255.0f));
-            canvas.drawCircle(measuredWidth, measuredHeight, am.M(1.5f), this.r);
-            canvas.drawCircle(measuredWidth - (am.M(5.0f) * fnVar.c), measuredHeight, am.M(1.5f), this.r);
-            canvas.drawCircle((am.M(5.0f) * fnVar.c) + measuredWidth, measuredHeight, am.M(1.5f), this.r);
         }
+        this.j3.f();
     }
 
-    @Override // android.view.View
+    @Override // ag9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(this.x.P, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(am.M(48.0f), TLObject.FLAG_30));
+        int size = View.MeasureSpec.getSize(i) / this.j3.b();
+        xc0 xc0Var = this.l3;
+        xc0Var.P = size;
+        if (size < bm.M(39.0f)) {
+            xc0Var.P = bm.M(39.0f);
+        } else if (xc0Var.P > bm.M(150.0f)) {
+            xc0Var.P = bm.M(48.0f);
+        }
+        super.onMeasure(i, i2);
     }
 }

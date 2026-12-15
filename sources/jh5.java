@@ -1,70 +1,238 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.SystemClock;
+import android.text.TextUtils;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class jh5 extends kua {
-    public float O0;
-    public final /* synthetic */ int P0;
-    public final /* synthetic */ mh5 Q0;
+public final class jh5 extends ViewGroup {
+    public static final /* synthetic */ int W = 0;
+    public final long E;
+    public boolean F;
+    public long G;
+    public boolean H;
+    public float I;
+    public long J;
+    public float K;
+    public float L;
+    public boolean M;
+    public final float[] N;
+    public final float[] O;
+    public final float[] P;
+    public float Q;
+    public float R;
+    public int S;
+    public int T;
+    public final bb1 U;
+    public final /* synthetic */ kh5 V;
+    public final String a;
+    public af2 b;
+    public final iwc c;
+    public final za1 d;
+    public final TextView e;
+    public final Paint f;
+    public final RectF h;
+    public TLRPC.GroupCallParticipant n;
+    public boolean r;
+    public volatile long s;
+    public volatile int w;
+    public volatile int x;
+    public long y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jh5(mh5 mh5Var, Context context, int i) {
+    public jh5(kh5 kh5Var, Context context, String str, af2 af2Var) {
         super(context);
-        this.Q0 = mh5Var;
-        this.P0 = i;
+        Context context2;
+        this.V = kh5Var;
+        Paint paint = new Paint(1);
+        this.f = paint;
+        this.h = new RectF();
+        this.E = SystemClock.elapsedRealtime();
+        this.F = false;
+        this.K = 0.0f;
+        this.L = 0.0f;
+        this.N = new float[4];
+        this.O = new float[4];
+        this.P = new float[4];
+        this.U = new bb1(this, (byte) 1);
+        this.a = str;
+        this.b = af2Var;
+        setBackgroundColor(-14999773);
+        setOutlineProvider(new sj((byte) 4));
+        setClipToOutline(true);
+        if (af2Var != null) {
+            context2 = context;
+            iwc iwcVar = new iwc(context2, false, false, false, false);
+            this.c = iwcVar;
+            RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FIT;
+            hwc hwcVar = iwcVar.d;
+            hwcVar.setScalingType(scalingType);
+            hwcVar.setEnableHardwareScaler(true);
+            iwcVar.b0 = (byte) 1;
+            hwcVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), new ih5(this));
+            View view = iwcVar.h;
+            if (view != null) {
+                view.setVisibility(8);
+            }
+            addView(iwcVar);
+        } else {
+            context2 = context;
+            this.c = null;
+        }
+        za1 za1Var = new za1(context2);
+        this.d = za1Var;
+        addView(za1Var);
+        TextView textView = new TextView(context2);
+        this.e = textView;
+        textView.setTextColor(-1);
+        textView.setTextSize(1, 13.0f);
+        textView.setSingleLine();
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setGravity(1);
+        textView.setShadowLayer(bm.M(2.0f), 0.0f, 0.0f, TLObject.FLAG_31);
+        addView(textView);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(bm.M(2.0f));
+        paint.setColor(vxb.v0(null, vxb.Zg, false));
+        setWillNotDraw(false);
+        b();
     }
 
-    @Override // android.view.View
-    public final float getAlpha() {
-        return this.O0;
+    public final void a() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        TLRPC.GroupCallParticipant groupCallParticipant = this.n;
+        if (groupCallParticipant != null && sharedInstance != null) {
+            sharedInstance.removeExtraRemoteSink(groupCallParticipant, this.r, this.U);
+        }
+        this.n = null;
+        iwc iwcVar = this.c;
+        if (iwcVar != null) {
+            iwcVar.d.e();
+        }
     }
 
-    @Override // android.view.View
-    public final void setAlpha(float f) {
-        this.O0 = f;
-        mh5 mh5Var = this.Q0;
-        kua[] kuaVarArr = mh5Var.d;
-        if (this.P0 != 4) {
-            super.setAlpha((1.0f - kuaVarArr[4].getFullAlpha()) * f);
+    public final void b() {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        af2 af2Var = this.b;
+        if (af2Var == null || this.c == null || this.n != null || sharedInstance == null || !sharedInstance.addExtraRemoteSink(af2Var.a, af2Var.b, this.U)) {
             return;
         }
-        float fullAlpha = kuaVarArr[4].getFullAlpha();
-        if (mh5Var.c()) {
-            float f2 = mh5Var.f0;
-            if (f2 > 0.0f) {
-                super.setAlpha(1.0f - f2);
+        af2 af2Var2 = this.b;
+        this.n = af2Var2.a;
+        this.r = af2Var2.b;
+    }
+
+    public final void c(boolean z) {
+        af2 af2Var;
+        int i;
+        int i2;
+        int i3 = this.w;
+        int i4 = this.x;
+        if (i3 > 0 && i4 > 0) {
+            this.K = i3 / i4;
+            return;
+        }
+        iwc iwcVar = this.c;
+        if (iwcVar != null) {
+            hwc hwcVar = iwcVar.d;
+            if (hwcVar.c.P && (i = hwcVar.e) > 0 && (i2 = hwcVar.f) > 0) {
+                this.K = i / i2;
                 return;
             }
         }
-        if (fullAlpha > 0.0f) {
-            super.setAlpha(Math.max(f, fullAlpha));
-        } else {
-            super.setAlpha(f);
+        if (!z || this.K > 0.0f || (af2Var = this.b) == null) {
+            return;
+        }
+        float f = af2Var.c;
+        if (f > 0.0f) {
+            this.K = f;
         }
     }
 
-    @Override // kua
-    public final void setFullAlpha(float f) {
-        super.setFullAlpha(f);
-        int i = 0;
-        while (true) {
-            kua[] kuaVarArr = this.Q0.d;
-            if (i >= kuaVarArr.length) {
-                return;
-            }
-            kua kuaVar = kuaVarArr[i];
-            kuaVar.setAlpha(kuaVar.getAlpha());
-            i++;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        long uptimeMillis = SystemClock.uptimeMillis();
+        long j = this.J;
+        long min = j == 0 ? 16L : Math.min(48L, uptimeMillis - j);
+        this.J = uptimeMillis;
+        float f = (this.H && this.F) ? 1.0f : 0.0f;
+        float f2 = this.I;
+        float min2 = (Math.min(1.0f, min / 150.0f) * (f - f2)) + f2;
+        this.I = min2;
+        if (min2 > 0.01f) {
+            Paint paint = this.f;
+            float strokeWidth = paint.getStrokeWidth() / 2.0f;
+            RectF rectF = this.h;
+            rectF.set(strokeWidth, strokeWidth, getWidth() - strokeWidth, getHeight() - strokeWidth);
+            paint.setAlpha((int) (this.I * 255.0f));
+            canvas.drawRoundRect(rectF, bm.M(4.0f), bm.M(4.0f), paint);
         }
+        if (Math.abs(f - this.I) > 0.01f) {
+            invalidate();
+        } else {
+            this.I = f;
+            this.J = 0L;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        this.d.layout(0, 0, i5, i6);
+        iwc iwcVar = this.c;
+        if (iwcVar != null) {
+            int measuredWidth = iwcVar.getMeasuredWidth();
+            int measuredHeight = iwcVar.getMeasuredHeight();
+            int i7 = (i5 - measuredWidth) / 2;
+            int i8 = (i6 - measuredHeight) / 2;
+            iwcVar.layout(i7, i8, i7 + measuredWidth, i8 + measuredHeight);
+            float max = Math.max(i5 / measuredWidth, i6 / measuredHeight);
+            iwcVar.setScaleX(max);
+            iwcVar.setScaleY(max);
+        }
+        int i9 = i5 >= bm.M(72.0f) && i6 >= bm.M(48.0f) ? 0 : 8;
+        TextView textView = this.e;
+        textView.setVisibility(i9);
+        int M = (i6 - bm.M(6.0f)) - textView.getMeasuredHeight();
+        textView.layout(bm.M(6.0f), M, textView.getMeasuredWidth() + bm.M(6.0f), textView.getMeasuredHeight() + M);
+        invalidateOutline();
     }
 
     @Override // android.view.View
-    public final void setTranslationY(float f) {
-        if (this.P0 == 4 && getFullAlpha() > 0.0f) {
-            f = 0.0f;
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        this.d.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
+        this.e.measure(View.MeasureSpec.makeMeasureSpec(Math.max(0, size - bm.M(12.0f)), TLObject.FLAG_30), 0);
+        iwc iwcVar = this.c;
+        if (iwcVar != null) {
+            int i3 = this.S;
+            if (i3 > 0) {
+                size = i3;
+            }
+            int i4 = this.T;
+            if (i4 > 0) {
+                size2 = i4;
+            }
+            if (iwcVar.getMeasuredWidth() == size && iwcVar.getMeasuredHeight() == size2 && !iwcVar.isLayoutRequested()) {
+                return;
+            }
+            iwcVar.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
         }
-        super.setTranslationY(f);
     }
 }

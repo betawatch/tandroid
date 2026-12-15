@@ -1,40 +1,26 @@
 // default package
 
+import android.text.style.ClickableSpan;
 import android.view.View;
-import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ed2 implements xm {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class ed2 extends ClickableSpan {
+    public final TLRPC.User a;
+    public final /* synthetic */ fd2 b;
 
-    public /* synthetic */ ed2(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public ed2(fd2 fd2Var, TLRPC.User user) {
+        this.b = fd2Var;
+        this.a = user;
     }
 
-    @Override // xm
-    public final void invalidate() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((td2) obj).t2();
-                break;
-            case 1:
-                Iterator it = ((me5) obj).i.iterator();
-                while (it.hasNext()) {
-                    ((View) it.next()).invalidate();
-                }
-                break;
-            default:
-                n8a n8aVar = (n8a) obj;
-                if (!do5.b && n8aVar.getParent() != null) {
-                    ((View) n8aVar.getParent()).invalidate();
-                    break;
-                }
-                break;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        yd2 yd2Var = this.b.a;
+        sd2 sd2Var = yd2Var.kb;
+        if (sd2Var != null) {
+            sd2Var.d0(yd2Var, this.a, 0.0f, 0.0f);
         }
     }
 }

@@ -1,39 +1,17 @@
 // default package
 
-import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class q0b implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d3b b;
-    public final /* synthetic */ hw1 c;
-    public final /* synthetic */ long d;
+public final class q0b {
+    public final TL_stars.starGiftAttributeBackdrop a;
+    public final TL_stars.starGiftAttributePattern b;
+    public final TL_stars.starGiftAttributeModel c;
 
-    public /* synthetic */ q0b(d3b d3bVar, hw1 hw1Var, long j, byte b) {
-        this.a = b;
-        this.b = d3bVar;
-        this.c = hw1Var;
-        this.d = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.d;
-        hw1 hw1Var = this.c;
-        d3b d3bVar = this.b;
-        switch (b) {
-            case 0:
-                e41 I = m41.b0(hw1Var).I(R.raw.forward, jh6.M0(2131749838, null), am.V2(jh6.a0(null, null, 2131749839, d3bVar.o1(), fi3.s(j))));
-                I.u = true;
-                I.j();
-                break;
-            default:
-                e41 I2 = m41.b0(hw1Var).I(R.raw.forward, jh6.M0(2131749838, null), am.V2(jh6.a0(null, null, 2131749839, d3bVar.o1(), fi3.s(j))));
-                I2.u = true;
-                I2.j();
-                break;
-        }
+    public q0b(TL_stars.starGiftAttributeBackdrop stargiftattributebackdrop, TL_stars.starGiftAttributePattern stargiftattributepattern, TL_stars.starGiftAttributeModel stargiftattributemodel) {
+        this.a = stargiftattributebackdrop;
+        this.b = stargiftattributepattern;
+        this.c = stargiftattributemodel;
     }
 }

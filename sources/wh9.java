@@ -1,26 +1,11 @@
 // default package
 
-import android.net.Uri;
-import java.net.URL;
-
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class wh9 {
-    public final qs a;
-    public final qz2 b;
+public interface wh9 {
+    int a();
 
-    public wh9(qs qsVar, qz2 qz2Var) {
-        qsVar.getClass();
-        qz2Var.getClass();
-        this.a = qsVar;
-        this.b = qz2Var;
-    }
+    void b(vh9 vh9Var);
 
-    public final URL a() {
-        Uri.Builder appendPath = new Uri.Builder().scheme("https").authority("firebase-settings.crashlytics.com").appendPath("spi").appendPath("v2").appendPath("platforms").appendPath("android").appendPath("gmp");
-        qs qsVar = this.a;
-        Uri.Builder appendPath2 = appendPath.appendPath(qsVar.a).appendPath("settings");
-        rk rkVar = qsVar.b;
-        return new URL(appendPath2.appendQueryParameter("build_version", rkVar.c).appendQueryParameter("display_version", rkVar.b).build().toString());
-    }
+    void c();
 }

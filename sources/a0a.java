@@ -1,48 +1,48 @@
 // default package
 
-import java.util.Iterator;
+import android.os.SystemClock;
+import org.webrtc.VideoFrame;
+import org.webrtc.VideoSink;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class a0a extends b0a implements Iterator {
-    public zz9 a;
-    public boolean b = true;
-    public final /* synthetic */ c0a c;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes2.dex */
+public final class a0a implements VideoSink {
+    public volatile bn8 a;
+    public volatile hwc b;
+    public volatile int c;
+    public volatile int d;
+    public volatile long e;
+    public final fv9 f = new fv9(this, 8);
+    public final /* synthetic */ d0a h;
 
-    public a0a(c0a c0aVar) {
-        this.c = c0aVar;
+    public a0a(d0a d0aVar) {
+        this.h = d0aVar;
     }
 
-    @Override // b0a
-    public final void a(zz9 zz9Var) {
-        zz9 zz9Var2 = this.a;
-        if (zz9Var == zz9Var2) {
-            zz9 zz9Var3 = zz9Var2.d;
-            this.a = zz9Var3;
-            this.b = zz9Var3 == null;
-        }
+    public final boolean a(long j) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        return this.e < j ? elapsedRealtime - j < 700 : elapsedRealtime - this.e < 5000;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        if (this.b) {
-            return this.c.a != null;
+    @Override // org.webrtc.VideoSink
+    public final void onFrame(VideoFrame videoFrame) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = elapsedRealtime - this.e > 5000;
+        this.e = elapsedRealtime;
+        int rotatedWidth = videoFrame.getRotatedWidth();
+        int rotatedHeight = videoFrame.getRotatedHeight();
+        if (rotatedWidth != this.c || rotatedHeight != this.d || z) {
+            this.c = rotatedWidth;
+            this.d = rotatedHeight;
+            bm.f3(this.f);
         }
-        zz9 zz9Var = this.a;
-        return (zz9Var == null || zz9Var.c == null) ? false : true;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.b) {
-            this.b = false;
-            zz9 zz9Var = this.c.a;
-            this.a = zz9Var;
-            return zz9Var;
+        bn8 bn8Var = this.a;
+        hwc hwcVar = this.b;
+        if (bn8Var != null) {
+            bn8Var.onFrame(videoFrame);
         }
-        zz9 zz9Var2 = this.a;
-        zz9 zz9Var3 = zz9Var2 != null ? zz9Var2.c : null;
-        this.a = zz9Var3;
-        return zz9Var3;
+        if (hwcVar != null) {
+            hwcVar.onFrame(videoFrame);
+        }
     }
 }

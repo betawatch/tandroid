@@ -1,36 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class t74 {
-    public final double a;
-    public final s74 b = new s74(9.0d);
-    public final s74 c = new s74(3.0d);
-    public final s74 d = new s74(9.0d);
+public final class t74 implements aob, e79 {
+    public final HashMap a = new HashMap();
+    public ArrayDeque b = new ArrayDeque();
+    public final Executor c;
 
-    public t74(double d) {
-        this.a = d;
+    public t74(Executor executor) {
+        this.c = executor;
     }
 
-    public final double a() {
-        s74 s74Var = this.c;
-        return s74Var.c >= 0.001d ? Math.min(s74Var.a(), this.b.a()) : this.a;
-    }
-
-    public final double b() {
-        s74 s74Var = this.d;
-        if (s74Var.c >= 0.001d) {
-            return s74Var.a();
+    public final void a(im4 im4Var) {
+        Executor executor = this.c;
+        synchronized (this) {
+            executor.getClass();
+            if (!this.a.containsKey(m93.class)) {
+                this.a.put(m93.class, new ConcurrentHashMap());
+            }
+            ((ConcurrentHashMap) this.a.get(m93.class)).put(im4Var, executor);
         }
-        return 100.0d;
-    }
-
-    public final void c(double d, long j) {
-        if (j <= 0) {
-            return;
-        }
-        double max = (j * 8.0d) / (Math.max(d, 50.0d) / 1000.0d);
-        this.c.b(1.0d, max);
-        this.b.b(1.0d, max);
     }
 }

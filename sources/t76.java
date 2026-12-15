@@ -1,99 +1,60 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.RelativeLayout;
-import java.util.WeakHashMap;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.ActionBarLayout;
+import android.content.Context;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class t76 extends RelativeLayout {
-    public xv5 a;
-    public boolean b;
-    public final /* synthetic */ LaunchActivity c;
+public final /* synthetic */ class t76 implements qmc {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t76(LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity2);
-        this.c = launchActivity;
-        this.a = xv5.e;
-        c35 c35Var = new c35((Object) this, (byte) 25);
-        WeakHashMap weakHashMap = qpc.a;
-        ipc.i(this, c35Var);
+    public /* synthetic */ t76(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ActionBarLayout actionBarLayout = this.c.q0;
-        if (actionBarLayout != null) {
-            actionBarLayout.O(canvas, this);
+    @Override // qmc
+    public final void a(Object obj) {
+        e lastFragment;
+        byte b = this.a;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                TLRPC.User user = (TLRPC.User) obj;
+                String str = LaunchActivity.D1;
+                ij7.s1(launchActivity.P).H3(null, user, null, 0, null, false, false);
+                break;
+            default:
+                boolean booleanValue = ((Boolean) obj).booleanValue();
+                String str2 = LaunchActivity.D1;
+                if (launchActivity.p0 != null && booleanValue && we6.c() < 100 && (lastFragment = launchActivity.p0.getLastFragment()) != null && !(lastFragment instanceof ef6)) {
+                    int b2 = we6.b();
+                    m41 b0 = m41.b0(lastFragment);
+                    mi0 mi0Var = new mi0(b2 / 100.0f, lastFragment.getThemedColor(vxb.S5));
+                    String M0 = fi6.M0(2131748433, null);
+                    String a0 = fi6.a0("LowPowerEnabledSubtitle", null, 2131748434, String.format("%d%%", Integer.valueOf(b2)));
+                    String M02 = fi6.M0(2131751394, null);
+                    i66 i66Var = new i66(launchActivity, (byte) 11);
+                    b0.getClass();
+                    Context X = b0.X();
+                    rxb rxbVar = b0.c;
+                    b41 b41Var = new b41(X, rxbVar);
+                    b41Var.a.setImageDrawable(mi0Var);
+                    b41Var.b.setText(M0);
+                    b41Var.c.setText(a0);
+                    c41 c41Var = new c41(rxbVar, b0.X(), true);
+                    c41Var.e(M02);
+                    c41Var.b = i66Var;
+                    b41Var.setButton(c41Var);
+                    e41 b3 = b0.b(b41Var, 2750);
+                    b3.j = 5000;
+                    b3.j();
+                    break;
+                }
+                break;
         }
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int measuredWidth = getMeasuredWidth();
-        getMeasuredHeight();
-        LaunchActivity launchActivity = this.c;
-        if (launchActivity.N0) {
-            launchActivity.p0.getView().layout(0, 0, launchActivity.p0.getView().getMeasuredWidth(), launchActivity.p0.getView().getMeasuredHeight());
-        } else {
-            xv5 xv5Var = this.a;
-            int n1 = am.n1(measuredWidth, xv5Var.a, xv5Var.c);
-            launchActivity.p0.getView().layout(0, 0, launchActivity.p0.getView().getMeasuredWidth(), launchActivity.p0.getView().getMeasuredHeight());
-            launchActivity.r0.getView().layout(n1, 0, launchActivity.r0.getView().getMeasuredWidth() + n1, launchActivity.r0.getView().getMeasuredHeight());
-        }
-        int measuredWidth2 = (measuredWidth - launchActivity.q0.getView().getMeasuredWidth()) / 2;
-        int M = am.M(8.0f) + this.a.b;
-        launchActivity.q0.getView().layout(measuredWidth2, M, launchActivity.q0.getView().getMeasuredWidth() + measuredWidth2, launchActivity.q0.getView().getMeasuredHeight() + M);
-        ha1 ha1Var = launchActivity.u0;
-        ha1Var.layout(0, 0, ha1Var.getMeasuredWidth(), launchActivity.u0.getMeasuredHeight());
-        FrameLayout frameLayout = launchActivity.t0;
-        frameLayout.layout(0, 0, frameLayout.getMeasuredWidth(), launchActivity.t0.getMeasuredHeight());
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.b = true;
-        int size = View.MeasureSpec.getSize(i);
-        int size2 = View.MeasureSpec.getSize(i2);
-        setMeasuredDimension(size, size2);
-        String str = LaunchActivity.D1;
-        boolean z = am.E;
-        byte b = 0;
-        LaunchActivity launchActivity = this.c;
-        if ((!z && (!am.Q1() || launchActivity.getResources().getConfiguration().orientation == 2)) == launchActivity.N0 && !launchActivity.O0) {
-            launchActivity.O0 = true;
-            am.f3(new s76(this, b));
-        }
-        if (launchActivity.N0) {
-            launchActivity.p0.getView().measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        } else {
-            xv5 xv5Var = this.a;
-            int n1 = am.n1(size, xv5Var.a, xv5Var.c);
-            launchActivity.p0.getView().measure(View.MeasureSpec.makeMeasureSpec(n1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-            launchActivity.r0.getView().measure(View.MeasureSpec.makeMeasureSpec(size - n1, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        }
-        launchActivity.u0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        launchActivity.t0.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-        ViewGroup view = launchActivity.q0.getView();
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.min(am.M(500.0f), size - am.M(16.0f)), TLObject.FLAG_30);
-        xv5 xv5Var2 = this.a;
-        view.measure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(((size2 - xv5Var2.b) - xv5Var2.d) - am.M(16.0f), TLObject.FLAG_30));
-        this.b = false;
-    }
-
-    @Override // android.widget.RelativeLayout, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.b) {
-            return;
-        }
-        super.requestLayout();
     }
 }

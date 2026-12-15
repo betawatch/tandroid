@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes.dex */
-public final class k0a {
-    public final sr4 a;
-    public final xt3 b;
+import android.view.Surface;
 
-    public k0a(sr4 sr4Var, xt3 xt3Var) {
-        this.a = sr4Var;
-        this.b = xt3Var;
-    }
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes3.dex */
+public interface k0a {
+    void a(int i, int i2);
+
+    boolean b();
+
+    Surface getSurface();
 }

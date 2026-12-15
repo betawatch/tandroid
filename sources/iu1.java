@@ -1,64 +1,51 @@
 // default package
 
-import android.text.style.CharacterStyle;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes2.dex */
-public final class iu1 extends u11 {
-    public final /* synthetic */ byte d = 1;
-    public final /* synthetic */ View e;
-    public final /* synthetic */ Object f;
+public final /* synthetic */ class iu1 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ xa7 b;
 
-    public iu1(lu1 lu1Var, mm1 mm1Var) {
-        this.f = lu1Var;
-        this.e = mm1Var;
+    public /* synthetic */ iu1(nga ngaVar, xa7 xa7Var) {
+        this.a = (byte) 2;
+        this.b = xa7Var;
     }
 
-    @Override // u11
-    public final void c(boolean z) {
-        byte b = this.d;
-        View view = this.e;
+    @Override // java.lang.Runnable
+    public final void run() {
+        TLRPC.Message message;
+        byte b = this.a;
+        xa7 xa7Var = this.b;
         switch (b) {
             case 0:
-                if (!z) {
-                    am.g3(new ek1(this, (mm1) view, (byte) 22), 250L);
+                xa7Var.q = false;
+                break;
+            case 1:
+                tcc.f(xa7Var);
+                break;
+            case 2:
+                if (xa7Var != null && (message = xa7Var.k) != null) {
+                    message.reqId = 0;
+                    break;
+                }
+                break;
+            case 3:
+                x50 x50Var = (x50) vxb.Y4.remove(xa7Var);
+                if (x50Var != null) {
+                    x50Var.i = null;
                     break;
                 }
                 break;
             default:
-                if (!z) {
-                    am.g3(new qa7((hc6) view, (byte) 18), 240L);
-                    break;
-                }
+                ov7.f(xa7Var.K1).k(ov7.C1, xa7Var);
                 break;
         }
     }
 
-    @Override // u11
-    public final void d() {
-        byte b = this.d;
-        Object obj = this.f;
-        View view = this.e;
-        switch (b) {
-            case 0:
-                qu1 qu1Var = ((lu1) obj).a;
-                mm1 mm1Var = (mm1) view;
-                qu1Var.R.yc = mm1Var.getMessageObject().f1();
-                hw1 hw1Var = qu1Var.R;
-                hw1Var.zc = 4;
-                hw1Var.Ac = null;
-                mm1Var.getMessageObject().r = true;
-                mm1Var.invalidate();
-                break;
-            default:
-                ((hc6) view).setLoading((CharacterStyle) obj);
-                break;
-        }
-    }
-
-    public iu1(hc6 hc6Var, CharacterStyle characterStyle) {
-        this.e = hc6Var;
-        this.f = characterStyle;
+    public /* synthetic */ iu1(xa7 xa7Var, byte b) {
+        this.a = b;
+        this.b = xa7Var;
     }
 }

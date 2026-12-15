@@ -1,49 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class swd implements ayd {
-    public final byte a;
+public final class swd implements cz7 {
+    public static final swd a = new swd();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public swd(int i) {
-        this.a = i;
+    static {
+        c4c.y(c4c.o(snd.class, c4c.s(c4c.o(snd.class, c4c.s(c4c.o(snd.class, new lmd(1)), 2)), 3)));
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return ayd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // j64
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof ayd)) {
-            return false;
-        }
-        ayd aydVar = (ayd) obj;
-        return this.a == aydVar.zza() && uxd.a.equals(aydVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (uxd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + uxd.a + ')';
-    }
-
-    @Override // ayd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // ayd
-    public final uxd zzb() {
-        return uxd.a;
+        throw null;
     }
 }

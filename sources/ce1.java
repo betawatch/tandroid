@@ -1,20 +1,63 @@
 // default package
 
-import java.util.HashSet;
+import androidx.car.app.g;
+import androidx.car.app.media.OpenMicrophoneResponse;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
-public final class ce1 {
-    public static final ce1 b = new ce1(new int[]{0, 1, 2, 3, 4, 5, 6, 7});
-    public final HashSet a = new HashSet();
+public abstract class ce1 {
+    public static final int AUDIO_CONTENT_BUFFER_SIZE = 512;
+    public static final String AUDIO_CONTENT_MIME = "audio/l16";
+    public static final int AUDIO_CONTENT_SAMPLING_RATE = 16000;
+    private static final int RECORDSTATE_RECORDING = 1;
+    private static final int RECORDSTATE_REMOTE_CLOSED = 2;
+    private static final int RECORDSTATE_STOPPED = 0;
+    private final g mCarContext;
+    private OpenMicrophoneResponse mOpenMicrophoneResponse;
+    private int mRecordingState = 0;
+    private final Object mRecordingStateLock = new Object();
 
-    static {
-        new ce1(new int[]{1, 2, 3, 4, 5, 6, 7});
+    public static ce1 create(g gVar) {
+        throw null;
     }
 
-    public ce1(int[] iArr) {
-        for (int i : iArr) {
-            this.a.add(Integer.valueOf(i));
+    public int read(byte[] bArr, int i, int i2) {
+        synchronized (this.mRecordingStateLock) {
+            int i3 = this.mRecordingState;
+            if (i3 == 0) {
+                throw new IllegalStateException("Called read before calling startRecording or after calling stopRecording");
+            }
+            if (i3 != 2) {
+                return readInternal(bArr, i, i2);
+            }
+            return -1;
         }
     }
+
+    public abstract int readInternal(byte[] bArr, int i, int i2);
+
+    public void startRecording() {
+        synchronized (this.mRecordingStateLock) {
+            if (this.mRecordingState == 0) {
+                throw null;
+            }
+            throw new IllegalStateException("Cannot start recording if it has started and not been stopped");
+        }
+    }
+
+    public void stopRecording() {
+        synchronized (this.mRecordingStateLock) {
+            OpenMicrophoneResponse openMicrophoneResponse = this.mOpenMicrophoneResponse;
+            if (openMicrophoneResponse != null) {
+                if (this.mRecordingState != 2) {
+                    openMicrophoneResponse.getCarAudioCallback().onStopRecording();
+                }
+                this.mOpenMicrophoneResponse = null;
+            }
+            stopRecordingInternal();
+            this.mRecordingState = 0;
+        }
+    }
+
+    public abstract void stopRecordingInternal();
 }

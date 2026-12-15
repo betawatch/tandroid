@@ -1,51 +1,448 @@
 // default package
 
-import android.graphics.BitmapShader;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Shader;
+import android.content.Intent;
+import android.content.res.Configuration;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Trace;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
-/* loaded from: classes3.dex */
-public final class at2 extends ys2 {
-    public int d;
-    public boolean e;
-    public final /* synthetic */ byte f;
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
+/* loaded from: classes.dex */
+public abstract class at2 extends zs2 implements trc, wk5, p2a {
+    public final CopyOnWriteArrayList E;
+    public final CopyOnWriteArrayList F;
+    public final CopyOnWriteArrayList G;
+    public final CopyOnWriteArrayList H;
+    public boolean I;
+    public boolean J;
+    public final jz2 b;
+    public final jp3 c;
+    public final x96 d;
+    public final oy e;
+    public src f;
+    public q2a h;
+    public a08 n;
+    public final ys2 r;
+    public final oy s;
+    public final AtomicInteger w;
+    public final us2 x;
+    public final CopyOnWriteArrayList y;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ at2(byte b) {
-        super((byte) 0);
-        this.f = b;
+    public at2() {
+        jz2 jz2Var = new jz2();
+        this.b = jz2Var;
+        this.c = new jp3(new pe2(this, (byte) 11));
+        x96 x96Var = new x96(this);
+        this.d = x96Var;
+        oy oyVar = new oy(this);
+        this.e = oyVar;
+        this.n = null;
+        ys2 ys2Var = new ys2(this);
+        this.r = ys2Var;
+        byte b = 0;
+        this.s = new oy(ys2Var, new rs2(this, b));
+        this.w = new AtomicInteger();
+        this.x = new us2(this);
+        this.y = new CopyOnWriteArrayList();
+        this.E = new CopyOnWriteArrayList();
+        this.F = new CopyOnWriteArrayList();
+        this.G = new CopyOnWriteArrayList();
+        this.H = new CopyOnWriteArrayList();
+        this.I = false;
+        this.J = false;
+        x96Var.a(new vs2(this, b));
+        x96Var.a(new vs2(this, (byte) 1));
+        x96Var.a(new vs2(this, (byte) 2));
+        oyVar.f();
+        csd.b(this);
+        if (Build.VERSION.SDK_INT <= 23) {
+            vs2 vs2Var = new vs2();
+            vs2Var.b = this;
+            x96Var.a(vs2Var);
+        }
+        ((op) oyVar.d).f("android:support:activity-result", new ss2(this, b));
+        ts2 ts2Var = new ts2(this, b);
+        if (((at2) jz2Var.c) != null) {
+            ts2Var.a();
+        }
+        ((CopyOnWriteArraySet) jz2Var.b).add(ts2Var);
     }
 
-    @Override // n4d
-    public final void E(Canvas canvas, b4d b4dVar) {
-        switch (this.f) {
-            case 0:
-                h(canvas, b4dVar, b4dVar.b(), -16777216);
-                break;
-            default:
-                h(canvas, b4dVar, b4dVar.e(), b4dVar.j);
-                break;
+    @Override // android.app.Activity
+    public final void addContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        q();
+        this.r.a(getWindow().getDecorView());
+        super.addContentView(view, layoutParams);
+    }
+
+    @Override // wk5
+    public final rrc c() {
+        q2a q2aVar = this.h;
+        if (q2aVar == null) {
+            q2aVar = new q2a(getApplication(), this, getIntent() != null ? getIntent().getExtras() : null);
+            this.h = q2aVar;
+        }
+        return q2aVar;
+    }
+
+    @Override // wk5
+    public final xp7 d() {
+        xp7 xp7Var = new xp7();
+        LinkedHashMap linkedHashMap = (LinkedHashMap) xp7Var.a;
+        if (getApplication() != null) {
+            linkedHashMap.put(qrc.I, getApplication());
+        }
+        linkedHashMap.put(csd.a, this);
+        linkedHashMap.put(csd.b, this);
+        if (getIntent() != null && getIntent().getExtras() != null) {
+            linkedHashMap.put(csd.c, getIntent().getExtras());
+        }
+        return xp7Var;
+    }
+
+    @Override // trc
+    public final src f() {
+        if (getApplication() == null) {
+            irb.b("Your activity is not yet attached to the Application instance. You can't request ViewModel before onCreate call.");
+            return null;
+        }
+        src srcVar = this.f;
+        if (srcVar != null) {
+            return srcVar;
+        }
+        xs2 xs2Var = (xs2) getLastNonConfigurationInstance();
+        if (xs2Var != null) {
+            this.f = xs2Var.a;
+        }
+        src srcVar2 = this.f;
+        if (srcVar2 != null) {
+            return srcVar2;
+        }
+        src srcVar3 = new src();
+        this.f = srcVar3;
+        return srcVar3;
+    }
+
+    @Override // p2a
+    public final op g() {
+        return (op) this.e.d;
+    }
+
+    @Override // v96
+    public final x96 m() {
+        return this.d;
+    }
+
+    public final void o(fw2 fw2Var) {
+        this.y.add(fw2Var);
+    }
+
+    @Override // android.app.Activity
+    public void onActivityResult(int i, int i2, Intent intent) {
+        if (this.x.a(i, i2, intent)) {
+            return;
+        }
+        super.onActivityResult(i, i2, intent);
+    }
+
+    @Override // android.app.Activity
+    public void onBackPressed() {
+        p().a();
+    }
+
+    @Override // android.app.Activity, android.content.ComponentCallbacks
+    public void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        Iterator it = this.y.iterator();
+        while (it.hasNext()) {
+            ((fw2) it.next()).accept(configuration);
         }
     }
 
-    public final void h(Canvas canvas, b4d b4dVar, int i, int i2) {
-        f(b4dVar.k, b4dVar);
-        Paint paint = (Paint) this.a;
-        Shader shader = paint.getShader();
-        BitmapShader bitmapShader = ((kka) this.b).d;
-        if (shader != bitmapShader) {
-            paint.setShader(bitmapShader);
+    @Override // zs2, android.app.Activity
+    public void onCreate(Bundle bundle) {
+        this.e.g(bundle);
+        jz2 jz2Var = this.b;
+        jz2Var.getClass();
+        jz2Var.c = this;
+        Iterator it = ((CopyOnWriteArraySet) jz2Var.b).iterator();
+        while (it.hasNext()) {
+            ((ts2) it.next()).a();
         }
-        if (!this.e || this.d != i2) {
-            this.e = true;
-            this.d = i2;
-            paint.setColorFilter(new PorterDuffColorFilter(i2, PorterDuff.Mode.DST_OVER));
+        super.onCreate(bundle);
+        int i = ok9.b;
+        mk9.b(this);
+    }
+
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean onCreatePanelMenu(int i, Menu menu) {
+        if (i != 0) {
+            return true;
         }
-        paint.setColor(i);
-        c(canvas, b4dVar);
+        super.onCreatePanelMenu(i, menu);
+        getMenuInflater();
+        Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
+        while (it.hasNext()) {
+            ((yt4) it.next()).a.k();
+        }
+        return true;
+    }
+
+    @Override // android.app.Activity, android.view.Window.Callback
+    public boolean onMenuItemSelected(int i, MenuItem menuItem) {
+        if (super.onMenuItemSelected(i, menuItem)) {
+            return true;
+        }
+        if (i == 0) {
+            Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
+            while (it.hasNext()) {
+                if (((yt4) it.next()).a.p()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.app.Activity
+    public final void onMultiWindowModeChanged(boolean z, Configuration configuration) {
+        this.I = true;
+        try {
+            super.onMultiWindowModeChanged(z, configuration);
+            this.I = false;
+            Iterator it = this.G.iterator();
+            while (it.hasNext()) {
+                fw2 fw2Var = (fw2) it.next();
+                configuration.getClass();
+                fw2Var.accept(new kp7(z));
+            }
+        } catch (Throwable th) {
+            this.I = false;
+            throw th;
+        }
+    }
+
+    @Override // android.app.Activity
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        Iterator it = this.F.iterator();
+        while (it.hasNext()) {
+            ((fw2) it.next()).accept(intent);
+        }
+    }
+
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final void onPanelClosed(int i, Menu menu) {
+        Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
+        while (it.hasNext()) {
+            ((yt4) it.next()).a.q();
+        }
+        super.onPanelClosed(i, menu);
+    }
+
+    @Override // android.app.Activity
+    public void onPictureInPictureModeChanged(boolean z, Configuration configuration) {
+        this.J = true;
+        try {
+            super.onPictureInPictureModeChanged(z, configuration);
+            this.J = false;
+            Iterator it = this.H.iterator();
+            while (it.hasNext()) {
+                fw2 fw2Var = (fw2) it.next();
+                configuration.getClass();
+                fw2Var.accept(new im8(z));
+            }
+        } catch (Throwable th) {
+            this.J = false;
+            throw th;
+        }
+    }
+
+    @Override // android.app.Activity, android.view.Window.Callback
+    public final boolean onPreparePanel(int i, View view, Menu menu) {
+        if (i != 0) {
+            return true;
+        }
+        super.onPreparePanel(i, view, menu);
+        Iterator it = ((CopyOnWriteArrayList) this.c.c).iterator();
+        while (it.hasNext()) {
+            ((yt4) it.next()).a.t();
+        }
+        return true;
+    }
+
+    @Override // android.app.Activity
+    public void onRequestPermissionsResult(int i, String[] strArr, int[] iArr) {
+        if (this.x.a(i, -1, new Intent().putExtra("androidx.activity.result.contract.extra.PERMISSIONS", strArr).putExtra("androidx.activity.result.contract.extra.PERMISSION_GRANT_RESULTS", iArr))) {
+            return;
+        }
+        super.onRequestPermissionsResult(i, strArr, iArr);
+    }
+
+    @Override // android.app.Activity
+    public final Object onRetainNonConfigurationInstance() {
+        xs2 xs2Var;
+        src srcVar = this.f;
+        if (srcVar == null && (xs2Var = (xs2) getLastNonConfigurationInstance()) != null) {
+            srcVar = xs2Var.a;
+        }
+        if (srcVar == null) {
+            return null;
+        }
+        xs2 xs2Var2 = new xs2();
+        xs2Var2.a = srcVar;
+        return xs2Var2;
+    }
+
+    @Override // zs2, android.app.Activity
+    public void onSaveInstanceState(Bundle bundle) {
+        x96 x96Var = this.d;
+        if (x96Var != null) {
+            x96Var.d("setCurrentState");
+            x96Var.f(m96.c);
+        }
+        super.onSaveInstanceState(bundle);
+        this.e.h(bundle);
+    }
+
+    @Override // android.app.Activity, android.content.ComponentCallbacks2
+    public final void onTrimMemory(int i) {
+        super.onTrimMemory(i);
+        Iterator it = this.E.iterator();
+        while (it.hasNext()) {
+            ((fw2) it.next()).accept(Integer.valueOf(i));
+        }
+    }
+
+    public final a08 p() {
+        if (this.n == null) {
+            this.n = new a08(new p1(this, (byte) 20));
+            this.d.a(new vs2(this, (byte) 3));
+        }
+        return this.n;
+    }
+
+    public final void q() {
+        View decorView = getWindow().getDecorView();
+        decorView.getClass();
+        decorView.setTag(R.id.view_tree_lifecycle_owner, this);
+        View decorView2 = getWindow().getDecorView();
+        decorView2.getClass();
+        decorView2.setTag(R.id.view_tree_view_model_store_owner, this);
+        View decorView3 = getWindow().getDecorView();
+        decorView3.getClass();
+        decorView3.setTag(R.id.view_tree_saved_state_registry_owner, this);
+        View decorView4 = getWindow().getDecorView();
+        decorView4.getClass();
+        decorView4.setTag(R.id.view_tree_on_back_pressed_dispatcher_owner, this);
+        View decorView5 = getWindow().getDecorView();
+        decorView5.getClass();
+        decorView5.setTag(R.id.report_drawn, this);
+    }
+
+    @Override // android.app.Activity
+    public final void reportFullyDrawn() {
+        try {
+            if (mcf.b()) {
+                mcf.a("reportFullyDrawn() for ComponentActivity");
+            }
+            super.reportFullyDrawn();
+            oy oyVar = this.s;
+            synchronized (oyVar.c) {
+                oyVar.b = true;
+                ArrayList arrayList = (ArrayList) oyVar.d;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    ((ov4) obj).invoke();
+                }
+                ((ArrayList) oyVar.d).clear();
+            }
+        } finally {
+            Trace.endSection();
+        }
+    }
+
+    public final y9 s(u9 u9Var, w9 w9Var) {
+        String str = "activity_rq#" + this.w.getAndIncrement();
+        us2 us2Var = this.x;
+        HashMap hashMap = us2Var.c;
+        x96 x96Var = this.d;
+        if (x96Var.b.compareTo(m96.d) >= 0) {
+            StringBuilder sb = new StringBuilder("LifecycleOwner ");
+            sb.append(this);
+            m96 m96Var = x96Var.b;
+            sb.append(" is attempting to register while current state is ");
+            sb.append(m96Var);
+            sb.append(". LifecycleOwners must call register before they are STARTED.");
+            throw new IllegalStateException(sb.toString());
+        }
+        us2Var.d(str);
+        aa aaVar = (aa) hashMap.get(str);
+        if (aaVar == null) {
+            aaVar = new aa(x96Var);
+        }
+        x9 x9Var = new x9(us2Var, str, u9Var, w9Var);
+        aaVar.a.a(x9Var);
+        aaVar.b.add(x9Var);
+        hashMap.put(str, aaVar);
+        return new y9(us2Var, str, w9Var, (byte) 0);
+    }
+
+    @Override // android.app.Activity
+    public final void setContentView(int i) {
+        q();
+        this.r.a(getWindow().getDecorView());
+        super.setContentView(i);
+    }
+
+    @Override // android.app.Activity
+    public void setContentView(View view) {
+        q();
+        this.r.a(getWindow().getDecorView());
+        super.setContentView(view);
+    }
+
+    @Override // android.app.Activity
+    public final void setContentView(View view, ViewGroup.LayoutParams layoutParams) {
+        q();
+        this.r.a(getWindow().getDecorView());
+        super.setContentView(view, layoutParams);
+    }
+
+    @Override // android.app.Activity
+    public void onMultiWindowModeChanged(boolean z) {
+        if (this.I) {
+            return;
+        }
+        Iterator it = this.G.iterator();
+        while (it.hasNext()) {
+            ((fw2) it.next()).accept(new kp7(z));
+        }
+    }
+
+    @Override // android.app.Activity
+    public final void onPictureInPictureModeChanged(boolean z) {
+        if (this.J) {
+            return;
+        }
+        Iterator it = this.H.iterator();
+        while (it.hasNext()) {
+            ((fw2) it.next()).accept(new im8(z));
+        }
     }
 }

@@ -3,50 +3,14 @@
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-71122512f85cf79503d3b766acc862758d2d9cffe6c1d809514d5c7faa936c6c */
+/* compiled from: r8-map-id-de204de8e514c108ee2f6e7338b6926b5db625e9c88f7f03de09098394833d13 */
 /* loaded from: classes.dex */
 public final class dl2 extends c4 {
-    public static final Parcelable.Creator<dl2> CREATOR = new s27((byte) 28);
-    public final int a;
-    public final String b;
-
-    public dl2(int i, String str) {
-        this.a = i;
-        this.b = str;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof dl2)) {
-            return false;
-        }
-        dl2 dl2Var = (dl2) obj;
-        return dl2Var.a == this.a && d4f.a(dl2Var.b, this.b);
-    }
-
-    public final int hashCode() {
-        return this.a;
-    }
-
-    public final String toString() {
-        int i = this.a;
-        int length = String.valueOf(i).length();
-        String str = this.b;
-        StringBuilder sb = new StringBuilder(length + 1 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(":");
-        sb.append(str);
-        return sb.toString();
-    }
+    public static final Parcelable.Creator<dl2> CREATOR = new p41((byte) 7);
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = i7f.r(parcel, 20293);
-        i7f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        i7f.l(parcel, 2, this.b);
-        i7f.s(parcel, r);
+        parcel.getClass();
+        c9f.s(parcel, c9f.r(parcel, 20293));
     }
 }
